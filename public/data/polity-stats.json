@@ -29,23 +29,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
-    "v": "Iron · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -135
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
-    "v": "Iron · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 30
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
-    "v": "Iron · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 170
    }
   ]
@@ -121,26 +139,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · mixed",
     "y": 935
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1060
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1185
    }
   ]
@@ -201,23 +237,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 760
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1050
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1340
    }
   ],
@@ -298,23 +352,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 795
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · mixed",
     "y": 900
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Abbasid Caliphate",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Abbasid Caliphate",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · mixed",
     "y": 1010
    }
   ]
@@ -375,23 +447,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
-    "v": "Iron · infantry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": 70
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
-    "v": "Iron · infantry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": 300
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
-    "v": "Iron · infantry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": 535
    }
   ],
@@ -452,26 +542,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Holy Roman Empire: iron and steel weapons.",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Holy Roman Empire under Henry IV, including the Kingdom of Germany, the Kingdom of Italy and the Kingdom of Burgundy; not including the Papal States.",
-    "src": "Wikipedia: Holy Roman Empire: iron and steel weapons.",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1090
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron/steel weapons.",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Holy Roman Empire under Wenceslaus IV, including Germany, Bohemia, Italy and Burgundy, but with growing territorial fragmentation.",
-    "src": "Iron/steel weapons.",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1385
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Holy Roman Empire: gunpowder and steel in regular use.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Holy Roman Empire after the Peace of Westphalia, including the Habsburg hereditary lands, Germany and Bohemia; excludes the newly independent Dutch and Swiss confederacies.",
-    "src": "Wikipedia: Holy Roman Empire: gunpowder and steel in regular use.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1680
    }
   ]
@@ -532,23 +640,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1400
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1615
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1830
    }
   ],
@@ -600,26 +726,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ghaznavids; search result on Ghaznavid army",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ghaznavid state under Sabuktigin, centred on Ghazna and Khurasan; before the Indian conquests of Mahmud.",
-    "src": "Wikipedia: Ghaznavids; search result on Ghaznavid army",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · cavalry",
     "y": 995
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Search result on Ghaznavid army",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ghaznavid Empire at its zenith under Ibrahim, from eastern Iran to the Punjab.",
-    "src": "Search result on Ghaznavid army",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1075
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ghaznavids",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Late Ghaznavid Empire, reduced to the Punjab and parts of Afghanistan; pressured by Ghurids and Seljuks.",
-    "src": "Wikipedia: Ghaznavids",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1155
    }
   ]
@@ -660,26 +804,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Scythians: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Scythian nomadic polity in the Pontic-Caspian steppe, from the Danube to the Don, after the Scythian withdrawal from Southwest Asia.",
-    "src": "Wikipedia: Scythians: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · cavalry",
     "y": -585
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Classical Scythia in the northern Black Sea steppe, with Greek colonial contacts (Olbia, Chersonesus).",
-    "src": "Iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · cavalry",
     "y": -435
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Late classical Scythia, increasingly pressured by Sarmatians and Celtic groups; still centred on the Pontic steppe.",
-    "src": "Iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": -290
    }
   ]
@@ -720,26 +882,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kazakh Khanate: iron weapons and armour.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kazakh Khanate at its early peak under Qasim Khan, covering the Dasht-i Qipchaq from the Ural to the Syr Darya and Semirechye.",
-    "src": "Wikipedia: Kazakh Khanate: iron weapons and armour.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1525
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kazakh Khanate: some firearms by the 17th century.",
+    "legacyTech": "Iron, Gunpowder · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kazakh Khanate after the fragmentation into Senior, Middle and Junior Hordes; still a single confederal khanate in this period.",
-    "src": "Wikipedia: Kazakh Khanate: some firearms by the 17th century.",
-    "v": "Iron, Gunpowder · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · cavalry",
     "y": 1660
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kazakh Khanate: firearms acquired in the 18th century.",
+    "legacyTech": "Gunpowder, Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kazakh Khanate / Hordes before Russian annexation; Junior and Middle Horde territories in the northern steppe.",
-    "src": "Wikipedia: Kazakh Khanate: firearms acquired in the 18th century.",
-    "v": "Gunpowder, Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · cavalry",
     "y": 1790
    }
   ]
@@ -793,26 +973,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Frankish kingdom under the Merovingians after Clovis's conquests; Gaul north of the Loire and Aquitaine, with Germanic territories east of the Rhine.",
-    "src": "Iron weapons.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": 520
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Frankish kingdom under the later Merovingians, including Neustria, Austrasia and Burgundy; highly fragmented.",
-    "src": "Iron.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": 655
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Francia; Wikipedia: Carolingian army",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
-    "src": "Wikipedia: Francia; Wikipedia: Carolingian army",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 790
    }
   ]
@@ -853,26 +1051,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Bronze and early iron.",
+    "legacyTech": "Bronze, Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Qin state in the Wei River valley, a western march of the Zhou world; early Spring and Autumn period.",
-    "src": "Bronze and early iron.",
-    "v": "Bronze, Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Iron Age · infantry",
     "y": -670
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Qin state during the early Warring States period, before Shang Yang's reforms.",
-    "src": "Iron.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · infantry",
     "y": -485
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron and bronze.",
+    "legacyTech": "Iron, Bronze · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Qin state after Shang Yang's reforms and the conquest of Sichuan; rising power in the late Warring States.",
-    "src": "Iron and bronze.",
-    "v": "Iron, Bronze · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · infantry",
     "y": -300
    }
   ]
@@ -907,23 +1123,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
-    "v": "Iron",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
+    "legacyTech": "Iron",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages",
     "y": 1120
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
-    "v": "Iron",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
+    "legacyTech": "Iron",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages",
     "y": 1285
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
-    "v": "Iron",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
+    "legacyTech": "Iron",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance",
     "y": 1415
    }
   ]
@@ -954,18 +1188,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "IBGE statistics (population); Wikipedia: Brazilian Army",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "First Brazilian Republic (Old Republic); the United States of Brazil, excluding foreign-owned enclaves.",
-    "src": "IBGE statistics (population); Wikipedia: Brazilian Army",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Roaring 20s · mixed",
     "y": 1925
    },
    {
     "by": "ai",
-    "conf": "medium",
+    "classification": "calendar-era-migration",
+    "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "IBGE (population); Wikipedia: Brazilian Armed Forces",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Federative Republic of Brazil after the 1988 constitution; current borders.",
-    "src": "IBGE (population); Wikipedia: Brazilian Armed Forces",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Postwar era · mixed",
     "y": 1990
    }
   ]
@@ -1006,26 +1252,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Rouran Khaganate; Academia.edu summary",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Rouran steppe empire north of the Gobi, from the Altai to Manchuria, under Yujiulü Datan.",
-    "src": "Wikipedia: Rouran Khaganate; Academia.edu summary",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 425
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Rouran Khaganate",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Rouran Khaganate at its height under Yujiulü Yucheng, dominating the Mongolian steppe.",
-    "src": "Wikipedia: Rouran Khaganate",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 480
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Rouran Khaganate",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Rouran Khaganate in decline, pressured by the rising Göktürks; still on the Mongolian steppe.",
-    "src": "Wikipedia: Rouran Khaganate",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 530
    }
   ]
@@ -1086,23 +1350,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 280
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 430
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 580
    }
   ]
@@ -1163,23 +1445,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
-    "v": "Iron · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1330
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1420
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1510
    }
   ]
@@ -1232,23 +1532,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tsardom of Russia",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tsardom of Russia",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1575
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tsardom of Russia",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tsardom of Russia",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1635
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tsardom of Russia",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tsardom of Russia",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1695
    }
   ]
@@ -1282,10 +1600,16 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Imperial Japanese Army: industrial weapons and steel.",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
-    "src": "Wikipedia: Imperial Japanese Army: industrial weapons and steel.",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1905
    }
   ]
@@ -1346,23 +1670,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Xiongnu",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xiongnu",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": -155
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Xiongnu",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xiongnu",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": -30
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Xiongnu",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xiongnu",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 100
    }
   ]
@@ -1403,26 +1745,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Khanate of Sibir: iron weapons and armour in regular use.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Sibir Khanate in the Tobol-Irtysh interfluve, centred on Kashlyk/Qashliq; Siberian Tatar core with tributary Khanty, Mansi and Selkup groups.",
-    "src": "Wikipedia: Khanate of Sibir: iron weapons and armour in regular use.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1455
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Khanate of Sibir: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Sibir Khanate after absorbing the Tyumen Khanate lands; Tobol-Irtysh basin and tributary peoples.",
-    "src": "Wikipedia: Khanate of Sibir: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1510
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Khanate of Sibir: some firearms acquired by the late 16th century, alongside iron weapons.",
+    "legacyTech": "Iron, Gunpowder · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Sibir Khanate under Kuchum Khan, before Yermak's campaign; Tobol-Irtysh basin and tributaries.",
-    "src": "Wikipedia: Khanate of Sibir: some firearms acquired by the late 16th century, alongside iron weapons.",
-    "v": "Iron, Gunpowder · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1565
    }
   ]
@@ -1443,10 +1803,16 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Dzungar Khanate; Baidu Baike",
+    "legacyTech": "Iron, Gunpowder · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Dzungar Khanate at its zenith under Tsewang Rabtan, controlling Dzungaria, Tibet and parts of Central Asia.",
-    "src": "Wikipedia: Dzungar Khanate; Baidu Baike",
-    "v": "Iron, Gunpowder · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · cavalry",
     "y": 1720
    }
   ]
@@ -1487,26 +1853,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Parthian army: iron and steel cataphract armour.",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Arsacid Parthian Empire from the Euphrates to the Amu Darya, including Mesopotamia, Iran and parts of Central Asia.",
-    "src": "Wikipedia: Parthian army: iron and steel cataphract armour.",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": -170
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Parthian army: iron/steel.",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Parthian Empire at its greatest extent, from the Euphrates to the Indus fringe, including Mesopotamia and Iran.",
-    "src": "Wikipedia: Parthian army: iron/steel.",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 1
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Parthian army: iron/steel.",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Later Parthian Empire, still covering Iran and Mesopotamia but under severe Roman pressure after the sack of Ctesiphon (165 CE).",
-    "src": "Wikipedia: Parthian army: iron/steel.",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 165
    }
   ]
@@ -1547,26 +1931,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Mongol military: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Northern Yuan / Mongol Khanate on the Mongolian Plateau, after the fall of the Yuan dynasty; not including the Oirats.",
-    "src": "Wikipedia: Mongol military: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1495
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Some firearms by the mid-16th century.",
+    "legacyTech": "Iron, Gunpowder · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mongol Khanate / Northern Yuan under the Altan Khan era, on the Mongolian Plateau and raiding into Ming China.",
-    "src": "Some firearms by the mid-16th century.",
-    "v": "Iron, Gunpowder · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1550
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron and some firearms.",
+    "legacyTech": "Iron, Gunpowder · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mongol Khanate / Northern Yuan, increasingly fragmented among the Khalkha, Chahar and Oirat; still nominally the Mongol khanate.",
-    "src": "Iron and some firearms.",
-    "v": "Iron, Gunpowder · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · cavalry",
     "y": 1610
    }
   ]
@@ -1597,18 +1999,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "French colonial possessions in Africa: Algeria (since 1830), Senegal and scattered coastal footholds; excludes the later vast federations of AOF and AEF.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1875
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Industrial and steel.",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "French colonial Africa at its height: French West Africa (AOF), French Equatorial Africa (AEF), Algeria, Morocco (protectorate) and Tunisia (protectorate); excludes Madagascar.",
-    "src": "Industrial and steel.",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Depression and World War II · mixed",
     "y": 1930
    }
   ]
@@ -1669,23 +2083,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1565
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1705
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1850
    }
   ]
@@ -1706,18 +2138,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Khmer Empire centred on Angkor; covering modern Cambodia, much of Thailand, Laos and southern Vietnam.",
-    "src": "Iron.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · infantry",
     "y": 960
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Khmer Empire in decline after the Siamese sack of Angkor (1351?); still centred on Angkor but with reduced territory.",
-    "src": "Iron.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · infantry",
     "y": 1335
    }
   ]
@@ -1758,26 +2202,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Viking Age weapons: iron.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Norwegian petty kingdoms consolidating under Harald Fairhair and successors; coastal Norway from Agder to Trøndelag.",
-    "src": "Wikipedia: Viking Age weapons: iron.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · infantry",
     "y": 945
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Norwegian Kingdom during the civil war era; nominal rule over Norway, with contested kingship.",
-    "src": "Iron weapons.",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · infantry",
     "y": 1135
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: History of Norway; E. Sars estimate cited in search result",
+    "legacyTech": "Iron · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of Norway at its medieval peak, including mainland Norway, Iceland, Greenland, the Faroes, Orkney and Shetland.",
-    "src": "Wikipedia: History of Norway; E. Sars estimate cited in search result",
-    "v": "Iron · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · infantry",
     "y": 1320
    }
   ]
@@ -1808,26 +2270,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of France under Louis VI, the Île-de-France and royal demesne, with powerful vassal counties and duchies.",
-    "src": "Iron.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1120
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kingdom of France; search result on French army size",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of France during the Hundred Years' War, with the English occupying much of northern France; the Dauphin's rump in the south.",
-    "src": "Wikipedia: Kingdom of France; search result on French army size",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1420
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kingdom of France; search result on French army",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of France under Louis XV after the War of the Spanish Succession; metropolitan France roughly at modern borders.",
-    "src": "Wikipedia: Kingdom of France; search result on French army",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1720
    }
   ]
@@ -1858,18 +2338,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Search result on Swedish army; Wikipedia: Swedish Empire",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Swedish Empire after the Thirty Years' War; Sweden, Finland, Ingria, Livonia, Estonia and occupied German territories.",
-    "src": "Search result on Swedish army; Wikipedia: Swedish Empire",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1640
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Swedish Empire; search result",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Swedish Empire during the Great Northern War, after the loss of its Baltic provinces; Sweden and Finland.",
-    "src": "Wikipedia: Swedish Empire; search result",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1715
    }
   ]
@@ -1973,26 +2465,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ptolemaic army: iron weapons and sarissa.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
-    "src": "Wikipedia: Ptolemaic army: iron weapons and sarissa.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -285
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ptolemaic army: iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
-    "src": "Wikipedia: Ptolemaic army: iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -180
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Ptolemaic army: iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
-    "src": "Wikipedia: Ptolemaic army: iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -75
    }
   ],
@@ -2046,26 +2556,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Tibetan Empire under Mangsong Mangtsen, centred on the Yarlung Valley and expanding into the Tarim Basin and Himalayan regions.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 655
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Tibetan Empire at its peak under Tride Tsuktsen (Mes Agtsom), controlling the Tibetan Plateau, parts of the Tarim Basin, and campaigning in India and Central Asia.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 735
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Tibetan Empire under Ralpacan, still extensive but beginning to face internal dissent and external pressure.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 815
    }
   ]
@@ -2100,23 +2628,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 825
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · cavalry",
     "y": 990
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
-    "v": "Iron · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1160
    }
   ]
@@ -2177,23 +2723,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1815
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
-    "v": "Industrial, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1900
    },
    {
     "by": "ai",
-    "conf": "medium",
-    "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
-    "v": "Nuclear, Industrial · mixed",
+    "classification": "calendar-era-migration",
+    "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+    "legacyTech": "Nuclear, Industrial · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Postwar era · mixed",
     "y": 1990
    }
   ],
@@ -2278,26 +2842,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Mughal army: gunpowder firearms and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
-    "src": "Wikipedia: Mughal army: gunpowder firearms and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1580
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1695
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mughal Empire under Akbar II, reduced to the area around Delhi and Agra under British protection; most former provinces are independent or British-controlled.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1810
    }
   ],
@@ -2371,23 +2953,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1750
    },
    {
     "by": "ai",
-    "conf": "medium",
-    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
-    "v": "Gunpowder, Steel · mixed",
+    "classification": "calendar-era-migration",
+    "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1820
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
-    "v": "Steel, Gunpowder · infantry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+    "legacyTech": "Steel, Gunpowder · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · infantry",
     "y": 1885
    }
   ]
@@ -2418,18 +3018,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Search result on Seljuk army; Wikipedia: Seljuk Empire",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Great Seljuk Empire under Alp Arslan, from Anatolia and the Levant to Iran and Central Asia.",
-    "src": "Search result on Seljuk army; Wikipedia: Seljuk Empire",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1065
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Seljuk Empire",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Great Seljuk Empire under Ahmad Sanjar, still nominally unified but with powerful local atabegs.",
-    "src": "Wikipedia: Seljuk Empire",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1120
    }
   ]
@@ -2470,26 +3082,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Achaemenid army: iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
-    "src": "Wikipedia: Achaemenid army: iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · mixed",
     "y": -515
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · mixed",
     "y": -440
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
-    "src": "Iron weapons.",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High axial age · mixed",
     "y": -360
    }
   ],
@@ -2568,18 +3198,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Search result table (population); Wikipedia: Australian Defence Force",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Commonwealth of Australia; six states and territories, excluding Papua New Guinea (mandated territory).",
-    "src": "Search result table (population); Wikipedia: Australian Defence Force",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Depression and World War II · mixed",
     "y": 1935
    },
    {
     "by": "ai",
-    "conf": "medium",
+    "classification": "calendar-era-migration",
+    "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Demographics of Australia; Wikipedia: Australian Defence Force",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Commonwealth of Australia; current federal borders.",
-    "src": "Wikipedia: Demographics of Australia; Wikipedia: Australian Defence Force",
-    "v": "Industrial, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Era of optimism · mixed",
     "y": 1995
    }
   ]
@@ -2620,26 +3262,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Bronze.",
+    "legacyTech": "Bronze · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mature Harappan civilization; the Indus River valley and adjacent regions, from Sutkagan Dor to Alamgirpur.",
-    "src": "Bronze.",
-    "v": "Bronze · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Bronze Age · infantry",
     "y": -2550
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Bronze.",
+    "legacyTech": "Bronze · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Mature Harappan civilization at its peak.",
-    "src": "Bronze.",
-    "v": "Bronze · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Bronze Age · infantry",
     "y": -2200
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Bronze.",
+    "legacyTech": "Bronze · infantry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Late Harappan / Late Indus Valley Civilization; de-urbanisation and decline.",
-    "src": "Bronze.",
-    "v": "Bronze · infantry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Bronze Age · infantry",
     "y": -1850
    }
   ]
@@ -2704,26 +3364,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of Portugal after the Reconquista of the Algarve (1249), covering modern continental Portugal.",
-    "src": "Iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · cavalry",
     "y": 1260
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1530
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1795
    }
   ]
@@ -2764,26 +3442,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Huns: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Hunnic tribal confederation in Central Asia and the western steppe, before their major penetration into Europe.",
-    "src": "Wikipedia: Huns: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 160
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Huns in the western steppe and Caucasus region, before the Hunnic empire of Attila.",
-    "src": "Iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 285
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Hunnic Empire under Attila and Bleda, covering the Great Hungarian Plain and parts of Central and Eastern Europe; many subject peoples.",
-    "src": "Iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 415
    }
   ]
@@ -2814,18 +3510,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Sohu article on Timurid population (population); Turkish Wikipedia summary (troops)",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Timurid Empire under Shah Rukh, from Transoxiana and Khurasan to Iran and Iraq; Timur's conquests still largely intact.",
-    "src": "Sohu article on Timurid population (population); Turkish Wikipedia summary (troops)",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1410
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Sohu article; Wikipedia: Timurid Empire",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Timurid Empire under Sultan Husayn Bayqara, reduced to Khurasan and Transoxiana; Iran lost to the Ak Koyunlu and others.",
-    "src": "Sohu article; Wikipedia: Timurid Empire",
-    "v": "Iron, Steel · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1475
    }
   ]
@@ -2869,18 +3577,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Gunpowder and steel.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Dano-Norwegian state under Christian IV; Denmark, Norway, Iceland, the Faroes and ducal Schleswig-Holstein.",
-    "src": "Gunpowder and steel.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1590
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "AHDS History document (troops); Wikipedia: Denmark–Norway (population)",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
-    "src": "AHDS History document (troops); Wikipedia: Denmark–Norway (population)",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1735
    }
   ]
@@ -2921,26 +3641,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Baidu Baike Seleucid (population); NEARCO article (troops)",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Seleucid Empire under Antiochus I, from Anatolia and the Levant to the Iranian plateau and Central Asia.",
-    "src": "Baidu Baike Seleucid (population); NEARCO article (troops)",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -280
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "NEARCO article; Wikipedia: Seleucid army",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Seleucid Empire under Antiochus III after the loss of Anatolia at Magnesia (190 BCE); reduced to Syria, Mesopotamia and Iran.",
-    "src": "NEARCO article; Wikipedia: Seleucid army",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -190
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Seleucid Empire",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Late Seleucid Empire, reduced to Syria and parts of Mesopotamia; pressured by Parthia and local dynasts.",
-    "src": "Wikipedia: Seleucid Empire",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": -100
    }
   ]
@@ -2961,10 +3699,16 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Jin dynasty (266–420) infobox (population); Wikipedia: Military history of the Jin dynasty",
+    "legacyTech": "Iron · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Western Jin dynasty after the conquest of Eastern Wu (280); unified China excluding the far south and the steppe.",
-    "src": "Wikipedia: Jin dynasty (266–420) infobox (population); Wikipedia: Military history of the Jin dynasty",
-    "v": "Iron · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 290
    }
   ]
@@ -3019,18 +3763,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Song dynasty; military history of the Song dynasty (troops)",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
-    "src": "Wikipedia: Song dynasty; military history of the Song dynasty (troops)",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · mixed",
     "y": 1010
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Song dynasty; Wikipedia: Military history of the Song dynasty",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
-    "src": "Wikipedia: Song dynasty; Wikipedia: Military history of the Song dynasty",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "High Middle Ages · mixed",
     "y": 1120
    }
   ]
@@ -3057,16 +3813,28 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Golden Horde",
-    "v": "Iron, Steel · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Golden Horde",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1355
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
-    "v": "Iron, Steel · cavalry",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
+    "legacyTech": "Iron, Steel · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · cavalry",
     "y": 1495
    }
   ]
@@ -3127,23 +3895,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1570
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1700
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1825
    }
   ]
@@ -3198,18 +3984,30 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron and steel weapons.",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
-    "src": "Iron and steel weapons.",
-    "v": "Iron, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 680
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Iron and steel.",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
-    "src": "Iron and steel.",
-    "v": "Iron, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 730
    }
   ]
@@ -3250,26 +4048,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xianbei: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Xianbei tribal confederation on the Mongolian Plateau and parts of Manchuria, after replacing the Northern Xiongnu.",
-    "src": "Wikipedia: Xianbei: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 85
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xianbei: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Xianbei confederation under Tanshihuai, at its peak, from Manchuria to the Mongolian Plateau.",
-    "src": "Wikipedia: Xianbei: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 150
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Xianbei: iron weapons.",
+    "legacyTech": "Iron · cavalry",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Xianbei after the death of Tanshihuai (181 CE), fragmented into regional groups such as the Kebineng and Supuyan confederations.",
-    "src": "Wikipedia: Xianbei: iron weapons.",
-    "v": "Iron · cavalry",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · cavalry",
     "y": 210
    }
   ]
@@ -3296,23 +4112,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1750
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
-    "v": "Industrial, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "legacyTech": "Industrial, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1855
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: British Empire; Wikipedia: British Army; population covers remaining colonies and UK; army is UK regular only, so scopes differ",
-    "v": "Nuclear, Industrial · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: British Empire; Wikipedia: British Army; population covers remaining colonies and UK; army is UK regular only, so scopes differ",
+    "legacyTech": "Nuclear, Industrial · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Postwar era · mixed",
     "y": 1955
    }
   ]
@@ -3373,23 +4207,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1685
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
-    "v": "Gunpowder · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "legacyTech": "Gunpowder · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Revolutionary Era · mixed",
     "y": 1780
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
-    "v": "Gunpowder, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Long 19th Century · mixed",
     "y": 1870
    }
   ]
@@ -3450,23 +4302,41 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tang dynasty",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tang dynasty",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 665
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tang dynasty",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tang dynasty",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Cosmopolitan empires · mixed",
     "y": 765
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
-    "src": "Wikipedia: Tang dynasty",
-    "v": "Iron, Steel · mixed",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Tang dynasty",
+    "legacyTech": "Iron, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "The Iron Century · mixed",
     "y": 865
    }
   ]
@@ -3542,26 +4412,44 @@
   "tech": [
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Military of the Ming dynasty: gunpowder firearms and steel weapons in regular use.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
-    "src": "Wikipedia: Military of the Ming dynasty: gunpowder firearms and steel weapons in regular use.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1415
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
-    "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Renaissance · mixed",
     "y": 1510
    },
    {
     "by": "ai",
+    "classification": "calendar-era-migration",
     "conf": "low",
+    "legacyBy": "ai",
+    "legacyMethod": null,
+    "legacySource": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+    "legacyTech": "Gunpowder, Steel · mixed",
+    "method": "Category estimated from snapshot date, not independently researched local capability; original material tags/source retained in legacy fields.",
     "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
-    "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
-    "v": "Gunpowder, Steel · mixed",
+    "src": "Owner history-era scheme, Lonesome Road tab 03 (27 Nov 2026)",
+    "v": "Early modern and Enlightenment · mixed",
     "y": 1605
    }
   ]

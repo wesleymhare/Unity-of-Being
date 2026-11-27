@@ -1,0 +1,60 @@
+#tiles { position:fixed; left:56px; top:66px; z-index:11; width:min(250px,calc(100vw - 70px)); padding:9px 11px; border:1px solid #b8975a; border-radius:8px; background:#111b30f0; color:#ece4d2; box-shadow:0 6px 24px #0007; font:12px/1.4 system-ui,sans-serif }
+#tiles .tl-head { display:flex; align-items:center; justify-content:space-between }
+#tiles .tl-title { font:700 13px/1 Georgia,serif; letter-spacing:2.5px; text-transform:uppercase; color:#f2dc9c }
+#tiles .tl-close { border:0; background:none; color:#c9bfa6; font-size:19px; line-height:1; cursor:pointer; padding:0 2px }
+#tiles .tl-status { margin:6px 0; color:#d7c592 }
+#tiles .tl-modes { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0 6px }
+#tiles .tl-modes button { padding:4px 7px; border:1px solid #3d4a66; border-radius:12px; background:#18243d; color:#cfd3dc; font:600 11px/1 system-ui,sans-serif; cursor:pointer }
+#tiles .tl-modes button[aria-pressed="true"] { background:#c9a85c; border-color:#f0d58a; color:#1b1608 }
+#tiles .tl-check { display:flex; gap:6px; align-items:center; font-size:11px; color:#aab2c2 }
+
+#tiles-legend { position:fixed; right:16px; top:66px; z-index:10; width:min(290px,calc(100vw - 32px)); padding:10px 12px; border:1px solid #b8975a; border-radius:8px; background:#111b30eb; color:#ece4d2; box-shadow:0 6px 24px #0007; font:12px/1.35 system-ui,sans-serif }
+#tiles-legend .tg-row { display:flex; gap:10px; align-items:center }
+#tiles-legend .tg-medal, #tiles-panel .tp-medal { flex:none; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:#2a3550; border:2px solid #d2b46c; color:#f2dc9c; font:16px Georgia,serif }
+#tiles-legend .tg-title { font:700 16px/1.1 Georgia,serif; letter-spacing:2px; color:#f2dc9c }
+#tiles-legend .tg-sub { color:#aab2c2; font-size:11px }
+#tiles-legend .tg-bar { height:9px; border-radius:2px; margin:10px 0 4px; border:1px solid #0006 }
+#tiles-legend .tg-ends { display:flex; justify-content:space-between; color:#d8dde6; font-size:11px }
+
+#tiles-panel { position:fixed; right:16px; top:148px; z-index:12; width:min(360px,calc(100vw - 32px)); max-height:calc(100vh - 148px - 160px); overflow:auto; overscroll-behavior:contain;
+  padding:16px 18px 14px; border:1px solid #c9a75a; border-radius:9px; background:#13203a; color:#eae2cf; box-shadow:0 10px 30px #000a; font:13px/1.4 system-ui,sans-serif }
+#tiles-panel .tp-x { position:absolute; right:8px; top:6px; border:0; background:none; color:#b9b09a; font-size:20px; cursor:pointer }
+#tiles-panel .tp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-right:16px }
+#tiles-panel h2 { margin:0; font:700 25px/1.05 Georgia,serif; letter-spacing:2.5px; color:#f4e2ad }
+#tiles-panel .tp-badge { flex:none; padding:4px 10px; border-radius:14px; background:#2f63b5; border:1px solid #9cc0f2; color:#fff; font:700 10px/1 system-ui,sans-serif; letter-spacing:1px }
+#tiles-panel .tp-sub { margin:4px 0 0; color:#a9b3c2; font-size:12px }
+#tiles-panel .tp-owner { display:inline-flex; align-items:center; gap:5px; padding:0; border:0; background:none; color:#f0d58a; font:inherit; text-decoration:underline; cursor:pointer }
+#tiles-panel .tp-owner i { width:9px; height:9px; border-radius:2px }
+#tiles-panel .tp-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 4px; padding:10px 0; border-top:1px solid #2f3d58; border-bottom:1px solid #2f3d58 }
+#tiles-panel .tp-stats b { display:block; font:700 21px/1.1 Georgia,serif; color:#f3ecd9 }
+#tiles-panel .tp-stats span { font-size:9.5px; letter-spacing:1px; color:#9aa6b8 }
+#tiles-panel .tp-sec { margin:14px 0 6px; font:700 11px/1 system-ui,sans-serif; letter-spacing:2px; color:#d9b86a }
+#tiles-panel .tp-lead { margin:0 0 6px; font-weight:600; color:#f0e8d6 }
+#tiles-panel .tp-cit { margin:6px 0 }
+#tiles-panel .tp-cit-head { display:flex; justify-content:space-between; font:700 13px Georgia,serif; color:#efe5cb }
+#tiles-panel .tp-people { display:flex; gap:2px; margin-top:3px }
+#tiles-panel .tp-person { width:11px; height:15px; fill:#3a465c }
+#tiles-panel .tp-dist { display:flex; gap:10px; align-items:center; margin:8px 0 }
+#tiles-panel .tp-dist b { display:block; font:700 15px/1.2 Georgia,serif; color:#f3e7c4 }
+#tiles-panel .tp-dist b a { color:#f3e7c4 }
+#tiles-panel .tp-dist span { font-size:11.5px; color:#9fabbd }
+#tiles-panel .tp-medal.market { background:#6b4a12; border-color:#f0c75a } #tiles-panel .tp-medal.market::after { content:'$'; color:#f0c75a }
+#tiles-panel .tp-medal.harbor { background:#1d4b6b; border-color:#8cc7e6 } #tiles-panel .tp-medal.harbor::after { content:'⚓'; color:#8cc7e6 }
+#tiles-panel .tp-medal.farms { background:#3d5a17; border-color:#b6d86a } #tiles-panel .tp-medal.farms::after { content:'❦'; color:#b6d86a }
+#tiles-panel .tp-medal.wonder { background:#4b2e4a; border-color:#e0b2da } #tiles-panel .tp-medal.wonder::after { content:'♜'; color:#e0b2da }
+#tiles-panel .tp-muted { color:#8f9bb0; font-size:12px; margin:4px 0 }
+#tiles-panel dl { display:grid; grid-template-columns:72px 1fr; gap:4px 8px; margin:0 }
+#tiles-panel dt { color:#8f9bb0 } #tiles-panel dd { margin:0; overflow-wrap:anywhere }
+#tiles-panel .tp-y { display:inline-block; min-width:16px; text-align:center; padding:0 3px; border-radius:3px; font-weight:800; font-size:11px; color:#111 }
+#tiles-panel .tp-y.f { background:#7fc35a } #tiles-panel .tp-y.p { background:#e08a3c } #tiles-panel .tp-y.g { background:#f2cf4a }
+#tiles-panel .tp-why { margin:8px 0 0; font-size:12px; color:#b5bdca } #tiles-panel .tp-why ul { margin:6px 0 0; padding-left:18px }
+#tiles-panel .tp-spark { width:100%; height:64px; display:block }
+#tiles-panel .tp-spark path { fill:none; stroke:#f0c75a; stroke-width:1.6 } #tiles-panel .tp-spark circle { fill:#f6e3a4 }
+#tiles-panel .tp-spark .now { stroke:#7fb7d6; stroke-dasharray:3 2 } #tiles-panel .tp-spark text { fill:#8f9ab0; font:9px system-ui,sans-serif }
+#tiles-panel .tp-src { margin:12px 0 0; font-size:10.5px; color:#7f8aa0 }
+#tiles-panel a { color:#f0d58a }
+@media (max-width:600px) {
+  #tiles { left:8px; right:8px; top:auto; bottom:128px; width:auto }
+  #tiles-legend { top:60px; right:8px; left:8px; width:auto }
+  #tiles-panel { top:auto; bottom:128px; right:8px; left:8px; width:auto; max-height:45vh }
+}

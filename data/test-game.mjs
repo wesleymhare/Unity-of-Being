@@ -88,7 +88,7 @@ for (const [year, name, difficulty] of [[1444, 'Ming', 'normal'], [1444, 'Englan
   w.player = 1;
   w.goal = 1;
   const [a, b] = w.nations;
-  check(a.tech === 'Gunpowder' && a.researched.has('army'), 'researched figures used');
+  check(a.tech === 'The Iron Century' && a.researched.has('army'), 'researched figures used');
   check(w.launch(1, 3, 0.5) === 'water', 'water refused');
   check(w.launch(1, 0, 0.5) === 'own', 'own refused');
   check(w.launch(1, 6, 0.8) === 'boat', 'boat sent over water');

@@ -12,7 +12,7 @@ export interface ConquestHost {
   map: HistoricalMap; base: string; year: () => number; polities: () => Polity[];
   prepare: () => void; lock: (on: boolean) => void;
 }
-export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent) => boolean; end: () => void; active: () => boolean; lensChanged: (polities: boolean) => void } {
+export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent) => boolean; end: () => void; active: () => boolean; lensChanged: (polities: boolean) => void; setInfoOpen: (open: boolean) => void } {
   const { map, base } = host;
   const toggle = document.getElementById('conquest-btn') as HTMLButtonElement;
   const box = document.createElement('section');
@@ -38,6 +38,7 @@ export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent
   let chosen = 0, running = false, paused = false, fort = false, loadingSources = false;
   let starting = false;
   let polityView = true;
+  let infoOpen = false;
   let stats: Stats = {}, figures = new Map<number, StartingStats>(), jobs = new Map<number, Promise<void>>();
   let estimates: World;
   let initial: Int16Array, changed = new Set<number>();
@@ -73,7 +74,7 @@ export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent
     const fallback = estimates.nation(chosen);
     for (const [label, field, value] of [
       ['Population', 'population', count(fallback.population)], ['Standing troops', 'army', count(fallback.troops)],
-      ['Wealth', 'wealth', `${fallback.wealth.toFixed(2)} t gold/year`], ['Military tech', 'tech', fallback.tech],
+      ['Wealth', 'wealth', `${fallback.wealth.toFixed(2)} t gold/year`], ['Tech era', 'tech', fallback.tech],
     ]) {
       const row = source?.rows.find((r) => r.label === label);
       const known = stats[polities[chosen - 1].q || polities[chosen - 1].n]?.[field as keyof Stats[string]]?.length;
@@ -182,7 +183,7 @@ export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent
   function frame(now: number): void {
     if (!running || !world) return;
     const dt = Math.min(.25, (now - last) / 1000); last = now;
-    if (!paused && polityView && !world.winner) {
+    if (!paused && polityView && !infoOpen && !world.winner) {
       owed += dt;
       while (owed >= TICK) { world.step(); owed -= TICK; }
       paintAge += dt;
@@ -219,5 +220,5 @@ export function initConquest(host: ConquestHost): { click: (event: MapMouseEvent
       ? running ? 'Conquest restored. Click land to attack, or use Pause.' : 'Choose a polity to begin.'
       : 'Conquest is paused while viewing another lens. Return to Polities to continue.';
   }
-  return { click, end, active: () => !box.hidden, lensChanged };
+  return { click, end, active: () => !box.hidden, lensChanged, setInfoOpen: (open) => { infoOpen = open; } };
 }

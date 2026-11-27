@@ -1,7 +1,10 @@
 import * as maplibregl from 'maplibre-gl';
+import { initTiles } from './hex/tiles.ts';
+import type { PolityRecord } from './hex/board-data.ts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
+import { initEraTimeline } from './era-timeline';
 import { initConquest } from './game/map-conquest';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
@@ -263,6 +266,8 @@ document.addEventListener('keydown', (event) => {
 
 slider.value = String(year);
 yearLabel.textContent = fmtYear(year);
+const eraTimeline = initEraTimeline(MIN_YEAR, MAX_YEAR, () => stopPlaying(), (open) => conquest?.setInfoOpen(open));
+eraTimeline.update(year);
 
 for (const tickYear of [-3000, -2000, -1000, 1, 1000, 2000]) {
   const tick = document.createElement('span');
@@ -605,7 +610,7 @@ function writeHash(): void {
     null,
     '',
     `#year=${year}&lng=${center.lng.toFixed(2)}&lat=${center.lat.toFixed(2)}` +
-      `&z=${map.getZoom().toFixed(2)}&lens=${activeLens}`,
+      `&z=${map.getZoom().toFixed(2)}&lens=${activeLens}${tiles?.active() ? '&tiles=1' : ''}`,
   );
 }
 function scheduleHash(): void {
@@ -791,6 +796,7 @@ const YEAR_APPLY_MS = 70;
 function setYear(next: number): void {
   if (conquest?.active()) return;
   year = clamp(Math.round(next), MIN_YEAR, MAX_YEAR);
+  eraTimeline.update(year);
 
   if (selectedProps && (selectedProps.s > year || selectedProps.e < year)) {
     // A province keeps its identity across the shape-runs it is stored in; follow it.
@@ -827,6 +833,7 @@ function setYear(next: number): void {
     renderLegend();
     if (activeLens === 'biomes' && !panel.hidden && biomePoint) scheduleBiomePanel();
     if (!panel.hidden && panelQid && activeLens === 'polities') refreshPanelForYear();
+    tiles?.setYear();
     if (!panel.hidden && themePanelFor) refreshThemePanel();
     if (!panel.hidden) renderSheet();
     scheduleHash();
@@ -2178,6 +2185,7 @@ let playing = false;
 let lastTime = 0;
 let fractionalYear = 0;
 let conquest: ReturnType<typeof initConquest> | undefined;
+let tiles: ReturnType<typeof initTiles> | undefined;
 
 function stopPlaying(): void {
   playing = false;
@@ -2930,6 +2938,7 @@ map.on('load', async () => {
 
     map.on('click', (event) => {
       if (conquest?.click(event)) return;
+      if (tiles?.click(event)) return;
       if (activeLens === 'biomes') {
         openBiomePanel(event.lngLat.lng, event.lngLat.lat);
         return;
@@ -3052,9 +3061,13 @@ map.on('load', async () => {
     conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps,
       prepare: () => { stopPlaying(); setLens('polities'); if (editActive) editUi?.toggle(); closePanel(); },
       lock: (on) => {
-        for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button, #timeline input, #timeline select, #edit-btn')) el.disabled = on;
+        for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn')) el.disabled = on;
       },
     });
+    tiles = initTiles({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
+      maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); },
+      onToggle: () => scheduleHash() });
+    if (params.get('tiles') === '1') void tiles.toggle(true);
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);
     relabel();

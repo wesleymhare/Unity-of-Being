@@ -1,0 +1,2819 @@
+{
+  "source": "../tpf GITHUB/lonesome-road.html",
+  "sourceHash": "ece2fc93f6e60718b577c43180e47552bf90cdaeb1ae38f9f41702254c86be46",
+  "eras": [
+    {
+      "id": "history-29",
+      "sourceIndex": 29,
+      "origin": "tab03",
+      "label": "Dawn of man",
+      "start": -300000,
+      "end": -115001,
+      "strength": 0.7,
+      "stage": {
+        "g": "nat",
+        "n": "Hunter-gatherer bands",
+        "p": "Dawn of man",
+        "e": "about 300,000 to 115,000 BCE",
+        "s": "Cooperation",
+        "r": "Face-to-face sharing",
+        "i": "Belonging",
+        "w": "Our own species appears in Africa and lives in small mobile bands. Food is shared, decisions are made face to face, and wealth is hard to store. Humans live this way for most of their history.",
+        "l": "Keeps fire and tools. Lifts them into a sharing group in which each member depends on the rest.",
+        "ya": 300000,
+        "sb": "A band cooperating to feed and protect all of its members.",
+        "rb": "Sharing food and settling disputes face to face.",
+        "ib": "Belonging to the band and being known in it.",
+        "ur": "Almost none. Bands share food, and the group checks anyone who tries to dominate.",
+        "ev": [
+          [
+            "about 300,000 years ago",
+            "Oldest Homo sapiens fossils, Jebel Irhoud, Morocco",
+            0
+          ],
+          [
+            "about 300,000 years ago",
+            "Our species appears in Africa",
+            0,
+            "The oldest fossils assigned to Homo sapiens, found at Jebel Irhoud in Morocco, date to roughly 300,000 years ago. For most of the time since, people lived in small, mobile bands. Everything later in this list, property, rulers, cities and money, is a recent departure from that long baseline.",
+            "https://www.nature.com/articles/nature22336",
+            "Nature, Jebel Irhoud fossils"
+          ],
+          [
+            "about 230,000 years ago",
+            "Omo I, an early Homo sapiens, lives in Ethiopia",
+            0
+          ]
+        ]
+      },
+      "environmental": "Moving with the food supply, small mobile bands",
+      "progress": [
+        [
+          "Share of Homo sapiens’ history lived in bands",
+          0,
+          96,
+          "Humans lived as foragers for about 96% of their history."
+        ],
+        [
+          "Share of waking hours spent getting food, Ju/’hoansi foragers",
+          0,
+          13,
+          "Food was shared and disputes settled face to face. Getting food took about 15 hours a week."
+        ],
+        [
+          "Children dying before age 15, hunter-gatherer societies",
+          0,
+          45,
+          "Each member depended on the group, and close to half of children did not reach adulthood."
+        ]
+      ],
+      "intermediate": [
+        "about 300,000 to 115,000 BCE",
+        [
+          [
+            "about 185,000 years ago",
+            "A Homo sapiens jaw at Misliya, Israel"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-30",
+      "sourceIndex": 30,
+      "origin": "tab03",
+      "label": "Ice age",
+      "start": -115000,
+      "end": -10001,
+      "strength": 0.7,
+      "stage": {
+        "g": "nat",
+        "n": "Language and symbols",
+        "p": "Ice age",
+        "e": "about 115,000 to 10,000 BCE, estimates vary",
+        "s": "A shared world",
+        "r": "Understanding",
+        "i": "Naming and imagining",
+        "w": "Beads, pigment, burial and, later, painting and carving appear. Most researchers take them as signs of full language, story and ritual. People spread out of Africa across the world.",
+        "l": "Keeps the band. Lifts it into a shared world of meaning that outlives any one member.",
+        "ya": 117000,
+        "sb": "A shared world of stories, names and meanings.",
+        "rb": "Understanding and being understood.",
+        "ib": "Naming things and imagining what is not present.",
+        "ur": "Little. Prestige comes from skill in hunting and in making things, and sharing is still enforced by the band.",
+        "ev": [
+          [
+            "from about 100,000 years ago",
+            "Engraved ochre and shell beads, Blombos Cave, South Africa",
+            0
+          ],
+          [
+            "about 100,000 years ago",
+            "The first deliberate burials",
+            0,
+            "At Qafzeh cave in Israel, people were buried roughly 100,000 years ago with red ochre placed near the bones, one of the earliest signs of ritual care for the dead. Researchers debate how much such graves imply belief in an afterlife, but burial is the start of a long thread: the dead, and who is buried with what, become a way societies express belief and rank.",
+            "https://humanorigins.si.edu/evidence/behavior/burial/qafzeh-oldest-intentional-burial",
+            "Smithsonian Human Origins Program, Qafzeh"
+          ],
+          [
+            "about 74,000 years ago",
+            "The Toba eruption in Sumatra (its effect on humans is debated)",
+            0
+          ],
+          [
+            "about 60,000 to 70,000 years ago",
+            "Humans spread out of Africa",
+            0
+          ],
+          [
+            "about 70,000 to 50,000 years ago",
+            "Leaving Africa",
+            0,
+            "Most non-African ancestry traces to a dispersal out of Africa roughly 70,000 to 50,000 years ago, though earlier, smaller movements are documented. Within tens of thousands of years people were living on every continent except Antarctica. Humans carried the same biology into very different environments, and the differences between peoples that followed were cultural, not biological.",
+            "",
+            ""
+          ],
+          [
+            "about 45,000 years ago",
+            "A painted pig in Sulawesi, among the oldest figurative art known",
+            0
+          ],
+          [
+            "about 40,000 years ago",
+            "Cave painting in Europe and Indonesia; the Lion Man is carved from mammoth ivory",
+            0
+          ],
+          [
+            "about 36,000 years ago",
+            "The Chauvet Cave paintings in France",
+            0
+          ],
+          [
+            "about 35,000 to 30,000 years ago",
+            "Carved Venus figurines in Europe",
+            0
+          ],
+          [
+            "by about 14,500 years ago",
+            "People live at Monte Verde, Chile",
+            0
+          ]
+        ]
+      },
+      "environmental": "Settling new lands beyond Africa",
+      "progress": [
+        [
+          "Continents settled (of six without Antarctica)",
+          0,
+          100,
+          "A shared world of meaning went with the settlement of every habitable continent."
+        ],
+        [
+          "People who speak two or more languages",
+          0,
+          43,
+          "People understand one another across groups, and about 43% now speak more than one language."
+        ],
+        [
+          "World adults who can read",
+          0,
+          87,
+          "Symbols turned into writing, and about 87% of adults can now read."
+        ]
+      ],
+      "intermediate": [
+        "about 115,000 to 10,000 BCE",
+        [
+          [
+            "about 50,000 years ago or earlier",
+            "Humans reach Australia"
+          ],
+          [
+            "about 20,000 years ago",
+            "The last ice age reaches its peak"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-31",
+      "sourceIndex": 31,
+      "origin": "tab03",
+      "label": "Neolithic",
+      "start": -10000,
+      "end": -5001,
+      "strength": 0.7,
+      "stage": {
+        "g": "soc",
+        "n": "Farming villages",
+        "p": "Neolithic",
+        "e": "about 10,000 to 5,000 BCE, the start of the Holocene",
+        "s": "Stored surplus",
+        "r": "Trade and inheritance",
+        "i": "Lean seasons",
+        "w": "In several regions people begin to plant crops and herd animals. Settlements become permanent, populations grow, and for the first time food can be stored, owned and inherited.",
+        "l": "Keeps the band and its language. Lifts them into settled life, property and a surplus.",
+        "ya": 12000,
+        "sb": "Storing grain, which creates the first wealth and the first question of who controls it.",
+        "rb": "Trade, inheritance and settled claims on land and goods.",
+        "ib": "Getting through the lean season with enough stored.",
+        "ur": "Those who control stored grain and land over those who depend on them.",
+        "ev": [
+          [
+            "about 11,600 years ago",
+            "Hunter-gatherers build the stone temples of Göbekli Tepe, Turkey",
+            0
+          ],
+          [
+            "about 11,500 years ago",
+            "Wheat and barley cultivated in the Fertile Crescent",
+            0
+          ],
+          [
+            "about 9000 BCE onward",
+            "Farming begins",
+            0,
+            "Wheat, barley, sheep and goats were domesticated in the Fertile Crescent about 11,000 years ago, and farming arose independently in several other regions, including China, New Guinea, the Andes and Mesoamerica. Grain could be stored, counted, taxed and defended, which made settled communities, property in land and food, and rulers who controlled the stores possible. In many places early farmers show more disease and shorter stature than the foragers before them.",
+            "",
+            ""
+          ],
+          [
+            "about 9600 to 8200 BCE",
+            "Monuments before farming",
+            0,
+            "At Göbekli Tepe in what is now Turkey, hunter-gatherers raised T-shaped limestone pillars carved with animals, before farming is known to have begun nearby. UNESCO describes it as evidence of organised labour and ritual at a monumental scale. It suggests that shared belief and ceremony may have helped bring large groups together before agriculture, not only the reverse.",
+            "https://whc.unesco.org/en/list/1572/",
+            "UNESCO World Heritage Centre, Göbekli Tepe"
+          ],
+          [
+            "about 9,100 years ago",
+            "Çatalhöyük, a town of thousands, is founded in Anatolia",
+            0
+          ],
+          [
+            "about 9,000 years ago",
+            "Rice in China and maize in Mexico under cultivation",
+            0
+          ]
+        ]
+      },
+      "environmental": "Crops, herds and the lean season",
+      "progress": [
+        [
+          "People living as foragers",
+          100,
+          1,
+          "Farming and herding spread until almost no one lived by foraging."
+        ],
+        [
+          "Human calories from three grasses (wheat, rice, maize)",
+          0,
+          50,
+          "A surplus that could be stored and traded came from a few grasses."
+        ],
+        [
+          "World workers who farm",
+          90,
+          26,
+          "Most people farmed for most of the last 10,000 years. About 26% of workers farm now."
+        ]
+      ],
+      "intermediate": [
+        "about 10,000 to 5,000 BCE",
+        [
+          [
+            "about 8000 BCE",
+            "Jericho in the Jordan valley has a stone wall and tower"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-32",
+      "sourceIndex": 32,
+      "origin": "tab03",
+      "label": "Copper age",
+      "start": -5000,
+      "end": -3301,
+      "strength": 0.8,
+      "stage": {
+        "g": "soc",
+        "n": "Metal, wheels and the first cities",
+        "p": "Copper age",
+        "e": "about 5,000 to 3,300 BCE",
+        "s": "Specialists and cities",
+        "r": "Trade in metal and grain",
+        "i": "A craft and a place",
+        "w": "Copper smelting begins in the Balkans and the Near East about 7,000 years ago. Smiths, potters and traders become full-time specialists. Graves such as those at Varna on the Black Sea hold gold and copper for a few and little for most, an early sign of rank. Uruk in southern Mesopotamia grows into one of the first cities, and the wheel and the plough appear.",
+        "l": "Keeps the farming village and its stored surplus. Lifts it into towns of specialists, long-distance trade in metal and rank written into burials.",
+        "ya": 7000,
+        "sb": "Specialists and the first cities, where not everyone grows food.",
+        "rb": "Trade in metal, grain and goods among strangers.",
+        "ib": "Finding a craft and a place in a growing town.",
+        "ur": "Temple and palace stores, and the specialists they feed, over the farmers who owe them grain and labor.",
+        "ev": [
+          [
+            "about 7,000 years ago",
+            "Copper smelting begins in the Balkans and the Near East",
+            0
+          ],
+          [
+            "about 4600 to 4200 BCE",
+            "The Varna graves",
+            0,
+            "At Varna on the Black Sea coast of Bulgaria, archaeologists excavated 312 graves from this period. Four of them held roughly three quarters of the cemetery's gold, including some of the oldest worked gold known. It is one of the earliest clear archaeological records of a few people holding far more wealth than the rest, and it shows up in how the dead were buried.",
+            "https://www.smithsonianmag.com/travel/varna-bulgaria-gold-graves-social-hierarchy-prehistoric-archaelogy-smithsonian-journeys-travel-quarterly-180958733/",
+            "Smithsonian Magazine, Varna"
+          ],
+          [
+            "about 5,500 years ago",
+            "The wheel and the plough appear",
+            0
+          ],
+          [
+            "about 3400 BCE",
+            "Writing begins in Sumer",
+            0
+          ],
+          [
+            "about 3300 BCE",
+            "Ötzi the Iceman dies in the Alps carrying a copper axe",
+            0
+          ]
+        ]
+      },
+      "environmental": "Mining ore and feeding the first cities",
+      "progress": null,
+      "intermediate": [
+        "about 5,000 to 3,300 BCE",
+        [
+          [
+            "about 3500 BCE",
+            "Cities such as Uruk in Mesopotamia grow to thousands of people"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-33",
+      "sourceIndex": 33,
+      "origin": "tab03",
+      "label": "Bronze Age",
+      "start": -3300,
+      "end": -1201,
+      "strength": 0.85,
+      "stage": {
+        "g": "soc",
+        "n": "Early states and empires",
+        "p": "Bronze Age",
+        "e": "about 3,300 to 1,200 BCE",
+        "s": "Rule and being ruled",
+        "r": "Command and obedience",
+        "i": "Endurance",
+        "w": "Cities, writing, taxation, armies and kings appear in Mesopotamia, Egypt, the Indus valley, China and later the Americas. A small ruling group lives on the surplus of a large labouring one.",
+        "l": "Keeps the surplus. Lifts it into the state, with law and record on one side and bondage on the other.",
+        "ya": 5300,
+        "sb": "Kings, priests and armies ruling over farmers and craftsmen.",
+        "rb": "Command from above and obedience from below.",
+        "ib": "Enduring labor, tribute and war.",
+        "ur": "Kings, priests and warriors over the farmers and laborers who owe them grain, labor and war service.",
+        "ev": [
+          [
+            "before 3200 BCE",
+            "Writing begins as bookkeeping",
+            0,
+            "Cuneiform appears at Uruk before 3200 BCE, and the British Museum describes it as developed as a bookkeeping tool to track bread and beer rations. The earliest writing records who owes and receives what, not poems or laws. Records made it possible to run an economy and an administration larger than any one memory could hold.",
+            "https://www.britishmuseum.org/blog/how-write-cuneiform",
+            "British Museum, cuneiform"
+          ],
+          [
+            "about 3100 BCE",
+            "Egypt is unified under one ruler",
+            0
+          ],
+          [
+            "about 3500 to 3000 BCE",
+            "The first cities",
+            0,
+            "Uruk in southern Mesopotamia is among the first known cities, with monumental temples and a class of administrators. Estimates of its population at its peak run to tens of thousands. Temples and palaces collected and redistributed grain and labour, which is the start of the state as an institution that takes in surplus and decides what happens to it.",
+            "",
+            ""
+          ],
+          [
+            "about 2600 BCE",
+            "Cities of the Indus Valley, such as Mohenjo-daro, flourish",
+            0
+          ],
+          [
+            "about 2560 BCE",
+            "The Great Pyramid of Giza is completed",
+            0
+          ],
+          [
+            "about 2334 BCE",
+            "Sargon of Akkad founds the first empire in Mesopotamia",
+            0
+          ],
+          [
+            "about 3100 to 2250 BCE",
+            "Kings become gods",
+            0,
+            "In Egypt the king was treated as a living god from the unification of the country around 3100 BCE, and the Great Pyramid at Giza, built for Khufu around 2560 BCE, shows a state able to raise, house and feed a very large workforce. In Mesopotamia, Naram-Sin of Akkad was styled a god of his city around 2250 BCE. Tying rule to the divine gave rulers a claim that could not be argued with.",
+            "",
+            ""
+          ],
+          [
+            "about 1754 BCE",
+            "The Code of Hammurabi in Babylon",
+            0
+          ],
+          [
+            "about 1750 BCE",
+            "Debt and the clean slate",
+            0,
+            "Babylonian law limited debt servitude to three years, and rulers of the early second millennium BCE, such as Ammi-saduqa, periodically proclaimed edicts cancelling certain debts. That such edicts were needed suggests debt bondage was already pulling early states apart, and that cancelling debts was a known remedy thousands of years before the modern argument over it.",
+            "",
+            ""
+          ],
+          [
+            "about 1600 BCE",
+            "The Shang dynasty rules in China",
+            0
+          ],
+          [
+            "about 1274 BCE",
+            "The Battle of Kadesh between Egypt and the Hittites",
+            0
+          ]
+        ]
+      },
+      "environmental": "River valleys and the harvests that feed a state",
+      "progress": [
+        [
+          "People able to read and write",
+          0,
+          1,
+          "Writing began with scribes. Under 1 in 100 people could read it."
+        ],
+        "Rank, law and slavery fixed who gave orders and who took them.",
+        [
+          "Life expectancy at birth, share of today’s 73 years",
+          0,
+          34,
+          "Endurance was the common lot. Life expectancy was about 25 years."
+        ]
+      ],
+      "intermediate": [
+        "about 3,300 to 1,200 BCE",
+        [
+          [
+            "about 1274 BCE",
+            "The Battle of Kadesh between Egypt and the Hittites"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-34",
+      "sourceIndex": 34,
+      "origin": "tab03",
+      "label": "Iron Age",
+      "start": -1200,
+      "end": -601,
+      "strength": 1,
+      "stage": {
+        "g": "soc",
+        "n": "Collapse, iron and alphabets",
+        "p": "Iron Age",
+        "e": "about 1,200 to 600 BCE",
+        "s": "Rebuilding after collapse",
+        "r": "Tribute and trade",
+        "i": "Survival",
+        "w": "Between about 1200 and 1150 BCE the palace states of the eastern Mediterranean fall within a few decades, among them the Hittite empire and the Mycenaean kingdoms. Iron working spreads. Out of the wreckage come smaller kingdoms, the Phoenician alphabet, the Neo-Assyrian empire and, in China, the Zhou dynasty.",
+        "l": "Keeps the state and writing. Lifts them out of collapse into smaller kingdoms, new empires built on iron and simpler alphabets.",
+        "ya": 3200,
+        "sb": "Rebuilding after the Bronze Age empires fell, with iron and alphabets as new tools.",
+        "rb": "Tribute, alliance and trade by sea and land.",
+        "ib": "Simply surviving the collapse.",
+        "ur": "Landholders and warlords over peasants and debtors, with debt bondage widespread.",
+        "ev": [
+          [
+            "about 1200 to 1150 BCE",
+            "The Bronze Age collapse",
+            0,
+            "Within a few decades the palace systems of the eastern Mediterranean, including Mycenaean Greece, the Hittite empire and the port city of Ugarit, collapsed, and writing disappeared from Greece for centuries. Historians weigh drought, earthquakes, invasions by the so-called Sea Peoples, internal revolt and the breakdown of the trade networks that tied these states together. The leading modern account sees many linked crises, not one cause, and a warning about how interdependent systems fail together.",
+            "https://press.princeton.edu/books/paperback/9780691168388/1177-bc",
+            "Princeton University Press, Cline, 1177 B.C."
+          ],
+          [
+            "about 1050 BCE",
+            "The Phoenician alphabet takes shape",
+            0
+          ],
+          [
+            "about 1046 BCE",
+            "The Zhou dynasty replaces the Shang in China",
+            0
+          ],
+          [
+            "about 1200 to 1000 BCE",
+            "Iron working spreads",
+            0
+          ],
+          [
+            "776 BCE",
+            "The first Olympic Games, by traditional dating",
+            0
+          ],
+          [
+            "671 BCE",
+            "Assyria conquers Egypt",
+            0
+          ],
+          [
+            "612 BCE",
+            "Nineveh falls to Babylonians and Medes",
+            0
+          ]
+        ]
+      },
+      "environmental": "Rebuilding with iron, a more common metal",
+      "progress": null,
+      "intermediate": null
+    },
+    {
+      "id": "history-35",
+      "sourceIndex": 35,
+      "origin": "tab03",
+      "label": "High axial age",
+      "start": -600,
+      "end": -337,
+      "strength": 1,
+      "stage": {
+        "g": "soc",
+        "n": "Axial age",
+        "p": "High axial age",
+        "e": "about 600 to 336 BCE",
+        "s": "What is just",
+        "r": "The Golden Rule",
+        "i": "Self-knowledge",
+        "w": "Zoroaster, by traditional dating, begins preaching in Persia about 600 BCE. Within a few centuries the Upanishads, the Buddha, Confucius, Laozi, the Hebrew prophets and the Greek philosophers all ask how a person should live. The term comes from the philosopher Karl Jaspers.",
+        "l": "Keeps the state and writing. Lifts thought from the tribe and its gods to the person and the universal.",
+        "ya": 2600,
+        "sb": "The question of what makes a society just, asked at once in China, India, Persia, Israel and Greece.",
+        "rb": "Treating others as one would be treated.",
+        "ib": "Knowing oneself: the inward turn of the philosophers and prophets.",
+        "ur": "Citizens, slaveholders and creditors over the enslaved, the landless and the indebted.",
+        "ev": [
+          [
+            "about 600 BCE",
+            "Money is coined",
+            0,
+            "The kingdom of Lydia in what is now Turkey issued some of the earliest known coins around 600 BCE, stamped with a ruler's authority. Standard coins let states pay armies, collect taxes in a common unit and turn obligations into things that could be priced, which also made debt easier to measure and enforce.",
+            "",
+            ""
+          ],
+          [
+            "about 600 BCE",
+            "Zoroaster begins preaching in Persia (traditional dating; some scholars place him far earlier)",
+            0
+          ],
+          [
+            "about 600 BCE",
+            "The Hanging Gardens of Babylon, if they existed, are credited to Nebuchadnezzar II",
+            0
+          ],
+          [
+            "586 BCE",
+            "Babylon destroys Jerusalem and the Babylonian exile begins",
+            0
+          ],
+          [
+            "551 BCE",
+            "Confucius is born",
+            0
+          ],
+          [
+            "550 BCE",
+            "Cyrus founds the Persian empire",
+            0
+          ],
+          [
+            "539 BCE",
+            "Cyrus conquers Babylon",
+            0
+          ],
+          [
+            "508 BCE",
+            "Cleisthenes founds Athenian democracy",
+            0
+          ],
+          [
+            "about 800 to 500 BCE",
+            "The Upanishads are composed in India",
+            0
+          ],
+          [
+            "about 500 BCE",
+            "The Buddha lives (dates debated)",
+            0
+          ],
+          [
+            "479 BCE",
+            "Confucius dies",
+            0
+          ],
+          [
+            "399 BCE",
+            "Socrates is tried and executed",
+            0
+          ],
+          [
+            "about 387 BCE",
+            "Plato founds the Academy in Athens",
+            0
+          ],
+          [
+            "356 BCE",
+            "Alexander the Great is born in Pella",
+            0
+          ],
+          [
+            "about 800 to 200 BCE",
+            "The Axial Age",
+            0,
+            "In the centuries after the Bronze Age collapse and the rise of large iron-age states, thinkers including Confucius, the Buddha, the Hebrew prophets and Greek philosophers each asked how people should live under power. The philosopher Karl Jaspers called this the Axial Age. Historians debate whether it was really one movement, but the ethical traditions that came out of it still shape how most people think about justice.",
+            "",
+            ""
+          ]
+        ]
+      },
+      "environmental": "Dependence on harvests and trade routes",
+      "progress": [
+        [
+          "Athenian residents with a vote",
+          0,
+          14,
+          "Athens gave adult male citizens a vote. They were about 1 in 7 residents."
+        ],
+        [
+          "Athenian residents who were enslaved",
+          0,
+          30,
+          "Teachings on treating others as oneself spread beside slavery. Estimates for Athens run from 20 to 40%."
+        ],
+        [
+          "Adults able to read in classical Athens",
+          0,
+          12,
+          "Schools of self-examination began among a small educated minority."
+        ]
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-36",
+      "sourceIndex": 36,
+      "origin": "tab03",
+      "label": "Cosmopolitan empires",
+      "start": -336,
+      "end": 842,
+      "strength": 1,
+      "stage": {
+        "g": "soc",
+        "n": "Cosmopolitan empires",
+        "p": "Cosmopolitan empires",
+        "e": "roughly 336 BCE to 843",
+        "s": "Many peoples, one law",
+        "r": "Dealing across difference",
+        "i": "A place in a vast order",
+        "w": "Alexander’s conquests and his successors, the Maurya, Han and Roman empires, and later the Rashidun and Umayyad caliphates and Charlemagne’s realm bring many peoples under one ruler. Roads, coinage, standing armies and common law spread across them, and so do the universal religions. Conquest and slavery remain basic to all of them.",
+        "l": "Keeps the state, writing and the universal question of the axial age. Lifts the state from one people to many, with the universal faiths as its glue.",
+        "ya": 2360,
+        "sb": "Many peoples under one law, as in the Persian, Hellenistic, Roman and Han worlds.",
+        "rb": "Dealing across languages, creeds and ranks.",
+        "ib": "Finding a place in a vast order.",
+        "ur": "Imperial elites and slaveholders over conquered peoples, the enslaved and tenant farmers.",
+        "ev": [
+          [
+            "335 BCE",
+            "Aristotle founds the Lyceum",
+            0
+          ],
+          [
+            "331 BCE",
+            "Alexander defeats Persia",
+            0
+          ],
+          [
+            "about 261 BCE",
+            "Ashoka, after the war in Kalinga, turns to Buddhism",
+            0
+          ],
+          [
+            "221 BCE",
+            "Qin unifies China",
+            0
+          ],
+          [
+            "202 BCE",
+            "The Han dynasty begins",
+            0
+          ],
+          [
+            "146 BCE",
+            "Rome destroys Carthage and Corinth",
+            0
+          ],
+          [
+            "about 130 BCE",
+            "Zhang Qian’s missions open the Silk Road",
+            0
+          ],
+          [
+            "about 100 BCE",
+            "Slavery as an engine of ancient economies",
+            0,
+            "In Athens and above all in Rome, enslaved people did much of the farm, mine and household work. Estimates of the share of the population in Roman Italy at its height run as high as a third. Rome's great estates and its wars of conquest fed each other, since conquest supplied captives and captives supplied the labour.",
+            "",
+            ""
+          ],
+          [
+            "27 BCE",
+            "Augustus becomes the first Roman emperor",
+            0
+          ],
+          [
+            "212",
+            "Caracalla grants citizenship to nearly all free people in the Roman empire",
+            0
+          ],
+          [
+            "313",
+            "Constantine and Licinius issue the Edict of Milan",
+            0
+          ],
+          [
+            "476 CE",
+            "The western Roman Empire falls",
+            0,
+            "The last western emperor was deposed in 476. Its tax and army system had been weakening for generations, towns shrank, and the Church became the main institution carrying law, literacy and charity forward. Historians still argue how sudden the break was. It left Europe without a single state, and power passed to local lords.",
+            "",
+            ""
+          ],
+          [
+            "476",
+            "The last western Roman emperor is deposed",
+            0
+          ],
+          [
+            "622",
+            "Muhammad’s move to Medina; the Islamic calendar begins",
+            0
+          ],
+          [
+            "632 to 750",
+            "The Arab caliphates",
+            0
+          ],
+          [
+            "793",
+            "Viking raids begin with Lindisfarne",
+            0
+          ],
+          [
+            "800",
+            "Charlemagne is crowned emperor",
+            0
+          ]
+        ]
+      },
+      "environmental": "Feeding armies and cities across many lands",
+      "progress": [
+        [
+          "World population ruled by the Persian empire at its height",
+          0,
+          44,
+          "Cyrus’s empire is often said to have ruled about 44% of humanity."
+        ],
+        [
+          "Roman citizens among the empire’s free people",
+          10,
+          100,
+          "Caracalla extended citizenship to nearly all free people in 212. About 10% held it before."
+        ],
+        [
+          "Roman Empire’s people who were enslaved",
+          0,
+          15,
+          "Large faiths gave people a place in a vast order, and many had none. Estimates run from 10 to 20%."
+        ]
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-37",
+      "sourceIndex": 37,
+      "origin": "tab03",
+      "label": "The Iron Century",
+      "start": 843,
+      "end": 1023,
+      "strength": 1.15,
+      "stage": {
+        "g": "soc",
+        "n": "Raiders, castles and the first lords",
+        "p": "The Iron Century",
+        "e": "roughly 843 to 1024",
+        "s": "Protection for service",
+        "r": "Oaths of lord and vassal",
+        "i": "Survival",
+        "w": "After the Treaty of Verdun divides Charlemagne’s empire in 843, power drains to local lords. Viking, Magyar and Saracen raids push people to seek protection from whoever holds a castle, and they pay for it in service. Kings and popes are weak, and the papacy of the early 10th century is often called its low point. Cluny Abbey is founded in 910, and the monastic reform that grows from it later challenges lay control of the church. Otto I is crowned emperor in 962 and Hugh Capet becomes king of France in 987. The Italian cardinal and historian Caesar Baronius called the 10th century the iron age of the church, which gives this era its name.",
+        "l": "Keeps fragments of Rome’s law and the church’s faith. Lifts local power: protection is traded for service, which is the seed of the feudal order.",
+        "ya": 1100,
+        "sb": "Protection sold for service when central rule fell apart and raiders came.",
+        "rb": "Oaths between lord and vassal.",
+        "ib": "Surviving raids, famine and war.",
+        "ur": "Lords in castles over peasants who pay for protection with labor and a share of the harvest.",
+        "ev": [
+          [
+            "843",
+            "The Treaty of Verdun splits Charlemagne’s empire",
+            0
+          ],
+          [
+            "about 900 to 1300",
+            "Lords, serfs and the common fields",
+            0,
+            "Across much of medieval Europe most people were peasants whose right to farm, graze animals and gather wood was set by custom and by obligations to a lord. Villages held pasture, woodland and waste land in common, and many families depended on it to get by. The commons were a safety net with no legal owner on paper, which is what made them vulnerable later.",
+            "",
+            ""
+          ],
+          [
+            "910",
+            "Cluny Abbey is founded in Burgundy",
+            0
+          ],
+          [
+            "911",
+            "The Treaty of Saint-Clair-sur-Epte settles Vikings in Normandy",
+            0
+          ],
+          [
+            "955",
+            "Otto I defeats the Magyars at the Lechfeld",
+            0
+          ],
+          [
+            "962",
+            "Otto I is crowned emperor, founding the Holy Roman Empire",
+            0
+          ],
+          [
+            "987",
+            "Hugh Capet becomes king of France",
+            0
+          ]
+        ]
+      },
+      "environmental": "Defending farmland against raids",
+      "progress": null,
+      "intermediate": null
+    },
+    {
+      "id": "history-38",
+      "sourceIndex": 38,
+      "origin": "tab03",
+      "label": "High Middle Ages",
+      "start": 1024,
+      "end": 1349,
+      "strength": 1.15,
+      "stage": {
+        "g": "soc",
+        "n": "Feudal humans",
+        "p": "High Middle Ages",
+        "e": "roughly 1024 to 1350",
+        "s": "Breaking ranks",
+        "r": "Oaths of service",
+        "i": "Survival",
+        "w": "Land is held from a lord in return for service, and most people are peasants bound to it. Birth fixes a person’s station. Comparable orders of rank exist in Japan, India and elsewhere. From the 11th century towns, universities and guilds grow, the Crusades begin in 1096, and Magna Carta limits the English king in 1215.",
+        "l": "Keeps fragments of the empires’ law and the universal faiths. Lifts little, and its fixed ranks become what later stages push against.",
+        "ya": 900,
+        "sb": "Rank-bound society starting to strain, as towns, kings and the Church pulled against the lords.",
+        "rb": "Oaths of service and protection.",
+        "ib": "Survival, still.",
+        "ur": "Lords and the Church over serfs and peasants, who owe labor, rent and tithes.",
+        "ev": [
+          [
+            "1054",
+            "The Great Schism splits the Latin and Greek churches",
+            0
+          ],
+          [
+            "1066",
+            "The Norman conquest of England",
+            0
+          ],
+          [
+            "1086",
+            "The Domesday Book surveys England",
+            0
+          ],
+          [
+            "about 1088",
+            "The University of Bologna, among the oldest universities, takes shape",
+            0
+          ],
+          [
+            "1096 to 1099",
+            "The First Crusade",
+            0
+          ],
+          [
+            "1215",
+            "Magna Carta limits the English king",
+            0
+          ],
+          [
+            "1271 to 1295",
+            "Marco Polo travels in Asia",
+            0
+          ],
+          [
+            "1315 to 1317",
+            "The Great Famine strikes northern Europe",
+            0
+          ],
+          [
+            "1346",
+            "The Battle of Crécy",
+            0
+          ]
+        ]
+      },
+      "environmental": "Working the manor’s land",
+      "progress": [
+        [
+          "People who were peasants",
+          0,
+          90,
+          "Nine in ten people worked the land under a lord."
+        ],
+        [
+          "Enslaved share of England’s people, 1086",
+          10,
+          0,
+          "Domesday recorded about 10% as slaves. Slavery was mostly gone within a century or so."
+        ],
+        [
+          "Children dying before age five",
+          0,
+          45,
+          "Hunger and plague stayed common, and close to half of children died young."
+        ]
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-39",
+      "sourceIndex": 39,
+      "origin": "tab03",
+      "label": "Renaissance",
+      "start": 1350,
+      "end": 1572,
+      "strength": 1.35,
+      "stage": {
+        "g": "soc",
+        "n": "Plague, learning and the ships",
+        "p": "Renaissance",
+        "e": "roughly 1350 to 1572",
+        "s": "Wages and land",
+        "r": "Trade and lending",
+        "i": "Being known for work",
+        "w": "The Black Death kills roughly a third or more of Europe’s people between 1347 and 1351, and labour becomes scarce. Wages rise, lords try to cap them (the English Statute of Labourers, 1351), and tenants press for better terms. The Peasants’ Revolt follows in England in 1381. Landlords in England begin enclosing common fields for sheep, turning shared land into private holdings. Craft guilds and workshops train and certify artisans, and in Italian cities patrons and banks such as the Medici pay for painters, builders and merchants. Italian city-states revive classical learning and art, the printing press arrives about 1450, and by 1500 Portuguese and Spanish ships have reached Africa, Asia and the Americas. In Asia, Mongol-led states break up: the Ming dynasty replaces the Mongol Yuan in 1368, Moscow defeats a Golden Horde army at Kulikovo in 1380, and Muscovy stops paying tribute to the Horde in 1480. The Hundred Years’ War ends in 1453, the year Constantinople falls to the Ottomans. Luther challenges the church in 1517 and Copernicus moves the Earth in 1543. The era is dated here to Tycho Brahe’s supernova of 1572.",
+        "l": "Keeps the feudal order as a backdrop. Lifts labour into a scarce good that bargains for wages, the artisan into a recognized trade with its own standing, and the town, the contract and the individual maker into view.",
+        "ya": 676,
+        "sb": "Wages, land and the reach beyond the manor after the Black Death thinned the workforce.",
+        "rb": "Trade and lending across towns, and the guild master and the journeyman.",
+        "ib": "Being known for one's work.",
+        "ur": "Merchants, bankers and landlords over wage workers, journeymen and peasants.",
+        "ev": [
+          [
+            "1337 to 1453",
+            "The Hundred Years’ War between England and France",
+            0
+          ],
+          [
+            "1347 to 1351",
+            "The Black Death",
+            0,
+            "Plague killed perhaps a third or more of Europe's people in a few years. Labour became scarce and wages rose, and in 1351 England's Statute of Labourers tried to freeze wages at pre-plague levels. Peasants' demands and revolts followed, including the English rising of 1381. The episode is a clear example of rulers using law to resist a shift in bargaining power.",
+            "https://en.wikipedia.org/wiki/Statute_of_Labourers_1351",
+            "Wikipedia, Statute of Labourers 1351"
+          ],
+          [
+            "1351",
+            "The English Statute of Labourers caps wages after the plague",
+            0
+          ],
+          [
+            "1368",
+            "The Ming dynasty replaces the Mongol Yuan dynasty in China",
+            0
+          ],
+          [
+            "1378 to 1417",
+            "The Western Schism splits the church",
+            0
+          ],
+          [
+            "1380",
+            "Moscow defeats a Golden Horde army at Kulikovo",
+            0
+          ],
+          [
+            "1381",
+            "The Peasants’ Revolt in England",
+            0
+          ],
+          [
+            "1397",
+            "Giovanni di Bicci de’ Medici founds the Medici Bank in Florence",
+            0
+          ],
+          [
+            "1405 to 1433",
+            "Zheng He’s treasure voyages from China",
+            0
+          ],
+          [
+            "1415",
+            "The Council of Constance burns Jan Hus",
+            0
+          ],
+          [
+            "1420 to 1436",
+            "Brunelleschi builds the dome of Florence Cathedral",
+            0
+          ],
+          [
+            "about 1450",
+            "The printing press",
+            0,
+            "Johannes Gutenberg's press in Mainz made books far cheaper to produce, and printed pamphlets spread the arguments of the Reformation within decades. Information could now move faster than authorities could control it, and each later communication technology has set off a similar contest between spread and control.",
+            "",
+            ""
+          ],
+          [
+            "1453",
+            "Constantinople falls to the Ottomans",
+            0
+          ],
+          [
+            "1469",
+            "Ferdinand and Isabella marry, joining Castile and Aragon",
+            0
+          ],
+          [
+            "1480",
+            "Muscovy stops paying tribute to the Golden Horde",
+            0
+          ],
+          [
+            "1485",
+            "The Battle of Bosworth ends the Wars of the Roses",
+            0
+          ],
+          [
+            "1492",
+            "Columbus reaches the Caribbean",
+            0
+          ],
+          [
+            "1492 onward",
+            "The conquest of the Americas",
+            0,
+            "Spanish conquest and the epidemic diseases it brought sharply reduced Indigenous populations over the following century, though scholars disagree widely on the scale. Silver mined at Potosí in what is now Bolivia, from 1545, financed Spanish power and fed trade across the world. A system of extraction from colonies became the model for later empires.",
+            "",
+            ""
+          ],
+          [
+            "1498",
+            "Vasco da Gama reaches India",
+            0
+          ],
+          [
+            "1517",
+            "Luther’s Ninety-five Theses",
+            0
+          ],
+          [
+            "1521",
+            "Luther at the Diet of Worms",
+            0
+          ],
+          [
+            "1526 to 1866",
+            "The Atlantic slave trade",
+            0,
+            "The Transatlantic Slave Trade Database records about 12.5 million Africans forced onto ships, of whom roughly 10.7 million survived the crossing, across 34,948 documented voyages. Enslaved labour grew the sugar, tobacco and cotton that built merchant fortunes, ports and banks in Europe and the Americas. Its legacies run through the modern economy and through who holds wealth today.",
+            "https://www.neh.gov/project/transatlantic-slave-trade-database",
+            "National Endowment for the Humanities, Transatlantic Slave Trade Database"
+          ],
+          [
+            "1534",
+            "Henry VIII breaks with Rome",
+            0
+          ],
+          [
+            "1543",
+            "Copernicus publishes a Sun-centred model",
+            0
+          ]
+        ]
+      },
+      "environmental": "Plague and a shrinking workforce",
+      "progress": [
+        [
+          "Europe’s people killed by the Black Death",
+          0,
+          40,
+          "Between a third and a half died, and surviving workers could bargain for more."
+        ],
+        [
+          "Unfree villeins in England",
+          41,
+          0,
+          "Domesday recorded about 41% as villeins. Serfdom was nearly gone by 1500."
+        ],
+        "Guilds and universities gave skilled people a name and standing."
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-40",
+      "sourceIndex": 40,
+      "origin": "tab03",
+      "label": "Early modern and Enlightenment",
+      "start": 1573,
+      "end": 1775,
+      "strength": 1.35,
+      "stage": {
+        "g": "soc",
+        "n": "Printing, science and reason against rank",
+        "p": "Early modern and Enlightenment",
+        "e": "roughly 1573 to 1776",
+        "s": "Questioning authority",
+        "r": "Public argument",
+        "i": "Judging for oneself",
+        "w": "The printing press has cheapened books, and ideas spread faster than any authority can control them. Galileo observes the moons of Jupiter in 1610, Descartes publishes in 1637 and Newton in 1687. Measurement and experiment become a way to settle disputes without appeal to rank. The English Bill of Rights (1689), Locke, Montesquieu and Rousseau argue that rulers answer to the ruled. The Atlantic slave trade and the first joint-stock corporations grow in the same years.",
+        "l": "Keeps the revived learning of the towns. Lifts reading and measurement into tools anyone can use against inherited authority, and the idea of rights into political argument.",
+        "ya": 453,
+        "sb": "Questioning inherited authority of church, crown and rank.",
+        "rb": "Public argument and dissent in print.",
+        "ib": "Reading and judging for oneself.",
+        "ur": "Nobles, merchants and colonial planters over peasants, workers and the enslaved.",
+        "ev": [
+          [
+            "1600 to 1602",
+            "The corporation is born",
+            0,
+            "England chartered the East India Company in 1600, and the Dutch East India Company, founded in 1602, issued shares that traded on the Amsterdam exchange. These were private firms with state-granted monopolies that could raise armies and, in the East India Company's case, collect taxes in Bengal after 1765. The shareholder company would later become the usual way large businesses were organised.",
+            "",
+            ""
+          ],
+          [
+            "1610",
+            "Galileo observes the moons of Jupiter",
+            0
+          ],
+          [
+            "1633",
+            "Galileo is tried by the Inquisition",
+            0
+          ],
+          [
+            "1637",
+            "Descartes publishes the Discourse on Method",
+            0
+          ],
+          [
+            "1642 to 1651",
+            "The English Civil War, ending with the king beheaded",
+            0
+          ],
+          [
+            "1648",
+            "The Peace of Westphalia ends the Thirty Years’ War",
+            0
+          ],
+          [
+            "1687",
+            "Newton publishes the Principia",
+            0
+          ],
+          [
+            "1689",
+            "The English Bill of Rights",
+            0
+          ],
+          [
+            "1690",
+            "Locke publishes Two Treatises of Government",
+            0
+          ],
+          [
+            "1748",
+            "Montesquieu publishes The Spirit of the Laws",
+            0
+          ],
+          [
+            "12th to 19th century, peak 1750 to 1850",
+            "The enclosure of the commons",
+            0,
+            "In England landowners fenced common fields and pastures, first by agreement and from the 1750s mostly by Act of Parliament. Between 1604 and 1914 over 5,200 enclosure bills were enacted, covering about 6.8 million acres, roughly a fifth of England. Thomas More complained of sheep farming displacing people in 1516. Enclosure raised farm output, but historians disagree on how many labourers it forced off the land and into wage work.",
+            "https://www.parliament.uk/about/living-heritage/transformingsociety/towncountry/landscape/overview/enclosingland/",
+            "UK Parliament, Enclosing the land"
+          ],
+          [
+            "about 1760 to 1840",
+            "The Industrial Revolution",
+            0,
+            "In Britain, coal-fired steam power and the factory system moved production out of homes and workshops and drew people into crowded cities. Burning coal at scale began the long rise of carbon dioxide in the atmosphere from about 280 parts per million. Britain's Factory Act of 1833 barred children under nine from textile mills, a sign of how far conditions had gone before any limit was set.",
+            "",
+            ""
+          ],
+          [
+            "1762",
+            "Rousseau publishes The Social Contract",
+            0
+          ],
+          [
+            "1764",
+            "The spinning jenny",
+            0
+          ],
+          [
+            "1769",
+            "Watt patents his steam engine",
+            0
+          ]
+        ]
+      },
+      "environmental": "Reading the natural world by measurement",
+      "progress": [
+        "Printed books and pamphlets broke the church’s hold on what could be read and argued.",
+        [
+          "German population lost in the Thirty Years’ War",
+          0,
+          20,
+          "Religious conflict turned deadly. Estimates run from about 20 to 33% of the German-speaking lands."
+        ],
+        [
+          "World adults who can read",
+          12,
+          87,
+          "Print began the long rise of reading, from about 12% in 1820 to about 87% now."
+        ]
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-41",
+      "sourceIndex": 41,
+      "origin": "tab03",
+      "label": "Revolutionary Era",
+      "start": 1776,
+      "end": 1847,
+      "strength": 1.35,
+      "stage": {
+        "g": "soc",
+        "n": "Enlightenment and revolutions",
+        "p": "Revolutionary Era",
+        "e": "July 4, 1776 to 1848",
+        "s": "Rights against rank",
+        "r": "Dealing as equals",
+        "i": "Citizenship",
+        "w": "Revolutions in America, France and Haiti declare that rulers answer to the ruled. The rights declared reach only some people at first. The first public steam railway opens in 1825, slavery is abolished in the British Empire in 1833, and the revolutions of 1848 across Europe are mostly put down within a year or two.",
+        "l": "Keeps the person discovered in the axial age. Lifts that person into a citizen with rights.",
+        "ya": 250,
+        "sb": "Rights won against rank and privilege.",
+        "rb": "Dealing as equals instead of as master and subject.",
+        "ib": "Citizenship with rights.",
+        "ur": "Property owners over the propertyless, with enslaved people and women left outside the rights won.",
+        "ev": [
+          [
+            "1776",
+            "The US Declaration of Independence",
+            1
+          ],
+          [
+            "1776 to 1804",
+            "Revolutions of rights",
+            0,
+            "The American, French and Haitian revolutions made popular sovereignty and the rights of man political claims. The United States Constitution left slavery in place until 1865. France abolished slavery in 1794, and Napoleon restored it in 1802. Haiti's revolution, which ended slavery and won independence in 1804, was the only successful revolt by enslaved people to found a state.",
+            "",
+            ""
+          ],
+          [
+            "1787",
+            "The US Constitution is drafted",
+            1
+          ],
+          [
+            "1789",
+            "The French Revolution begins; the Declaration of the Rights of Man and of the Citizen",
+            0
+          ],
+          [
+            "1792",
+            "Mary Wollstonecraft publishes A Vindication of the Rights of Woman",
+            0
+          ],
+          [
+            "1803 to 1815",
+            "The Napoleonic Wars reshape Europe",
+            0
+          ],
+          [
+            "1804",
+            "Haiti becomes independent after a slave revolt",
+            0
+          ],
+          [
+            "1815",
+            "The Congress of Vienna restores monarchies",
+            0
+          ],
+          [
+            "1825",
+            "The first public steam railway opens in England",
+            0
+          ],
+          [
+            "1833",
+            "Slavery is abolished in the British Empire",
+            0
+          ]
+        ]
+      },
+      "environmental": "Steam power and the first railways",
+      "progress": [
+        [
+          "UN member states with a written constitution",
+          0,
+          97,
+          "Rights were written down, and nearly every state now has a written constitution."
+        ],
+        [
+          "Countries where slavery is banned by law",
+          0,
+          100,
+          "Slavery is now banned in law everywhere, though it persists in fact."
+        ],
+        [
+          "Americans eligible to vote",
+          6,
+          74,
+          "Citizens won the vote slowly. About 6% of Americans could vote in 1789, and about 74% can now."
+        ]
+      ],
+      "intermediate": null
+    },
+    {
+      "id": "history-42",
+      "sourceIndex": 42,
+      "origin": "tab03",
+      "label": "The Long 19th Century",
+      "start": 1848,
+      "end": 1917,
+      "strength": 1.7,
+      "stage": {
+        "g": "soc",
+        "n": "Industry, empire and the first total war",
+        "p": "The Long 19th Century",
+        "e": "roughly 1848 to 1917",
+        "s": "Industrial statism",
+        "r": "Alienation and self-determination",
+        "i": "Fin-de-siècle neuroses",
+        "w": "Steam, coal, factories and railways multiply output, and cities swell with people working for wages. Unions and socialist parties form to bargain with owners. European powers divide Africa and much of Asia between them, and the Berlin Conference of 1884 to 1885 sets the rules. Electric light, telephones, cars, cinema and radio reach households in rich countries while European empires still hold much of the world. The First World War begins in 1914 and draws in most of the great powers.",
+        "l": "Keeps the citizen and the market. Lifts production by orders of magnitude, creates a class that lives by wages, and ends in a total war that brings down four empires.",
+        "ya": 178,
+        "sb": "Factories, railways and empires run by increasingly powerful states, ending in the first total war.",
+        "rb": "Workers estranged from what they make and from one another, and the demand to decide one's own life, as a person, class or nation.",
+        "ib": "The anxious, repressed inner life that psychoanalysis set out to explain around the turn of the century (fin de siècle), shaken further by the front.",
+        "ur": "Factory owners, landowners and empires over wage workers, colonized peoples and indentured or enslaved labor.",
+        "ev": [
+          [
+            "1848",
+            "The Communist Manifesto; revolutions across Europe",
+            0
+          ],
+          [
+            "1859",
+            "Darwin publishes On the Origin of Species",
+            0
+          ],
+          [
+            "1865",
+            "The US Civil War ends and slavery is abolished",
+            1
+          ],
+          [
+            "1867",
+            "Marx publishes the first volume of Das Kapital",
+            0
+          ],
+          [
+            "1868",
+            "The Meiji Restoration begins Japan’s rapid industrialization",
+            0
+          ],
+          [
+            "1869",
+            "The Suez Canal opens; the US transcontinental railroad is completed",
+            1
+          ],
+          [
+            "1870 to 1871",
+            "The Franco-Prussian War; Germany is unified",
+            0
+          ],
+          [
+            "1876",
+            "Bell patents the telephone",
+            1
+          ],
+          [
+            "1884 to 1885",
+            "The Berlin Conference sets rules for dividing Africa",
+            0
+          ],
+          [
+            "1884 to 1914",
+            "The partition of Africa",
+            0,
+            "At the Berlin Conference of 1884 and 1885 European powers set rules for claiming African territory without African participation. By 1914 they controlled nearly the whole continent, apart from Ethiopia and Liberia. Borders drawn to suit colonial administrators and trade became the borders of modern states.",
+            "",
+            ""
+          ],
+          [
+            "1886",
+            "The Haymarket affair in Chicago, in the movement for the eight-hour day",
+            1
+          ],
+          [
+            "1888",
+            "Brazil abolishes slavery",
+            0
+          ],
+          [
+            "1896",
+            "The first modern Olympic Games, in Athens",
+            0
+          ],
+          [
+            "1898",
+            "The Spanish-American War",
+            1
+          ],
+          [
+            "1903",
+            "The Wright brothers fly; Ford Motor Company is founded",
+            1
+          ],
+          [
+            "1905",
+            "Einstein’s miracle year; revolution in Russia",
+            0
+          ],
+          [
+            "1911",
+            "Revolution ends imperial rule in China",
+            0
+          ],
+          [
+            "1912",
+            "The Titanic sinks",
+            0
+          ],
+          [
+            "1914",
+            "The assassination of Archduke Franz Ferdinand; World War I begins",
+            0
+          ],
+          [
+            "1914 to 1918",
+            "The First World War",
+            0,
+            "The assassination at Sarajevo set it off, but historians weigh deeper causes: rival alliance blocs, an arms and naval race, competition for colonies and markets, nationalism in the Balkans, and rigid mobilisation plans that turned a crisis into a war within weeks. Most scholars now call the causes overdetermined yet contingent, meaning different decisions could have averted it. The war ended with the Russian, German, Austro-Hungarian and Ottoman empires gone and the map of the Middle East redrawn.",
+            "https://explaininghistory.org/2025/02/26/causes-of-the-first-world-war-a-literature-review/",
+            "Explaining History, causes of the First World War: a literature review"
+          ],
+          [
+            "1916",
+            "The battles of Verdun and the Somme",
+            0
+          ]
+        ]
+      },
+      "environmental": "Coal, crowded cities and distant raw materials",
+      "progress": [
+        [
+          "Land ruled by European empires",
+          84,
+          0,
+          "By 1914 European empires held about 84% of the world’s land. Almost none remains under their rule."
+        ],
+        [
+          "Soldiers killed, share of those mobilized in World War I",
+          0,
+          15,
+          "Loyalty to the nation outweighed loyalty to class. About 9 of every 65 mobilized soldiers died."
+        ],
+        [
+          "World population killed by the 1918 influenza",
+          0,
+          2.8,
+          "Millions came home from the front to a pandemic that killed an estimated 50 million."
+        ]
+      ],
+      "intermediate": [
+        "1917 to 1929",
+        [
+          [
+            "February 1917",
+            "The February Revolution overthrows the Tsar",
+            0
+          ],
+          [
+            "April 1917",
+            "The United States enters the war",
+            1
+          ],
+          [
+            "November 1917",
+            "The Balfour Declaration, and the October Revolution brings the Bolsheviks to power",
+            0
+          ],
+          [
+            "March 1918",
+            "The Treaty of Brest-Litovsk takes Russia out of the war",
+            0
+          ],
+          [
+            "autumn 1918",
+            "The Central Powers collapse: Bulgaria, the Ottoman Empire, Austria-Hungary and Germany sign armistices",
+            0
+          ],
+          [
+            "November 1918",
+            "The Kaiser abdicates and revolution comes to Germany; the armistice ends the fighting",
+            0
+          ],
+          [
+            "1918 to 1920",
+            "The Spanish flu pandemic",
+            0
+          ],
+          [
+            "1918 to 1919",
+            "Revolutions and uprisings spread across Germany, Austria, Hungary and eastern Europe",
+            0
+          ],
+          [
+            "June 1919",
+            "The Treaty of Versailles is signed",
+            0
+          ],
+          [
+            "January 1920",
+            "The Treaty of Versailles takes effect and the League of Nations begins",
+            0
+          ],
+          [
+            "##",
+            "The end of the Great War and the revolutions",
+            "1917 to 1920"
+          ],
+          [
+            "1920",
+            "The League of Nations; US women win the vote",
+            1
+          ],
+          [
+            "1922",
+            "Mussolini takes power in Italy; the USSR is founded",
+            0
+          ],
+          [
+            "1923",
+            "Hyperinflation in Germany",
+            0
+          ],
+          [
+            "1927",
+            "Lindbergh flies the Atlantic alone; talking films begin",
+            1
+          ],
+          [
+            "1928",
+            "Fleming discovers penicillin",
+            0
+          ],
+          [
+            "##",
+            "The Roaring Twenties",
+            "1920 to 1929"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "owner-1918",
+      "sourceIndex": -1,
+      "origin": "owner",
+      "label": "Roaring 20s",
+      "start": 1918,
+      "end": 1928,
+      "strength": 1.7,
+      "stage": {
+        "n": "Roaring 20s",
+        "p": "Roaring 20s",
+        "e": "1918 to 1928",
+        "w": "",
+        "l": "",
+        "s": "",
+        "r": "",
+        "i": ""
+      },
+      "progress": null,
+      "intermediate": null
+    },
+    {
+      "id": "history-43",
+      "sourceIndex": 43,
+      "origin": "tab03",
+      "label": "Depression and World War II",
+      "start": 1929,
+      "end": 1945,
+      "strength": 1.7,
+      "stage": {
+        "g": "soc",
+        "n": "Depression and total war",
+        "p": "Depression and World War II",
+        "e": "roughly 1929 to 1945",
+        "s": "Liberalism",
+        "r": "Dehumanization",
+        "i": "Meaning (Frankl)",
+        "w": "The 1929 crash ends the boom of the 1920s. The Great Depression idles about a quarter of American workers at its 1933 peak and pushes governments toward relief and public works. Fascism takes power in Italy and Germany, and Stalin’s terror runs in the USSR. The Second World War kills an estimated 70 to 85 million people, among them about six million Jews murdered in the Holocaust. It ends in 1945 with the atomic bombs and the United Nations.",
+        "l": "Keeps industry and the nation-state. Lifts them into total war and, in reaction, into human rights, international law and the welfare state.",
+        "ya": 107,
+        "sb": "The contradictions, collapse and anarchy of liberalism in the face of the Great Depression, late colonization, World War II, and the early United Nations and Cold War.",
+        "rb": "Being treated as less than human: named an enemy, a number or a surplus.",
+        "ib": "Finding meaning under mass pressure, in the sense of Viktor Frankl, who held that a person can find a reason to live even in the worst conditions.",
+        "ur": "Creditors, industrialists and states over the unemployed, workers and those named as enemies.",
+        "ev": [
+          [
+            "1929 to 1939",
+            "The Great Depression",
+            0,
+            "After the 1929 stock market crash, banks failed in waves and unemployment in the United States reached roughly a quarter of the workforce by 1933. Governments in different countries answered with new welfare states or with authoritarian rule, and the same crisis produced both. The New Deal set up much of the United States' regulation of banks and labour.",
+            "",
+            ""
+          ],
+          [
+            "1929",
+            "The Wall Street crash",
+            0
+          ],
+          [
+            "1930",
+            "The US Smoot-Hawley tariff raises trade barriers",
+            0
+          ],
+          [
+            "1933",
+            "Roosevelt takes office and the New Deal begins",
+            1
+          ],
+          [
+            "1933",
+            "Hitler becomes German chancellor",
+            0
+          ],
+          [
+            "1935",
+            "The US Social Security Act and Wagner Act",
+            1
+          ],
+          [
+            "1936",
+            "The Spanish Civil War begins",
+            0
+          ],
+          [
+            "1937",
+            "Japan invades China on a large scale",
+            0
+          ],
+          [
+            "1938",
+            "Kristallnacht, a night of attacks on Jews across Germany and Austria",
+            0
+          ],
+          [
+            "1939",
+            "Germany invades Poland; World War II begins",
+            0
+          ],
+          [
+            "1939 to 1945",
+            "The Second World War",
+            0,
+            "Estimates of the dead run between 70 and 85 million, including about six million Jews murdered in the Holocaust. It showed that industrial states could organise killing as an administrative process. It also ended with the United States holding roughly half of the world's industrial output and writing much of the postwar economic order.",
+            "",
+            ""
+          ],
+          [
+            "1940",
+            "The fall of France; the Battle of Britain",
+            0
+          ],
+          [
+            "1941",
+            "Germany invades the USSR; Pearl Harbor",
+            1
+          ],
+          [
+            "1942",
+            "The Wannsee Conference organizes the Holocaust",
+            0
+          ],
+          [
+            "February 1943",
+            "The German army surrenders at Stalingrad",
+            0
+          ],
+          [
+            "1944",
+            "D-Day; the Bretton Woods conference",
+            0
+          ],
+          [
+            "1945",
+            "Nuclear weapons",
+            0,
+            "The first test came in July 1945 and the bombs fell on Hiroshima and Nagasaki in August. For the first time a few people could end civilisation, and every later decision about security has been made under that fact. The entries that follow pick up the story in the United States.",
+            "",
+            ""
+          ],
+          [
+            "1945",
+            "Japan surrenders after the atomic bombs; the United Nations is founded",
+            0
+          ]
+        ]
+      },
+      "environmental": "The Dust Bowl and idle factories",
+      "progress": [
+        [
+          "US unemployment rate",
+          25,
+          1.2,
+          "Unemployment peaked near 25% in 1933 and was near 1% by 1944 as war production grew."
+        ],
+        [
+          "Europe’s Jews murdered in the Holocaust",
+          0,
+          63,
+          "Propaganda, internment and genocide marked people as enemies. About 6 million of about 9.5 million Jews in Europe were killed."
+        ],
+        "Some resisted, sheltered others or refused orders. Most did not."
+      ],
+      "intermediate": [
+        "September 1945 to 1947",
+        [
+          [
+            "November 1945 to October 1946",
+            "The Nuremberg trials of Nazi leaders",
+            0
+          ],
+          [
+            "March 1946",
+            "Churchill’s “iron curtain” speech at Fulton, Missouri",
+            1
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "history-44",
+      "sourceIndex": 44,
+      "origin": "tab03",
+      "label": "Postwar era",
+      "start": 1947,
+      "end": 1994,
+      "strength": 2,
+      "stage": {
+        "g": "soc",
+        "n": "Cold War, decolonization and the welfare state",
+        "p": "Postwar era",
+        "e": "roughly 1947 to 1994",
+        "s": "Rebuilding and decolonizing",
+        "r": "Bargaining across blocs",
+        "i": "Security",
+        "w": "Two nuclear-armed blocs compete for influence and fight proxy wars in Korea, Vietnam, Afghanistan and elsewhere. Most of Africa and Asia win independence, and welfare states in Europe and North America add pensions, schooling and health care. The Green Revolution raises crop yields in much of Asia and Latin America. Between 1978 and 1981 Deng in China, Thatcher, Volcker and Reagan turn policy toward markets, a shift later called neoliberalization. The Soviet Union dissolves in 1991.",
+        "l": "Keeps industry and rights. Lifts them into a wider security for many people and the first ways to end an empire without war. The market turn at its end sets up the next stage.",
+        "ya": 81,
+        "sb": "Rebuilding after the war, and the end of empire.",
+        "rb": "Bargaining across classes and Cold War blocs.",
+        "ib": "Seeking security in a world of bombs, careers and the welfare state.",
+        "ur": "Capital and the great powers over labor and the colonized, softened in places by welfare states and unions.",
+        "ev": [
+          [
+            "1947",
+            "Operation Paperclip",
+            1,
+            "Beginning in 1945 and continuing through 1947 and after, the Joint Intelligence Objectives Agency brought German and Austrian scientists and engineers to work for the U.S. government. National Geographic reports that about 1,500 were brought over, that most had belonged to the Nazi Party or affiliated organizations, and that vetting was minimal.",
+            "https://www.nationalgeographic.com/history/article/operation-paperclip",
+            "National Geographic"
+          ],
+          [
+            "1947",
+            "GI Bill home loans expand",
+            1,
+            "The Servicemen's Readjustment Act of 1944 provided federally backed home loans to veterans. By 1955 more than 4.3 million loans worth about $33 billion had been issued, and veterans bought about 20 percent of the new homes built after the war, according to the National Archives.",
+            "https://www.archives.gov/milestone-documents/servicemens-readjustment-act",
+            "National Archives"
+          ],
+          [
+            "1947",
+            "Levittown and postwar suburban development",
+            1,
+            "Levitt and Sons began building Levittown, New York, in 1947, with about 17,000 houses completed by 1951. The original deed restrictions excluded African Americans; the Supreme Court held judicial enforcement of racial covenants unconstitutional in Shelley v. Kraemer (1948).",
+            "https://www.encyclopedia.com/places/united-states-and-canada/us-political-geography/levittown",
+            "Encyclopedia.com"
+          ],
+          [
+            "1947",
+            "Atomic Energy Commission takes over the nuclear program",
+            1,
+            "Under the Atomic Energy Act of 1946, the civilian Atomic Energy Commission assumed control of the U.S. nuclear weapons program from the Army's Manhattan Engineer District on January 1, 1947.",
+            "https://www.govinfo.gov/content/pkg/STATUTE-60/pdf/STATUTE-60-Pg755.pdf",
+            "60 Stat. 755 (GovInfo)"
+          ],
+          [
+            "1947",
+            "The Truman Doctrine and the Marshall Plan; India and Pakistan become independent",
+            0
+          ],
+          [
+            "1947 Mar 12",
+            "Truman Doctrine",
+            1,
+            "In an address to Congress on March 12, 1947, President Truman requested $400 million in aid for Greece and Turkey and said the United States would support peoples resisting subjugation by armed minorities or outside pressure. The address became the basis for the containment policy of the Cold War.",
+            "https://history.state.gov/milestones/1945-1952/truman-doctrine",
+            "U.S. Office of the Historian"
+          ],
+          [
+            "1947 Jun 5",
+            "Marshall Plan announced",
+            1,
+            "Secretary of State George Marshall proposed U.S. aid for European reconstruction in a speech at Harvard on June 5, 1947. Congress passed the Economic Cooperation Act in March 1948, and the program provided more than $12 billion in aid, applied to Western Europe.",
+            "https://history.state.gov/milestones/1945-1952/marshall-plan",
+            "U.S. Office of the Historian"
+          ],
+          [
+            "1947 Jun 23",
+            "Taft-Hartley Act enacted over a veto",
+            1,
+            "Congress overrode President Truman's veto on June 23, 1947. The Act amended the 1935 Wagner Act: it prohibited secondary boycotts, defined unfair labor practices by unions, excluded supervisors from bargaining units, and, through Section 14(b), allowed states to bar union-security agreements, the basis of state right-to-work laws.",
+            "https://www.nlrb.gov/about-nlrb/who-we-are/our-history/1947-taft-hartley-substantive-provisions",
+            "National Labor Relations Board"
+          ],
+          [
+            "1947 Jul 26",
+            "National Security Act",
+            1,
+            "Signed July 26, 1947. The Act created the National Security Council, the Central Intelligence Agency, the Department of the Air Force and the Joint Chiefs of Staff, and placed the War and Navy departments under a National Military Establishment, renamed the Department of Defense in 1949.",
+            "https://www.govinfo.gov/content/pkg/STATUTE-61/pdf/STATUTE-61-Pg495.pdf",
+            "61 Stat. 495 (GovInfo)"
+          ],
+          [
+            "1947 Oct 30",
+            "General Agreement on Tariffs and Trade signed",
+            1,
+            "Twenty-three countries signed the GATT in Geneva on October 30, 1947, and applied it provisionally from January 1, 1948. It remained the main multilateral framework for trade rules until the World Trade Organization replaced it in 1995.",
+            "https://www.wto.org/english/thewto_e/whatis_e/tif_e/fact4_e.htm",
+            "World Trade Organization"
+          ],
+          [
+            "1947 Dec 23",
+            "Transistor demonstrated at Bell Labs",
+            1,
+            "John Bardeen and Walter Brattain, working with William Shockley at Bell Telephone Laboratories, demonstrated the first transistor in December 1947. The three shared the 1956 Nobel Prize in Physics. The integrated circuit, the basis of the microchip, followed in 1958 and 1959.",
+            "https://www.nobelprize.org/prizes/physics/1956/summary/",
+            "Nobel Prize"
+          ],
+          [
+            "1948",
+            "The Universal Declaration of Human Rights; the Berlin blockade",
+            0
+          ],
+          [
+            "1949",
+            "NATO is formed; the People’s Republic of China is proclaimed; the USSR tests an atomic bomb",
+            0
+          ],
+          [
+            "June 1950",
+            "North Korea invades South Korea",
+            0
+          ],
+          [
+            "1953",
+            "Stalin dies; the Korean armistice is signed",
+            0
+          ],
+          [
+            "1955",
+            "The Bandung Conference of newly independent states",
+            0
+          ],
+          [
+            "1956",
+            "The Hungarian uprising is crushed; the Suez crisis",
+            0
+          ],
+          [
+            "1957",
+            "Sputnik is launched",
+            0
+          ],
+          [
+            "1959",
+            "The Cuban Revolution",
+            0
+          ],
+          [
+            "1960",
+            "Seventeen African states become independent",
+            0
+          ],
+          [
+            "1961",
+            "The Berlin Wall is built",
+            0
+          ],
+          [
+            "1962",
+            "The Cuban Missile Crisis",
+            1
+          ],
+          [
+            "1963",
+            "The March on Washington",
+            1
+          ],
+          [
+            "1964",
+            "The US Civil Rights Act",
+            1
+          ],
+          [
+            "1965",
+            "Medicare and the US Voting Rights Act",
+            1
+          ],
+          [
+            "1966 to 1976",
+            "The Cultural Revolution in China",
+            0
+          ],
+          [
+            "1968",
+            "Prague Spring is crushed; protests spread across the world",
+            0
+          ],
+          [
+            "1969",
+            "The Moon landing; the first ARPANET message",
+            1
+          ],
+          [
+            "1971",
+            "The US ends the dollar’s link to gold",
+            1
+          ],
+          [
+            "1972 Jun",
+            "The Watergate break-in",
+            1
+          ],
+          [
+            "1973",
+            "The oil embargo",
+            0
+          ],
+          [
+            "1974 Aug",
+            "Richard Nixon resigns the presidency",
+            1
+          ],
+          [
+            "1975",
+            "Saigon falls",
+            0
+          ],
+          [
+            "1978 to 1981",
+            "Deng’s reforms, Thatcher, the Volcker rate shock and Reagan: the market turn",
+            1
+          ],
+          [
+            "1979",
+            "The Iranian Revolution; the Soviet Union invades Afghanistan",
+            0
+          ],
+          [
+            "1980 Nov",
+            "Ronald Reagan is elected president",
+            1
+          ],
+          [
+            "1981",
+            "PATCO strike broken",
+            1,
+            "Reagan fired 11,345 striking air traffic controllers and banned them from federal service for life. Labor historians treat it as the signal that the federal government would side with employers against strikes, and private-sector union density began its long fall from roughly 20% to under 6% today.",
+            "https://www.bls.gov/opub/mlr/1984/06/art3full.pdf",
+            "U.S. Bureau of Labor Statistics"
+          ],
+          [
+            "1981 Aug",
+            "MTV launches",
+            1
+          ],
+          [
+            "1982",
+            "Reagan administration blocks the Sacklers' predecessors' critics on drug marketing rules",
+            1,
+            "FDA advertising rules were loosened over the decade, laying groundwork for direct-to-consumer pharmaceutical promotion that would later be central to the opioid epidemic.",
+            "https://www.fda.gov/about-fda/fda-history",
+            "FDA history"
+          ],
+          [
+            "1985",
+            "Exxon's own scientists warned internally about climate change",
+            1,
+            "Internal Exxon documents from 1977 to 1986 show company scientists accurately projecting global warming from fossil fuel combustion. The company spent the following decades funding doubt about the science it had confirmed in-house.",
+            "https://www.science.org/doi/10.1126/science.abk0063",
+            "Harvard / Science"
+          ],
+          [
+            "1986",
+            "The Chernobyl disaster",
+            0
+          ],
+          [
+            "1986",
+            "Iran-Contra",
+            1,
+            "Senior officials secretly sold arms to Iran and diverted proceeds to Nicaraguan Contras in defiance of a congressional funding ban. Fourteen people were charged; several were pardoned before trial or after conviction.",
+            "https://nsarchive.gwu.edu/briefing-book/iran-contra/2021-11-25/iran-contra-affair-35-years-later",
+            "National Security Archive"
+          ],
+          [
+            "1987",
+            "Fairness Doctrine repealed",
+            1,
+            "The FCC eliminated the requirement that broadcasters present contrasting views on controversial issues. Partisan talk radio and, later, single-viewpoint cable news expanded rapidly in the space it left.",
+            "https://www.fcc.gov/general/fairness-doctrine",
+            "FCC"
+          ],
+          [
+            "1989",
+            "Exxon Valdez",
+            1,
+            "Roughly 11 million gallons of crude oil spilled into Prince William Sound. A $5 billion punitive damages award was reduced on appeal to about $507 million, roughly a tenth of the original, two decades after the spill.",
+            "https://response.restoration.noaa.gov/oil-and-chemical-spills/significant-incidents/exxon-valdez-oil-spill",
+            "NOAA"
+          ],
+          [
+            "1989",
+            "The Berlin Wall falls; Tim Berners-Lee proposes the web; Tiananmen protests are crushed",
+            0
+          ],
+          [
+            "1991",
+            "The USSR dissolves",
+            0
+          ],
+          [
+            "1992",
+            "The Maastricht Treaty founds the European Union",
+            0
+          ],
+          [
+            "1994",
+            "Tobacco executives testify nicotine isn't addictive",
+            1,
+            "Seven tobacco company CEOs told Congress under oath that they did not believe nicotine was addictive. Internal documents later showed the industry had known otherwise for decades.",
+            "https://www.industrydocuments.ucsf.edu/tobacco/",
+            "U.S. House archives"
+          ],
+          [
+            "1994 Nov",
+            "Republicans win the House for the first time in 40 years",
+            1
+          ]
+        ]
+      },
+      "environmental": "Nuclear arms, oil and the rise of environmental law",
+      "progress": [
+        {
+          "a": "Communist-party states",
+          "b": "Market economies",
+          "v": 81,
+          "m": 67,
+          "at": "today, with the 1980s peak ticked",
+          "o": "Market economies took most of the bar. Communist-party rule reached about a third of humanity at its peak and about a fifth today (China, Vietnam, Laos, Cuba, North Korea). Several of those states now run mixed or market economies.",
+          "s": "The peak share is a commonly cited estimate, source check pending. Today’s share is TPF’s own sum of national populations, about 1.55 billion of about 8.2 billion people. The list of states: Wikipedia, Communist state."
+        },
+        {
+          "a": "Under colonial rule",
+          "b": "Self-governing",
+          "v": 99.98,
+          "m": 67,
+          "at": "today, with 1945 ticked",
+          "o": "Empire ended without a world war. In 1945 nearly a third of humanity lived in territories dependent on colonial powers. Fewer than 2 million people live in the 17 that remain.",
+          "s": "United Nations, Decolonization, un.org/en/global-issues/decolonization."
+        },
+        [
+          "People living on under $2.15 a day",
+          38,
+          9,
+          "Pensions, schooling and health care spread, and extreme poverty fell from about 38% of humanity in 1990 to about 9%."
+        ]
+      ],
+      "intermediate": [
+        "late 1994 to September 2001",
+        [
+          [
+            "1995",
+            "The World Trade Organization is founded",
+            0
+          ],
+          [
+            "1996",
+            "Telecommunications Act consolidates media ownership",
+            1,
+            "Ownership caps were lifted, and the number of companies controlling most US media collapsed from roughly 50 in 1983 to a handful within two decades.",
+            "https://www.fcc.gov/general/telecommunications-act-1996",
+            "FCC"
+          ],
+          [
+            "1996",
+            "Welfare reform ends AFDC",
+            1,
+            "Aid to Families with Dependent Children was replaced with a time-limited block grant. Deep child poverty rose, and the share of poor families receiving cash assistance fell from 68% to about 21% within two decades.",
+            "https://www.cbpp.org/research/family-income-support/tanf-at-27",
+            "Center on Budget and Policy Priorities"
+          ],
+          [
+            "1997",
+            "The Asian financial crisis",
+            0
+          ],
+          [
+            "1998",
+            "Tobacco Master Settlement Agreement",
+            1,
+            "Major manufacturers agreed to pay states an estimated $206 billion over 25 years, resolving claims over healthcare costs and decades of misleading public statements about tobacco's harms.",
+            "https://www.naag.org/our-work/naag-center-for-tobacco-and-public-health/the-master-settlement-agreement/",
+            "National Association of Attorneys General"
+          ],
+          [
+            "1999",
+            "Glass-Steagall repealed",
+            1,
+            "The Gramm-Leach-Bliley Act removed the Depression-era separation between commercial and investment banking, permitting the consolidation that produced institutions later deemed too big to fail.",
+            "https://www.congress.gov/bill/106th-congress/senate-bill/900",
+            "Congress.gov"
+          ],
+          [
+            "1999",
+            "The euro is launched",
+            0
+          ],
+          [
+            "2000",
+            "Koch Industries pays a then-record environmental penalty",
+            1,
+            "A $30 million civil penalty settled federal and state claims over more than 300 oil spills across six states.",
+            "https://www.epa.gov/enforcement/koch-industries-inc-clean-water-act-settlement",
+            "EPA"
+          ],
+          [
+            "2000",
+            "The dot-com bubble peaks",
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "owner-1995",
+      "sourceIndex": -1,
+      "origin": "owner",
+      "label": "Era of optimism",
+      "start": 1995,
+      "end": 2000,
+      "strength": 2,
+      "stage": {
+        "n": "Era of optimism",
+        "p": "Era of optimism",
+        "e": "1995 to 2000",
+        "w": "",
+        "l": "",
+        "s": "",
+        "r": "",
+        "i": ""
+      },
+      "progress": null,
+      "intermediate": null
+    },
+    {
+      "id": "history-45",
+      "sourceIndex": 45,
+      "origin": "tab03",
+      "label": "Digital globalization and now",
+      "start": 2001,
+      "end": 2026,
+      "strength": 2,
+      "stage": {
+        "g": "soc",
+        "n": "Digital globalization and now",
+        "e": "roughly 2001 to now",
+        "s": "Capital",
+        "r": "Conditioning",
+        "i": "Ego",
+        "now": 1,
+        "mod": 1,
+        "w": "The attacks of 11 September 2001 open the US wars in Afghanistan and Iraq and a long expansion of state surveillance. China joins the World Trade Organization in December 2001, trade barriers keep falling, and smartphones and social media put most of humanity online. The 2008 financial crisis strains the order that grew up around these changes. Attention, data and belonging are bought and ranked. Industrial production, fossil energy, global finance and networked media have multiplied output and linked nearly everyone, and most people live longer and know more than any generation before them. The gains have concentrated: a tenth of humanity holds three quarters of its wealth.",
+        "l": "Keeps the market, the citizen and the network. Lifts communication to instant and global and turns attention into a product. What this stage lifts into is the open question.",
+        "ya": 25,
+        "sb": "Who holds the wealth and the power that comes with it.",
+        "rb": "How far our relationships are bound by what each side needs from the other, from food and safety up to approval and meaning, and how far they can stand free of it.",
+        "ib": "The self taken for its body, belongings, names and concepts.",
+        "ur": "Owners of assets, platforms and debt over those who work, rent and borrow.",
+        "ev": [
+          [
+            "2001",
+            "The attacks of 11 September; China joins the WTO",
+            1
+          ],
+          [
+            "2001",
+            "Enron collapse",
+            1,
+            "Accounting fraud concealed billions in debt; the company's failure wiped out employee retirement savings and destroyed accounting firm Arthur Andersen. Executives were convicted of fraud and conspiracy.",
+            "https://www.sec.gov/litigation/litreleases/lr-19926",
+            "SEC"
+          ],
+          [
+            "2001",
+            "PATRIOT Act",
+            1,
+            "Passed six weeks after 9/11, it dramatically expanded surveillance authority including National Security Letters issued without judicial review. Later inspector general reviews found repeated FBI misuse.",
+            "https://oig.justice.gov/reports/FBI/a0728/final.pdf",
+            "DOJ Inspector General"
+          ],
+          [
+            "2003",
+            "Iraq invasion on false WMD claims",
+            1,
+            "The Senate Intelligence Committee later concluded that key prewar public statements about Iraqi weapons of mass destruction were not supported by the underlying intelligence.",
+            "https://www.intelligence.senate.gov/publications/report-whether-public-statements-regarding-iraq-us-government-officials-were-substantiated",
+            "U.S. Senate Intelligence Committee"
+          ],
+          [
+            "2004",
+            "Facebook is founded",
+            1
+          ],
+          [
+            "2004",
+            "Abu Ghraib",
+            1,
+            "Photographs documented systematic abuse and torture of detainees by US personnel. Eleven soldiers were convicted; no senior official was criminally charged.",
+            "https://irp.fas.org/agency/dod/taguba.pdf",
+            "U.S. Army (Taguba Report)"
+          ],
+          [
+            "2005",
+            "Hurricane Katrina response",
+            1,
+            "Federal response failures contributed to more than 1,800 deaths, concentrated among poor and Black residents. A bipartisan House report titled its findings 'A Failure of Initiative.'",
+            "https://www.congress.gov/109/crpt/hrpt377/CRPT-109hrpt377.pdf",
+            "U.S. House select committee"
+          ],
+          [
+            "2007",
+            "The iPhone is released",
+            1
+          ],
+          [
+            "2007",
+            "Purdue Pharma pleads guilty to misbranding OxyContin",
+            1,
+            "The Purdue Frederick Company and three executives pleaded guilty to misbranding OxyContin with intent to defraud, paying $600 million. Marketing continued; the overdose epidemic accelerated.",
+            "https://www.justice.gov/archive/usao/vaw/press_releases/purdue_frederick_10may2007.html",
+            "DOJ"
+          ],
+          [
+            "2008",
+            "Financial crisis and bailout",
+            1,
+            "Roughly 10 million American families lost homes to foreclosure. Not one senior executive of a major bank went to prison; institutions paid fines and the industry consolidated further.",
+            "https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf",
+            "Financial Crisis Inquiry Commission"
+          ],
+          [
+            "2010 to 2011",
+            "The Arab Spring",
+            0
+          ],
+          [
+            "2010",
+            "Citizens United",
+            1,
+            "The Supreme Court held that independent political spending by corporations and unions could not be limited, opening the era of unlimited super PAC and dark money spending.",
+            "https://www.supremecourt.gov/opinions/09pdf/08-205.pdf",
+            "U.S. Supreme Court"
+          ],
+          [
+            "2010",
+            "Deepwater Horizon",
+            1,
+            "Eleven workers died and roughly 4 million barrels of oil entered the Gulf. BP pleaded guilty to felony manslaughter counts and paid the largest corporate criminal penalty in US history.",
+            "https://www.justice.gov/opa/pr/bp-exploration-and-production-inc-pleads-guilty-felony-manslaughter-environmental-crimes",
+            "DOJ"
+          ],
+          [
+            "March 2010",
+            "The Affordable Care Act is signed",
+            1
+          ],
+          [
+            "2011",
+            "News of the World phone hacking",
+            1,
+            "Murdoch shut the 168-year-old paper amid revelations its journalists had hacked phones including that of a murdered schoolgirl. The Leveson Inquiry condemned governance failures across News International.",
+            "https://www.gov.uk/government/publications/leveson-inquiry-report-into-the-culture-practices-and-ethics-of-the-press",
+            "BBC / UK Government"
+          ],
+          [
+            "September 2011",
+            "Occupy Wall Street begins in New York",
+            1
+          ],
+          [
+            "2013",
+            "Snowden disclosures",
+            1,
+            "Documents revealed bulk collection of American phone records. A federal appeals court later ruled the program had exceeded what Congress authorized under the PATRIOT Act.",
+            "https://www.courtlistener.com/opinion/2803183/aclu-v-clapper/",
+            "Second Circuit"
+          ],
+          [
+            "2013",
+            "Shelby County v. Holder",
+            1,
+            "The Supreme Court struck down the coverage formula for Voting Rights Act preclearance. States previously covered moved within days to enact new voting restrictions.",
+            "https://www.supremecourt.gov/opinions/12pdf/12-96_6k47.pdf",
+            "U.S. Supreme Court"
+          ],
+          [
+            "2014",
+            "Flint water crisis",
+            1,
+            "A cost-saving switch in water source exposed a majority-Black city to lead. State officials faced criminal charges; a $626 million settlement followed years later.",
+            "https://www.michigan.gov/mdcr/-/media/Project/Websites/mdcr/mcrc/reports/2017/flint-crisis-report-edited.pdf",
+            "Michigan Civil Rights Commission"
+          ],
+          [
+            "2015",
+            "The Paris climate agreement",
+            0
+          ],
+          [
+            "2015",
+            "Volkswagen emissions defeat devices",
+            1,
+            "VW admitted installing software to cheat emissions tests on roughly 11 million vehicles worldwide, paying over $20 billion in US penalties and settlements.",
+            "https://www.epa.gov/vw",
+            "EPA"
+          ],
+          [
+            "June 2015",
+            "Obergefell v. Hodges: the Supreme Court rules for same-sex marriage nationwide",
+            1
+          ],
+          [
+            "2016",
+            "The Brexit referendum and the election of Donald Trump",
+            1
+          ],
+          [
+            "2016",
+            "Dakota Access Pipeline",
+            1,
+            "Militarized policing of water protectors at Standing Rock included water cannons in freezing temperatures. The pipeline was later found to have been approved without an adequate environmental review.",
+            "https://www.courtlistener.com/docket/4525498/standing-rock-sioux-tribe-v-us-army-corps-of-engineers/",
+            "D.D.C. opinion"
+          ],
+          [
+            "2016",
+            "Cambridge Analytica harvesting begins to surface",
+            1,
+            "Data on up to 87 million Facebook users was obtained without meaningful consent and used for political targeting. Facebook later paid a $5 billion FTC penalty over its privacy practices.",
+            "https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook",
+            "FTC"
+          ],
+          [
+            "2017",
+            "Family separation piloted",
+            1,
+            "A DHS Inspector General review later found the government separated thousands of children from parents without any system to track or reunify them. Some separations were never undone.",
+            "https://www.oig.dhs.gov/sites/default/files/assets/2019-11/OIG-20-06-Nov19.pdf",
+            "DHS Inspector General"
+          ],
+          [
+            "2017",
+            "Tax Cuts and Jobs Act",
+            1,
+            "The corporate rate was cut from 35% to 21% permanently while individual provisions were set to expire. CBO scored it as adding roughly $1.9 trillion to deficits over a decade.",
+            "https://www.cbo.gov/publication/53787",
+            "Congressional Budget Office"
+          ],
+          [
+            "October 2017",
+            "The #MeToo movement spreads worldwide",
+            1
+          ],
+          [
+            "2018",
+            "Khashoggi killed",
+            1,
+            "A declassified US intelligence assessment concluded the Saudi Crown Prince approved the operation that killed the journalist in Istanbul. Arms sales continued.",
+            "https://www.dni.gov/files/ODNI/documents/assessments/Assessment-Saudi-Gov-Role-in-JK-Death-20210226v2.pdf",
+            "U.S. Director of National Intelligence"
+          ],
+          [
+            "March 2018",
+            "Reports of Cambridge Analytica’s use of Facebook data",
+            1
+          ],
+          [
+            "2019",
+            "Epstein dies in federal custody",
+            1,
+            "A DOJ Inspector General report found systemic negligence and misconduct at the facility. Two guards admitted falsifying records. The case's unreleased files remained a live political controversy for years.",
+            "https://oig.justice.gov/reports/investigation-federal-bureau-prisons-custody-death-jeffrey-epstein",
+            "DOJ Inspector General"
+          ],
+          [
+            "2020",
+            "Purdue Pharma pleads guilty again",
+            1,
+            "Purdue pleaded guilty to three federal felonies over OxyContin marketing and kickbacks, with $8.3 billion in penalties. The Sacklers personally paid $225 million without admitting wrongdoing.",
+            "https://www.justice.gov/opa/pr/purdue-pharma-pleads-guilty-felony-charges-opioid-fraud-and-kickback-conspiracies",
+            "DOJ"
+          ],
+          [
+            "2020",
+            "COVID: essential workers, unequal deaths",
+            1,
+            "Age-adjusted COVID mortality was substantially higher among Black, Hispanic and Native American populations. Meatpacking and warehouse workers were among the most exposed.",
+            "https://www.cdc.gov/nchs/nvss/vsrr/covid19/health_disparities.htm",
+            "CDC"
+          ],
+          [
+            "March 2020",
+            "The World Health Organization calls COVID-19 a pandemic; the World Bank later calls it the deepest global recession since 1945",
+            0
+          ],
+          [
+            "May 2020",
+            "George Floyd is killed by police in Minneapolis; protests spread across the US and abroad",
+            1
+          ],
+          [
+            "January 2021",
+            "The attack on the US Capitol",
+            1
+          ],
+          [
+            "2021",
+            "January 6",
+            1,
+            "A mob attacked the Capitol to stop certification of an election. Roughly 140 officers were injured; over 1,400 people were later charged, and nearly all were pardoned or had charges dropped in 2025.",
+            "https://www.justice.gov/usao-dc/capitol-breach-cases",
+            "DOJ"
+          ],
+          [
+            "2021",
+            "Barre Seid transfers $1.6 billion to Leonard Leo's network",
+            1,
+            "The transfer of electronics manufacturer Tripp Lite to Marble Freedom Trust was reported as the largest known single donation to a politically focused nonprofit in US history, structured to avoid an estimated $400 million in capital gains tax.",
+            "https://www.nytimes.com/2022/08/22/us/politics/republican-dark-money-leonard-leo.html",
+            "The New York Times"
+          ],
+          [
+            "2022",
+            "Dobbs overturns Roe",
+            1,
+            "Abortion became illegal or severely restricted across roughly a third of states. Maternal care deserts expanded as obstetric units closed in affected states.",
+            "https://www.supremecourt.gov/opinions/21pdf/19-1392_6j37.pdf",
+            "U.S. Supreme Court"
+          ],
+          [
+            "2022",
+            "Glencore pleads guilty to bribery and market manipulation",
+            1,
+            "The commodities trader admitted paying bribes across seven countries and manipulating fuel oil benchmarks, paying over $1.1 billion in the US and £281 million in the UK.",
+            "https://www.justice.gov/opa/pr/glencore-entered-guilty-pleas-foreign-bribery-and-market-manipulation-schemes",
+            "DOJ"
+          ],
+          [
+            "February 2022",
+            "Russia invades Ukraine",
+            0
+          ],
+          [
+            "August 2022",
+            "The US Inflation Reduction Act becomes the largest US climate investment to date",
+            1
+          ],
+          [
+            "November 2022",
+            "ChatGPT is released",
+            1
+          ],
+          [
+            "2023",
+            "Fox settles Dominion for $787.5 million",
+            1,
+            "Court filings showed hosts and executives privately disbelieved the election-fraud claims they broadcast. It was among the largest defamation settlements in US media history.",
+            "https://apnews.com/article/fox-news-dominion-lawsuit-settlement-election-misinformation-5da566085a815a452fb381395ee13c19",
+            "Associated Press"
+          ],
+          [
+            "2023",
+            "Binance pleads guilty to money laundering",
+            1,
+            "The largest crypto exchange and its founder pleaded guilty to federal charges, agreeing to pay $4.3 billion. The founder stepped down and served prison time.",
+            "https://www.justice.gov/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution",
+            "DOJ"
+          ],
+          [
+            "2023",
+            "Cigna's 1.2-second claim denials",
+            1,
+            "A ProPublica investigation found company doctors rejected over 300,000 claims in two months, averaging 1.2 seconds per decision, under a system that let them deny payment without opening patient files.",
+            "https://www.propublica.org/article/cigna-pxdx-medical-health-insurance-rejection-claims",
+            "ProPublica"
+          ],
+          [
+            "October 2023",
+            "Hamas attacks Israel; the war in Gaza follows",
+            0
+          ],
+          [
+            "2024",
+            "The warmest year on record, the first above 1.5 °C over pre-industrial levels",
+            0
+          ],
+          [
+            "2024",
+            "Boeing agrees to plead guilty over 737 MAX",
+            1,
+            "After 346 deaths in two crashes, Boeing agreed to plead guilty to criminal fraud conspiracy when the DOJ found it had breached its 2021 deferred prosecution agreement.",
+            "https://www.justice.gov/opa/pr/boeing-agrees-plead-guilty-criminal-fraud-conspiracy",
+            "DOJ"
+          ],
+          [
+            "2024",
+            "Carriers fined for selling location data",
+            1,
+            "The FCC fined the four major wireless carriers nearly $200 million for selling customers' real-time location data to aggregators who resold it onward without consent.",
+            "https://www.fcc.gov/document/fcc-fines-largest-wireless-carriers-sharing-location-data",
+            "FCC"
+          ],
+          [
+            "2025",
+            "Alien Enemies Act invoked",
+            1,
+            "The 1798 wartime statute was used to deport Venezuelan nationals to a foreign mega-prison, its first use outside a declared war. An appeals court held no invasion justified it.",
+            "https://www.courtlistener.com/docket/69773581/wmm-v-trump/",
+            "Fifth Circuit"
+          ],
+          [
+            "2025",
+            "Moody's strips the US of its top credit rating",
+            1,
+            "The last of the three major agencies downgraded US sovereign debt, ending a top rating held since 1917.",
+            "https://www.reuters.com/markets/us/moodys-downgrades-us-credit-rating-2025-05-16/",
+            "Reuters"
+          ],
+          [
+            "2025",
+            "Measles returns at 30-year highs",
+            1,
+            "Confirmed cases reached their highest level in over three decades, including the first US measles deaths in ten years, as kindergarten MMR coverage fell below the herd immunity threshold.",
+            "https://www.cdc.gov/measles/data-research/index.html",
+            "CDC"
+          ],
+          [
+            "2025 Jan 20",
+            "Mass pardons of January 6 defendants",
+            1,
+            "Roughly 1,500 defendants were pardoned or had sentences commuted on the first day, including people convicted of assaulting police officers.",
+            "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025",
+            "DOJ"
+          ],
+          [
+            "2025 Jan 24",
+            "Seventeen inspectors general fired overnight",
+            1,
+            "Removed by email without the 30-day notice to Congress required by statute. Republican Senator Chuck Grassley publicly demanded an explanation.",
+            "https://www.grassley.senate.gov/news/news-releases/grassley-durbin-seek-answers-on-inspectors-general-removals",
+            "U.S. Senate"
+          ],
+          [
+            "2025 Jan 17",
+            "$TRUMP memecoin launches days before inauguration",
+            1,
+            "Entities connected to the president controlled the large majority of supply. Blockchain analysis found the great majority of small traders lost money while insiders collected fees.",
+            "https://www.reuters.com/technology/trump-memecoin-investors-lost-money-2025-04-25/",
+            "Reuters"
+          ],
+          [
+            "2025 Feb 25",
+            "Associated Press barred from the Oval Office",
+            1,
+            "Excluded over its editorial style guidance. A federal judge later ruled the exclusion violated the First Amendment.",
+            "https://www.courtlistener.com/docket/69672295/associated-press-v-budowich/",
+            "D.D.C. opinion"
+          ],
+          [
+            "2025 Mar 27",
+            "Collective bargaining stripped from a million federal workers",
+            1,
+            "Executive orders that labor historians described as the largest single act of union decertification in American history.",
+            "https://www.federalregister.gov/documents/2025/03/27/2025-05426/exclusions-from-federal-labor-management-relations-programs",
+            "Federal Register"
+          ],
+          [
+            "2025 Mar 6",
+            "V-Dem reclassifies the United States",
+            1,
+            "The institute described the speed of democratic decline as without precedent in the modern dataset.",
+            "https://v-dem.net/publications/democracy-reports/",
+            "V-Dem Institute"
+          ],
+          [
+            "2025 Apr 2",
+            "Eric Adams prosecution dismissed",
+            1,
+            "The judge wrote that everything about the arrangement smacked of a bargain: dismissal in exchange for immigration policy concessions. Several federal prosecutors resigned rather than sign the motion.",
+            "https://www.courtlistener.com/docket/69622193/united-states-v-adams/",
+            "S.D.N.Y. opinion"
+          ],
+          [
+            "2025 Apr 10",
+            "Supreme Court orders return of Kilmar Abrego Garcia",
+            1,
+            "Deported to El Salvador's CECOT prison despite a standing court order barring his removal. The government conceded in filings it was an administrative error; the Court ruled unanimously.",
+            "https://www.supremecourt.gov/opinions/24pdf/24a949_lkhn.pdf",
+            "U.S. Supreme Court"
+          ],
+          [
+            "2025 May 2",
+            "Executive orders against law firms struck down",
+            1,
+            "A federal court permanently blocked orders targeting firms that represented the administration's opponents, calling them an overt attempt to suppress and punish certain viewpoints.",
+            "https://www.courtlistener.com/docket/69741032/perkins-coie-llp-v-us-department-of-justice/",
+            "D.D.C. opinion"
+          ],
+          [
+            "2025 May 2",
+            "US falls to lowest-ever press freedom ranking",
+            1,
+            "Its worst position since the index began.",
+            "https://rsf.org/en/index",
+            "Reporters Without Borders"
+          ],
+          [
+            "2025 Jun 24",
+            "NIH grants terminated at scale",
+            1,
+            "Roughly 2,100 grants were terminated or allowed to lapse, and new grant obligations fell far below the agency's ten-year average.",
+            "https://reporter.nih.gov/",
+            "NIH RePORTER"
+          ],
+          [
+            "2025 Jul 4",
+            "Deepest Medicaid cut in program history",
+            1,
+            "Reconciliation legislation cut roughly $900 billion to $1 trillion over ten years, with CBO projecting millions losing coverage.",
+            "https://www.cbo.gov/publication/61461",
+            "Congressional Budget Office"
+          ],
+          [
+            "2025 Aug 7",
+            "Tariffs reach highest rates since the 1930s",
+            1,
+            "Independent analysis found American importers and consumers bore the overwhelming share of the cost rather than exporting countries.",
+            "https://www.bostonfed.org/publications/current-policy-perspectives/2025/tariff-passthrough-and-inflation.aspx",
+            "Federal Reserve Bank of Boston"
+          ],
+          [
+            "2025 Aug 14",
+            "IRS staffing falls by roughly a quarter",
+            1,
+            "Enforcement absorbed most of the loss. The Treasury Inspector General projected long-run revenue losses far exceeding the savings.",
+            "https://www.tigta.gov/reports",
+            "Treasury Inspector General"
+          ],
+          [
+            "2025 Sep 26",
+            "ICE detention passes 60,000",
+            1,
+            "Detention population rose well beyond the level Congress funded, with a majority of detainees held without any criminal conviction.",
+            "https://tracreports.org/immigration/quickfacts/",
+            "TRAC, Syracuse University"
+          ],
+          [
+            "2025 Sep 5",
+            "Job growth revised down by 911,000",
+            1,
+            "The Bureau of Labor Statistics annual benchmark revision was the largest downward revision on record.",
+            "https://www.bls.gov/ces/notices/2025/annual-benchmark-revision-2025.htm",
+            "U.S. Bureau of Labor Statistics"
+          ],
+          [
+            "2025 Oct 15",
+            "Senate finds DOGE generated net cost, not savings",
+            1,
+            "Counting paid administrative leave, severance, rehiring, and lost enforcement revenue.",
+            "https://www.hsgac.senate.gov/subcommittees/investigations/",
+            "U.S. Senate"
+          ],
+          [
+            "2025 Nov 24",
+            "Comey and James indictments dismissed",
+            1,
+            "Both were thrown out after a federal judge ruled the interim U.S. Attorney who brought them had been appointed unlawfully.",
+            "https://www.courtlistener.com/docket/71284585/united-states-v-comey/",
+            "E.D. Va. opinion"
+          ],
+          [
+            "2025 Nov 12",
+            "Longest government shutdown on record ends",
+            1,
+            "The 43-day shutdown disrupted SNAP benefits for the first time in the program's sixty-year history and permanently destroyed billions in output.",
+            "https://www.cbo.gov/publication/61680",
+            "USDA / CBO"
+          ],
+          [
+            "2025 Dec 19",
+            "Epstein Files Transparency Act deadline missed",
+            1,
+            "The Act passed the House 427 to 1. Records were released in redacted waves, prompting a bipartisan call for an investigation into compliance.",
+            "https://www.congress.gov/bill/119th-congress/house-bill/4405",
+            "Congress.gov"
+          ],
+          [
+            "2026",
+            "CDC demotes six childhood vaccines",
+            1,
+            "Six vaccines including rotavirus, hepatitis B and meningococcal disease were removed from the routine childhood schedule without new clinical evidence. Major insurers pledged to keep covering the prior schedule only through year's end.",
+            "https://www.cdc.gov/vaccines/schedules/",
+            "CDC"
+          ],
+          [
+            "2026",
+            "US withdraws from 66 international organizations",
+            1,
+            "A presidential memorandum withdrew the United States from dozens of bodies including the UN Framework Convention on Climate Change, a Senate-ratified treaty, making it the first nation to leave the parent treaty of the Paris Agreement.",
+            "https://www.federalregister.gov/presidential-documents",
+            "Federal Register"
+          ]
+        ]
+      },
+      "environmental": "Climate change, fossil energy and species loss",
+      "progress": null,
+      "intermediate": null
+    }
+  ]
+}

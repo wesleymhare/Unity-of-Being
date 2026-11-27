@@ -126,6 +126,7 @@ interface CuratedEntry {
   by?: 'curated' | 'ai';
   /** The number behind `v` (tonnes of gold-equivalent, troops, people), kept for comparing polities. */
   n?: number;
+  classification?: string;
 }
 /**
  * Researched figures per Wikidata id: `population`, `wealth` (gold-equivalent), `army` (standing
@@ -374,7 +375,8 @@ function curatedAt(entries: CuratedEntry[] | undefined, year: number): { row: Pr
   const yearNote = best.y === undefined ? undefined : (distance <= 1 ? undefined : `c. ${fmtYear(best.y)}`);
   // Chat-model figures are never passed off as research: they say so on the row.
   const ai = best.by === 'ai';
-  const note = [yearNote, ai ? `unverified${best.conf ? `, ${best.conf} confidence` : ''}` : undefined].filter(Boolean).join(' · ') || undefined;
+  const note = [yearNote, ai ? `unverified${best.conf ? `, ${best.conf} confidence` : ''}` : undefined,
+    best.classification === 'calendar-era-migration' ? 'era estimated from snapshot date' : undefined].filter(Boolean).join(' · ') || undefined;
   const source = ai ? `${best.src ?? 'AI-filled'} (AI-filled, unverified)` : best.src ?? 'Curated';
   return { row: { label: '', value: best.v, number: best.n, figureYear: best.y, unverified: ai, note, far: distance > 120, source } };
 }
@@ -469,7 +471,7 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
     return found ? { ...found.row, label: name } : row(name, undefined);
   };
   const wealth = curatedRow('wealth', 'Wealth');
-  const tech = curatedRow('tech', 'Military tech');
+  const tech = curatedRow('tech', 'Tech era');
   const existed = data && (data.inception !== undefined || data.dissolved !== undefined)
     ? `${data.inception !== undefined ? fmtYear(data.inception) : '?'} – ${data.dissolved !== undefined ? fmtYear(data.dissolved) : 'present'}`
     : undefined;

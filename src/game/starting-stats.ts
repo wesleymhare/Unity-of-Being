@@ -2,16 +2,17 @@
 import { buildSheet, getCurated, getMaddison, getProfileData, getWorldBank, maddisonCode, type ProfileRow } from '../profile';
 import { getInfobox, wikiTitle } from '../wiki';
 import { organiseInfobox } from '../infobox-map';
-import { TECH_STRENGTH, type Stats } from './sim';
+import type { Stats } from './sim';
+import { parseEra, BETWEEN_ERAS } from '../history-eras';
 import type { Polity } from './scenario';
 
 export interface StartingStats { stats: Stats; rows: ProfileRow[]; missing: string[] }
 export function fromRows(key: string, year: number, rows: ProfileRow[]): StartingStats {
-  const fields = { population: 'Population', army: 'Standing troops', wealth: 'Wealth', tech: 'Military tech' } as const;
+  const fields = { population: 'Population', army: 'Standing troops', wealth: 'Wealth', tech: 'Tech era' } as const;
   const values: Stats[string] = {}, missing: string[] = [];
   for (const [field, label] of Object.entries(fields)) {
     const row = rows.find((r) => r.label === label);
-    const tech = field === 'tech' ? Object.keys(TECH_STRENGTH).reverse().find((name) => row?.value.split('·')[0].includes(name)) : undefined;
+    const tech = field === 'tech' ? (row?.value.split('·')[0].trim() === BETWEEN_ERAS ? BETWEEN_ERAS : parseEra(row?.value ?? '')?.label) : undefined;
     // Modern-border population and unverified AI entries are not historical-polity figures.
     const usable = row && !row.far && !/today['’]s borders/.test(row.note ?? '') && (field === 'tech' ? !!tech : row.number !== undefined && Number.isFinite(row.number) && row.number >= 0);
     if (!usable) { missing.push(label); continue; }

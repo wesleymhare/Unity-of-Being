@@ -5,6 +5,8 @@
  * Only type-erasable TypeScript here (no enums or parameter properties): Node runs this file directly.
  */
 
+import { ERA_STRENGTH, eraLabel, eraStrength, parseEra, BETWEEN_ERAS } from '../history-eras.ts';
+
 export const TICK = 0.1;
 /** Share of the world's land the player has to hold, unless the setup screen picks another. */
 export const DEFAULT_GOAL = 0.25;
@@ -42,9 +44,7 @@ export interface Figure { y: number; v: string; n?: number; by?: string }
 export type Stats = Record<string, Partial<Record<'population' | 'army' | 'wealth' | 'tech', Figure[]>>>;
 export type Difficulty = 'easy' | 'normal' | 'hard';
 
-export const TECH_STRENGTH: Record<string, number> = {
-  Stone: 0.7, Bronze: 0.85, Iron: 1, Steel: 1.15, Gunpowder: 1.35, Industrial: 1.7, Nuclear: 2,
-};
+export const TECH_STRENGTH = ERA_STRENGTH;
 
 const LEVELS: Record<Difficulty, { growth: number; boldness: number; grace: number; onPlayer: number }> = {
   easy: { growth: 0.75, boldness: 1.5, grace: 90, onPlayer: 1 },
@@ -143,13 +143,7 @@ const WORLD_PEOPLE: [number, number][] = [[-500, 150e6], [1, 250e6], [400, 200e6
   [1444, 400e6], [1648, 550e6], [1815, 1e9], [1914, 1.8e9], [1950, 2.5e9], [2000, 6.1e9]];
 const GOLD_GRAMS_PER_HEAD: [number, number][] = [[-500, 15], [1, 22], [1444, 25], [1815, 45], [1914, 120], [2000, 150]];
 
-export function estimatedTech(year: number): string {
-  if (year < -1200) return 'Bronze';
-  if (year < 500) return 'Iron';
-  if (year < 1500) return 'Steel';
-  if (year < 1830) return 'Gunpowder';
-  return 'Industrial';
-}
+export function estimatedTech(year: number): string { return eraLabel(year); }
 
 /** Rough population density of a part of the world against the average, for estimates only. */
 export function regionDensity(lng: number, lat: number, year: number): number {
@@ -272,15 +266,15 @@ export class World {
       if (troops !== undefined) { army[nation.id] += troops; nation.researched.add('army'); }
       const tech = figure(stats, part.q, 'tech', scenario.year)?.v;
       if (tech) {
-        for (const name of Object.keys(TECH_STRENGTH)) {
-          if (tech.split('·')[0].includes(name) && TECH_STRENGTH[name] > (TECH_STRENGTH[bestTech.get(nation.id) ?? ''] ?? 0)) bestTech.set(nation.id, name);
-        }
+        const label = tech.split('·')[0].trim() === BETWEEN_ERAS ? BETWEEN_ERAS : parseEra(tech)?.label ?? eraLabel(scenario.year);
+        const prior = bestTech.get(nation.id);
+        if (!prior || eraStrength(label, scenario.year) >= eraStrength(prior, scenario.year)) bestTech.set(nation.id, label);
       }
     });
     for (const nation of this.nations) {
       const researched = bestTech.get(nation.id);
       if (researched) { nation.tech = researched; nation.researched.add('tech'); }
-      nation.strength = TECH_STRENGTH[nation.tech];
+      nation.strength = eraStrength(nation.tech, scenario.year);
     }
 
     for (let i = 0; i < size; i++) {

@@ -1,0 +1,1240 @@
+{
+  "Q1068371": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+      "v": "Iron · mixed",
+      "y": -135
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+      "v": "Iron · mixed",
+      "y": 30
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+      "v": "Iron · mixed",
+      "y": 170
+    }
+  ],
+  "Q1108445": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 935
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 1060
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 1185
+    }
+  ],
+  "Q112039853": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+      "v": "Iron, Steel · mixed",
+      "y": 760
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+      "v": "Iron, Steel · mixed",
+      "y": 1050
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1340
+    }
+  ],
+  "Q12536": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+      "v": "Iron, Steel · mixed",
+      "y": 795
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+      "v": "Iron, Steel · mixed",
+      "y": 900
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Abbasid Caliphate",
+      "v": "Iron, Steel · mixed",
+      "y": 1010
+    }
+  ],
+  "Q12544": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+      "v": "Iron · infantry",
+      "y": 70
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+      "v": "Iron · infantry",
+      "y": 300
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+      "v": "Iron · infantry",
+      "y": 535
+    }
+  ],
+  "Q12548": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Holy Roman Empire under Henry IV, including the Kingdom of Germany, the Kingdom of Italy and the Kingdom of Burgundy; not including the Papal States.",
+      "src": "Wikipedia: Holy Roman Empire: iron and steel weapons.",
+      "v": "Iron, Steel · cavalry",
+      "y": 1090
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Holy Roman Empire under Wenceslaus IV, including Germany, Bohemia, Italy and Burgundy, but with growing territorial fragmentation.",
+      "src": "Iron/steel weapons.",
+      "v": "Iron, Steel · cavalry",
+      "y": 1385
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Holy Roman Empire after the Peace of Westphalia, including the Habsburg hereditary lands, Germany and Bohemia; excludes the newly independent Dutch and Swiss confederacies.",
+      "src": "Wikipedia: Holy Roman Empire: gunpowder and steel in regular use.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1680
+    }
+  ],
+  "Q12560": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+      "v": "Gunpowder · mixed",
+      "y": 1400
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+      "v": "Gunpowder · mixed",
+      "y": 1615
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1830
+    }
+  ],
+  "Q12844800": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ghaznavid state under Sabuktigin, centred on Ghazna and Khurasan; before the Indian conquests of Mahmud.",
+      "src": "Wikipedia: Ghaznavids; search result on Ghaznavid army",
+      "v": "Iron, Steel · cavalry",
+      "y": 995
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ghaznavid Empire at its zenith under Ibrahim, from eastern Iran to the Punjab.",
+      "src": "Search result on Ghaznavid army",
+      "v": "Iron, Steel · cavalry",
+      "y": 1075
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Late Ghaznavid Empire, reduced to the Punjab and parts of Afghanistan; pressured by Ghurids and Seljuks.",
+      "src": "Wikipedia: Ghaznavids",
+      "v": "Iron, Steel · cavalry",
+      "y": 1155
+    }
+  ],
+  "Q131802": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Scythian nomadic polity in the Pontic-Caspian steppe, from the Danube to the Don, after the Scythian withdrawal from Southwest Asia.",
+      "src": "Wikipedia: Scythians: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": -585
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Classical Scythia in the northern Black Sea steppe, with Greek colonial contacts (Olbia, Chersonesus).",
+      "src": "Iron weapons.",
+      "v": "Iron · cavalry",
+      "y": -435
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Late classical Scythia, increasingly pressured by Sarmatians and Celtic groups; still centred on the Pontic steppe.",
+      "src": "Iron weapons.",
+      "v": "Iron · cavalry",
+      "y": -290
+    }
+  ],
+  "Q1433867": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kazakh Khanate at its early peak under Qasim Khan, covering the Dasht-i Qipchaq from the Ural to the Syr Darya and Semirechye.",
+      "src": "Wikipedia: Kazakh Khanate: iron weapons and armour.",
+      "v": "Iron · cavalry",
+      "y": 1525
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kazakh Khanate after the fragmentation into Senior, Middle and Junior Hordes; still a single confederal khanate in this period.",
+      "src": "Wikipedia: Kazakh Khanate: some firearms by the 17th century.",
+      "v": "Iron, Gunpowder · cavalry",
+      "y": 1660
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kazakh Khanate / Hordes before Russian annexation; Junior and Middle Horde territories in the northern steppe.",
+      "src": "Wikipedia: Kazakh Khanate: firearms acquired in the 18th century.",
+      "v": "Gunpowder, Iron · cavalry",
+      "y": 1790
+    }
+  ],
+  "Q146246": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Frankish kingdom under the Merovingians after Clovis's conquests; Gaul north of the Loire and Aquitaine, with Germanic territories east of the Rhine.",
+      "src": "Iron weapons.",
+      "v": "Iron · infantry",
+      "y": 520
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Frankish kingdom under the later Merovingians, including Neustria, Austrasia and Burgundy; highly fragmented.",
+      "src": "Iron.",
+      "v": "Iron · infantry",
+      "y": 655
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
+      "src": "Wikipedia: Francia; Wikipedia: Carolingian army",
+      "v": "Iron · cavalry",
+      "y": 790
+    }
+  ],
+  "Q1471995": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Qin state in the Wei River valley, a western march of the Zhou world; early Spring and Autumn period.",
+      "src": "Bronze and early iron.",
+      "v": "Bronze, Iron · infantry",
+      "y": -670
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Qin state during the early Warring States period, before Shang Yang's reforms.",
+      "src": "Iron.",
+      "v": "Iron · infantry",
+      "y": -485
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Qin state after Shang Yang's reforms and the conquest of Sichuan; rising power in the late Warring States.",
+      "src": "Iron and bronze.",
+      "v": "Iron, Bronze · infantry",
+      "y": -300
+    }
+  ],
+  "Q151536": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
+      "v": "Iron",
+      "y": 1120
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
+      "v": "Iron",
+      "y": 1285
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
+      "v": "Iron",
+      "y": 1415
+    }
+  ],
+  "Q155": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "First Brazilian Republic (Old Republic); the United States of Brazil, excluding foreign-owned enclaves.",
+      "src": "IBGE statistics (population); Wikipedia: Brazilian Army",
+      "v": "Industrial, Steel · mixed",
+      "y": 1925
+    },
+    {
+      "by": "ai",
+      "conf": "medium",
+      "scope": "Federative Republic of Brazil after the 1988 constitution; current borders.",
+      "src": "IBGE (population); Wikipedia: Brazilian Armed Forces",
+      "v": "Industrial, Steel · mixed",
+      "y": 1990
+    }
+  ],
+  "Q155361": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Rouran steppe empire north of the Gobi, from the Altai to Manchuria, under Yujiulü Datan.",
+      "src": "Wikipedia: Rouran Khaganate; Academia.edu summary",
+      "v": "Iron · cavalry",
+      "y": 425
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Rouran Khaganate at its height under Yujiulü Yucheng, dominating the Mongolian steppe.",
+      "src": "Wikipedia: Rouran Khaganate",
+      "v": "Iron · cavalry",
+      "y": 480
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Rouran Khaganate in decline, pressured by the rising Göktürks; still on the Mongolian steppe.",
+      "src": "Wikipedia: Rouran Khaganate",
+      "v": "Iron · cavalry",
+      "y": 530
+    }
+  ],
+  "Q1661685": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+      "v": "Iron, Steel · mixed",
+      "y": 280
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+      "v": "Iron, Steel · mixed",
+      "y": 430
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+      "v": "Iron, Steel · mixed",
+      "y": 580
+    }
+  ],
+  "Q170770": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+      "v": "Iron · mixed",
+      "y": 1330
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+      "v": "Iron, Steel · mixed",
+      "y": 1420
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1510
+    }
+  ],
+  "Q186096": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tsardom of Russia",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1575
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tsardom of Russia",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1635
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tsardom of Russia",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1695
+    }
+  ],
+  "Q188712": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
+      "src": "Wikipedia: Imperial Japanese Army: industrial weapons and steel.",
+      "v": "Industrial, Steel · mixed",
+      "y": 1905
+    }
+  ],
+  "Q188836": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Xiongnu",
+      "v": "Iron · cavalry",
+      "y": -155
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Xiongnu",
+      "v": "Iron · cavalry",
+      "y": -30
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Xiongnu",
+      "v": "Iron · cavalry",
+      "y": 100
+    }
+  ],
+  "Q190513": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Sibir Khanate in the Tobol-Irtysh interfluve, centred on Kashlyk/Qashliq; Siberian Tatar core with tributary Khanty, Mansi and Selkup groups.",
+      "src": "Wikipedia: Khanate of Sibir: iron weapons and armour in regular use.",
+      "v": "Iron · cavalry",
+      "y": 1455
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Sibir Khanate after absorbing the Tyumen Khanate lands; Tobol-Irtysh basin and tributary peoples.",
+      "src": "Wikipedia: Khanate of Sibir: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 1510
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Sibir Khanate under Kuchum Khan, before Yermak's campaign; Tobol-Irtysh basin and tributaries.",
+      "src": "Wikipedia: Khanate of Sibir: some firearms acquired by the late 16th century, alongside iron weapons.",
+      "v": "Iron, Gunpowder · cavalry",
+      "y": 1565
+    }
+  ],
+  "Q1923401": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Dzungar Khanate at its zenith under Tsewang Rabtan, controlling Dzungaria, Tibet and parts of Central Asia.",
+      "src": "Wikipedia: Dzungar Khanate; Baidu Baike",
+      "v": "Iron, Gunpowder · cavalry",
+      "y": 1720
+    }
+  ],
+  "Q1986139": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Arsacid Parthian Empire from the Euphrates to the Amu Darya, including Mesopotamia, Iran and parts of Central Asia.",
+      "src": "Wikipedia: Parthian army: iron and steel cataphract armour.",
+      "v": "Iron, Steel · cavalry",
+      "y": -170
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Parthian Empire at its greatest extent, from the Euphrates to the Indus fringe, including Mesopotamia and Iran.",
+      "src": "Wikipedia: Parthian army: iron/steel.",
+      "v": "Iron, Steel · cavalry",
+      "y": 1
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Later Parthian Empire, still covering Iran and Mesopotamia but under severe Roman pressure after the sack of Ctesiphon (165 CE).",
+      "src": "Wikipedia: Parthian army: iron/steel.",
+      "v": "Iron, Steel · cavalry",
+      "y": 165
+    }
+  ],
+  "Q19927420": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Northern Yuan / Mongol Khanate on the Mongolian Plateau, after the fall of the Yuan dynasty; not including the Oirats.",
+      "src": "Wikipedia: Mongol military: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 1495
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mongol Khanate / Northern Yuan under the Altan Khan era, on the Mongolian Plateau and raiding into Ming China.",
+      "src": "Some firearms by the mid-16th century.",
+      "v": "Iron, Gunpowder · cavalry",
+      "y": 1550
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mongol Khanate / Northern Yuan, increasingly fragmented among the Khalkha, Chahar and Oirat; still nominally the Mongol khanate.",
+      "src": "Iron and some firearms.",
+      "v": "Iron, Gunpowder · cavalry",
+      "y": 1610
+    }
+  ],
+  "Q19951607": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "French colonial possessions in Africa: Algeria (since 1830), Senegal and scattered coastal footholds; excludes the later vast federations of AOF and AEF.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1875
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "French colonial Africa at its height: French West Africa (AOF), French Equatorial Africa (AEF), Algeria, Morocco (protectorate) and Tunisia (protectorate); excludes Madagascar.",
+      "src": "Industrial and steel.",
+      "v": "Industrial, Steel · mixed",
+      "y": 1930
+    }
+  ],
+  "Q200464": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+      "v": "Gunpowder · mixed",
+      "y": 1565
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+      "v": "Gunpowder · mixed",
+      "y": 1705
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1850
+    }
+  ],
+  "Q201705": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Khmer Empire centred on Angkor; covering modern Cambodia, much of Thailand, Laos and southern Vietnam.",
+      "src": "Iron.",
+      "v": "Iron · infantry",
+      "y": 960
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Khmer Empire in decline after the Siamese sack of Angkor (1351?); still centred on Angkor but with reduced territory.",
+      "src": "Iron.",
+      "v": "Iron · infantry",
+      "y": 1335
+    }
+  ],
+  "Q202266": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Norwegian petty kingdoms consolidating under Harald Fairhair and successors; coastal Norway from Agder to Trøndelag.",
+      "src": "Wikipedia: Viking Age weapons: iron.",
+      "v": "Iron · infantry",
+      "y": 945
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Norwegian Kingdom during the civil war era; nominal rule over Norway, with contested kingship.",
+      "src": "Iron weapons.",
+      "v": "Iron · infantry",
+      "y": 1135
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of Norway at its medieval peak, including mainland Norway, Iceland, Greenland, the Faroes, Orkney and Shetland.",
+      "src": "Wikipedia: History of Norway; E. Sars estimate cited in search result",
+      "v": "Iron · infantry",
+      "y": 1320
+    }
+  ],
+  "Q207162": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of France under Louis VI, the Île-de-France and royal demesne, with powerful vassal counties and duchies.",
+      "src": "Iron.",
+      "v": "Iron · cavalry",
+      "y": 1120
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of France during the Hundred Years' War, with the English occupying much of northern France; the Dauphin's rump in the south.",
+      "src": "Wikipedia: Kingdom of France; search result on French army size",
+      "v": "Iron, Steel · cavalry",
+      "y": 1420
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of France under Louis XV after the War of the Spanish Succession; metropolitan France roughly at modern borders.",
+      "src": "Wikipedia: Kingdom of France; search result on French army",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1720
+    }
+  ],
+  "Q215443": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Swedish Empire after the Thirty Years' War; Sweden, Finland, Ingria, Livonia, Estonia and occupied German territories.",
+      "src": "Search result on Swedish army; Wikipedia: Swedish Empire",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1640
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Swedish Empire during the Great Northern War, after the loss of its Baltic provinces; Sweden and Finland.",
+      "src": "Wikipedia: Swedish Empire; search result",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1715
+    }
+  ],
+  "Q2320005": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+      "src": "Wikipedia: Ptolemaic army: iron weapons and sarissa.",
+      "v": "Iron · mixed",
+      "y": -285
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
+      "src": "Wikipedia: Ptolemaic army: iron weapons.",
+      "v": "Iron · mixed",
+      "y": -180
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
+      "src": "Wikipedia: Ptolemaic army: iron weapons.",
+      "v": "Iron · mixed",
+      "y": -75
+    }
+  ],
+  "Q2431480": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Tibetan Empire under Mangsong Mangtsen, centred on the Yarlung Valley and expanding into the Tarim Basin and Himalayan regions.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 655
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Tibetan Empire at its peak under Tride Tsuktsen (Mes Agtsom), controlling the Tibetan Plateau, parts of the Tarim Basin, and campaigning in India and Central Asia.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 735
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Tibetan Empire under Ralpacan, still extensive but beginning to face internal dissent and external pressure.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": 815
+    }
+  ],
+  "Q2477776": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+      "v": "Iron · cavalry",
+      "y": 825
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+      "v": "Iron · cavalry",
+      "y": 990
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+      "v": "Iron · cavalry",
+      "y": 1160
+    }
+  ],
+  "Q30": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1815
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+      "v": "Industrial, Steel · mixed",
+      "y": 1900
+    },
+    {
+      "by": "ai",
+      "conf": "medium",
+      "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+      "v": "Nuclear, Industrial · mixed",
+      "y": 1990
+    }
+  ],
+  "Q33296": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+      "src": "Wikipedia: Mughal army: gunpowder firearms and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1580
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1695
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mughal Empire under Akbar II, reduced to the area around Delhi and Agra under British protection; most former provinces are independent or British-controlled.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1810
+    }
+  ],
+  "Q34266": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1750
+    },
+    {
+      "by": "ai",
+      "conf": "medium",
+      "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1820
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+      "v": "Steel, Gunpowder · infantry",
+      "y": 1885
+    }
+  ],
+  "Q3708094": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Great Seljuk Empire under Alp Arslan, from Anatolia and the Levant to Iran and Central Asia.",
+      "src": "Search result on Seljuk army; Wikipedia: Seljuk Empire",
+      "v": "Iron, Steel · cavalry",
+      "y": 1065
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Great Seljuk Empire under Ahmad Sanjar, still nominally unified but with powerful local atabegs.",
+      "src": "Wikipedia: Seljuk Empire",
+      "v": "Iron, Steel · cavalry",
+      "y": 1120
+    }
+  ],
+  "Q389688": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
+      "src": "Wikipedia: Achaemenid army: iron weapons.",
+      "v": "Iron · mixed",
+      "y": -515
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": -440
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
+      "src": "Iron weapons.",
+      "v": "Iron · mixed",
+      "y": -360
+    }
+  ],
+  "Q408": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Commonwealth of Australia; six states and territories, excluding Papua New Guinea (mandated territory).",
+      "src": "Search result table (population); Wikipedia: Australian Defence Force",
+      "v": "Industrial, Steel · mixed",
+      "y": 1935
+    },
+    {
+      "by": "ai",
+      "conf": "medium",
+      "scope": "Commonwealth of Australia; current federal borders.",
+      "src": "Wikipedia: Demographics of Australia; Wikipedia: Australian Defence Force",
+      "v": "Industrial, Steel · mixed",
+      "y": 1995
+    }
+  ],
+  "Q42534": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mature Harappan civilization; the Indus River valley and adjacent regions, from Sutkagan Dor to Alamgirpur.",
+      "src": "Bronze.",
+      "v": "Bronze · infantry",
+      "y": -2550
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Mature Harappan civilization at its peak.",
+      "src": "Bronze.",
+      "v": "Bronze · infantry",
+      "y": -2200
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Late Harappan / Late Indus Valley Civilization; de-urbanisation and decline.",
+      "src": "Bronze.",
+      "v": "Bronze · infantry",
+      "y": -1850
+    }
+  ],
+  "Q45670": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of Portugal after the Reconquista of the Algarve (1249), covering modern continental Portugal.",
+      "src": "Iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 1260
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1530
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1795
+    }
+  ],
+  "Q45813": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Hunnic tribal confederation in Central Asia and the western steppe, before their major penetration into Europe.",
+      "src": "Wikipedia: Huns: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 160
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Huns in the western steppe and Caucasus region, before the Hunnic empire of Attila.",
+      "src": "Iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 285
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Hunnic Empire under Attila and Bleda, covering the Great Hungarian Plain and parts of Central and Eastern Europe; many subject peoples.",
+      "src": "Iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 415
+    }
+  ],
+  "Q484195": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Timurid Empire under Shah Rukh, from Transoxiana and Khurasan to Iran and Iraq; Timur's conquests still largely intact.",
+      "src": "Sohu article on Timurid population (population); Turkish Wikipedia summary (troops)",
+      "v": "Iron, Steel · cavalry",
+      "y": 1410
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Timurid Empire under Sultan Husayn Bayqara, reduced to Khurasan and Transoxiana; Iran lost to the Ak Koyunlu and others.",
+      "src": "Sohu article; Wikipedia: Timurid Empire",
+      "v": "Iron, Steel · cavalry",
+      "y": 1475
+    }
+  ],
+  "Q62651": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Dano-Norwegian state under Christian IV; Denmark, Norway, Iceland, the Faroes and ducal Schleswig-Holstein.",
+      "src": "Gunpowder and steel.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1590
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
+      "src": "AHDS History document (troops); Wikipedia: Denmark–Norway (population)",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1735
+    }
+  ],
+  "Q705904": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Seleucid Empire under Antiochus I, from Anatolia and the Levant to the Iranian plateau and Central Asia.",
+      "src": "Baidu Baike Seleucid (population); NEARCO article (troops)",
+      "v": "Iron · mixed",
+      "y": -280
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Seleucid Empire under Antiochus III after the loss of Anatolia at Magnesia (190 BCE); reduced to Syria, Mesopotamia and Iran.",
+      "src": "NEARCO article; Wikipedia: Seleucid army",
+      "v": "Iron · mixed",
+      "y": -190
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Late Seleucid Empire, reduced to Syria and parts of Mesopotamia; pressured by Parthia and local dynasts.",
+      "src": "Wikipedia: Seleucid Empire",
+      "v": "Iron · mixed",
+      "y": -100
+    }
+  ],
+  "Q7352": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Western Jin dynasty after the conquest of Eastern Wu (280); unified China excluding the far south and the steppe.",
+      "src": "Wikipedia: Jin dynasty (266–420) infobox (population); Wikipedia: Military history of the Jin dynasty",
+      "v": "Iron · mixed",
+      "y": 290
+    }
+  ],
+  "Q7462": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
+      "src": "Wikipedia: Song dynasty; military history of the Song dynasty (troops)",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1010
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
+      "src": "Wikipedia: Song dynasty; Wikipedia: Military history of the Song dynasty",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1120
+    }
+  ],
+  "Q79965": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Golden Horde",
+      "v": "Iron, Steel · cavalry",
+      "y": 1355
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
+      "v": "Iron, Steel · cavalry",
+      "y": 1495
+    }
+  ],
+  "Q80702": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+      "v": "Gunpowder · mixed",
+      "y": 1570
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+      "v": "Gunpowder · mixed",
+      "y": 1700
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1825
+    }
+  ],
+  "Q8575586": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
+      "src": "Iron and steel weapons.",
+      "v": "Iron, Steel · mixed",
+      "y": 680
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
+      "src": "Iron and steel.",
+      "v": "Iron, Steel · mixed",
+      "y": 730
+    }
+  ],
+  "Q861054": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Xianbei tribal confederation on the Mongolian Plateau and parts of Manchuria, after replacing the Northern Xiongnu.",
+      "src": "Wikipedia: Xianbei: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 85
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Xianbei confederation under Tanshihuai, at its peak, from Manchuria to the Mongolian Plateau.",
+      "src": "Wikipedia: Xianbei: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 150
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Xianbei after the death of Tanshihuai (181 CE), fragmented into regional groups such as the Kebineng and Supuyan confederations.",
+      "src": "Wikipedia: Xianbei: iron weapons.",
+      "v": "Iron · cavalry",
+      "y": 210
+    }
+  ],
+  "Q8680": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1750
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+      "v": "Industrial, Steel · mixed",
+      "y": 1855
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: British Empire; Wikipedia: British Army; population covers remaining colonies and UK; army is UK regular only, so scopes differ",
+      "v": "Nuclear, Industrial · mixed",
+      "y": 1955
+    }
+  ],
+  "Q8733": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+      "v": "Gunpowder · mixed",
+      "y": 1685
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+      "v": "Gunpowder · mixed",
+      "y": 1780
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1870
+    }
+  ],
+  "Q9683": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tang dynasty",
+      "v": "Iron, Steel · mixed",
+      "y": 665
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tang dynasty",
+      "v": "Iron, Steel · mixed",
+      "y": 765
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "src": "Wikipedia: Tang dynasty",
+      "v": "Iron, Steel · mixed",
+      "y": 865
+    }
+  ],
+  "Q9903": [
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
+      "src": "Wikipedia: Military of the Ming dynasty: gunpowder firearms and steel weapons in regular use.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1415
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
+      "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1510
+    },
+    {
+      "by": "ai",
+      "conf": "low",
+      "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
+      "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+      "v": "Gunpowder, Steel · mixed",
+      "y": 1605
+    }
+  ]
+}

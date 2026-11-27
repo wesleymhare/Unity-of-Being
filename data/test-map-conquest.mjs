@@ -12,12 +12,12 @@ const { fromRows } = await import(pathToFileURL(join(dir, 'stats.mjs')));
 await build({ input: 'src/profile.ts', platform: 'node', output: { file: join(dir, 'profile.mjs'), format: 'esm' } });
 const { buildSheet } = await import(pathToFileURL(join(dir, 'profile.mjs')));
 const sheet = buildSheet({ year: 2000, data: null, wb: { population: new Map([[2000, 1234567]]), armed: new Map([[2000, 5432]]) },
-  curated: { population: [{ y: 2000, v: '999', n: 999 }], army: [{ y: 2000, v: '17 standing troops', n: 17 }], wealth: [{ y: 2000, v: '7 t gold (treasury)', n: 7 }], tech: [{ y: 2000, v: 'Steel / Industrial · infantry' }] } }).flatMap((g) => g.rows);
+  curated: { population: [{ y: 2000, v: '999', n: 999 }], army: [{ y: 2000, v: '17 standing troops', n: 17 }], wealth: [{ y: 2000, v: '7 t gold (treasury)', n: 7 }], tech: [{ y: 2000, v: 'Era of optimism · infantry' }] } }).flatMap((g) => g.rows);
 const sheetStats = fromRows('Q1', 2000, sheet).stats.Q1;
 assert.equal(sheetStats.population[0].n, 1234567, 'World Bank population takes precedence exactly as on sheet');
 assert.equal(sheetStats.army[0].n, 17, 'curated army takes precedence over World Bank exactly as on sheet');
 assert.equal(sheetStats.wealth[0].n, 7);
-assert.equal(sheetStats.tech[0].v, 'Industrial', 'highest regular technology used');
+assert.equal(sheetStats.tech[0].v, 'Era of optimism', 'owner era category used');
 const { World } = await import('../src/game/sim.ts');
 const { makeScenario, tileAt, tileRing } = await import('../src/game/scenario.ts');
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -45,7 +45,7 @@ const rows = [
   { label: 'Population', value: '1 million', number: 1e6, source: 'World Bank' },
   { label: 'Standing troops', value: '17', number: 17 },
   { label: 'Wealth', value: '7 t (state revenue)', number: 7 },
-  { label: 'Military tech', value: 'Industrial · infantry' },
+  { label: 'Tech era', value: 'Revolutionary Era · infantry' },
 ];
 const { stats, missing } = fromRows('Q1', 1837, rows);
 assert.equal(missing.length, 0);
@@ -58,7 +58,7 @@ const w = new World(g, s, stats);
 assert.equal(w.nation(1).troops, 17, 'no minimum-army balance inflation');
 assert.equal(w.nation(1).population, 1e6, 'no tile rounding in initial population');
 assert.equal(w.nation(1).wealth, 7, 'no revenue multiplier');
-assert.equal(w.nation(1).tech, 'Industrial');
+assert.equal(w.nation(1).tech, 'Revolutionary Era');
 assert.equal(w.income(w.nation(1)), 7 / 60, 'no size damping in historical income');
 assert.equal(w.launch(1, 4, .5), 'missing-stats');
 console.log('Shared sheet numbers, zero armies, no balance inflation, arbitrary years and coordinate round trips passed.');

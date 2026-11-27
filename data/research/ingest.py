@@ -18,7 +18,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (ALLOWED_ARMS, ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, TECH_NOT_BEFORE,  # noqa: E402
-                    WEALTH_BASES, identity_problem)
+                    WEALTH_BASES, identity_problem, LEGACY_TECH, calendar_era)
 
 
 def audit_contract(reply, manifest):
@@ -163,10 +163,17 @@ def check_snapshot(snap, runs, problems):
     tech = snap.get('tech')
     if tech is not None:
         tags = tech if isinstance(tech, list) else [tech]
+        legacy = tags and all(t in LEGACY_TECH for t in tags)
+        old_tags = list(tags)
+        if legacy:
+            tags = [calendar_era(year)]
         bad = [t for t in tags if t not in ALLOWED_TECH or year < TECH_NOT_BEFORE.get(t, -10 ** 9)]
         arm = snap.get('main_arm')
-        if tags and len(tags) <= 2 and not bad and (arm is None or arm in ALLOWED_ARMS):
+        if tags and len(tags) == 1 and not bad and (arm is None or arm in ALLOWED_ARMS):
             out['tech'] = {**base, 'v': ', '.join(tags) + (f' · {arm}' if arm else '')}
+            if legacy:
+                out['tech']['legacyTech'] = old_tags
+                out['tech']['classification'] = 'calendar-era-migration'
         else:
             problems.append(f'{year}: tech {tech!r}/{arm!r} not in the allowed lists or too early for {year}; field dropped')
 

@@ -17,7 +17,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import ALLOWED_ARMS, ALLOWED_TECH, WEALTH_BASES, PROMPT_VERSION, RESEARCH_END  # noqa: E402
+from schema import ALLOWED_ARMS, ALLOWED_TECH, WEALTH_BASES, PROMPT_VERSION, RESEARCH_END, ERA_DATA  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PROPS = os.path.join(ROOT, 'public', 'data', 'polities-props.json')
@@ -121,8 +121,14 @@ RESEARCH ALL FOUR FIELDS FOR EVERY REQUESTED YEAR
    a standing-army answer: leave troops null unless a standing component can be defensibly separated.
    troops_note: a few words naming included services/forces. Check unit names against the exact year
    (for example, do not put streltsy in Moscow in 1510). Explain uncertainty in methods.troops.
-3. tech: one or two of {json.dumps(ALLOWED_TECH)} in regular military use, not a prototype, isolated
-   elite possession or another state's arsenal. main_arm: one of {json.dumps(ALLOWED_ARMS)}.
+3. tech: ONE era from the owner's history scheme below, replacing the former material tags.
+   Choose the closest supported era of the polity's regular technological/institutional capability;
+   don't claim the calendar alone proves its capabilities. Older eras can persist locally; don't use
+   an era before its starting date. If insufficient evidence, null with a reason. main_arm: one of
+   {json.dumps(ALLOWED_ARMS)}. Explain the classification in methods.tech and cite its basis.
+   Era reference (label, start/end CE; negative = BCE):
+   {json.dumps([[e['label'], e['start'], e['end']] for e in ERA_DATA])}
+   The editorial gap in 1946 is "Between eras"; do not invent a new historical era for it.
 4. wealth_t_gold: tonnes of gold-equivalent. Actively research/estimate this field for EVERY snapshot;
    do not skip the entire column because no source states a ready-made gold number. Prefer annual GDP,
    else annual state revenue, else treasury stock; wealth_basis is {json.dumps(WEALTH_BASES)}.

@@ -1,4 +1,4 @@
-# Batch 033 of 047: polities that lasted 100+ years
+# Batch 033 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q241 | Republic of Cuba (Wikipedia: Cuba) | 1905 CE to 2026 CE | 20.6, -76.5 | 1935, 1995 |
-| 2 | Q1752110 | Yarubid dynasty (Wikipedia: Ya'rubids) | 1626 CE to 1743 CE | 23.0, 57.5 | 1655, 1715 |
-| 3 | Q2272880 | Takrur (Wikipedia: Takrur) | 1040 CE to 1235 CE | 16.2, -14.3 | 1070, 1140, 1205 |
-| 4 | Q939200 | Capetian House of Anjou (Wikipedia: Capetian House of Anjou) | 1250 CE to 1384 CE | 47.6, -0.3 | 1285, 1350 |
-| 5 | Q5311389 | Duchy of Thuringia (Wikipedia: Duchy of Thuringia) | 567 CE to 723 CE | 50.4, 10.4 | 590, 645, 700 |
-| 6 | Q178913 | Empire of Trebizond (Wikipedia: Empire of Trebizond) | 1206 CE to 1462 CE | 41.3, 35.5 | 1245, 1335, 1425 |
-| 7 | Q4492881 | Frisia Kingdom (Wikipedia: Frisia) | 612 CE to 717 CE | 48.1, 8.7 | 644, 690 |
-| 8 | Q2626105 | Kingdom of Sophene (Wikipedia: Kingdom of Sophene) | 256 BCE to 113 CE | 38.9, 40.0 | -200, -63, 60 |
-| 9 | Q7903 | Barghawata Conference (Wikipedia: Casablanca) | 793 CE to 1065 CE | 32.6, -8.2 | 835, 930, 1025 |
-| 10 | Q1317579 | Sultanate of Kedah (Wikipedia: Kedah Sultanate) | 1139 CE to 1910 CE | 6.0, 100.7 | 1255, 1525, 1795 |
-| 11 | Q28405 | Gojoseon (Wikipedia: Gojoseon) | 197 BCE to 92 BCE | 40.0, 126.4 | -170, -120 |
-| 12 | Q877155 | Early Cheras (Wikipedia: Chera dynasty) | 291 BCE to 305 CE | 10.0, 76.7 | -200, 5, 215 |
-| 13 | Q7313 | Great Yuan (Wikipedia: Yuan dynasty) | 110 BCE to 50 CE | 40.7, 70.1 | -85, -30, 25 |
-| 14 | Q55502 | Kingdom of Jerusalem (Wikipedia: Kingdom of Jerusalem) | 1099 CE to 1293 CE | 31.6, 35.1 | 1130, 1195, 1265 |
-| 15 | Q1929987 | Karamanli Dynasty (Wikipedia: Karamanli dynasty) | 1713 CE to 1839 CE | 32.0, 14.9 | 1745, 1810 |
+| 1 | Q1194906 | Janapada of Aśmaka (Wikipedia: Asmaka) | 600 BCE to 351 BCE | 19.9, 78.2 | -565, -475, -390 |
+| 2 | Q2817348 | Sultanate of Bima (Wikipedia: Bima Sultanate) | 1626 CE to 1889 CE | -8.6, 120.3 | 1665, 1760, 1850 |
+| 3 | Q272033 | County of Tripoli (Wikipedia: County of Tripoli) | 1111 CE to 1271 CE | 34.6, 36.3 | 1135, 1190, 1245 |
+| 4 | Q334714 | Duchy of Athens (Wikipedia: Duchy of Athens) | 1206 CE to 1313 CE | 38.2, 23.7 | 1235, 1285 |
+| 5 | Q3125978 | Bali (Wikipedia: Bali) | 1687 CE to 1907 CE | -8.4, 115.1 | 1720, 1795, 1875 |
+| 6 | Q717112 | Beylik of Aydin (Wikipedia: Aydinids) | 1305 CE to 1428 CE | 37.8, 27.6 | 1335, 1395 |
+| 7 | Q1025803 | Cai (Wikipedia: Cai (state)) | 750 BCE to 451 BCE | 34.7, 113.5 | -705, -600, -495 |
+| 8 | Q891 | Nizhny Novgorod (Wikipedia: Nizhny Novgorod) | 1294 CE to 1394 CE | 56.6, 42.5 | 1320, 1370 |
+| 9 | Q646374 | French India (Wikipedia: French India) | 1673 CE to 1847 CE | -15.7, 49.5 | 1700, 1760, 1820 |
+| 10 | Q110888 | Kingdom of Essex (Wikipedia: Kingdom of Essex) | 534 CE to 665 CE | 51.7, 0.1 | 565, 630 |
+| 11 | Q185944 | Kelantan (Wikipedia: Kelantan) | 1762 CE to 1904 CE | 5.4, 102.0 | 1800, 1870 |
+| 12 | Q2665398 | Janapada of Matsya (Wikipedia: Matsya (tribe)) | 600 BCE to 405 BCE | 27.5, 76.3 | -570, -500, -435 |
+| 13 | Q5582862 | Cuzco (Wikipedia: Cusco) | 1294 CE to 1439 CE | -13.7, -72.4 | 1330, 1405 |
+| 14 | Q1068408 | Janapada of Kuru (Wikipedia: Kuru Kingdom) | 600 BCE to 405 BCE | 28.7, 77.3 | -570, -500, -435 |
+| 15 | Q134178 | Minoan civilization (Wikipedia: Minoan civilization) | 1600 BCE to 1401 BCE | 35.1, 24.9 | -1570, -1500, -1430 |
+| 16 | Q1330149 | Janapada of Surasena (Wikipedia: Surasena) | 600 BCE to 405 BCE | 27.2, 77.7 | -570, -500, -435 |
+| 17 | Q48685 | Kingdom of Judah (Wikipedia: Kingdom of Judah) | 900 BCE to 701 BCE | 31.6, 35.2 | -870, -800, -730 |
+| 18 | Q1541787 | County of Pallars (Wikipedia: County of Pallars) | 875 CE to 1014 CE | 42.5, 1.0 | 910, 980 |
+| 19 | Q208169 | Republic of Ragusa (Wikipedia: Republic of Ragusa) | 1385 CE to 1808 CE | 42.9, 18.0 | 1450, 1595, 1745 |
+| 20 | Q3109927 | Sultanate of Sambas (Wikipedia: Sultanate of Sambas) | 1619 CE to 1821 CE | 1.4, 109.2 | 1650, 1720, 1790 |
 
 Reply now with only the JSON array.

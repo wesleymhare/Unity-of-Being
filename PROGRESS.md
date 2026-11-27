@@ -1,14 +1,14 @@
 # PROGRESS
 
 ## Current
-*Rewritten in place; last updated 13 Nov 2026. The dated log below holds the detail.*
-- **State (18 Nov):** `main` is `01c2122` ("dd"), which holds the Peoples rename, lineage tags and 49 finer peoples. Uncommitted: three fixes from 18 Nov (early lens clicks, invisible local peoples, one panel order for every lens), see the 18 Nov entry. `tsc` and `vite build` pass; not yet seen in a live map.
+*Rewritten in place; last updated 26 Nov 2026. The dated log below holds the detail.*
+- **State (26 Nov):** the row removal and the new strategy game (`docs/GAME.md`, live at `/Unity-of-Being/game.html`) are committed and pushed to `main` (owner approval, 26 Nov). `tsc`, `vite build` and the game tests pass; the 18 Nov map changes have not been checked in a live map.
 - **Python on this PC (13 Nov):** Python 3.12 per user at `%LOCALAPPDATA%\Programs\Python\Python312\python.exe` (not on PATH) with `data/requirements.txt` installed. Run the data scripts from the repo root.
 - **Build and preview on this PC:** there is no Node install, but GitHub Desktop's Electron runs as Node: `ELECTRON_RUN_AS_NODE=1 "%LOCALAPPDATA%\GitHubDesktop\app-3.6.10\GitHubDesktop.exe" node_modules/vite/bin/vite.js build` (or without `build` for a dev server). Native `tsc.exe` is in `node_modules/@typescript/typescript-win32-x64`.
 - **Side panel:** one entity sheet for every entity (`docs/POLITY-STATS.md`). Thematic lenses: `docs/THEMATIC-LENSES.md`.
 - **Peoples (owner request, 13 Nov):** the Civilizations lens is now **Peoples** (old `lens=civilizations` links still work) with Y-DNA (blue) and mtDNA (pink) lineage tags for 323 of 479 peoples (`src/haplogroups.ts`, first pass, to be checked against AADR and the cited studies). 49 finer regional peoples added (`data/civilizations_more_5.py`: Saxons, Franconians, Thuringians, Hessians, Silesians, Sorbs and others inside Germans, plus regional peoples across Europe).
-- **Open decision:** commit and push the 18 Nov fixes to `main` (redeploys the site); then check them on the live site.
-- **Next action:** commit and push once the owner says so. Then finer peoples outside Europe if wanted, checking the lineage tags against AADR, and the researched-figures workflow (batch prompts + validator for `public/data/polity-stats.json`).
+- **Open decision:** whether the map should link to the game.
+- **Next action:** the owner plays it and says what to change; paste `data/research/batches/batch-001.md` into DeepSeek and merge the reply with `data/research/ingest.py` so the game uses researched figures.
 - **Keep the Obsidian vault current:** after substantial work run `C:\Users\wesle\Documents\GitHub Obisidian Vault\Tools\Refresh project notes.cmd` (owner instruction, 12 Nov 2026).
 
 ## Done
@@ -84,7 +84,18 @@
 - **Societies are coloured by sphere/group**, not kind, with symbols: line = logistical route, dot = hub, crossed swords = frontier or conflict, handshake = trade or syncretism zone (42 marks).
 - **Placeholders (nothing built behind them):** a left-pointing triangle at the start of the timeline for deep time before 3400 BCE (continental drift, ice ages), a **Tiles** button for the Tier 2 tile view, and an **Edit** button for worldbuilding, to the left of Help.
 
-### 18 November 2026 (evening): class names on the map, worldbuilding rows and research batches (uncommitted)
+### 26 November 2026: real-time strategy game, first version (pushed 26 Nov)
+- **Owner request:** "should be rts not per turn but yeah go ahead".
+- **Done:** `game.html` with `src/game/` (rules, canvas view, controls), `data/build-game.mjs` (tile maps for 11 start years, about 370 KB, in `public/data/game/`) and `data/test-game.mjs`. Real-time troop growth, spreading land attacks, fleets, forts, hiring, computer opponents, three goals and three difficulties. Square tiles were used instead of the hexes first suggested. Design and rules: `docs/GAME.md`.
+- **Figures:** `polity-stats.json` is still empty, so every figure is currently the game's estimate (marked as such in the setup card).
+- **Checked:** `tsc`, `vite build` (two pages), headless rule checks; in the browser pane: setup, starting, a land attack, a fort, a fleet that took Ceylon, the victory screen (goal lowered by script), a phone-width layout, no console errors. The pane was hidden, so game time was advanced by script: **smoothness at real speed and the feel of the balance have not been tried by a person.**
+
+### 26 November 2026: polity sheet trimmed; strategy game discussed (pushed 26 Nov)
+- **Owner request:** remove Cities, Lingua franca and writing, Area, Economy and Military spending; asked whether, once filled, the data can drive a very simple Age of Civilizations or OpenFront style strategy game.
+- **Done:** the five rows removed from the polity sheet (15 fixed rows now); batch prompt and checker no longer ask for cities, lingua or writing; batches regenerated at 20 per file (35 files for runs of 100+ years). `tsc` passes; the checker dry run accepts the four remaining fields.
+- **Game (discussed, nothing built):** feasible on the existing data. Suggested v1: hex provinces over the land, owners taken from the polity shapes at a chosen year, income from wealth, manpower from population, starting army from standing troops, a combat multiplier from tech, AI neighbours, single player in the browser. Missing figures can fall back to estimates from territory size and era. Do not copy OpenFront code (believed AGPL, not checked).
+
+### 18 November 2026 (evening): class names on the map, worldbuilding rows and research batches (pushed 18 Nov)
 - **Owner requests:** wealth as treasury or GDP in a universal measure like gold; military as standing troops and tech; one row each for cities, population, and lingua franca / administrative writing; and "for ideologies make the text say the ideology not the polity name".
 - **Map text:** in Ideologies and Worldviews the labels now read the class (`LabelLayer.text`); realm-group labels and unclassified shapes are hidden there; polity name stays as the hover title. Worldviews was included for consistency; revert by limiting `classLabels()` in `src/main.ts` to ideologies.
 - **Sheet rows (`src/profile.ts`):** Cities, Lingua franca and writing (People); Wealth (Land and economy, tonnes of gold-equivalent); Standing troops (the old Armed forces row, renamed) and Military tech (Military). They read `public/data/polity-stats.json` keys `wealth`, `tech`, `cities`, `lingua`, `army`; entries carry `conf` and `by`, and `by: "ai"` shows as "unverified" with an AI-filled source.
@@ -92,7 +103,7 @@
 - **Correction:** my earlier "265 polities lasting 100+ years" measured the longest single time slice, not lifespan. Real counts of continuous runs: 500+ years 86, 300+ 233, 200+ 404, 100+ 693, 50+ 1,015 (15 per file: 6, 16, 27, 47, 68 files).
 - **Checks:** `tsc` passes; checker tested on a fixture; the new sheet rows and map text are not seen in a live map (pane hidden). `polity-stats.json` is still empty until the first reply is merged.
 
-### 18 November 2026 (later): infobox CSS leak, no populations on Peoples, worldbuilding fields proposed (uncommitted)
+### 18 November 2026 (later): infobox CSS leak, no populations on Peoples, worldbuilding fields proposed (pushed 18 Nov)
 - **Owner reports:** the polity infobox showed raw CSS (".mw-parser-output span.smallcaps{...}Provincia Asia...") in a heading; "get rid of the populations on peoples"; asked what the polity info format will be, wanting wealth and troops for worldbuilding.
 - **CSS leak:** `cellText` in `src/wiki.ts` used `textContent`, which includes `<style>` text and ignored line breaks. It now removes style, script, link and footnote nodes first and turns `<br>` into a space. Fixture in headless Edge: before, the CSS prefix; after, "Provincia Asia ἐπαρχία Ἀσίας".
 - **Peoples:** the Population row, other population readings and the infobox's "Regions with significant populations" block are dropped for kind People (`buildGenericSheet`; `ExtraRow.section` added so whole headings can be filtered).

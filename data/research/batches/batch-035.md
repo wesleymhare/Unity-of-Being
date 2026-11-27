@@ -1,4 +1,4 @@
-# Batch 035 of 047: polities that lasted 100+ years
+# Batch 035 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,18 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q124661 | Strathclyde (Wikipedia: Strathclyde) | 644 CE to 1033 CE | 55.7, -4.1 | 700, 840, 975 |
-| 2 | Q1660566 | Sultanate of Banjar (Wikipedia: Sultanate of Banjar) | 1526 CE to 1859 CE | -3.5, 114.9 | 1575, 1690, 1810 |
-| 3 | Q422065 | Sultanate of Sulu (Wikipedia: Sultanate of Sulu) | 1673 CE to 1879 CE | 5.3, 117.7 | 1705, 1775, 1850 |
-| 4 | Q1152 | County of Auvergne (Wikipedia: Auvergne) | 1206 CE to 1501 CE | 45.5, 3.0 | 1250, 1351, 1455 |
-| 5 | Q676811 | Taifa of Valencia (Wikipedia: Taifa of Valencia) | 1010 CE to 1151 CE | 39.6, -0.7 | 1045, 1098 |
-| 6 | Q842091 | Duchy of Normandy (Wikipedia: Duchy of Normandy) | 922 CE to 1071 CE | 49.7, 1.4 | 960, 1035 |
-| 7 | Q238445 | Emirate of Granada (Wikipedia: Emirate of Granada) | 1241 CE to 1491 CE | 37.2, -2.9 | 1280, 1365, 1455 |
-| 8 | Q727710 | Tabal Kingdom (Wikipedia: Tabal (state)) | 900 BCE to 701 BCE | 37.7, 36.3 | -870, -800, -730 |
-| 9 | Q762084 | Bamana Empire (Wikipedia: Bamana Empire) | 1713 CE to 1821 CE | 13.5, -5.5 | 1740, 1795 |
-| 10 | Q200262 | Kingdom of Navarre (Wikipedia: Kingdom of Navarre) | 1139 CE to 1428 CE | 42.8, -2.2 | 1180, 1284, 1385 |
-| 11 | Q153529 | Duchy of Milan (Wikipedia: Duchy of Milan) | 1402 CE to 1539 CE | 45.5, 9.7 | 1435, 1501 |
-| 12 | Q837998 | Kingdom of East Anglia (Wikipedia: Kingdom of East Anglia) | 534 CE to 869 CE | 52.5, 0.8 | 585, 700, 840 |
-| 13 | Q2816439 | Dabuyid Dynasty (Wikipedia: Dabuyid dynasty) | 644 CE to 756 CE | 36.9, 54.6 | 670, 730 |
-| 14 | Q1794352 | Electorate of Trier (Wikipedia: Electorate of Trier) | 1333 CE to 1618 CE | 49.5, 11.9 | 1375, 1475, 1575 |
-| 15 | Q1709007 | Portuguese Ceylon (Wikipedia: Portuguese Ceylon) | 1507 CE to 1686 CE | 7.1, 81.0 | 1535, 1595, 1660 |
+| 1 | Q4401026 | Namayan (Wikipedia: Namayan) | 1202 CE to 1571 CE | 14.4, 121.1 | 1255, 1385, 1515 |
+| 2 | Q12723 | County of Pallars Jussà (Wikipedia: Pallars Jussà) | 1040 CE to 1191 CE | 42.1, 0.8 | 1065, 1115, 1170 |
+| 3 | Q201038 | Roman Kingdom (Wikipedia: Roman Kingdom) | 750 BCE to 481 BCE | 42.0, 12.3 | -710, -615, -520 |
+| 4 | Q6151113 | Shunten Dynasty (Wikipedia: Shunten dynasty) | 1188 CE to 1313 CE | 26.6, 128.0 | 1220, 1280 |
+| 5 | Q13695 | Tenochtitlan (Wikipedia: Tenochtitlan) | 1326 CE to 1428 CE | 19.2, -98.6 | 1350, 1400 |
+| 6 | Q55521 | Chüzan (Wikipedia: Chūzan) | 1314 CE to 1428 CE | 26.6, 128.0 | 1340, 1400 |
+| 7 | Q874954 | Principality of Theodoro (Wikipedia: Principality of Theodoro) | 1333 CE to 1474 CE | 44.6, 33.7 | 1370, 1440 |
+| 8 | Q1408641 | Sultanate of Gowa (Wikipedia: Sultanate of Gowa) | 1512 CE to 1669 CE | -5.3, 119.4 | 1535, 1590, 1645 |
+| 9 | Q3568009 | Wihtgar (Wikipedia: Wihtwara) | 523 CE to 691 CE | 50.7, -1.2 | 550, 605, 666 |
+| 10 | Q770833 | Danish Gold Coast (Wikipedia: Danish Gold Coast) | 1659 CE to 1852 CE | 5.7, -0.1 | 1690, 1755, 1825 |
+| 11 | Q228 | Principality of Andorra (Wikipedia: Andorra) | 1815 CE to 2026 CE | 42.5, 1.6 | 1845, 1920, 1995 |
+| 12 | Q55523 | Hokuzan (Wikipedia: Hokuzan) | 1314 CE to 1421 CE | 26.6, 128.1 | 1340, 1395 |
+| 13 | Q19746028 | Sultanate of Mempawah (Wikipedia: Mempawah Kingdom) | 1619 CE to 1827 CE | 0.7, 109.2 | 1650, 1725, 1795 |
 
 Reply now with only the JSON array.

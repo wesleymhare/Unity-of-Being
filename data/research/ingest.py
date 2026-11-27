@@ -50,13 +50,6 @@ def num(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == value
 
 
-def short_list(value, limit=3, width=60):
-    if not isinstance(value, list):
-        return None
-    items = [str(x).strip() for x in value if isinstance(x, str) and 1 <= len(x.strip()) <= width]
-    return items[:limit] or None
-
-
 def load_reply(path):
     text = open(path, encoding='utf-8').read()
     fence = re.search(r'```(?:json)?\s*(.*?)```', text, re.S)
@@ -132,29 +125,6 @@ def check_snapshot(snap, runs, problems):
         else:
             problems.append(f'{year}: wealth {wealth!r}/{basis!r} not a positive tonnage with basis {WEALTH_BASES}; field dropped')
 
-    cities = snap.get('cities')
-    if cities is not None:
-        good = []
-        city_cap = 2e6 if year < 1800 else 4e7  # no city before 1800 passed about a million and a half
-        if isinstance(cities, list):
-            for c in cities[:5]:
-                if (isinstance(c, dict) and isinstance(c.get('name'), str) and 1 <= len(c['name'].strip()) <= 40
-                        and num(c.get('pop')) and 0 < c['pop'] <= city_cap and (not num(pop) or c['pop'] <= pop)):
-                    good.append(f"{c['name'].strip()} {count_text(c['pop'])}")
-        if good:
-            out['cities'] = {**base, 'v': '; '.join(good)}
-        else:
-            problems.append(f'{year}: no valid city (needs a name and a population not above the polity\'s); field dropped')
-
-    lingua = short_list(snap.get('lingua'))
-    writing = short_list(snap.get('writing'))
-    if lingua or writing:
-        text = ', '.join(lingua) if lingua else ''
-        if writing:
-            text += (' · writing: ' if text else 'writing: ') + ', '.join(writing)
-        out['lingua'] = {**base, 'v': text}
-    elif snap.get('lingua') is not None or snap.get('writing') is not None:
-        problems.append(f'{year}: lingua/writing are not short lists of strings; field dropped')
     return out
 
 

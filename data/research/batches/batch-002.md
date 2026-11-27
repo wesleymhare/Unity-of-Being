@@ -1,4 +1,4 @@
-# Batch 002 of 047: polities that lasted 100+ years
+# Batch 002 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q200464 | Portuguese Empire (Wikipedia: Portuguese Empire) | 1502 CE to 1910 CE | -12.8, -38.8 | 1565, 1705, 1850 |
-| 2 | Q1661685 | Sasanian Empire (Wikipedia: Sasanian Empire) | 215 CE to 643 CE | 29.9, 52.8 | 280, 430, 580 |
-| 3 | Q170770 | Grand Principality of Moscow (Wikipedia: Principality of Moscow) | 1294 CE to 1546 CE | 55.8, 37.4 | 1330, 1420, 1510 |
-| 4 | Q1068371 | Han Dynasty (Wikipedia: Han dynasty) | 202 BCE to 237 CE | 34.7, 114.3 | -135, 30, 170 |
-| 5 | Q112039853 | Byzantine Empire (Wikipedia: Byzantine Empire) | 633 CE to 1467 CE | 26.5, 31.1 | 760, 1050, 1340 |
-| 6 | Q83958 | Macedonian Empire (Wikipedia: Macedonia (ancient kingdom)) | 675 BCE to 292 BCE | 40.5, 22.4 | -620, -485, -350 |
-| 7 | Q9903 | Ming Dynasty (Wikipedia: Ming dynasty) | 1375 CE to 1644 CE | 30.8, 112.0 | 1415, 1510, 1605 |
-| 8 | Q190513 | Khanate of Sibir (Wikipedia: Khanate of Sibir) | 1429 CE to 1587 CE | 58.9, 78.1 | 1455, 1510, 1565 |
-| 9 | Q1433867 | Kazakh Khanate (Wikipedia: Kazakh Khanate) | 1468 CE to 1847 CE | 43.6, 73.0 | 1525, 1660, 1790 |
-| 10 | Q2320005 | Ptolemaic Kingdom (Wikipedia: Ptolemaic Kingdom) | 331 BCE to 28 BCE | 26.6, 31.0 | -285, -180, -75 |
-| 11 | Q1986139 | Parthian Empire (Wikipedia: Parthian Empire) | 239 BCE to 237 CE | 38.4, 58.4 | -170, 1, 165 |
-| 12 | Q861054 | Xianbei (Wikipedia: Xianbei) | 60 CE to 237 CE | 45.8, 114.9 | 85, 150, 210 |
-| 13 | Q175881 | Roman Republic (Wikipedia: Roman Republic) | 480 BCE to 32 BCE | 42.0, 12.3 | -415, -255, -100 |
-| 14 | Q389688 | Achaemenid Empire (Wikipedia: Achaemenid Empire) | 550 BCE to 327 BCE | 35.9, 61.3 | -515, -440, -360 |
-| 15 | Q12548 | Holy Roman Empire (Wikipedia: Holy Roman Empire) | 962 CE to 1806 CE | 50.6, 9.1 | 1090, 1385, 1680 |
+| 1 | Q83958 | Macedonian Empire (Wikipedia: Macedonia (ancient kingdom)) | 675 BCE to 292 BCE | 32.6, 63.4 | -620, -485, -350 |
+| 2 | Q9903 | Ming Dynasty (Wikipedia: Ming dynasty) | 1375 CE to 1644 CE | 31.8, 110.8 | 1415, 1510, 1605 |
+| 3 | Q190513 | Khanate of Sibir (Wikipedia: Khanate of Sibir) | 1429 CE to 1587 CE | 57.2, 76.4 | 1455, 1510, 1565 |
+| 4 | Q1433867 | Kazakh Khanate (Wikipedia: Kazakh Khanate) | 1468 CE to 1847 CE | 46.7, 69.4 | 1525, 1660, 1790 |
+| 5 | Q2320005 | Ptolemaic Kingdom (Wikipedia: Ptolemaic Kingdom) | 331 BCE to 28 BCE | 32.3, 61.8 | -285, -180, -75 |
+| 6 | Q1986139 | Parthian Empire (Wikipedia: Parthian Empire) | 239 BCE to 237 CE | 32.4, 56.4 | -170, 1, 165 |
+| 7 | Q861054 | Xianbei (Wikipedia: Xianbei) | 60 CE to 237 CE | 47.2, 108.7 | 85, 150, 210 |
+| 8 | Q175881 | Roman Republic (Wikipedia: Roman Republic) | 480 BCE to 32 BCE | 46.9, 2.6 | -415, -255, -100 |
+| 9 | Q389688 | Achaemenid Empire (Wikipedia: Achaemenid Empire) | 550 BCE to 327 BCE | 33.3, 62.1 | -515, -440, -360 |
+| 10 | Q12548 | Holy Roman Empire (Wikipedia: Holy Roman Empire) | 962 CE to 1806 CE | 49.7, 10.3 | 1090, 1385, 1680 |
+| 11 | Q19927420 | Mongol Khanate (Wikipedia: Mongol khanate) | 1468 CE to 1635 CE | 46.7, 96.9 | 1495, 1550, 1610 |
+| 12 | Q188712 | Empire of Japan (Wikipedia: Empire of Japan) | 1868 CE to 2015 CE | 45.1, 124.9 | 1905, 1980 |
+| 13 | Q148 | Republic of China (Wikipedia: Republic of China (1912-1949)) | 1912 CE to 2026 CE | 32.5, 109.4 | 1940, 2000 |
+| 14 | Q45813 | Huns (Wikipedia: Huns) | 106 CE to 468 CE | 48.9, 20.9 | 160, 285, 415 |
+| 15 | Q131802 | Scythia (Wikipedia: Scythians) | 650 BCE to 224 BCE | 47.3, 43.3 | -585, -435, -290 |
+| 16 | Q33296 | Mughal Empire (Wikipedia: Mughal Empire) | 1529 CE to 1858 CE | 28.9, 73.0 | 1580, 1695, 1810 |
+| 17 | Q45670 | Kingdom of Portugal (Wikipedia: Kingdom of Portugal) | 1147 CE to 1910 CE | -11.0, 16.7 | 1260, 1530, 1795 |
+| 18 | Q19951607 | French Africa (Wikipedia: French Africa) | 1846 CE to 1957 CE | 23.4, 1.0 | 1875, 1930 |
+| 19 | Q8575586 | Umayyad Caliphate (Wikipedia: Umayyad Caliphate) | 656 CE to 756 CE | 33.6, 42.6 | 680, 730 |
+| 20 | Q2431480 | Tibetan Empire (Wikipedia: Tibetan Empire) | 623 CE to 849 CE | 36.8, 87.0 | 655, 735, 815 |
 
 Reply now with only the JSON array.

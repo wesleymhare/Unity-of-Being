@@ -1,4 +1,4 @@
-# Batch 024 of 047: polities that lasted 100+ years
+# Batch 024 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q71747 | Duchy of Brittany (Wikipedia: Duchy of Brittany) | 947 CE to 1491 CE | 48.1, -2.6 | 1030, 1220, 1410 |
-| 2 | Q220594 | Nabataeans (Wikipedia: Nabataeans) | 164 BCE to 105 CE | 29.4, 33.9 | -125, -30, 65 |
-| 3 | Q733668 | Ghassanids (Wikipedia: Ghassanids) | 510 CE to 633 CE | 31.8, 38.4 | 540, 600 |
-| 4 | Q130900 | Lombards (Wikipedia: Lombards) | 480 CE to 586 CE | 55.7, 13.2 | 505, 560 |
-| 5 | Q4962 | Georgia (Wikipedia: Georgia) | 724 CE to 1009 CE | 43.2, 41.2 | 765, 865, 965 |
-| 6 | Q3045696 | Regency of Algiers (Wikipedia: Regency of Algiers) | 1706 CE to 1845 CE | 35.7, 3.5 | 1740, 1810 |
-| 7 | Q1479952 | Kadamba Empire (Wikipedia: Kadamba Empire) | 353 CE to 554 CE | 16.7, 75.8 | 385, 455, 525 |
-| 8 | Q2022162 | Kingdom of Pergamon (Wikipedia: Kingdom of Pergamon) | 279 BCE to 127 BCE | 39.0, 27.4 | -255, -205, -150 |
-| 9 | Q7703611 | Duchy of Aquitaine (Wikipedia: Duchy of Aquitaine) | 990 CE to 1138 CE | 46.0, 2.2 | 1025, 1100 |
-| 10 | Q1261908 | Principality of Pereyaslavl (Wikipedia: Principality of Pereyaslavl) | 1056 CE to 1240 CE | 50.3, 32.7 | 1085, 1150, 1210 |
-| 11 | Q28456 | Silla (Wikipedia: Silla) | 378 CE to 681 CE | 36.5, 128.8 | 425, 530, 635 |
-| 12 | Q10791211 | Kingdom of Mrauk U (Wikipedia: Kingdom of Mrauk U) | 1429 CE to 1787 CE | 21.0, 93.5 | 1485, 1610, 1735 |
-| 13 | Q207600 | Aghlabid Dynasty (Wikipedia: Aghlabids) | 800 CE to 910 CE | 35.6, 9.1 | 830, 880 |
-| 14 | Q2267508 | Trịnh lords (Wikipedia: Trịnh lords) | 1572 CE to 1787 CE | 19.4, 105.2 | 1605, 1680, 1755 |
-| 15 | Q55 | Netherlands (Wikipedia: Netherlands) | 1811 CE to 2026 CE | -7.6, 111.6 | 1845, 1920, 1995 |
+| 1 | Q2247225 | Tarumanagara (Wikipedia: Tarumanagara) | 367 CE to 673 CE | -7.0, 107.9 | 415, 520, 625 |
+| 2 | Q31 | Kingdom of Belgium (Wikipedia: Belgium) | 1830 CE to 2026 CE | 50.8, 4.6 | 1860, 1930, 1995 |
+| 3 | Q3532152 | Early Pandyas (Wikipedia: Early Pandyas) | 291 BCE to 305 CE | 9.5, 78.0 | -200, 5, 215 |
+| 4 | Q127885 | Serbs (Wikipedia: Serbs) | 1805 CE to 1915 CE | 43.6, 21.2 | 1830, 1890 |
+| 5 | Q79861 | Michoacán (Wikipedia: Michoacán) | 1305 CE to 1533 CE | 19.2, -101.4 | 1340, 1420, 1500 |
+| 6 | Q191 | Estonia (Wikipedia: Estonia) | 1919 CE to 2026 CE | 58.6, 26.4 | 1939, 2000 |
+| 7 | Q1014 | Republic of Liberia (Wikipedia: Liberia) | 1848 CE to 2026 CE | 6.9, -10.1 | 1875, 1935, 2000 |
+| 8 | Q546266 | County of Champagne (Wikipedia: County of Champagne) | 990 CE to 1284 CE | 48.5, 4.2 | 1040, 1125, 1240 |
+| 9 | Q148540 | Republic of Florence (Wikipedia: Republic of Florence) | 1260 CE to 1737 CE | 43.5, 11.2 | 1330, 1500, 1665 |
+| 10 | Q1574107 | Zhao (Wikipedia: Zhao (state)) | 404 BCE to 226 BCE | 36.5, 113.1 | -375, -315, -255 |
+| 11 | Q3627069 | Banate of Bosnia (Wikipedia: Banate of Bosnia) | 1188 CE to 1384 CE | 43.9, 18.2 | 1215, 1285, 1355 |
+| 12 | Q1155101 | Korean Jin (Wikipedia: Jin (Korean state)) | 197 BCE to 92 BCE | 36.5, 128.0 | -170, -120 |
+| 13 | Q3532146 | Early Cholas (Wikipedia: Early Cholas) | 291 BCE to 305 CE | 10.7, 77.4 | -200, 5, 215 |
+| 14 | Q317078 | Pskov Republic (Wikipedia: Pskov Republic) | 1285 CE to 1511 CE | 57.7, 28.5 | 1320, 1400, 1475 |
+| 15 | Q701273 | Jinhan (Wikipedia: Jinhan confederacy) | 91 BCE to 377 CE | 36.5, 128.8 | -20, 145, 305 |
+| 16 | Q1716871 | House of Valois-Anjou (Wikipedia: House of Valois-Anjou) | 1363 CE to 1486 CE | 47.6, -0.3 | 1395, 1455 |
+| 17 | Q1365493 | Republic of Pisa (Wikipedia: Republic of Pisa) | 1010 CE to 1401 CE | 39.2, 8.7 | 1070, 1205, 1340 |
+| 18 | Q402580 | Mataram Kingdom (Wikipedia: Mataram Kingdom) | 741 CE to 1009 CE | -7.5, 110.9 | 780, 875, 970 |
+| 19 | Q157727 | Ifat Sultanate (Wikipedia: Sultanate of Ifat) | 1285 CE to 1414 CE | 10.2, 42.1 | 1315, 1380 |
+| 20 | Q638064 | Shirvan (Wikipedia: Shirvan) | 1344 CE to 1539 CE | 40.6, 48.5 | 1375, 1440, 1510 |
 
 Reply now with only the JSON array.

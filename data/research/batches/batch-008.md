@@ -1,4 +1,4 @@
-# Batch 008 of 047: polities that lasted 100+ years
+# Batch 008 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q184536 | Mali Empire (Wikipedia: Mali Empire) | 1236 CE to 1611 CE | 14.3, -8.7 | 1290, 1425, 1555 |
-| 2 | Q849967 | Brythons (Wikipedia: Celtic Britons) | 439 CE to 1235 CE | 52.6, -1.6 | 560, 835, 1115 |
-| 3 | Q34 | Kingdom of Sweden (Wikipedia: Sweden) | 1502 CE to 1611 CE | 63.1, 27.0 | 1530, 1585 |
-| 4 | Q504759 | Chu (Wikipedia: Chu (state)) | 750 BCE to 224 BCE | 32.0, 112.2 | -670, -485, -305 |
-| 5 | Q5066 | Great Jin (Wikipedia: Jin dynasty (1115-1234)) | 1126 CE to 1235 CE | 43.6, 126.1 | 1155, 1210 |
-| 6 | Q139377 | Kingdom of Axum (Wikipedia: Kingdom of Aksum) | 50 BCE to 946 CE | 14.0, 39.4 | 100, 450, 795 |
-| 7 | Q23039102 | First Toungoo Empire (Wikipedia: First Toungoo Empire) | 1502 CE to 1756 CE | 20.2, 96.3 | 1540, 1630, 1720 |
-| 8 | Q750 | Bolivia (Wikipedia: Bolivia) | 1825 CE to 2026 CE | -17.5, -64.5 | 1855, 1925, 1995 |
-| 9 | Q298 | Republic of Chile (Wikipedia: Chile) | 1812 CE to 2026 CE | -26.9, -69.9 | 1845, 1920, 1995 |
-| 10 | Q83546 | Principality of Rostov-Suzdal (Wikipedia: Vladimir-Suzdal) | 1056 CE to 1486 CE | 58.2, 38.7 | 1120, 1294, 1420 |
-| 11 | Q1968654 | Han (Wikipedia: Han (state)) | 404 BCE to 203 BCE | 35.0, 111.5 | -375, -305, -235 |
-| 12 | Q2086608 | Western Satraps (Wikipedia: Western Satraps) | 43 CE to 409 CE | 24.1, 72.9 | 100, 225, 355 |
-| 13 | Q2429397 | Carthage (Wikipedia: Ancient Carthage) | 650 BCE to 145 BCE | 36.5, 10.3 | -575, -400, -220 |
-| 14 | Q46370 | West Franks (Wikipedia: West Francia) | 850 CE to 989 CE | 47.1, 1.4 | 885, 955 |
-| 15 | Q126936 | Visigothic Kingdom (Wikipedia: Visigothic Kingdom) | 426 CE to 723 CE | 44.5, 0.4 | 470, 575, 680 |
+| 1 | Q148837 | Greek City-States (Wikipedia: Polis) | 800 BCE to 77 CE | 41.3, 21.9 | -670, -360, -55 |
+| 2 | Q34 | Kingdom of Sweden (Wikipedia: Sweden) | 1905 CE to 2026 CE | 65.9, 18.7 | 1935, 1995 |
+| 3 | Q1139762 | Empire of Kanem (Wikipedia: Kanem-Bornu Empire) | 1072 CE to 1894 CE | 12.7, 13.6 | 1195, 1485, 1770 |
+| 4 | Q239502 | Halych-Volhynia occupation (Wikipedia: Kingdom of Galicia-Volhynia) | 1056 CE to 1351 CE | 47.4, 28.1 | 1100, 1205, 1305 |
+| 5 | Q203817 | First Bulgarian Empire (Wikipedia: First Bulgarian Empire) | 682 CE to 1017 CE | 45.5, 21.5 | 730, 850, 965 |
+| 6 | Q199688 | Almohad Caliphate (Wikipedia: Almohad Caliphate) | 1139 CE to 1343 CE | 31.5, -7.2 | 1170, 1240, 1310 |
+| 7 | Q10957559 | Principality of Moldavia (Wikipedia: Moldavia) | 1363 CE to 1858 CE | 45.8, 24.6 | 1435, 1610, 1785 |
+| 8 | Q875305 | Northern Wei (Wikipedia: Northern Wei) | 387 CE to 533 CE | 36.5, 115.0 | 425, 495 |
+| 9 | Q555994 | Aq Qoyunlu (Wikipedia: Aq Qoyunlu) | 1407 CE to 1511 CE | 36.4, 45.0 | 1435, 1485 |
+| 10 | Q35216 | Zhou Dynasty (Wikipedia: Zhou dynasty) | 1000 BCE to 751 BCE | 35.8, 115.8 | -965, -875, -790 |
+| 11 | Q289577 | Himyarite Kingdom (Wikipedia: Himyarite Kingdom) | 110 BCE to 601 CE | 14.5, 44.3 | -5, 245, 495 |
+| 12 | Q488880 | Greco-Bactrian Kingdom (Wikipedia: Greco-Bactrian Kingdom) | 247 BCE to 127 BCE | 37.8, 68.2 | -215, -155 |
+| 13 | Q83618 | Maratha Empire (Wikipedia: Maratha Empire) | 1677 CE to 1845 CE | 23.4, 79.0 | 1690, 1760, 1820 |
+| 14 | Q33 | Republic of Finland (Wikipedia: Finland) | 1918 CE to 2026 CE | 63.5, 27.8 | 1945, 2000 |
+| 15 | Q422253 | Gothia (Wikipedia: Gothia) | 207 CE to 382 CE | 47.9, 26.2 | 235, 295, 355 |
+| 16 | Q756617 | Kingdom of Denmark (Wikipedia: Danish Realm) | 936 CE to 1401 CE | 56.2, 9.0 | 1005, 1170, 1330 |
+| 17 | Q5406 | Hittites (Wikipedia: Hittites) | 1600 BCE to 1151 BCE | 38.3, 33.4 | -1535, -1375, -1220 |
+| 18 | Q1936158 | Yue (Wikipedia: Yue (state)) | 500 BCE to 111 BCE | 27.2, 117.0 | -440, -305, -171 |
+| 19 | Q217196 | Crown of Castile (Wikipedia: Crown of Castile) | 1236 CE to 1515 CE | 39.4, -4.2 | 1280, 1375, 1475 |
+| 20 | Q1194765 | Kamarupa Kingdom (Wikipedia: Kamarupa) | 353 CE to 1138 CE | 26.4, 93.0 | 470, 745, 1020 |
 
 Reply now with only the JSON array.

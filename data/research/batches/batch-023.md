@@ -1,4 +1,4 @@
-# Batch 023 of 047: polities that lasted 100+ years
+# Batch 023 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q431575 | Idrisids (Wikipedia: Idrisid dynasty) | 793 CE to 979 CE | 33.5, -5.3 | 820, 885, 950 |
-| 2 | Q179876 | Kingdom of England (Wikipedia: Kingdom of England) | 936 CE to 1071 CE | 52.0, -1.3 | 970, 1046 |
-| 3 | Q568638 | Duchy of Silesia (Wikipedia: Duchy of Silesia) | 1139 CE to 1304 CE | 50.7, 19.1 | 1169, 1220, 1280 |
-| 4 | Q77 | Oriental Republic of Uruguay (Wikipedia: Uruguay) | 1828 CE to 2026 CE | -32.9, -56.3 | 1860, 1925, 1995 |
-| 5 | Q1515009 | Duchy of Greater Poland (Wikipedia: Duchy of Greater Poland) | 1139 CE to 1304 CE | 52.7, 16.1 | 1165, 1220, 1280 |
-| 6 | Q1061057 | Sultanate of Aceh (Wikipedia: Aceh Sultanate) | 1516 CE to 1959 CE | 4.9, 95.6 | 1580, 1740, 1895 |
-| 7 | Q187684 | Despotate of Epirus (Wikipedia: Despotate of Epirus) | 1206 CE to 1481 CE | 40.0, 20.7 | 1245, 1343, 1440 |
-| 8 | Q2428714 | Sena Dynasty (Wikipedia: Sena Dynasty) | 1072 CE to 1235 CE | 23.9, 89.0 | 1095, 1155, 1210 |
-| 9 | Q4210248 | Kalmyk Khanate (Wikipedia: Kalmyk Khanate) | 1632 CE to 1771 CE | 46.6, 45.7 | 1665, 1735 |
-| 10 | Q1071439 | Merina Kingdom (Wikipedia: Merina Kingdom) | 1792 CE to 1897 CE | -18.9, 46.8 | 1820, 1870 |
-| 11 | Q736 | Republic of Ecuador (Wikipedia: Ecuador) | 1834 CE to 2026 CE | -1.2, -78.8 | 1865, 1930, 1995 |
-| 12 | Q2086556 | Kakatiya Dynasty (Wikipedia: Kakatiya dynasty) | 1177 CE to 1325 CE | 18.1, 80.9 | 1215, 1290 |
-| 13 | Q231392 | Kingdom of Asturias (Wikipedia: Kingdom of Asturias) | 724 CE to 925 CE | 42.7, -7.8 | 755, 825, 895 |
-| 14 | Q816814 | Kingdom of Gwynedd (Wikipedia: Kingdom of Gwynedd) | 540 CE to 1284 CE | 53.0, -4.0 | 650, 910, 1170 |
-| 15 | Q1324889 | Germiyanids (Wikipedia: Germiyanids) | 1305 CE to 1439 CE | 39.2, 29.6 | 1340, 1405 |
+| 1 | Q311341 | Bahrani Dynasty (Wikipedia: Al-Ahsa Oasis) | 1260 CE to 1520 CE | 25.2, 51.2 | 1300, 1390, 1480 |
+| 2 | Q783 | Honduras (Wikipedia: Honduras) | 1840 CE to 2026 CE | 14.8, -87.1 | 1870, 1935, 2000 |
+| 3 | Q1311990 | Principality of Serbia (Wikipedia: Principality of Serbia) | 768 CE to 961 CE | 44.1, 18.1 | 795, 865, 925 |
+| 4 | Q105946539 | Dongye (Wikipedia: Dongye) | 91 BCE to 391 CE | 37.8, 128.2 | -20, 150, 320 |
+| 5 | Q9326 | Vientiane (Wikipedia: Vientiane) | 1709 CE to 1827 CE | 17.2, 104.4 | 1740, 1800 |
+| 6 | Q2301908 | Nguyễn lords (Wikipedia: Nguyễn lords) | 1572 CE to 1775 CE | 14.1, 108.4 | 1600, 1675, 1745 |
+| 7 | Q774 | Guatemala (Wikipedia: Guatemala) | 1840 CE to 2026 CE | 15.0, -90.5 | 1870, 1935, 2000 |
+| 8 | Q870517 | Odrysian Kingdom (Wikipedia: Odrysian kingdom) | 450 BCE to 338 BCE | 42.5, 25.9 | -420, -365 |
+| 9 | Q237234 | Kingdom of Osroene (Wikipedia: Osroene) | 63 BCE to 214 CE | 36.7, 39.2 | -20, 75, 170 |
+| 10 | Q582948 | Norse Greenland (Wikipedia: Norse colonization of North America) | 1072 CE to 1271 CE | 64.4, -50.5 | 1100, 1170, 1240 |
+| 11 | Q266923 | Kingdom of Mysore (Wikipedia: Kingdom of Mysore) | 1572 CE to 1799 CE | 13.4, 77.2 | 1605, 1685, 1765 |
+| 12 | Q356524 | Kalinga (Wikipedia: Kalinga) | 318 BCE to 171 BCE | 19.5, 83.4 | -280, -210 |
+| 13 | Q1572529 | Hanthawaddy Kingdom (Wikipedia: Hanthawaddy Kingdom) | 1294 CE to 1546 CE | 17.0, 95.8 | 1330, 1420, 1510 |
+| 14 | Q1232887 | County of Savoy (Wikipedia: County of Savoy) | 1260 CE to 1539 CE | 45.5, 7.0 | 1300, 1400, 1495 |
+| 15 | Q1796223 | Kingdom of Lunda (Wikipedia: Kingdom of Lunda) | 1709 CE to 1889 CE | -6.2, 14.7 | 1735, 1800, 1860 |
+| 16 | Q200229 | House of Savoy (Wikipedia: House of Savoy) | 1564 CE to 1720 CE | 45.0, 7.5 | 1585, 1640, 1695 |
+| 17 | Q849623 | Oyo Empire (Wikipedia: Oyo Empire) | 1609 CE to 1835 CE | 7.2, 3.0 | 1645, 1720, 1800 |
+| 18 | Q918153 | Ceylon (Wikipedia: Sri Lanka) | 1236 CE to 1506 CE | 7.1, 80.8 | 1275, 1370, 1465 |
+| 19 | Q168352 | House of Ascania (Wikipedia: House of Ascania) | 1260 CE to 1486 CE | 51.2, 13.3 | 1295, 1375, 1450 |
+| 20 | Q463871 | Lower Egypt (Wikipedia: Old Kingdom of Egypt) | 2200 BCE to 2001 BCE | 30.4, 31.3 | -2170, -2100, -2030 |
 
 Reply now with only the JSON array.

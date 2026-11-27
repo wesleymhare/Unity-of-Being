@@ -1,4 +1,4 @@
-# Batch 016 of 047: polities that lasted 100+ years
+# Batch 016 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q1057118 | Chenla (Wikipedia: Chenla) | 555 CE to 805 CE | 15.0, 105.9 | 590, 680, 770 |
-| 2 | Q752662 | Hafsid Dynasty (Wikipedia: Hafsid dynasty) | 1236 CE to 1571 CE | 35.6, 9.1 | 1285, 1405, 1520 |
-| 3 | Q1469742 | Sunda Kingdom (Wikipedia: Sunda Kingdom) | 674 CE to 1578 CE | -6.6, 106.7 | 810, 1125, 1440 |
-| 4 | Q1143524 | Qi (Wikipedia: Qi (state)) | 750 BCE to 204 BCE | 37.3, 117.5 | -670, -475, -285 |
-| 5 | Q175276 | Kingdom of León (Wikipedia: Kingdom of León) | 911 CE to 1235 CE | 42.4, -5.2 | 960, 1071, 1185 |
-| 6 | Q1154406 | Ashikaga Shogunate (Wikipedia: Ashikaga shogunate) | 1344 CE to 1571 CE | 36.7, 139.4 | 1380, 1460, 1535 |
-| 7 | Q3271735 | Kingdom of Arles (Wikipedia: Kingdom of Arles) | 936 CE to 1384 CE | 46.5, 6.6 | 1005, 1160, 1315 |
-| 8 | Q1155700 | Rattanakosin Kingdom (Wikipedia: Rattanakosin Kingdom (1782–1932)) | 1783 CE to 1931 CE | 15.3, 100.6 | 1820, 1895 |
-| 9 | Q1517159 | Hadhramaut (Wikipedia: Hadhramaut) | 700 BCE to 305 CE | 15.6, 49.3 | -550, -200, 155 |
-| 10 | Q1991742 | Kingdom of Alba (Wikipedia: Kingdom of Alba) | 900 CE to 1293 CE | 56.9, -3.7 | 960, 1095, 1235 |
-| 11 | Q105313 | Kingdom of Wessex (Wikipedia: Wessex) | 534 CE to 935 CE | 51.4, -1.7 | 595, 735, 875 |
-| 12 | Q844750 | Zapotec Civilization (Wikipedia: Zapotec civilization) | 500 BCE to 895 CE | 17.1, -96.8 | -290, 200, 685 |
-| 13 | Q577867 | Kingdom of Poland (Wikipedia: Kingdom of Poland) | 1305 CE to 1449 CE | 50.5, 20.9 | 1340, 1415 |
-| 14 | Q733 | Paraguay (Wikipedia: Paraguay) | 1811 CE to 2026 CE | -23.2, -55.6 | 1845, 1920, 1995 |
-| 15 | Q5636647 | Sind-Habbari Dynasty (Wikipedia: Habbari dynasty) | 860 CE to 1201 CE | 27.4, 69.2 | 910, 1030, 1150 |
+| 1 | Q620765 | Lydia (Wikipedia: Lydia) | 700 BCE to 541 BCE | 39.0, 30.7 | -675, -620, -565 |
+| 2 | Q156173 | Kingdom of Numidia (Wikipedia: Jugurtha) | 197 BCE to 47 BCE | 35.7, 3.6 | -175, -120, -70 |
+| 3 | Q1297894 | County of Ribagorza (Wikipedia: County of Ribagorza) | 866 CE to 1084 CE | 42.0, -4.6 | 900, 975, 1050 |
+| 4 | Q662410 | Twenty-sixth Dynasty of Egypt (Wikipedia: Twenty-sixth Dynasty of Egypt) | 615 BCE to 501 BCE | 26.6, 31.1 | -585, -530 |
+| 5 | Q111471 | Dál Riata (Wikipedia: Dál Riata) | 540 CE to 899 CE | 57.1, -4.8 | 595, 720, 845 |
+| 6 | Q13048507 | Bavarians (Wikipedia: Bavarians) | 540 CE to 787 CE | 47.6, 11.2 | 575, 665, 750 |
+| 7 | Q1317991 | Đại Việt (Wikipedia: Mạc dynasty) | 1529 CE to 1833 CE | 21.3, 105.9 | 1575, 1680, 1785 |
+| 8 | Q7135130 | Paramara Dynasty (Wikipedia: Paramara dynasty) | 980 CE to 1235 CE | 24.2, 76.3 | 1020, 1110, 1195 |
+| 9 | Q5261548 | Qasimids (Wikipedia: Rassid dynasty) | 1636 CE to 1802 CE | 15.5, 45.2 | 1660, 1720, 1775 |
+| 10 | Q382593 | New Netherland (Wikipedia: New Netherland) | 1622 CE to 1802 CE | -6.2, -37.5 | 1650, 1710, 1775 |
+| 11 | Q321371 | Cimmerian Bosporus (Wikipedia: Bosporan Kingdom) | 404 BCE to 372 CE | 46.6, 38.9 | -290, -15, 255 |
+| 12 | Q207017 | Ziyadid dynasty (Wikipedia: Ziyadid dynasty) | 866 CE to 1138 CE | 14.5, 44.6 | 905, 1000, 1095 |
+| 13 | Q187979 | Early Dynastic Period of Egypt (Wikipedia: Early Dynastic Period (Egypt)) | 3000 BCE to 2501 BCE | 30.4, 31.2 | -2925, -2750, -2575 |
+| 14 | Q914898 | Kingdom of Khotan (Wikipedia: Kingdom of Khotan) | 888 CE to 1009 CE | 39.9, 78.5 | 920, 980 |
+| 15 | Q2577303 | Kingdom of Sardinia (Wikipedia: Kingdom of Sardinia (1720-1861)) | 1721 CE to 1861 CE | 43.8, 11.3 | 1755, 1825 |
+| 16 | Q17161 | Etruscans (Wikipedia: Etruscan civilization) | 750 BCE to 265 BCE | 43.8, 11.1 | -675, -510, -340 |
+| 17 | Q307697 | Zayyanid dynasty (Wikipedia: Zayyanid dynasty) | 1236 CE to 1555 CE | 35.6, 3.5 | 1285, 1395, 1505 |
+| 18 | Q4807130 | Dutch Cape Colony (Wikipedia: Dutch Cape Coast) | 1653 CE to 1805 CE | -32.9, 19.9 | 1675, 1730, 1780 |
+| 19 | Q2662372 | Principality of Minsk (Wikipedia: Principality of Minsk) | 1111 CE to 1313 CE | 54.9, 28.9 | 1140, 1210, 1285 |
+| 20 | Q16933165 | Duchy of Sandomierz (Wikipedia: Duchy of Sandomierz) | 1139 CE to 1304 CE | 50.8, 21.0 | 1165, 1220, 1280 |
 
 Reply now with only the JSON array.

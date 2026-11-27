@@ -124,10 +124,10 @@ interface CuratedEntry {
   n?: number;
 }
 /**
- * Researched figures per Wikidata id. `wealth` (gold-equivalent), `tech`, `cities` and `lingua`
- * (lingua franca and administrative writing) are the worldbuilding rows; see docs/POLITY-STATS.md.
+ * Researched figures per Wikidata id: `population`, `wealth` (gold-equivalent), `army` (standing
+ * troops) and `tech`; see docs/POLITY-STATS.md.
  */
-export type CuratedKey = 'population' | 'area' | 'army' | 'economy' | 'spending' | 'wealth' | 'tech' | 'cities' | 'lingua';
+export type CuratedKey = 'population' | 'army' | 'wealth' | 'tech';
 export type Curated = Record<string, Partial<Record<CuratedKey, CuratedEntry[]>>>;
 
 /** Maddison Project series for one country: [year, value] pairs, sparse before 1820. */
@@ -451,38 +451,6 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
     }
   }
 
-  let area: ProfileRow;
-  const curatedArea = curatedAt(curated?.area, year);
-  if (curatedArea) area = { ...curatedArea.row, label: 'Area' };
-  else {
-    const pick = data ? nearest(data.area, year) : null;
-    const box = bestCandidate(infobox?.mapped.area, year);
-    if (box && box.c.year !== undefined && (!pick || (box.distance < pick.distance && box.distance <= 200))) {
-      area = row('Area', box.c.text, { ...noteFor({ distance: box.distance, item: { year: box.c.year } }, year), source: 'Wikipedia infobox' });
-    } else if (pick) {
-      area = row('Area', `${nf.format(Math.round(pick.item.value))} km²`, { ...noteFor(pick, year), source: 'Wikidata' });
-    } else {
-      area = row('Area', box ? box.c.text : undefined, { source: 'Wikipedia infobox', ...(box?.c.year === undefined ? {} : { note: `c. ${fmtYear(box.c.year)}` }) });
-    }
-  }
-
-  const gdp = wbAt(wb?.gdp, year);
-  const gdpPc = wbAt(wb?.gdpPerCapita, year);
-  const curatedEco = curatedAt(curated?.economy, year);
-  let economy: ProfileRow;
-  if (curatedEco) economy = { ...curatedEco.row, label: 'Economy' };
-  else if (gdp && year - gdp.at <= 3) {
-    const pc = gdpPc ? `, $${nf.format(Math.round(gdpPc.value))} per person` : '';
-    economy = row('Economy', `GDP $${fmtCount(gdp.value)}${pc}`, { note: gdp.at === year ? undefined : String(gdp.at), source: 'World Bank' });
-  } else {
-    const madPc = maddisonAt(maddison?.g, year);
-    const madPop = madPc ? maddisonAt(maddison?.p, madPc.at, 5) : null;
-    if (madPc) {
-      const total = madPop ? `GDP $${fmtCount(madPc.value * madPop.value)}, ` : '';
-      economy = row('Economy', `${total}$${nf.format(madPc.value)} per person (2011 int’l $)`, { ...madNote(madPc, year), source: MADDISON_SOURCE });
-    } else economy = row('Economy', fromInfobox('economy'), { source: 'Wikipedia infobox' });
-  }
-
   const armed = wbAt(wb?.armed, year);
   const curatedArmy = curatedAt(curated?.army, year);
   let army: ProfileRow;
@@ -498,19 +466,6 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
   };
   const wealth = curatedRow('wealth', 'Wealth');
   const tech = curatedRow('tech', 'Military tech');
-  const cities = curatedRow('cities', 'Cities');
-  const lingua = curatedRow('lingua', 'Lingua franca and writing');
-
-  const share = wbAt(wb?.spendShare, year);
-  const usd = wbAt(wb?.spendUsd, year);
-  const curatedSpend = curatedAt(curated?.spending, year);
-  let spending: ProfileRow;
-  if (curatedSpend) spending = { ...curatedSpend.row, label: 'Military spending' };
-  else if (share && year - share.at <= 6) {
-    const money = usd ? `$${fmtCount(usd.value)}, ` : '';
-    spending = row('Military spending', `${money}${share.value.toFixed(1)}% of GDP`, { note: share.at === year ? undefined : String(share.at), source: 'World Bank' });
-  } else spending = row('Military spending', undefined);
-
   const existed = data && (data.inception !== undefined || data.dissolved !== undefined)
     ? `${data.inception !== undefined ? fmtYear(data.inception) : '?'} – ${data.dissolved !== undefined ? fmtYear(data.dissolved) : 'present'}`
     : undefined;
@@ -530,18 +485,14 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
     ] },
     { title: 'People', rows: [
       population,
-      cities,
       row('Languages', list(data?.languages) || fromInfobox('languages'), { source: 'Wikidata / Wikipedia infobox' }),
-      lingua,
       row('Religion', list(data?.religion) || fromInfobox('religion'), { source: 'Wikidata / Wikipedia infobox' }),
     ] },
     { title: 'Land and economy', rows: [
-      area,
       wealth,
-      economy,
       row('Currency', dated(data?.currency) || fromInfobox('currency'), { source: 'Wikidata / Wikipedia infobox' }),
     ] },
-    { title: 'Military', rows: [army, tech, spending] },
+    { title: 'Military', rows: [army, tech] },
     { title: 'Lineage', rows: [
       row('Preceded by', list(data?.before) || fromInfobox('before'), { source: 'Wikidata / Wikipedia infobox' }),
       row('Succeeded by', list(data?.after) || fromInfobox('after'), { source: 'Wikidata / Wikipedia infobox' }),

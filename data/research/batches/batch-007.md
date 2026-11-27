@@ -1,4 +1,4 @@
-# Batch 007 of 047: polities that lasted 100+ years
+# Batch 007 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q172107 | Polish-Lithuanian Commonwealth (Wikipedia: Polish-Lithuanian Commonwealth) | 1572 CE to 1793 CE | 52.2, 27.1 | 1605, 1680, 1760 |
-| 2 | Q171150 | Kingdom of Hungary (Wikipedia: Kingdom of Hungary) | 1000 CE to 1546 CE | 47.1, 21.5 | 1080, 1275, 1465 |
-| 3 | Q68962 | Avar Khaganate (Wikipedia: Pannonian Avars) | 561 CE to 805 CE | 48.1, 27.3 | 600, 685, 770 |
-| 4 | Q1191125 | Moghulistan (Wikipedia: Moghulistan) | 1463 CE to 1686 CE | 43.7, 76.7 | 1495, 1575, 1655 |
-| 5 | Q66504140 | Habsburg Monarchy (Wikipedia: Habsburg Austria) | 1487 CE to 1805 CE | 51.2, 4.5 | 1535, 1645, 1755 |
-| 6 | Q1275225 | Scandinavian minor kingdoms (Wikipedia: Vendel Period) | 500 CE to 799 CE | 58.1, 14.2 | 545, 650, 755 |
-| 7 | Q28370 | Goguryeo (Wikipedia: Goguryeo) | 36 BCE to 673 CE | 41.9, 127.2 | 70, 320, 565 |
-| 8 | Q486181 | Samanid Empire (Wikipedia: Samanid Empire) | 886 CE to 999 CE | 39.9, 68.9 | 915, 970 |
-| 9 | Q49683 | Grand Duchy of Lithuania (Wikipedia: Grand Duchy of Lithuania) | 1220 CE to 1449 CE | 55.3, 23.8 | 1255, 1335, 1415 |
-| 10 | Q631210 | Nogai Horde (Wikipedia: Nogai Horde) | 1450 CE to 1737 CE | 50.7, 51.8 | 1495, 1595, 1695 |
-| 11 | Q128904 | Elam (Wikipedia: Elam) | 2200 BCE to 601 BCE | 31.7, 49.1 | -1960, -1400, -840 |
-| 12 | Q837187 | Hamdanid Emirates (Wikipedia: Hamdanid dynasty) | 936 CE to 1259 CE | 35.7, 42.1 | 985, 1100, 1210 |
-| 13 | Q179876 | Kingdom of England (Wikipedia: Kingdom of England) | 1210 CE to 1708 CE | 52.4, -1.5 | 1285, 1460, 1635 |
-| 14 | Q5062192 | Centralist Mexico (Wikipedia: Centralist Republic of Mexico) | 1836 CE to 2015 CE | 20.7, -102.0 | 1868, 1925, 1990 |
-| 15 | Q5257 | Satavahana Dynasty (Wikipedia: Satavahana dynasty) | 225 BCE to 223 CE | 17.4, 78.8 | -160, 1, 155 |
+| 1 | Q213649 | Scandinavian minor kingdoms (Wikipedia: Viking Age) | 800 CE to 1002 CE | 60.5, 7.7 | 830, 900, 970 |
+| 2 | Q911440 | Protectorate of the Western Regions (Wikipedia: Protectorate of the Western Regions) | 306 CE to 601 CE | 39.5, 81.3 | 350, 455, 555 |
+| 3 | Q1196201 | Tuyuhun (Wikipedia: Tuyuhun) | 287 CE to 665 CE | 39.3, 91.6 | 345, 475, 610 |
+| 4 | Q7380487 | Kingdom of Pontus (Wikipedia: Kingdom of Pontus) | 281 BCE to 67 CE | 39.6, 33.5 | -230, -105, 15 |
+| 5 | Q5324 | Gurjara-Pratihara Dynasty (Wikipedia: Gurjara-Pratihara dynasty) | 732 CE to 1039 CE | 25.0, 74.3 | 780, 885, 995 |
+| 6 | Q577668 | Khanate of Bukhara (Wikipedia: Khanate of Bukhara) | 1516 CE to 1787 CE | 38.6, 64.2 | 1555, 1650, 1745 |
+| 7 | Q194355 | House of Jagiellon (Wikipedia: Jagiellonian dynasty) | 1450 CE to 1571 CE | 52.1, 29.9 | 1480, 1540 |
+| 8 | Q188161 | Dutch East Indies (Wikipedia: Dutch East Indies) | 1800 CE to 1949 CE | 32.0, 55.8 | 1835, 1910 |
+| 9 | Q68518 | Haudenosaunee (Wikipedia: Iroquois) | 1450 CE to 1782 CE | 40.7, -80.7 | 1500, 1615, 1730 |
+| 10 | Q189326 | Qajar Dynasty (Wikipedia: Qajar dynasty) | 1788 CE to 1923 CE | 32.0, 55.0 | 1820, 1890 |
+| 11 | Q234197 | Srivijaya (Wikipedia: Srivijaya) | 682 CE to 1293 CE | -3.7, 104.2 | 775, 990, 1200 |
+| 12 | Q2662180 | Qocho Kingdom (Wikipedia: Qocho) | 860 CE to 1138 CE | 42.1, 88.5 | 900, 1000, 1095 |
+| 13 | Q28513 | Hungarian Nationalists (Wikipedia: Austria-Hungary) | 1849 CE to 2015 CE | 46.1, 19.5 | 1875, 1918, 1990 |
+| 14 | Q829356 | Makuria (Wikipedia: Makuria) | 347 CE to 1518 CE | 19.2, 32.6 | 525, 930, 1340 |
+| 15 | Q20 | Kingdom of Norway (Wikipedia: Norway) | 1905 CE to 2026 CE | 60.4, 7.7 | 1935, 1995 |
+| 16 | Q65968 | House of Habsburg (Wikipedia: House of Habsburg) | 1260 CE to 1515 CE | 47.8, 16.7 | 1300, 1390, 1475 |
+| 17 | Q47690 | Babylonia (Wikipedia: Babylonia) | 1800 BCE to 801 BCE | 31.9, 46.5 | -1650, -1300, -950 |
+| 18 | Q419 | Republic of Peru (Wikipedia: Peru) | 1822 CE to 2026 CE | -11.0, -73.2 | 1855, 1925, 1995 |
+| 19 | Q28573 | Inca Empire (Wikipedia: Inca Empire) | 1440 CE to 1571 CE | -18.9, -66.7 | 1475, 1540 |
+| 20 | Q856691 | Rashtrakuta Dynasty (Wikipedia: Rashtrakuta dynasty) | 755 CE to 989 CE | 19.3, 77.1 | 790, 870, 955 |
 
 Reply now with only the JSON array.

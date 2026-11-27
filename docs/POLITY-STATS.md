@@ -7,8 +7,8 @@ glance. A row with no figure shows a dash instead of disappearing. Order:
 |---|---|
 | **Government** | Government form, **Head of state**, **Head of government** (for the year), Capital (for the year), Existed; a fold-out "Rulers through time" lists every ruler on record |
 | **People** | Population, Languages, Religion |
-| **Land and economy** | Area, Economy (GDP and per person), Currency (for the year) |
-| **Military** | Armed forces, Military spending |
+| **Land and economy** | Wealth, Currency (for the year) |
+| **Military** | Standing troops, Military tech |
 | **Lineage** | Preceded by, Succeeded by, Part of (realm) |
 
 The flag or coat of arms (for the year) is the first thing under the title; there is no separate
@@ -58,28 +58,32 @@ To add a row that has a fixed place: add its key to `RowKey` and `RULES` in `src
 then to the label and section tables above `buildGenericSheet` in `src/profile.ts` (and to
 `buildSheet` if polities should show a dash for it).
 
-## Worldbuilding rows (built 18 Nov 2026)
+## Worldbuilding rows (built 18 Nov 2026, trimmed 26 Nov 2026)
 **Principle.** Wikipedia (infobox and lead) keeps what it covers well: prose, rulers, capital, languages,
-religion, dates, events. The researched layer adds only simple, comparable figures for worldbuilding,
-chosen by the owner:
+religion, dates, events. The researched layer adds only simple, comparable figures, now with a strategy
+game in mind:
 
 | Sheet section | Row | What it holds |
 |---|---|---|
 | People | **Population** | existing row (World Bank, researched figure, Maddison, Wikidata, infobox) |
-| People | **Cities** | up to five largest cities with their populations that year |
-| People | **Lingua franca and writing** | language(s) of administration or lingua franca, and the administrative script(s) |
 | Land and economy | **Wealth** | tonnes of gold-equivalent: annual economic output (GDP), else annual state revenue, else the treasury, with the conversion shown |
 | Military | **Standing troops** | standing or permanently embodied troops (the old "Armed forces" row, renamed), plus a few words on what they were |
 | Military | **Military tech** | the most advanced material in regular use (Stone, Bronze, Iron, Steel, Gunpowder, Industrial, Nuclear) and the main arm |
 
+**Removed on 26 Nov 2026 (owner request):** the Cities, Lingua franca and writing, Area, Economy and
+Military spending rows. The polity sheet is now 15 fixed rows: Government (Government, Head of state,
+Head of government, Capital, Existed), People (Population, Languages, Religion), Land and economy
+(Wealth, Currency), Military (Standing troops, Military tech), Lineage (Preceded by, Succeeded by,
+Part of). Other Wikipedia infobox rows (such as "Largest city") still appear in their section. Other
+entities (provinces and so on) keep their own rows.
+
 **Wealth in gold.** One universal measure across eras: tonnes of gold-equivalent, a year's output or
 revenue (or the treasury's total), converted with the period's own coinage and metal ratios (for example
 Rome in 150 CE: about 20 billion sesterces, 100 sesterces to the aureus, 7.3 g of gold each, about 1,500 t).
-The basis (GDP, revenue or treasury) is always stated. It sits beside the existing "Economy" row, which keeps
-modern dollar figures.
+The basis (GDP, revenue or treasury) is always stated.
 
 **Storage.** `public/data/polity-stats.json`, keyed by Wikidata id, with the keys `population`, `army`
-(standing troops), `tech`, `wealth`, `cities`, `lingua` (and the older `area`, `economy`, `spending`).
+(standing troops), `tech` and `wealth`.
 Every entry is `{ y, v, src, conf, by, n? }`: the year, the text shown, the source, `conf` (high, medium or
 low), `by` (`curated` or `ai`) and, where there is one, the number behind the text (`n`). Entries with
 `by: "ai"` show on the sheet as "unverified, <confidence>" with the source marked AI-filled, and are only
@@ -97,13 +101,14 @@ Tried in this order, per row (`src/profile.ts`):
    person, armed forces personnel (about 1985 on), military spending. Looked up by the state's ISO
    code from Wikidata (P298).
 3. **Wikipedia infobox:** fallback text for a row, or a dated value when it is nearer the slider year.
-4. **Wikidata (CC0):** population and area (dated values: the nearest year to the slider is shown,
+4. **Wikidata (CC0):** population (and area on non-polity sheets; dated values: the nearest year to the slider is shown,
    marked "c. 1520" and greyed when more than 120 years away), capital and currency (the one in use
    that year), government, languages, religion, predecessors and successors.
 
 ## Coverage today (honest)
-- Good for modern states (about 1960 to 2026): population, economy, armed forces, spending.
-- Patchy before that. Wikidata has dated population or area for some polities and none for others.
+- Good for modern states (about 1960 to 2026): population and standing troops (World Bank armed forces).
+  Wealth and military tech come only from researched entries.
+- Patchy before that. Wikidata has dated population for some polities and none for others.
   **Armed forces before the modern era are mostly dashes**: there is no single open dataset, and
   the figures that exist are scholarly estimates with wide ranges.
 - The sheet only reports what a source says. It never guesses.
@@ -115,9 +120,8 @@ Tried in this order, per row (`src/profile.ts`):
   "Q12544": {
     "army":       [{ "y": 150, "v": "about 300,000 to 400,000 (legions and auxiliaries)", "src": "source note" }],
     "population": [{ "y": 150, "v": "about 60 million", "src": "source note" }],
-    "area":       [{ "y": 117, "v": "about 5 million km²", "src": "source note" }],
-    "economy":    [],
-    "spending":   []
+    "wealth":     [],
+    "tech":       []
   }
 }
 ```
@@ -127,11 +131,9 @@ Tried in this order, per row (`src/profile.ts`):
 `public/data/maddison.json` (built by `data/build-maddison.py` from the Maddison Project Database 2023,
 CC BY 4.0) gives population and GDP per person for 169 countries from 1 CE: sparse before 1820
 (1, 1000, 1500, 1600, 1700), yearly after. It is used when a state has an ISO code in Wikidata (or is
-the USSR, Yugoslavia or Czechoslovakia), in these rows:
+the USSR, Yugoslavia or Czechoslovakia), in this row:
 - **Population:** after the World Bank and curated figures; chosen over Wikidata or the infobox when its
   year is at least as close to the slider.
-- **Economy:** after the World Bank; GDP per person in 2011 international dollars, plus a total GDP when a
-  population figure within 5 years exists.
 Its series follow **present-day borders**, so the row's visible note says "today's borders" and a figure
 more than 120 years from the slider is greyed. It never uses a figure more than 150 years away.
 

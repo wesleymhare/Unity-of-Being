@@ -5,7 +5,7 @@ Each file holds the instructions plus a table of polities and the years to answe
 public/data/polity-stats.json. See docs/RESEARCH-BATCHES.md.
 
 Run from the repo root:
-    python data/research/make-batches.py                  # polities that lasted 100+ years, 15 per file
+    python data/research/make-batches.py                  # polities that lasted 100+ years, 20 per file
     python data/research/make-batches.py --min-years 50 --size 12
 """
 import argparse
@@ -111,9 +111,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {{"name": ..., "pop": number}}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: {json.dumps(WEALTH_BASES)}.
 
@@ -122,7 +119,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {{"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{{"name": "Rome", "pop": 1000000}}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}}]}}]
 Leave a field out (or null) when you do not know it. Keep the order of the table."""
 
@@ -130,7 +126,7 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--min-years', type=int, default=100, help='only polities that lasted this long')
-    ap.add_argument('--size', type=int, default=15, help='polities per file')
+    ap.add_argument('--size', type=int, default=20, help='polities per file')
     args = ap.parse_args()
 
     chosen = [p for p in polities() if p['e'] - p['s'] >= args.min_years and p['qid']]

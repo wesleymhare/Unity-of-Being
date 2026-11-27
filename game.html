@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conquest · Unity of Being</title>
+  <meta name="description" content="A simple real-time strategy game on the Unity of Being historical map.">
+  <meta name="theme-color" content="#161d24">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <canvas id="map" aria-label="World map. Click a nation to choose or attack it."></canvas>
+
+  <section id="setup" class="card">
+    <h1>Conquest</h1>
+    <p class="muted">Real-time strategy on the historical map. <a href="./">Back to the map</a></p>
+    <h2>Start year</h2>
+    <div id="years" class="choices" role="group" aria-label="Start year"></div>
+    <h2><label for="pick">Nation</label></h2>
+    <input id="pick" type="search" list="nation-list" placeholder="Type a name, or click the map" autocomplete="off">
+    <datalist id="nation-list"></datalist>
+    <dl id="nation-card" hidden></dl>
+    <h2>Goal</h2>
+    <div id="goals" class="choices" role="group" aria-label="Goal"></div>
+    <h2>Difficulty</h2>
+    <div id="levels" class="choices" role="group" aria-label="Difficulty"></div>
+    <button id="start" type="button" class="primary" disabled>Choose a nation</button>
+    <p class="muted small">Click land to attack it with part of your army. Across water, a fleet sails there. Troops grow fastest when your army is about half full.</p>
+  </section>
+
+  <header id="hud" class="bar" hidden>
+    <div class="who"><span id="swatch"></span><strong id="me-name"></strong></div>
+    <div class="stat"><span>Troops</span><b id="me-troops"></b><i class="meter"><i id="me-meter"></i></i></div>
+    <div class="stat"><span>Gold</span><b id="me-gold"></b></div>
+    <div class="stat"><span>Land</span><b id="me-land"></b></div>
+    <div class="stat"><span>Time</span><b id="clock"></b></div>
+    <div class="speed">
+      <button id="pause" type="button" title="Pause (Space)">Pause</button>
+      <button type="button" data-speed="1" title="Normal speed (1)">1×</button>
+      <button type="button" data-speed="2" title="Double speed (2)">2×</button>
+      <button type="button" data-speed="4" title="Four times speed (3)">4×</button>
+      <button id="quit" type="button">Quit</button>
+    </div>
+  </header>
+
+  <ol id="board" class="card" hidden></ol>
+  <div id="news" role="status" aria-live="polite"></div>
+
+  <footer id="controls" class="bar" hidden>
+    <label class="send" for="share"><span id="share-label"></span><input id="share" type="range" min="5" max="90" step="5" value="35"></label>
+    <button id="hire" type="button" title="Buy troops (H)"></button>
+    <button id="fort" type="button" title="Place a fort on your land (F)" aria-pressed="false"></button>
+    <div id="wars"></div>
+  </footer>
+
+  <div id="tip" class="card" hidden></div>
+
+  <section id="end" class="card" hidden>
+    <h1 id="end-title"></h1>
+    <p id="end-text"></p>
+    <button id="again" type="button" class="primary">Play again</button>
+  </section>
+
+  <script type="module" src="/src/game/main.ts"></script>
+</body>
+</html>

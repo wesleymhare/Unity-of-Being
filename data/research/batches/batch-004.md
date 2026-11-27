@@ -1,4 +1,4 @@
-# Batch 004 of 047: polities that lasted 100+ years
+# Batch 004 of 035: polities that lasted 100+ years
 
 You are a careful historian filling a worldbuilding database. For each polity below and each
 year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
@@ -18,9 +18,6 @@ FIELDS (per polity and year)
   (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
   Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
   (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
-- `cities`: up to 5 largest cities, each {"name": ..., "pop": number}.
-- `lingua`: language(s) of administration or lingua franca (up to 3 short strings).
-  `writing`: administrative script(s) or writing system(s) (up to 3 short strings).
 
 Allowed `wealth_basis`: ["GDP", "revenue", "treasury"].
 
@@ -29,7 +26,6 @@ OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no ot
   {"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
    "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
    "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "cities": [{"name": "Rome", "pop": 1000000}], "lingua": ["Latin", "Greek"], "writing": ["Latin alphabet", "Greek alphabet"],
    "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}]}]
 Leave a field out (or null) when you do not know it. Keep the order of the table.
 
@@ -37,20 +33,25 @@ Leave a field out (or null) when you do not know it. Keep the order of the table
 
 | # | Wikidata | Polity | Existed | Centre (lat, lng) | Years to answer (CE/BCE) |
 |---|---|---|---|---|---|
-| 1 | Q408 | Commonwealth of Australia (Wikipedia: Australia) | 1905 CE to 2026 CE | -23.1, 132.2 | 1935, 1995 |
-| 2 | Q155361 | Rouran Khaganate (Wikipedia: Rouran Khaganate) | 402 CE to 554 CE | 45.0, 108.7 | 425, 480, 530 |
-| 3 | Q1471995 | Qin (Wikipedia: Qin (state)) | 750 BCE to 219 BCE | 35.4, 109.8 | -670, -485, -300 |
-| 4 | Q146246 | Kingdom of the Franks (Wikipedia: Francia) | 462 CE to 849 CE | 49.8, 5.0 | 520, 655, 790 |
-| 5 | Q207162 | Kingdom of France (Wikipedia: Kingdom of France) | 990 CE to 1847 CE | 47.9, 2.6 | 1120, 1420, 1720 |
-| 6 | Q201705 | Khmer Empire (Wikipedia: Khmer Empire) | 800 CE to 1867 CE | 13.5, 103.7 | 960, 1335, 1705 |
-| 7 | Q187985 | Tibetans (Wikipedia: Tibetan people) | 850 CE to 1259 CE | 32.9, 88.8 | 910, 1055, 1200 |
-| 8 | Q705904 | Seleucid Empire (Wikipedia: Seleucid dynasty) | 318 BCE to 64 BCE | 31.8, 46.4 | -280, -190, -100 |
-| 9 | Q3708094 | Great Seljuk Empire (Wikipedia: Seljuk Empire) | 1040 CE to 1201 CE | 35.6, 59.4 | 1065, 1120, 1175 |
-| 10 | Q215443 | Swedish Empire (Wikipedia: Swedish Empire) | 1612 CE to 1814 CE | 66.0, 18.7 | 1640, 1715, 1785 |
-| 11 | Q484195 | Timurid Empire (Wikipedia: Timurid Empire) | 1375 CE to 1506 CE | 38.4, 70.8 | 1410, 1475 |
-| 12 | Q1923401 | Dzungar Khanate (Wikipedia: Dzungar Khanate) | 1609 CE to 1756 CE | 44.9, 85.5 | 1618, 1720 |
-| 13 | Q42534 | Indus Valley Civilization (Wikipedia: Indus Valley Civilisation) | 2700 BCE to 1701 BCE | 29.3, 76.1 | -2550, -2200, -1850 |
-| 14 | Q12844800 | Ghaznavid Empire (Wikipedia: Ghaznavids) | 962 CE to 1191 CE | 33.3, 67.5 | 995, 1075, 1155 |
-| 15 | Q7352 | Western Jin (Wikipedia: Jin dynasty (266-420)) | 265 CE to 425 CE | 27.9, 105.1 | 290, 345, 400 |
+| 1 | Q521263 | Tibet (Wikipedia: History of Tibet) | 1363 CE to 1793 CE | 32.2, 92.7 | 1430, 1580, 1730 |
+| 2 | Q25979 | Kushan Empire (Wikipedia: Kushan Empire) | 43 CE to 346 CE | 30.6, 71.4 | 90, 195, 300 |
+| 3 | Q29 | Kingdom of Spain (Wikipedia: Spain) | 1516 CE to 2026 CE | 40.0, -3.5 | 1581, 1770, 1931 |
+| 4 | Q161205 | Safavid Dynasty (Wikipedia: Safavid dynasty) | 1502 CE to 1726 CE | 32.8, 58.5 | 1535, 1615, 1690 |
+| 5 | Q241790 | Kingdom of Kush (Wikipedia: Kingdom of Kush) | 1000 BCE to 346 CE | 17.7, 33.1 | -800, -325, 145 |
+| 6 | Q83142 | Yenisei Kyrgyz (Wikipedia: Yenisei Kyrgyz) | 555 CE to 1219 CE | 55.4, 97.3 | 655, 885, 1120 |
+| 7 | Q41137 | Assyria (Wikipedia: Assyria) | 1800 BCE to 901 BCE | 37.1, 41.6 | -1665, -1350, -1035 |
+| 8 | Q3402317 | Tümed (Wikipedia: Tumed) | 1547 CE to 1699 CE | 47.0, 92.2 | 1570, 1625, 1675 |
+| 9 | Q240123 | Indo-Scythians (Wikipedia: Indo-Scythians) | 144 BCE to 282 CE | 27.5, 71.9 | -80, 70, 220 |
+| 10 | Q4958 | Liao Dynasty (Wikipedia: Liao dynasty) | 911 CE to 1125 CE | 43.5, 116.2 | 945, 1020, 1095 |
+| 11 | Q207521 | Ethiopian Empire (Wikipedia: Ethiopian Empire) | 1272 CE to 1935 CE | 8.5, 38.5 | 1370, 1605, 1835 |
+| 12 | Q62623 | Kalmar Union (Wikipedia: Kalmar Union) | 1402 CE to 1525 CE | 61.8, 13.6 | 1435, 1495 |
+| 13 | Q28567 | Mayan City-States (Wikipedia: Maya civilization) | 247 BCE to 1546 CE | 16.4, -91.0 | 20, 650, 1275 |
+| 14 | Q41761342 | White Huns (Wikipedia: White Huns) | 410 CE to 560 CE | 32.7, 68.1 | 430, 485, 540 |
+| 15 | Q487829 | Chagatai Khanate (Wikipedia: Chagatai Khanate) | 1294 CE to 1462 CE | 41.0, 77.3 | 1320, 1380, 1435 |
+| 16 | Q11774 | Gupta Empire (Wikipedia: Gupta Empire) | 324 CE to 554 CE | 27.5, 73.8 | 360, 440, 520 |
+| 17 | Q2118293 | Turks (Wikipedia: Turk) | 666 CE to 1055 CE | 44.0, 76.5 | 717, 860, 995 |
+| 18 | Q467985 | Yuezhi (Wikipedia: Yuezhi) | 404 BCE to 42 CE | 39.8, 80.2 | -335, -180, -25 |
+| 19 | Q62943 | Maurya Empire (Wikipedia: Maurya Empire) | 318 BCE to 171 BCE | 23.5, 79.5 | -280, -210 |
+| 20 | Q208404 | Kingdom of Armenia (Wikipedia: Kingdom of Armenia (antiquity)) | 326 BCE to 489 CE | 39.2, 43.2 | -211, 80, 365 |
 
 Reply now with only the JSON array.

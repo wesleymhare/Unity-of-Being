@@ -1,6 +1,7 @@
 .scrub-track { position: relative; }
 #era-markers { position: absolute; top: 0; left: 0; right: 0; height: 20px; pointer-events: none; z-index: 2; }
-.era-marker { position: absolute; top: 4px; transform: translateX(-50%); width: 7px; height: 12px; border: 0; padding: 0; background: transparent; color: #ef4444; font-size: 12px; line-height: 12px; cursor: pointer; pointer-events: auto; }
+.era-marker { position: absolute; top: -4px; transform: translateX(-50%); width: 24px; height: 28px; border: 0; padding: 0; background: transparent; color: #ef4444; font-size: 0; cursor: pointer; pointer-events: auto; }
+.era-marker::before { content: ''; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 12px solid currentColor; }
 .era-marker:hover, .era-marker[data-current] { color: #ff7777; }
 #era-dialog { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; width: min(1200px,calc(100vw - 24px)); max-height: 92dvh; padding: 8px; }
 #era-dialog::backdrop { background: #0009; }

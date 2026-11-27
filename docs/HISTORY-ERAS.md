@@ -74,3 +74,10 @@ so the owner does not need to redo a pasted packet solely because the vocabulary
 Not visually/browser-tested: native dialog focus, rendered caret alignment, the compact bar on phones, and source-card appearance. No desktop control, Git, commit, push, publication or source-page
 edits. Next: inspect the local map's slider, click crowded modern markers and confirm cards, then inspect
 Tech era rows and the 1946 unassigned interval. Research queue still continues at batch 004.
+
+## Larger caret adjustment (27 Nov 2026)
+Owner asked for larger red carets and explicitly allowed them to overlap the chronology line.
+Use an 18-by-12 px CSS triangle (not a font-dependent tiny glyph), centred on the line, inside a
+24-by-28 px button extending above/below the existing 20 px track overlay. Keep the original footer
+height, year controls and map area. Original HTML popup and nearest-boundary click logic are unchanged.
+Production build passes. Publishing is authorised by the owner's preceding push request.

@@ -12,11 +12,12 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from schema import ALLOWED_ARMS, ALLOWED_TECH, WEALTH_BASES  # noqa: E402
+from schema import ALLOWED_ARMS, ALLOWED_TECH, WEALTH_BASES, PROMPT_VERSION, RESEARCH_END  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PROPS = os.path.join(ROOT, 'public', 'data', 'polities-props.json')
@@ -87,47 +88,131 @@ def sample_years(s, e, covered):
         y = int(round(y / 5.0) * 5) if span >= 30 else int(round(y))
         y = snap_to_map(min(max(y, s), e), covered)
         if y == 0:
-            y = 1
+            alternatives = [v for a, b in covered for v in (a, b, -1, 1) if v != 0 and a <= v <= b]
+            if not alternatives:
+                continue
+            y = min(alternatives, key=lambda v: (abs(v), -v))
         if y not in years:
             years.append(y)
     return years
 
 
-PROMPT = f"""You are a careful historian filling a worldbuilding database. For each polity below and each
-year listed for it, give your best estimates of the fields below. Accuracy matters more than completeness.
+PROMPT = f"""You are researching starting statistics for historical polities, not designing game balance.
+This is contract version {PROMPT_VERSION}. Complete your source, identity and consistency checks BEFORE
+returning the answer. Return your corrected final result in one response; do not ask the owner to run
+separate research passes. Estimates are wanted where defensible, with the method stated.
 
-RULES
-- Unknown means null. Never invent a figure to fill a gap. A rough, honest estimate is fine; a made-up one is not.
-- Every snapshot needs `src`: a real work (author, year, title) or a Wikipedia article title. Do not write
-  "general knowledge", "various" or "n/a". Every snapshot needs `conf`: "high", "medium" or "low".
-- Answer for the exact year listed, for this polity only (not the whole region or later periods).
+FIRST: IDENTITY AND TERRITORY
+- The table's dates and labels are MAP COVERAGE, NOT certified dates of historical existence.
+- Check that the named polity actually existed in each requested year. Do not silently use a successor,
+  predecessor, a namesake or today's state. For an impossible or unresolved identity, retain that year
+  with identity_status="invalid", four null values and missing_reasons explaining the problem.
+- For valid entries use identity_status="valid" and scope: a short description of the territory covered.
+  Use that SAME scope for people, troops and wealth. Empire-wide population cannot be paired silently
+  with metropolitan-only troops or revenue. Exclude former colonies already independent that year.
+- A point labelled Centre is just a map anchor; it is NOT an instruction to use only that province.
 
-FIELDS (per polity and year)
-- `population`: people in the polity (number).
-- `troops`: standing or permanently embodied troops (number), `troops_note`: 2 to 6 words on what they were.
-- `tech`: one or two of {json.dumps(ALLOWED_TECH)}: the most advanced material in regular military use.
-  `main_arm`: one of {json.dumps(ALLOWED_ARMS)}.
-- `wealth_t_gold`: wealth in TONNES OF GOLD-EQUIVALENT (number). Use annual economic output if you can estimate it
-  (`wealth_basis`: "GDP"), else annual state revenue ("revenue"), else the treasury ("treasury").
-  Convert with the period's own coinage and metal ratios; show it briefly in `wealth_note`
-  (for example "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold").
+RESEARCH ALL FOUR FIELDS FOR EVERY REQUESTED YEAR
+1. population: people within the stated polity/scope, not today's borders. A nearby dated count may be
+   interpolated/extrapolated conservatively; state the reference year and method in methods.population.
+2. troops: standing/permanently embodied personnel, including permanently paid garrisons/auxiliaries
+   where appropriate. NOT the total levy, wartime mobilisation, paper establishment or all adult men.
+   troops_basis must be "standing", "mixed", "mobilised" or "unknown". A mixed/mobilised figure is not
+   a standing-army answer: leave troops null unless a standing component can be defensibly separated.
+   troops_note: a few words naming included services/forces. Check unit names against the exact year
+   (for example, do not put streltsy in Moscow in 1510). Explain uncertainty in methods.troops.
+3. tech: one or two of {json.dumps(ALLOWED_TECH)} in regular military use, not a prototype, isolated
+   elite possession or another state's arsenal. main_arm: one of {json.dumps(ALLOWED_ARMS)}.
+4. wealth_t_gold: tonnes of gold-equivalent. Actively research/estimate this field for EVERY snapshot;
+   do not skip the entire column because no source states a ready-made gold number. Prefer annual GDP,
+   else annual state revenue, else treasury stock; wealth_basis is {json.dumps(WEALTH_BASES)}.
+   Use a documented period-specific monetary/metal conversion. wealth_note must show the original
+   amount and units, conversion rate and arithmetic yielding tonnes (1 tonne = 1,000,000 grams).
+   Do not multiply historical GDP in modern international dollars by today's gold price. Do not confuse
+   annual revenue/output with a stock of treasury gold. methods.wealth explains estimates and coverage.
 
-Allowed `wealth_basis`: {json.dumps(WEALTH_BASES)}.
+EVIDENCE AND GAPS
+- src: real work(s) with author/year/title or real article titles; add section/table/page or a specific
+  dated figure where available. source_refs maps each non-null field (population, troops, tech, wealth)
+  to the particular reference and locator supporting it. Reuse compact references where appropriate.
+- Do not fabricate citations, page numbers, access claims, exact-year measurements or precision.
+  If you cannot browse, say so in methods; distinguish remembered estimates from inspected evidence.
+- conf: "high", "medium" or "low"; interpolations and uncertain reconstructions are normally low.
+- A defensible estimate is better than an unexplained null. If evidence or a monetary conversion is
+  genuinely unavailable, use null and a SPECIFIC missing_reasons entry (population, troops, tech,
+  wealth). A reasoned null is an acceptable completed attempt; an omitted field is not.
 
-OUTPUT: reply with ONLY one JSON array inside a single ```json code block, no other text, in this shape:
-[{{"qid": "Q12544", "name": "Name as given", "snapshots": [
-  {{"year": 150, "population": 60000000, "troops": 400000, "troops_note": "legions and auxiliaries",
-   "tech": ["Iron"], "main_arm": "infantry", "wealth_t_gold": 1500, "wealth_basis": "GDP",
-   "wealth_note": "about 20bn sesterces; 1 aureus = 100 sesterces = 7.3 g gold",
-   "src": "Scheidel and Friesen 2009; Wikipedia: Demographics of the Roman Empire", "conf": "low"}}]}}]
-Leave a field out (or null) when you do not know it. Keep the order of the table."""
+FINAL SELF-CHECK (do this silently before answering)
+- Every table polity/year appears exactly once. No omitted or substituted years; no year zero.
+- Identity/territorial scope checked, permanent vs mobilised forces distinguished, technology dated.
+- All four fields explicitly answered or null with a reason. All wealth nulls individually justified.
+- Gold conversion arithmetic/units checked. Troops/population sensible. No invented sources.
+- Fix inconsistencies in this SAME response. Do not claim uncertain estimates are verified facts.
+
+OUTPUT: ONLY one JSON array in one ```json block. Keep the table order. No prose outside the JSON.
+Use this shape (the placeholders below describe types, NOT historical example numbers):
+[{{"qid":"Q...","name":"name from table","snapshots":[{{
+ "year":150,"identity_status":"valid","scope":"territory and services included",
+ "population":null,"troops":null,"troops_basis":"unknown","troops_note":"",
+ "tech":null,"main_arm":null,"wealth_t_gold":null,"wealth_basis":null,"wealth_note":"",
+ "src":"specific real reference(s)","conf":"low",
+ "source_refs":{{}},"methods":{{}},
+ "missing_reasons":{{"population":"specific gap","troops":"specific gap","tech":"specific gap","wealth":"specific gap"}}
+}}]}}]
+Replace all placeholders. Include source_refs/methods entries for non-null fields. Do not return a
+filled-in copy of the null template. Keep prose concise so the full array fits in one response."""
+
+
+def refresh_prompts():
+    """Upgrade the existing numbered queue without changing its membership or touching replies."""
+    for name in sorted(os.listdir(OUT)):
+        if not re.fullmatch(r'batch-\d{3}\.md', name):
+            continue
+        path = os.path.join(OUT, name)
+        with open(path, encoding='utf-8') as f:
+            old = f.read()
+        rows, expected, exclusions = [], [], []
+        for line in old.splitlines():
+            if not re.match(r'\| \d+ \|', line):
+                continue
+            cells = [c.strip() for c in line.split('|')[1:-1]]
+            qid = cells[1]
+            years = [int(y.strip()) for y in cells[-1].split(',')]
+            kept = [y for y in years if y <= RESEARCH_END.get(qid, 10**9)]
+            for y in years:
+                if y not in kept:
+                    exclusions.append(f'- {qid} / {y}: held out; reviewed historical end {RESEARCH_END[qid]}. Map data is unchanged.')
+            if not kept:
+                continue
+            cells[-1] = ', '.join(map(str, kept))
+            rows.append('| ' + ' | '.join(cells) + ' |')
+            expected.extend({'qid': qid, 'year': y} for y in kept)
+        header = old.splitlines()[0]
+        text = (header + '\n\n' + PROMPT + '\n\n## Polities\n\n'
+                '| # | Wikidata | Polity | Map coverage (check identity) | Map anchor (lat, lng) | Requested years |\n'
+                '|---|---|---|---|---|---|\n' + '\n'.join(rows) + '\n')
+        if exclusions:
+            text += '\n## Reviewed exclusions\n' + '\n'.join(exclusions) + '\n'
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        with open(os.path.splitext(path)[0] + '.json', 'w', encoding='utf-8', newline='\n') as f:
+            json.dump({'version': PROMPT_VERSION, 'expected': expected}, f, indent=2)
+            f.write('\n')
+    print('Refreshed prompts and manifests in place; numbering and replies preserved.')
+
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--min-years', type=int, default=100, help='only polities that lasted this long')
     ap.add_argument('--size', type=int, default=20, help='polities per file')
+    ap.add_argument('--refresh-prompts', action='store_true', help='upgrade existing queue without renumbering')
     args = ap.parse_args()
+    if args.refresh_prompts:
+        refresh_prompts()
+        return
+    if args.size < 1:
+        ap.error('--size must be positive')
 
     chosen = [p for p in polities() if p['e'] - p['s'] >= args.min_years and p['qid']]
     # Big, long-lived polities first.
@@ -141,7 +226,11 @@ def main():
         part = chosen[i * args.size:(i + 1) * args.size]
         rows = []
         for n, p in enumerate(part, 1):
-            years = ', '.join(str(y) for y in sample_years(p['s'], p['e'], p['covered']))
+            end = min(p['e'], RESEARCH_END.get(p['qid'], p['e']))
+            covered = [(a, min(b, end)) for a, b in p['covered'] if a <= end]
+            if not covered:
+                continue
+            years = ', '.join(str(y) for y in sample_years(p['s'], end, covered))
             rows.append(
                 f"| {n} | {p['qid']} | {p['name']} (Wikipedia: {p['wiki']}) | {fmt_year(p['s'])} to {fmt_year(p['e'])} "
                 f"| {p['lat']:.1f}, {p['lng']:.1f} | {years} |"
@@ -155,6 +244,7 @@ def main():
         )
         with open(os.path.join(OUT, f'batch-{i + 1:03d}.md'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(text)
+    refresh_prompts()
     print(f'{len(chosen)} polity runs -> {count} files in data/research/batches/ ({args.size} per file)')
 
 

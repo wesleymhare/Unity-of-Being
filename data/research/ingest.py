@@ -18,7 +18,59 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (ALLOWED_ARMS, ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, TECH_NOT_BEFORE,  # noqa: E402
-                    WEALTH_BASES)
+                    WEALTH_BASES, identity_problem)
+
+
+def audit_contract(reply, manifest):
+    """Preflight the whole v2 reply before any merge. Explained gaps are valid, not re-paste requests."""
+    problems, seen = [], set()
+    expected = {(p['qid'], p['year']) for p in manifest['expected']}
+    for item in reply if isinstance(reply, list) else []:
+        if not isinstance(item, dict):
+            problems.append('polity must be an object')
+            continue
+        for snap in item.get('snapshots', []):
+            if not isinstance(snap, dict):
+                problems.append('snapshot must be an object')
+                continue
+            if not isinstance(item.get('qid'), str) or not isinstance(snap.get('year'), int) or isinstance(snap.get('year'), bool):
+                problems.append('snapshot needs string qid and integer year')
+                continue
+            key = (item.get('qid'), snap.get('year'))
+            if key in seen:
+                problems.append(f'{key}: duplicate snapshot')
+            seen.add(key)
+            prefix = f'{key}: '
+            status = snap.get('identity_status')
+            if status not in ('valid', 'invalid'):
+                problems.append(prefix + 'identity_status required')
+            if status == 'valid' and not str(snap.get('scope') or '').strip():
+                problems.append(prefix + 'territorial scope required')
+            reasons = snap.get('missing_reasons') or {}
+            refs = snap.get('source_refs') or {}
+            methods = snap.get('methods') or {}
+            if not all(isinstance(x, dict) for x in (reasons, refs, methods)):
+                problems.append(prefix + 'missing_reasons, source_refs and methods must be objects')
+                continue
+            for field, raw in [('population', 'population'), ('troops', 'troops'), ('tech', 'tech'), ('wealth', 'wealth_t_gold')]:
+                if raw not in snap:
+                    problems.append(prefix + raw + ' omitted (use null with reason)')
+                elif snap[raw] is None:
+                    if not str(reasons.get(field) or '').strip():
+                        problems.append(prefix + field + ' null without explanation')
+                elif status == 'invalid':
+                    problems.append(prefix + 'invalid identity cannot carry numeric/technology data')
+                elif not str(refs.get(field) or '').strip() or not str(methods.get(field) or '').strip():
+                    problems.append(prefix + field + ' needs reference and method')
+            if snap.get('troops') is not None and snap.get('troops_basis') != 'standing':
+                problems.append(prefix + 'non-standing personnel cannot fill standing troops')
+            if snap.get('wealth_t_gold') is not None and not str(snap.get('wealth_note') or '').strip():
+                problems.append(prefix + 'wealth needs amount, conversion and arithmetic')
+    for key in sorted(expected - seen):
+        problems.append(f'{key}: missing requested snapshot')
+    for key in sorted(seen - expected, key=str):
+        problems.append(f'{key}: unrequested snapshot')
+    return problems
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 PROPS = os.path.join(ROOT, 'public', 'data', 'polities-props.json')
@@ -82,6 +134,10 @@ def check_snapshot(snap, runs, problems):
         problems.append(f'{year}: confidence {conf!r} is not one of {CONFIDENCE}; snapshot dropped')
         return {}
     base = {'y': year, 'src': src.strip(), 'conf': conf, 'by': 'ai'}
+    if snap.get('identity_status') == 'invalid':
+        return {}
+    if snap.get('scope'):
+        base['scope'] = snap['scope']
     out = {}
 
     pop = snap.get('population')
@@ -99,7 +155,7 @@ def check_snapshot(snap, runs, problems):
         limit = min(0.25 * pop if num(pop) else 1e9, 1.5e6 if year < 1700 else 1.5e7)
         if num(troops) and 0 <= troops <= limit:
             note = snap.get('troops_note')
-            note = f' ({note.strip()})' if isinstance(note, str) and 2 <= len(note.strip()) <= 60 else ''
+            note = f' ({note.strip()})' if isinstance(note, str) and len(note.strip()) >= 2 else ''
             out['army'] = {**base, 'v': f'{count_text(troops)}{note}', 'n': troops}
         else:
             problems.append(f'{year}: troops {troops!r} is not a number, or is over a quarter of the population or beyond any standing army of the era; field dropped')
@@ -120,11 +176,21 @@ def check_snapshot(snap, runs, problems):
         if num(wealth) and 0 < wealth <= 2e6 and basis in WEALTH_BASES:
             unit = {'GDP': 'a year (economic output)', 'revenue': 'a year (state revenue)', 'treasury': '(treasury)'}[basis]
             note = snap.get('wealth_note')
-            note = f'; {note.strip()}' if isinstance(note, str) and 3 <= len(note.strip()) <= 120 else ''
+            note = f'; {note.strip()}' if isinstance(note, str) and len(note.strip()) >= 3 else ''
             out['wealth'] = {**base, 'v': f'about {gold_text(wealth)} t of gold-equivalent {unit}{note}', 'n': wealth}
+            out['wealth']['basis'] = basis
         else:
             problems.append(f'{year}: wealth {wealth!r}/{basis!r} not a positive tonnage with basis {WEALTH_BASES}; field dropped')
 
+    for key, entry in out.items():
+        field = 'troops' if key == 'army' else key
+        refs, methods = snap.get('source_refs') or {}, snap.get('methods') or {}
+        if isinstance(refs, dict) and refs.get(field):
+            entry['src'] = refs[field]
+        if isinstance(methods, dict) and methods.get(field):
+            entry['method'] = methods[field]
+        if key == 'army' and snap.get('troops_basis'):
+            entry['troops_basis'] = snap['troops_basis']
     return out
 
 
@@ -141,9 +207,34 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='+')
     ap.add_argument('--dry-run', action='store_true', help='check only, write nothing')
+    ap.add_argument('--batch', help='v2 batch Markdown or manifest JSON; checks exact requested coverage before merge')
     args = ap.parse_args()
-
     known = known_polities()
+
+    # Contract failure leaves both stats and log untouched, including for multiple input files.
+    if args.batch:
+        manifest_path = os.path.splitext(args.batch)[0] + '.json'
+        manifest = json.load(open(manifest_path, encoding='utf-8'))
+        contract_errors = []
+        for path in args.files:
+            reply = load_reply(path)
+            contract_errors.extend(audit_contract(reply, manifest))
+            if not contract_errors:
+                for item in reply:
+                    qid = item['qid']
+                    if qid not in known:
+                        contract_errors.append(f'unknown Wikidata id {qid}')
+                        continue
+                    for snap in item['snapshots']:
+                        issue = identity_problem(qid, snap['year'])
+                        if issue:
+                            contract_errors.append(issue)
+                        check_snapshot(snap, known[qid][1], contract_errors)
+        if contract_errors:
+            print('\n'.join(contract_errors))
+            print('Contract check failed; nothing written. Review locally; reasoned gaps are allowed.')
+            return 1
+
     stats = json.load(open(STATS, encoding='utf-8')) if os.path.exists(STATS) else {}
     if not isinstance(stats, dict):
         stats = {}
@@ -168,6 +259,10 @@ def main():
             runs = known[qid][1]
             problems = []
             for snap in item.get('snapshots') or []:
+                issue = identity_problem(qid, snap.get('year')) if isinstance(snap, dict) else None
+                if issue:
+                    problems.append(issue)
+                    continue
                 fields = check_snapshot(snap if isinstance(snap, dict) else {}, runs, problems)
                 if fields and not args.dry_run:
                     merge(stats, qid, fields)
@@ -183,7 +278,8 @@ def main():
         with open(LOG, 'a', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(log) + '\n')
     print(f'accepted {accepted} fields, rejected {rejected} ({"dry run, nothing written" if args.dry_run else "merged; see data/research/ingest-log.md"})')
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

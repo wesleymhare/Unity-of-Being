@@ -2,6 +2,7 @@ import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
+import { initConquest } from './game/map-conquest';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
@@ -788,6 +789,7 @@ let yearRaf = 0;
 let lastYearApply = 0;
 const YEAR_APPLY_MS = 70;
 function setYear(next: number): void {
+  if (conquest?.active()) return;
   year = clamp(Math.round(next), MIN_YEAR, MAX_YEAR);
 
   if (selectedProps && (selectedProps.s > year || selectedProps.e < year)) {
@@ -2136,6 +2138,7 @@ function setLens(next: Lens): void {
   syncLabelLayers();
   setLensVisibility();
   updateLensButtons();
+  conquest?.lensChanged(next === 'polities');
   if (next === 'biomes') renderBiomes(true);
   setYear(year);
   activeLabels()?.schedule();
@@ -2174,6 +2177,7 @@ slider.addEventListener('input', () => setYear(Number(slider.value)));
 let playing = false;
 let lastTime = 0;
 let fractionalYear = 0;
+let conquest: ReturnType<typeof initConquest> | undefined;
 
 function stopPlaying(): void {
   playing = false;
@@ -2925,6 +2929,7 @@ map.on('load', async () => {
     });
 
     map.on('click', (event) => {
+      if (conquest?.click(event)) return;
       if (activeLens === 'biomes') {
         openBiomePanel(event.lngLat.lng, event.lngLat.lat);
         return;
@@ -3044,6 +3049,12 @@ map.on('load', async () => {
     updateLensButtons();
     syncLabelLayers();
     setLensVisibility();
+    conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps,
+      prepare: () => { stopPlaying(); setLens('polities'); if (editActive) editUi?.toggle(); closePanel(); },
+      lock: (on) => {
+        for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button, #timeline input, #timeline select, #edit-btn')) el.disabled = on;
+      },
+    });
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);
     relabel();

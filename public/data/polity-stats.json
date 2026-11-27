@@ -1,1 +1,3569 @@
-{}
+{
+ "Q1068371": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 40000000,
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "about 40 million",
+    "y": -135
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "about 50 million",
+    "y": 30
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "about 50 million",
+    "y": 170
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "Iron · mixed",
+    "y": -135
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "Iron · mixed",
+    "y": 30
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+    "v": "Iron · mixed",
+    "y": 170
+   }
+  ]
+ },
+ "Q1108445": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Order-of-magnitude standing druzhina.",
+    "n": 5000,
+    "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
+    "src": "Wikipedia: Kievan Rus': the druzhina was a permanent princely retinue, numbering in the low thousands.",
+    "troops_basis": "standing",
+    "v": "about 5,000 (princely druzhina)",
+    "y": 935
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough standing retinue total.",
+    "n": 10000,
+    "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
+    "src": "Druzhiny of the senior princes; standing retinues.",
+    "troops_basis": "standing",
+    "v": "about 10,000 (princely druzhiny)",
+    "y": 1060
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough aggregate of druzhiny.",
+    "n": 15000,
+    "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
+    "src": "Standing retinues of the major princes; no unified army.",
+    "troops_basis": "standing",
+    "v": "about 15,000 (princely druzhiny and court troops)",
+    "y": 1185
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "2.5 million for 900 applied to 935.",
+    "n": 2500000,
+    "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
+    "src": "Search result: by AD 900 the Russians (Rus') were about 2.5 million.",
+    "v": "about 2.5 million",
+    "y": 935
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Lower end of the 4.5–8 million range.",
+    "n": 5000000,
+    "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
+    "src": "Wikipedia: Kievan Rus' population estimated between 4.5 and 8 million; 5 million used.",
+    "v": "about 5 million",
+    "y": 1060
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated between 1060 and 1225.",
+    "n": 7000000,
+    "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
+    "src": "History StackExchange: by 1225 the Rus' principalities had 7.1 million; 1185 slightly lower at 7 million.",
+    "v": "about 7 million",
+    "y": 1185
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 935
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 1060
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 1185
+   }
+  ]
+ },
+ "Q112039853": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 80000,
+    "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+    "v": "about 80,000 (tagmata and thematic troops)",
+    "y": 760
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 200000,
+    "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+    "v": "about 200,000 (tagmata and thematic troops)",
+    "y": 1050
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000,
+    "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+    "v": "about 30,000 (field army and garrisons)",
+    "y": 1340
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 7000000,
+    "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+    "v": "about 7 million",
+    "y": 760
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 12000000,
+    "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+    "v": "about 12 million",
+    "y": 1050
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 5000000,
+    "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+    "v": "about 5 million",
+    "y": 1340
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+    "v": "Iron, Steel · mixed",
+    "y": 760
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+    "v": "Iron, Steel · mixed",
+    "y": 1050
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1340
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "n": 9,
+    "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+    "v": "about 9 t of gold-equivalent a year (state revenue); c. 2,000,000 nomismata annual revenue (775 CE in the Wikipedia Byzantine economy table); 1 nomisma/solidus ≈ 4.5 g fine gold; 2m × 4.5 g ≈ 9 t gold; revenue basis, not GDP",
+    "y": 760
+   },
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "n": 27,
+    "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+    "v": "about 27 t of gold-equivalent a year (state revenue); c. 6,000,000 nomismata annual revenue (1025 CE in the Wikipedia table); 1 nomisma ≈ 4.5 g fine gold; 6m × 4.5 g ≈ 27 t gold; revenue basis, not GDP",
+    "y": 1050
+   }
+  ]
+ },
+ "Q12536": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000,
+    "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+    "v": "about 100,000 (professional paid army)",
+    "y": 795
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 135000,
+    "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+    "v": "about 135,000 (professional paid army)",
+    "y": 900
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000,
+    "src": "Wikipedia: Abbasid Caliphate",
+    "v": "about 100,000 (professional paid army)",
+    "y": 1010
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000000,
+    "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+    "v": "about 30 million",
+    "y": 795
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+    "v": "about 50 million",
+    "y": 900
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000000,
+    "src": "Wikipedia: Abbasid Caliphate",
+    "v": "about 30 million",
+    "y": 1010
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+    "v": "Iron, Steel · mixed",
+    "y": 795
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+    "v": "Iron, Steel · mixed",
+    "y": 900
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Abbasid Caliphate",
+    "v": "Iron, Steel · mixed",
+    "y": 1010
+   }
+  ]
+ },
+ "Q12544": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 300000,
+    "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+    "v": "about 300,000 (legions and auxiliaries)",
+    "y": 70
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 450000,
+    "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+    "v": "about 450,000 (legions and auxiliaries)",
+    "y": 300
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 150000,
+    "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+    "v": "about 150,000 (eastern field armies)",
+    "y": 535
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+    "v": "about 50 million",
+    "y": 70
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 55000000,
+    "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+    "v": "about 55 million",
+    "y": 300
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000000,
+    "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+    "v": "about 30 million",
+    "y": 535
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+    "v": "Iron · infantry",
+    "y": 70
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+    "v": "Iron · infantry",
+    "y": 300
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+    "v": "Iron · infantry",
+    "y": 535
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "GDP",
+    "by": "ai",
+    "conf": "low",
+    "n": 1300,
+    "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+    "v": "about 1,300 t of gold-equivalent a year (economic output); extrapolated from Scheidel and Friesen 2009 mid-2nd-c. estimate of ~18 billion sesterces; 1 aureus = 100 sesterces = 7.3 g gold; 18bn HS ≈ 1,314 t; order-of-magnitude only",
+    "y": 70
+   },
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "n": 45,
+    "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+    "v": "about 45 t of gold-equivalent a year (state revenue); estimated annual revenue ~10 million solidi (cf. 540 CE 11.3m solidi); 1 solidus ≈ 4.5 g fine gold; 10m × 4.5 g ≈ 45 t gold; revenue basis, not GDP",
+    "y": 535
+   }
+  ]
+ },
+ "Q12548": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated from the 1050 estimate.",
+    "n": 8000000,
+    "scope": "Holy Roman Empire under Henry IV, including the Kingdom of Germany, the Kingdom of Italy and the Kingdom of Burgundy; not including the Papal States.",
+    "src": "Historum: around 1050 the Empire had 8–10 million people; 8 million used for 1090.",
+    "v": "about 8 million",
+    "y": 1090
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated between 1100 and 1200 figures, extended to 1385.",
+    "n": 12000000,
+    "scope": "Holy Roman Empire under Wenceslaus IV, including Germany, Bohemia, Italy and Burgundy, but with growing territorial fragmentation.",
+    "src": "WikiDoc: 1100 population 8.2 million; 1200 10.2 million; 1385 interpolated at 12 million.",
+    "v": "about 12 million",
+    "y": 1385
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Recovery estimate after the Thirty Years' War.",
+    "n": 15000000,
+    "scope": "Holy Roman Empire after the Peace of Westphalia, including the Habsburg hereditary lands, Germany and Bohemia; excludes the newly independent Dutch and Swiss confederacies.",
+    "src": "Wikipedia: Holy Roman Empire: 15–17 million around 1600, declined to 10–13 million around 1650; 15 million used for 1680 as a partial recovery.",
+    "v": "about 15 million",
+    "y": 1680
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Holy Roman Empire under Henry IV, including the Kingdom of Germany, the Kingdom of Italy and the Kingdom of Burgundy; not including the Papal States.",
+    "src": "Wikipedia: Holy Roman Empire: iron and steel weapons.",
+    "v": "Iron, Steel · cavalry",
+    "y": 1090
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Holy Roman Empire under Wenceslaus IV, including Germany, Bohemia, Italy and Burgundy, but with growing territorial fragmentation.",
+    "src": "Iron/steel weapons.",
+    "v": "Iron, Steel · cavalry",
+    "y": 1385
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Holy Roman Empire after the Peace of Westphalia, including the Habsburg hereditary lands, Germany and Bohemia; excludes the newly independent Dutch and Swiss confederacies.",
+    "src": "Wikipedia: Holy Roman Empire: gunpowder and steel in regular use.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1680
+   }
+  ]
+ },
+ "Q12560": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000,
+    "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+    "v": "about 50,000 (janissaries and timariots)",
+    "y": 1400
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 150000,
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "about 150,000 (janissaries and timariot cavalry)",
+    "y": 1615
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 120000,
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "about 120,000 (regular and provincial troops)",
+    "y": 1830
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 8000000,
+    "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+    "v": "about 8 million",
+    "y": 1400
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 25000000,
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "about 25 million",
+    "y": 1615
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 25000000,
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "about 25 million",
+    "y": 1830
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+    "v": "Gunpowder · mixed",
+    "y": 1400
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "Gunpowder · mixed",
+    "y": 1615
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1830
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "n": 11,
+    "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+    "v": "about 11 t of gold-equivalent a year (state revenue); Venetian observers put state revenue at c. 3 million gold ducats in the early 15th c.; 1 Venetian ducat ≈ 3.545 g (c. 3.5 g fine gold); 3m × 3.5 g ≈ 10.5–11 t; revenue basis, not GDP",
+    "y": 1400
+   }
+  ]
+ },
+ "Q12844800": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 3000000,
+    "scope": "Ghaznavid state under Sabuktigin, centred on Ghazna and Khurasan; before the Indian conquests of Mahmud.",
+    "src": "Order-of-magnitude estimate.",
+    "v": "about 3 million",
+    "y": 995
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 5000000,
+    "scope": "Ghaznavid Empire at its zenith under Ibrahim, from eastern Iran to the Punjab.",
+    "src": "Rough estimate.",
+    "v": "about 5 million",
+    "y": 1075
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 2000000,
+    "scope": "Late Ghaznavid Empire, reduced to the Punjab and parts of Afghanistan; pressured by Ghurids and Seljuks.",
+    "src": "Rough declining estimate.",
+    "v": "about 2 million",
+    "y": 1155
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ghaznavid state under Sabuktigin, centred on Ghazna and Khurasan; before the Indian conquests of Mahmud.",
+    "src": "Wikipedia: Ghaznavids; search result on Ghaznavid army",
+    "v": "Iron, Steel · cavalry",
+    "y": 995
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ghaznavid Empire at its zenith under Ibrahim, from eastern Iran to the Punjab.",
+    "src": "Search result on Ghaznavid army",
+    "v": "Iron, Steel · cavalry",
+    "y": 1075
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Late Ghaznavid Empire, reduced to the Punjab and parts of Afghanistan; pressured by Ghurids and Seljuks.",
+    "src": "Wikipedia: Ghaznavids",
+    "v": "Iron, Steel · cavalry",
+    "y": 1155
+   }
+  ]
+ },
+ "Q131802": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate based on steppe carrying capacity.",
+    "n": 500000,
+    "scope": "Scythian nomadic polity in the Pontic-Caspian steppe, from the Danube to the Don, after the Scythian withdrawal from Southwest Asia.",
+    "src": "Order-of-magnitude estimate for the Pontic steppe nomads; no census.",
+    "v": "about 500,000",
+    "y": -585
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 600000,
+    "scope": "Classical Scythia in the northern Black Sea steppe, with Greek colonial contacts (Olbia, Chersonesus).",
+    "src": "Rough estimate.",
+    "v": "about 600,000",
+    "y": -435
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 400000,
+    "scope": "Late classical Scythia, increasingly pressured by Sarmatians and Celtic groups; still centred on the Pontic steppe.",
+    "src": "Rough declining estimate.",
+    "v": "about 400,000",
+    "y": -290
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Scythian nomadic polity in the Pontic-Caspian steppe, from the Danube to the Don, after the Scythian withdrawal from Southwest Asia.",
+    "src": "Wikipedia: Scythians: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": -585
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Classical Scythia in the northern Black Sea steppe, with Greek colonial contacts (Olbia, Chersonesus).",
+    "src": "Iron weapons.",
+    "v": "Iron · cavalry",
+    "y": -435
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Late classical Scythia, increasingly pressured by Sarmatians and Celtic groups; still centred on the Pontic steppe.",
+    "src": "Iron weapons.",
+    "v": "Iron · cavalry",
+    "y": -290
+   }
+  ]
+ },
+ "Q1433867": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Remembered chronicle-based estimate; not independently verified in a primary source.",
+    "n": 1000000,
+    "scope": "Kazakh Khanate at its early peak under Qasim Khan, covering the Dasht-i Qipchaq from the Ural to the Syr Darya and Semirechye.",
+    "src": "The Astana Times 2026: chronicle notes Kazakh population exceeded one million under Qasim Khan; also 200,000–300,000 troop estimate in same source.",
+    "v": "about 1 million",
+    "y": 1525
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated between the 1 million early figure and the 400,000 low point, remembering that the source is a secondary summary.",
+    "n": 500000,
+    "scope": "Kazakh Khanate after the fragmentation into Senior, Middle and Junior Hordes; still a single confederal khanate in this period.",
+    "src": "Moluch.ru: population decreased from 1 million to 400,000 in the 17th century; 500,000 used as a mid-range estimate for 1660.",
+    "v": "about 500,000",
+    "y": 1660
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough recovery estimate; no exact count.",
+    "n": 1000000,
+    "scope": "Kazakh Khanate / Hordes before Russian annexation; Junior and Middle Horde territories in the northern steppe.",
+    "src": "Wikipedia: Kazakh Khanate: the 18th century saw partial recovery after the Jungar wars; ~1 million used as an order-of-magnitude estimate.",
+    "v": "about 1 million",
+    "y": 1790
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kazakh Khanate at its early peak under Qasim Khan, covering the Dasht-i Qipchaq from the Ural to the Syr Darya and Semirechye.",
+    "src": "Wikipedia: Kazakh Khanate: iron weapons and armour.",
+    "v": "Iron · cavalry",
+    "y": 1525
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kazakh Khanate after the fragmentation into Senior, Middle and Junior Hordes; still a single confederal khanate in this period.",
+    "src": "Wikipedia: Kazakh Khanate: some firearms by the 17th century.",
+    "v": "Iron, Gunpowder · cavalry",
+    "y": 1660
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kazakh Khanate / Hordes before Russian annexation; Junior and Middle Horde territories in the northern steppe.",
+    "src": "Wikipedia: Kazakh Khanate: firearms acquired in the 18th century.",
+    "v": "Gunpowder, Iron · cavalry",
+    "y": 1790
+   }
+  ]
+ },
+ "Q146246": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Standing household/scara troops only; the larger host was a levy.",
+    "n": 10000,
+    "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
+    "src": "The scara was a permanent mounted retinue; 10,000 is a rough estimate.",
+    "troops_basis": "standing",
+    "v": "about 10,000 (scara and household troops)",
+    "y": 790
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate.",
+    "n": 4000000,
+    "scope": "Frankish kingdom under the Merovingians after Clovis's conquests; Gaul north of the Loire and Aquitaine, with Germanic territories east of the Rhine.",
+    "src": "Order-of-magnitude estimate for post-Roman Gaul.",
+    "v": "about 4 million",
+    "y": 520
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 5000000,
+    "scope": "Frankish kingdom under the later Merovingians, including Neustria, Austrasia and Burgundy; highly fragmented.",
+    "src": "Rough estimate.",
+    "v": "about 5 million",
+    "y": 655
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 8000000,
+    "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
+    "src": "Order-of-magnitude estimate for the Carolingian Empire.",
+    "v": "about 8 million",
+    "y": 790
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Frankish kingdom under the Merovingians after Clovis's conquests; Gaul north of the Loire and Aquitaine, with Germanic territories east of the Rhine.",
+    "src": "Iron weapons.",
+    "v": "Iron · infantry",
+    "y": 520
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Frankish kingdom under the later Merovingians, including Neustria, Austrasia and Burgundy; highly fragmented.",
+    "src": "Iron.",
+    "v": "Iron · infantry",
+    "y": 655
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
+    "src": "Wikipedia: Francia; Wikipedia: Carolingian army",
+    "v": "Iron · cavalry",
+    "y": 790
+   }
+  ]
+ },
+ "Q1471995": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough early-state estimate.",
+    "n": 500000,
+    "scope": "Qin state in the Wei River valley, a western march of the Zhou world; early Spring and Autumn period.",
+    "src": "Baidu: Warring States states had populations of 2–4 million; 670 BCE Qin was smaller, so 500,000 is an order-of-magnitude estimate.",
+    "v": "about 500,000",
+    "y": -670
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Lower end of range.",
+    "n": 2000000,
+    "scope": "Qin state during the early Warring States period, before Shang Yang's reforms.",
+    "src": "Baidu: Qin population probably 2–3 million.",
+    "v": "about 2 million",
+    "y": -485
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Upper end of range.",
+    "n": 4000000,
+    "scope": "Qin state after Shang Yang's reforms and the conquest of Sichuan; rising power in the late Warring States.",
+    "src": "Baidu: 3–4 million.",
+    "v": "about 4 million",
+    "y": -300
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Qin state in the Wei River valley, a western march of the Zhou world; early Spring and Autumn period.",
+    "src": "Bronze and early iron.",
+    "v": "Bronze, Iron · infantry",
+    "y": -670
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Qin state during the early Warring States period, before Shang Yang's reforms.",
+    "src": "Iron.",
+    "v": "Iron · infantry",
+    "y": -485
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Qin state after Shang Yang's reforms and the conquest of Sichuan; rising power in the late Warring States.",
+    "src": "Iron and bronze.",
+    "v": "Iron, Bronze · infantry",
+    "y": -300
+   }
+  ]
+ },
+ "Q151536": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
+    "v": "about 500,000",
+    "y": 1120
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1000000,
+    "src": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
+    "v": "about 1 million",
+    "y": 1285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1300000,
+    "src": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
+    "v": "about 1.3 million",
+    "y": 1415
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
+    "v": "Iron",
+    "y": 1120
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
+    "v": "Iron",
+    "y": 1285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
+    "v": "Iron",
+    "y": 1415
+   }
+  ]
+ },
+ "Q155": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated from IBGE series.",
+    "n": 30000000,
+    "scope": "First Brazilian Republic (Old Republic); the United States of Brazil, excluding foreign-owned enclaves.",
+    "src": "IBGE: population jumped from 17.4 million in 1900 to 169.6 million in 2000; 1925 interpolated at ~30 million.",
+    "v": "about 30 million",
+    "y": 1925
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "method": "Direct IBGE figure.",
+    "n": 150000000,
+    "scope": "Federative Republic of Brazil after the 1988 constitution; current borders.",
+    "src": "IBGE: ~150 million in 1990.",
+    "v": "about 150 million",
+    "y": 1990
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "First Brazilian Republic (Old Republic); the United States of Brazil, excluding foreign-owned enclaves.",
+    "src": "IBGE statistics (population); Wikipedia: Brazilian Army",
+    "v": "Industrial, Steel · mixed",
+    "y": 1925
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "scope": "Federative Republic of Brazil after the 1988 constitution; current borders.",
+    "src": "IBGE (population); Wikipedia: Brazilian Armed Forces",
+    "v": "Industrial, Steel · mixed",
+    "y": 1990
+   }
+  ]
+ },
+ "Q155361": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate.",
+    "n": 500000,
+    "scope": "Rouran steppe empire north of the Gobi, from the Altai to Manchuria, under Yujiulü Datan.",
+    "src": "Order-of-magnitude estimate for a steppe confederation.",
+    "v": "about 500,000",
+    "y": 425
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 600000,
+    "scope": "Rouran Khaganate at its height under Yujiulü Yucheng, dominating the Mongolian steppe.",
+    "src": "Rough estimate.",
+    "v": "about 600,000",
+    "y": 480
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 400000,
+    "scope": "Rouran Khaganate in decline, pressured by the rising Göktürks; still on the Mongolian steppe.",
+    "src": "Rough declining estimate.",
+    "v": "about 400,000",
+    "y": 530
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Rouran steppe empire north of the Gobi, from the Altai to Manchuria, under Yujiulü Datan.",
+    "src": "Wikipedia: Rouran Khaganate; Academia.edu summary",
+    "v": "Iron · cavalry",
+    "y": 425
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Rouran Khaganate at its height under Yujiulü Yucheng, dominating the Mongolian steppe.",
+    "src": "Wikipedia: Rouran Khaganate",
+    "v": "Iron · cavalry",
+    "y": 480
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Rouran Khaganate in decline, pressured by the rising Göktürks; still on the Mongolian steppe.",
+    "src": "Wikipedia: Rouran Khaganate",
+    "v": "Iron · cavalry",
+    "y": 530
+   }
+  ]
+ },
+ "Q1661685": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 100,000 (cataphracts and infantry)",
+    "y": 280
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 150000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 150,000 (cataphracts and infantry)",
+    "y": 430
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 200000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 200,000 (cataphracts and infantry)",
+    "y": 580
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 13500000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 14 million",
+    "y": 280
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 20000000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 20 million",
+    "y": 430
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 20000000,
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "about 20 million",
+    "y": 580
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "Iron, Steel · mixed",
+    "y": 280
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "Iron, Steel · mixed",
+    "y": 430
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+    "v": "Iron, Steel · mixed",
+    "y": 580
+   }
+  ]
+ },
+ "Q170770": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 10000,
+    "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+    "v": "about 10,000 (princely retinues)",
+    "y": 1330
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000,
+    "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+    "v": "about 30,000 (landed cavalry and court troops)",
+    "y": 1420
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 15000,
+    "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+    "v": "about 15,000 (landed cavalry and court troops)",
+    "y": 1510
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+    "v": "about 500,000",
+    "y": 1330
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1500000,
+    "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+    "v": "about 1.5 million",
+    "y": 1420
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 3000000,
+    "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+    "v": "about 3 million",
+    "y": 1510
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+    "v": "Iron · mixed",
+    "y": 1330
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+    "v": "Iron, Steel · mixed",
+    "y": 1420
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1510
+   }
+  ]
+ },
+ "Q186096": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 70000,
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "about 70,000 (gentry cavalry and streltsy)",
+    "y": 1575
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000,
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "about 100,000 (gentry cavalry and streltsy)",
+    "y": 1635
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 6000000,
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "about 6 million",
+    "y": 1575
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 10000000,
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "about 10 million",
+    "y": 1635
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 15000000,
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "about 15 million",
+    "y": 1695
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1575
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1635
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tsardom of Russia",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1695
+   }
+  ]
+ },
+ "Q188712": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Standing peacetime army, not wartime mobilisation.",
+    "n": 200000,
+    "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
+    "src": "World Almanac 1906 and NYT 1905: Japan mobilized 400,000–1,100,000 during the war; standing army in peacetime was much smaller, ~200,000.",
+    "troops_basis": "standing",
+    "v": "about 200,000 (Imperial Japanese Army and Navy)",
+    "y": 1905
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Remembered secondary figure; not independently inspected.",
+    "n": 44000000,
+    "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
+    "src": "WeChat article: Japan's population 0.44 billion (44 million) at the time of the Russo-Japanese War.",
+    "v": "about 44 million",
+    "y": 1905
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
+    "src": "Wikipedia: Imperial Japanese Army: industrial weapons and steel.",
+    "v": "Industrial, Steel · mixed",
+    "y": 1905
+   }
+  ]
+ },
+ "Q188836": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 300000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 300,000 (mounted archers)",
+    "y": -155
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 150000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 150,000 (mounted archers)",
+    "y": -30
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 50,000 (mounted archers)",
+    "y": 100
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 2000000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 2 million",
+    "y": -155
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1500000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 1.5 million",
+    "y": -30
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Xiongnu",
+    "v": "about 500,000",
+    "y": 100
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Xiongnu",
+    "v": "Iron · cavalry",
+    "y": -155
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Xiongnu",
+    "v": "Iron · cavalry",
+    "y": -30
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Xiongnu",
+    "v": "Iron · cavalry",
+    "y": 100
+   }
+  ]
+ },
+ "Q190513": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Remembered estimate of ~100,000 from Russian-language reference; not independently inspected.",
+    "n": 100000,
+    "scope": "Sibir Khanate in the Tobol-Irtysh interfluve, centred on Kashlyk/Qashliq; Siberian Tatar core with tributary Khanty, Mansi and Selkup groups.",
+    "src": "Russian Wikipedia: Сибирское ханство, citing A. A. Preobrazhensky: population c. 100,000.",
+    "v": "about 100,000",
+    "y": 1455
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Same order of magnitude as 1455; no significant growth data.",
+    "n": 100000,
+    "scope": "Sibir Khanate after absorbing the Tyumen Khanate lands; Tobol-Irtysh basin and tributary peoples.",
+    "src": "Russian Wikipedia: Сибирское ханство, citing A. A. Preobrazhensky: ~100,000.",
+    "v": "about 100,000",
+    "y": 1510
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Approximate continuity from earlier estimates.",
+    "n": 100000,
+    "scope": "Sibir Khanate under Kuchum Khan, before Yermak's campaign; Tobol-Irtysh basin and tributaries.",
+    "src": "Russian Wikipedia: Сибирское ханство: ~100,000.",
+    "v": "about 100,000",
+    "y": 1565
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Sibir Khanate in the Tobol-Irtysh interfluve, centred on Kashlyk/Qashliq; Siberian Tatar core with tributary Khanty, Mansi and Selkup groups.",
+    "src": "Wikipedia: Khanate of Sibir: iron weapons and armour in regular use.",
+    "v": "Iron · cavalry",
+    "y": 1455
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Sibir Khanate after absorbing the Tyumen Khanate lands; Tobol-Irtysh basin and tributary peoples.",
+    "src": "Wikipedia: Khanate of Sibir: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 1510
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Sibir Khanate under Kuchum Khan, before Yermak's campaign; Tobol-Irtysh basin and tributaries.",
+    "src": "Wikipedia: Khanate of Sibir: some firearms acquired by the late 16th century, alongside iron weapons.",
+    "v": "Iron, Gunpowder · cavalry",
+    "y": 1565
+   }
+  ]
+ },
+ "Q1923401": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct figure.",
+    "n": 1000000,
+    "scope": "Dzungar Khanate at its zenith under Tsewang Rabtan, controlling Dzungaria, Tibet and parts of Central Asia.",
+    "src": "Baidu: population ~1 million at peak.",
+    "v": "about 1 million",
+    "y": 1720
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Dzungar Khanate at its zenith under Tsewang Rabtan, controlling Dzungaria, Tibet and parts of Central Asia.",
+    "src": "Wikipedia: Dzungar Khanate; Baidu Baike",
+    "v": "Iron, Gunpowder · cavalry",
+    "y": 1720
+   }
+  ]
+ },
+ "Q1986139": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Remembered secondary estimate; not independently inspected.",
+    "n": 8400000,
+    "scope": "Arsacid Parthian Empire from the Euphrates to the Amu Darya, including Mesopotamia, Iran and parts of Central Asia.",
+    "src": "Baidu Baike 'Imperio Parto': peak population 8.4 million.",
+    "v": "about 8.4 million",
+    "y": -170
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Same secondary estimate applied to 1 CE.",
+    "n": 8400000,
+    "scope": "Parthian Empire at its greatest extent, from the Euphrates to the Indus fringe, including Mesopotamia and Iran.",
+    "src": "Baidu Baike: 8.4 million.",
+    "v": "about 8.4 million",
+    "y": 1
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rounded down from peak.",
+    "n": 8000000,
+    "scope": "Later Parthian Empire, still covering Iran and Mesopotamia but under severe Roman pressure after the sack of Ctesiphon (165 CE).",
+    "src": "Baidu Baike: 8.4 million peak; 8 million used for 165 CE after losses.",
+    "v": "about 8 million",
+    "y": 165
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Arsacid Parthian Empire from the Euphrates to the Amu Darya, including Mesopotamia, Iran and parts of Central Asia.",
+    "src": "Wikipedia: Parthian army: iron and steel cataphract armour.",
+    "v": "Iron, Steel · cavalry",
+    "y": -170
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Parthian Empire at its greatest extent, from the Euphrates to the Indus fringe, including Mesopotamia and Iran.",
+    "src": "Wikipedia: Parthian army: iron/steel.",
+    "v": "Iron, Steel · cavalry",
+    "y": 1
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Later Parthian Empire, still covering Iran and Mesopotamia but under severe Roman pressure after the sack of Ctesiphon (165 CE).",
+    "src": "Wikipedia: Parthian army: iron/steel.",
+    "v": "Iron, Steel · cavalry",
+    "y": 165
+   }
+  ]
+ },
+ "Q19927420": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Very rough; the 1600 figure is much lower, so 1495 may be overestimated.",
+    "n": 500000,
+    "scope": "Northern Yuan / Mongol Khanate on the Mongolian Plateau, after the fall of the Yuan dynasty; not including the Oirats.",
+    "src": "History-maps.com: polity population 30,000–80,000 in 1600; earlier 1495 population not stated, so 500,000 is an order-of-magnitude estimate for the broader khanate.",
+    "v": "about 500,000",
+    "y": 1495
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 300000,
+    "scope": "Mongol Khanate / Northern Yuan under the Altan Khan era, on the Mongolian Plateau and raiding into Ming China.",
+    "src": "History-maps.com: 30,000–80,000 in 1600; 1550 probably higher but not directly stated; 300,000 is a rough estimate.",
+    "v": "about 300,000",
+    "y": 1550
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Upper end of the 1600 range.",
+    "n": 80000,
+    "scope": "Mongol Khanate / Northern Yuan, increasingly fragmented among the Khalkha, Chahar and Oirat; still nominally the Mongol khanate.",
+    "src": "History-maps.com: polity population 30,000–80,000 in 1600; 80,000 used for 1610.",
+    "v": "about 80,000",
+    "y": 1610
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Northern Yuan / Mongol Khanate on the Mongolian Plateau, after the fall of the Yuan dynasty; not including the Oirats.",
+    "src": "Wikipedia: Mongol military: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 1495
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mongol Khanate / Northern Yuan under the Altan Khan era, on the Mongolian Plateau and raiding into Ming China.",
+    "src": "Some firearms by the mid-16th century.",
+    "v": "Iron, Gunpowder · cavalry",
+    "y": 1550
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mongol Khanate / Northern Yuan, increasingly fragmented among the Khalkha, Chahar and Oirat; still nominally the Mongol khanate.",
+    "src": "Iron and some firearms.",
+    "v": "Iron, Gunpowder · cavalry",
+    "y": 1610
+   }
+  ]
+ },
+ "Q19951607": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough aggregation of colonial territories.",
+    "n": 5000000,
+    "scope": "French colonial possessions in Africa: Algeria (since 1830), Senegal and scattered coastal footholds; excludes the later vast federations of AOF and AEF.",
+    "src": "Order-of-magnitude estimate: Algeria ~2.9 million in 1877 plus Senegal and small territories; 5 million used.",
+    "v": "about 5 million",
+    "y": 1875
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1931 census figure applied to 1930.",
+    "n": 39100000,
+    "scope": "French colonial Africa at its height: French West Africa (AOF), French Equatorial Africa (AEF), Algeria, Morocco (protectorate) and Tunisia (protectorate); excludes Madagascar.",
+    "src": "Wikipedia: French colonial empire: 1931 census shows 39.1 million living in Africa (out of 64.3 million in the whole empire outside France).",
+    "v": "about 39 million",
+    "y": 1930
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "French colonial possessions in Africa: Algeria (since 1830), Senegal and scattered coastal footholds; excludes the later vast federations of AOF and AEF.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1875
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "French colonial Africa at its height: French West Africa (AOF), French Equatorial Africa (AEF), Algeria, Morocco (protectorate) and Tunisia (protectorate); excludes Madagascar.",
+    "src": "Industrial and steel.",
+    "v": "Industrial, Steel · mixed",
+    "y": 1930
+   }
+  ]
+ },
+ "Q200464": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 20000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 20,000 (European and colonial troops)",
+    "y": 1565
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 30,000 (European and colonial troops)",
+    "y": 1705
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 30,000 (European and colonial troops)",
+    "y": 1850
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 2000000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 2 million",
+    "y": 1565
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 3000000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 3 million",
+    "y": 1705
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 4000000,
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "about 4 million",
+    "y": 1850
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "Gunpowder · mixed",
+    "y": 1565
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "Gunpowder · mixed",
+    "y": 1705
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1850
+   }
+  ]
+ },
+ "Q201705": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Carried back from the 1150 estimate.",
+    "n": 2000000,
+    "scope": "Khmer Empire centred on Angkor; covering modern Cambodia, much of Thailand, Laos and southern Vietnam.",
+    "src": "Wikipedia: 2,000,000 (1150 estimate); 960 probably lower, but 2 million used as a rough order of magnitude.",
+    "v": "about 2 million",
+    "y": 960
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Khmer Empire centred on Angkor; covering modern Cambodia, much of Thailand, Laos and southern Vietnam.",
+    "src": "Iron.",
+    "v": "Iron · infantry",
+    "y": 960
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Khmer Empire in decline after the Siamese sack of Angkor (1351?); still centred on Angkor but with reduced territory.",
+    "src": "Iron.",
+    "v": "Iron · infantry",
+    "y": 1335
+   }
+  ]
+ },
+ "Q202266": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "945 interpolated backwards from the 1000 estimate; low confidence.",
+    "n": 150000,
+    "scope": "Norwegian petty kingdoms consolidating under Harald Fairhair and successors; coastal Norway from Agder to Trøndelag.",
+    "src": "Wikipedia: History of Norway: population c. 150,000 in 1000.",
+    "v": "about 150,000",
+    "y": 945
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Linear interpolation; low confidence.",
+    "n": 300000,
+    "scope": "Norwegian Kingdom during the civil war era; nominal rule over Norway, with contested kingship.",
+    "src": "Interpolated between 150,000 (1000) and 400,000 (1300).",
+    "v": "about 300,000",
+    "y": 1135
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "400,000 from 1300 carried to 1320; alternative 327,600 noted.",
+    "n": 400000,
+    "scope": "Kingdom of Norway at its medieval peak, including mainland Norway, Iceland, Greenland, the Faroes, Orkney and Shetland.",
+    "src": "Wikipedia: population 400,000 in 1300; E. Sars estimate 327,600 for 1325 (search result line 8).",
+    "v": "about 400,000",
+    "y": 1320
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Norwegian petty kingdoms consolidating under Harald Fairhair and successors; coastal Norway from Agder to Trøndelag.",
+    "src": "Wikipedia: Viking Age weapons: iron.",
+    "v": "Iron · infantry",
+    "y": 945
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Norwegian Kingdom during the civil war era; nominal rule over Norway, with contested kingship.",
+    "src": "Iron weapons.",
+    "v": "Iron · infantry",
+    "y": 1135
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of Norway at its medieval peak, including mainland Norway, Iceland, Greenland, the Faroes, Orkney and Shetland.",
+    "src": "Wikipedia: History of Norway; E. Sars estimate cited in search result",
+    "v": "Iron · infantry",
+    "y": 1320
+   }
+  ]
+ },
+ "Q207162": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Lower end.",
+    "n": 10000000,
+    "scope": "Kingdom of France under Louis VI, the Île-de-France and royal demesne, with powerful vassal counties and duchies.",
+    "src": "Quora: medieval France had 10–20 million; 10 million used for 1120.",
+    "v": "about 10 million",
+    "y": 1120
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 20000000,
+    "scope": "Kingdom of France under Louis XV after the War of the Spanish Succession; metropolitan France roughly at modern borders.",
+    "src": "Quora: ~20 million in the 17th century.",
+    "v": "about 20 million",
+    "y": 1720
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of France under Louis VI, the Île-de-France and royal demesne, with powerful vassal counties and duchies.",
+    "src": "Iron.",
+    "v": "Iron · cavalry",
+    "y": 1120
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of France during the Hundred Years' War, with the English occupying much of northern France; the Dauphin's rump in the south.",
+    "src": "Wikipedia: Kingdom of France; search result on French army size",
+    "v": "Iron, Steel · cavalry",
+    "y": 1420
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of France under Louis XV after the War of the Spanish Succession; metropolitan France roughly at modern borders.",
+    "src": "Wikipedia: Kingdom of France; search result on French army",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1720
+   }
+  ]
+ },
+ "Q215443": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 1200000,
+    "scope": "Swedish Empire after the Thirty Years' War; Sweden, Finland, Ingria, Livonia, Estonia and occupied German territories.",
+    "src": "Search result: Sweden's population ~1.2 million in the 17th century.",
+    "v": "about 1.2 million",
+    "y": 1640
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1700 figure.",
+    "n": 1500000,
+    "scope": "Swedish Empire during the Great Northern War, after the loss of its Baltic provinces; Sweden and Finland.",
+    "src": "Search result: 1700 population 1,485,000.",
+    "v": "about 1.5 million",
+    "y": 1715
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Swedish Empire after the Thirty Years' War; Sweden, Finland, Ingria, Livonia, Estonia and occupied German territories.",
+    "src": "Search result on Swedish army; Wikipedia: Swedish Empire",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1640
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Swedish Empire during the Great Northern War, after the loss of its Baltic provinces; Sweden and Finland.",
+    "src": "Wikipedia: Swedish Empire; search result",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1715
+   }
+  ]
+ },
+ "Q223": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 5000,
+    "src": "Wikipedia: Demographics of Greenland",
+    "v": "about 5,000",
+    "y": 1765
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 7406,
+    "src": "Wikipedia: Demographics of Greenland",
+    "v": "about 7,410",
+    "y": 1835
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 13459,
+    "src": "Wikipedia: Demographics of Greenland",
+    "v": "about 13,000",
+    "y": 1910
+   }
+  ]
+ },
+ "Q2320005": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Standing army figure remembered from Ptolemaic military scholarship.",
+    "n": 100000,
+    "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+    "src": "Wikipedia: Ptolemaic Kingdom: army of ~100,000 under the first Ptolemies, including cleruchs and machimoi.",
+    "troops_basis": "standing",
+    "v": "about 100,000 (Macedonian and Egyptian standing troops)",
+    "y": -285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rounded down from the early Ptolemaic 100,000.",
+    "n": 80000,
+    "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
+    "src": "Wikipedia: Ptolemaic Kingdom: army declined in the 2nd century but still numbered in the tens of thousands.",
+    "troops_basis": "standing",
+    "v": "about 80,000 (Macedonian and Egyptian standing troops)",
+    "y": -180
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Order-of-magnitude standing force.",
+    "n": 50000,
+    "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
+    "src": "Wikipedia: Ptolemaic Kingdom: late Ptolemaic army was smaller and reliant on mercenaries.",
+    "troops_basis": "standing",
+    "v": "about 50,000 (Macedonian and Egyptian standing troops)",
+    "y": -75
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Order-of-magnitude estimate; the 7 million figure is from a secondary summary, not a census.",
+    "n": 7000000,
+    "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+    "src": "Britannica: Ptolemaic dynasty: late Dynastic population 3–4 million, may have more than doubled by the early Roman period; 7 million is a mid-Ptolemaic estimate from archive.org excerpt.",
+    "v": "about 7 million",
+    "y": -285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate reflecting the loss of Coele-Syria.",
+    "n": 6000000,
+    "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
+    "src": "Britannica: Ptolemaic dynasty: early Roman period population was higher than the late Dynastic 3–4 million; 6 million used for the 2nd century BCE after territorial losses.",
+    "v": "about 6 million",
+    "y": -180
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Order-of-magnitude estimate.",
+    "n": 5000000,
+    "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
+    "src": "Britannica: Ptolemaic dynasty: population in the late Ptolemaic period was probably lower than the 7 million peak.",
+    "v": "about 5 million",
+    "y": -75
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+    "src": "Wikipedia: Ptolemaic army: iron weapons and sarissa.",
+    "v": "Iron · mixed",
+    "y": -285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
+    "src": "Wikipedia: Ptolemaic army: iron weapons.",
+    "v": "Iron · mixed",
+    "y": -180
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
+    "src": "Wikipedia: Ptolemaic army: iron weapons.",
+    "v": "Iron · mixed",
+    "y": -75
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "method": "Revenue basis; the wheat portion is not included because its gold-equivalent is not stated.",
+    "n": 30,
+    "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+    "src": "Cambridge excerpt: Ptolemy II annual revenue 14,800 silver talents plus 1.5 million artabas of wheat; conversion using Attic talent 26 kg silver and 13:1 ratio.",
+    "v": "about 30 t of gold-equivalent a year (state revenue); Hieronymus of Cardia reports Ptolemy II's annual revenue as 14,800 silver talents and 1.5 million artabas of wheat; 1 Attic talent ≈ 26 kg silver; 14,800 × 26 kg = 384.8 t silver; at 13:1 gold:silver ≈ 29.6 t gold (wheat not converted).",
+    "y": -285
+   }
+  ]
+ },
+ "Q2431480": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct secondary estimate.",
+    "n": 10000000,
+    "scope": "Tibetan Empire under Mangsong Mangtsen, centred on the Yarlung Valley and expanding into the Tarim Basin and Himalayan regions.",
+    "src": "Wikipedia: Tibetan Empire: 7th–8th century population 10 million.",
+    "v": "about 10 million",
+    "y": 655
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Peak estimate.",
+    "n": 10000000,
+    "scope": "Tibetan Empire at its peak under Tride Tsuktsen (Mes Agtsom), controlling the Tibetan Plateau, parts of the Tarim Basin, and campaigning in India and Central Asia.",
+    "src": "Wikipedia: 10 million.",
+    "v": "about 10 million",
+    "y": 735
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Carried forward.",
+    "n": 10000000,
+    "scope": "Tibetan Empire under Ralpacan, still extensive but beginning to face internal dissent and external pressure.",
+    "src": "Wikipedia: 10 million.",
+    "v": "about 10 million",
+    "y": 815
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Tibetan Empire under Mangsong Mangtsen, centred on the Yarlung Valley and expanding into the Tarim Basin and Himalayan regions.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 655
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Tibetan Empire at its peak under Tride Tsuktsen (Mes Agtsom), controlling the Tibetan Plateau, parts of the Tarim Basin, and campaigning in India and Central Asia.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 735
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Tibetan Empire under Ralpacan, still extensive but beginning to face internal dissent and external pressure.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": 815
+   }
+  ]
+ },
+ "Q2477776": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "about 500,000",
+    "y": 825
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1000000,
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "about 1 million",
+    "y": 990
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 1500000,
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "about 1.5 million",
+    "y": 1160
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "Iron · cavalry",
+    "y": 825
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "Iron · cavalry",
+    "y": 990
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+    "v": "Iron · cavalry",
+    "y": 1160
+   }
+  ]
+ },
+ "Q30": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 40885,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+    "v": "about 41,000 (regular army and navy)",
+    "y": 1815
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 125923,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+    "v": "about 126,000 (regular army and navy)",
+    "y": 1900
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "n": 2127000,
+    "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+    "v": "about 2.1 million (active-duty armed forces)",
+    "y": 1990
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 8308000,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+    "v": "about 8.3 million",
+    "y": 1815
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 76212000,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+    "v": "about 76 million",
+    "y": 1900
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "n": 248709873,
+    "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+    "v": "about 249 million",
+    "y": 1990
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1815
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+    "v": "Industrial, Steel · mixed",
+    "y": 1900
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+    "v": "Nuclear, Industrial · mixed",
+    "y": 1990
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "GDP",
+    "by": "ai",
+    "conf": "low",
+    "n": 1500,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+    "v": "about 1,500 t of gold-equivalent a year (economic output); nominal GDP $935 million; US dollar gold parity under the 1792 Coinage Act ≈1.604 g fine gold per dollar; 935m × 1.604 g ≈ 1,500 t",
+    "y": 1815
+   },
+   {
+    "basis": "GDP",
+    "by": "ai",
+    "conf": "low",
+    "n": 31900,
+    "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+    "v": "about 31,900 t of gold-equivalent a year (economic output); nominal GDP $21.197 billion; Gold Standard Act of 1900 parity $20.67 per troy ounce fine gold (≈1.505 g per dollar); 21.197bn × 1.505 g ≈ 31,900 t",
+    "y": 1900
+   }
+  ]
+ },
+ "Q33296": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Standing component, not the total mansabdari mobilisation.",
+    "n": 200000,
+    "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+    "src": "Wikipedia: Army of the Mughal Empire: Mughal emperors maintained a small standing army of ahadis and mansabdar contingents; 200,000 is a mid-range estimate for the standing component.",
+    "troops_basis": "standing",
+    "v": "about 200,000 (ahadis and mansabdar troops)",
+    "y": 1580
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Mid-range standing estimate; the full mobilisation was larger.",
+    "n": 500000,
+    "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
+    "src": "Wikipedia: Army of the Mughal Empire: 17th-century Mughal army could reach 911,097 infantry and 342,696 cavalry; 500,000 used as a standing/mansabdari component estimate.",
+    "troops_basis": "standing",
+    "v": "about 500,000 (mansabdar and ahadis troops)",
+    "y": 1695
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Conservative end of the Akbar-era range.",
+    "n": 100000000,
+    "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+    "src": "Wikipedia: Mughal Empire: population at Akbar's death estimated at 100–145 million; 100 million used for 1580.",
+    "v": "about 100 million",
+    "y": 1580
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct secondary figure.",
+    "n": 80000000,
+    "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
+    "src": "The Indian Empire: net population 80 million under Aurangzeb in 1695.",
+    "v": "about 80 million",
+    "y": 1695
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Very rough.",
+    "n": 20000000,
+    "scope": "Mughal Empire under Akbar II, reduced to the area around Delhi and Agra under British protection; most former provinces are independent or British-controlled.",
+    "src": "Order-of-magnitude estimate for the rump Mughal territory around Delhi; no census.",
+    "v": "about 20 million",
+    "y": 1810
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+    "src": "Wikipedia: Mughal army: gunpowder firearms and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1580
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1695
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mughal Empire under Akbar II, reduced to the area around Delhi and Agra under British protection; most former provinces are independent or British-controlled.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1810
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "method": "Revenue basis; conversion approximate.",
+    "n": 74,
+    "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+    "src": "Slovenian Wikipedia summary: c. 1595 annual revenue ≈ 99 million rupees; conversion using rupee ~11.2 g silver and 15:1 gold:silver ratio.",
+    "v": "about 74 t of gold-equivalent a year (state revenue); c. 1595 annual revenue ≈ 99 million rupees (Wikipedia: Mughal Empire citing contemporary historians); 1 silver rupee ≈ 11.2 g; 99m × 11.2 g = 1,108.8 t silver; at 15:1 gold:silver ≈ 73.9 t gold (74 t rounded).",
+    "y": 1580
+   }
+  ]
+ },
+ "Q34266": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 186000,
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "about 186,000 (regular army regiments)",
+    "y": 1750
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "n": 600000,
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "about 600,000 (regular army and garrisons)",
+    "y": 1820
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 900000,
+    "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+    "v": "about 900,000 (regulars and Cossack irregulars)",
+    "y": 1885
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 23000000,
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "about 23 million",
+    "y": 1750
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "n": 48600000,
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "about 49 million",
+    "y": 1820
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000000,
+    "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+    "v": "about 100 million",
+    "y": 1885
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1750
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1820
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+    "v": "Steel, Gunpowder · infantry",
+    "y": 1885
+   }
+  ]
+ },
+ "Q3708094": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 10000000,
+    "scope": "Great Seljuk Empire under Alp Arslan, from Anatolia and the Levant to Iran and Central Asia.",
+    "src": "Order-of-magnitude estimate.",
+    "v": "about 10 million",
+    "y": 1065
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 12000000,
+    "scope": "Great Seljuk Empire under Ahmad Sanjar, still nominally unified but with powerful local atabegs.",
+    "src": "Rough estimate.",
+    "v": "about 12 million",
+    "y": 1120
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Great Seljuk Empire under Alp Arslan, from Anatolia and the Levant to Iran and Central Asia.",
+    "src": "Search result on Seljuk army; Wikipedia: Seljuk Empire",
+    "v": "Iron, Steel · cavalry",
+    "y": 1065
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Great Seljuk Empire under Ahmad Sanjar, still nominally unified but with powerful local atabegs.",
+    "src": "Wikipedia: Seljuk Empire",
+    "v": "Iron, Steel · cavalry",
+    "y": 1120
+   }
+  ]
+ },
+ "Q389688": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Wide range in scholarship; 35 million is a defensible mid-point.",
+    "n": 35000000,
+    "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
+    "src": "Historum summary: Persian Empire contained 30–35 million; Rawlinson estimated 50 million; 35 million used as a middle estimate.",
+    "v": "about 35 million",
+    "y": -515
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Carried forward.",
+    "n": 35000000,
+    "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
+    "src": "Same order of magnitude as -515.",
+    "v": "about 35 million",
+    "y": -440
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rounded down.",
+    "n": 33000000,
+    "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
+    "src": "Slightly reduced from the -515 estimate.",
+    "v": "about 33 million",
+    "y": -360
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
+    "src": "Wikipedia: Achaemenid army: iron weapons.",
+    "v": "Iron · mixed",
+    "y": -515
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": -440
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
+    "src": "Iron weapons.",
+    "v": "Iron · mixed",
+    "y": -360
+   }
+  ],
+  "wealth": [
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "method": "Revenue basis; the gold:silver ratio is the Herodotean 13:1.",
+    "n": 29,
+    "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
+    "src": "Achaemenica: Herodotus's grand total 14,560 Euboic talents silver per year; Wikipedia: Taxation districts gives 1 Euboic talent ≈ 26 kg and 13:1 gold:silver ratio.",
+    "v": "about 29 t of gold-equivalent a year (state revenue); Herodotus and Achaemenica give total annual tribute of 14,560 Euboic talents of silver; 1 Euboic talent ≈ 26 kg; 14,560 × 26 kg = 378.6 t silver; at 13:1 gold:silver ≈ 29.1 t gold.",
+    "y": -515
+   },
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "method": "Carried forward; approximate.",
+    "n": 29,
+    "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
+    "src": "Tribute total carried forward; no major fiscal reorganization is known for this year.",
+    "v": "about 29 t of gold-equivalent a year (state revenue); Same tribute system as under Darius I: 14,560 Euboic talents silver ≈ 378.6 t silver ≈ 29.1 t gold at 13:1.",
+    "y": -440
+   },
+   {
+    "basis": "revenue",
+    "by": "ai",
+    "conf": "low",
+    "method": "Approximate reduced tribute.",
+    "n": 27,
+    "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
+    "src": "Rounded down from the Darius I tribute total to reflect imperial strain; speculative.",
+    "v": "about 27 t of gold-equivalent a year (state revenue); Tribute total probably somewhat reduced from the 14,560-talent peak; 13,500 talents × 26 kg = 351 t silver ÷ 13 ≈ 27 t gold.",
+    "y": -360
+   }
+  ]
+ },
+ "Q408": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "medium",
+    "method": "Permanent ADF strength.",
+    "n": 60000,
+    "scope": "Commonwealth of Australia; current federal borders.",
+    "src": "ADF: ~60,000 permanent personnel.",
+    "troops_basis": "standing",
+    "v": "about 60,000 (Australian Defence Force)",
+    "y": 1995
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct table figure.",
+    "n": 6732000,
+    "scope": "Commonwealth of Australia; six states and territories, excluding Papua New Guinea (mandated territory).",
+    "src": "Search result table: Australia 1935 population 6,732,000.",
+    "v": "about 6.7 million",
+    "y": 1935
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "method": "Direct ABS estimate.",
+    "n": 18000000,
+    "scope": "Commonwealth of Australia; current federal borders.",
+    "src": "ABS: ~18 million in 1995.",
+    "v": "about 18 million",
+    "y": 1995
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Commonwealth of Australia; six states and territories, excluding Papua New Guinea (mandated territory).",
+    "src": "Search result table (population); Wikipedia: Australian Defence Force",
+    "v": "Industrial, Steel · mixed",
+    "y": 1935
+   },
+   {
+    "by": "ai",
+    "conf": "medium",
+    "scope": "Commonwealth of Australia; current federal borders.",
+    "src": "Wikipedia: Demographics of Australia; Wikipedia: Australian Defence Force",
+    "v": "Industrial, Steel · mixed",
+    "y": 1995
+   }
+  ]
+ },
+ "Q42534": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Mid-range estimate.",
+    "n": 4000000,
+    "scope": "Mature Harappan civilization; the Indus River valley and adjacent regions, from Sutkagan Dor to Alamgirpur.",
+    "src": "Wikipedia: at its height the civilisation may have contained 1–5 million; 4 million used for the mature phase.",
+    "v": "about 4 million",
+    "y": -2550
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Peak estimate.",
+    "n": 5000000,
+    "scope": "Mature Harappan civilization at its peak.",
+    "src": "Wikipedia: peak population well over 5 million.",
+    "v": "about 5 million",
+    "y": -2200
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 1500000,
+    "scope": "Late Harappan / Late Indus Valley Civilization; de-urbanisation and decline.",
+    "src": "Rough declining estimate.",
+    "v": "about 1.5 million",
+    "y": -1850
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mature Harappan civilization; the Indus River valley and adjacent regions, from Sutkagan Dor to Alamgirpur.",
+    "src": "Bronze.",
+    "v": "Bronze · infantry",
+    "y": -2550
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Mature Harappan civilization at its peak.",
+    "src": "Bronze.",
+    "v": "Bronze · infantry",
+    "y": -2200
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Late Harappan / Late Indus Valley Civilization; de-urbanisation and decline.",
+    "src": "Bronze.",
+    "v": "Bronze · infantry",
+    "y": -1850
+   }
+  ]
+ },
+ "Q45670": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough standing estimate.",
+    "n": 5000,
+    "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
+    "src": "Order-of-magnitude standing force; Portugal maintained small regular garrisons and a royal guard in this period.",
+    "troops_basis": "standing",
+    "v": "about 5,000 (royal standing troops and garrisons)",
+    "y": 1530
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 20000,
+    "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
+    "src": "Rough standing army estimate.",
+    "troops_basis": "standing",
+    "v": "about 20,000 (regular army and garrison troops)",
+    "y": 1795
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct remembered estimate from a secondary source.",
+    "n": 500000,
+    "scope": "Kingdom of Portugal after the Reconquista of the Algarve (1249), covering modern continental Portugal.",
+    "src": "Archive.org: 'na segunda metade do seculo xii a população não excedia 500:000 habitantes'; 500,000 used for 1260.",
+    "v": "about 500,000",
+    "y": 1260
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct secondary figure.",
+    "n": 1300000,
+    "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
+    "src": "Virginia.edu: 'ca.1530: 1,300,000'.",
+    "v": "about 1.3 million",
+    "y": 1530
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate.",
+    "n": 3000000,
+    "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
+    "src": "Order-of-magnitude estimate for late 18th-century Portugal; no census until 1864.",
+    "v": "about 3 million",
+    "y": 1795
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of Portugal after the Reconquista of the Algarve (1249), covering modern continental Portugal.",
+    "src": "Iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 1260
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1530
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1795
+   }
+  ]
+ },
+ "Q45813": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Very rough.",
+    "n": 200000,
+    "scope": "Hunnic tribal confederation in Central Asia and the western steppe, before their major penetration into Europe.",
+    "src": "Order-of-magnitude estimate; the source says Huns never numbered more than 100,000 among several million Germans and Slavs, but that refers to the later European period; 200,000 used for the broader early confederation.",
+    "v": "about 200,000",
+    "y": 160
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 300000,
+    "scope": "Huns in the western steppe and Caucasus region, before the Hunnic empire of Attila.",
+    "src": "Rough estimate.",
+    "v": "about 300,000",
+    "y": 285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate of the empire's population, not the Hunnic ethnic core.",
+    "n": 500000,
+    "scope": "Hunnic Empire under Attila and Bleda, covering the Great Hungarian Plain and parts of Central and Eastern Europe; many subject peoples.",
+    "src": "Order-of-magnitude estimate; Hunnic core was smaller but the empire included many subject peoples.",
+    "v": "about 500,000",
+    "y": 415
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Hunnic tribal confederation in Central Asia and the western steppe, before their major penetration into Europe.",
+    "src": "Wikipedia: Huns: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 160
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Huns in the western steppe and Caucasus region, before the Hunnic empire of Attila.",
+    "src": "Iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 285
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Hunnic Empire under Attila and Bleda, covering the Great Hungarian Plain and parts of Central and Eastern Europe; many subject peoples.",
+    "src": "Iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 415
+   }
+  ]
+ },
+ "Q484195": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Mid-point of 7–8 million.",
+    "n": 7500000,
+    "scope": "Timurid Empire under Shah Rukh, from Transoxiana and Khurasan to Iran and Iraq; Timur's conquests still largely intact.",
+    "src": "Sohu: Timurid Empire actually controlled 7–8 million people.",
+    "v": "about 7.5 million",
+    "y": 1410
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct figure.",
+    "n": 3000000,
+    "scope": "Timurid Empire under Sultan Husayn Bayqara, reduced to Khurasan and Transoxiana; Iran lost to the Ak Koyunlu and others.",
+    "src": "Sohu: 15th-century Timurid state had 3–3.5 million.",
+    "v": "about 3 million",
+    "y": 1475
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Timurid Empire under Shah Rukh, from Transoxiana and Khurasan to Iran and Iraq; Timur's conquests still largely intact.",
+    "src": "Sohu article on Timurid population (population); Turkish Wikipedia summary (troops)",
+    "v": "Iron, Steel · cavalry",
+    "y": 1410
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Timurid Empire under Sultan Husayn Bayqara, reduced to Khurasan and Transoxiana; Iran lost to the Ak Koyunlu and others.",
+    "src": "Sohu article; Wikipedia: Timurid Empire",
+    "v": "Iron, Steel · cavalry",
+    "y": 1475
+   }
+  ]
+ },
+ "Q62651": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1718 standing army figures used for 1735; may be slightly high.",
+    "n": 81526,
+    "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
+    "src": "AHDS History: 1718 Danish army 44,309 and Norwegian army 37,217; 1735 no total given, so 1718 figures used as a proxy.",
+    "troops_basis": "standing",
+    "v": "about 82,000 (Danish and Norwegian regular troops)",
+    "y": 1735
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Extrapolated backwards from 1645.",
+    "n": 1000000,
+    "scope": "Dano-Norwegian state under Christian IV; Denmark, Norway, Iceland, the Faroes and ducal Schleswig-Holstein.",
+    "src": "Wikipedia: Denmark–Norway population c. 1,315,000 in 1645; 1590 lower, estimated at ~1 million.",
+    "v": "about 1 million",
+    "y": 1590
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1700 estimate carried forward.",
+    "n": 1200000,
+    "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
+    "src": "Wikipedia: Denmark–Norway c. 1.2 million in 1700; 1735 similar.",
+    "v": "about 1.2 million",
+    "y": 1735
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Dano-Norwegian state under Christian IV; Denmark, Norway, Iceland, the Faroes and ducal Schleswig-Holstein.",
+    "src": "Gunpowder and steel.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1590
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
+    "src": "AHDS History document (troops); Wikipedia: Denmark–Norway (population)",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1735
+   }
+  ]
+ },
+ "Q705904": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct secondary figure.",
+    "n": 10300000,
+    "scope": "Seleucid Empire under Antiochus I, from Anatolia and the Levant to the Iranian plateau and Central Asia.",
+    "src": "Baidu: peak population 10.3 million in 280 BCE.",
+    "v": "about 10 million",
+    "y": -280
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Reduced from 10.3 million.",
+    "n": 8000000,
+    "scope": "Seleucid Empire under Antiochus III after the loss of Anatolia at Magnesia (190 BCE); reduced to Syria, Mesopotamia and Iran.",
+    "src": "Rough estimate after territorial losses.",
+    "v": "about 8 million",
+    "y": -190
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough.",
+    "n": 4000000,
+    "scope": "Late Seleucid Empire, reduced to Syria and parts of Mesopotamia; pressured by Parthia and local dynasts.",
+    "src": "Rough estimate for the rump state.",
+    "v": "about 4 million",
+    "y": -100
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Seleucid Empire under Antiochus I, from Anatolia and the Levant to the Iranian plateau and Central Asia.",
+    "src": "Baidu Baike Seleucid (population); NEARCO article (troops)",
+    "v": "Iron · mixed",
+    "y": -280
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Seleucid Empire under Antiochus III after the loss of Anatolia at Magnesia (190 BCE); reduced to Syria, Mesopotamia and Iran.",
+    "src": "NEARCO article; Wikipedia: Seleucid army",
+    "v": "Iron · mixed",
+    "y": -190
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Late Seleucid Empire, reduced to Syria and parts of Mesopotamia; pressured by Parthia and local dynasts.",
+    "src": "Wikipedia: Seleucid Empire",
+    "v": "Iron · mixed",
+    "y": -100
+   }
+  ]
+ },
+ "Q7352": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct infobox figure.",
+    "n": 22620000,
+    "scope": "Western Jin dynasty after the conquest of Eastern Wu (280); unified China excluding the far south and the steppe.",
+    "src": "Wikipedia: 290 estimate 22,620,000.",
+    "v": "about 23 million",
+    "y": 290
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Western Jin dynasty after the conquest of Eastern Wu (280); unified China excluding the far south and the steppe.",
+    "src": "Wikipedia: Jin dynasty (266–420) infobox (population); Wikipedia: Military history of the Jin dynasty",
+    "v": "Iron · mixed",
+    "y": 290
+   }
+  ]
+ },
+ "Q7462": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Enlisted standing troops, not militia.",
+    "n": 800000,
+    "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
+    "src": "Wikipedia: in 960 the Song military had 378,000 enlisted soldiers; by the Northern Song peak it was over 1 million; 800,000 used for 1010.",
+    "troops_basis": "standing",
+    "v": "about 800,000 (enlisted provincial and capital troops)",
+    "y": 1010
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Paper establishment may have been higher; 1 million is a standing strength estimate.",
+    "n": 1000000,
+    "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
+    "src": "Wikipedia: during the Northern Song half of the entire army of 1 million was stationed around Kaifeng.",
+    "troops_basis": "standing",
+    "v": "about 1 million (enlisted provincial and capital troops)",
+    "y": 1120
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Lower end of the range.",
+    "n": 80000000,
+    "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
+    "src": "Wikipedia: Northern Song population 80–110 million; 80 million used for 1010.",
+    "v": "about 80 million",
+    "y": 1010
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Upper end of the range.",
+    "n": 100000000,
+    "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
+    "src": "Wikipedia: 90–100 million in the Northern Song; 100 million used.",
+    "v": "about 100 million",
+    "y": 1120
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
+    "src": "Wikipedia: Song dynasty; military history of the Song dynasty (troops)",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1010
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
+    "src": "Wikipedia: Song dynasty; Wikipedia: Military history of the Song dynasty",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1120
+   }
+  ]
+ },
+ "Q79965": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 8500000,
+    "src": "Wikipedia: Golden Horde",
+    "v": "about 8.5 million",
+    "y": 1355
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
+    "v": "about 500,000",
+    "y": 1495
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Golden Horde",
+    "v": "Iron, Steel · cavalry",
+    "y": 1355
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
+    "v": "Iron, Steel · cavalry",
+    "y": 1495
+   }
+  ]
+ },
+ "Q80702": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 100,000 (tercios and colonial garrisons)",
+    "y": 1570
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 50,000 (regular army and garrisons)",
+    "y": 1700
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 200000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 200,000 (regular army and colonial troops)",
+    "y": 1825
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 20000000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 20 million",
+    "y": 1570
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 25000000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 25 million",
+    "y": 1700
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 30000000,
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "about 30 million",
+    "y": 1825
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "Gunpowder · mixed",
+    "y": 1570
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "Gunpowder · mixed",
+    "y": 1700
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1825
+   }
+  ]
+ },
+ "Q8575586": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Registered standing troops; figure is for 700 but close enough to 680.",
+    "n": 300000,
+    "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
+    "src": "Wikipedia: Umayyad army: around 300,000 troops enrolled in the registers in 700; 300,000 used for 680.",
+    "troops_basis": "standing",
+    "v": "about 300,000 (Syrian jund and registered troops)",
+    "y": 680
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Hisham's registered strength.",
+    "n": 400000,
+    "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
+    "src": "Wikipedia: Umayyad army: Blankinship gives 400,000 for the reign of Hisham.",
+    "troops_basis": "standing",
+    "v": "about 400,000 (registered Syrian and provincial troops)",
+    "y": 730
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Peak estimate slightly reduced for 680.",
+    "n": 60000000,
+    "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
+    "src": "Wikipedia: Umayyad Caliphate: 62 million people (29% of world population) at its peak; 60 million used for 680.",
+    "v": "about 60 million",
+    "y": 680
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Peak figure.",
+    "n": 62000000,
+    "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
+    "src": "Wikipedia: Umayyad Caliphate: 62 million at peak.",
+    "v": "about 62 million",
+    "y": 730
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
+    "src": "Iron and steel weapons.",
+    "v": "Iron, Steel · mixed",
+    "y": 680
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
+    "src": "Iron and steel.",
+    "v": "Iron, Steel · mixed",
+    "y": 730
+   }
+  ]
+ },
+ "Q861054": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rough estimate based on steppe carrying capacity and the 100,000-horseman figure.",
+    "n": 1000000,
+    "scope": "Xianbei tribal confederation on the Mongolian Plateau and parts of Manchuria, after replacing the Northern Xiongnu.",
+    "src": "Wikipedia: Xianbei: area 4.5 million km² in 200 CE; population not directly stated, so 1 million is an order-of-magnitude estimate.",
+    "v": "about 1 million",
+    "y": 85
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Interpolated; no census.",
+    "n": 1500000,
+    "scope": "Xianbei confederation under Tanshihuai, at its peak, from Manchuria to the Mongolian Plateau.",
+    "src": "Estimated from the 100,000-horseman army and typical steppe ratios; low confidence.",
+    "v": "about 1.5 million",
+    "y": 150
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Decline estimate.",
+    "n": 800000,
+    "scope": "Xianbei after the death of Tanshihuai (181 CE), fragmented into regional groups such as the Kebineng and Supuyan confederations.",
+    "src": "Rough estimate reflecting fragmentation after 181 CE.",
+    "v": "about 800,000",
+    "y": 210
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Xianbei tribal confederation on the Mongolian Plateau and parts of Manchuria, after replacing the Northern Xiongnu.",
+    "src": "Wikipedia: Xianbei: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 85
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Xianbei confederation under Tanshihuai, at its peak, from Manchuria to the Mongolian Plateau.",
+    "src": "Wikipedia: Xianbei: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 150
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Xianbei after the death of Tanshihuai (181 CE), fragmented into regional groups such as the Kebineng and Supuyan confederations.",
+    "src": "Wikipedia: Xianbei: iron weapons.",
+    "v": "Iron · cavalry",
+    "y": 210
+   }
+  ]
+ },
+ "Q8680": {
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 12500000,
+    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "v": "about 12 million",
+    "y": 1750
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 150000000,
+    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "v": "about 150 million",
+    "y": 1855
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1750
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+    "v": "Industrial, Steel · mixed",
+    "y": 1855
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: British Empire; Wikipedia: British Army; population covers remaining colonies and UK; army is UK regular only, so scopes differ",
+    "v": "Nuclear, Industrial · mixed",
+    "y": 1955
+   }
+  ]
+ },
+ "Q8733": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 800000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 800,000 (bannermen and Green Standard)",
+    "y": 1685
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 800000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 800,000 (bannermen and Green Standard)",
+    "y": 1780
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 600000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 600,000 (bannermen and Green Standard)",
+    "y": 1870
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 100000000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 100 million",
+    "y": 1685
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 280000000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 280 million",
+    "y": 1780
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 350000000,
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "about 350 million",
+    "y": 1870
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "Gunpowder · mixed",
+    "y": 1685
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "Gunpowder · mixed",
+    "y": 1780
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1870
+   }
+  ]
+ },
+ "Q9683": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 600000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 600,000 (fubing and frontier armies)",
+    "y": 665
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 500000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 500,000 (fubing and frontier armies)",
+    "y": 765
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 400000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 400,000 (provincial and frontier armies)",
+    "y": 865
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 50 million",
+    "y": 665
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 50000000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 50 million",
+    "y": 765
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "n": 60000000,
+    "src": "Wikipedia: Tang dynasty",
+    "v": "about 60 million",
+    "y": 865
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tang dynasty",
+    "v": "Iron, Steel · mixed",
+    "y": 665
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tang dynasty",
+    "v": "Iron, Steel · mixed",
+    "y": 765
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "src": "Wikipedia: Tang dynasty",
+    "v": "Iron, Steel · mixed",
+    "y": 865
+   }
+  ]
+ },
+ "Q9903": {
+  "army": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Wei-suo hereditary soldier establishment; the paper register was far above actual strength, so 1 million is a mid-range estimate.",
+    "n": 1000000,
+    "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
+    "src": "Wikipedia: Military of the Ming dynasty: Yongle-era paper strength over 2 million; actual permanent wei-suo soldiers estimated at ~1 million after deductions for desertion and under-registration.",
+    "troops_basis": "standing",
+    "v": "about 1 million (wei-suo hereditary soldiers)",
+    "y": 1415
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Actual-strength estimate for the 16th century, not the paper establishment.",
+    "n": 845000,
+    "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
+    "src": "Wikipedia: Military of the Ming dynasty: 16th-century official registers listed 3 million hereditary soldiers; contemporary observers put actual troops at ~845,000.",
+    "troops_basis": "standing",
+    "v": "about 845,000 (wei-suo hereditary soldiers, actual strength)",
+    "y": 1510
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Rounded down from the 1570s actual-strength estimate to reflect late-Ming decline.",
+    "n": 800000,
+    "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
+    "src": "Wikipedia: Military of the Ming dynasty: by the late 16th century actual strength was around 845,000; 800,000 used for 1605 as a rounded late-Ming figure.",
+    "troops_basis": "standing",
+    "v": "about 800,000 (wei-suo and hired troops, actual strength)",
+    "y": 1605
+   }
+  ],
+  "population": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "Direct 1403 census figure; 1415 is interpolated between the 1403 count and the better-known 1500 estimate.",
+    "n": 66598337,
+    "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
+    "src": "TheFreeDictionary 'Ming Dynasty': 1403 estimate 66,598,337 based on CJ Peers, Late Imperial Chinese Armies 1520–1840.",
+    "v": "about 67 million",
+    "y": 1415
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1500 estimate applied to 1510; low confidence because the census undercounted.",
+    "n": 125000000,
+    "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
+    "src": "TheFreeDictionary 'Ming Dynasty': 1500 estimate 125,000,000 based on A. G. Frank, ReOrient, 1998, p. 109.",
+    "v": "about 125 million",
+    "y": 1510
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "method": "1600 Maddison estimate applied to 1605.",
+    "n": 160000000,
+    "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
+    "src": "TheFreeDictionary 'Ming Dynasty': 1600 estimate 160,000,000 based on A. Maddison, The World Economy, 2007, p. 238.",
+    "v": "about 160 million",
+    "y": 1605
+   }
+  ],
+  "tech": [
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
+    "src": "Wikipedia: Military of the Ming dynasty: gunpowder firearms and steel weapons in regular use.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1415
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
+    "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1510
+   },
+   {
+    "by": "ai",
+    "conf": "low",
+    "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
+    "src": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+    "v": "Gunpowder, Steel · mixed",
+    "y": 1605
+   }
+  ]
+ }
+}

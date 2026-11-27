@@ -1,0 +1,1014 @@
+[
+  {
+    "qid": "Q34266",
+    "name": "Russian Empire",
+    "snapshots": [
+      {
+        "year": 1750,
+        "population": 23000000,
+        "troops": 186000,
+        "troops_note": "regular army regiments",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+        "conf": "low"
+      },
+      {
+        "year": 1820,
+        "population": 48600000,
+        "troops": 600000,
+        "troops_note": "regular army and garrisons",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+        "conf": "medium"
+      },
+      {
+        "year": 1885,
+        "population": 100000000,
+        "troops": 900000,
+        "troops_note": "regulars and Cossack irregulars",
+        "tech": [
+          "Steel",
+          "Gunpowder"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Broadberry and Korchmina 2022, 'Catching-up and falling behind: Russian economic growth, 1690s–1880s' (decadal GDP per capita, no aggregate GDP or gold conversion given); Wikipedia: Imperial Russian Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q8680",
+    "name": "British Colonial Empire",
+    "snapshots": [
+      {
+        "year": 1750,
+        "population": 12500000,
+        "troops": null,
+        "troops_note": "British regular army only; excludes colonial and Indian forces",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch."
+        }
+      },
+      {
+        "year": 1855,
+        "population": 150000000,
+        "troops": null,
+        "troops_note": "British regular army only; excludes Indian and colonial forces",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army; population is an empire-wide rough estimate and does not match the army's metropolitan scope",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch."
+        }
+      },
+      {
+        "year": 1955,
+        "population": null,
+        "troops": null,
+        "troops_note": "British regular army only; excludes colonial forces; population excludes independent India and Pakistan",
+        "tech": [
+          "Nuclear",
+          "Industrial"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army; population covers remaining colonies and UK; army is UK regular only, so scopes differ",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch.",
+          "population": "500 million remaining empire population not supported here after independence exclusions; hold for territory review."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q186096",
+    "name": "Tsardom of Russia",
+    "snapshots": [
+      {
+        "year": 1575,
+        "population": 6000000,
+        "troops": 70000,
+        "troops_note": "gentry cavalry and streltsy",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low"
+      },
+      {
+        "year": 1635,
+        "population": 10000000,
+        "troops": 100000,
+        "troops_note": "gentry cavalry and streltsy",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low"
+      },
+      {
+        "year": 1695,
+        "population": 15000000,
+        "troops": null,
+        "troops_note": "streltsy, cavalry, and levies",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Includes levies in a standing-force field."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q30",
+    "name": "United States of America",
+    "snapshots": [
+      {
+        "year": 1815,
+        "population": 8308000,
+        "troops": 40885,
+        "troops_note": "regular army and navy",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 1500,
+        "wealth_basis": "GDP",
+        "wealth_note": "nominal GDP $935 million; US dollar gold parity under the 1792 Coinage Act ≈1.604 g fine gold per dollar; 935m × 1.604 g ≈ 1,500 t",
+        "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1815); Coinage Act of 1792 gold parity",
+        "conf": "low"
+      },
+      {
+        "year": 1900,
+        "population": 76212000,
+        "troops": 125923,
+        "troops_note": "regular army and navy",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 31900,
+        "wealth_basis": "GDP",
+        "wealth_note": "nominal GDP $21.197 billion; Gold Standard Act of 1900 parity $20.67 per troy ounce fine gold (≈1.505 g per dollar); 21.197bn × 1.505 g ≈ 31,900 t",
+        "src": "MeasuringWorth.com, 'What Was the U.S. GDP Then?' (nominal GDP 1900); Gold Standard Act of 1900",
+        "conf": "low"
+      },
+      {
+        "year": 1990,
+        "population": 248709873,
+        "troops": 2127000,
+        "troops_note": "active-duty armed forces",
+        "tech": [
+          "Nuclear",
+          "Industrial"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: United States Armed Forces; US nominal GDP 1990 ≈ $5.98 trillion (BEA/FRED), but no defensible fixed gold parity after 1971",
+        "conf": "medium"
+      }
+    ]
+  },
+  {
+    "qid": "Q12544",
+    "name": "Roman Empire",
+    "snapshots": [
+      {
+        "year": 70,
+        "population": 50000000,
+        "troops": 300000,
+        "troops_note": "legions and auxiliaries",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": 1300,
+        "wealth_basis": "GDP",
+        "wealth_note": "extrapolated from Scheidel and Friesen 2009 mid-2nd-c. estimate of ~18 billion sesterces; 1 aureus = 100 sesterces = 7.3 g gold; 18bn HS ≈ 1,314 t; order-of-magnitude only",
+        "src": "Scheidel and Friesen 2009, 'The Size of the Economy and the Distribution of Income in the Roman Empire'; Wikipedia: Roman economy",
+        "conf": "low"
+      },
+      {
+        "year": 300,
+        "population": 55000000,
+        "troops": 450000,
+        "troops_note": "legions and auxiliaries",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": "GDP",
+        "wealth_note": "same mid-2nd-c. Scheidel–Friesen order of magnitude (~18bn HS ≈ 1,314 t gold) applied to a later, debased-sesterce context; very rough",
+        "src": "Scheidel and Friesen 2009; Wikipedia: Roman economy",
+        "conf": "low",
+        "review_exclusions": {
+          "wealth_t_gold": "Uses mid-second-century sesterce gold equivalence in a later debased currency context; reply acknowledges this."
+        }
+      },
+      {
+        "year": 535,
+        "population": 30000000,
+        "troops": 150000,
+        "troops_note": "eastern field armies",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": 45,
+        "wealth_basis": "revenue",
+        "wealth_note": "estimated annual revenue ~10 million solidi (cf. 540 CE 11.3m solidi); 1 solidus ≈ 4.5 g fine gold; 10m × 4.5 g ≈ 45 t gold; revenue basis, not GDP",
+        "src": "Wikipedia: Byzantine economy (table: 540 CE revenue 11,300,000 solidi); solidus weight c. 4.5 g",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q223",
+    "name": "Greenland",
+    "snapshots": [
+      {
+        "year": 1765,
+        "population": 5000,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      },
+      {
+        "year": 1835,
+        "population": 7406,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      },
+      {
+        "year": 1910,
+        "population": 13459,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q8733",
+    "name": "Qing Dynasty",
+    "snapshots": [
+      {
+        "year": 1685,
+        "population": 100000000,
+        "troops": 800000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 1780,
+        "population": 280000000,
+        "troops": 800000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 1870,
+        "population": 350000000,
+        "troops": 600000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q80702",
+    "name": "Spanish Empire",
+    "snapshots": [
+      {
+        "year": 1570,
+        "population": 20000000,
+        "troops": 100000,
+        "troops_note": "tercios and colonial garrisons",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      },
+      {
+        "year": 1700,
+        "population": 25000000,
+        "troops": 50000,
+        "troops_note": "regular army and garrisons",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      },
+      {
+        "year": 1825,
+        "population": 30000000,
+        "troops": 200000,
+        "troops_note": "regular army and colonial troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q79965",
+    "name": "Golden Horde",
+    "snapshots": [
+      {
+        "year": 1355,
+        "population": 8500000,
+        "troops": null,
+        "troops_note": "Mongol-Turkic cavalry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Golden Horde",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Nomadic cavalry total lacks a supported standing-force distinction."
+        }
+      },
+      {
+        "year": 1495,
+        "population": 500000,
+        "troops": null,
+        "troops_note": "Tatar cavalry; rump Great Horde",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Golden Horde (later period: Great Horde); territorial scope reduced to the lower Volga steppe, not the 14th-century empire",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Nomadic cavalry total lacks a supported standing-force distinction."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q188836",
+    "name": "Xiongnu",
+    "snapshots": [
+      {
+        "year": -155,
+        "population": 2000000,
+        "troops": 300000,
+        "troops_note": "mounted archers",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      },
+      {
+        "year": -30,
+        "population": 1500000,
+        "troops": 150000,
+        "troops_note": "mounted archers",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      },
+      {
+        "year": 100,
+        "population": 500000,
+        "troops": 50000,
+        "troops_note": "mounted archers",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q12560",
+    "name": "Ottoman Empire",
+    "snapshots": [
+      {
+        "year": 1400,
+        "population": 8000000,
+        "troops": 50000,
+        "troops_note": "janissaries and timariots",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 11,
+        "wealth_basis": "revenue",
+        "wealth_note": "Venetian observers put state revenue at c. 3 million gold ducats in the early 15th c.; 1 Venetian ducat ≈ 3.545 g (c. 3.5 g fine gold); 3m × 3.5 g ≈ 10.5–11 t; revenue basis, not GDP",
+        "src": "İnalcık with Quataert, An Economic and Social History of the Ottoman Empire, 1300–1914 (Table 1:18, Venetian revenue estimates 1433–1522); Venetian ducat weight",
+        "conf": "low"
+      },
+      {
+        "year": 1615,
+        "population": 25000000,
+        "troops": 150000,
+        "troops_note": "janissaries and timariot cavalry",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1830,
+        "population": 25000000,
+        "troops": 120000,
+        "troops_note": "regular and provincial troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q9683",
+    "name": "Tang Dynasty",
+    "snapshots": [
+      {
+        "year": 665,
+        "population": 50000000,
+        "troops": 600000,
+        "troops_note": "fubing and frontier armies",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 765,
+        "population": 50000000,
+        "troops": 500000,
+        "troops_note": "fubing and frontier armies",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 865,
+        "population": 60000000,
+        "troops": 400000,
+        "troops_note": "provincial and frontier armies",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q151536",
+    "name": "Novgorod Republic",
+    "snapshots": [
+      {
+        "year": 1120,
+        "population": 500000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; no standing army distinguishable from militia and retinues in this period",
+        "conf": "low"
+      },
+      {
+        "year": 1285,
+        "population": 1000000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; no permanent standing force figure available",
+        "conf": "low"
+      },
+      {
+        "year": 1415,
+        "population": 1300000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; town militia and hired bands are not standing troops",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q2477776",
+    "name": "Kimek-Kipchak confederation",
+    "snapshots": [
+      {
+        "year": 825,
+        "population": 500000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+        "conf": "low"
+      },
+      {
+        "year": 990,
+        "population": 1000000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+        "conf": "low"
+      },
+      {
+        "year": 1160,
+        "population": 1500000,
+        "troops": null,
+        "troops_note": null,
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation; nomadic tribal levy, no standing army figure",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q12536",
+    "name": "Abbasid Caliphate",
+    "snapshots": [
+      {
+        "year": 795,
+        "population": 30000000,
+        "troops": 100000,
+        "troops_note": "professional paid army",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate; revenue figures in dinars and dirhams are reported in medieval sources but cannot be reliably converted to a single gold-equivalent tonnage here",
+        "conf": "low"
+      },
+      {
+        "year": 900,
+        "population": 50000000,
+        "troops": 135000,
+        "troops_note": "professional paid army",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate; no defensible gold-tonnage conversion from the mixed silver/gold fiscal data",
+        "conf": "low"
+      },
+      {
+        "year": 1010,
+        "population": 30000000,
+        "troops": 100000,
+        "troops_note": "professional paid army",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q200464",
+    "name": "Portuguese Empire",
+    "snapshots": [
+      {
+        "year": 1565,
+        "population": 2000000,
+        "troops": 20000,
+        "troops_note": "European and colonial troops",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      },
+      {
+        "year": 1705,
+        "population": 3000000,
+        "troops": 30000,
+        "troops_note": "European and colonial troops",
+        "tech": [
+          "Gunpowder"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      },
+      {
+        "year": 1850,
+        "population": 4000000,
+        "troops": 30000,
+        "troops_note": "European and colonial troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q1661685",
+    "name": "Sasanian Empire",
+    "snapshots": [
+      {
+        "year": 280,
+        "population": 13500000,
+        "troops": 100000,
+        "troops_note": "cataphracts and infantry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      },
+      {
+        "year": 430,
+        "population": 20000000,
+        "troops": 150000,
+        "troops_note": "cataphracts and infantry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      },
+      {
+        "year": 580,
+        "population": 20000000,
+        "troops": 200000,
+        "troops_note": "cataphracts and infantry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q170770",
+    "name": "Grand Principality of Moscow",
+    "snapshots": [
+      {
+        "year": 1330,
+        "population": 500000,
+        "troops": 10000,
+        "troops_note": "princely retinues",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow; retinues are the closest approximation to standing forces",
+        "conf": "low"
+      },
+      {
+        "year": 1420,
+        "population": 1500000,
+        "troops": 30000,
+        "troops_note": "landed cavalry and court troops",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow; town militia excluded from standing figure",
+        "conf": "low"
+      },
+      {
+        "year": 1510,
+        "population": 3000000,
+        "troops": 15000,
+        "troops_note": "landed cavalry and court troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow; streltsy not established until the 1550s, so only permanent cavalry/court forces are counted",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q1068371",
+    "name": "Han Dynasty",
+    "snapshots": [
+      {
+        "year": -135,
+        "population": 40000000,
+        "troops": null,
+        "troops_note": "conscripts and frontier troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+        }
+      },
+      {
+        "year": 30,
+        "population": 50000000,
+        "troops": null,
+        "troops_note": "conscripts and frontier troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+        }
+      },
+      {
+        "year": 170,
+        "population": 50000000,
+        "troops": null,
+        "troops_note": "conscripts and frontier troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low",
+        "review_exclusions": {
+          "troops": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q112039853",
+    "name": "Byzantine Empire",
+    "snapshots": [
+      {
+        "year": 760,
+        "population": 7000000,
+        "troops": 80000,
+        "troops_note": "tagmata and thematic troops",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 9,
+        "wealth_basis": "revenue",
+        "wealth_note": "c. 2,000,000 nomismata annual revenue (775 CE in the Wikipedia Byzantine economy table); 1 nomisma/solidus ≈ 4.5 g fine gold; 2m × 4.5 g ≈ 9 t gold; revenue basis, not GDP",
+        "src": "Wikipedia: Byzantine economy (table: 775 CE revenue 2,000,000 nomismata); Wikipedia: Solidus (c. 4.5 g gold)",
+        "conf": "low"
+      },
+      {
+        "year": 1050,
+        "population": 12000000,
+        "troops": 200000,
+        "troops_note": "tagmata and thematic troops",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 27,
+        "wealth_basis": "revenue",
+        "wealth_note": "c. 6,000,000 nomismata annual revenue (1025 CE in the Wikipedia table); 1 nomisma ≈ 4.5 g fine gold; 6m × 4.5 g ≈ 27 t gold; revenue basis, not GDP",
+        "src": "Wikipedia: Byzantine economy (table: 1025 CE revenue 6,000,000 nomismata); Wikipedia: Solidus",
+        "conf": "low"
+      },
+      {
+        "year": 1340,
+        "population": 5000000,
+        "troops": 30000,
+        "troops_note": "field army and garrisons",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": "revenue",
+        "wealth_note": "c. 800,000 hyperpyra annual revenue (1300 CE in the Wikipedia table; 1340s even lower); 1 hyperpyron ≈ 4.1 g fine gold; 800k × 4.1 g ≈ 3.3 t gold; revenue basis, not GDP",
+        "src": "Wikipedia: Byzantine economy (table: 1300 CE revenue 800,000 hyperpyra); Wikipedia: Hyperpyron (4.1 g fine gold)",
+        "conf": "low",
+        "review_exclusions": {
+          "wealth_t_gold": "Hyperpyron conversion uses a fixed fine-gold content without establishing fineness for 1340."
+        }
+      }
+    ]
+  }
+]

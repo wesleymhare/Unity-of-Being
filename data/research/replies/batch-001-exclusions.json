@@ -1,0 +1,86 @@
+[
+  {
+    "qid": "Q8680",
+    "year": 1750,
+    "field": "troops",
+    "value": 79000,
+    "reason": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch."
+  },
+  {
+    "qid": "Q8680",
+    "year": 1855,
+    "field": "troops",
+    "value": 223224,
+    "reason": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch."
+  },
+  {
+    "qid": "Q8680",
+    "year": 1955,
+    "field": "troops",
+    "value": 400000,
+    "reason": "Reply explicitly admits Britain-only army vs empire-wide population scope mismatch."
+  },
+  {
+    "qid": "Q8680",
+    "year": 1955,
+    "field": "population",
+    "value": 500000000,
+    "reason": "500 million remaining empire population not supported here after independence exclusions; hold for territory review."
+  },
+  {
+    "qid": "Q186096",
+    "year": 1695,
+    "field": "troops",
+    "value": 200000,
+    "reason": "Includes levies in a standing-force field."
+  },
+  {
+    "qid": "Q12544",
+    "year": 300,
+    "field": "wealth_t_gold",
+    "value": 1300,
+    "reason": "Uses mid-second-century sesterce gold equivalence in a later debased currency context; reply acknowledges this."
+  },
+  {
+    "qid": "Q79965",
+    "year": 1355,
+    "field": "troops",
+    "value": 100000,
+    "reason": "Nomadic cavalry total lacks a supported standing-force distinction."
+  },
+  {
+    "qid": "Q79965",
+    "year": 1495,
+    "field": "troops",
+    "value": 10000,
+    "reason": "Nomadic cavalry total lacks a supported standing-force distinction."
+  },
+  {
+    "qid": "Q1068371",
+    "year": -135,
+    "field": "troops",
+    "value": 600000,
+    "reason": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+  },
+  {
+    "qid": "Q1068371",
+    "year": 30,
+    "field": "troops",
+    "value": 600000,
+    "reason": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+  },
+  {
+    "qid": "Q1068371",
+    "year": 170,
+    "field": "troops",
+    "value": 600000,
+    "reason": "Combined conscripts and frontier troops do not isolate permanently embodied personnel."
+  },
+  {
+    "qid": "Q112039853",
+    "year": 1340,
+    "field": "wealth_t_gold",
+    "value": 3,
+    "reason": "Hyperpyron conversion uses a fixed fine-gold content without establishing fineness for 1340."
+  }
+]

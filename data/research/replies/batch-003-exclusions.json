@@ -1,0 +1,175 @@
+[
+  {
+    "qid": "Q155",
+    "year": 1925,
+    "field": "troops",
+    "value": 30000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  },
+  {
+    "qid": "Q155",
+    "year": 1990,
+    "field": "troops",
+    "value": 300000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  },
+  {
+    "qid": "Q408",
+    "year": 1935,
+    "field": "troops",
+    "value": 30000,
+    "reason": "Official army history distinguishes 1,810 permanent Army personnel from 26,270 militia in 1935; 30,000 all-services permanent figure is unsupported. Do not substitute Army-only figure for all services."
+  },
+  {
+    "qid": "Q207162",
+    "year": 1420,
+    "field": "population",
+    "value": 12000000,
+    "reason": "Rump-government scope versus kingdom population not reconciled."
+  },
+  {
+    "qid": "Q207162",
+    "year": 1420,
+    "field": "troops",
+    "value": 10000,
+    "reason": "References use 1445-1475, mid-16th-century or 1794 forces for 1420/1720 without a defensible year-specific standing-force reconstruction."
+  },
+  {
+    "qid": "Q207162",
+    "year": 1720,
+    "field": "troops",
+    "value": 150000,
+    "reason": "References use 1445-1475, mid-16th-century or 1794 forces for 1420/1720 without a defensible year-specific standing-force reconstruction."
+  },
+  {
+    "qid": "Q201705",
+    "year": 1335,
+    "field": "population",
+    "value": 1000000,
+    "reason": "Scope refers to being after a 1351 event in 1335; territorial estimate not coherent as supplied."
+  },
+  {
+    "qid": "Q201705",
+    "year": 1705,
+    "field": "population",
+    "value": 500000,
+    "reason": "Reply explicitly substitutes a post-Angkor successor polity for Khmer Empire; identity mapping unresolved."
+  },
+  {
+    "qid": "Q201705",
+    "year": 1705,
+    "field": "tech",
+    "value": [
+      "Gunpowder",
+      "Iron"
+    ],
+    "reason": "Reply explicitly substitutes a post-Angkor successor polity for Khmer Empire; identity mapping unresolved."
+  },
+  {
+    "qid": "Q705904",
+    "year": -280,
+    "field": "troops",
+    "value": 60000,
+    "reason": "Battle-army totals at Raphia/Magnesia or a generic rough force are not demonstrated whole-polity permanent personnel at the requested year."
+  },
+  {
+    "qid": "Q705904",
+    "year": -190,
+    "field": "troops",
+    "value": 70000,
+    "reason": "Battle-army totals at Raphia/Magnesia or a generic rough force are not demonstrated whole-polity permanent personnel at the requested year."
+  },
+  {
+    "qid": "Q705904",
+    "year": -100,
+    "field": "troops",
+    "value": 30000,
+    "reason": "Battle-army totals at Raphia/Magnesia or a generic rough force are not demonstrated whole-polity permanent personnel at the requested year."
+  },
+  {
+    "qid": "Q3708094",
+    "year": 1065,
+    "field": "troops",
+    "value": 46000,
+    "reason": "Malik-Shah-era force cited for Alp Arslan snapshot without demonstrated numerical bridge."
+  },
+  {
+    "qid": "Q3708094",
+    "year": 1120,
+    "field": "troops",
+    "value": 50000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  },
+  {
+    "qid": "Q215443",
+    "year": 1640,
+    "field": "troops",
+    "value": 45000,
+    "reason": "Reference explicitly counts only the force in Germany and excludes home garrisons."
+  },
+  {
+    "qid": "Q215443",
+    "year": 1715,
+    "field": "troops",
+    "value": 60000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  },
+  {
+    "qid": "Q484195",
+    "year": 1410,
+    "field": "troops",
+    "value": 140000,
+    "reason": "Timur army figure reused for Shah Rukh-era snapshot without establishing year or permanent-force scope."
+  },
+  {
+    "qid": "Q484195",
+    "year": 1475,
+    "field": "troops",
+    "value": 50000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  },
+  {
+    "qid": "Q1923401",
+    "year": 1618,
+    "field": "population",
+    "value": 600000,
+    "reason": "Pre-conventional-foundation Dzungar/proto-Oirat scope needs explicit identity mapping before import."
+  },
+  {
+    "qid": "Q1923401",
+    "year": 1618,
+    "field": "tech",
+    "value": [
+      "Iron"
+    ],
+    "reason": "Pre-conventional-foundation Dzungar/proto-Oirat scope needs explicit identity mapping before import."
+  },
+  {
+    "qid": "Q12844800",
+    "year": 995,
+    "field": "troops",
+    "value": 30000,
+    "reason": "Field cavalry/review counts for another year, or unsourced rough force; complete permanent personnel not established."
+  },
+  {
+    "qid": "Q12844800",
+    "year": 1075,
+    "field": "troops",
+    "value": 54000,
+    "reason": "Field cavalry/review counts for another year, or unsourced rough force; complete permanent personnel not established."
+  },
+  {
+    "qid": "Q12844800",
+    "year": 1155,
+    "field": "troops",
+    "value": 20000,
+    "reason": "Field cavalry/review counts for another year, or unsourced rough force; complete permanent personnel not established."
+  },
+  {
+    "qid": "Q7352",
+    "year": 290,
+    "field": "troops",
+    "value": 500000,
+    "reason": "Per-field reference supplies only a generic rough-force assertion, not identifiable supporting evidence."
+  }
+]

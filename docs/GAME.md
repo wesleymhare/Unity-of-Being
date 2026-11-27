@@ -1,3 +1,89 @@
+# Conquest on the polity map
+
+## Current (26 November 2026, owner correction)
+Conquest belongs on the regular map (`index.html`), at any year on its slider, with each polity's
+historical starting figures. The separate preset-year game is superseded. `game.html` now redirects
+old links to the regular map; no separate game renderer is launched.
+
+Choose a year and press **Conquest**, click a polity, review its starting figures, then **Play as**.
+The existing MapLibre map, historical borders, camera, zoom and polity sheets stay in place.
+Conquered cells are painted on this same map. Pause, army share, hire and fort controls are in the
+conquest panel. Return to history discards the session's changes and unlocks the year/edit controls.
+History is frozen during a campaign; changing the start year means returning to history first.
+
+**Biomes/lens restoration (27 Nov 2026):** all six historical lenses remain available during a
+campaign. Viewing Biomes or another lens pauses conquest simulation, hides its ownership overlay
+and restores normal lens clicks. Returning to Polities resumes unless the campaign was explicitly
+paused. No campaign progress is discarded by switching lenses. The year remains fixed until Return
+to history. The toolbar uses visible rows on narrower screens, rather than scrolling Biomes out of view.
+
+### Starting figures
+`src/game/starting-stats.ts` calls the regular sheet's `buildSheet`, with the same researched,
+World Bank, Wikidata, Maddison and infobox inputs. Structured numbers travel with the selected
+rows in `src/profile.ts`; no numbers are extracted from ambiguous prose. The preview and the
+Starting stats and sources foldout distinguish recorded values, AI research marked unverified,
+and game estimates. Numbers selected from a nearby year retain that year in the displayed note.
+Present-day-border Maddison readings and distant readings remain game estimates for this purpose.
+
+Owner approved estimates for gaps on 26 Nov. Local researched figures are read for all polities;
+the selected polity's remote sources are requested before its Start button unlocks. On Start, up to
+eight concurrent source lookups run, with an overall 20-second budget. Unavailable, unstructured,
+or not-yet-loaded values use explicit game estimates. The final starting snapshot is frozen.
+DeepSeek returns go through the existing batch validator; they remain marked unverified until reviewed.
+
+The historical simulation path preserves starting population and standing troops exactly (including
+zero), preserves the wealth tonnage without revenue/treasury multipliers, and uses the highest
+regular military technology listed on the sheet. No minimum-army boost or size damping is applied
+to sourced starting values. Population and money are distributed to simulation cells for later
+territory transfers; growth, hiring, combat multipliers and one wealth-unit per game minute are
+simulation rules, not historical predictions. The wealth basis remains visible in the starting sheet.
+
+### Files and regeneration
+- `src/game/map-conquest.ts`, `map-conquest.css`: controls on the regular map, source loading,
+  campaign lifecycle and ownership overlay. Hooked into `src/main.ts`.
+- `src/game/scenario.ts`: creates a scenario in the browser from the selected year's regular polity
+  records and geometries. Uses the existing Equal Earth grid. Each Wikidata polity is independent;
+  the old preset's hardcoded empire-merging list is not used.
+- `src/game/sim.ts`: shared rules, now with the historical starting-value path.
+- `src/game/starting-stats.ts`: same sheet choices to numeric snapshot, with explicit gaps.
+- `data/test-map-conquest.mjs`: arbitrary-year generation, coordinate round trips, sheet precedence,
+  zero values and no inflation. Run `node data/test-map-conquest.mjs` or `npm run test:conquest`.
+- `data/test-game.mjs`: existing combat, fleet, fort and regression tests.
+- `data/build-game.mjs`: still supplies `public/data/game/grid.json` (land/climate/projection). Its
+  old year files are legacy test fixtures, not the new mode's start-year choices. Rebuild after
+  underlying land/climate changes; polity changes are read at runtime without preset rebaking.
+- `src/game/main.ts`, `view.ts`, `game.css`: legacy separate page code, no longer used by either entry.
+
+### Validation and limits
+Type check, production build, all existing simulation checks and new integration-data checks pass.
+New checks generated -3400, -231, 937, 1523, 1837 and 2026 directly from the real map data.
+Browser controls, source-request timing and mobile performance have NOT been visually tested.
+The lazy 26 MB geometry fetch increases memory while preparing a campaign; very small states and
+places beyond the old grid's latitude coverage may not have a playable cell. The preview refuses a
+zero-cell selection explicitly. Original polity labels/outlines remain historical; the ownership
+change overlay shows the simulated conquests. No diplomacy, saving or multiplayer yet.
+No Git commands, commit, push or deployment performed for this change.
+
+## Province question (26 Nov 2026; proposal, not an accepted implementation change)
+Owner asked how subdivisions such as Roman Italia would work. Current code creates nations from
+polity records only; subdivisions are historical map/detail shapes. The existing simulation distributes
+a parent's people/wealth to cells using climate/regional weights, not researched provincial figures.
+It has no provincial budgets, local garrisons or province-specific snapshots. Italia records link to
+Roman Empire via parent name and pq=Q12544; boundaries are approximate and era-labelled.
+
+Recommended next model: whole-polity research establishes authoritative totals; province research
+provides components within those totals, not extra nations/totals. Known provincial population and
+wealth plus estimated residual allocations must reconcile to the parent, without double counting.
+Military garrisons/field armies need explicit locations instead of population-proportional allocation;
+local technology should only differ with evidence. Taking cells transfers their local people/economic
+share, not an automatic equal fraction of the empire or all its troops. Exact conquest/capital/revolt
+rules, province treatment, time-dependent borders and independent provincial play remain undecided.
+No province gameplay was implemented or approved by this question.
+
+## Superseded separate-game design (26 November 2026)
+The owner replaced this implementation with conquest on the normal map, above. Preserved below
+as the record of the first version; its separate-page and preset-year instructions no longer govern.
+
 # Conquest: the strategy game (`game.html`)
 
 A very simple real-time strategy game on the historical map, in the spirit of OpenFront: grow an

@@ -1,0 +1,171 @@
+[
+  {
+    "qid": "Q83958",
+    "year": -350,
+    "field": "population",
+    "value": 450000,
+    "reason": "Kingdom vs empire naming/identity conflict; model rejects kingdom-era dates but accepts a pre-Alexander kingdom date. Hold identity interpretation rather than silently certify rejections."
+  },
+  {
+    "qid": "Q83958",
+    "year": -350,
+    "field": "troops",
+    "value": 30000,
+    "reason": "Kingdom vs empire naming/identity conflict; model rejects kingdom-era dates but accepts a pre-Alexander kingdom date. Hold identity interpretation rather than silently certify rejections."
+  },
+  {
+    "qid": "Q83958",
+    "year": -350,
+    "field": "tech",
+    "value": [
+      "Iron"
+    ],
+    "reason": "Kingdom vs empire naming/identity conflict; model rejects kingdom-era dates but accepts a pre-Alexander kingdom date. Hold identity interpretation rather than silently certify rejections."
+  },
+  {
+    "qid": "Q83958",
+    "year": -350,
+    "field": "wealth_t_gold",
+    "value": 2,
+    "reason": "Kingdom vs empire naming/identity conflict; model rejects kingdom-era dates but accepts a pre-Alexander kingdom date. Hold identity interpretation rather than silently certify rejections."
+  },
+  {
+    "qid": "Q175881",
+    "year": -415,
+    "field": "population",
+    "value": 100000,
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -415,
+    "field": "tech",
+    "value": [
+      "Iron"
+    ],
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -255,
+    "field": "population",
+    "value": 300000,
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -255,
+    "field": "tech",
+    "value": [
+      "Iron"
+    ],
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -100,
+    "field": "population",
+    "value": 1000000,
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -100,
+    "field": "troops",
+    "value": 65000,
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -100,
+    "field": "tech",
+    "value": [
+      "Iron",
+      "Steel"
+    ],
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q175881",
+    "year": -100,
+    "field": "wealth_t_gold",
+    "value": 19,
+    "reason": "Territorial chronology and citizen-count vs total-population confusion in this response; review whole snapshot together."
+  },
+  {
+    "qid": "Q389688",
+    "year": -515,
+    "field": "troops",
+    "value": 10000,
+    "reason": "Royal guard alone explicitly excludes other standing garrisons/forces, not a full-polity standing-force total."
+  },
+  {
+    "qid": "Q389688",
+    "year": -440,
+    "field": "troops",
+    "value": 10000,
+    "reason": "Royal guard alone explicitly excludes other standing garrisons/forces, not a full-polity standing-force total."
+  },
+  {
+    "qid": "Q389688",
+    "year": -360,
+    "field": "troops",
+    "value": 10000,
+    "reason": "Royal guard alone explicitly excludes other standing garrisons/forces, not a full-polity standing-force total."
+  },
+  {
+    "qid": "Q12548",
+    "year": 1680,
+    "field": "troops",
+    "value": 70000,
+    "reason": "Imperial/Habsburg army vs whole HRE/member-state force coverage unresolved."
+  },
+  {
+    "qid": "Q148",
+    "year": 1940,
+    "field": "population",
+    "value": 182000000,
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  },
+  {
+    "qid": "Q148",
+    "year": 1940,
+    "field": "troops",
+    "value": 2500000,
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  },
+  {
+    "qid": "Q148",
+    "year": 1940,
+    "field": "tech",
+    "value": [
+      "Gunpowder",
+      "Steel"
+    ],
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  },
+  {
+    "qid": "Q148",
+    "year": 2000,
+    "field": "population",
+    "value": 22276672,
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  },
+  {
+    "qid": "Q148",
+    "year": 2000,
+    "field": "troops",
+    "value": 300000,
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  },
+  {
+    "qid": "Q148",
+    "year": 2000,
+    "field": "tech",
+    "value": [
+      "Nuclear",
+      "Industrial"
+    ],
+    "reason": "Map/prompt conflates Republic of China with Q148 (PRC); do not place Taiwan or pre-1949 ROC values under PRC id. Also has explicit non-deployed nuclear-tech and mobilisation problems."
+  }
+]

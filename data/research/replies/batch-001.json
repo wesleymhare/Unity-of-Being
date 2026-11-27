@@ -1,0 +1,839 @@
+[
+  {
+    "qid": "Q34266",
+    "name": "Russian Empire",
+    "snapshots": [
+      {
+        "year": 1750,
+        "population": 23000000,
+        "troops": 186000,
+        "troops_note": "regular army regiments",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+        "conf": "low"
+      },
+      {
+        "year": 1820,
+        "population": 48600000,
+        "troops": 600000,
+        "troops_note": "regular army and garrisons",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+        "conf": "medium"
+      },
+      {
+        "year": 1885,
+        "population": 100000000,
+        "troops": 900000,
+        "troops_note": "regulars and Cossack irregulars",
+        "tech": ["Steel", "Gunpowder"],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Russian Empire; Wikipedia: Demographics of Russia; Wikipedia: Imperial Russian Army",
+        "conf": "medium"
+      }
+    ]
+  },
+  {
+    "qid": "Q8680",
+    "name": "British Colonial Empire",
+    "snapshots": [
+      {
+        "year": 1750,
+        "population": 12500000,
+        "troops": 79000,
+        "troops_note": "British regular army",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army",
+        "conf": "low"
+      },
+      {
+        "year": 1855,
+        "population": 150000000,
+        "troops": 223224,
+        "troops_note": "British regular army",
+        "tech": ["Industrial", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army; Wikipedia: Demographics of the British Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1955,
+        "population": 500000000,
+        "troops": 400000,
+        "troops_note": "British regular army",
+        "tech": ["Nuclear", "Industrial"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: British Empire; Wikipedia: British Army; Wikipedia: Demographics of the British Empire",
+        "conf": "medium"
+      }
+    ]
+  },
+  {
+    "qid": "Q186096",
+    "name": "Tsardom of Russia",
+    "snapshots": [
+      {
+        "year": 1575,
+        "population": 6000000,
+        "troops": 70000,
+        "troops_note": "gentry cavalry and streltsy",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low"
+      },
+      {
+        "year": 1635,
+        "population": 10000000,
+        "troops": 100000,
+        "troops_note": "gentry cavalry and streltsy",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low"
+      },
+      {
+        "year": 1695,
+        "population": 15000000,
+        "troops": 200000,
+        "troops_note": "streltsy, cavalry, and levies",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tsardom of Russia",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q30",
+    "name": "United States of America",
+    "snapshots": [
+      {
+        "year": 1815,
+        "population": 8308000,
+        "troops": 40885,
+        "troops_note": "regular army and navy",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: United States Armed Forces; Historical Statistics of the United States",
+        "conf": "medium"
+      },
+      {
+        "year": 1900,
+        "population": 76212000,
+        "troops": 125923,
+        "troops_note": "regular army and navy",
+        "tech": ["Industrial", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: United States Armed Forces; Historical Statistics of the United States",
+        "conf": "medium"
+      },
+      {
+        "year": 1990,
+        "population": 248709873,
+        "troops": 2127000,
+        "troops_note": "active-duty armed forces",
+        "tech": ["Nuclear", "Industrial"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: United States Armed Forces; Historical Statistics of the United States",
+        "conf": "medium"
+      }
+    ]
+  },
+  {
+    "qid": "Q12544",
+    "name": "Roman Empire",
+    "snapshots": [
+      {
+        "year": 70,
+        "population": 50000000,
+        "troops": 300000,
+        "troops_note": "legions and auxiliaries",
+        "tech": ["Iron"],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Roman Empire; Wikipedia: Imperial Roman army",
+        "conf": "low"
+      },
+      {
+        "year": 300,
+        "population": 55000000,
+        "troops": 450000,
+        "troops_note": "legions and auxiliaries",
+        "tech": ["Iron"],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Roman Empire; Wikipedia: Imperial Roman army",
+        "conf": "low"
+      },
+      {
+        "year": 535,
+        "population": 30000000,
+        "troops": 150000,
+        "troops_note": "eastern field armies",
+        "tech": ["Iron"],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Roman Empire; Wikipedia: Byzantine army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q223",
+    "name": "Greenland",
+    "snapshots": [
+      {
+        "year": 1765,
+        "population": 5000,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      },
+      {
+        "year": 1835,
+        "population": 7406,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      },
+      {
+        "year": 1910,
+        "population": 13459,
+        "troops": null,
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Demographics of Greenland",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q8733",
+    "name": "Qing Dynasty",
+    "snapshots": [
+      {
+        "year": 1685,
+        "population": 100000000,
+        "troops": 800000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 1780,
+        "population": 280000000,
+        "troops": 800000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 1870,
+        "population": 350000000,
+        "troops": 600000,
+        "troops_note": "bannermen and Green Standard",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Qing dynasty; Wikipedia: Military of the Qing dynasty",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q80702",
+    "name": "Spanish Empire",
+    "snapshots": [
+      {
+        "year": 1570,
+        "population": 20000000,
+        "troops": 100000,
+        "troops_note": "tercios and colonial garrisons",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      },
+      {
+        "year": 1700,
+        "population": 25000000,
+        "troops": 50000,
+        "troops_note": "regular army and garrisons",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      },
+      {
+        "year": 1825,
+        "population": 30000000,
+        "troops": 200000,
+        "troops_note": "regular army and colonial troops",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Spanish Empire; Wikipedia: Spanish Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q79965",
+    "name": "Golden Horde",
+    "snapshots": [
+      {
+        "year": 1355,
+        "population": 8500000,
+        "troops": 100000,
+        "troops_note": "Mongol-Turkic cavalry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Golden Horde",
+        "conf": "low"
+      },
+      {
+        "year": 1495,
+        "population": 2000000,
+        "troops": 30000,
+        "troops_note": "Tatar cavalry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Golden Horde",
+        "conf": "low"
+      },
+      {
+        "year": 1635,
+        "population": 1000000,
+        "troops": 10000,
+        "troops_note": "Tatar cavalry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Golden Horde",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q188836",
+    "name": "Xiongnu",
+    "snapshots": [
+      {
+        "year": -155,
+        "population": 2000000,
+        "troops": 300000,
+        "troops_note": "mounted archers",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      },
+      {
+        "year": -30,
+        "population": 1500000,
+        "troops": 150000,
+        "troops_note": "mounted archers",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      },
+      {
+        "year": 100,
+        "population": 500000,
+        "troops": 50000,
+        "troops_note": "mounted archers",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Xiongnu",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q12560",
+    "name": "Ottoman Empire",
+    "snapshots": [
+      {
+        "year": 1400,
+        "population": 8000000,
+        "troops": 50000,
+        "troops_note": "janissaries and timariots",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1615,
+        "population": 25000000,
+        "troops": 150000,
+        "troops_note": "janissaries and timariot cavalry",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1830,
+        "population": 25000000,
+        "troops": 120000,
+        "troops_note": "regular and provincial troops",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Ottoman Empire; Wikipedia: Military of the Ottoman Empire",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q9683",
+    "name": "Tang Dynasty",
+    "snapshots": [
+      {
+        "year": 665,
+        "population": 50000000,
+        "troops": 600000,
+        "troops_note": "fubing and frontier armies",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 765,
+        "population": 50000000,
+        "troops": 500000,
+        "troops_note": "fubing and frontier armies",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 865,
+        "population": 60000000,
+        "troops": 400000,
+        "troops_note": "provincial and frontier armies",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Tang dynasty",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q151536",
+    "name": "Novgorod Republic",
+    "snapshots": [
+      {
+        "year": 1120,
+        "population": 500000,
+        "troops": 5000,
+        "troops_note": "militia and princely retinues",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; Wikipedia: Novgorod Army",
+        "conf": "low"
+      },
+      {
+        "year": 1285,
+        "population": 1000000,
+        "troops": 10000,
+        "troops_note": "militia and princely retinues",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; Wikipedia: Novgorod Army",
+        "conf": "low"
+      },
+      {
+        "year": 1415,
+        "population": 1300000,
+        "troops": 20000,
+        "troops_note": "militia and mercenaries",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Novgorod Republic; Wikipedia: Novgorod Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q2477776",
+    "name": "Kimek-Kipchak confederation",
+    "snapshots": [
+      {
+        "year": 825,
+        "population": 500000,
+        "troops": 20000,
+        "troops_note": "tribal cavalry",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation",
+        "conf": "low"
+      },
+      {
+        "year": 990,
+        "population": 1000000,
+        "troops": 40000,
+        "troops_note": "tribal cavalry",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation",
+        "conf": "low"
+      },
+      {
+        "year": 1160,
+        "population": 1500000,
+        "troops": 50000,
+        "troops_note": "tribal cavalry",
+        "tech": ["Iron"],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Kimek–Kipchak confederation",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q12536",
+    "name": "Abbasid Caliphate",
+    "snapshots": [
+      {
+        "year": 795,
+        "population": 30000000,
+        "troops": 100000,
+        "troops_note": "professional paid army",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate",
+        "conf": "low"
+      },
+      {
+        "year": 900,
+        "population": 50000000,
+        "troops": 135000,
+        "troops_note": "professional paid army",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate",
+        "conf": "low"
+      },
+      {
+        "year": 1010,
+        "population": 30000000,
+        "troops": 100000,
+        "troops_note": "professional paid army",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Abbasid Caliphate",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q200464",
+    "name": "Portuguese Empire",
+    "snapshots": [
+      {
+        "year": 1565,
+        "population": 2000000,
+        "troops": 20000,
+        "troops_note": "European and colonial troops",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      },
+      {
+        "year": 1705,
+        "population": 3000000,
+        "troops": 30000,
+        "troops_note": "European and colonial troops",
+        "tech": ["Gunpowder"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      },
+      {
+        "year": 1850,
+        "population": 4000000,
+        "troops": 30000,
+        "troops_note": "European and colonial troops",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Portuguese Empire; Wikipedia: Portuguese Army",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q1661685",
+    "name": "Sasanian Empire",
+    "snapshots": [
+      {
+        "year": 280,
+        "population": 13500000,
+        "troops": 100000,
+        "troops_note": "cataphracts and infantry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      },
+      {
+        "year": 430,
+        "population": 20000000,
+        "troops": 150000,
+        "troops_note": "cataphracts and infantry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      },
+      {
+        "year": 580,
+        "population": 20000000,
+        "troops": 200000,
+        "troops_note": "cataphracts and infantry",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Sasanian Empire; Wikipedia: Military of the Sasanian Empire",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q170770",
+    "name": "Grand Principality of Moscow",
+    "snapshots": [
+      {
+        "year": 1330,
+        "population": 500000,
+        "troops": 10000,
+        "troops_note": "princely retinues and militia",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow",
+        "conf": "low"
+      },
+      {
+        "year": 1420,
+        "population": 1500000,
+        "troops": 30000,
+        "troops_note": "cavalry and town militia",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow",
+        "conf": "low"
+      },
+      {
+        "year": 1510,
+        "population": 3000000,
+        "troops": 50000,
+        "troops_note": "landed cavalry and streltsy",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Principality of Moscow",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q1068371",
+    "name": "Han Dynasty",
+    "snapshots": [
+      {
+        "year": -135,
+        "population": 40000000,
+        "troops": 600000,
+        "troops_note": "conscripts and frontier troops",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 30,
+        "population": 50000000,
+        "troops": 600000,
+        "troops_note": "conscripts and frontier troops",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low"
+      },
+      {
+        "year": 170,
+        "population": 50000000,
+        "troops": 600000,
+        "troops_note": "conscripts and frontier troops",
+        "tech": ["Iron"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Han dynasty; Wikipedia: Military of the Han dynasty",
+        "conf": "low"
+      }
+    ]
+  },
+  {
+    "qid": "Q112039853",
+    "name": "Byzantine Empire",
+    "snapshots": [
+      {
+        "year": 760,
+        "population": 7000000,
+        "troops": 80000,
+        "troops_note": "tagmata and thematic troops",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Byzantine Empire; Wikipedia: Byzantine army; Wikipedia: Population of the Byzantine Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1050,
+        "population": 12000000,
+        "troops": 200000,
+        "troops_note": "tagmata and thematic troops",
+        "tech": ["Iron", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Byzantine Empire; Wikipedia: Byzantine army; Wikipedia: Population of the Byzantine Empire",
+        "conf": "low"
+      },
+      {
+        "year": 1340,
+        "population": 5000000,
+        "troops": 30000,
+        "troops_note": "field army and garrisons",
+        "tech": ["Gunpowder", "Steel"],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "src": "Wikipedia: Byzantine Empire; Wikipedia: Byzantine army; Wikipedia: Population of the Byzantine Empire",
+        "conf": "low"
+      }
+    ]
+  }
+]

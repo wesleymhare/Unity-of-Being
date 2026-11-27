@@ -1,3 +1,61 @@
+# Research batches: current method (26 Nov 2026, v2)
+
+The owner pastes ONE Markdown packet per reply. `PROGRESS.md` records the current next packet.
+The assistant handles validation, source spot-checks and exclusions locally. Do not reflexively send
+partial research back for another pass: reasonable, explained gaps remain labelled game estimates.
+No prompt can guarantee historical correctness; a format pass is never historical approval.
+
+## Packet generation
+`python data/research/make-batches.py --refresh-prompts` upgrades the existing numbered queue in place.
+All 35 existing packet numbers/memberships are retained; no replies are overwritten. Each packet has
+a same-name JSON manifest of expected Wikidata-id/year pairs. A fresh full generation is still
+`python data/research/make-batches.py --min-years 100 --size 20`; it rebuilds the queue, so do not run
+it in the middle of an owner batch sequence merely to change wording.
+
+V2 requires the model to check identity and territory BEFORE figures, distinguish map coverage from
+historical existence, use the same territory for population/army/wealth, separate standing personnel
+from levies/mobilisation, research every wealth field with period conversion arithmetic, give per-field
+references/methods, explain each null and self-correct in the SAME response. Estimates are welcome;
+invented citations, conversions and precision are not. A reasoned null is a completed research attempt.
+Known historical exclusions live in `schema.py`, with evidence: Golden Horde research after 1502 is
+held out. The map's original dates are unchanged; other map identities still need checking.
+
+## Receiving a reply
+1. Save the original unchanged as `data/research/replies/batch-NNN.json` (use a numbered revision if
+   that filename already exists). Never overwrite an earlier different reply.
+2. Run `python data/research/ingest.py --dry-run --batch data/research/batches/batch-NNN.md data/research/replies/batch-NNN.json`.
+   V2 preflight checks exact coverage, duplicates/substitutions, identity/scope, references/methods,
+   standing-force classification and per-field null reasons BEFORE writing anything. All files
+   passed to one --batch invocation must individually be complete responses for that packet.
+3. Review the response locally. Save individual held fields and reasons alongside it; keep all original
+   data. Accept plausible estimates as AI-filled/unverified; do not silently certify them. Do not let
+   unsupported conversions or a stated territory mismatch become historical facts. If a v2 contract
+   error can be safely resolved locally, document it; do not manufacture missing evidence to pass.
+4. For a full accepted v2 reply, remove `--dry-run` from that same command. For a reviewed subset,
+   keep a `batch-NNN-reviewed.json` and explicit exclusions/review; use the importer without --batch,
+   since nulls/exclusions intentionally differ from the full reply contract. Legacy v1 replies also
+   use this explicit review path. The broad bounds/date checks still run. No automatic merge on failure.
+5. Report accepted/held counts, remaining gaps and the next packet. Do not ask the owner to repeat
+   already useful research simply because a field is genuinely unavailable.
+
+The importer preserves full conversion notes (the old 120-character limit silently lost long notes),
+per-field sources/methods, territorial scope and wealth basis. Existing curated entries are preserved;
+AI results retain `by: ai`, source and confidence. No game-map rebake is needed for stats-only merges:
+conquest reads the same researched figures as the polity sheet at runtime.
+
+## Checks and worked example
+`python data/research/test_workflow.py` runs eight regressions: explained nulls, missing/duplicate/
+substituted years, mixed forces, reviewed historical date guard, long notes/metadata, invalid identities,
+zero-year sampling and preserving queue numbers. These do NOT verify historical claims or arithmetic
+in arbitrary prose.
+Batch 001: first response saved, second response reviewed, 162 fields merged provisionally and 12
+held individually; see `data/research/replies/batch-001-review-02.md` and `batch-001-exclusions.json`.
+Original correction packet remains saved; future packets use v2. The current queue position is in PROGRESS.md; do not maintain a second queue here.
+
+## Superseded v1 method (preserved)
+The following was replaced by the v2 method above after the first response exposed weak prompt scope
+and completion checks. Its old instruction to routinely re-ask rejected material is superseded.
+
 # Researched figures from a chat model (batch workflow)
 
 For the worldbuilding rows in `docs/POLITY-STATS.md` (population, wealth in gold, standing troops,

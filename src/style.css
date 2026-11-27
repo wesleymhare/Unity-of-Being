@@ -1474,3 +1474,23 @@ body.editing #panel { display: none; }
   .step { margin-top: 4px; }
   .step button { height: 32px; font-size: 12.5px; }
 }
+/* Keep every map lens visible when the campaign controls leave less room. */
+@media (max-width: 1180px) {
+  #topbar { height: 98px; flex-wrap: wrap; align-content: center; gap: 6px 12px; padding: 6px 12px; }
+  .lens-switch { order: 10; flex: 0 0 100%; width: 100%; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
+  .lens-btn { min-width: 0; padding: 6px 4px; text-align: center; }
+  #map, #map-veil { top: 98px; }
+  #panel { top: 110px; }
+  .help, .soon { top: 104px; }
+  #loading.compact { top: 110px; }
+}
+@media (max-width: 760px) {
+  #panel { top: auto; }
+}
+@media (max-width: 520px) {
+  #topbar { height: 124px; }
+  .lens-switch { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #map, #map-veil { top: 124px; }
+  .help, .soon { top: 130px; }
+  #loading.compact { top: 136px; }
+}

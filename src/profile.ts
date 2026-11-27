@@ -52,6 +52,10 @@ export interface ProfileAlt {
 export interface ProfileRow {
   label: string;
   value: string;
+  /** Exact structured value chosen for this row, shared with conquest. Never parsed from prose. */
+  number?: number;
+  figureYear?: number;
+  unverified?: boolean;
   /** Where the figure comes from or which year it is for. */
   note?: string;
   /** The figure is from a year far from the one shown. */
@@ -372,7 +376,7 @@ function curatedAt(entries: CuratedEntry[] | undefined, year: number): { row: Pr
   const ai = best.by === 'ai';
   const note = [yearNote, ai ? `unverified${best.conf ? `, ${best.conf} confidence` : ''}` : undefined].filter(Boolean).join(' · ') || undefined;
   const source = ai ? `${best.src ?? 'AI-filled'} (AI-filled, unverified)` : best.src ?? 'Curated';
-  return { row: { label: '', value: best.v, note, far: distance > 120, source } };
+  return { row: { label: '', value: best.v, number: best.n, figureYear: best.y, unverified: ai, note, far: distance > 120, source } };
 }
 
 // ---- Rulers -----------------------------------------------------------------------------------
@@ -433,7 +437,7 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
   const wbPop = wbAt(wb?.population, year);
   const curatedPop = curatedAt(curated?.population, year);
   if (wbPop && year - wbPop.at <= 3) {
-    population = row('Population', fmtCount(wbPop.value), { note: wbPop.at === year ? undefined : String(wbPop.at), source: 'World Bank' });
+    population = row('Population', fmtCount(wbPop.value), { number: wbPop.value, figureYear: wbPop.at, note: wbPop.at === year ? undefined : String(wbPop.at), source: 'World Bank' });
   } else if (curatedPop) {
     population = { ...curatedPop.row, label: 'Population' };
   } else {
@@ -441,11 +445,11 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
     const box = bestCandidate(infobox?.mapped.population, year);
     const mad = maddisonAt(maddison?.p, year);
     if (mad && mad.distance <= Math.min(pick?.distance ?? Infinity, box?.distance ?? Infinity)) {
-      population = row('Population', fmtCount(mad.value), { ...madNote(mad, year), source: MADDISON_SOURCE });
+      population = row('Population', fmtCount(mad.value), { number: mad.value, figureYear: mad.at, ...madNote(mad, year), source: MADDISON_SOURCE });
     } else if (box && box.c.year !== undefined && (!pick || (box.distance < pick.distance && box.distance <= 200))) {
       population = row('Population', box.c.text, { ...noteFor({ distance: box.distance, item: { year: box.c.year } }, year), source: 'Wikipedia infobox' });
     } else if (pick) {
-      population = row('Population', fmtCount(pick.item.value), { ...noteFor(pick, year), source: 'Wikidata' });
+      population = row('Population', fmtCount(pick.item.value), { number: pick.item.value, figureYear: pick.item.year, ...noteFor(pick, year), source: 'Wikidata' });
     } else {
       population = row('Population', box ? box.c.text : undefined, { source: 'Wikipedia infobox', ...(box?.c.year === undefined ? {} : { note: `c. ${fmtYear(box.c.year)}` }) });
     }
@@ -456,7 +460,7 @@ export function buildSheet(input: SheetInput): ProfileGroup[] {
   let army: ProfileRow;
   if (curatedArmy) army = { ...curatedArmy.row, label: 'Standing troops' };
   else if (armed && year - armed.at <= 6) {
-    army = row('Standing troops', `${fmtCount(armed.value)} personnel`, { note: armed.at === year ? undefined : String(armed.at), source: 'World Bank' });
+    army = row('Standing troops', `${fmtCount(armed.value)} personnel`, { number: armed.value, figureYear: armed.at, note: armed.at === year ? undefined : String(armed.at), source: 'World Bank' });
   } else army = row('Standing troops', fromInfobox('army'), { source: 'Wikipedia infobox' });
 
   // The worldbuilding rows come only from researched figures (polity-stats.json); no source is guessed at.

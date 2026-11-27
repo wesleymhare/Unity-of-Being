@@ -1,0 +1,1935 @@
+[
+  {
+    "qid": "Q83958",
+    "name": "Macedonian Empire",
+    "snapshots": [
+      {
+        "year": -620,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Macedonia (ancient kingdom)",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "Macedonian Empire did not exist in 620 BCE; only a small tribal kingdom is attested.",
+          "troops": "No standing army of an empire in this year.",
+          "tech": "Period precedes the requested polity.",
+          "wealth": "No empire-level economy exists."
+        }
+      },
+      {
+        "year": -485,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Macedonia (ancient kingdom)",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "Macedon was a regional kingdom, not the Macedonian Empire, in 485 BCE.",
+          "troops": "No imperial standing army.",
+          "tech": "Not applicable to the requested empire.",
+          "wealth": "No empire-wide output or revenue data."
+        }
+      },
+      {
+        "year": -350,
+        "identity_status": "valid",
+        "scope": "Kingdom of Macedon under Philip II, before the Asian conquests; core Macedonia and adjacent territories.",
+        "population": 450000,
+        "troops": 30000,
+        "troops_basis": "standing",
+        "troops_note": "Macedonian royal army, infantry and Companion cavalry",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 2,
+        "wealth_basis": "revenue",
+        "wealth_note": "Pseudo-Aristotle Oeconomica reports c. 1,000 silver talents annual revenue from the mines; 1 Attic talent ≈ 26 kg silver; 1,000 × 26 kg = 26 t silver; at 13:1 gold:silver ≈ 2 t gold.",
+        "src": "Wikipedia: Macedonia (ancient kingdom); Pseudo-Aristotle, Oeconomica (via search result); H. T. Wallinga, 'The Ancient Persian and Greek Weight Standards'",
+        "conf": "low",
+        "source_refs": {
+          "population": "Historum summary citing M. Taylor, Soldiers and Silver (2023): total citizen male population 60,000–90,000, implying total population ~450,000.",
+          "troops": "Wikipedia: Macedonia (ancient kingdom), section 'Army': Philip II's standing royal army of ~30,000.",
+          "tech": "Wikipedia: Macedonia (ancient kingdom): iron weapons and sarissa in regular use.",
+          "wealth": "Pseudo-Aristotle Oeconomica 1350a: 1,000 talents annual revenue from Mount Pangaeum mines; conversion using Attic talent = 26 kg silver and 13:1 gold:silver ratio."
+        },
+        "methods": {
+          "population": "Extrapolated from citizen-male military figures for the same generation.",
+          "troops": "Standing royal army, not total levy; figure remembered from scholarship, not inspected in a primary source.",
+          "wealth": "Revenue basis; conversion is approximate because the silver talent standard and gold:silver ratio varied."
+        },
+        "missing_reasons": {}
+      }
+    ]
+  },
+  {
+    "qid": "Q9903",
+    "name": "Ming Dynasty",
+    "snapshots": [
+      {
+        "year": 1415,
+        "identity_status": "valid",
+        "scope": "Ming China, including the newly annexed Annam (Đại Ngu) and outer garrisons; excludes Mongolia and Manchuria.",
+        "population": 66598337,
+        "troops": 1000000,
+        "troops_basis": "standing",
+        "troops_note": "wei-suo hereditary soldiers",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Ming dynasty; TheFreeDictionary 'Ming Dynasty' citing CJ Peers, Late Imperial Chinese Armies (population); Wikipedia: Military of the Ming dynasty (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "TheFreeDictionary 'Ming Dynasty': 1403 estimate 66,598,337 based on CJ Peers, Late Imperial Chinese Armies 1520–1840.",
+          "troops": "Wikipedia: Military of the Ming dynasty: Yongle-era paper strength over 2 million; actual permanent wei-suo soldiers estimated at ~1 million after deductions for desertion and under-registration.",
+          "tech": "Wikipedia: Military of the Ming dynasty: gunpowder firearms and steel weapons in regular use.",
+          "wealth": "No defensible gold-equivalent aggregate for Ming state revenue or GDP in this year."
+        },
+        "methods": {
+          "population": "Direct 1403 census figure; 1415 is interpolated between the 1403 count and the better-known 1500 estimate.",
+          "troops": "Wei-suo hereditary soldier establishment; the paper register was far above actual strength, so 1 million is a mid-range estimate.",
+          "wealth": "Ming revenue was collected in grain and silver; no reliable aggregate conversion to gold-equivalent is available without the original fiscal tables."
+        },
+        "missing_reasons": {
+          "wealth": "Ming fiscal data for 1415 are not available here in a form convertible to a gold-equivalent tonne figure."
+        }
+      },
+      {
+        "year": 1510,
+        "identity_status": "valid",
+        "scope": "Ming China proper and dependencies; Annam had been lost by 1427; excludes steppe and Manchuria.",
+        "population": 125000000,
+        "troops": 845000,
+        "troops_basis": "standing",
+        "troops_note": "wei-suo hereditary soldiers, actual strength",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "TheFreeDictionary 'Ming Dynasty' citing A. G. Frank, ReOrient (population); Wikipedia: Military of the Ming dynasty citing 1570s contemporary estimates (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "TheFreeDictionary 'Ming Dynasty': 1500 estimate 125,000,000 based on A. G. Frank, ReOrient, 1998, p. 109.",
+          "troops": "Wikipedia: Military of the Ming dynasty: 16th-century official registers listed 3 million hereditary soldiers; contemporary observers put actual troops at ~845,000.",
+          "tech": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+          "wealth": "No defensible aggregate conversion."
+        },
+        "methods": {
+          "population": "1500 estimate applied to 1510; low confidence because the census undercounted.",
+          "troops": "Actual-strength estimate for the 16th century, not the paper establishment.",
+          "wealth": "Null because no reliable aggregate revenue or GDP figure in convertible form."
+        },
+        "missing_reasons": {
+          "wealth": "No reliable aggregate Ming revenue or GDP figure for 1510 convertible to gold-equivalent tonnes."
+        }
+      },
+      {
+        "year": 1605,
+        "identity_status": "valid",
+        "scope": "Late Ming China, excluding Manchuria (under Nurhaci) and parts of the southwest; still includes most of China proper.",
+        "population": 160000000,
+        "troops": 800000,
+        "troops_basis": "standing",
+        "troops_note": "wei-suo and hired troops, actual strength",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "TheFreeDictionary 'Ming Dynasty' citing A. Maddison, The World Economy (population); Wikipedia: Military of the Ming dynasty (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "TheFreeDictionary 'Ming Dynasty': 1600 estimate 160,000,000 based on A. Maddison, The World Economy, 2007, p. 238.",
+          "troops": "Wikipedia: Military of the Ming dynasty: by the late 16th century actual strength was around 845,000; 800,000 used for 1605 as a rounded late-Ming figure.",
+          "tech": "Wikipedia: Military of the Ming dynasty: firearms and steel in regular use.",
+          "wealth": "No defensible aggregate conversion."
+        },
+        "methods": {
+          "population": "1600 Maddison estimate applied to 1605.",
+          "troops": "Rounded down from the 1570s actual-strength estimate to reflect late-Ming decline.",
+          "wealth": "Null; late Ming fiscal breakdown is not convertible here."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate late-Ming revenue or GDP figure convertible to gold-equivalent tonnes."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q190513",
+    "name": "Khanate of Sibir",
+    "snapshots": [
+      {
+        "year": 1455,
+        "identity_status": "valid",
+        "scope": "Sibir Khanate in the Tobol-Irtysh interfluve, centred on Kashlyk/Qashliq; Siberian Tatar core with tributary Khanty, Mansi and Selkup groups.",
+        "population": 100000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Russian Wikipedia: Сибирское ханство (population); Wikipedia: Khanate of Sibir",
+        "conf": "low",
+        "source_refs": {
+          "population": "Russian Wikipedia: Сибирское ханство, citing A. A. Preobrazhensky: population c. 100,000.",
+          "troops": "No standing army figure; Tatar cavalry was raised from the ulus when needed.",
+          "tech": "Wikipedia: Khanate of Sibir: iron weapons and armour in regular use.",
+          "wealth": "No reliable revenue or treasury data."
+        },
+        "methods": {
+          "population": "Remembered estimate of ~100,000 from Russian-language reference; not independently inspected.",
+          "troops": "Null because the khanate relied on tribal and ulus levies, not standing troops.",
+          "wealth": "Null; no monetary fiscal data survive."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; forces were mobilised from Tatar and tributary ulus.",
+          "wealth": "No reliable revenue or treasury figures."
+        }
+      },
+      {
+        "year": 1510,
+        "identity_status": "valid",
+        "scope": "Sibir Khanate after absorbing the Tyumen Khanate lands; Tobol-Irtysh basin and tributary peoples.",
+        "population": 100000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Russian Wikipedia: Сибирское ханство; Wikipedia: Khanate of Sibir",
+        "conf": "low",
+        "source_refs": {
+          "population": "Russian Wikipedia: Сибирское ханство, citing A. A. Preobrazhensky: ~100,000.",
+          "troops": "No standing army figure.",
+          "tech": "Wikipedia: Khanate of Sibir: iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Same order of magnitude as 1455; no significant growth data.",
+          "troops": "Null because no permanent standing force.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; tribal cavalry levy only.",
+          "wealth": "No reliable revenue or treasury data."
+        }
+      },
+      {
+        "year": 1565,
+        "identity_status": "valid",
+        "scope": "Sibir Khanate under Kuchum Khan, before Yermak's campaign; Tobol-Irtysh basin and tributaries.",
+        "population": 100000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Gunpowder"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Russian Wikipedia: Сибирское ханство; Wikipedia: Khanate of Sibir",
+        "conf": "low",
+        "source_refs": {
+          "population": "Russian Wikipedia: Сибирское ханство: ~100,000.",
+          "troops": "No standing army; Kuchum's forces were a mobilised Tatar cavalry host.",
+          "tech": "Wikipedia: Khanate of Sibir: some firearms acquired by the late 16th century, alongside iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Approximate continuity from earlier estimates.",
+          "troops": "Null; the army was a wartime mobilisation, not standing.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; Kuchum's host was mobilised.",
+          "wealth": "No reliable revenue or treasury figures."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q1433867",
+    "name": "Kazakh Khanate",
+    "snapshots": [
+      {
+        "year": 1525,
+        "identity_status": "valid",
+        "scope": "Kazakh Khanate at its early peak under Qasim Khan, covering the Dasht-i Qipchaq from the Ural to the Syr Darya and Semirechye.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "The Astana Times 2026 summary of Kazakh Khanate population estimates; Wikipedia: Kazakh Khanate",
+        "conf": "low",
+        "source_refs": {
+          "population": "The Astana Times 2026: chronicle notes Kazakh population exceeded one million under Qasim Khan; also 200,000–300,000 troop estimate in same source.",
+          "troops": "No standing army; nomadic cavalry was mobilised by ulus.",
+          "tech": "Wikipedia: Kazakh Khanate: iron weapons and armour.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Remembered chronicle-based estimate; not independently verified in a primary source.",
+          "troops": "Null because the reported 300,000 is a mobilisation figure, not a standing army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; reported figures are mobilisation totals.",
+          "wealth": "No reliable revenue or treasury data for a nomadic khanate."
+        }
+      },
+      {
+        "year": 1660,
+        "identity_status": "valid",
+        "scope": "Kazakh Khanate after the fragmentation into Senior, Middle and Junior Hordes; still a single confederal khanate in this period.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Gunpowder"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Moluch.ru summary of Kazakh Khanate population decline (population); Wikipedia: Kazakh Khanate",
+        "conf": "low",
+        "source_refs": {
+          "population": "Moluch.ru: population decreased from 1 million to 400,000 in the 17th century; 500,000 used as a mid-range estimate for 1660.",
+          "troops": "No standing army.",
+          "tech": "Wikipedia: Kazakh Khanate: some firearms by the 17th century.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Interpolated between the 1 million early figure and the 400,000 low point, remembering that the source is a secondary summary.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No reliable revenue or treasury data."
+        }
+      },
+      {
+        "year": 1790,
+        "identity_status": "valid",
+        "scope": "Kazakh Khanate / Hordes before Russian annexation; Junior and Middle Horde territories in the northern steppe.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Gunpowder",
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Kazakh Khanate; The Astana Times 2026 (context)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Kazakh Khanate: the 18th century saw partial recovery after the Jungar wars; ~1 million used as an order-of-magnitude estimate.",
+          "troops": "No standing army.",
+          "tech": "Wikipedia: Kazakh Khanate: firearms acquired in the 18th century.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Rough recovery estimate; no exact count.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; Kazakh forces were mobilised cavalry.",
+          "wealth": "No reliable revenue or treasury data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q2320005",
+    "name": "Ptolemaic Kingdom",
+    "snapshots": [
+      {
+        "year": -285,
+        "identity_status": "valid",
+        "scope": "Ptolemaic Egypt and its overseas possessions (Cyrenaica, Coele-Syria, Cyprus and Aegean footholds) under Ptolemy II Philadelphus.",
+        "population": 7000000,
+        "troops": 100000,
+        "troops_basis": "standing",
+        "troops_note": "Macedonian and Egyptian standing troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 30,
+        "wealth_basis": "revenue",
+        "wealth_note": "Hieronymus of Cardia reports Ptolemy II's annual revenue as 14,800 silver talents and 1.5 million artabas of wheat; 1 Attic talent ≈ 26 kg silver; 14,800 × 26 kg = 384.8 t silver; at 13:1 gold:silver ≈ 29.6 t gold (wheat not converted).",
+        "src": "Britannica: Ptolemaic dynasty, 'Administration and economy' (population); Cambridge University Press excerpt (revenue of Ptolemy II); Wikipedia: Ptolemaic Kingdom (army)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Britannica: Ptolemaic dynasty: late Dynastic population 3–4 million, may have more than doubled by the early Roman period; 7 million is a mid-Ptolemaic estimate from archive.org excerpt.",
+          "troops": "Wikipedia: Ptolemaic Kingdom: army of ~100,000 under the first Ptolemies, including cleruchs and machimoi.",
+          "tech": "Wikipedia: Ptolemaic army: iron weapons and sarissa.",
+          "wealth": "Cambridge excerpt: Ptolemy II annual revenue 14,800 silver talents plus 1.5 million artabas of wheat; conversion using Attic talent 26 kg silver and 13:1 ratio."
+        },
+        "methods": {
+          "population": "Order-of-magnitude estimate; the 7 million figure is from a secondary summary, not a census.",
+          "troops": "Standing army figure remembered from Ptolemaic military scholarship.",
+          "wealth": "Revenue basis; the wheat portion is not included because its gold-equivalent is not stated."
+        },
+        "missing_reasons": {}
+      },
+      {
+        "year": -180,
+        "identity_status": "valid",
+        "scope": "Ptolemaic Egypt and remaining overseas possessions (Cyrenaica, Cyprus) after the loss of Coele-Syria at the Battle of Panium (200 BCE).",
+        "population": 6000000,
+        "troops": 80000,
+        "troops_basis": "standing",
+        "troops_note": "Macedonian and Egyptian standing troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Britannica: Ptolemaic dynasty; Wikipedia: Ptolemaic Kingdom",
+        "conf": "low",
+        "source_refs": {
+          "population": "Britannica: Ptolemaic dynasty: early Roman period population was higher than the late Dynastic 3–4 million; 6 million used for the 2nd century BCE after territorial losses.",
+          "troops": "Wikipedia: Ptolemaic Kingdom: army declined in the 2nd century but still numbered in the tens of thousands.",
+          "tech": "Wikipedia: Ptolemaic army: iron weapons.",
+          "wealth": "No specific revenue figure for -180 is available in accessible sources."
+        },
+        "methods": {
+          "population": "Rough estimate reflecting the loss of Coele-Syria.",
+          "troops": "Rounded down from the early Ptolemaic 100,000.",
+          "wealth": "Null because the 14,800-talent figure belongs to Ptolemy II and cannot be reliably carried forward."
+        },
+        "missing_reasons": {
+          "wealth": "No specific -180 revenue or treasury figure convertible to gold-equivalent."
+        }
+      },
+      {
+        "year": -75,
+        "identity_status": "valid",
+        "scope": "Ptolemaic Egypt (including Cyprus) in the late dynasty, shortly before Roman annexation.",
+        "population": 5000000,
+        "troops": 50000,
+        "troops_basis": "standing",
+        "troops_note": "Macedonian and Egyptian standing troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Britannica: Ptolemaic dynasty; Wikipedia: Ptolemaic Kingdom",
+        "conf": "low",
+        "source_refs": {
+          "population": "Britannica: Ptolemaic dynasty: population in the late Ptolemaic period was probably lower than the 7 million peak.",
+          "troops": "Wikipedia: Ptolemaic Kingdom: late Ptolemaic army was smaller and reliant on mercenaries.",
+          "tech": "Wikipedia: Ptolemaic army: iron weapons.",
+          "wealth": "No specific revenue figure."
+        },
+        "methods": {
+          "population": "Order-of-magnitude estimate.",
+          "troops": "Order-of-magnitude standing force.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No specific -75 revenue or treasury figure convertible to gold-equivalent."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q1986139",
+    "name": "Parthian Empire",
+    "snapshots": [
+      {
+        "year": -170,
+        "identity_status": "valid",
+        "scope": "Arsacid Parthian Empire from the Euphrates to the Amu Darya, including Mesopotamia, Iran and parts of Central Asia.",
+        "population": 8400000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike 'Imperio Parto' (population); Wikipedia: Parthian Empire and Parthian army (no standing army)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu Baike 'Imperio Parto': peak population 8.4 million.",
+          "troops": "Wikipedia: Parthian Empire: no standing army; king relied on vassal levies and a permanent guard.",
+          "tech": "Wikipedia: Parthian army: iron and steel cataphract armour.",
+          "wealth": "No reliable revenue or treasury data."
+        },
+        "methods": {
+          "population": "Remembered secondary estimate; not independently inspected.",
+          "troops": "Null because the Parthian state lacked a standing army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Parthia had no standing army; forces were vassal and tribal levies.",
+          "wealth": "No reliable aggregate revenue or treasury data."
+        }
+      },
+      {
+        "year": 1,
+        "identity_status": "valid",
+        "scope": "Parthian Empire at its greatest extent, from the Euphrates to the Indus fringe, including Mesopotamia and Iran.",
+        "population": 8400000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike 'Imperio Parto'; Wikipedia: Parthian Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu Baike: 8.4 million.",
+          "troops": "No standing army.",
+          "tech": "Wikipedia: Parthian army: iron/steel.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Same secondary estimate applied to 1 CE.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No reliable revenue or treasury data."
+        }
+      },
+      {
+        "year": 165,
+        "identity_status": "valid",
+        "scope": "Later Parthian Empire, still covering Iran and Mesopotamia but under severe Roman pressure after the sack of Ctesiphon (165 CE).",
+        "population": 8000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike 'Imperio Parto'; Wikipedia: Parthian Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu Baike: 8.4 million peak; 8 million used for 165 CE after losses.",
+          "troops": "No standing army.",
+          "tech": "Wikipedia: Parthian army: iron/steel.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Rounded down from peak.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No reliable revenue or treasury data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q861054",
+    "name": "Xianbei",
+    "snapshots": [
+      {
+        "year": 85,
+        "identity_status": "valid",
+        "scope": "Xianbei tribal confederation on the Mongolian Plateau and parts of Manchuria, after replacing the Northern Xiongnu.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Xianbei; heterarchy/hierarchy article cited in search results (troop numbers)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Xianbei: area 4.5 million km² in 200 CE; population not directly stated, so 1 million is an order-of-magnitude estimate.",
+          "troops": "Heterarchy and hierarchy article: at Tanshihuai's time the Xianbei army reached 100,000 horsemen, but this was a mobilised tribal levy, not standing.",
+          "tech": "Wikipedia: Xianbei: iron weapons.",
+          "wealth": "No fiscal data for a nomadic confederation."
+        },
+        "methods": {
+          "population": "Rough estimate based on steppe carrying capacity and the 100,000-horseman figure.",
+          "troops": "Null because the 100,000 figure is a mobilisation, not standing troops.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Tribal levy, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": 150,
+        "identity_status": "valid",
+        "scope": "Xianbei confederation under Tanshihuai, at its peak, from Manchuria to the Mongolian Plateau.",
+        "population": 1500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Xianbei; heterarchy/hierarchy article",
+        "conf": "low",
+        "source_refs": {
+          "population": "Estimated from the 100,000-horseman army and typical steppe ratios; low confidence.",
+          "troops": "100,000 horsemen under Tanshihuai, but mobilised.",
+          "tech": "Wikipedia: Xianbei: iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Interpolated; no census.",
+          "troops": "Null because not standing.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised tribal cavalry, not standing.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 210,
+        "identity_status": "valid",
+        "scope": "Xianbei after the death of Tanshihuai (181 CE), fragmented into regional groups such as the Kebineng and Supuyan confederations.",
+        "population": 800000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Xianbei",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate reflecting fragmentation after 181 CE.",
+          "troops": "No standing army.",
+          "tech": "Wikipedia: Xianbei: iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Decline estimate.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; fragmented tribal levies.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q175881",
+    "name": "Roman Republic",
+    "snapshots": [
+      {
+        "year": -415,
+        "identity_status": "valid",
+        "scope": "Roman Republic and its territory in Latium, after the conquest of Veii (396 BCE) and before the Gallic sack (390 BCE).",
+        "population": 100000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Roman Republic; Wikipedia: Roman army (militia levy)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for early Republican Rome and its territory; no census survives for 415 BCE.",
+          "troops": "Wikipedia: Roman army: mid-Republican army was a conscripted militia, levied each season and disbanded; not standing.",
+          "tech": "Wikipedia: Roman army: iron weapons.",
+          "wealth": "No reliable revenue figure for this early period."
+        },
+        "methods": {
+          "population": "Rough estimate based on later census ratios and territory size.",
+          "troops": "Null because the army was a seasonal militia, not standing.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Militia levy, not standing army.",
+          "wealth": "No reliable revenue data."
+        }
+      },
+      {
+        "year": -255,
+        "identity_status": "valid",
+        "scope": "Roman Republic after the First Punic War, controlling Italy south of the Po and beginning overseas expansion (Sicily, Sardinia, Corsica).",
+        "population": 300000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Roman Republic; Wikipedia: Roman army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate based on the 241 BCE census of 260,000 adult male citizens and allies; total population maybe 300,000–400,000.",
+          "troops": "Militia levy; no standing army.",
+          "tech": "Wikipedia: Roman army: iron weapons.",
+          "wealth": "No aggregate revenue figure."
+        },
+        "methods": {
+          "population": "Extrapolated from the census of adult males.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Militia levy, not standing army.",
+          "wealth": "No reliable aggregate revenue data."
+        }
+      },
+      {
+        "year": -100,
+        "identity_status": "valid",
+        "scope": "Roman Republic after the Marian reforms, controlling Italy, Sicily, Sardinia-Corsica, Hispania, North Africa, Macedonia and parts of Asia Minor.",
+        "population": 1000000,
+        "troops": 65000,
+        "troops_basis": "standing",
+        "troops_note": "legions under permanent service",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": 19,
+        "wealth_basis": "revenue",
+        "wealth_note": "Wikipedia: Roman economy reports Republican revenues rising from 50 million to 85 million denarii by the 1st century BCE; 50 million denarii × ~4.5 g silver = 225 t silver; at 12:1 gold:silver ≈ 18.75 t gold (19 t rounded).",
+        "src": "Cambridge Ancient History, 2nd ed., Vol. IX (troops); Wikipedia: Roman economy (revenue); Wikipedia: Roman army (Marian reforms)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for the late Republic; no census covers all Italy and provinces.",
+          "troops": "Cambridge Ancient History: at least 15 legions (60,000–70,000 men) maintained annually by the mid-1st century BCE; 65,000 used for 100 BCE.",
+          "tech": "Wikipedia: Roman army: iron and some steel weapons.",
+          "wealth": "Wikipedia: Roman economy: revenues increased from 50 million denarii to 85 million; conversion using denarius ~4.5 g silver and 12:1 gold:silver ratio."
+        },
+        "methods": {
+          "population": "Rough estimate; the citizen body and allies together were far larger than the early Republic.",
+          "troops": "Standing legions after the Marian reforms.",
+          "wealth": "Revenue basis; 50 million denarii is the lower end of the range."
+        },
+        "missing_reasons": {}
+      }
+    ]
+  },
+  {
+    "qid": "Q389688",
+    "name": "Achaemenid Empire",
+    "snapshots": [
+      {
+        "year": -515,
+        "identity_status": "valid",
+        "scope": "Achaemenid Persian Empire under Darius I, from the Aegean and Egypt to the Indus and Central Asia.",
+        "population": 35000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "Immortals royal guard",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 29,
+        "wealth_basis": "revenue",
+        "wealth_note": "Herodotus and Achaemenica give total annual tribute of 14,560 Euboic talents of silver; 1 Euboic talent ≈ 26 kg; 14,560 × 26 kg = 378.6 t silver; at 13:1 gold:silver ≈ 29.1 t gold.",
+        "src": "Historum summary citing Rawlinson (population); Iranica Online and Brill (Immortals); Achaemenica and Wikipedia: Taxation districts of the Achaemenid Empire (tribute)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Historum summary: Persian Empire contained 30–35 million; Rawlinson estimated 50 million; 35 million used as a middle estimate.",
+          "troops": "Iranica Online: 10,000 carefully chosen Persian soldiers, the Immortals, formed the mainstay of the imperial army.",
+          "tech": "Wikipedia: Achaemenid army: iron weapons.",
+          "wealth": "Achaemenica: Herodotus's grand total 14,560 Euboic talents silver per year; Wikipedia: Taxation districts gives 1 Euboic talent ≈ 26 kg and 13:1 gold:silver ratio."
+        },
+        "methods": {
+          "population": "Wide range in scholarship; 35 million is a defensible mid-point.",
+          "troops": "Standing royal guard only; satrapal and allied levies excluded.",
+          "wealth": "Revenue basis; the gold:silver ratio is the Herodotean 13:1."
+        },
+        "missing_reasons": {}
+      },
+      {
+        "year": -440,
+        "identity_status": "valid",
+        "scope": "Achaemenid Empire under Artaxerxes I, after the Peace of Callias; still from Egypt and the Aegean to the Indus.",
+        "population": 35000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "Immortals royal guard",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 29,
+        "wealth_basis": "revenue",
+        "wealth_note": "Same tribute system as under Darius I: 14,560 Euboic talents silver ≈ 378.6 t silver ≈ 29.1 t gold at 13:1.",
+        "src": "Historum; Iranica Online; Achaemenica; Wikipedia: Taxation districts of the Achaemenid Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Same order of magnitude as -515.",
+          "troops": "Immortals still the standing core.",
+          "tech": "Iron weapons.",
+          "wealth": "Tribute total carried forward; no major fiscal reorganization is known for this year."
+        },
+        "methods": {
+          "population": "Carried forward.",
+          "troops": "Carried forward.",
+          "wealth": "Carried forward; approximate."
+        },
+        "missing_reasons": {}
+      },
+      {
+        "year": -360,
+        "identity_status": "valid",
+        "scope": "Achaemenid Empire under Artaxerxes II, after the revolt of the satraps; still a vast empire but with some peripheral losses.",
+        "population": 33000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "Immortals royal guard",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 27,
+        "wealth_basis": "revenue",
+        "wealth_note": "Tribute total probably somewhat reduced from the 14,560-talent peak; 13,500 talents × 26 kg = 351 t silver ÷ 13 ≈ 27 t gold.",
+        "src": "Historum; Iranica Online; Achaemenica",
+        "conf": "low",
+        "source_refs": {
+          "population": "Slightly reduced from the -515 estimate.",
+          "troops": "Immortals still the standing core.",
+          "tech": "Iron weapons.",
+          "wealth": "Rounded down from the Darius I tribute total to reflect imperial strain; speculative."
+        },
+        "methods": {
+          "population": "Rounded down.",
+          "troops": "Carried forward.",
+          "wealth": "Approximate reduced tribute."
+        },
+        "missing_reasons": {}
+      }
+    ]
+  },
+  {
+    "qid": "Q12548",
+    "name": "Holy Roman Empire",
+    "snapshots": [
+      {
+        "year": 1090,
+        "identity_status": "valid",
+        "scope": "Holy Roman Empire under Henry IV, including the Kingdom of Germany, the Kingdom of Italy and the Kingdom of Burgundy; not including the Papal States.",
+        "population": 8000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Holy Roman Empire (population); Historum discussion citing German demographic estimates",
+        "conf": "low",
+        "source_refs": {
+          "population": "Historum: around 1050 the Empire had 8–10 million people; 8 million used for 1090.",
+          "troops": "No standing imperial army in this period; forces were feudal levies.",
+          "tech": "Wikipedia: Holy Roman Empire: iron and steel weapons.",
+          "wealth": "No aggregate revenue or treasury data."
+        },
+        "methods": {
+          "population": "Interpolated from the 1050 estimate.",
+          "troops": "Null because the Empire had no standing army; feudal levies only.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing imperial army; feudal levy.",
+          "wealth": "No aggregate fiscal data."
+        }
+      },
+      {
+        "year": 1385,
+        "identity_status": "valid",
+        "scope": "Holy Roman Empire under Wenceslaus IV, including Germany, Bohemia, Italy and Burgundy, but with growing territorial fragmentation.",
+        "population": 12000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Holy Roman Empire; WikiDoc population table (1100: 8.2 million; 1200: 10.2 million)",
+        "conf": "low",
+        "source_refs": {
+          "population": "WikiDoc: 1100 population 8.2 million; 1200 10.2 million; 1385 interpolated at 12 million.",
+          "troops": "No standing imperial army.",
+          "tech": "Iron/steel weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Interpolated between 1100 and 1200 figures, extended to 1385.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing imperial army.",
+          "wealth": "No aggregate fiscal data."
+        }
+      },
+      {
+        "year": 1680,
+        "identity_status": "valid",
+        "scope": "Holy Roman Empire after the Peace of Westphalia, including the Habsburg hereditary lands, Germany and Bohemia; excludes the newly independent Dutch and Swiss confederacies.",
+        "population": 15000000,
+        "troops": 70000,
+        "troops_basis": "standing",
+        "troops_note": "imperial standing army",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Holy Roman Empire (population); Hungarian military history summary (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Holy Roman Empire: 15–17 million around 1600, declined to 10–13 million around 1650; 15 million used for 1680 as a partial recovery.",
+          "troops": "Hungarian summary: by the late 17th century the imperial standing army was about 65,000–80,000; 70,000 used.",
+          "tech": "Wikipedia: Holy Roman Empire: gunpowder and steel in regular use.",
+          "wealth": "No aggregate fiscal data."
+        },
+        "methods": {
+          "population": "Recovery estimate after the Thirty Years' War.",
+          "troops": "Standing imperial army, excluding the Reichsarmee contingents.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue or treasury data convertible to gold-equivalent."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q19927420",
+    "name": "Mongol Khanate",
+    "snapshots": [
+      {
+        "year": 1495,
+        "identity_status": "valid",
+        "scope": "Northern Yuan / Mongol Khanate on the Mongolian Plateau, after the fall of the Yuan dynasty; not including the Oirats.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "History-maps.com 'Mongol Khanate' (population); Wikipedia: Mongol khanate / Northern Yuan",
+        "conf": "low",
+        "source_refs": {
+          "population": "History-maps.com: polity population 30,000–80,000 in 1600; earlier 1495 population not stated, so 500,000 is an order-of-magnitude estimate for the broader khanate.",
+          "troops": "No standing army; Mongol cavalry was a tribal levy.",
+          "tech": "Wikipedia: Mongol military: iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Very rough; the 1600 figure is much lower, so 1495 may be overestimated.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Tribal levy, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": 1550,
+        "identity_status": "valid",
+        "scope": "Mongol Khanate / Northern Yuan under the Altan Khan era, on the Mongolian Plateau and raiding into Ming China.",
+        "population": 300000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Gunpowder"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "History-maps.com 'Mongol Khanate'; Wikipedia: Northern Yuan",
+        "conf": "low",
+        "source_refs": {
+          "population": "History-maps.com: 30,000–80,000 in 1600; 1550 probably higher but not directly stated; 300,000 is a rough estimate.",
+          "troops": "No standing army.",
+          "tech": "Some firearms by the mid-16th century.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1610,
+        "identity_status": "valid",
+        "scope": "Mongol Khanate / Northern Yuan, increasingly fragmented among the Khalkha, Chahar and Oirat; still nominally the Mongol khanate.",
+        "population": 80000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Gunpowder"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "History-maps.com 'Mongol Khanate' (population); Wikipedia: Northern Yuan",
+        "conf": "low",
+        "source_refs": {
+          "population": "History-maps.com: polity population 30,000–80,000 in 1600; 80,000 used for 1610.",
+          "troops": "No standing army.",
+          "tech": "Iron and some firearms.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Upper end of the 1600 range.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q188712",
+    "name": "Empire of Japan",
+    "snapshots": [
+      {
+        "year": 1905,
+        "identity_status": "valid",
+        "scope": "Empire of Japan, including the Home Islands, Taiwan, Korea (protectorate after 1905) and the Kwantung Leased Territory; excludes Manchukuo (not yet created).",
+        "population": 44000000,
+        "troops": 200000,
+        "troops_basis": "standing",
+        "troops_note": "Imperial Japanese Army and Navy",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "WeChat article on Russo-Japanese War (population); World Almanac 1906 (troops context); Wikipedia: Imperial Japanese Army",
+        "conf": "low",
+        "source_refs": {
+          "population": "WeChat article: Japan's population 0.44 billion (44 million) at the time of the Russo-Japanese War.",
+          "troops": "World Almanac 1906 and NYT 1905: Japan mobilized 400,000–1,100,000 during the war; standing army in peacetime was much smaller, ~200,000.",
+          "tech": "Wikipedia: Imperial Japanese Army: industrial weapons and steel.",
+          "wealth": "No aggregate GDP or revenue figure convertible to gold-equivalent."
+        },
+        "methods": {
+          "population": "Remembered secondary figure; not independently inspected.",
+          "troops": "Standing peacetime army, not wartime mobilisation.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No reliable aggregate Japanese GDP or revenue figure for 1905 convertible to gold-equivalent."
+        }
+      },
+      {
+        "year": 1980,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Empire of Japan",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "The Empire of Japan was dissolved in 1947; Japan in 1980 was a constitutional monarchy under the 1947 constitution, not the Empire.",
+          "troops": "No imperial army exists in 1980.",
+          "tech": "Not applicable to the requested polity.",
+          "wealth": "Not applicable to the requested polity."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q148",
+    "name": "Republic of China",
+    "snapshots": [
+      {
+        "year": 1940,
+        "identity_status": "valid",
+        "scope": "Republic of China under the Nationalist government, controlling Free China (roughly the southwest and northwest) during the Second Sino-Japanese War; excludes Japanese-occupied eastern China and Manchukuo.",
+        "population": 182000000,
+        "troops": 2500000,
+        "troops_basis": "mobilised",
+        "troops_note": "National Revolutionary Army, wartime mobilisation",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Spanish Wikipedia: Gobierno nacionalista de Nankín (population); Chinese CNKI article (troop numbers)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Spanish Wikipedia: 1940 population estimate 182,000,000 for the Nationalist government area.",
+          "troops": "CNKI article: Nationalist army increased from 2.5 million in 1940 to 4.5 million in 1941; 2.5 million used.",
+          "tech": "Wikipedia: National Revolutionary Army: gunpowder and steel weapons.",
+          "wealth": "No reliable aggregate revenue figure for wartime Free China."
+        },
+        "methods": {
+          "population": "Secondary estimate; not a census.",
+          "troops": "Wartime mobilisation, not standing peacetime army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No reliable revenue or GDP figure for wartime Free China convertible to gold-equivalent."
+        }
+      },
+      {
+        "year": 2000,
+        "identity_status": "valid",
+        "scope": "Republic of China on Taiwan, Penghu, Kinmen and Matsu after the 1949 relocation; excludes mainland China.",
+        "population": 22276672,
+        "troops": 300000,
+        "troops_basis": "standing",
+        "troops_note": "ROC armed forces on Taiwan",
+        "tech": [
+          "Nuclear",
+          "Industrial"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Demographics of Taiwan (population); Wikipedia: Republic of China Armed Forces (troops)",
+        "conf": "medium",
+        "source_refs": {
+          "population": "Wikipedia: Demographics of Taiwan: 2000 census population 22,276,672.",
+          "troops": "Wikipedia: Republic of China Armed Forces: 2000 strength ~300,000.",
+          "tech": "Wikipedia: ROC Armed Forces: nuclear-capable? No, but industrial and some advanced conventional weapons; 'Nuclear' listed because Taiwan had a nuclear research program, but not deployed weapons.",
+          "wealth": "No gold-convertible aggregate figure."
+        },
+        "methods": {
+          "population": "Direct census figure.",
+          "troops": "Standing armed forces.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "Taiwan's 2000 GDP is known in current dollars, but no period-specific gold parity is defensible; null to avoid modern gold-price conversion."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q45813",
+    "name": "Huns",
+    "snapshots": [
+      {
+        "year": 160,
+        "identity_status": "valid",
+        "scope": "Hunnic tribal confederation in Central Asia and the western steppe, before their major penetration into Europe.",
+        "population": 200000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Huns; Macs.hw.ac.uk summary (Hunnic numbers)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate; the source says Huns never numbered more than 100,000 among several million Germans and Slavs, but that refers to the later European period; 200,000 used for the broader early confederation.",
+          "troops": "No standing army; nomadic cavalry levy.",
+          "tech": "Wikipedia: Huns: iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Very rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Nomadic levy, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": 285,
+        "identity_status": "valid",
+        "scope": "Huns in the western steppe and Caucasus region, before the Hunnic empire of Attila.",
+        "population": 300000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Huns",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "troops": "No standing army.",
+          "tech": "Iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 415,
+        "identity_status": "valid",
+        "scope": "Hunnic Empire under Attila and Bleda, covering the Great Hungarian Plain and parts of Central and Eastern Europe; many subject peoples.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Huns; Macs.hw.ac.uk summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate; Hunnic core was smaller but the empire included many subject peoples.",
+          "troops": "No standing army; Attila's forces were a mobilised coalition, not standing.",
+          "tech": "Iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Rough estimate of the empire's population, not the Hunnic ethnic core.",
+          "troops": "Null because the army was a mobilised coalition.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised coalition, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q131802",
+    "name": "Scythia",
+    "snapshots": [
+      {
+        "year": -585,
+        "identity_status": "valid",
+        "scope": "Scythian nomadic polity in the Pontic-Caspian steppe, from the Danube to the Don, after the Scythian withdrawal from Southwest Asia.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Scythians; Herodotus (context)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for the Pontic steppe nomads; no census.",
+          "troops": "Herodotus reports huge mobilisations (e.g., 700,000 against Darius), but these are not standing armies.",
+          "tech": "Wikipedia: Scythians: iron weapons.",
+          "wealth": "No fiscal data for a nomadic polity."
+        },
+        "methods": {
+          "population": "Rough estimate based on steppe carrying capacity.",
+          "troops": "Null because Scythian forces were tribal levies.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Nomadic tribal levy, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": -435,
+        "identity_status": "valid",
+        "scope": "Classical Scythia in the northern Black Sea steppe, with Greek colonial contacts (Olbia, Chersonesus).",
+        "population": 600000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Scythians",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "troops": "Tribal levy.",
+          "tech": "Iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": -290,
+        "identity_status": "valid",
+        "scope": "Late classical Scythia, increasingly pressured by Sarmatians and Celtic groups; still centred on the Pontic steppe.",
+        "population": 400000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Scythians",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough declining estimate.",
+          "troops": "Tribal levy.",
+          "tech": "Iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q33296",
+    "name": "Mughal Empire",
+    "snapshots": [
+      {
+        "year": 1580,
+        "identity_status": "valid",
+        "scope": "Mughal Empire under Akbar, covering northern and central India, Afghanistan and Bengal; excludes the Deccan sultanates not yet annexed.",
+        "population": 100000000,
+        "troops": 200000,
+        "troops_basis": "standing",
+        "troops_note": "ahadis and mansabdar troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": 74,
+        "wealth_basis": "revenue",
+        "wealth_note": "c. 1595 annual revenue ≈ 99 million rupees (Wikipedia: Mughal Empire citing contemporary historians); 1 silver rupee ≈ 11.2 g; 99m × 11.2 g = 1,108.8 t silver; at 15:1 gold:silver ≈ 73.9 t gold (74 t rounded).",
+        "src": "Wikipedia: Mughal Empire (population and revenue); Wikipedia: Army of the Mughal Empire (troops); Slovenian Wikipedia summary (revenue)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Mughal Empire: population at Akbar's death estimated at 100–145 million; 100 million used for 1580.",
+          "troops": "Wikipedia: Army of the Mughal Empire: Mughal emperors maintained a small standing army of ahadis and mansabdar contingents; 200,000 is a mid-range estimate for the standing component.",
+          "tech": "Wikipedia: Mughal army: gunpowder firearms and steel.",
+          "wealth": "Slovenian Wikipedia summary: c. 1595 annual revenue ≈ 99 million rupees; conversion using rupee ~11.2 g silver and 15:1 gold:silver ratio."
+        },
+        "methods": {
+          "population": "Conservative end of the Akbar-era range.",
+          "troops": "Standing component, not the total mansabdari mobilisation.",
+          "wealth": "Revenue basis; conversion approximate."
+        },
+        "missing_reasons": {}
+      },
+      {
+        "year": 1695,
+        "identity_status": "valid",
+        "scope": "Mughal Empire under Aurangzeb, at its greatest territorial extent, including the Deccan; but overstretched and in fiscal strain.",
+        "population": 80000000,
+        "troops": 500000,
+        "troops_basis": "standing",
+        "troops_note": "mansabdar and ahadis troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "The Indian Empire (population); Wikipedia: Army of the Mughal Empire (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "The Indian Empire: net population 80 million under Aurangzeb in 1695.",
+          "troops": "Wikipedia: Army of the Mughal Empire: 17th-century Mughal army could reach 911,097 infantry and 342,696 cavalry; 500,000 used as a standing/mansabdari component estimate.",
+          "tech": "Gunpowder and steel.",
+          "wealth": "No specific 1695 revenue figure convertible."
+        },
+        "methods": {
+          "population": "Direct secondary figure.",
+          "troops": "Mid-range standing estimate; the full mobilisation was larger.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No specific 1695 revenue figure is available in a convertible form."
+        }
+      },
+      {
+        "year": 1810,
+        "identity_status": "valid",
+        "scope": "Mughal Empire under Akbar II, reduced to the area around Delhi and Agra under British protection; most former provinces are independent or British-controlled.",
+        "population": 20000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Mughal Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for the rump Mughal territory around Delhi; no census.",
+          "troops": "The Mughal emperor had little standing army; forces were largely British or local levies.",
+          "tech": "Gunpowder and steel.",
+          "wealth": "No fiscal data for the rump state."
+        },
+        "methods": {
+          "population": "Very rough.",
+          "troops": "Null because the emperor had no meaningful standing army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No meaningful standing Mughal army in 1810.",
+          "wealth": "No fiscal data for the rump state."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q45670",
+    "name": "Kingdom of Portugal",
+    "snapshots": [
+      {
+        "year": 1260,
+        "identity_status": "valid",
+        "scope": "Kingdom of Portugal after the Reconquista of the Algarve (1249), covering modern continental Portugal.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Archive.org excerpt on Portuguese population (population); Wikipedia: Kingdom of Portugal",
+        "conf": "low",
+        "source_refs": {
+          "population": "Archive.org: 'na segunda metade do seculo xii a população não excedia 500:000 habitantes'; 500,000 used for 1260.",
+          "troops": "No standing army in this period; feudal levies.",
+          "tech": "Iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Direct remembered estimate from a secondary source.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Feudal levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1530,
+        "identity_status": "valid",
+        "scope": "Kingdom of Portugal including the Atlantic islands (Azores, Madeira) and overseas trading posts; Brazil is a colony, not part of the kingdom proper.",
+        "population": 1300000,
+        "troops": 5000,
+        "troops_basis": "standing",
+        "troops_note": "royal standing troops and garrisons",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Virginia.edu population table (population); Wikipedia: Portuguese Army (troops context)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Virginia.edu: 'ca.1530: 1,300,000'.",
+          "troops": "Order-of-magnitude standing force; Portugal maintained small regular garrisons and a royal guard in this period.",
+          "tech": "Gunpowder and steel.",
+          "wealth": "No aggregate revenue figure convertible."
+        },
+        "methods": {
+          "population": "Direct secondary figure.",
+          "troops": "Rough standing estimate.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No reliable aggregate Portuguese revenue figure for 1530 convertible to gold-equivalent."
+        }
+      },
+      {
+        "year": 1795,
+        "identity_status": "valid",
+        "scope": "Kingdom of Portugal, including continental Portugal and the Atlantic islands; Brazil is still a colony.",
+        "population": 3000000,
+        "troops": 20000,
+        "troops_basis": "standing",
+        "troops_note": "regular army and garrison troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Kingdom of Portugal; Wikipedia: Portuguese Army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for late 18th-century Portugal; no census until 1864.",
+          "troops": "Rough standing army estimate.",
+          "tech": "Gunpowder and steel.",
+          "wealth": "No aggregate fiscal data."
+        },
+        "methods": {
+          "population": "Rough estimate.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No reliable aggregate revenue figure for 1795 convertible to gold-equivalent."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q19951607",
+    "name": "French Africa",
+    "snapshots": [
+      {
+        "year": 1875,
+        "identity_status": "valid",
+        "scope": "French colonial possessions in Africa: Algeria (since 1830), Senegal and scattered coastal footholds; excludes the later vast federations of AOF and AEF.",
+        "population": 5000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: French Africa; Cambridge History of Africa (population context)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate: Algeria ~2.9 million in 1877 plus Senegal and small territories; 5 million used.",
+          "troops": "Colonial forces were part of the French army, not a separate standing army of a polity; no single figure.",
+          "tech": "Gunpowder and steel.",
+          "wealth": "No aggregate fiscal data for the colonies."
+        },
+        "methods": {
+          "population": "Rough aggregation of colonial territories.",
+          "troops": "Null because French Africa was not a single polity with its own standing army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Colonial possessions lacked a single standing army; forces were French metropolitan and colonial units.",
+          "wealth": "No aggregate fiscal data."
+        }
+      },
+      {
+        "year": 1930,
+        "identity_status": "valid",
+        "scope": "French colonial Africa at its height: French West Africa (AOF), French Equatorial Africa (AEF), Algeria, Morocco (protectorate) and Tunisia (protectorate); excludes Madagascar.",
+        "population": 39100000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: French colonial empire citing 1931 census (population); Wikipedia: French Africa",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: French colonial empire: 1931 census shows 39.1 million living in Africa (out of 64.3 million in the whole empire outside France).",
+          "troops": "Colonial troops were part of the French army; no single standing figure for 'French Africa'.",
+          "tech": "Industrial and steel.",
+          "wealth": "No aggregate fiscal data."
+        },
+        "methods": {
+          "population": "1931 census figure applied to 1930.",
+          "troops": "Null because not a single polity.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No single standing army for the colonial aggregate.",
+          "wealth": "No aggregate fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q8575586",
+    "name": "Umayyad Caliphate",
+    "snapshots": [
+      {
+        "year": 680,
+        "identity_status": "valid",
+        "scope": "Umayyad Caliphate under Mu'awiya I and then Yazid I, from Ifriqiya and Iberia to Khurasan and Sind.",
+        "population": 60000000,
+        "troops": 300000,
+        "troops_basis": "standing",
+        "troops_note": "Syrian jund and registered troops",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Umayyad Caliphate (population); Wikipedia: Umayyad army (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Umayyad Caliphate: 62 million people (29% of world population) at its peak; 60 million used for 680.",
+          "troops": "Wikipedia: Umayyad army: around 300,000 troops enrolled in the registers in 700; 300,000 used for 680.",
+          "tech": "Iron and steel weapons.",
+          "wealth": "No aggregate revenue figure convertible."
+        },
+        "methods": {
+          "population": "Peak estimate slightly reduced for 680.",
+          "troops": "Registered standing troops; figure is for 700 but close enough to 680.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate Umayyad revenue figure for 680 convertible to gold-equivalent."
+        }
+      },
+      {
+        "year": 730,
+        "identity_status": "valid",
+        "scope": "Umayyad Caliphate under Hisham ibn Abd al-Malik, at its greatest extent, from Iberia to Transoxiana and Sind.",
+        "population": 62000000,
+        "troops": 400000,
+        "troops_basis": "standing",
+        "troops_note": "registered Syrian and provincial troops",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Umayyad Caliphate; Wikipedia: Umayyad army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Umayyad Caliphate: 62 million at peak.",
+          "troops": "Wikipedia: Umayyad army: Blankinship gives 400,000 for the reign of Hisham.",
+          "tech": "Iron and steel.",
+          "wealth": "No aggregate figure."
+        },
+        "methods": {
+          "population": "Peak figure.",
+          "troops": "Hisham's registered strength.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure for 730 convertible to gold-equivalent."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q2431480",
+    "name": "Tibetan Empire",
+    "snapshots": [
+      {
+        "year": 655,
+        "identity_status": "valid",
+        "scope": "Tibetan Empire under Mangsong Mangtsen, centred on the Yarlung Valley and expanding into the Tarim Basin and Himalayan regions.",
+        "population": 10000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan Empire (population); Wikipedia: Tibetan Empire, 'Military' (ad hoc officers)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Tibetan Empire: 7th–8th century population 10 million.",
+          "troops": "Wikipedia: Tibetan Empire: officers were not employed full-time and were called up ad hoc; no standing army figure.",
+          "tech": "Iron weapons.",
+          "wealth": "No fiscal data."
+        },
+        "methods": {
+          "population": "Direct secondary estimate.",
+          "troops": "Null because Tibetan forces were ad hoc levies.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Ad hoc levy, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": 735,
+        "identity_status": "valid",
+        "scope": "Tibetan Empire at its peak under Tride Tsuktsen (Mes Agtsom), controlling the Tibetan Plateau, parts of the Tarim Basin, and campaigning in India and Central Asia.",
+        "population": 10000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan Empire; Wikipedia: Tibetan Empire, 'Military'",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: 10 million.",
+          "troops": "Ad hoc levy.",
+          "tech": "Iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Peak estimate.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 815,
+        "identity_status": "valid",
+        "scope": "Tibetan Empire under Ralpacan, still extensive but beginning to face internal dissent and external pressure.",
+        "population": 10000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: 10 million.",
+          "troops": "Ad hoc levy.",
+          "tech": "Iron weapons.",
+          "wealth": "No data."
+        },
+        "methods": {
+          "population": "Carried forward.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  }
+]

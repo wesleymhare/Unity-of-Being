@@ -150,3 +150,11 @@ Each needs a mapping from its country codes or names to our polity records (Wiki
 - A World Bank code can be missing for historical states; the row then falls back to Wikidata.
 - Figures from a year far from the slider are shown with their own year so they are not mistaken for
   the year on screen.
+
+## Conquest uses the same sheet (26 Nov 2026)
+Owner: conquest is on the normal polity map at any year, and starting values match the polity sheet.
+`ProfileRow.number` carries exact selected structured values, `figureYear` their year, and `unverified`
+the AI status. `src/game/starting-stats.ts` calls `buildSheet` instead of maintaining another source
+priority list. Missing/ambiguous numeric values use explicitly labelled game estimates (owner approved).
+The source and year remain in the starting-figures foldout. No balance inflation of the starting army
+or revenue/treasury multiplier. Simulation details, tests and coverage limits: [GAME.md](GAME.md).

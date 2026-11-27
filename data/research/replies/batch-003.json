@@ -1,0 +1,1795 @@
+[
+  {
+    "qid": "Q202266",
+    "name": "Old Kingdom of Norway",
+    "snapshots": [
+      {
+        "year": 945,
+        "identity_status": "valid",
+        "scope": "Norwegian petty kingdoms consolidating under Harald Fairhair and successors; coastal Norway from Agder to Trøndelag.",
+        "population": 150000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: History of Norway; Wikipedia: Kingdom of Norway (872–1397)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: History of Norway: population c. 150,000 in 1000.",
+          "tech": "Wikipedia: Viking Age weapons: iron.",
+          "troops": "No standing army; leiðangr levy."
+        },
+        "methods": {
+          "population": "945 interpolated backwards from the 1000 estimate; low confidence.",
+          "troops": "Null because the leiðangr was a mobilised coastal levy, not permanent.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "No standing army; leiðangr levy only.",
+          "wealth": "No aggregate revenue or treasury data."
+        }
+      },
+      {
+        "year": 1135,
+        "identity_status": "valid",
+        "scope": "Norwegian Kingdom during the civil war era; nominal rule over Norway, with contested kingship.",
+        "population": 300000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: History of Norway",
+        "conf": "low",
+        "source_refs": {
+          "population": "Interpolated between 150,000 (1000) and 400,000 (1300).",
+          "tech": "Iron weapons."
+        },
+        "methods": {
+          "population": "Linear interpolation; low confidence.",
+          "troops": "Null; civil-war forces were mobilised levies.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised levies, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1320,
+        "identity_status": "valid",
+        "scope": "Kingdom of Norway at its medieval peak, including mainland Norway, Iceland, Greenland, the Faroes, Orkney and Shetland.",
+        "population": 400000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: History of Norway; E. Sars estimate cited in search result",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: population 400,000 in 1300; E. Sars estimate 327,600 for 1325 (search result line 8)."
+        },
+        "methods": {
+          "population": "400,000 from 1300 carried to 1320; alternative 327,600 noted.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q1108445",
+    "name": "Rus'",
+    "snapshots": [
+      {
+        "year": 935,
+        "identity_status": "valid",
+        "scope": "Kievan Rus' under Igor of Kiev; the Dnieper trade route from Novgorod to the Black Sea, with tributary Slavic and Finnic tribes.",
+        "population": 2500000,
+        "troops": 5000,
+        "troops_basis": "standing",
+        "troops_note": "princely druzhina",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Demographic history of Russia; Wikipedia: Kievan Rus'",
+        "conf": "low",
+        "source_refs": {
+          "population": "Search result: by AD 900 the Russians (Rus') were about 2.5 million.",
+          "troops": "Wikipedia: Kievan Rus': the druzhina was a permanent princely retinue, numbering in the low thousands.",
+          "tech": "Iron weapons."
+        },
+        "methods": {
+          "population": "2.5 million for 900 applied to 935.",
+          "troops": "Order-of-magnitude standing druzhina.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue or treasury data for Kievan Rus' in this period."
+        }
+      },
+      {
+        "year": 1060,
+        "identity_status": "valid",
+        "scope": "Kievan Rus' after the death of Yaroslav the Wise, still nominally united but with growing appanages; from the Baltic to the steppe frontier.",
+        "population": 5000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "princely druzhiny",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Demographic history of Russia",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Kievan Rus' population estimated between 4.5 and 8 million; 5 million used.",
+          "troops": "Druzhiny of the senior princes; standing retinues.",
+          "tech": "Iron weapons."
+        },
+        "methods": {
+          "population": "Lower end of the 4.5–8 million range.",
+          "troops": "Rough standing retinue total.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1185,
+        "identity_status": "valid",
+        "scope": "Rus' principalities after the sack of Kiev (1169), with Vladimir-Suzdal, Novgorod, Smolensk and others; political fragmentation.",
+        "population": 7000000,
+        "troops": 15000,
+        "troops_basis": "standing",
+        "troops_note": "princely druzhiny and court troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Demographic history of Russia; History StackExchange summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "History StackExchange: by 1225 the Rus' principalities had 7.1 million; 1185 slightly lower at 7 million.",
+          "troops": "Standing retinues of the major princes; no unified army.",
+          "tech": "Iron weapons."
+        },
+        "methods": {
+          "population": "Interpolated between 1060 and 1225.",
+          "troops": "Rough aggregate of druzhiny.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q62651",
+    "name": "Denmark-Norway",
+    "snapshots": [
+      {
+        "year": 1590,
+        "identity_status": "valid",
+        "scope": "Dano-Norwegian state under Christian IV; Denmark, Norway, Iceland, the Faroes and ducal Schleswig-Holstein.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Denmark–Norway; Wikipedia: Danish army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Denmark–Norway population c. 1,315,000 in 1645; 1590 lower, estimated at ~1 million.",
+          "tech": "Gunpowder and steel."
+        },
+        "methods": {
+          "population": "Extrapolated backwards from 1645.",
+          "troops": "Null because the army was largely a mobilised militia and mercenary force.",
+          "wealth": "No aggregate revenue figure."
+        },
+        "missing_reasons": {
+          "troops": "Militia and mercenary mobilisation, not a permanent standing army.",
+          "wealth": "No aggregate fiscal data."
+        }
+      },
+      {
+        "year": 1735,
+        "identity_status": "valid",
+        "scope": "Dano-Norwegian state after the Great Northern War; Denmark, Norway, Iceland, the Faroes and Schleswig-Holstein.",
+        "population": 1200000,
+        "troops": 81526,
+        "troops_basis": "standing",
+        "troops_note": "Danish and Norwegian regular troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "AHDS History document (troops); Wikipedia: Denmark–Norway (population)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Denmark–Norway c. 1.2 million in 1700; 1735 similar.",
+          "troops": "AHDS History: 1718 Danish army 44,309 and Norwegian army 37,217; 1735 no total given, so 1718 figures used as a proxy."
+        },
+        "methods": {
+          "population": "1700 estimate carried forward.",
+          "troops": "1718 standing army figures used for 1735; may be slightly high.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue or GDP figure convertible."
+        }
+      },
+      {
+        "year": 1880,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Denmark–Norway",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "Denmark-Norway was dissolved in 1814; in 1880 Denmark and Norway were separate kingdoms.",
+          "troops": "No Dano-Norwegian state existed.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q155",
+    "name": "Brazilian Republic",
+    "snapshots": [
+      {
+        "year": 1925,
+        "identity_status": "valid",
+        "scope": "First Brazilian Republic (Old Republic); the United States of Brazil, excluding foreign-owned enclaves.",
+        "population": 30000000,
+        "troops": 30000,
+        "troops_basis": "standing",
+        "troops_note": "Brazilian Army and Navy",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "IBGE statistics (population); Wikipedia: Brazilian Army",
+        "conf": "low",
+        "source_refs": {
+          "population": "IBGE: population jumped from 17.4 million in 1900 to 169.6 million in 2000; 1925 interpolated at ~30 million.",
+          "troops": "Rough standing force estimate."
+        },
+        "methods": {
+          "population": "Interpolated from IBGE series.",
+          "troops": "Rough standing army/navy size.",
+          "wealth": "No gold-convertible GDP figure."
+        },
+        "missing_reasons": {
+          "wealth": "Brazilian GDP in 1925 is not readily convertible to a gold-equivalent tonne figure without a period gold parity and GDP series."
+        }
+      },
+      {
+        "year": 1990,
+        "identity_status": "valid",
+        "scope": "Federative Republic of Brazil after the 1988 constitution; current borders.",
+        "population": 150000000,
+        "troops": 300000,
+        "troops_basis": "standing",
+        "troops_note": "Brazilian armed forces",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "IBGE (population); Wikipedia: Brazilian Armed Forces",
+        "conf": "medium",
+        "source_refs": {
+          "population": "IBGE: ~150 million in 1990.",
+          "troops": "Rough standing force size."
+        },
+        "methods": {
+          "population": "Direct IBGE figure.",
+          "troops": "Approximate standing forces.",
+          "wealth": "Null because post-1971 fiat currency has no fixed gold parity."
+        },
+        "missing_reasons": {
+          "wealth": "No defensible gold parity for the 1990 Brazilian real/cruzeiro."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q7462",
+    "name": "Northern Song",
+    "snapshots": [
+      {
+        "year": 1010,
+        "identity_status": "valid",
+        "scope": "Northern Song China, excluding the Sixteen Prefectures (Liao) and the northwest (Western Xia).",
+        "population": 80000000,
+        "troops": 800000,
+        "troops_basis": "standing",
+        "troops_note": "enlisted provincial and capital troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Song dynasty; military history of the Song dynasty (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: Northern Song population 80–110 million; 80 million used for 1010.",
+          "troops": "Wikipedia: in 960 the Song military had 378,000 enlisted soldiers; by the Northern Song peak it was over 1 million; 800,000 used for 1010."
+        },
+        "methods": {
+          "population": "Lower end of the range.",
+          "troops": "Enlisted standing troops, not militia.",
+          "wealth": "No aggregate revenue figure convertible."
+        },
+        "missing_reasons": {
+          "wealth": "Song revenue was collected in cash and grain; no reliable gold-equivalent aggregate for 1010."
+        }
+      },
+      {
+        "year": 1120,
+        "identity_status": "valid",
+        "scope": "Northern Song China just before the Jin invasion; still excludes the Sixteen Prefectures and Western Xia.",
+        "population": 100000000,
+        "troops": 1000000,
+        "troops_basis": "standing",
+        "troops_note": "enlisted provincial and capital troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Song dynasty; Wikipedia: Military history of the Song dynasty",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: 90–100 million in the Northern Song; 100 million used.",
+          "troops": "Wikipedia: during the Northern Song half of the entire army of 1 million was stationed around Kaifeng."
+        },
+        "methods": {
+          "population": "Upper end of the range.",
+          "troops": "Paper establishment may have been higher; 1 million is a standing strength estimate.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No convertible aggregate."
+        }
+      },
+      {
+        "year": 1230,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Song dynasty",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "The Northern Song ended in 1127; in 1230 the Southern Song and Jin dynasties existed, not the Northern Song.",
+          "troops": "No Northern Song state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q408",
+    "name": "Commonwealth of Australia",
+    "snapshots": [
+      {
+        "year": 1935,
+        "identity_status": "valid",
+        "scope": "Commonwealth of Australia; six states and territories, excluding Papua New Guinea (mandated territory).",
+        "population": 6732000,
+        "troops": 30000,
+        "troops_basis": "standing",
+        "troops_note": "Australian Military Forces and Navy",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Search result table (population); Wikipedia: Australian Defence Force",
+        "conf": "low",
+        "source_refs": {
+          "population": "Search result table: Australia 1935 population 6,732,000.",
+          "troops": "Rough standing force estimate for the interwar period."
+        },
+        "methods": {
+          "population": "Direct table figure.",
+          "troops": "Approximate standing personnel.",
+          "wealth": "No gold-convertible GDP estimate."
+        },
+        "missing_reasons": {
+          "wealth": "Australian GDP in 1935 is not readily convertible to gold-equivalent tonnes without a period gold parity and GDP series."
+        }
+      },
+      {
+        "year": 1995,
+        "identity_status": "valid",
+        "scope": "Commonwealth of Australia; current federal borders.",
+        "population": 18000000,
+        "troops": 60000,
+        "troops_basis": "standing",
+        "troops_note": "Australian Defence Force",
+        "tech": [
+          "Industrial",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Demographics of Australia; Wikipedia: Australian Defence Force",
+        "conf": "medium",
+        "source_refs": {
+          "population": "ABS: ~18 million in 1995.",
+          "troops": "ADF: ~60,000 permanent personnel."
+        },
+        "methods": {
+          "population": "Direct ABS estimate.",
+          "troops": "Permanent ADF strength.",
+          "wealth": "Null; no gold parity for the Australian dollar in 1995."
+        },
+        "missing_reasons": {
+          "wealth": "No defensible gold parity for the 1995 Australian dollar."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q155361",
+    "name": "Rouran Khaganate",
+    "snapshots": [
+      {
+        "year": 425,
+        "identity_status": "valid",
+        "scope": "Rouran steppe empire north of the Gobi, from the Altai to Manchuria, under Yujiulü Datan.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Rouran Khaganate; Academia.edu summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for a steppe confederation.",
+          "troops": "Academia.edu: Rouran could mobilise 100,000–300,000 armed horsemen, but this is a mobilisation, not standing."
+        },
+        "methods": {
+          "population": "Rough estimate.",
+          "troops": "Null because the figure is a mobilised levy.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised tribal cavalry, not standing army.",
+          "wealth": "No revenue or treasury data."
+        }
+      },
+      {
+        "year": 480,
+        "identity_status": "valid",
+        "scope": "Rouran Khaganate at its height under Yujiulü Yucheng, dominating the Mongolian steppe.",
+        "population": 600000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Rouran Khaganate",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "troops": "Mobilisation figures only."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised levy.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 530,
+        "identity_status": "valid",
+        "scope": "Rouran Khaganate in decline, pressured by the rising Göktürks; still on the Mongolian steppe.",
+        "population": 400000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Rouran Khaganate",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough declining estimate.",
+          "troops": "Mobilisation only."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised levy.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q1471995",
+    "name": "Qin",
+    "snapshots": [
+      {
+        "year": -670,
+        "identity_status": "valid",
+        "scope": "Qin state in the Wei River valley, a western march of the Zhou world; early Spring and Autumn period.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Bronze",
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Qin (state); Baidu Baike Warring States summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu: Warring States states had populations of 2–4 million; 670 BCE Qin was smaller, so 500,000 is an order-of-magnitude estimate.",
+          "tech": "Bronze and early iron."
+        },
+        "methods": {
+          "population": "Rough early-state estimate.",
+          "troops": "Null because forces were aristocratic chariot levies and peasant conscripts.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": -485,
+        "identity_status": "valid",
+        "scope": "Qin state during the early Warring States period, before Shang Yang's reforms.",
+        "population": 2000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike Warring States summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu: Qin population probably 2–3 million.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Lower end of range.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Levy, not standing.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": -300,
+        "identity_status": "valid",
+        "scope": "Qin state after Shang Yang's reforms and the conquest of Sichuan; rising power in the late Warring States.",
+        "population": 4000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Bronze"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike Warring States summary",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu: 3–4 million.",
+          "tech": "Iron and bronze."
+        },
+        "methods": {
+          "population": "Upper end of range.",
+          "troops": "Null because the vast armies were conscripted mobilisations.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mass conscription, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q146246",
+    "name": "Kingdom of the Franks",
+    "snapshots": [
+      {
+        "year": 520,
+        "identity_status": "valid",
+        "scope": "Frankish kingdom under the Merovingians after Clovis's conquests; Gaul north of the Loire and Aquitaine, with Germanic territories east of the Rhine.",
+        "population": 4000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Francia; Wikipedia: Merovingian dynasty",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for post-Roman Gaul.",
+          "tech": "Iron weapons."
+        },
+        "methods": {
+          "population": "Rough estimate.",
+          "troops": "Null because the Frankish army was a levy of free men.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 655,
+        "identity_status": "valid",
+        "scope": "Frankish kingdom under the later Merovingians, including Neustria, Austrasia and Burgundy; highly fragmented.",
+        "population": 5000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Francia",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Levy.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 790,
+        "identity_status": "valid",
+        "scope": "Carolingian Frankish kingdom under Charlemagne, covering modern France, Germany, the Low Countries, Switzerland, Austria and northern Italy.",
+        "population": 8000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "scara and household troops",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Francia; Wikipedia: Carolingian army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate for the Carolingian Empire.",
+          "troops": "The scara was a permanent mounted retinue; 10,000 is a rough estimate."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing household/scara troops only; the larger host was a levy.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q207162",
+    "name": "Kingdom of France",
+    "snapshots": [
+      {
+        "year": 1120,
+        "identity_status": "valid",
+        "scope": "Kingdom of France under Louis VI, the Île-de-France and royal demesne, with powerful vassal counties and duchies.",
+        "population": 10000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Kingdom of France; Quora summary of French population",
+        "conf": "low",
+        "source_refs": {
+          "population": "Quora: medieval France had 10–20 million; 10 million used for 1120.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Lower end.",
+          "troops": "Null because the royal army was a feudal levy.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Feudal levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1420,
+        "identity_status": "valid",
+        "scope": "Kingdom of France during the Hundred Years' War, with the English occupying much of northern France; the Dauphin's rump in the south.",
+        "population": 12000000,
+        "troops": 10000,
+        "troops_basis": "standing",
+        "troops_note": "royal companies and garrisons",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Kingdom of France; search result on French army size",
+        "conf": "low",
+        "source_refs": {
+          "population": "Quora: 12–15 million in the 15th century.",
+          "troops": "Search result: 1445–1475 average standing peacetime force 14,000; 1420 slightly lower, 10,000 used."
+        },
+        "methods": {
+          "population": "Lower end.",
+          "troops": "Standing royal companies, not the full feudal host.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1720,
+        "identity_status": "valid",
+        "scope": "Kingdom of France under Louis XV after the War of the Spanish Succession; metropolitan France roughly at modern borders.",
+        "population": 20000000,
+        "troops": 150000,
+        "troops_basis": "standing",
+        "troops_note": "royal army",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Kingdom of France; search result on French army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Quora: ~20 million in the 17th century.",
+          "troops": "Search result: by 1794 France had 730,000 under arms; mid-16th century 150,000; 1720 standing army probably ~150,000."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing royal army.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q201705",
+    "name": "Khmer Empire",
+    "snapshots": [
+      {
+        "year": 960,
+        "identity_status": "valid",
+        "scope": "Khmer Empire centred on Angkor; covering modern Cambodia, much of Thailand, Laos and southern Vietnam.",
+        "population": 2000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Khmer Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: 2,000,000 (1150 estimate); 960 probably lower, but 2 million used as a rough order of magnitude.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Carried back from the 1150 estimate.",
+          "troops": "Null because Khmer forces were a levy.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1335,
+        "identity_status": "valid",
+        "scope": "Khmer Empire in decline after the Siamese sack of Angkor (1351?); still centred on Angkor but with reduced territory.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Khmer Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough declining estimate.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Levy.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1705,
+        "identity_status": "valid",
+        "scope": "Post-Angkor Cambodia, a much reduced kingdom caught between Siam and Vietnam; the 'Khmer Empire' had effectively ended, but a Khmer polity persisted.",
+        "population": 500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Gunpowder",
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Khmer Empire; Wikipedia: Post-Angkor period",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate for the reduced kingdom.",
+          "tech": "Gunpowder and iron."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q187985",
+    "name": "Tibetans",
+    "snapshots": [
+      {
+        "year": 910,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan people; Wikipedia: Era of Fragmentation",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "After the collapse of the Tibetan Empire (842), Tibet was fragmented into small principalities; there was no single 'Tibetan' polity in 910.",
+          "troops": "No unified Tibetan state.",
+          "tech": "Not applicable to a single polity.",
+          "wealth": "Not applicable."
+        }
+      },
+      {
+        "year": 1055,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan people; Wikipedia: Tibet under Yuan rule",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "Tibet remained fragmented among local lords and monasteries; no single polity.",
+          "troops": "No unified state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      },
+      {
+        "year": 1200,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Tibetan people; Wikipedia: Mongol invasions of Tibet",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "On the eve of the Mongol conquest, Tibet was still politically fragmented; 'Tibetans' is an ethnic label, not a polity.",
+          "troops": "No unified state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q705904",
+    "name": "Seleucid Empire",
+    "snapshots": [
+      {
+        "year": -280,
+        "identity_status": "valid",
+        "scope": "Seleucid Empire under Antiochus I, from Anatolia and the Levant to the Iranian plateau and Central Asia.",
+        "population": 10300000,
+        "troops": 60000,
+        "troops_basis": "standing",
+        "troops_note": "Macedonian phalanx and cavalry",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Baidu Baike Seleucid (population); NEARCO article (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu: peak population 10.3 million in 280 BCE.",
+          "troops": "NEARCO: at Raphia (217 BCE) the Seleucid army had 62,000 infantry and 6,000 cavalry; 280 BCE standing army probably similar."
+        },
+        "methods": {
+          "population": "Direct secondary figure.",
+          "troops": "Standing field army, not the full levy.",
+          "wealth": "No aggregate revenue figure."
+        },
+        "missing_reasons": {
+          "wealth": "Seleucid revenue is not available in a convertible form."
+        }
+      },
+      {
+        "year": -190,
+        "identity_status": "valid",
+        "scope": "Seleucid Empire under Antiochus III after the loss of Anatolia at Magnesia (190 BCE); reduced to Syria, Mesopotamia and Iran.",
+        "population": 8000000,
+        "troops": 70000,
+        "troops_basis": "standing",
+        "troops_note": "phalanx and cavalry",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "NEARCO article; Wikipedia: Seleucid army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate after territorial losses.",
+          "troops": "NEARCO: at Magnesia (190 BCE) the army had 60,000 infantry and 12,000 cavalry."
+        },
+        "methods": {
+          "population": "Reduced from 10.3 million.",
+          "troops": "Standing army at Magnesia.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No convertible fiscal data."
+        }
+      },
+      {
+        "year": -100,
+        "identity_status": "valid",
+        "scope": "Late Seleucid Empire, reduced to Syria and parts of Mesopotamia; pressured by Parthia and local dynasts.",
+        "population": 4000000,
+        "troops": 30000,
+        "troops_basis": "standing",
+        "troops_note": "reduced phalanx and mercenaries",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Seleucid Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate for the rump state.",
+          "troops": "Rough standing force."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q3708094",
+    "name": "Great Seljuk Empire",
+    "snapshots": [
+      {
+        "year": 1065,
+        "identity_status": "valid",
+        "scope": "Great Seljuk Empire under Alp Arslan, from Anatolia and the Levant to Iran and Central Asia.",
+        "population": 10000000,
+        "troops": 46000,
+        "troops_basis": "standing",
+        "troops_note": "professional cavalry and ghulams",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Search result on Seljuk army; Wikipedia: Seljuk Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate.",
+          "troops": "Search result: Malik-Shah reportedly had 40,000 cavalry; Nizam al-Mulk claimed 400,000, but 46,000 is a more defensible standing figure."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing professional core, not the full levy.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      },
+      {
+        "year": 1120,
+        "identity_status": "valid",
+        "scope": "Great Seljuk Empire under Ahmad Sanjar, still nominally unified but with powerful local atabegs.",
+        "population": 12000000,
+        "troops": 50000,
+        "troops_basis": "standing",
+        "troops_note": "professional cavalry and ghulams",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Seljuk Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "troops": "Rough standing force."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1175,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Seljuk Empire",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "The Great Seljuk Empire had collapsed by 1194; in 1175 it was already fragmented into successor states (Khwarezm, Atabegs, Rum).",
+          "troops": "No unified Great Seljuk state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q215443",
+    "name": "Swedish Empire",
+    "snapshots": [
+      {
+        "year": 1640,
+        "identity_status": "valid",
+        "scope": "Swedish Empire after the Thirty Years' War; Sweden, Finland, Ingria, Livonia, Estonia and occupied German territories.",
+        "population": 1200000,
+        "troops": 45000,
+        "troops_basis": "standing",
+        "troops_note": "indelningsverk and enlisted troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Search result on Swedish army; Wikipedia: Swedish Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Search result: Sweden's population ~1.2 million in the 17th century.",
+          "troops": "Search result: in 1640 the strength in Germany was increased to 45,000."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing force in Germany; excludes garrisons in Sweden.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      },
+      {
+        "year": 1715,
+        "identity_status": "valid",
+        "scope": "Swedish Empire during the Great Northern War, after the loss of its Baltic provinces; Sweden and Finland.",
+        "population": 1500000,
+        "troops": 60000,
+        "troops_basis": "standing",
+        "troops_note": "indelningsverk and enlisted troops",
+        "tech": [
+          "Gunpowder",
+          "Steel"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Swedish Empire; search result",
+        "conf": "low",
+        "source_refs": {
+          "population": "Search result: 1700 population 1,485,000.",
+          "troops": "Rough standing force."
+        },
+        "methods": {
+          "population": "1700 figure.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1785,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Swedish Empire",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "The Swedish Empire ended in 1721; in 1785 Sweden was a much reduced kingdom.",
+          "troops": "No Swedish Empire.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q484195",
+    "name": "Timurid Empire",
+    "snapshots": [
+      {
+        "year": 1410,
+        "identity_status": "valid",
+        "scope": "Timurid Empire under Shah Rukh, from Transoxiana and Khurasan to Iran and Iraq; Timur's conquests still largely intact.",
+        "population": 7500000,
+        "troops": 140000,
+        "troops_basis": "standing",
+        "troops_note": "Timurid army",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Sohu article on Timurid population (population); Turkish Wikipedia summary (troops)",
+        "conf": "low",
+        "source_refs": {
+          "population": "Sohu: Timurid Empire actually controlled 7–8 million people.",
+          "troops": "Turkish Wikipedia: Timur's army 140,000 according to Ömer Halis Bıyıktay."
+        },
+        "methods": {
+          "population": "Mid-point of 7–8 million.",
+          "troops": "Standing army figure.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      },
+      {
+        "year": 1475,
+        "identity_status": "valid",
+        "scope": "Timurid Empire under Sultan Husayn Bayqara, reduced to Khurasan and Transoxiana; Iran lost to the Ak Koyunlu and others.",
+        "population": 3000000,
+        "troops": 50000,
+        "troops_basis": "standing",
+        "troops_note": "Timurid army",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Sohu article; Wikipedia: Timurid Empire",
+        "conf": "low",
+        "source_refs": {
+          "population": "Sohu: 15th-century Timurid state had 3–3.5 million.",
+          "troops": "Rough standing force."
+        },
+        "methods": {
+          "population": "Direct figure.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q1923401",
+    "name": "Dzungar Khanate",
+    "snapshots": [
+      {
+        "year": 1618,
+        "identity_status": "valid",
+        "scope": "Dzungar Khanate in Dzungaria (northern Xinjiang) and western Mongolia, before the peak under Tsewang Rabtan.",
+        "population": 600000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Dzungar Khanate",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: population 600,000–1,200,000; 600,000 used for the early period.",
+          "tech": "Iron."
+        },
+        "methods": {
+          "population": "Lower end.",
+          "troops": "Null because Dzungar forces were a mobilised cavalry levy.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised levy, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1720,
+        "identity_status": "valid",
+        "scope": "Dzungar Khanate at its zenith under Tsewang Rabtan, controlling Dzungaria, Tibet and parts of Central Asia.",
+        "population": 1000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Iron",
+          "Gunpowder"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Dzungar Khanate; Baidu Baike",
+        "conf": "low",
+        "source_refs": {
+          "population": "Baidu: population ~1 million at peak.",
+          "troops": "Baidu: 300,000 troops, but this is a mobilisation figure."
+        },
+        "methods": {
+          "population": "Direct figure.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "Mobilised cavalry, not standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q42534",
+    "name": "Indus Valley Civilization",
+    "snapshots": [
+      {
+        "year": -2550,
+        "identity_status": "valid",
+        "scope": "Mature Harappan civilization; the Indus River valley and adjacent regions, from Sutkagan Dor to Alamgirpur.",
+        "population": 4000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Bronze"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Indus Valley Civilisation",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: at its height the civilisation may have contained 1–5 million; 4 million used for the mature phase.",
+          "tech": "Bronze."
+        },
+        "methods": {
+          "population": "Mid-range estimate.",
+          "troops": "Null because no evidence of a standing army.",
+          "wealth": "No monetary economy or fiscal data."
+        },
+        "missing_reasons": {
+          "troops": "No evidence of standing armies.",
+          "wealth": "No monetary or fiscal data."
+        }
+      },
+      {
+        "year": -2200,
+        "identity_status": "valid",
+        "scope": "Mature Harappan civilization at its peak.",
+        "population": 5000000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Bronze"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Indus Valley Civilisation",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: peak population well over 5 million.",
+          "tech": "Bronze."
+        },
+        "methods": {
+          "population": "Peak estimate.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": -1850,
+        "identity_status": "valid",
+        "scope": "Late Harappan / Late Indus Valley Civilization; de-urbanisation and decline.",
+        "population": 1500000,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": [
+          "Bronze"
+        ],
+        "main_arm": "infantry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Indus Valley Civilisation",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough declining estimate.",
+          "tech": "Bronze."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Null.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "troops": "No standing army.",
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q12844800",
+    "name": "Ghaznavid Empire",
+    "snapshots": [
+      {
+        "year": 995,
+        "identity_status": "valid",
+        "scope": "Ghaznavid state under Sabuktigin, centred on Ghazna and Khurasan; before the Indian conquests of Mahmud.",
+        "population": 3000000,
+        "troops": 30000,
+        "troops_basis": "standing",
+        "troops_note": "ghulams and cavalry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Ghaznavids; search result on Ghaznavid army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Order-of-magnitude estimate.",
+          "troops": "Search result: in 999 Mahmud had at least 30,000 cavalry at Merv."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing cavalry.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      },
+      {
+        "year": 1075,
+        "identity_status": "valid",
+        "scope": "Ghaznavid Empire at its zenith under Ibrahim, from eastern Iran to the Punjab.",
+        "population": 5000000,
+        "troops": 54000,
+        "troops_basis": "standing",
+        "troops_note": "ghulams and cavalry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Search result on Ghaznavid army",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough estimate.",
+          "troops": "Search result: in 1023 the army reviewed at Sabahar numbered 54,000 cavalry and 1,300 elephants."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Standing army at review.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      },
+      {
+        "year": 1155,
+        "identity_status": "valid",
+        "scope": "Late Ghaznavid Empire, reduced to the Punjab and parts of Afghanistan; pressured by Ghurids and Seljuks.",
+        "population": 2000000,
+        "troops": 20000,
+        "troops_basis": "standing",
+        "troops_note": "ghulams and cavalry",
+        "tech": [
+          "Iron",
+          "Steel"
+        ],
+        "main_arm": "cavalry",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Ghaznavids",
+        "conf": "low",
+        "source_refs": {
+          "population": "Rough declining estimate.",
+          "troops": "Rough standing force."
+        },
+        "methods": {
+          "population": "Rough.",
+          "troops": "Rough.",
+          "wealth": "Null."
+        },
+        "missing_reasons": {
+          "wealth": "No fiscal data."
+        }
+      }
+    ]
+  },
+  {
+    "qid": "Q7352",
+    "name": "Western Jin",
+    "snapshots": [
+      {
+        "year": 290,
+        "identity_status": "valid",
+        "scope": "Western Jin dynasty after the conquest of Eastern Wu (280); unified China excluding the far south and the steppe.",
+        "population": 22620000,
+        "troops": 500000,
+        "troops_basis": "standing",
+        "troops_note": "imperial army and provincial garrisons",
+        "tech": [
+          "Iron"
+        ],
+        "main_arm": "mixed",
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Jin dynasty (266–420) infobox (population); Wikipedia: Military history of the Jin dynasty",
+        "conf": "low",
+        "source_refs": {
+          "population": "Wikipedia: 290 estimate 22,620,000.",
+          "troops": "Rough standing army estimate."
+        },
+        "methods": {
+          "population": "Direct infobox figure.",
+          "troops": "Rough standing force.",
+          "wealth": "No fiscal data."
+        },
+        "missing_reasons": {
+          "wealth": "No aggregate revenue figure convertible."
+        }
+      },
+      {
+        "year": 345,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Jin dynasty (266–420)",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "The Western Jin fell in 316; in 345 the Eastern Jin controlled only southern China.",
+          "troops": "No Western Jin state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      },
+      {
+        "year": 400,
+        "identity_status": "invalid",
+        "scope": null,
+        "population": null,
+        "troops": null,
+        "troops_basis": "unknown",
+        "troops_note": "",
+        "tech": null,
+        "main_arm": null,
+        "wealth_t_gold": null,
+        "wealth_basis": null,
+        "wealth_note": "",
+        "src": "Wikipedia: Jin dynasty (266–420)",
+        "conf": "low",
+        "source_refs": {},
+        "methods": {},
+        "missing_reasons": {
+          "population": "Western Jin no longer existed; the Eastern Jin was in the south.",
+          "troops": "No Western Jin state.",
+          "tech": "Not applicable.",
+          "wealth": "Not applicable."
+        }
+      }
+    ]
+  }
+]

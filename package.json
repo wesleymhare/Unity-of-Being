@@ -19,7 +19,8 @@
     "data:web": "python3 data/split-web-data.py && node --max-old-space-size=6000 data/build-tiles.mjs",
     "data:polities:modern": "python3 data/build-modern-polities.py",
     "data:game": "node data/build-game.mjs",
-    "test:game": "node data/test-game.mjs"
+    "test:game": "node data/test-game.mjs",
+    "test:conquest": "node data/test-map-conquest.mjs"
   },
   "dependencies": {
     "maplibre-gl": "^6.16.0"

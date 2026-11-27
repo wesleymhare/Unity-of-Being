@@ -32,6 +32,8 @@ export interface GridData {
 }
 export interface ScenarioData {
   year: number;
+  /** Use the regular polity sheet's starting numbers without game estimates or balancing. */
+  historical?: boolean;
   nations: { n: string; c: string }[];
   parts: { n: string; q: string; nation: number }[];
   runs: number[];
@@ -75,7 +77,7 @@ export interface Nation {
 
 export interface Attack { attacker: number; target: number; troops: number; front: Heap; queued: Set<number>; carry: number }
 export interface Boat { owner: number; troops: number; path: number[]; at: number }
-export type LaunchResult = 'attack' | 'boat' | 'own' | 'water' | 'no-troops' | 'unreachable' | 'boats-busy';
+export type LaunchResult = 'attack' | 'boat' | 'own' | 'water' | 'no-troops' | 'unreachable' | 'boats-busy' | 'missing-stats';
 
 /** Smallest key first. */
 export class Heap {
@@ -173,6 +175,7 @@ function figure(stats: Stats, qid: string, key: 'population' | 'army' | 'wealth'
 }
 
 export class World {
+  readonly historical: boolean;
   readonly width: number;
   readonly height: number;
   readonly year: number;
@@ -204,6 +207,7 @@ export class World {
   private seed: number;
 
   constructor(grid: GridData, scenario: ScenarioData, stats: Stats = {}, seed = 1) {
+    this.historical = !!scenario.historical;
     this.width = grid.width;
     this.height = grid.height;
     this.year = scenario.year;
@@ -253,19 +257,19 @@ export class World {
       const nation = this.nations[part.nation];
       const w = partWeight[p] || 1;
       const population = figure(stats, part.q, 'population', scenario.year)?.n;
-      const people = population ?? perWeight * 1.6 * w;
-      if (population) nation.researched.add('population');
+      const people = population ?? (scenario.historical ? 0 : perWeight * 1.6 * w);
+      if (population !== undefined) nation.researched.add('population');
       peopleShare[p] = people / w;
       const wealth = figure(stats, part.q, 'wealth', scenario.year);
-      let money = people * goldPerHead;
-      if (wealth?.n) {
+      let money = scenario.historical ? 0 : people * goldPerHead;
+      if (wealth?.n !== undefined) {
         // Put revenue and treasury figures on the same footing as economic output.
-        money = wealth.n * (wealth.v.includes('(state revenue)') ? 10 : wealth.v.includes('(treasury)') ? 5 : 1);
+        money = wealth.n * (scenario.historical ? 1 : wealth.v.includes('(state revenue)') ? 10 : wealth.v.includes('(treasury)') ? 5 : 1);
         nation.researched.add('wealth');
       }
       moneyShare[p] = money / w;
       const troops = figure(stats, part.q, 'army', scenario.year)?.n;
-      if (troops) { army[nation.id] += troops; nation.researched.add('army'); }
+      if (troops !== undefined) { army[nation.id] += troops; nation.researched.add('army'); }
       const tech = figure(stats, part.q, 'tech', scenario.year)?.v;
       if (tech) {
         for (const name of Object.keys(TECH_STRENGTH)) {
@@ -288,6 +292,15 @@ export class World {
     }
 
     // One unit of "what it costs to take an empty tile", scaled to the era.
+    if (this.historical) {
+      // Avoid tile-distribution rounding changing the starting figures.
+      for (const n of this.nations) { n.population = 0; n.wealth = 0; }
+      scenario.parts.forEach((p) => {
+        const n = this.nations[p.nation];
+        n.population += figure(stats, p.q, 'population', scenario.year)?.n ?? 0;
+        n.wealth += figure(stats, p.q, 'wealth', scenario.year)?.n ?? 0;
+      });
+    }
     this.neutralCost = Math.max(1, perWeight * 0.5 * MOBILISATION * 0.5);
     const sizes = this.nations.map((n) => this.rawRoom(n)).sort((a, b) => a - b);
     this.roomUnit = sizes[sizes.length >> 1] || 1;
@@ -299,7 +312,7 @@ export class World {
       const base = this.capacity(nation);
       if (army[nation.id] * 1.2 > base) nation.extraRoom = army[nation.id] * 1.2 - base;
       const cap = this.capacity(nation);
-      nation.troops = army[nation.id] ? Math.min(cap, Math.max(cap * 0.25, army[nation.id])) : cap * 0.5;
+      nation.troops = scenario.historical ? army[nation.id] : army[nation.id] ? Math.min(cap, Math.max(cap * 0.25, army[nation.id])) : cap * 0.5;
       room += cap;
       income += this.income(nation);
     }
@@ -331,12 +344,14 @@ export class World {
 
   /** The most troops a nation can keep. */
   capacity(n: Nation): number {
+    if (this.historical) return n.population * MOBILISATION + (n.tiles.size ? n.extraRoom : 0);
     const unit = this.roomUnit || 1;
     return unit * (this.rawRoom(n) / unit) ** SIZE_DAMPING + (n.tiles.size ? n.extraRoom : 0);
   }
 
   /** Gold per second. Damped like troop room, so wealth matters without letting giants buy the game. */
   income(n: Nation): number {
+    if (this.historical) return n.wealth / SECONDS_PER_YEAR;
     const unit = this.wealthUnit || 1;
     return (unit * (n.wealth / unit) ** SIZE_DAMPING) / SECONDS_PER_YEAR;
   }
@@ -436,6 +451,7 @@ export class World {
     const attacker = this.nation(id);
     if (this.terrain[tile] <= 0) return 'water';
     const target = this.owner[tile];
+    if (this.historical && (attacker.researched.size < 4 || (target && this.nation(target).researched.size < 4))) return 'missing-stats';
     if (target === id) return 'own';
     const troops = attacker.troops * Math.min(1, Math.max(0, share));
     if (!attacker.alive || troops < this.neutralCost) return 'no-troops';
@@ -646,7 +662,7 @@ export class World {
     this.time += TICK;
     const level = LEVELS[this.difficulty];
     for (const n of this.nations) {
-      if (!n.alive) continue;
+      if (!n.alive || (this.historical && n.researched.size < 4)) continue;
       if (!n.tiles.size) { n.alive = false; continue; }
       const cap = this.capacity(n);
       const boost = n.id === this.player ? 1 : level.growth;

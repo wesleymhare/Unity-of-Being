@@ -1,0 +1,11 @@
+#conquest { position:fixed; left:12px; bottom:105px; z-index:12; width:min(310px,calc(100vw - 24px)); max-height:65vh; overflow:auto; padding:14px; border:1px solid #64705f; border-radius:8px; background:#161d24f5; color:#eee6d5; box-shadow:0 4px 20px #0005; font:14px/1.4 system-ui,sans-serif }
+#conquest[hidden], #conquest [hidden] { display:none }
+#conquest p { margin:8px 0; font-size:12px }
+#conquest dl { display:grid; grid-template-columns:95px 1fr; gap:5px; margin:10px 0 }
+#conquest dd { margin:0; overflow-wrap:anywhere }
+#conquest dt { color:#aeb6ad }
+#conquest button { margin:4px 5px 4px 0; padding:7px 9px; border:1px solid #697568; border-radius:5px; background:#29362e; color:inherit; cursor:pointer }
+#conquest button:disabled { opacity:.5; cursor:default }
+#conquest label { display:block }
+#conquest input { width:130px; vertical-align:middle }
+@media(max-width:600px) { #conquest { bottom:128px; max-height:42vh; width:min(290px,calc(100vw - 24px)) } }

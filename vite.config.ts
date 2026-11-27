@@ -5,7 +5,7 @@ export default defineConfig({
   base: '/Unity-of-Being/',
   build: {
     chunkSizeWarningLimit: 1500,
-    // Two pages: the map and the strategy game (docs/GAME.md).
+    // The map includes conquest; game.html only redirects old links (docs/GAME.md).
     rolldownOptions: { input: { main: 'index.html', game: 'game.html' } },
   },
 });

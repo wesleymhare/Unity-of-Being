@@ -81,3 +81,11 @@ Use an 18-by-12 px CSS triangle (not a font-dependent tiny glyph), centred on th
 24-by-28 px button extending above/below the existing 20 px track overlay. Keep the original footer
 height, year controls and map area. Original HTML popup and nearest-boundary click logic are unchanged.
 Production build passes. Publishing is authorised by the owner's preceding push request.
+
+## Popup-only trimming (27 Nov 2026)
+Owner asked to remove the copied page's numbered Engine/Channels/History navigation, the
+"We've got a whole lotta history" heading, and the long entropy/order-of-magnitude explanation.
+Inject view-only CSS into the iframe: hide `.oi-tabs`, `#hs2-title`, `#hs2-cnote`. Do not delete these
+nodes: the original source scripts update them on every era change. Keeping them hidden preserves
+native previous/next rendering. The archived HTML remains byte-for-byte identical; the original TPF
+page is unchanged. Other era information and its original styling remain visible. Build/type check pass.

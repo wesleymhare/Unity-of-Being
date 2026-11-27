@@ -30,6 +30,11 @@ export function initEraTimeline(min: number, max: number, pause: () => void, ins
         HS_PAST?: Record<string, unknown>; HS_NOW?: number;
       }) | null;
       const doc = frame.contentDocument;
+      if (doc) {
+        const trim = doc.createElement('style');
+        trim.textContent = '.oi-tabs, #hs2-title, #hs2-cnote { display: none !important; }';
+        doc.head.append(trim);
+      }
       if (!original?.HS_STAGES || !original.hsGo || !doc) return;
       // These two owner additions have no counterpart in the original file. Use its own renderer.
       for (const extra of HISTORY_ERAS.filter((e) => e.origin === 'owner')) {

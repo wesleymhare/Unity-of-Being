@@ -21,6 +21,9 @@
     "data:game": "node data/build-game.mjs",
     "test:game": "node data/test-game.mjs",
     "test:conquest": "node data/test-map-conquest.mjs",
+    "data:hex:download": "node data/download-hex-sources.mjs",
+    "data:hex": "node --max-old-space-size=6000 data/build-hexes.mjs",
+    "test:tiles": "node data/test-tiles.mjs",
     "data:history": "node data/import-history-eras.mjs",
     "test:history": "node data/test-history-eras.mjs"
   },

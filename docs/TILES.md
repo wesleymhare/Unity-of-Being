@@ -1,0 +1,74 @@
+# Tiles: the hex board
+
+The **Tiles** button (top bar) shows the slider year as a hex strategy board built from real data, in
+the painterly strategy-map style of the owner's reference (Andrej Karpathy's US demo, Nov 2026). All
+art is drawn in code (`src/hex/art.ts`); nothing is copied from any game. Built 27 Nov 2026.
+
+## Files
+| File | What it is |
+|---|---|
+| `src/hex/grid.ts` | the grid: pointy-top hexes regular on Web Mercator, 640 columns, 75°N to 57°S, odd-r offset, columns wrap. About 63 km across at the equator, 48 km at 40°, 31 km at 60°; `rowKm2` gives each row's real area. Erasable TypeScript (Node imports it) |
+| `src/hex/board-data.ts` | data and rules without DOM: board/owner/population decoding, ownership by year, yields, economy |
+| `src/hex/art.ts` | procedural images: ground textures (`pat:`), terrain marks (`t:`), skylines (`city:`), medallions (`w:`, `d:`), banners (`cb:`, `cbf:`), yield plates (`y:`) |
+| `src/hex/tiles.ts`, `tiles.css` | MapLibre layers, lenses, legend card, city/tile panel. Hooked into `src/main.ts` (`initTiles`, `tiles?.setYear()`, `tiles?.click()`, `tiles=1` in the URL hash) |
+| `data/download-hex-sources.mjs` | downloads raw inputs into `data/raw/` (not committed) |
+| `data/build-hexes.mjs` | bakes `public/data/hex/` |
+| `data/test-tiles.mjs` | headless checks (`npm run test:tiles`) |
+
+Regenerate: `npm run data:hex:download`, then `npm run data:hex` (Node; on the owner's PC run Node as
+GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after polity shapes change.
+
+## Data and sources
+| Output | Built from |
+|---|---|
+| `hex/board.bin` | land: Natural Earth `land.geojson` (the Köppen grid paints climate over seas, so it is not used for land); climate class: Köppen–Geiger (`koppen.bin`, majority per hex); vegetation: RESOLVE ecoregion biomes; relief and mean elevation: AWS Terrain Tiles zoom 4 (terrarium); rivers and lakes: Natural Earth; modern country (for Maddison) by point in polygon from `world-atlas` |
+| `hex/owners.bin` | for every polity record, the hexes whose centre lies in its shape (a polity too small for any centre gets the hex at its label point), varint runs, identical sets shared |
+| `hex/pop/<year>.bin` | people per hex: Stadestér 5-arcmin population rasters (MIT), built on HYDE 3.x (Klein Goldewijk et al., CC BY 4.0), 32 years from 4000 BCE to 2025. One u16 per listed hex: `code = round(log2(1 + people) * 2600)`. The HYDE originals at Utrecht sit behind a bot check, so this public copy is used |
+| `hex/meta.json` | cities: Reba, Reitsma & Seto 2016 (Chandler + Modelski V2 files, from the Stadestér repository); wonders: Wikidata rule below; country codes; population years |
+
+## Rules
+- **Owner of a hex** in a year: the active polity records' hex sets painted largest first, so a smaller
+  shape (vassal, enclave) shows over the realm around it; the same order as Conquest.
+- **Terrain by era:** a hex's base land type comes from today's Köppen class, but in the Tiles view the
+  Biomes lens's climate model is run for the **middle of the slider year's history era**
+  (`src/history-eras.ts`), and a hex whose centre class differs from today's takes that class's land
+  type, texture, marks and yields. Terrain changes only when the era changes (owner request, 27 Nov).
+- **Yields** (`landYields`): food from land type (grassland 2, plains 1, tundra 1, desert/snow 0), river
+  +1 (desert floodplain +3), coast +1, rainforest −1, marsh +1; production from plains, woods, taiga,
+  rainforest, hills; mountains 0 food and 2 production. Gold: the tile's estimated GDP against the
+  median tile that year, each doubling +1, from 0 to 8.
+- **People:** the population grid for the year, blended geometrically between the two nearest grid
+  years; never fewer than the recorded cities on the tile. **GDP** = people × the modern country's GDP
+  per person (Maddison 2023, present-day borders; world average where a country has no series). These
+  are estimates and the panel says so.
+- **Cities:** Reba et al. points, interpolated geometrically; a city disappears 200 years after its last
+  figure unless it is on Modelski's 2000 list. Banner tag rule: wonder city (a standing wonder on or next
+  to it), great city (top 5), port city, river city. Growth: annual rate over the past 50 years.
+- **Districts** (cities ranked in the top 120 or over 100K): market where the tile's GDP per person is at
+  least 1.2× the world's; harbour on a coast; farms where the surrounding tiles yield at least 1.3× the
+  average land tile's food. Each takes a free neighbouring tile.
+- **Wonders:** the 7 Seven Wonders of the Ancient World (dates from Wikidata, two destruction dates added
+  from Wikipedia), the top 120 cultural World Heritage properties by Wikipedia language count that have
+  an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
+
+## Lenses
+Owners (light tint + borders), Terrain, Population (people/km², log), Wealth (GDP per person, log), Food,
+Production, Gold. A data lens is a full-hex choropleth with a legend card; art is hidden.
+
+## Planned (owner decisions, 27 Nov 2026)
+- **Research:** one slot per polity per history era; tiles add up to their polity. Manual research for
+  great powers; every other polity-era gets a generic tier: great power (placeholder until researched),
+  major, minor, undeveloped. Tiers set per-person rates (wealth, troops, production, luxuries), never
+  population. Unresearched remainder: (polity total − accounted tiles) ÷ unresearched tiles. Details and
+  the pilot packet: `PROGRESS.md` (Tiles bullet), `data/research/era-batches/era-001.md`.
+- **Stats:** population, troops by type, tech era, wealth in gold, production, luxuries, food, influence
+  (flags), core (tiles only). Polity panel: a strip of symbol + amount under the Wikipedia subtitle.
+- **City icons by era × influence bracket**, overlaid on the tile's biome art (today: skyline size by
+  population, style by era).
+- **Conquest on hexes** instead of the square grid.
+
+## Known limits
+- Hexes shrink towards the poles (Mercator); anything counted per hex uses real area.
+- Climate through time is the Biomes lens's rough regional model, not a reconstruction.
+- GDP per person follows present-day borders; cities after 2000 hold their 2000 figure.
+- Phone layout checked at 375 px wide on 27 Nov (panel and legend fit); not tested on a real device.

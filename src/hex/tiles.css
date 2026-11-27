@@ -55,6 +55,6 @@
 #tiles-panel a { color:#f0d58a }
 @media (max-width:600px) {
   #tiles { left:8px; right:8px; top:auto; bottom:128px; width:auto }
-  #tiles-legend { top:60px; right:8px; left:8px; width:auto }
+  #tiles-legend { top:112px; right:8px; left:auto; width:min(230px,calc(100vw - 70px)); padding:7px 9px }
   #tiles-panel { top:auto; bottom:128px; right:8px; left:8px; width:auto; max-height:45vh }
 }

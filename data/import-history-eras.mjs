@@ -63,3 +63,4 @@ const eras = boundaries.map(([name, start, end, strength, owner], i) => {
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/history-eras.json', JSON.stringify({ source: path, sourceHash: createHash('sha256').update(html).digest('hex'), eras }, null, 2) + '\n');
 console.log(`Imported ${eras.length} human-history eras from tab 03 (including pre-map eras).`);
+await import('./copy-history-page.mjs');

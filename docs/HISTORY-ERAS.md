@@ -15,21 +15,34 @@ overrides. Data is `src/data/history-eras.json`, including source SHA-256 and or
 The TPF original is read only for this task. Do not hand-edit the generated JSON; change the owner's
 source, or the explicit owner-addition/boundary table in the importer, then regenerate.
 
+**Owner correction (27 Nov):** keep the original chronology bar at its existing size, with small RED
+carets directly ON the bar. The earlier stacked marker rows/expanded footer are superseded. Keep the
+original Year label and map/legend offsets. Every marker stays on a single row; close markers choose
+the nearest actual boundary on pointer click, and remain individually keyboard-focusable.
+
+**Exact HTML request (27 Nov):** opening a caret now uses an iframe containing the byte-for-byte
+original `lonesome-road.html`, copied by `data/copy-history-page.mjs` into
+`public/reference/lonesome-road/`, with its original local CSS, scripts, fonts and OFL licence files.
+Hashes of all 190 copied files are in that folder's import.json. The original TPF source is unchanged.
+`npm run data:history` refreshes both metadata and the exact page copy. The old recreated-card renderer
+is superseded. The parent calls the original page's oiGo/hsGo functions to open tab 03 and the selected
+stage. Only the two owner additions are injected into the frame's in-memory stage list, with associated
+index maps shifted; their new names/dates are rendered by the original page's code. The source file on
+disk is never patched. The original scripts execute inside the iframe when the owner opens it.
+Unrelated TPF destination pages referenced by links are not bundled as a second full website.
+
 Date boundaries come from the source's written calendar ranges, not its approximate `ya` drawing
 anchors. A shared boundary year belongs to the newer era. The labels displayed on the source cards
 are `p || n`; its narrative/alias, written date range, struggles, environmental line, completed measures,
 intermediate events and main event list are retained. Source caveats about unsourced/rounded measures
-remain in the cards. The cards do not embed other TPF tabs or the present-day interactive dashboards.
+remain in the cards. The popup now preserves the complete original page markup and native History rendering, including present-day dashboards; unrelated link destinations are outside this copy.
 Hypothetical future forks are not historical markers. Earlier human eras can be browsed in the cards;
 the polity map's range stays 3400 BCE-2026 CE. Copper age is therefore a partial era at its left edge.
 1946 remains explicitly **Between eras**; the owner has not filled that source gap.
 
 ## One scheme in the map and research
 `src/history-eras.ts` is the shared browser/simulation lookup and marker layout. Python's research
-schema reads the same JSON. `src/era-timeline.ts/css` creates downward carets at actual boundary
-positions; close markers get different rows, keeping their true x coordinate. Footer/map offsets grow
-with row count. The era card is a modal with keyboard focus, Escape/Close, previous/next browsing,
-source links and original text. Opening it stops historical year playback and suspends conquest;
+schema reads the same JSON. `src/era-timeline.ts/css` creates small red downward carets at actual boundary positions directly over the slider; the original footer/map offsets remain unchanged. The popup is a modal with an original-page iframe, outer Close and Escape support, and the original page's own era navigation, source links and text. Opening it stops historical year playback and suspends conquest;
 closing it preserves the conquest's explicit pause state. Era buttons remain available during a game.
 
 The sheet now labels the field **Tech era**; the storage key stays `tech` for compatibility. Conquest
@@ -54,11 +67,10 @@ so the owner does not need to redo a pasted packet solely because the vocabulary
 
 ## Verification and exact next step
 - `node data/test-history-eras.mjs`: source hash, 19 eras, boundary/gap handling, both owner additions,
-  non-overlapping marker hit areas at 280/390/768/1440 px, all 148 migrations and Python/JS parity.
+  single-row marker positions at 280/390/768/1440 px, byte-identical copied HTML/supporting assets, all 148 migrations and Python/JS parity.
 - `python data/research/test_workflow.py`: 10 checks including new categories and legacy replies.
 - `node data/test-map-conquest.mjs`, `node data/test-game.mjs`: stat integration and simulation checks.
 - TypeScript and Vite production build pass.
-Not visually/browser-tested: native dialog focus, rendered caret alignment, the expanded footer on
-phones, and source-card appearance. No desktop control, Git, commit, push, publication or source-page
+Not visually/browser-tested: native dialog focus, rendered caret alignment, the compact bar on phones, and source-card appearance. No desktop control, Git, commit, push, publication or source-page
 edits. Next: inspect the local map's slider, click crowded modern markers and confirm cards, then inspect
 Tech era rows and the 1946 unassigned interval. Research queue still continues at batch 004.

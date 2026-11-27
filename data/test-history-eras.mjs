@@ -7,6 +7,13 @@ import { HISTORY_ERAS, eraAt, eraLabel, markerPositions } from '../src/history-e
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const data = read('src/data/history-eras.json');
 const source = readFileSync('../tpf GITHUB/lonesome-road.html', 'utf8');
+const originalPage = readFileSync('../tpf GITHUB/lonesome-road.html');
+const copiedPage = readFileSync('public/reference/lonesome-road/lonesome-road.html');
+assert(originalPage.equals(copiedPage), 'era screen uses byte-for-byte original HTML');
+const imported = read('public/reference/lonesome-road/import.json');
+for (const [file, hash] of Object.entries(imported.files)) {
+  assert.equal(createHash('sha256').update(readFileSync(`public/reference/lonesome-road/${file}`)).digest('hex'), hash, `original support asset ${file}`);
+}
 assert.equal(data.sourceHash, createHash('sha256').update(source).digest('hex'));
 assert.equal(new Set(HISTORY_ERAS.map((e) => e.id)).size, 19);
 for (const [i, era] of HISTORY_ERAS.entries()) {
@@ -33,7 +40,7 @@ for (const width of [280, 390, 768, 1440]) {
   assert.equal(positions.length, 16, 'all in-range era markers including partial Copper age');
   for (const a of positions) {
     assert(a.x >= 9 && a.x <= width - 9);
-    for (const b of positions) if (a !== b && a.lane === b.lane) assert(Math.abs(a.x - b.x) >= 24, 'click targets separated');
+    assert.equal(a.lane, 0, 'every caret stays on the original chronology bar');
   }
 }
 const legacy = read('data/research/legacy-tech-before-history-eras-2026-11-27.json');

@@ -20,88 +20,61 @@ export function initEraTimeline(min: number, max: number, pause: () => void, ins
   function open(era: HistoryEra, from?: HTMLElement): void {
     pause(); if (from) opener = from;
     body.replaceChildren();
-    const title = node('h2', era.label); title.id = 'era-title';
-    body.append(node('p', era.stage.e), title);
-    if (era.stage.n !== era.label) body.append(node('h3', era.stage.n));
-    for (const text of [era.stage.w, era.stage.l]) if (text) body.append(node('p', text));
-    if (era.origin === 'owner') body.append(node('p', 'No era description yet.'));
-    const sections = node('div'); sections.className = 'era-struggles';
-    const stage = era.stage as typeof era.stage & { sb?: string; rb?: string; ib?: string; ur?: string };
-    for (const [label, heading, text] of [
-      ['Societal struggle', stage.s, [stage.sb, stage.ur].filter(Boolean).join('\n\n')],
-      ['Interpersonal struggle', stage.r, stage.rb], ['Individual struggle', stage.i, stage.ib],
-      ['Environmental struggle', era.environmental, ''],
-    ]) if (heading) {
-      const section = node('section'); section.append(node('h4', label), node('strong', heading));
-      if (text) section.append(node('p', text)); sections.append(section);
-    }
-    body.append(sections);
-    if (era.progress) {
-      const details = node('details'); details.append(node('summary', 'Completed measures'));
-      for (const [i, item] of era.progress.entries()) {
-        if (!item) continue;
-        const section = node('section'); section.append(node('h4', ['Societal', 'Interpersonal', 'Individual'][i] ?? 'Environmental'));
-        if (typeof item === 'string') section.append(node('p', item));
-        else if (Array.isArray(item)) {
-          section.append(node('strong', String(item[0])));
-          section.append(node('p', `${item[1]}% → ${item[2]}%`));
-          for (const text of item.slice(3)) if (text !== null) section.append(node('p', String(text)));
-        }
-        details.append(section);
+    const title = node('h2', era.label); title.id = 'era-title'; title.className = 'era-frame-title';
+    const frame = node('iframe'); frame.className = 'era-source-frame'; frame.title = `${era.label} - Lonesome Road History`;
+    frame.src = `${import.meta.env.BASE_URL}reference/lonesome-road/lonesome-road.html?tab=history`;
+    frame.addEventListener('load', () => {
+      const original = frame.contentWindow as (Window & {
+        oiGo?: (tab: string) => void; hsGo?: (index: number) => void;
+        HS_STAGES?: Record<string, unknown>[]; HS_ENV?: unknown[]; HS_IM?: unknown[];
+        HS_PAST?: Record<string, unknown>; HS_NOW?: number;
+      }) | null;
+      const doc = frame.contentDocument;
+      if (!original?.HS_STAGES || !original.hsGo || !doc) return;
+      // These two owner additions have no counterpart in the original file. Use its own renderer.
+      for (const extra of HISTORY_ERAS.filter((e) => e.origin === 'owner')) {
+        const before = extra.start === 1918 ? 'Depression and total war' : 'Digital globalization and now';
+        const at = original.HS_STAGES.findIndex((stage) => stage.n === before);
+        if (at < 0 || original.HS_STAGES.some((stage) => stage.n === extra.stage.n)) continue;
+        original.HS_STAGES.splice(at, 0, { ...extra.stage, g: 'soc', ya: 2026 - extra.start });
+        original.HS_ENV?.splice(at, 0, ''); original.HS_IM?.splice(at, 0, null);
+        if (original.HS_PAST) original.HS_PAST = Object.fromEntries(Object.entries(original.HS_PAST).map(([key, value]) => [Number(key) >= at ? String(Number(key) + 1) : key, value]));
       }
-      details.append(node('p', 'Figures are rounded and from general references, and await a source check unless a source is shown.'));
-      body.append(details);
-    }
-    const events = (era.stage as { ev?: unknown[][] }).ev;
-    const intermediate = era.intermediate as [string, [string, string][]] | null;
-    if (intermediate?.[1]?.length) {
-      const details = node('details'); details.append(node('summary', `Between stages · ${intermediate[0]}`));
-      for (const [date, text] of intermediate[1]) details.append(node('p', `${date} · ${text}`));
-      body.append(details);
-    }
-    if (events?.length) {
-      const heading = node('h3', 'Timeline'); const list = node('ol');
-      for (const event of events) {
-        const li = node('li'); li.append(node('strong', String(event[0])), node('p', String(event[1])));
-        if (typeof event[3] === 'string') li.append(node('p', event[3]));
-        if (typeof event[4] === 'string' && /^https?:\/\//.test(event[4])) {
-          const link = node('a', String(event[5] || 'Source')); link.href = event[4]; link.target = '_blank'; link.rel = 'noopener noreferrer'; li.append(link);
-        }
-        list.append(li);
-      }
-      body.append(heading, list);
-    }
-    body.append(node('p', era.origin === 'owner' ? 'Era added by the owner, 27 November 2026.' : 'From your Lonesome Road · 03 History.'));
-    const nav = node('nav'); nav.setAttribute('aria-label', 'Browse eras');
-    const index = HISTORY_ERAS.indexOf(era);
-    for (const [label, next] of [['Previous era', index - 1], ['Next era', index + 1]] as const) {
-      const b = node('button', label); b.type = 'button'; b.disabled = next < 0 || next >= HISTORY_ERAS.length;
-      b.onclick = () => { open(HISTORY_ERAS[next]); close.focus(); }; nav.append(b);
-    }
-    body.append(nav); dialog.scrollTop = 0;
+      original.HS_NOW = original.HS_STAGES.findIndex((stage) => stage.now);
+      original.oiGo?.('home');
+      const index = original.HS_STAGES.findIndex((stage) => stage.n === era.stage.n);
+      if (index >= 0) original.hsGo(index);
+      doc.getElementById('oi-p-home')?.scrollIntoView({ block: 'start' });
+      doc.addEventListener('keydown', (event) => { if (event.key === 'Escape') dialog.close(); });
+    });
+    body.append(title, frame);
     if (!dialog.open) { inspect(true); dialog.showModal(); } close.focus();
   }
   const buttons = HISTORY_ERAS.filter((e) => e.end >= min && e.start <= max).map((era) => {
     const b = node('button', '▾'); b.type = 'button'; b.className = 'era-marker'; b.dataset.era = era.id;
     b.title = `${era.label} · ${era.stage.e}`;
     b.setAttribute('aria-label', `About ${era.label}: ${era.stage.e}`);
-    b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => open(era, b); track.append(b);
+    b.setAttribute('aria-haspopup', 'dialog'); b.onclick = (event) => {
+      if (!event.detail) { open(era, b); return; }
+      const x = event.clientX - track.getBoundingClientRect().left;
+      const nearest = markerPositions(min, max, track.clientWidth).reduce((a, c) => Math.abs(c.x - x) < Math.abs(a.x - x) ? c : a);
+      open(nearest.era, b);
+    }; track.append(b);
     return { era, b };
   });
   function layout(): void {
     const positions = markerPositions(min, max, track.clientWidth);
-    for (const [i, { x, lane }] of positions.entries()) {
+    for (const [i, { x }] of positions.entries()) {
       const b = buttons[i].b;
-      b.style.left = `${x}px`; b.style.top = `${lane * 24}px`;
-      b.style.setProperty('--era-row', `${lane * 24}px`);
+      b.style.left = `${x}px`;
     }
-    document.documentElement.style.setProperty('--era-marker-height', `${Math.max(1, ...positions.map((p) => p.lane + 1)) * 24}px`);
+    document.documentElement.style.removeProperty('--era-marker-height');
   }
   new ResizeObserver(layout).observe(track); layout();
   return { update(year) {
     const current = eraAt(year);
     const label = document.querySelector('#year-wrap .year-kicker');
-    if (label) label.textContent = current?.label ?? 'Between eras';
+    if (label) label.textContent = 'Year';
     for (const { era, b } of buttons) b.toggleAttribute('data-current', current?.id === era.id);
   } };
 }

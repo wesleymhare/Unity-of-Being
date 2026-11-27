@@ -16,13 +16,11 @@ export function parseEra(text: string): HistoryEra | undefined {
   const label = text.split('·')[0].trim();
   return HISTORY_ERAS.find((era) => era.label === label);
 }
-/** Keep the marker at its real year; give close neighbours separate clickable rows. */
+/** Small carets sit directly on the original slider track, without adding rows. */
 export function markerPositions(min: number, max: number, width: number): { era: HistoryEra; x: number; lane: number }[] {
-  const lanes: number[] = [], usableWidth = Math.max(24, width);
+  const usableWidth = Math.max(24, width);
   return HISTORY_ERAS.filter((e) => e.end >= min && e.start <= max).map((era) => {
     const x = 9 + ((Math.max(min, era.start) - min) / (max - min)) * (usableWidth - 18);
-    let lane = lanes.findIndex((end) => x - end >= 24); if (lane < 0) lane = lanes.length;
-    lanes[lane] = x;
-    return { era, x, lane };
+    return { era, x, lane: 0 };
   });
 }

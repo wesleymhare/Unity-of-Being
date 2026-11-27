@@ -1,0 +1,38 @@
+/* Shared phone fixes, linked from every page (tpf_mobile.js does the rest).
+
+   color-scheme: the site is dark but never said so, so phones treated it as a
+   light page. Native controls (inputs, selects, scrollbars) were drawn white,
+   and browsers with an automatic dark mode (Samsung Internet, Chrome's
+   auto-dark) repainted colours on top of a page that was already dark.
+   Declaring the scheme stops both. The light themes and the pages that
+   are light by design say light instead. */
+:root { color-scheme: dark; }
+html[data-tpf-theme="bloodline"], html[data-tpf-theme="stencil"], html[data-tpf-theme="ash"], html[data-tpf-theme="progressive"], html[data-tpf-theme="pamphlet"], html.tpf-light { color-scheme: light; }
+
+/* Stop iOS inflating text on rotate. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+@media (max-width: 760px) {
+  /* iOS zooms the whole page into any field under 16px and leaves it zoomed. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size: 16px !important; }
+  /* Nothing is allowed to push the page sideways. */
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, video, canvas, iframe { max-width: 100%; }
+  /* A scroll area inside the page keeps its scroll to itself instead of
+     handing it to the page (or the page behind a modal) at the edges. */
+  .tpf-scroll-contain { overscroll-behavior: contain; }
+}
+
+/* Tapping flashes a faint highlight instead of the default grey box. */
+* { -webkit-tap-highlight-color: rgba(127, 127, 127, 0.18); }
+
+/* Small buttons are hard to hit with a thumb. On touch screens the tiny share,
+   star and flag buttons keep their size and gain an invisible hit area around
+   them, and the short chips and pills are made a little taller. */
+@media (max-width: 760px) and (hover: none) {
+  .share-btn, .gg-share-btn, .tpf-share-btn, .oi-sh, .mp-trash { position: relative; }
+  .share-btn::after, .gg-share-btn::after, .tpf-share-btn::after, .mp-trash::after, .flag-tri::after { content: ""; position: absolute; inset: -12px; }
+  .oi-sh::after { content: ""; position: absolute; inset: -14px -8px; }
+  .pill, .mod-pill, .grey-chip, .tl-tie, .bg-chip { min-height: 34px; }
+  .ritual-check { width: 24px; height: 24px; }
+}

@@ -1,11 +1,8 @@
-:root { --era-marker-height: 48px; --timeline-base: 156px; }
-#timeline { height: calc(var(--timeline-base) + var(--era-marker-height)); }
-#map, #map-veil { bottom: calc(var(--timeline-base) + var(--era-marker-height)); }
-#era-markers { position: relative; height: var(--era-marker-height); margin: 0; }
-.era-marker { position: absolute; transform: translateX(-50%); width: 22px; height: 22px; border: 0; padding: 0; background: transparent; color: var(--brass); font-size: 20px; line-height: 22px; cursor: pointer; }
-.era-marker::after { content: ''; position: absolute; left: 50%; top: 20px; width: 1px; height: max(0px,calc(var(--era-marker-height) - var(--era-row) - 20px)); background: var(--line); pointer-events: none; }
-.era-marker:hover, .era-marker[data-current] { color: var(--brass-lt); text-shadow: 0 0 5px var(--brass); }
-#era-dialog { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; width: min(900px,calc(100vw - 24px)); max-height: 85dvh; padding: 24px; }
+.scrub-track { position: relative; }
+#era-markers { position: absolute; top: 0; left: 0; right: 0; height: 20px; pointer-events: none; z-index: 2; }
+.era-marker { position: absolute; top: 4px; transform: translateX(-50%); width: 7px; height: 12px; border: 0; padding: 0; background: transparent; color: #ef4444; font-size: 12px; line-height: 12px; cursor: pointer; pointer-events: auto; }
+.era-marker:hover, .era-marker[data-current] { color: #ff7777; }
+#era-dialog { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; width: min(1200px,calc(100vw - 24px)); max-height: 92dvh; padding: 8px; }
 #era-dialog::backdrop { background: #0009; }
 #era-dialog p { white-space: pre-line; line-height: 1.65; }
 #era-dialog h2 { color: var(--brass-lt); font: bold 30px Georgia,serif; }
@@ -18,7 +15,8 @@
 #era-dialog button:disabled { opacity: .4; cursor: default; }
 #era-dialog nav { display: flex; gap: 12px; margin-top: 22px; }
 .era-close { float: right; position: sticky; top: 0; }
+.era-frame-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.era-source-frame { display: block; width: 100%; height: 80dvh; border: 0; clear: both; }
 .era-struggles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .era-struggles section { padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
-#legend, .era-note { margin-bottom: var(--era-marker-height); }
-@media(max-width:760px) { :root { --timeline-base: 136px; } .era-struggles { grid-template-columns: 1fr; } #year-wrap .year-kicker { display: block; font-size: 9px; max-width: 170px; } }
+@media(max-width:760px) { .era-struggles { grid-template-columns: 1fr; } }

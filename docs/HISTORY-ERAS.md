@@ -4,8 +4,10 @@
 Use tab 03 History in `../tpf GITHUB/lonesome-road.html` for Unity of Being's history divisions and
 era information. Replace the former Stone/Bronze/Iron/Steel/Gunpowder/Industrial/Nuclear tech-era
 categories with this scheme. Owner-added intervals: **Roaring 20s, 1918-1928**, and **Era of optimism,
-1995-2000**. These two have names/dates but no supplied description; their cards say so. Do not invent
-missing owner prose or silently change the source's editorial chronology.
+1995-2000**. Initially these had names/dates only. That placeholder-only rule is **superseded by the owner's
+27 Nov follow-up** asking to fill their information. Authored supplements with source links now live
+in `data/history-era-additions.json`; they are distinct from the verbatim TPF content. Keep the
+owner's dates and labels. Do not silently change the source's editorial chronology.
 
 ## Source and import
 `node data/import-history-eras.mjs` (`npm run data:history`) reads the source HTML, parses the History
@@ -71,9 +73,7 @@ so the owner does not need to redo a pasted packet solely because the vocabulary
 - `python data/research/test_workflow.py`: 10 checks including new categories and legacy replies.
 - `node data/test-map-conquest.mjs`, `node data/test-game.mjs`: stat integration and simulation checks.
 - TypeScript and Vite production build pass.
-Not visually/browser-tested: native dialog focus, rendered caret alignment, the compact bar on phones, and source-card appearance. No desktop control, Git, commit, push, publication or source-page
-edits. Next: inspect the local map's slider, click crowded modern markers and confirm cards, then inspect
-Tech era rows and the 1946 unassigned interval. Research queue still continues at batch 004.
+Not visually/browser-tested in this chronology session: native dialog focus, rendered caret alignment, the compact bar on phones, and source-card appearance. No desktop control or original source-page edits. The owner subsequently authorised commits and main pushes for GitHub Pages; deployment evidence is recorded in PROGRESS.md. Next: inspect the live slider, click crowded modern markers and confirm cards, then inspect Tech era rows and the 1946 unassigned interval. Research queue still continues at batch 004.
 
 ## Larger caret adjustment (27 Nov 2026)
 Owner asked for larger red carets and explicitly allowed them to overlap the chronology line.
@@ -89,3 +89,33 @@ Inject view-only CSS into the iframe: hide `.oi-tabs`, `#hs2-title`, `#hs2-cnote
 nodes: the original source scripts update them on every era change. Keeping them hidden preserves
 native previous/next rendering. The archived HTML remains byte-for-byte identical; the original TPF
 page is unchanged. Other era information and its original styling remain visible. Build/type check pass.
+
+## Filled eras, future removal and direct year entry (27 Nov 2026)
+Owner asked to remove the last three grey future eras from the popup and fill Roaring 20s and Era of
+optimism. `data/history-era-additions.json` holds original sourced summaries, struggle text,
+environmental captions and dated event lists. The importer includes them in shared metadata; the
+native copied page renders them after insertion. No invented completed-measure percentages are added.
+Source links are displayed on the events. Regenerate with `node data/import-history-eras.mjs`.
+
+`src/era-page.ts` prepares the iframe data: removes trailing speculative fork stages, keeps historical
+side-array entries even where that source array has no future entries, inserts the owner eras and
+shifts index maps, then recalculates HS_NOW. This is tested for repeated preparation and aligned
+historical measures. It never edits the original HTML file or removes genuine historical stages.
+
+**Spacing correction:** owner explicitly declined spreading carets unless they still match the years.
+Keep native linear year mapping and exact boundary x coordinates; no era-equal or non-linear spacing.
+Some recent markers remain close together. Their nearest-boundary click logic and keyboard focus stay.
+
+`src/year-entry.ts` adds a field centred over the gap between -1 and +1 and makes the yellow year a
+button that opens an inline editor. Enter or blur commits; Escape restores the current year. Both
+use `parseYearInput` from history-eras.ts: signed integers or BC/BCE/CE/AD suffixes, commas allowed,
+3400 BCE-2026 CE only, no year zero. Invalid input stays editable with a validation message. Typing
+commits through the existing setYear, stops timeline playback and updates the hash. The normal slider
+and step controls stay in sync. No footer expansion; the centre field fits the existing controls row.
+
+Checks: TypeScript, build, history tests (filled content, future removal, indexes, linear coordinates,
+typed date formats/bounds) and conquest data tests pass. Source links used for the new summaries:
+Imperial War Museums, US National Archives, Federal Reserve/FDIC, WTO, CERN, ECB and the Financial
+Crisis Inquiry Commission, linked directly in the event data. Historical narrative is original prose;
+struggle labels/interpretations are authored framing, not measured game statistics. Browser visual
+verification remains pending; the latest push/deployment evidence is in PROGRESS.md.

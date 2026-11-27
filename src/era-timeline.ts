@@ -1,5 +1,6 @@
 import { HISTORY_ERAS, eraAt, markerPositions, type HistoryEra } from './history-eras';
 import './era-timeline.css';
+import { prepareEraPage } from './era-page';
 
 function node<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag); if (text) el.textContent = text; return el;
@@ -36,22 +37,7 @@ export function initEraTimeline(min: number, max: number, pause: () => void, ins
         doc.head.append(trim);
       }
       if (!original?.HS_STAGES || !original.hsGo || !doc) return;
-      // The copied page keeps its archive intact; speculative future stages are omitted in this popup.
-      while (original.HS_STAGES[original.HS_STAGES.length - 1]?.fork) {
-        const last = original.HS_STAGES.length - 1;
-        original.HS_STAGES.pop(); original.HS_ENV?.pop(); original.HS_IM?.pop();
-        if (original.HS_PAST) delete original.HS_PAST[String(last)];
-      }
-      // These two owner additions have no counterpart in the original file. Use its own renderer.
-      for (const extra of HISTORY_ERAS.filter((e) => e.origin === 'owner')) {
-        const before = extra.start === 1918 ? 'Depression and total war' : 'Digital globalization and now';
-        const at = original.HS_STAGES.findIndex((stage) => stage.n === before);
-        if (at < 0 || original.HS_STAGES.some((stage) => stage.n === extra.stage.n)) continue;
-        original.HS_STAGES.splice(at, 0, { ...extra.stage, g: 'soc', ya: 2026 - extra.start });
-        original.HS_ENV?.splice(at, 0, extra.environmental ?? ''); original.HS_IM?.splice(at, 0, null);
-        if (original.HS_PAST) original.HS_PAST = Object.fromEntries(Object.entries(original.HS_PAST).map(([key, value]) => [Number(key) >= at ? String(Number(key) + 1) : key, value]));
-      }
-      original.HS_NOW = original.HS_STAGES.findIndex((stage) => stage.now);
+      prepareEraPage(original as Parameters<typeof prepareEraPage>[0]);
       original.oiGo?.('home');
       const index = original.HS_STAGES.findIndex((stage) => stage.n === era.stage.n);
       if (index >= 0) original.hsGo(index);

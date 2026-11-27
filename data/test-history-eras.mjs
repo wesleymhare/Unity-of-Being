@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { HISTORY_ERAS, eraAt, eraLabel, markerPositions, parseYearInput } from '../src/history-eras.ts';
+import { prepareEraPage } from '../src/era-page.ts';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const data = read('src/data/history-eras.json');
@@ -62,6 +63,19 @@ for (const [qid, entries] of Object.entries(legacy)) for (const old of entries) 
   assert.equal(entry.v.split('·')[0].trim(), eraLabel(old.y)); migrated++;
 }
 const years = [-3400, -1200, 150, 1573, 1918, 1928, 1946, 1995, 2000, 2026];
+const originalStages = HISTORY_ERAS.filter((e) => e.origin === 'tab03').map((e) => ({ ...e.stage }));
+const postwarIndex = originalStages.findIndex((s) => s.n === 'Cold War, decolonization and the welfare state');
+const native = { HS_STAGES: [...originalStages, ...['Technofeudalism', 'Age of Collapse', 'Second Belle Epoque'].map((n) => ({ n, fork: 1 }))],
+  HS_ENV: originalStages.map((s) => s.n), HS_IM: originalStages.map(() => null), HS_PAST: { [postwarIndex]: ['preserved measure'] } };
+prepareEraPage(native);
+assert.equal(native.HS_STAGES.length, 19);
+assert(native.HS_STAGES.every((s) => !s.fork), 'all three grey speculative eras removed');
+const shiftedPostwar = native.HS_STAGES.findIndex((s) => s.n === 'Cold War, decolonization and the welfare state');
+assert.deepEqual(native.HS_PAST[shiftedPostwar], ['preserved measure'], 'native progress indexes remain aligned');
+assert.equal(native.HS_ENV[shiftedPostwar], 'Cold War, decolonization and the welfare state');
+prepareEraPage(native);
+assert.equal(native.HS_STAGES.length, 19, 'popup preparation does not duplicate new eras');
+assert(native.HS_STAGES[native.HS_NOW].now, 'native present-era index updated');
 const python = execFileSync('python', ['-c', "import sys,json;sys.path.insert(0,'data/research');from schema import calendar_era;print(json.dumps([calendar_era(y) for y in json.loads(sys.stdin.read())]))"], { input: JSON.stringify(years), encoding: 'utf8' });
 assert.deepEqual(JSON.parse(python), years.map(eraLabel), 'Python research and browser share the same era scheme');
 console.log(`19 eras, source provenance, boundaries/gap, 4 marker widths, ${migrated} migrations and Python/browser parity passed.`);

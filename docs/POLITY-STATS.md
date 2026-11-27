@@ -8,7 +8,7 @@ glance. A row with no figure shows a dash instead of disappearing. Order:
 | **Government** | Government form, **Head of state**, **Head of government** (for the year), Capital (for the year), Existed; a fold-out "Rulers through time" lists every ruler on record |
 | **People** | Population, Languages, Religion |
 | **Land and economy** | Wealth, Currency (for the year) |
-| **Military** | Standing troops, Military tech |
+| **Military** | Standing troops, Tech era |
 | **Lineage** | Preceded by, Succeeded by, Part of (realm) |
 
 The flag or coat of arms (for the year) is the first thing under the title; there is no separate
@@ -158,3 +158,11 @@ the AI status. `src/game/starting-stats.ts` calls `buildSheet` instead of mainta
 priority list. Missing/ambiguous numeric values use explicitly labelled game estimates (owner approved).
 The source and year remain in the starting-figures foldout. No balance inflation of the starting army
 or revenue/treasury multiplier. Simulation details, tests and coverage limits: [GAME.md](GAME.md).
+
+## Tech-era replacement (27 Nov 2026, owner)
+The former material/weapon-era categories are superseded by the owner's History tab 03 scheme.
+The UI now says Tech era; JSON still uses `tech`. See [HISTORY-ERAS.md](HISTORY-ERAS.md) for the
+single generated list, owner additions, old-tag archive, low-confidence calendar migration, evidence
+requirements and pending-reply compatibility. Earlier descriptions of military-tech material tags in
+this document describe the superseded scheme. Never present migrated date labels as independently
+researched local capabilities. Population, troop and wealth evidence/priority rules are unchanged.

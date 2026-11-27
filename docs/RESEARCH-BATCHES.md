@@ -1,9 +1,16 @@
-# Research batches: current method (26 Nov 2026, v2)
+# Research batches: current method (27 Nov 2026, v3)
 
 The owner pastes ONE Markdown packet per reply. `PROGRESS.md` records the current next packet.
 The assistant handles validation, source spot-checks and exclusions locally. Do not reflexively send
 partial research back for another pass: reasonable, explained gaps remain labelled game estimates.
 No prompt can guarantee historical correctness; a format pass is never historical approval.
+
+## Tech-era vocabulary update (27 Nov, v3)
+The owner replaced the old material tags with tab 03 history-era categories. All numbered prompts
+are refreshed in place. Python and the map share `src/data/history-eras.json`; the method, 148-entry
+legacy archive, explicitly marked calendar migration and old-reply compatibility are described in
+[HISTORY-ERAS.md](HISTORY-ERAS.md). Do not require the owner to repaste pending research just for
+this vocabulary change. The existing v2 coverage/scope/null-reason contract below still applies.
 
 ## Packet generation
 `python data/research/make-batches.py --refresh-prompts` upgrades the existing numbered queue in place.
@@ -44,7 +51,7 @@ AI results retain `by: ai`, source and confidence. No game-map rebake is needed 
 conquest reads the same researched figures as the polity sheet at runtime.
 
 ## Checks and worked example
-`python data/research/test_workflow.py` runs eight regressions: explained nulls, missing/duplicate/
+`python data/research/test_workflow.py` runs ten regressions: explained nulls, missing/duplicate/
 substituted years, mixed forces, reviewed historical date guard, long notes/metadata, invalid identities,
 zero-year sampling and preserving queue numbers. These do NOT verify historical claims or arithmetic
 in arbitrary prose.

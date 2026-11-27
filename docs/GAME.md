@@ -32,8 +32,7 @@ or not-yet-loaded values use explicit game estimates. The final starting snapsho
 DeepSeek returns go through the existing batch validator; they remain marked unverified until reviewed.
 
 The historical simulation path preserves starting population and standing troops exactly (including
-zero), preserves the wealth tonnage without revenue/treasury multipliers, and uses the highest
-regular military technology listed on the sheet. No minimum-army boost or size damping is applied
+zero), preserves the wealth tonnage without revenue/treasury multipliers, and uses the supported tech-era category on the sheet (owner replacement, 27 Nov; see HISTORY-ERAS.md). No minimum-army boost or size damping is applied
 to sourced starting values. Population and money are distributed to simulation cells for later
 territory transfers; growth, hiring, combat multipliers and one wealth-unit per game minute are
 simulation rules, not historical predictions. The wealth basis remains visible in the starting sheet.
@@ -143,3 +142,10 @@ large states are strong without running away with the game. The estimates are ga
 - Balance has only been checked by the scripted players in the test, not by a human playing.
 - Missing figures make conquest-by-estimate: until research is merged, size and climate decide strength.
 - Fleet routes follow tile steps, so they look angular.
+
+## Era UI and technology update (27 Nov 2026)
+Timeline carets open the owner's era information imported from Lonesome Road tab 03. Tech categories
+use that same scheme, with Roaring 20s (1918-1928) and Era of optimism (1995-2000). Old tags remain
+archived; migrated local-era classifications are marked calendar estimates. Era cards suspend the
+campaign while open, without resetting its pause state. See docs/HISTORY-ERAS.md for exact methods,
+checks, source caveats and remaining browser verification.

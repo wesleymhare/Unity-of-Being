@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { HISTORY_ERAS, eraAt, eraLabel, markerPositions } from '../src/history-eras.ts';
+import { HISTORY_ERAS, eraAt, eraLabel, markerPositions, parseYearInput } from '../src/history-eras.ts';
 
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 const data = read('src/data/history-eras.json');
@@ -33,6 +33,11 @@ assert.equal(eraLabel(1572), 'Renaissance');
 assert.equal(eraLabel(1573), 'Early modern and Enlightenment');
 for (const year of [1918, 1928]) assert.equal(eraLabel(year), 'Roaring 20s');
 for (const year of [1995, 2000]) assert.equal(eraLabel(year), 'Era of optimism');
+for (const year of [1918, 1995]) {
+  const era = eraAt(year);
+  assert(era.stage.w.length > 200 && era.stage.l.length > 50, 'owner era has substantive prose');
+  assert(era.stage.ev.length >= 4 && era.stage.s && era.stage.r && era.stage.i, 'owner era has events and struggle cards');
+}
 assert.equal(eraLabel(2001), 'Digital globalization and now');
 assert.equal(eraAt(1946), undefined, 'unassigned source year not silently filled');
 for (const width of [280, 390, 768, 1440]) {
@@ -41,7 +46,12 @@ for (const width of [280, 390, 768, 1440]) {
   for (const a of positions) {
     assert(a.x >= 9 && a.x <= width - 9);
     assert.equal(a.lane, 0, 'every caret stays on the original chronology bar');
+    const expectedX = 9 + ((Math.max(-3400, a.era.start) + 3400) / 5426) * (width - 18);
+    assert(Math.abs(a.x - expectedX) < 1e-8, 'carets remain at true linear year positions');
   }
+}
+for (const [input, expected] of [['150', 150], ['-500', -500], ['500 BCE', -500], ['500 bc', -500], ['2026 CE', 2026], ['1,918', 1918], ['0', null], ['3401 BCE', null], ['2027', null], ['abc', null], ['3.5', null], ['-25 CE', null]]) {
+  assert.equal(parseYearInput(input, -3400, 2026), expected, `typed year ${input}`);
 }
 const legacy = read('data/research/legacy-tech-before-history-eras-2026-11-27.json');
 const stats = read('public/data/polity-stats.json');

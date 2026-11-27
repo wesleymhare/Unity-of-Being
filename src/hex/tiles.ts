@@ -7,9 +7,10 @@
  */
 import type { Map as MapLibre, MapMouseEvent, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
 import type { FeatureCollection, Feature } from 'geojson';
-import { CLASSES } from '../biomes';
+import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
+import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
-import { BASE, Board, FEATURE, LAKE, RELIEF, cityPopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
+import { BASE, BASE_OF, Board, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import './tiles.css';
 
@@ -96,7 +97,10 @@ export function initTiles(host: TilesHost) {
   let lens: Lens = LENSES[0];
   let owners: Int32Array | null = null, ownerYear = NaN;
   let food = new Uint8Array(0), production = new Uint8Array(0);
-  let economy: Economy | null = null, economyYear = NaN;
+  let economy: Economy | null = null, economyYear = NaN, economyGrid = false;
+  const popCache = new Map<number, Float64Array>(), popLoading = new Set<number>();
+  let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
+  let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
   let selected = -1;
   let stateLens: LensKey | null = null;
   let tintState: (string | null)[] = [];
@@ -140,6 +144,14 @@ export function initTiles(host: TilesHost) {
     board = new Board(b, o, m);
     maddison = mad;
     ecoNames = eco;
+    // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
+    try {
+      const [kb, eb] = await Promise.all([get('koppen.bin').then((r) => r.arrayBuffer()), get('ecoregions.bin').then((r) => r.arrayBuffer())]);
+      climate = new BiomeModel(kb, eb, eco as EcoMeta);
+      climate.update(2026);
+      modernClass = new Uint8Array(board.size);
+      for (let s = 0; s < board.size; s++) if (board.isLand(s)) { const [lng, lat] = centerLngLat(board.hexes[s]); modernClass[s] = climate.classAt(lng, lat); }
+    } catch (error) { console.error('Tiles: climate model unavailable', error); climate = null; }
     food = new Uint8Array(board.size); production = new Uint8Array(board.size);
     for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
     valueState = new Float32Array(board.size).fill(-1);
@@ -162,21 +174,17 @@ export function initTiles(host: TilesHost) {
       else img = images.get(id)?.() ?? null;
       map.addImage(id, img ?? { width: 1, height: 1, data: new Uint8Array(4) }, { pixelRatio: 2 });
     });
-    const terrain: Feature[] = [], art: Feature[] = [], coast: number[][][] = [];
+    const coast: number[][][] = [];
+    terrainFeatures = []; artBySlot = [];
     for (let s = 0; s < b.size; s++) {
       const h = b.hexes[s];
-      terrain.push({ type: 'Feature', id: s, properties: { p: groundPattern(b, s) }, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
+      terrainFeatures.push({ type: 'Feature', id: s, properties: { p: groundPattern(b, s) }, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
+      artBySlot.push(artFeature(b, s));
       if (b.base(s) === LAKE) continue;
       let d = 0;
       neighbours(h, (j) => { const t = b.slot[j]; if (t < 0 || !b.isLand(t)) coast.push(edge(h, dirOf(h, j, d))); d++; });
-      const relief = b.relief[s], feature = b.feature(s), base = b.base(s);
-      const plain = !relief && !feature;
-      const farm = plain && (base === 1 || base === 2) && food[s] >= 2 && hash(h * 5) < 0.55;
-      if (plain && !farm && !(base === 3 || base === 4 || base === 5)) continue;
-      if (plain && !farm && hash(h * 3) < 0.5) continue;
-      const snow = base === 5 || b.elevation[s] > 3000 || (relief === 2 && Math.abs(centerLngLat(h)[1]) > 52) ? 1 : 0;
-      art.push({ type: 'Feature', properties: { i: `t:${relief}:${feature}:${base}:${Math.floor(hash(h * 7) * 3)}:${snow}${farm ? ':farm' : ''}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
     }
+    const terrain = terrainFeatures, art = artBySlot.filter((f): f is Feature => !!f);
     // Offshore water in steps: shallow band, then darker rings out to four hexes.
     const ocean: Feature[] = [];
     const depth = new Map<number, number>();
@@ -240,10 +248,61 @@ export function initTiles(host: TilesHost) {
     const wait = Math.max(0, 160 - (performance.now() - lastApply));
     timer = window.setTimeout(() => requestAnimationFrame(() => { timer = 0; lastApply = performance.now(); apply(); }), wait);
   }
+  /** Terrain mark of a land hex, or null for plain ground that gets none. */
+  function artFeature(b: Board, s: number): Feature | null {
+    if (b.base(s) === LAKE) return null;
+    const h = b.hexes[s], relief = b.relief[s], feature = b.feature(s), base = b.base(s);
+    const plain = !relief && !feature;
+    const farm = plain && (base === 1 || base === 2) && food[s] >= 2 && hash(h * 5) < 0.55;
+    if (plain && !farm && !(base === 3 || base === 4 || base === 5)) return null;
+    if (plain && !farm && hash(h * 3) < 0.5) return null;
+    const snow = base === 5 || b.elevation[s] > 3000 || (relief === 2 && Math.abs(centerLngLat(h)[1]) > 52) ? 1 : 0;
+    return { type: 'Feature', properties: { i: `t:${relief}:${feature}:${base}:${Math.floor(hash(h * 7) * 3)}:${snow}${farm ? ':farm' : ''}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } };
+  }
+
+  /** The year whose climate a slider year's terrain uses: the middle of its history era (owner request:
+   *  terrain matches the era, not the exact year); outside any era, the year itself. */
+  function climateYearFor(year: number): number {
+    const era = eraAt(year);
+    if (!era) return year;
+    return Math.round((Math.max(era.start, -3400) + Math.min(era.end, 2026)) / 2);
+  }
+
+  /** Moves tile terrain to the Biomes lens's climate for the year's history era: a hex whose centre has a
+   *  different Köppen class than today takes that class's land type (with its yields, texture and marks).
+   *  Recomputed only when the era changes. */
+  function applyClimate(b: Board, year: number): void {
+    if (!climate || !modernClass) return;
+    const target = climateYearFor(year);
+    if (target === climateYear) return;
+    climateYear = target;
+    climate.update(target);
+    const changed: number[] = [];
+    for (let s = 0; s < b.size; s++) {
+      if (!modernClass[s]) continue;
+      const [lng, lat] = centerLngLat(b.hexes[s]);
+      const c = climate.classAt(lng, lat);
+      const code = CLASSES[c]?.code;
+      let want = c && c !== modernClass[s] && code ? BASE_OF[code] ?? 0 : 0;
+      if (want === (b.terrain[s] & 7)) want = 0;
+      if (b.baseOverride[s] !== want) { b.baseOverride[s] = want; changed.push(s); }
+    }
+    if (!changed.length) return;
+    for (const s of changed) {
+      const y = landYields(b, s); food[s] = y.food; production[s] = y.production;
+      terrainFeatures[s].properties = { p: groundPattern(b, s) };
+      artBySlot[s] = artFeature(b, s);
+    }
+    (map.getSource('hex-board') as GeoJSONSource).setData({ type: 'FeatureCollection', features: terrainFeatures });
+    (map.getSource('hex-art') as GeoJSONSource).setData({ type: 'FeatureCollection', features: artBySlot.filter((f): f is Feature => !!f) });
+    economyYear = NaN;
+  }
+
   function apply(): void {
     const b = board;
     if (!b || !active) return;
     const year = host.year(), records = host.polities();
+    applyClimate(b, year);
     if (year !== ownerYear || !owners) {
       owners = b.ownersAt(year, records, owners ?? undefined);
       ownerYear = year;
@@ -256,10 +315,30 @@ export function initTiles(host: TilesHost) {
     updateYieldPlates();
     if (selected >= 0) select(selected);
   }
+  /** People per hex for a year from the two nearest population grids, or null while they load. */
+  function gridFor(year: number): Float64Array | null {
+    const years = board?.meta.popYears;
+    if (!board || !years?.length) return null;
+    const [y0, y1, t] = bracket(years, year);
+    const missing = [y0, y1].filter((y) => !popCache.has(y));
+    if (!missing.length) return blendPopulation(popCache.get(y0)!, popCache.get(y1)!, t);
+    for (const y of missing) {
+      if (popLoading.has(y)) continue;
+      popLoading.add(y);
+      fetch(`${host.base}data/hex/pop/${y}.bin`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+        .then((buf) => { popCache.set(y, decodePopulation(buf, board!.size)); popLoading.delete(y); economyYear = NaN; schedule(); })
+        .catch((error) => { console.error(`population grid ${y}`, error); });
+    }
+    return null;
+  }
   function ensureEconomy(year: number): void {
-    if (!board || (economy && economyYear === year)) return;
-    economy = economyAt(board, year, maddison, food);
+    if (!board) return;
+    if (economy && economyYear === year && economyGrid) return;
+    const grid = gridFor(year);
+    if (economy && economyYear === year && !grid) return;
+    economy = economyAt(board, year, maddison, food, grid);
     economyYear = year;
+    economyGrid = !!grid;
     worldPeople = economy.people.reduce((a, v) => a + v, 0) || 1;
     worldGdp = economy.gdp.reduce((a, v) => a + v, 0);
   }
@@ -491,7 +570,8 @@ export function initTiles(host: TilesHost) {
     const city = here?.[0];
     const ds = districts.get(h) ?? [];
     const terrainName = base === LAKE ? 'Lake' : [BASE[base], FEATURE[feature], RELIEF[relief]].filter(Boolean).join(' · ');
-    const kc = CLASSES[b.koppen[s]];
+    const shifted = climate && b.baseOverride[s] ? climate.classAt(lng, lat) : 0;
+    const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
     const people = economy?.people[s] ?? 0, gdp = economy?.gdp[s] ?? 0;
     const ownerLine = owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${owner.c}"></i>${esc(owner.n)}</button>` : 'No polity on record';
@@ -518,12 +598,12 @@ export function initTiles(host: TilesHost) {
     html += `<div class="tp-sec">THE LAND</div><dl>
       ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${gold}</span> gold</dd>` : ''}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
-      ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (modern)</dd>` : ''}
+      ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Gold: this tile's estimated GDP against the median tile this year (${economy ? fmtMoney(economy.median) : '—'}); each doubling is +1.</li><li>People: the modern country's population (Maddison) spread over its tiles by food and area, plus recorded city populations.</li></ul></details>` : ''}
-      <p class="tp-src">Cities: Reba, Reitsma &amp; Seto 2016 · GDP: Maddison Project 2023 · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
+      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Gold: this tile's estimated GDP against the median tile this year (${economy ? fmtMoney(economy.median) : '—'}); each doubling is +1.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · GDP: Maddison Project 2023 · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];

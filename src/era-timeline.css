@@ -21,3 +21,17 @@
 .era-struggles { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .era-struggles section { padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
 @media(max-width:760px) { .era-struggles { grid-template-columns: 1fr; } }
+.year-entry-center { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 116px; text-align: center; }
+.year-entry-center span { display: block; margin-bottom: 3px; color: var(--muted); font-size: 9px; }
+#year-entry, #year-label-edit { width: 100%; padding: 5px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg2); color: var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+#year-entry:invalid, #year-label-edit:invalid { border-color: #ef4444; }
+#year-label { appearance: none; padding: 0; border: 0; background: transparent; cursor: text; }
+#year-label-edit { width: 132px; color: var(--brass-lt); font-size: 22px; }
+@media(max-width:520px) {
+  .year-entry-center { width: 76px; top: 7px; }
+  .controls { gap: 4px; }
+  #play { width: 32px; height: 32px; }
+  .speed select { width: 62px; padding: 4px 2px; font-size: 10px; }
+  #year-label { font-size: 20px; }
+  #year-label-edit { width: 82px; font-size: 18px; }
+}

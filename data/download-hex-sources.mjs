@@ -59,6 +59,20 @@ for (const file of ['chandler/chandlerV2.csv', 'modelski/modelskiAncientV2.csv',
 }
 console.log('cities: Reba et al. 2016 CSVs present');
 
+// ---- Population grids (Stadestér, built on HYDE 3.x) -------------------------------------------------
+// 5 arc-minute (4320 x 2160) total-population rasters, one PNG per year; each pixel's RGBA bytes are one
+// 32-bit integer (people in the cell). Stadestér (MIT) normalises HYDE (CC BY 4.0) to McEvedy & Jones and
+// adds its city database. The HYDE originals sit behind a bot check, so this public copy is used.
+export const POP_YEARS = [-4000, -3000, -2000, -1000, 0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300,
+  1400, 1500, 1600, 1700, 1750, 1800, 1850, 1900, 1920, 1940, 1950, 1975, 2000, 2025];
+const POP = 'https://raw.githubusercontent.com/ConfoederatioVF/Stadester/main/output/stadester_population_rasters';
+let popFetched = 0;
+for (let i = 0; i < POP_YEARS.length; i += 4) {
+  const done = await Promise.all(POP_YEARS.slice(i, i + 4).map((y) => save(`data/raw/stadester-pop/stadester_population_${y}.png`, `${POP}/stadester_population_${y}.png`)));
+  popFetched += done.filter(Boolean).length;
+}
+console.log(`population: ${POP_YEARS.length} yearly grids (${popFetched} downloaded now)`);
+
 // ---- Wonders (Wikidata) ----------------------------------------------------------------------------
 const sparql = (query) => `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(query)}`;
 const HERITAGE = `

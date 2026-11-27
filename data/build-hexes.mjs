@@ -323,6 +323,53 @@ for (let pass = 0; pass < 3; pass++) for (const h of listed) {
   console.log(`countries matched ${countryCodes.length - 1}; unmatched atlas names: ${unmatched.join(', ')}`);
 }
 
+// ---- Population per hex through time (Stadestér grids built on HYDE) -------------------------------
+// Each grid cell (1/12 degree) adds its people to the listed land hex containing it, or to a listed
+// neighbour when the centre falls in the sea. Output per year: "POP1", year i32, count u32, then one u16
+// per listed hex (board order): code = round(log2(1 + people) * 2600), decode 2^(code / 2600) - 1.
+const POP_YEARS = [-4000, -3000, -2000, -1000, 0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300,
+  1400, 1500, 1600, 1700, 1750, 1800, 1850, 1900, 1920, 1940, 1950, 1975, 2000, 2025];
+const popYears = [];
+{
+  const slotOf = new Int32Array(CELLS).fill(-1);
+  listed.forEach((h, i) => { if (kind[h] === LAND) slotOf[h] = i; });
+  const target = (h) => { if (slotOf[h] >= 0) return slotOf[h]; let t = -1; neighbours(h, (j) => { if (t < 0 && slotOf[j] >= 0) t = slotOf[j]; }); return t; };
+  let cellSlot = null;
+  mkdirSync(`${OUT}/pop`, { recursive: true });
+  for (const year of POP_YEARS) {
+    const file = `data/raw/stadester-pop/stadester_population_${year}.png`;
+    let png;
+    try { png = decodePng(readFileSync(file)); } catch { console.log(`population: missing ${file}, skipped`); continue; }
+    if (png.bpp !== 4) throw new Error(`${file}: expected RGBA`);
+    const W = png.width, H = png.height, perDeg = W / 360;
+    if (!cellSlot) {
+      cellSlot = new Int32Array(W * H).fill(-1);
+      for (let y = 0; y < H; y++) {
+        const lat = 90 - (y + 0.5) / perDeg;
+        if (lat > LAT_N + 1 || lat < LAT_S - 1) continue;
+        const my = mercY(lat);
+        for (let x = 0; x < W; x++) { const h = hexAtXY((x + 0.5) / W, my); if (h >= 0) cellSlot[y * W + x] = target(h); }
+      }
+    }
+    const people = new Float64Array(listed.length);
+    let total = 0, kept = 0;
+    const d = png.data;
+    for (let c = 0, o = 0; c < W * H; c++, o += 4) {
+      const v = ((d[o] << 24) | (d[o + 1] << 16) | (d[o + 2] << 8) | d[o + 3]) >>> 0;
+      if (!v) continue;
+      total += v;
+      const s = cellSlot[c];
+      if (s >= 0) { people[s] += v; kept += v; }
+    }
+    const buf = Buffer.alloc(12 + listed.length * 2);
+    buf.write('POP1', 0, 'ascii'); buf.writeInt32LE(year, 4); buf.writeUInt32LE(listed.length, 8);
+    for (let i = 0; i < listed.length; i++) buf.writeUInt16LE(Math.min(65535, Math.round(Math.log2(1 + people[i]) * 2600)), 12 + i * 2);
+    writeFileSync(`${OUT}/pop/${year}.bin`, buf);
+    popYears.push(year);
+    if (year % 500 === 0 || year >= 1900) console.log(`population ${year}: world ${(total / 1e6).toFixed(0)}M, on hexes ${(100 * kept / total).toFixed(1)}%`);
+  }
+}
+
 // ---- Polity coverage ------------------------------------------------------------------------------
 {
   const props = read('public/data/polities-props.json');
@@ -402,12 +449,13 @@ for (const w of wonders) if (w.h >= 0 && !kind[w.h]) {
 const cities = cityList.filter((c) => c.hex >= 0).map((c) => ({ n: c.name, o: c.other, c: c.country, lng: c.lng, lat: c.lat, h: c.hex,
   p: c.series.flatMap(([y, v]) => [y, Math.round(v / 1000)]) }));
 const meta = {
-  version: 1, cols: COLS, rows: ROWS,
+  version: 1, cols: COLS, rows: ROWS, popYears,
   koppen: KOPPEN, countries: countryCodes, cities, wonders,
   sources: {
     cities: 'Reba, Reitsma & Seto (2016), Spatializing 6,000 years of global urbanization, Scientific Data 3:160034 (Chandler and Modelski)',
     elevation: 'AWS Terrain Tiles (Mapzen; SRTM, GMTED2010, ETOPO1 and others)',
     wonders: 'Wikidata (CC0): World Heritage properties and the Seven Wonders of the Ancient World',
+    population: 'Stadestér population rasters (MIT), built on HYDE 3.x (Klein Goldewijk et al., CC BY 4.0)',
   },
 };
 writeFileSync(`${OUT}/meta.json`, JSON.stringify(meta));

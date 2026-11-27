@@ -243,9 +243,11 @@
           <option value="1000">1000 years/s</option>
         </select>
       </label>
+      <label class="year-entry-center"><span>Go to year</span><input id="year-entry" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="Go to year, negative for BCE" placeholder="Year"></label>
       <div id="year-wrap">
         <div class="year-kicker">Year</div>
-        <div id="year-label" aria-live="off">150 CE</div>
+        <button id="year-label" type="button" title="Click to type a year" aria-label="Edit the current year">150 CE</button>
+        <input id="year-label-edit" type="text" autocomplete="off" spellcheck="false" aria-label="Edit the current year, negative for BCE" hidden>
       </div>
     </div>
     <div class="step" role="group" aria-label="Change the year by steps">

@@ -5,6 +5,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
 import { initEraTimeline } from './era-timeline';
+import { initYearEntry } from './year-entry';
 import { initConquest } from './game/map-conquest';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
@@ -266,6 +267,7 @@ document.addEventListener('keydown', (event) => {
 
 slider.value = String(year);
 yearLabel.textContent = fmtYear(year);
+const yearEntry = initYearEntry(() => year, (value) => { stopPlaying(); setYear(value); writeHash(); }, MIN_YEAR, MAX_YEAR);
 const eraTimeline = initEraTimeline(MIN_YEAR, MAX_YEAR, () => stopPlaying(), (open) => conquest?.setInfoOpen(open));
 eraTimeline.update(year);
 
@@ -820,6 +822,7 @@ function setYear(next: number): void {
     yearRaf = 0;
     slider.value = String(year);
     yearLabel.textContent = fmtYear(year);
+    yearEntry.sync(year);
 
     applyYearFilters();
     applyThemes();

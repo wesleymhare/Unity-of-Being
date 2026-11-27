@@ -1639,12 +1639,50 @@
         "n": "Roaring 20s",
         "p": "Roaring 20s",
         "e": "1918 to 1928",
-        "w": "",
-        "l": "",
-        "s": "",
-        "r": "",
-        "i": ""
+        "w": "The war ends and societies try to rebuild. In the United States and parts of Europe, mass production, consumer credit and new forms of entertainment help create an image of prosperity and personal freedom. Cars, household goods and advertising reach more people. The boom is uneven: many households remain poor, farmers struggle, and access to political rights and opportunity remains unequal. The period ends here in 1928, before the 1929 crash covered by the next era.",
+        "l": "Keeps the factory, the wage and the nation-state. Expands consumer life and public freedoms, while leaving unresolved the financial and social pressures beneath the boom.",
+        "s": "Prosperity, credit and who shares the gains",
+        "r": "Changing public freedoms and persistent exclusion",
+        "i": "Experimenting with identity and independence",
+        "sb": "Mass consumption grows alongside debt and uneven incomes. The promise of progress depends on who can afford to participate.",
+        "rb": "The United States ratifies the Nineteenth Amendment in 1920, prohibiting denial of the vote on account of sex. Other barriers to voting remain.",
+        "ib": "People negotiate new expectations of work, leisure and public life after the upheaval of war.",
+        "ev": [
+          [
+            "11 November 1918",
+            "Armistice on the Western Front",
+            0,
+            "Germany signs the armistice that ends fighting on the Western Front. Peace settlements and reconstruction follow.",
+            "https://www.iwm.org.uk/sites/default/files/files/2023-10/first_world_war_large_print_guide.pdf",
+            "Imperial War Museums, First World War galleries"
+          ],
+          [
+            "18 August 1920",
+            "The United States ratifies the Nineteenth Amendment",
+            0,
+            "The Constitution prohibits denying voting rights on account of sex. Ratification does not remove all the racial and administrative barriers that prevent many women from voting.",
+            "https://www.archives.gov/historical-docs/19th-amendment",
+            "US National Archives, Nineteenth Amendment"
+          ],
+          [
+            "1920s",
+            "Consumer borrowing becomes part of mass-market life",
+            0,
+            "Instalment credit helps households buy cars and durable goods. It widens access to purchases while making repayment a regular claim on future earnings.",
+            "https://www.federalreserve.gov/boarddocs/rptcongress/bankruptcy/bankruptcybillstudy200606.htm",
+            "Federal Reserve, history of consumer credit"
+          ],
+          [
+            "1928",
+            "The boom approaches its end",
+            0,
+            "Stock-market gains continue through much of the decade. The crash belongs to 1929, outside this era's chosen boundaries.",
+            "https://www.fdic.gov/history/1920-1929",
+            "FDIC, 1920–1929"
+          ]
+        ]
       },
+      "environmental": "Industrial expansion and growing material consumption",
       "progress": null,
       "intermediate": null
     },
@@ -2232,12 +2270,58 @@
         "n": "Era of optimism",
         "p": "Era of optimism",
         "e": "1995 to 2000",
-        "w": "",
-        "l": "",
-        "s": "",
-        "r": "",
-        "i": ""
+        "w": "The spread of the Web and the expansion of international trade encourage hopes that a more connected world will bring opportunity and lasting prosperity. New businesses and investors promise a digital economy with different rules. The optimism is neither universal nor uninterrupted: the Asian financial crisis damages livelihoods and spreads uncertainty in 1997–1998. European monetary integration advances with the euro in 1999. In 2000 the technology-stock boom begins to unwind, exposing the distance between the promise of the Internet and the prices placed on its companies.",
+        "l": "Keeps the postwar institutions and market economy. Connects trade, communication and investment more closely, while revealing that connection can also transmit financial shocks.",
+        "s": "Global integration and the distribution of opportunity",
+        "r": "Connection across borders and unequal access",
+        "i": "Possibility in a newly networked world",
+        "sb": "Trade institutions and financial markets integrate more closely. Growth and opportunity coexist with crisis and uneven exposure to risk.",
+        "rb": "The Web opens new ways to communicate, publish and find information. Access to those opportunities remains unequal.",
+        "ib": "The promise of new work and new ways of belonging encourages experimentation, alongside pressure to keep up with rapid change.",
+        "ev": [
+          [
+            "1 January 1995",
+            "The World Trade Organization begins work",
+            0,
+            "The WTO succeeds the GATT framework and establishes a new institutional basis for international trade rules.",
+            "https://www.wto.org/english/thewto_e/25y_e/25ytimeline_e.htm",
+            "WTO, twenty-five-year timeline"
+          ],
+          [
+            "1995–2000",
+            "The open Web spreads into everyday life",
+            0,
+            "Building on the Web software's release into the public domain in 1993, publishers, businesses and individuals develop a growing online world.",
+            "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/",
+            "CERN, a short history of the Web"
+          ],
+          [
+            "1997–1998",
+            "The Asian financial crisis",
+            0,
+            "The crisis begins in Thailand in July 1997 and spreads across East Asia, with wider international repercussions. It challenges the idea that market integration guarantees stability.",
+            "https://www.federalreservehistory.org/essays/asian-financial-crisis/",
+            "Federal Reserve History, Asian financial crisis"
+          ],
+          [
+            "1 January 1999",
+            "The euro is launched",
+            0,
+            "The euro begins as an accounting and electronic currency. Its banknotes and coins arrive later, in 2002.",
+            "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+            "European Central Bank, Our money"
+          ],
+          [
+            "2000",
+            "The technology bubble begins to burst",
+            0,
+            "The fall in technology shares exposes speculative valuations built during the Internet boom. The Web survives; expectations about profits and prices are reassessed.",
+            "https://fraser.stlouisfed.org/files/docs/historical/fct/fcic_report_final_20110127.pdf",
+            "Financial Crisis Inquiry Commission, final report"
+          ]
+        ]
       },
+      "environmental": "A larger connected economy still drawing on material resources",
       "progress": null,
       "intermediate": null
     },

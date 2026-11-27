@@ -5,6 +5,7 @@ import { parseAst } from 'rolldown/parseAst';
 
 const path = '../tpf GITHUB/lonesome-road.html';
 const html = readFileSync(path, 'utf8');
+const additions = JSON.parse(readFileSync('data/history-era-additions.json', 'utf8'));
 const wanted = new Set(['HS_STAGES', 'HS_ENV', 'HS_EVX', 'HS_IM', 'HS_PAST', 'HS_STR', 'HS_UR']);
 const data = {};
 function literal(node) {
@@ -53,12 +54,12 @@ const boundaries = [
 const eras = boundaries.map(([name, start, end, strength, owner], i) => {
   const index = data.HS_STAGES.findIndex((s) => s.n === name);
   if (index < 0 && !owner) throw Error(`Missing source stage ${name}`);
-  const stage = owner ? { n: name, p: name, e: `${start} to ${end}`, w: '', l: '', s: '', r: '', i: '' } : { ...data.HS_STAGES[index], ...data.HS_STR[name] };
+  const stage = owner ? additions[start].stage : { ...data.HS_STAGES[index], ...data.HS_STR[name] };
   if (data.HS_UR[index]) stage.ur = data.HS_UR[index];
   if (data.HS_EVX[index]) stage.ev = data.HS_EVX[index];
   return { id: owner ? `owner-${start}` : `history-${index}`, sourceIndex: index, origin: owner ? 'owner' : 'tab03', label: stage.p || stage.n, start,
     end: Math.min(end, (boundaries[i + 1]?.[1] ?? Infinity) - 1), strength,
-    stage, environmental: data.HS_ENV[index], progress: data.HS_PAST[index] ?? null, intermediate: data.HS_IM[index] ?? null };
+    stage, environmental: owner ? additions[start].environmental : data.HS_ENV[index], progress: data.HS_PAST[index] ?? null, intermediate: data.HS_IM[index] ?? null };
 });
 mkdirSync('src/data', { recursive: true });
 writeFileSync('src/data/history-eras.json', JSON.stringify({ source: path, sourceHash: createHash('sha256').update(html).digest('hex'), eras }, null, 2) + '\n');

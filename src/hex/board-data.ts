@@ -13,10 +13,13 @@ export const BASE = ['', 'Grassland', 'Plains', 'Desert', 'Tundra', 'Snow', 'Lak
 export const FEATURE = ['', 'Woods', 'Taiga', 'Rainforest', 'Marsh'] as const;
 export const RELIEF = ['', 'Hills', 'Mountains'] as const;
 export const LAKE = 6;
+/** Base land type of each Köppen class (the same table as data/build-hexes.mjs). */
+export const BASE_OF: Record<string, number> = { Af: 1, Am: 1, As: 2, Aw: 2, BSh: 2, BSk: 2, BWh: 3, BWk: 3, Cfa: 1, Cfb: 1, Cfc: 1, Csa: 2, Csb: 2, Csc: 2,
+  Cwa: 1, Cwb: 1, Cwc: 1, Dfa: 1, Dfb: 2, Dfc: 2, Dfd: 2, Dsa: 2, Dsb: 2, Dsc: 2, Dsd: 2, Dwa: 1, Dwb: 2, Dwc: 2, Dwd: 2, EF: 5, ET: 4 };
 
 export interface City { n: string; o?: string; c?: string; lng: number; lat: number; h: number; p: number[] }
 export interface Wonder { n: string; q: string; k: 'a' | 'c' | 'n'; lng: number; lat: number; h: number; s?: number; e?: number; l: number; a?: string }
-export interface Meta { cols: number; rows: number; koppen: string[]; countries: string[]; cities: City[]; wonders: Wonder[]; sources: Record<string, string> }
+export interface Meta { cols: number; rows: number; popYears?: number[]; koppen: string[]; countries: string[]; cities: City[]; wonders: Wonder[]; sources: Record<string, string> }
 export interface MaddisonCountry { n: string; p?: [number, number][]; g?: [number, number][] }
 export interface PolityRecord { k: number; n: string; q?: string; c: string; s: number; e: number; sz: number; g?: number; w?: string }
 
@@ -49,6 +52,7 @@ export class Board {
     for (let i = 0; i < n; i++, o += 4) { this.hexes[i] = view.getUint32(o, true); this.slot[this.hexes[i]] = i; }
     this.terrain = new Uint8Array(n); this.relief = new Uint8Array(n); this.koppen = new Uint8Array(n); this.country = new Uint8Array(n);
     this.eco = new Uint16Array(n); this.elevation = new Int16Array(n); this.coastal = new Uint8Array(n);
+    this.baseOverride = new Uint8Array(n);
     for (let i = 0; i < n; i++, o += 8) {
       this.terrain[i] = view.getUint8(o); this.relief[i] = view.getUint8(o + 1); this.koppen[i] = view.getUint8(o + 2);
       this.country[i] = view.getUint8(o + 3); this.eco[i] = view.getUint16(o + 4, true); this.elevation[i] = view.getInt16(o + 6, true);
@@ -77,8 +81,11 @@ export class Board {
   }
 
   get size(): number { return this.hexes.length; }
-  base(i: number): number { return this.terrain[i] & 7; }
-  feature(i: number): number { return (this.terrain[i] >> 3) & 7; }
+  /** Base land type the era's climate gives a hex when it differs from today's (0 = none). */
+  baseOverride = new Uint8Array(0);
+  base(i: number): number { return this.baseOverride[i] || (this.terrain[i] & 7); }
+  /** Vegetation; a hex the era's climate turns to desert or ice loses it. */
+  feature(i: number): number { const o = this.baseOverride[i]; return o === 3 || o === 5 ? 0 : (this.terrain[i] >> 3) & 7; }
   river(i: number): boolean { return (this.terrain[i] & 64) !== 0; }
   isLand(i: number): boolean { return this.base(i) !== LAKE; }
 
@@ -196,7 +203,8 @@ export function cityPopulation(city: City, year: number): { value: number; held:
  * Hexes outside any Maddison country use the world's median density and GDP per head. All of this is
  * a game estimate on present-day borders, which the tile card says.
  */
-export function economyAt(b: Board, year: number, maddison: Record<string, MaddisonCountry>, food: Uint8Array): Economy {
+export function economyAt(b: Board, year: number, maddison: Record<string, MaddisonCountry>, food: Uint8Array, grid?: Float64Array | null): Economy {
+  if (grid) return economyFromGrid(b, year, maddison, grid);
   const n = b.size, people = new Float64Array(n), gdp = new Float64Array(n), gold = new Uint8Array(n);
   const estimated = new Set<string>();
   const codes = b.meta.countries;
@@ -238,6 +246,67 @@ export function economyAt(b: Board, year: number, maddison: Record<string, Maddi
     people[i] += weight[i] * d;
     gdp[i] = people[i] * g;
     land.push(gdp[i]);
+  }
+  land.sort((a, x) => a - x);
+  const median = land[Math.floor(land.length / 2)] || 1;
+  for (let i = 0; i < n; i++) if (b.isLand(i) && gdp[i] > 0) gold[i] = Math.max(0, Math.min(8, Math.round(1 + Math.log2(gdp[i] / median))));
+  return { people, gdp, gold, median, estimated };
+}
+
+// ---- Population grids (Stadestér, built on HYDE) -------------------------------------------------------
+/** People per listed hex from a public/data/hex/pop/<year>.bin file (format in data/build-hexes.mjs). */
+export function decodePopulation(buffer: ArrayBuffer, size: number): Float64Array {
+  const view = new DataView(buffer);
+  if (String.fromCharCode(...new Uint8Array(buffer, 0, 4)) !== 'POP1') throw new Error('population file: bad header');
+  if (view.getUint32(8, true) !== size) throw new Error('population file was built for another board');
+  const out = new Float64Array(size);
+  for (let i = 0; i < size; i++) { const code = view.getUint16(12 + i * 2, true); out[i] = code ? 2 ** (code / 2600) - 1 : 0; }
+  return out;
+}
+/** The two grid years around a year (the same year twice outside the range) and the weight of the later. */
+export function bracket(years: number[], year: number): [number, number, number] {
+  if (year <= years[0]) return [years[0], years[0], 0];
+  for (let i = 1; i < years.length; i++) if (year <= years[i]) return [years[i - 1], years[i], (year - years[i - 1]) / (years[i] - years[i - 1])];
+  const last = years[years.length - 1];
+  return [last, last, 0];
+}
+/** Geometric blend of two population grids (growth between grid years is roughly exponential). */
+export function blendPopulation(a: Float64Array, c: Float64Array, t: number): Float64Array {
+  if (t <= 0 || a === c) return a;
+  const out = new Float64Array(a.length);
+  for (let i = 0; i < a.length; i++) out[i] = a[i] > 0 && c[i] > 0 ? a[i] * (c[i] / a[i]) ** t : a[i] + (c[i] - a[i]) * t;
+  return out;
+}
+
+/**
+ * Economy from the population grid: people are the grid's (never fewer than the recorded cities on the
+ * tile), GDP = people x the modern country's GDP per person (Maddison, present-day borders; world
+ * average where the country has no series). Gold as in economyAt.
+ */
+function economyFromGrid(b: Board, year: number, maddison: Record<string, MaddisonCountry>, grid: Float64Array): Economy {
+  const n = b.size, people = Float64Array.from(grid), gdp = new Float64Array(n), gold = new Uint8Array(n);
+  const estimated = new Set<string>(['population-grid']);
+  const urban = new Float64Array(n);
+  for (const city of b.meta.cities) {
+    const s = b.slot[city.h], pop = s >= 0 ? cityPopulation(city, year) : null;
+    if (pop) urban[s] += pop.value;
+  }
+  for (let i = 0; i < n; i++) if (urban[i] > people[i]) people[i] = urban[i];
+  const codes = b.meta.countries, perHead = new Float64Array(codes.length).fill(NaN);
+  let weighted = 0, weight = 0;
+  for (let c = 1; c < codes.length; c++) {
+    const g = countryGdpPerHead(maddison[codes[c]], year);
+    if (g.estimated) estimated.add('gdp');
+    perHead[c] = g.value;
+  }
+  for (let i = 0; i < n; i++) { const g = perHead[b.country[i]]; if (Number.isFinite(g)) { weighted += g * people[i]; weight += people[i]; } }
+  const world = weight > 0 ? weighted / weight : 1000;
+  const land: number[] = [];
+  for (let i = 0; i < n; i++) {
+    if (!b.isLand(i)) continue;
+    const g = perHead[b.country[i]];
+    gdp[i] = people[i] * (Number.isFinite(g) ? g : world);
+    if (gdp[i] > 0) land.push(gdp[i]);
   }
   land.sort((a, x) => a - x);
   const median = land[Math.floor(land.length / 2)] || 1;

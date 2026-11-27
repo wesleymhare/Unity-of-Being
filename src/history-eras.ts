@@ -16,6 +16,16 @@ export function parseEra(text: string): HistoryEra | undefined {
   const label = text.split('·')[0].trim();
   return HISTORY_ERAS.find((era) => era.label === label);
 }
+/** Signed years and optional BC/BCE/AD/CE suffixes; reject impossible/out-of-range input. */
+export function parseYearInput(text: string, min: number, max: number): number | null {
+  const match = text.trim().replace(/,/g, '').match(/^([+-]?\d+)\s*(BCE|BC|CE|AD)?$/i);
+  if (!match) return null;
+  let year = Number(match[1]);
+  const suffix = match[2]?.toUpperCase();
+  if (suffix === 'BC' || suffix === 'BCE') year = -Math.abs(year);
+  else if ((suffix === 'AD' || suffix === 'CE') && year < 0) return null;
+  return Number.isSafeInteger(year) && year !== 0 && year >= min && year <= max ? year : null;
+}
 /** Small carets sit directly on the original slider track, without adding rows. */
 export function markerPositions(min: number, max: number, width: number): { era: HistoryEra; x: number; lane: number }[] {
   const usableWidth = Math.max(24, width);

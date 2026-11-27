@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { HISTORY_ERAS, eraAt, eraLabel, markerPositions } from '../src/history-eras.ts';
+
+const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const data = read('src/data/history-eras.json');
+const source = readFileSync('../tpf GITHUB/lonesome-road.html', 'utf8');
+assert.equal(data.sourceHash, createHash('sha256').update(source).digest('hex'));
+assert.equal(new Set(HISTORY_ERAS.map((e) => e.id)).size, 19);
+for (const [i, era] of HISTORY_ERAS.entries()) {
+  assert(era.start <= era.end);
+  if (i) assert(HISTORY_ERAS[i - 1].end < era.start, 'no overlapping era ownership');
+  if (era.origin === 'tab03') {
+    assert(source.includes(JSON.stringify(era.stage.n)), 'title copied from owner source');
+    assert(era.stage.w.length > 40, 'source narrative retained');
+    assert(Array.isArray(era.stage.ev) && era.stage.ev.length, 'source event list retained');
+  }
+}
+assert.equal(eraLabel(-3400), 'Copper age');
+assert.equal(eraLabel(-3300), 'Bronze Age');
+assert.equal(eraLabel(-1200), 'Iron Age');
+assert.equal(eraLabel(150), 'Cosmopolitan empires');
+assert.equal(eraLabel(1572), 'Renaissance');
+assert.equal(eraLabel(1573), 'Early modern and Enlightenment');
+for (const year of [1918, 1928]) assert.equal(eraLabel(year), 'Roaring 20s');
+for (const year of [1995, 2000]) assert.equal(eraLabel(year), 'Era of optimism');
+assert.equal(eraLabel(2001), 'Digital globalization and now');
+assert.equal(eraAt(1946), undefined, 'unassigned source year not silently filled');
+for (const width of [280, 390, 768, 1440]) {
+  const positions = markerPositions(-3400, 2026, width);
+  assert.equal(positions.length, 16, 'all in-range era markers including partial Copper age');
+  for (const a of positions) {
+    assert(a.x >= 9 && a.x <= width - 9);
+    for (const b of positions) if (a !== b && a.lane === b.lane) assert(Math.abs(a.x - b.x) >= 24, 'click targets separated');
+  }
+}
+const legacy = read('data/research/legacy-tech-before-history-eras-2026-11-27.json');
+const stats = read('public/data/polity-stats.json');
+let migrated = 0;
+for (const [qid, entries] of Object.entries(legacy)) for (const old of entries) {
+  const entry = stats[qid].tech.find((e) => e.y === old.y);
+  assert.equal(entry.legacyTech, old.v, 'original tech research preserved');
+  assert.equal(entry.v.split('·')[0].trim(), eraLabel(old.y)); migrated++;
+}
+const years = [-3400, -1200, 150, 1573, 1918, 1928, 1946, 1995, 2000, 2026];
+const python = execFileSync('python', ['-c', "import sys,json;sys.path.insert(0,'data/research');from schema import calendar_era;print(json.dumps([calendar_era(y) for y in json.loads(sys.stdin.read())]))"], { input: JSON.stringify(years), encoding: 'utf8' });
+assert.deepEqual(JSON.parse(python), years.map(eraLabel), 'Python research and browser share the same era scheme');
+console.log(`19 eras, source provenance, boundaries/gap, 4 marker widths, ${migrated} migrations and Python/browser parity passed.`);

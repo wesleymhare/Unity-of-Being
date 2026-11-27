@@ -47,6 +47,20 @@ class Workflow(unittest.TestCase):
         self.assertIsNotNone(identity_problem('Q79965', 1635))
         self.assertIsNone(identity_problem('Q79965', 1495))
 
+    def test_owner_era_and_legacy_compatibility(self):
+        self.snap.update(tech=['Iron'], main_arm='infantry')
+        out = check_snapshot(self.snap, [(1, 200)], [])
+        self.assertEqual(out['tech']['v'], 'Cosmopolitan empires · infantry')
+        self.assertEqual(out['tech']['legacyTech'], ['Iron'])
+        self.snap.update(year=1925, tech=['Roaring 20s'])
+        self.assertIn('Roaring 20s', check_snapshot(self.snap, [(1900, 1930)], [])['tech']['v'])
+
+    def test_future_era_refused(self):
+        self.snap.update(tech=['Digital globalization and now'])
+        problems = []
+        self.assertNotIn('tech', check_snapshot(self.snap, [(1, 200)], problems))
+        self.assertTrue(problems)
+
     def test_long_conversion_and_scope_preserved(self):
         self.snap.update(wealth_t_gold=10, wealth_basis='revenue', wealth_note='period conversion evidence ' * 10)
         self.snap['source_refs']['wealth'] = 'Historical revenue work, table 3'

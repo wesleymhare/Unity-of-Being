@@ -47,7 +47,7 @@ node data/audit-thematic.mjs <repo path>
 ```
 The script imports `src/thematic.ts`, reads `public/data/polities-props.json`, and prints, for
 -2000, -500, 150, 800, 1200, 1500, 1800, 1942, 1975 and 2020, the class counts and unclassified names.
-(On the owner's PC there is no Node install; GitHub Desktop's Electron runs as Node with
+(`data/check.ps1` finds the current version for the checks. On the owner's PC there is no Node install; GitHub Desktop's Electron runs as Node with
 `ELECTRON_RUN_AS_NODE=1 "%LOCALAPPDATA%\GitHubDesktop\app-3.6.10\GitHubDesktop.exe" script.mjs`. The
 same trick runs `vite build` and `vite` for a local preview.)
 

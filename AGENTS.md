@@ -6,6 +6,10 @@ Read the shared [workspace guide](../WORKSPACE_GUIDE.md) for task routing and ha
 
 For timeline era markers, era cards or technology-era categories, read [docs/HISTORY-ERAS.md](docs/HISTORY-ERAS.md). Regenerate the shared data from its original source; do not invent another era list or discard old research tags.
 
+## Research handoff
+
+For research packets, replies or the tile research queue, read [docs/HANDOFF.md](docs/HANDOFF.md). Receive replies only with `data/research/receive.py`. Run every check with `data\check.ps1`.
+
 ## Tiles hex board
 
 Before changing `src/hex/`, `data/build-hexes.mjs` or tile research, read [docs/TILES.md](docs/TILES.md).

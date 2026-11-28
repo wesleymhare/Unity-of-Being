@@ -50,8 +50,20 @@ per-field sources/methods, territorial scope and wealth basis. Existing curated 
 AI results retain `by: ai`, source and confidence. No game-map rebake is needed for stats-only merges:
 conquest reads the same researched figures as the polity sheet at runtime.
 
+## Tile research packets (28 Nov 2026)
+`python data/research/tiles_research.py packets` writes any missing packet: `tile-batches/` (rates, powers,
+tags) and, for named great powers, `era-batches/era-NNN`. Existing packets are never rewritten, so changing a
+prompt affects only packets that do not exist yet; to reissue an unpasted one, delete its `.md` and `.json`.
+
+`python data/research/receive.py` (or `Receive replies.cmd`) is the receiving step for every queue,
+including `batch-NNN`, for which it runs the contract check in "Receiving a reply" and merges only a reply
+that passes whole. Tile replies are kept item by item in `data/research/tile-research.json` (`by: "ai"`);
+held items are printed and logged in `ingest-log.md`. `received.json` records which packets are done; a
+corrected reply can be passed by file name (for example `replies/tags-002-b.json`). Nothing in the app reads
+`tile-research.json` yet. Worked check: `data/research/test_tiles_research.py` (made-up replies).
+
 ## Checks and worked example
-`python data/research/test_workflow.py` runs ten regressions: explained nulls, missing/duplicate/
+`data\check.ps1` runs all research tests; `python data/research/test_workflow.py` runs ten regressions: explained nulls, missing/duplicate/
 substituted years, mixed forces, reviewed historical date guard, long notes/metadata, invalid identities,
 zero-year sampling and preserving queue numbers. These do NOT verify historical claims or arithmetic
 in arbitrary prose.

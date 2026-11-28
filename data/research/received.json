@@ -1,0 +1,14 @@
+{
+ "batch-001": {
+  "date": "2026-11-26",
+  "file": "batch-001-reviewed.json"
+ },
+ "batch-002": {
+  "date": "2026-11-26",
+  "file": "batch-002-reviewed.json"
+ },
+ "batch-003": {
+  "date": "2026-11-26",
+  "file": "batch-003-reviewed.json"
+ }
+}

@@ -153,7 +153,8 @@ with a legend card; art is hidden.
   great powers; every other polity-era gets a generic tier: great power (placeholder until researched),
   major, minor, undeveloped. Tiers set per-person rates (wealth, troops, production, luxuries), never
   population. Unresearched remainder: (polity total − accounted tiles) ÷ unresearched tiles. Details and
-  the pilot packet: `PROGRESS.md` (Tiles bullet), `data/research/era-batches/era-001.md`.
+  the packets and queue: [HANDOFF.md](HANDOFF.md) and [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md), "Tile research
+  packets" (the era-001 pilot is superseded).
 - **Stats:** population, troops by type, tech era, wealth in gold, production, luxuries, food, influence
   (flags), core (tiles only). Polity panel: a strip of symbol + amount under the Wikipedia subtitle.
 - **City icons by era × influence bracket**, overlaid on the tile's biome art (today: skyline size by

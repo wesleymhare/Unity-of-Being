@@ -1,3 +1,6 @@
+**Superseded 27 Nov 2026:** Conquest now runs on the Tiles hex board in both views with the owner's
+instant-attack rules; see [TILES.md](TILES.md), "Conquest". The square-grid material below is history.
+
 # Conquest on the polity map
 
 ## Current (26 November 2026, owner correction)

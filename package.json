@@ -24,6 +24,7 @@
     "data:hex:download": "node data/download-hex-sources.mjs",
     "data:hex": "node --max-old-space-size=6000 data/build-hexes.mjs",
     "test:tiles": "node data/test-tiles.mjs",
+    "test:conquest-hex": "node data/test-conquest.mjs",
     "data:history": "node data/import-history-eras.mjs",
     "test:history": "node data/test-history-eras.mjs"
   },

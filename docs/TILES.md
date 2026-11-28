@@ -58,6 +58,35 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
   from Wikipedia), the top 120 cultural World Heritage properties by Wikipedia language count that have
   an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
 
+## Modes on the board (27 Nov 2026)
+Regular view, Tiles view, Conquest and Edit share one tile record (`src/hex/world.ts`): history (the
+polity shapes of the slider year) with a mode's override on top. The board, cities and population grids
+load once (`src/hex/store.ts`) for every mode.
+
+### Conquest (owner design, 27 Nov 2026; replaces the square grid)
+Rules in `src/hex/conquest.ts` (headless checks: `npm run test:conquest-hex`), panel and drawing in
+`src/hex/conquest-ui.ts` (same interface as the old module; `src/main.ts` only imports it).
+- Any slider year; nations are the polities alive then (grouped by Wikidata id). Works in the regular view
+  (land that changes hands is painted as hex patches over the historical map) and the Tiles view (borders,
+  tint and city banners redrawn from the campaign).
+- Declare war first. An attack commits a share of your troops (slider) against the defender's TOTAL
+  troops; troops × the tech multiplier of each side's era: Copper 1, Bronze 1.35, Iron 1.8, High axial 2.5,
+  Cosmopolitan 3.3, Iron Century 4.5, High Middle Ages 6, Renaissance 8, Early modern 11, Revolutionary 15,
+  Long 19th Century 20, Roaring 20s 27, Depression/WWII 36, Postwar 50, Optimism 66, Digital 90.
+- Across a shared border, or by sea onto a selected coastal tile when both sides have a coast.
+- R = committed strength / their strength. R ≤ 1: repulsed, you lose all committed troops, they lose the
+  strength you brought. R > 1: share = min(1, (R − 1) / 2) of their tiles (at least one, whole tiles only)
+  at 51% + 49% × share core, nearest the front first; R ≥ 3 annexes everything at 100% core. You lose
+  committed / R; they lose the same share of their army as of their land (at least 10%).
+- Core rises 1 point a second; a tile counts for people (troop ceiling) and wealth by its core. Troops
+  regrow towards a ceiling of 1.5 × the start ratio of troops to people; wealth accrues as a treasury (one
+  year a minute) and can hire troops.
+- Starting troops and tech from the polity sheet's curated research where present, else 1% of the people
+  and the era of the year. Computer nations attack enemies they can beat, sometimes declare war on much
+  weaker neighbours (on the player only after 90 seconds) and make peace when losing.
+- The old square-grid simulation (`src/game/sim.ts`, `scenario.ts`, `map-conquest.ts`, `public/data/game/`)
+  is no longer used by the map; `starting-stats.ts` still supplies the sheet figures.
+
 ## Lenses
 Owners (light tint + borders), Terrain, Population (people/km², log), Per person (wealth per person,
 grams of gold, log), Food, Production, Wealth (the tile's wealth, log). A data lens is a full-hex choropleth

@@ -1,0 +1,71 @@
+/**
+ * Loads the hex board once for everything that uses it (the Tiles view, Conquest, edit tools):
+ * board, owners, meta, Maddison, ecoregion names, base yields, and the population grids by year.
+ */
+import { Board, blendPopulation, bracket, decodePopulation, landYields, type MaddisonCountry, type Meta } from './board-data.ts';
+
+export interface HexData {
+  board: Board;
+  maddison: Record<string, MaddisonCountry>;
+  eco: { eco: [string, number, number][]; biomes: string[] } | null;
+  /** Base yields per listed hex (the Tiles view rewrites them when an era's climate changes the land). */
+  food: Uint8Array;
+  production: Uint8Array;
+}
+
+let loading: Promise<HexData> | null = null;
+let base = '';
+export function loadHex(siteBase: string, maddison: () => Promise<Record<string, MaddisonCountry>>): Promise<HexData> {
+  base = siteBase;
+  loading ??= (async () => {
+    const get = async (file: string): Promise<Response> => {
+      const r = await fetch(`${siteBase}data/${file}`);
+      if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
+      return r;
+    };
+    const [b, o, m, mad, eco] = await Promise.all([
+      get('hex/board.bin').then((r) => r.arrayBuffer()), get('hex/owners.bin').then((r) => r.arrayBuffer()),
+      get('hex/meta.json').then((r) => r.json() as Promise<Meta>), maddison(),
+      get('ecoregions.json').then((r) => r.json()).catch(() => null),
+    ]);
+    const board = new Board(b, o, m);
+    const food = new Uint8Array(board.size), production = new Uint8Array(board.size);
+    for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
+    return { board, maddison: mad, eco, food, production };
+  })();
+  loading.catch(() => { loading = null; });
+  return loading;
+}
+
+// ---- Population grids ---------------------------------------------------------------------------------
+const cache = new Map<number, Float64Array>();
+const pending = new Map<number, Promise<void>>();
+function fetchYear(board: Board, year: number): Promise<void> {
+  if (cache.has(year)) return Promise.resolve();
+  let job = pending.get(year);
+  if (!job) {
+    job = fetch(`${base}data/hex/pop/${year}.bin`)
+      .then((r) => { if (!r.ok) throw new Error(`population ${year}: HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then((buf) => { cache.set(year, decodePopulation(buf, board.size)); })
+      .finally(() => pending.delete(year));
+    pending.set(year, job);
+  }
+  return job;
+}
+/** People per hex for a year if both bracketing grids are loaded, else null (and starts loading them). */
+export function populationNow(board: Board, year: number, ready?: () => void): Float64Array | null {
+  const years = board.meta.popYears;
+  if (!years?.length) return null;
+  const [y0, y1, t] = bracket(years, year);
+  if (cache.has(y0) && cache.has(y1)) return blendPopulation(cache.get(y0)!, cache.get(y1)!, t);
+  Promise.all([fetchYear(board, y0), fetchYear(board, y1)]).then(() => ready?.()).catch((e) => console.error(e));
+  return null;
+}
+/** People per hex for a year, waiting for the grids. */
+export async function populationFor(board: Board, year: number): Promise<Float64Array | null> {
+  const years = board.meta.popYears;
+  if (!years?.length) return null;
+  const [y0, y1, t] = bracket(years, year);
+  await Promise.all([fetchYear(board, y0), fetchYear(board, y1)]);
+  return blendPopulation(cache.get(y0)!, cache.get(y1)!, t);
+}

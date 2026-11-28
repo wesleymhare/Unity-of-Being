@@ -6,7 +6,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
 import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
-import { initConquest } from './game/map-conquest';
+import { initConquest } from './hex/conquest-ui.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
@@ -3061,7 +3061,7 @@ map.on('load', async () => {
     updateLensButtons();
     syncLabelLayers();
     setLensVisibility();
-    conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps,
+    conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       prepare: () => { stopPlaying(); setLens('polities'); if (editActive) editUi?.toggle(); closePanel(); },
       lock: (on) => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn')) el.disabled = on;

@@ -12,6 +12,8 @@ import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
+import { loadHex, populationNow } from './store.ts';
+import { world } from './world.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -96,10 +98,9 @@ export function initTiles(host: TilesHost) {
   let maddison: Record<string, MaddisonCountry> = {};
   let ecoNames: { eco: [string, number, number][]; biomes: string[] } | null = null;
   let lens: Lens = LENSES[0];
-  let owners: Int32Array | null = null, ownerYear = NaN;
-  let food = new Uint8Array(0), production = new Uint8Array(0);
+  let owners: Int32Array | null = null, ownerKey = '';
+  let food: Uint8Array = new Uint8Array(0), production: Uint8Array = new Uint8Array(0);
   let economy: Economy | null = null, economyYear = NaN, economyGrid = false;
-  const popCache = new Map<number, Float64Array>(), popLoading = new Set<number>();
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
   let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
   let selected = -1;
@@ -130,6 +131,11 @@ export function initTiles(host: TilesHost) {
     host.openPolity(Number(t.dataset.k));
   });
 
+  /** Owner keys: history uses polity record k (-1 none); a mode override uses its own keys (0 none). */
+  const owned = (o: number): boolean => (world.override ? o > 0 : o >= 0);
+  const colourOf = (o: number, records: PolityRecord[]): string => world.override?.colour(o) ?? records[o]?.c ?? '#888';
+  world.onChange(() => { ownerKey = ''; schedule(); });
+
   // ---- Loading --------------------------------------------------------------------------------------
   async function load(): Promise<void> {
     const get = async (file: string): Promise<Response> => {
@@ -137,14 +143,11 @@ export function initTiles(host: TilesHost) {
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return r;
     };
-    const [b, o, m, mad, eco] = await Promise.all([
-      get('hex/board.bin').then((r) => r.arrayBuffer()), get('hex/owners.bin').then((r) => r.arrayBuffer()),
-      get('hex/meta.json').then((r) => r.json() as Promise<Meta>), host.maddison(),
-      get('ecoregions.json').then((r) => r.json()).catch(() => null),
-    ]);
-    board = new Board(b, o, m);
-    maddison = mad;
-    ecoNames = eco;
+    const data = await loadHex(host.base, host.maddison);
+    board = data.board;
+    maddison = data.maddison;
+    ecoNames = data.eco;
+    const eco = data.eco;
     // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
     try {
       const [kb, eb] = await Promise.all([get('koppen.bin').then((r) => r.arrayBuffer()), get('ecoregions.bin').then((r) => r.arrayBuffer())]);
@@ -153,8 +156,7 @@ export function initTiles(host: TilesHost) {
       modernClass = new Uint8Array(board.size);
       for (let s = 0; s < board.size; s++) if (board.isLand(s)) { const [lng, lat] = centerLngLat(board.hexes[s]); modernClass[s] = climate.classAt(lng, lat); }
     } catch (error) { console.error('Tiles: climate model unavailable', error); climate = null; }
-    food = new Uint8Array(board.size); production = new Uint8Array(board.size);
-    for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
+    food = data.food; production = data.production;
     valueState = new Float32Array(board.size).fill(-1);
     tintState = new Array(board.size).fill(null);
     addLayers(board);
@@ -304,9 +306,11 @@ export function initTiles(host: TilesHost) {
     if (!b || !active) return;
     const year = host.year(), records = host.polities();
     applyClimate(b, year);
-    if (year !== ownerYear || !owners) {
-      owners = b.ownersAt(year, records, owners ?? undefined);
-      ownerYear = year;
+    const ov = world.override;
+    const key = ov ? `mode:${ov.version}` : `year:${year}`;
+    if (key !== ownerKey || !owners) {
+      owners = ov ? ov.owner : b.ownersAt(year, records, owners && !ownerKey.startsWith("mode:") ? owners : undefined);
+      ownerKey = key;
       drawBorders(b, records);
     }
     ensureEconomy(year);
@@ -318,19 +322,8 @@ export function initTiles(host: TilesHost) {
   }
   /** People per hex for a year from the two nearest population grids, or null while they load. */
   function gridFor(year: number): Float64Array | null {
-    const years = board?.meta.popYears;
-    if (!board || !years?.length) return null;
-    const [y0, y1, t] = bracket(years, year);
-    const missing = [y0, y1].filter((y) => !popCache.has(y));
-    if (!missing.length) return blendPopulation(popCache.get(y0)!, popCache.get(y1)!, t);
-    for (const y of missing) {
-      if (popLoading.has(y)) continue;
-      popLoading.add(y);
-      fetch(`${host.base}data/hex/pop/${y}.bin`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
-        .then((buf) => { popCache.set(y, decodePopulation(buf, board!.size)); popLoading.delete(y); economyYear = NaN; schedule(); })
-        .catch((error) => { console.error(`population grid ${y}`, error); });
-    }
-    return null;
+    if (!board) return null;
+    return populationNow(board, year, () => { economyYear = NaN; schedule(); });
   }
   function ensureEconomy(year: number): void {
     if (!board) return;
@@ -360,7 +353,7 @@ export function initTiles(host: TilesHost) {
   function paintStates(b: Board, records: PolityRecord[]): void {
     const source = 'hex-board', tint = lens.key === 'owners';
     for (let s = 0; s < b.size; s++) {
-      const want = tint && owners && owners[s] >= 0 ? records[owners[s]]?.c ?? null : null;
+      const want = tint && owners && owned(owners[s]) ? colourOf(owners[s], records) : null;
       if (tintState[s] !== want) { map.setFeatureState({ source, id: s }, { o: want }); tintState[s] = want; }
     }
     if (lens.ramp) for (let s = 0; s < b.size; s++) {
@@ -392,7 +385,7 @@ export function initTiles(host: TilesHost) {
     const lines = new Map<number, number[][][]>();
     for (let s = 0; s < b.size; s++) {
       const o = owners![s];
-      if (o < 0) continue;
+      if (!owned(o)) continue;
       const h = b.hexes[s];
       let d = 0;
       neighbours(h, (j) => {
@@ -404,7 +397,7 @@ export function initTiles(host: TilesHost) {
       });
     }
     const features: Feature[] = [];
-    for (const [o, list] of lines) features.push({ type: 'Feature', properties: { c: records[o]?.c ?? '#888' }, geometry: { type: 'MultiLineString', coordinates: list } });
+    for (const [o, list] of lines) features.push({ type: 'Feature', properties: { c: colourOf(o, records) }, geometry: { type: 'MultiLineString', coordinates: list } });
     (map.getSource('hex-borders') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
   }
 
@@ -439,7 +432,7 @@ export function initTiles(host: TilesHost) {
     const taken = new Set(cities.keys());
     for (const [h, here] of cities) {
       const top = here[0], s = top.slot, owner = owners ? owners[s] : -1;
-      const colour = owner >= 0 ? records[owner]?.c ?? '#4b5a78' : '#4b5a78';
+      const colour = owned(owner) ? colourOf(owner, records) : '#4b5a78';
       const popText = fmtPeople(top.pop);
       const growth = top.growth === undefined ? undefined : `${top.growth < 0 ? '−' : '+'}${Math.abs(top.growth * 100).toFixed(1)}%`;
       const tag = tagFor(b, top, year);
@@ -565,7 +558,8 @@ export function initTiles(host: TilesHost) {
     ensureEconomy(year);
     const h = b.hexes[s], [lng, lat] = centerLngLat(h);
     const base = b.base(s), feature = b.feature(s), relief = b.relief[s];
-    const owner = owners && owners[s] >= 0 ? records[owners[s]] : null;
+    const ov = world.override, o = owners ? owners[s] : -1;
+    const owner = !ov && owners && owned(o) ? records[o] : null;
     const y = landYields(b, s), gold = economy?.gold[s] ?? 0;
     const here = cities.get(h);
     const city = here?.[0];
@@ -575,7 +569,8 @@ export function initTiles(host: TilesHost) {
     const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
     const people = economy?.people[s] ?? 0, gdp = economy?.gdp[s] ?? 0;
-    const ownerLine = owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${owner.c}"></i>${esc(owner.n)}</button>` : 'No polity on record';
+    const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span> · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
+      : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${owner.c}"></i>${esc(owner.n)}</button>` : 'No polity on record';
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);

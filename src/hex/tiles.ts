@@ -36,7 +36,7 @@ const LENSES: Lens[] = [
   { key: 'owners', label: 'Owners', title: 'Owners', sub: 'Who held each tile this year', glyph: '♜' },
   { key: 'terrain', label: 'Terrain', title: 'Terrain', sub: 'Climate, vegetation and relief', glyph: '▲' },
   { key: 'population', label: 'Population', title: 'Population', sub: 'People per km² (estimate)', ramp: INFERNO, lo: '≤ 0.1 /km²', hi: '≥ 1,000 /km²', glyph: '☻' },
-  { key: 'wealth', label: 'Wealth', title: 'Wealth', sub: 'GDP per person, present-day borders', ramp: BLUES, lo: '≤ $500', hi: '≥ $60,000', glyph: '$' },
+  { key: 'wealth', label: 'Wealth', title: 'Wealth', sub: 'Gold per person a year (estimate)', ramp: BLUES, lo: '≤ 10 g', hi: '≥ 1.2 kg', glyph: '◈' },
   { key: 'food', label: 'Food', title: 'Food', sub: 'Food yield of each tile', ramp: GREENS, lo: '0', hi: '6', glyph: '❦' },
   { key: 'production', label: 'Production', title: 'Production', sub: 'Production yield of each tile', ramp: AMBERS, lo: '0', hi: '4', glyph: '⚒' },
   { key: 'gold', label: 'Gold', title: 'Gold', sub: 'Tile GDP against the median tile', ramp: GOLDS, lo: '0', hi: '8', glyph: '◉' },
@@ -50,7 +50,13 @@ const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [
 const hash = (n: number): number => { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 const fmtYear = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
 const fmtPeople = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}K` : `${Math.round(v)}`);
-const fmtMoney = (v: number): string => (v >= 1e12 ? `$${(v / 1e12).toFixed(1)}T` : v >= 1e9 ? `$${(v / 1e9).toFixed(1)}B` : `$${Math.max(1, Math.round(v / 1e6))}M`);
+/** Output is shown as gold. Maddison's GDP is in constant 2011 prices, so one rate converts every era:
+ *  the 2011 LBMA average gold price, US$1,571.52 per troy ounce, × 32,150.75 oz per tonne. */
+const USD_PER_TONNE = 1571.52 * 32150.75;
+const fmtGold = (usd: number): string => {
+  const t = usd / USD_PER_TONNE;
+  return t >= 100 ? `${Math.round(t).toLocaleString()} t` : t >= 1 ? `${t.toFixed(1)} t` : `${Math.max(1, Math.round(t * 1000)).toLocaleString()} kg`;
+};
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Ground texture of a listed hex. */
@@ -445,7 +451,7 @@ export function initTiles(host: TilesHost) {
       const area = [h]; neighbours(h, (j) => { if (b.slot[j] >= 0 && b.isLand(b.slot[j])) area.push(j); });
       const sum = (arr: Uint8Array): number => area.reduce((a, j) => a + arr[b.slot[j]], 0);
       const gdp = economy ? area.reduce((a, j) => a + economy!.gdp[b.slot[j]], 0) : 0;
-      const stats: [string, string][] = [['gdp', fmtMoney(gdp)], ['food', `${sum(food)} food`], ['prod', `${sum(production)} prod.`], ['rank', `#${top.rank}`]];
+      const stats: [string, string][] = [['gdp', fmtGold(gdp)], ['food', `${sum(food)} food`], ['prod', `${sum(production)} prod.`], ['rank', `#${top.rank}`]];
       const key = `${top.city.n}|${popText}|${growth ?? ''}|${tag ?? ''}|${colour}`;
       if (!banners.has(`cb:${key}`)) {
         banners.set(`cb:${key}`, { name: top.city.n, pop: popText, colour, growth });
@@ -580,9 +586,8 @@ export function initTiles(host: TilesHost) {
       const tag = tagFor(b, city, year);
       html += `<div class="tp-top"><h2>${esc(city.city.n.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
-        <div class="tp-stats"><div><b>${fmtPeople(city.pop)}</b><span>PEOPLE${city.held ? ' (LAST RECORD)' : ''}</span></div><div><b>${fmtMoney(gdp)}</b><span>GDP (EST.)</span></div><div><b>#${city.rank}</b><span>OF ${cityCount} CITIES</span></div></div>
         <div class="tp-sec">CITIZENS · CITY DWELLERS</div>
-        <p class="tp-lead">${worldUrban / worldPeople > 0 ? `${Math.max(1, Math.round((Math.min(1, city.pop / Math.max(city.pop, people)) / (worldUrban / worldPeople)) * 10) / 10)}× the world's share of people living in listed cities` : ''}</p>
+        <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
         <div class="tp-sec">DISTRICTS</div>
@@ -591,19 +596,21 @@ export function initTiles(host: TilesHost) {
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
-        <div class="tp-stats"><div><b>${fmtPeople(people)}</b><span>PEOPLE (EST.)</span></div><div><b>${fmtMoney(gdp)}</b><span>GDP (EST.)</span></div><div><b>${b.elevation[s].toLocaleString()} m</b><span>ELEVATION</span></div></div>`;
+        ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}`;
     }
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
     html += `<div class="tp-sec">THE LAND</div><dl>
       ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${gold}</span> gold</dd>` : ''}
+      ${base !== LAKE && economy ? `<dt>Output</dt><dd>≈ ${fmtGold(gdp)} of gold a year (estimate)</dd>` : ''}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
+      ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Gold: this tile's estimated GDP against the median tile this year (${economy ? fmtMoney(economy.median) : '—'}); each doubling is +1.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
-      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · GDP: Maddison Project 2023 · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
+      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Gold: this tile's estimated output (${economy ? fmtGold(gdp) : '—'} a year) against the median tile this year (${economy ? fmtGold(economy.median) : '—'}); each doubling is +1. Output = people × the modern country's GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Output: Maddison Project 2023 GDP per person, as gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];

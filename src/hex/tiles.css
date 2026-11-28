@@ -25,11 +25,10 @@
 #tiles-panel .tp-sub { margin:4px 0 0; color:#a9b3c2; font-size:12px }
 #tiles-panel .tp-owner { display:inline-flex; align-items:center; gap:5px; padding:0; border:0; background:none; color:#f0d58a; font:inherit; text-decoration:underline; cursor:pointer }
 #tiles-panel .tp-owner i { width:9px; height:9px; border-radius:2px }
-#tiles-panel .tp-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0 4px; padding:10px 0; border-top:1px solid #2f3d58; border-bottom:1px solid #2f3d58 }
-#tiles-panel .tp-stats b { display:block; font:700 21px/1.1 Georgia,serif; color:#f3ecd9 }
-#tiles-panel .tp-stats span { font-size:9.5px; letter-spacing:1px; color:#9aa6b8 }
+#tiles-panel .tp-pop { margin:2px 0 8px }
+#tiles-panel .tp-pop b { display:block; font:700 26px/1.1 Georgia,serif; color:#f3ecd9 }
+#tiles-panel .tp-pop span { font-size:11.5px; color:#9aa6b8 }
 #tiles-panel .tp-sec { margin:14px 0 6px; font:700 11px/1 system-ui,sans-serif; letter-spacing:2px; color:#d9b86a }
-#tiles-panel .tp-lead { margin:0 0 6px; font-weight:600; color:#f0e8d6 }
 #tiles-panel .tp-cit { margin:6px 0 }
 #tiles-panel .tp-cit-head { display:flex; justify-content:space-between; font:700 13px Georgia,serif; color:#efe5cb }
 #tiles-panel .tp-people { display:flex; gap:2px; margin-top:3px }

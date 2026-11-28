@@ -6,6 +6,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
 import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
+import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
@@ -270,6 +271,7 @@ yearLabel.textContent = fmtYear(year);
 const yearEntry = initYearEntry(() => year, (value) => { stopPlaying(); setYear(value); writeHash(); }, MIN_YEAR, MAX_YEAR);
 const eraTimeline = initEraTimeline(MIN_YEAR, MAX_YEAR, () => stopPlaying(), (open) => conquest?.setInfoOpen(open));
 eraTimeline.update(year);
+const timelineBar = initTimelineBar(MIN_YEAR, MAX_YEAR, (value) => { stopPlaying(); setYear(value); writeHash(); });
 
 for (const tickYear of [-3000, -2000, -1000, 1, 1000, 2000]) {
   const tick = document.createElement('span');
@@ -799,6 +801,7 @@ function setYear(next: number): void {
   if (conquest?.active()) return;
   year = clamp(Math.round(next), MIN_YEAR, MAX_YEAR);
   eraTimeline.update(year);
+  timelineBar.update(year);
 
   if (selectedProps && (selectedProps.s > year || selectedProps.e < year)) {
     // A province keeps its identity across the shape-runs it is stored in; follow it.

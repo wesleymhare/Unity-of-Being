@@ -73,6 +73,10 @@ with a legend card; art is hidden.
   (flags), core (tiles only). Polity panel: a strip of symbol + amount under the Wikipedia subtitle.
 - **City icons by era × influence bracket**, overlaid on the tile's biome art (today: skyline size by
   population, style by era).
+- **Influence is a numeric resource per tile; the banner/panel badge names its bracket** (owner, 27 Nov).
+  Some names come from criteria rather than the number (a capital is "Capital" whatever its score); the
+  rest from the amount: very high = "Wonder city" (Rome), high = "Great city", middling names such as
+  "Trade hub" or "Town", low = "Backwater". Today's badge is a stand-in rule (wonder, top 5, port, river).
 - **Conquest on hexes** instead of the square grid.
 
 ## Known limits

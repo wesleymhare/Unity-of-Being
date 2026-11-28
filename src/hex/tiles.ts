@@ -14,6 +14,7 @@ import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulat
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationNow } from './store.ts';
 import { world } from './world.ts';
+import { polityId, type Branch } from '../edit';
 import './tiles.css';
 
 export interface TilesHost {
@@ -24,6 +25,8 @@ export interface TilesHost {
   maddison: () => Promise<Record<string, MaddisonCountry>>;
   openPolity: (k: number) => void;
   onToggle?: (on: boolean) => void;
+  /** Edit mode: whether it is on, the current alt-history branch, and a way to change its tile edits. */
+  edit?: { active(): boolean; branch(): Branch | null; change(fn: (branch: Branch) => void): Promise<void> };
 }
 
 // ---- Lenses ---------------------------------------------------------------------------------------
@@ -125,11 +128,93 @@ export function initTiles(host: TilesHost) {
   button.addEventListener('click', () => void toggle(!active));
   yieldsCheck.addEventListener('change', () => { updateYieldPlates(); });
   panel.addEventListener('click', (event) => {
-    const t = (event.target as HTMLElement).closest<HTMLElement>('[data-k],[data-close]');
+    const t = (event.target as HTMLElement).closest<HTMLElement>('[data-k],[data-close],[data-edit]');
     if (!t) return;
     if (t.dataset.close !== undefined) { select(-1); return; }
+    if (t.dataset.edit) { void editAction(t.dataset.edit); return; }
     host.openPolity(Number(t.dataset.k));
   });
+
+  // ---- Edit mode: painted tiles and capitals (docs/TILES.md, "Edit") ------------------------------
+  let editVersion = 0, paintOwner: string | null = null;
+  /** The largest record of each polity identity alive in a year. */
+  function recordsById(year: number, records: PolityRecord[]): Map<string, number> {
+    const out = new Map<string, number>();
+    for (const p of records) {
+      if (p.g || p.s > year || p.e < year) continue;
+      const id = polityId(p), best = out.get(id);
+      if (best === undefined || records[best].sz < p.sz) out.set(id, p.k);
+    }
+    return out;
+  }
+  /** Apply the branch's painted tiles to a year's history owners: a tile painted for a polity belongs
+   *  to it from the year it was painted on, in every year that polity exists. */
+  function applyPaint(b: Board, year: number, records: PolityRecord[], out: Int32Array): Int32Array {
+    const tiles = host.edit?.branch()?.tiles;
+    if (!tiles) return out;
+    const byId = recordsById(year, records);
+    for (const [hex, e] of Object.entries(tiles)) {
+      const s = b.slot[Number(hex)], k = byId.get(e.o);
+      if (s >= 0 && b.isLand(s) && year >= e.y && k !== undefined) out[s] = k;
+    }
+    return out;
+  }
+  const isCapital = (h: number, ownerK: number, records: PolityRecord[]): boolean => {
+    const capitals = host.edit?.branch()?.capitals, p = records[ownerK];
+    return !!capitals && !!p && capitals[polityId(p)] === h;
+  };
+  async function editAction(action: string): Promise<void> {
+    const b = board, s = selected, edit = host.edit;
+    if (!b || s < 0 || !edit) return;
+    const h = b.hexes[s], records = host.polities(), year = host.year();
+    const chosen = (panel.querySelector('[data-edit-owner]') as HTMLSelectElement | null)?.value ?? '';
+    if (action === 'give' && chosen) await edit.change((br) => { (br.tiles ??= {})[String(h)] = { o: chosen, y: year }; });
+    if (action === 'reset') await edit.change((br) => { if (br.tiles) delete br.tiles[String(h)]; });
+    if (action === 'paint') { paintOwner = paintOwner ? null : chosen || null; select(s); return; }
+    if (action === 'capital' && owners && owners[s] >= 0) {
+      const id = polityId(records[owners[s]]);
+      await edit.change((br) => { (br.capitals ??= {})[id] = h; });
+    }
+  }
+  /** The edit section of the tile panel (edit mode on, no campaign running). */
+  function editHtml(b: Board, s: number, year: number, records: PolityRecord[], city: boolean): string {
+    if (!host.edit?.active() || world.override) return '';
+    const h = b.hexes[s], painted = host.edit.branch()?.tiles?.[String(h)];
+    const byId = recordsById(year, records);
+    const current = owners && owners[s] >= 0 ? polityId(records[owners[s]]) : '';
+    const options = [...byId.entries()].map(([id, k]) => [id, records[k].n] as const).sort((a, c) => a[1].localeCompare(c[1]));
+    const pick = paintOwner ?? current;
+    return `<div class="tp-sec">ALT-HISTORY EDIT</div>
+      <label class="tp-edit">Give this tile to <select data-edit-owner>${options.map(([id, n]) => `<option value="${esc(id)}"${id === pick ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <div class="tp-edit-btns"><button type="button" data-edit="give">Give tile</button>
+      <button type="button" data-edit="paint">${paintOwner ? 'Stop painting' : 'Paint tiles'}</button>
+      ${painted ? '<button type="button" data-edit="reset">Reset tile</button>' : ''}
+      ${city && owners && owners[s] >= 0 ? `<button type="button" data-edit="capital">Make capital of ${esc(records[owners[s]].n)}</button>` : ''}</div>
+      <p class="tp-muted">${paintOwner ? `Painting: each tile you click goes to ${esc(records[byId.get(paintOwner) ?? -1]?.n ?? paintOwner)}. ` : ''}A painted tile belongs to that polity from ${fmtYear(year)} on, in every year it exists.${painted ? ` This tile was painted in ${fmtYear(painted.y)}.` : ''}</p>`;
+  }
+  /** Painted tiles on the regular map, as hex patches in their new owner's colour. */
+  async function updateEditPatches(): Promise<void> {
+    const tiles = host.edit?.branch()?.tiles;
+    if (!tiles && !map.getSource('ed-patch')) return;
+    const data = await loadHex(host.base, host.maddison);
+    const b = data.board, year = host.year(), records = host.polities();
+    if (!map.getSource('ed-patch')) {
+      map.addSource('ed-patch', { type: 'geojson', data: empty() });
+      const before = map.getLayer('hex-sea') ? 'hex-sea' : undefined;
+      map.addLayer({ id: 'ed-patch-fill', type: 'fill', source: 'ed-patch', paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.9, 'fill-antialias': false } }, before);
+      map.addLayer({ id: 'ed-patch-line', type: 'line', source: 'ed-patch', paint: { 'line-color': 'rgba(20,20,20,.4)', 'line-width': 0.6 } }, before);
+    }
+    const features: Feature[] = [];
+    if (tiles && !world.override) {
+      const byId = recordsById(year, records);
+      for (const [hex, e] of Object.entries(tiles)) {
+        const k = byId.get(e.o);
+        if (year < e.y || k === undefined || b.slot[Number(hex)] < 0) continue;
+        features.push({ type: 'Feature', properties: { c: records[k].c }, geometry: { type: 'Polygon', coordinates: [ring(Number(hex))] } });
+      }
+    }
+    (map.getSource('ed-patch') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
+  }
 
   /** Owner keys: history uses polity record k (-1 none); a mode override uses its own keys (0 none). */
   const owned = (o: number): boolean => (world.override ? o > 0 : o >= 0);
@@ -307,9 +392,9 @@ export function initTiles(host: TilesHost) {
     const year = host.year(), records = host.polities();
     applyClimate(b, year);
     const ov = world.override;
-    const key = ov ? `mode:${ov.version}` : `year:${year}`;
+    const key = ov ? `mode:${ov.version}` : `year:${year}:${editVersion}`;
     if (key !== ownerKey || !owners) {
-      owners = ov ? ov.owner : b.ownersAt(year, records, owners && !ownerKey.startsWith("mode:") ? owners : undefined);
+      owners = ov ? ov.owner : applyPaint(b, year, records, b.ownersAt(year, records, owners && !ownerKey.startsWith("mode:") ? owners : undefined));
       ownerKey = key;
       drawBorders(b, records);
     }
@@ -403,6 +488,7 @@ export function initTiles(host: TilesHost) {
 
   // ---- Cities, districts, wonders -------------------------------------------------------------------
   function tagFor(b: Board, c: CityState, year: number): string | undefined {
+    if (!world.override && owners && owners[c.slot] >= 0 && isCapital(c.city.h, owners[c.slot], host.polities())) return 'CAPITAL';
     const near = new Set([c.city.h]); neighbours(c.city.h, (j) => near.add(j));
     if (b.meta.wonders.some((w) => near.has(w.h) && w.k !== 'n' && wonderStands(w, year))) return 'WONDER CITY';
     if (c.rank <= 5) return 'GREAT CITY';
@@ -599,6 +685,7 @@ export function initTiles(host: TilesHost) {
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
       ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). Output = people × the modern country's GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price. A polity's wealth is the sum of its tiles'.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
@@ -657,12 +744,19 @@ export function initTiles(host: TilesHost) {
   return {
     active: (): boolean => active,
     toggle,
-    setYear: (): void => schedule(),
+    setYear: (): void => { schedule(); if (host.edit?.branch()?.tiles) void updateEditPatches(); },
+    /** The alt-history branch changed (edit mode): redraw painted tiles and capitals. */
+    setBranch: (): void => { editVersion++; ownerKey = ''; schedule(); void updateEditPatches(); if (selected >= 0) select(selected); },
     /** Handles a map click while the board is shown; returns true when it did. */
     click(event: MapMouseEvent): boolean {
       if (!active || !board) return false;
-      const h = hexAt(event.lngLat.lng, event.lngLat.lat);
-      select(h >= 0 ? board.slot[h] : -1);
+      const h = hexAt(event.lngLat.lng, event.lngLat.lat), s = h >= 0 ? board.slot[h] : -1;
+      if (paintOwner && s >= 0 && board.isLand(s) && host.edit?.active() && !world.override) {
+        const owner = paintOwner, year = host.year();
+        void host.edit.change((br) => { (br.tiles ??= {})[String(h)] = { o: owner, y: year }; });
+        return true;
+      }
+      select(s);
       return true;
     },
   };

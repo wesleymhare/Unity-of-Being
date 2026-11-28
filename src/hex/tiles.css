@@ -52,6 +52,10 @@
 #tiles-panel .tp-spark .now { stroke:#7fb7d6; stroke-dasharray:3 2 } #tiles-panel .tp-spark text { fill:#8f9ab0; font:9px system-ui,sans-serif }
 #tiles-panel .tp-src { margin:12px 0 0; font-size:10.5px; color:#7f8aa0 }
 #tiles-panel a { color:#f0d58a }
+#tiles-panel .tp-edit { display:flex; flex-direction:column; gap:4px; font-size:12px; color:#b5bdca }
+#tiles-panel .tp-edit select { padding:4px; background:#0f1a2e; color:#eae2cf; border:1px solid #3d4a66; border-radius:4px }
+#tiles-panel .tp-edit-btns { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 }
+#tiles-panel .tp-edit-btns button { padding:5px 8px; border:1px solid #c9a75a; border-radius:5px; background:#1f2c48; color:#f0e3c0; font:600 11px system-ui,sans-serif; cursor:pointer }
 @media (max-width:600px) {
   #tiles { left:8px; right:8px; top:auto; bottom:128px; width:auto }
   #tiles-legend { top:112px; right:8px; left:auto; width:min(230px,calc(100vw - 70px)); padding:7px 9px }

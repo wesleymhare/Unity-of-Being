@@ -35,12 +35,14 @@ export interface EditHost {
   fmtYear(year: number): string;
   setActive(on: boolean): void;
   isPolityLens(): boolean;
+  /** Called whenever the current branch is drawn (tile edits and capitals live on it). */
+  onBranch?(branch: Branch | null): void;
   highlight(k: number | null): void;
 }
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-export function initEditUi(host: EditHost): { toggle(): void; select(k: number | null): void } {
+export function initEditUi(host: EditHost): { toggle(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null; editTiles(change: (branch: Branch) => void): Promise<void> } {
   const panel = $('edit');
   const tag = $('alt-tag');
   const select = $<HTMLSelectElement>('edit-branch');
@@ -82,10 +84,11 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
   }
 
   function redraw(): void {
+    host.onBranch?.(current);
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length : 0;
+    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length : 0;
     tag.hidden = !current || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('edit-btn').classList.toggle('on-branch', !!current);
@@ -343,6 +346,17 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
   });
 
   const api = {
+    /** Whether the edit panel is open (edit mode on). */
+    isOpen: () => open,
+    branch: () => current,
+    /** Change the current branch's tile edits (creating a branch if there is none), then save and redraw. */
+    editTiles: async (change: (branch: Branch) => void): Promise<void> => {
+      const branch = await ensureBranch();
+      change(branch);
+      if (branch.tiles && !Object.keys(branch.tiles).length) delete branch.tiles;
+      if (branch.capitals && !Object.keys(branch.capitals).length) delete branch.capitals;
+      await persist();
+    },
     toggle: () => setOpen(!open),
     select: (k: number | null) => {
       selected = k === null ? null : host.real(k) ?? null;

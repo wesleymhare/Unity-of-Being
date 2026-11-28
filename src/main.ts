@@ -2930,7 +2930,8 @@ map.on('load', async () => {
       },
       apply: applyEdits,
       fmtYear,
-      setActive: (on) => { editActive = on; closePanel(); },
+      setActive: (on) => { editActive = on; closePanel(); tiles?.setBranch(); },
+      onBranch: () => tiles?.setBranch(),
       isPolityLens: () => activeLens === 'polities',
       highlight: (k) => setHighlight(k === null ? null : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
     });
@@ -3069,7 +3070,9 @@ map.on('load', async () => {
     });
     tiles = initTiles({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); },
-      onToggle: () => scheduleHash() });
+      onToggle: () => scheduleHash(),
+      edit: { active: () => editActive, branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
+    tiles.setBranch();
     if (params.get('tiles') === '1') void tiles.toggle(true);
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);

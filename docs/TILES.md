@@ -87,6 +87,15 @@ Rules in `src/hex/conquest.ts` (headless checks: `npm run test:conquest-hex`), p
 - The old square-grid simulation (`src/game/sim.ts`, `scenario.ts`, `map-conquest.ts`, `public/data/game/`)
   is no longer used by the map; `starting-stats.ts` still supplies the sheet figures.
 
+### Edit (alt-history) on tiles (27 Nov 2026)
+With edit mode on, the Tiles view's tile panel has an "Alt-history edit" section: give the tile to any
+polity alive that year, paint many tiles to one polity (click to paint), reset a painted tile, and make a
+city the capital of its owner (badge "CAPITAL"). Stored on the current branch (`src/edit.ts`): `tiles`
+(hex index → `{ o: polity id, y: year painted }`) and `capitals` (polity id → hex index), where the polity
+id is the Wikidata id, else the name, because a polity is stored as many year-by-year records. A painted
+tile belongs to that polity from the year painted on, in every year the polity exists. Branch files carry
+both fields (`cleanTileEdits` validates them on import). The regular map shows painted tiles as hex patches.
+
 ## Lenses
 Owners (light tint + borders), Terrain, Population (people/km², log), Per person (wealth per person,
 grams of gold, log), Food, Production, Wealth (the tile's wealth, log). A data lens is a full-hex choropleth

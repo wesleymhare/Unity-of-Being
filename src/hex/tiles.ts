@@ -586,7 +586,7 @@ export function initTiles(host: TilesHost) {
       const tag = tagFor(b, city, year);
       html += `<div class="tp-top"><h2>${esc(city.city.n.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
-        <div class="tp-sec">CITIZENS · CITY DWELLERS</div>
+        <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}

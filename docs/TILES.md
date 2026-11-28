@@ -45,8 +45,8 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
   prices, so one rate converts every era: the 2011 LBMA average, US$1,571.52 per troy ounce × 32,150.75 oz
   ≈ US$50.5 million per tonne (Roman Empire c. 150 CE comes out near 1,400 t, close to the ~1,500 t the
   polity sheet derives from sesterces). The Wealth lens is gold per person a year (grams).
-- **Tile panel (owner, 27 Nov):** no stats row; the city's population sits under "Citizens · city
-  dwellers", above the person icons; a plain tile shows its estimated people under the title.
+- **Tile panel (owner, 27 Nov):** no stats row; the city's population sits under "Citizens", above the person
+  icons; a plain tile shows its estimated people under the title.
 - **Cities:** Reba et al. points, interpolated geometrically; a city disappears 200 years after its last
   figure unless it is on Modelski's 2000 list. Banner tag rule: wonder city (a standing wonder on or next
   to it), great city (top 5), port city, river city. Growth: annual rate over the past 50 years.

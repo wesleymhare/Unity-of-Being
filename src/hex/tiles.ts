@@ -12,9 +12,12 @@ import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
-import { loadHex, populationNow } from './store.ts';
+import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
+import { overlords } from './puppets.ts';
+import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
 import { polityId, type Branch } from '../edit';
+import { BASE_HAPPINESS, averageHappiness, happinessBar, tileHappiness } from './happiness.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -24,6 +27,9 @@ export interface TilesHost {
   polities: () => PolityRecord[];
   maddison: () => Promise<Record<string, MaddisonCountry>>;
   openPolity: (k: number) => void;
+  /** Records the map should stop drawing: `hidden` borders (redrawn merged), `gone` names too. */
+  merged: (hidden: number[], gone: number[]) => void;
+  polityLens: () => boolean;
   onToggle?: (on: boolean) => void;
   /** Edit mode: whether it is on, the current alt-history branch, and a way to change its tile edits. */
   edit?: { active(): boolean; branch(): Branch | null; change(fn: (branch: Branch) => void): Promise<void> };
@@ -38,7 +44,7 @@ const GREENS = ['#1a2410', '#2f4a17', '#4c7322', '#73a22f', '#a1cb4a', '#d2ec86'
 const AMBERS = ['#22140a', '#4a2a10', '#7a4415', '#b0611c', '#e08a3c', '#f5b979', '#fde3c4'];
 const GOLDS = ['#1c1608', '#3f3110', '#6b5316', '#9c7a1c', '#cba43a', '#ead070', '#fff3bf'];
 const LENSES: Lens[] = [
-  { key: 'owners', label: 'Owners', title: 'Owners', sub: 'Who held each tile this year', glyph: '♜' },
+  { key: 'owners', label: 'Polities', title: 'Polities', sub: 'Who held each tile this year', glyph: '♜' },
   { key: 'terrain', label: 'Terrain', title: 'Terrain', sub: 'Climate, vegetation and relief', glyph: '▲' },
   { key: 'population', label: 'Population', title: 'Population', sub: 'People per km² (estimate)', ramp: INFERNO, lo: '≤ 0.1 /km²', hi: '≥ 1,000 /km²', glyph: '☻' },
   { key: 'wealth', label: 'Per person', title: 'Wealth per person', sub: 'Wealth per person a year (grams of gold, estimate)', ramp: BLUES, lo: '≤ 10 g', hi: '≥ 1.2 kg', glyph: '◈' },
@@ -48,7 +54,7 @@ const LENSES: Lens[] = [
 ];
 
 const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-city-ground', 'hex-art', 'hex-sel-glow',
-  'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
+  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
 const ART_LAYERS = ['hex-art', 'hex-city-ground', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
 const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
@@ -81,21 +87,18 @@ export function initTiles(host: TilesHost) {
   const { map } = host;
   const button = document.getElementById('tiles-btn') as HTMLButtonElement;
 
-  // ---- DOM: controls (top left), legend card (top right), detail panel (right) ----
-  const box = document.createElement('section');
-  box.id = 'tiles'; box.hidden = true; box.setAttribute('aria-label', 'Tiles lenses');
-  box.innerHTML = `<div class="tl-head"><span class="tl-title">Tiles</span><button type="button" class="tl-close" aria-label="Close tiles">×</button></div>
-    <p class="tl-status" role="status" aria-live="polite">Loading the board…</p>
-    <div class="tl-modes" role="group" aria-label="Lens"></div>
-    <label class="tl-check"><input type="checkbox" class="tl-yields"> Yield numbers when zoomed in</label>`;
+  // ---- DOM: lenses (in the top bar's dropdown), legend card (top left), detail panel (right) ----
+  const mapButton = document.getElementById('map-btn') as HTMLButtonElement;
+  const modeBox = document.getElementById('tile-lenses') as HTMLElement;
+  const mapLenses = document.querySelector('.lens-switch') as HTMLElement;
   const legend = document.createElement('aside');
   legend.id = 'tiles-legend'; legend.hidden = true;
   const panel = document.createElement('aside');
   panel.id = 'tiles-panel'; panel.hidden = true; panel.setAttribute('aria-label', 'Tile details');
-  document.body.append(box, legend, panel);
-  const status = box.querySelector('.tl-status') as HTMLElement;
-  const yieldsCheck = box.querySelector('.tl-yields') as HTMLInputElement;
-  const modeBox = box.querySelector('.tl-modes') as HTMLElement;
+  legend.setAttribute('aria-live', 'polite');
+  document.body.append(legend, panel);
+  const yieldsCheck = document.createElement('input');
+  yieldsCheck.type = 'checkbox';
 
   let active = false, loading: Promise<void> | null = null, board: Board | null = null;
   let maddison: Record<string, MaddisonCountry> = {};
@@ -123,9 +126,13 @@ export function initTiles(host: TilesHost) {
     b.addEventListener('click', () => setLens(l.key));
     modeBox.append(b);
   }
-  box.querySelector('.tl-close')!.addEventListener('click', () => void toggle(false));
+  const yieldsLabel = document.createElement('label');
+  yieldsLabel.className = 'tl-check';
+  yieldsLabel.append(yieldsCheck, 'Yield numbers when zoomed in');
+  modeBox.append(yieldsLabel);
   button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => void toggle(!active));
+  button.addEventListener('click', () => void toggle(true));
+  mapButton.addEventListener('click', () => void toggle(false));
   yieldsCheck.addEventListener('change', () => { updateYieldPlates(); });
   panel.addEventListener('click', (event) => {
     const t = (event.target as HTMLElement).closest<HTMLElement>('[data-k],[data-close],[data-edit]');
@@ -159,6 +166,12 @@ export function initTiles(host: TilesHost) {
     }
     return out;
   }
+  /** Land tiles a polity identity holds under the given owners (polity record per tile). */
+  function tilesOfPolity(b: Board, records: PolityRecord[], own: Int32Array, id: string): number[] {
+    const out: number[] = [];
+    for (let s = 0; s < own.length; s++) if (own[s] >= 0 && b.isLand(s) && polityId(records[own[s]]) === id) out.push(s);
+    return out;
+  }
   const isCapital = (h: number, ownerK: number, records: PolityRecord[]): boolean => {
     const capitals = host.edit?.branch()?.capitals, p = records[ownerK];
     return !!capitals && !!p && capitals[polityId(p)] === h;
@@ -169,7 +182,13 @@ export function initTiles(host: TilesHost) {
     const h = b.hexes[s], records = host.polities(), year = host.year();
     const chosen = (panel.querySelector('[data-edit-owner]') as HTMLSelectElement | null)?.value ?? '';
     if (action === 'give' && chosen) await edit.change((br) => { (br.tiles ??= {})[String(h)] = { o: chosen, y: year }; });
-    if (action === 'reset') await edit.change((br) => { if (br.tiles) delete br.tiles[String(h)]; });
+    if (action === 'reset') await edit.change((br) => { if (br.tiles) delete br.tiles[String(h)]; if (br.happiness) delete br.happiness[String(h)]; });
+    if (action === 'mood' || action === 'mood-all') {
+      const v = Number((panel.querySelector('[data-edit-mood]') as HTMLInputElement | null)?.value ?? NaN);
+      if (!Number.isFinite(v)) return;
+      const mine = action === 'mood' || !owners || owners[s] < 0 ? [s] : tilesOfPolity(b, records, owners, polityId(records[owners[s]]));
+      await edit.change((br) => { for (const t of mine) (br.happiness ??= {})[String(b.hexes[t])] = { v, y: year }; });
+    }
     if (action === 'paint') { paintOwner = paintOwner ? null : chosen || null; select(s); return; }
     if (action === 'capital' && owners && owners[s] >= 0) {
       const id = polityId(records[owners[s]]);
@@ -184,41 +203,65 @@ export function initTiles(host: TilesHost) {
     const current = owners && owners[s] >= 0 ? polityId(records[owners[s]]) : '';
     const options = [...byId.entries()].map(([id, k]) => [id, records[k].n] as const).sort((a, c) => a[1].localeCompare(c[1]));
     const pick = paintOwner ?? current;
+    const mood = tileHappiness(host.edit.branch()?.happiness, h, year), set = !!host.edit.branch()?.happiness?.[String(h)];
+    const holder = owners && owners[s] >= 0 ? records[owners[s]].n : '';
     return `<div class="tp-sec">ALT-HISTORY EDIT</div>
       <label class="tp-edit">Give this tile to <select data-edit-owner>${options.map(([id, n]) => `<option value="${esc(id)}"${id === pick ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <div class="tp-edit-btns"><button type="button" data-edit="give">Give tile</button>
       <button type="button" data-edit="paint">${paintOwner ? 'Stop painting' : 'Paint tiles'}</button>
-      ${painted ? '<button type="button" data-edit="reset">Reset tile</button>' : ''}
+      ${painted || set ? '<button type="button" data-edit="reset">Reset tile</button>' : ''}
       ${city && owners && owners[s] >= 0 ? `<button type="button" data-edit="capital">Make capital of ${esc(records[owners[s]].n)}</button>` : ''}</div>
+      <label class="tp-edit">Happiness <output>${mood}%</output><input type="range" min="0" max="100" step="5" value="${mood}" data-edit-mood oninput="this.previousElementSibling.textContent = this.value + '%'"></label>
+      <div class="tp-edit-btns"><button type="button" data-edit="mood">Set this tile</button>
+      ${holder ? `<button type="button" data-edit="mood-all">Set all of ${esc(holder)}</button>` : ''}</div>
       <p class="tp-muted">${paintOwner ? `Painting: each tile you click goes to ${esc(records[byId.get(paintOwner) ?? -1]?.n ?? paintOwner)}. ` : ''}A painted tile belongs to that polity from ${fmtYear(year)} on, in every year it exists.${painted ? ` This tile was painted in ${fmtYear(painted.y)}.` : ''}</p>`;
   }
-  /** Painted tiles on the regular map, as hex patches in their new owner's colour. */
+  /** Painted tiles on the regular map, as territory in their new owner's colour (src/hex/occupation.ts). */
+  const shapeOf = shapeLoader(host.base), shapeCache = new Map();
+  let patchTicket = 0;
   async function updateEditPatches(): Promise<void> {
+    const ticket = ++patchTicket;
     const tiles = host.edit?.branch()?.tiles;
     if (!tiles && !map.getSource('ed-patch')) return;
     const data = await loadHex(host.base, host.maddison);
     const b = data.board, year = host.year(), records = host.polities();
-    if (!map.getSource('ed-patch')) {
-      map.addSource('ed-patch', { type: 'geojson', data: empty() });
-      const before = map.getLayer('hex-sea') ? 'hex-sea' : undefined;
-      map.addLayer({ id: 'ed-patch-fill', type: 'fill', source: 'ed-patch', paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.9, 'fill-antialias': false } }, before);
-      map.addLayer({ id: 'ed-patch-line', type: 'line', source: 'ed-patch', paint: { 'line-color': 'rgba(20,20,20,.4)', 'line-width': 0.6 } }, before);
-    }
-    const features: Feature[] = [];
+    addOccupationLayers(map, 'ed-patch', host.polityLens());
+    const changes = new Map<number, Change>();
+    let before: Int32Array = new Int32Array(0);
     if (tiles && !world.override) {
       const byId = recordsById(year, records);
+      before = b.ownersAt(year, records);
       for (const [hex, e] of Object.entries(tiles)) {
-        const k = byId.get(e.o);
-        if (year < e.y || k === undefined || b.slot[Number(hex)] < 0) continue;
-        features.push({ type: 'Feature', properties: { c: records[k].c }, geometry: { type: 'Polygon', coordinates: [ring(Number(hex))] } });
+        const k = byId.get(e.o), s = b.slot[Number(hex)];
+        if (year < e.y || k === undefined || s < 0 || before[s] === k) continue;
+        changes.set(s, { key: e.o, colour: records[k].c, core: 1 });
       }
     }
-    (map.getSource('ed-patch') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
+    const home = (id: string): number[] => records.filter((p) => !p.g && p.s <= year && year <= p.e && polityId(p) === id).map((p) => p.k);
+    const result = await occupationPatches(b, before, changes, records, shapeOf, home, shapeCache);
+    if (ticket !== patchTicket) return;
+    (map.getSource('ed-patch') as GeoJSONSource).setData({ type: 'FeatureCollection', features: result.patches });
+    host.merged(result.hidden, result.gone);
   }
 
   /** Owner keys: history uses polity record k (-1 none); a mode override uses its own keys (0 none). */
   const owned = (o: number): boolean => (world.override ? o > 0 : o >= 0);
-  const colourOf = (o: number, records: PolityRecord[]): string => world.override?.colour(o) ?? records[o]?.c ?? '#888';
+  const colourOf = (o: number, records: PolityRecord[]): string => world.override?.colour(o) ?? records[headRecord.get(o) ?? o]?.c ?? '#888';
+  /** History puppets of the shown year: member record -> its overlord's record. */
+  let headRecord = new Map<number, number>(), headYear = NaN;
+  function updatePuppets(year: number, records: PolityRecord[]): void {
+    if (year === headYear) return;
+    headYear = year;
+    const heads = overlords(year, records), byId = recordsById(year, records);
+    headRecord = new Map();
+    for (const p of records) {
+      if (p.g || p.s > year || p.e < year) continue;
+      const head = heads.get(polityId(p)), k = head === undefined ? undefined : byId.get(head);
+      if (k !== undefined) headRecord.set(p.k, k);
+    }
+  }
+  /** The owner a tile's owner answers to: its overlord, or itself. */
+  const familyOf = (o: number): number => (world.override ? world.override.overlord?.(o) || o : headRecord.get(o) ?? o);
   world.onChange(() => { ownerKey = ''; schedule(); });
 
   // ---- Loading --------------------------------------------------------------------------------------
@@ -293,7 +336,7 @@ export function initTiles(host: TilesHost) {
     map.addSource('hex-board', { type: 'geojson', data: { type: 'FeatureCollection', features: terrain }, maxzoom: 9, tolerance: 0 });
     add('hex-coast', { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coast } });
     add('hex-art', { type: 'FeatureCollection', features: art });
-    for (const id of ['hex-borders', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
+    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
 
     map.addLayer({ id: 'hex-sea', type: 'fill', source: 'hex-sea', paint: { 'fill-color': '#173d5a' } });
     map.addLayer({ id: 'hex-ocean', type: 'fill', source: 'hex-ocean', paint: { 'fill-color': ['get', 'c'], 'fill-antialias': false } });
@@ -310,6 +353,8 @@ export function initTiles(host: TilesHost) {
       layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 4.6, 1] } });
     map.addLayer({ id: 'hex-sel-glow', type: 'fill', source: 'hex-selarea', paint: { 'fill-color': '#b8ea6a', 'fill-opacity': 0.32 } });
+    map.addLayer({ id: 'hex-puppet-line', type: 'line', source: 'hex-puppets',
+      paint: { 'line-color': 'rgba(250,244,222,.85)', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.5, 6, 1.4, 9, 2.4], 'line-dasharray': [2, 1.6] } });
     map.addLayer({ id: 'hex-border-band', type: 'line', source: 'hex-borders', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'c'], 'line-opacity': 0.42, 'line-blur': 2, 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 3, 2, 9, 18],
         'line-offset': ['interpolate', ['exponential', 2], ['zoom'], 3, 1, 9, 9] } });
@@ -391,6 +436,7 @@ export function initTiles(host: TilesHost) {
     if (!b || !active) return;
     const year = host.year(), records = host.polities();
     applyClimate(b, year);
+    updatePuppets(year, records);
     const ov = world.override;
     const key = ov ? `mode:${ov.version}` : `year:${year}:${editVersion}`;
     if (key !== ownerKey || !owners) {
@@ -467,7 +513,7 @@ export function initTiles(host: TilesHost) {
   }
 
   function drawBorders(b: Board, records: PolityRecord[]): void {
-    const lines = new Map<number, number[][][]>();
+    const lines = new Map<number, number[][][]>(), inner: number[][][] = [];
     for (let s = 0; s < b.size; s++) {
       const o = owners![s];
       if (!owned(o)) continue;
@@ -476,6 +522,9 @@ export function initTiles(host: TilesHost) {
       neighbours(h, (j) => {
         const dir = dirOf(h, j, d++), t = b.slot[j];
         if (t < 0 || !b.isLand(t) || owners![t] === o) return;
+        // Inside one family (overlord and puppets) the edge is a thin dashed line, drawn once.
+        const u = owners![t];
+        if (owned(u) && familyOf(u) === familyOf(o)) { if (o < u) inner.push(edge(h, dir)); return; }
         let list = lines.get(o);
         if (!list) lines.set(o, (list = []));
         list.push(edge(h, dir));
@@ -484,6 +533,7 @@ export function initTiles(host: TilesHost) {
     const features: Feature[] = [];
     for (const [o, list] of lines) features.push({ type: 'Feature', properties: { c: colourOf(o, records) }, geometry: { type: 'MultiLineString', coordinates: list } });
     (map.getSource('hex-borders') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
+    (map.getSource('hex-puppets') as GeoJSONSource).setData({ type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: inner } });
   }
 
   // ---- Cities, districts, wonders -------------------------------------------------------------------
@@ -655,8 +705,16 @@ export function initTiles(host: TilesHost) {
     const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
     const people = economy?.people[s] ?? 0, gdp = economy?.gdp[s] ?? 0;
-    const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span> · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
-      : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${owner.c}"></i>${esc(owner.n)}</button>` : 'No polity on record';
+    const head = owned(o) && familyOf(o) !== o ? familyOf(o) : null;
+    const puppetOf = head === null ? '' : ov ? ` · puppet of ${esc(ov.name(head))}` : ` · puppet of <button type="button" class="tp-owner" data-k="${head}">${esc(records[head].n)}</button>`;
+    const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span>${puppetOf} · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
+      : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${colourOf(o, records)}"></i>${esc(owner.n)}</button>${puppetOf}` : 'No polity on record';
+    // Happiness: the tile's, then its polity's average. A campaign runs on history, so edits do not apply.
+    const moods = ov ? undefined : host.edit?.branch()?.happiness;
+    const moodOf = (t: number): number => tileHappiness(moods, b.hexes[t], year);
+    const holderName = !owned(o) ? '' : ov ? ov.name(o) : records[o].n;
+    const holderMood = !moods || !holderName ? moodOf(s) : averageHappiness(tilesOfPolity(b, records, owners!, polityId(records[o])), economy?.people ?? null, moodOf);
+    const mood = base === LAKE ? '' : happinessBar(moodOf(s)) + (holderName ? happinessBar(holderMood, `${esc(holderName)} overall`) : '');
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);
@@ -666,13 +724,15 @@ export function initTiles(host: TilesHost) {
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
+        ${mood}
         <div class="tp-sec">DISTRICTS</div>
         ${ds.length ? ds.map((d) => `<div class="tp-dist"><span class="tp-medal ${d.kind}"></span><div><b>${esc(d.title)}</b><span>${esc(d.detail)}</span></div></div>`).join('') : '<p class="tp-muted">No district rule met this year.</p>'}
         ${sparkline(city.city, year)}`;
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
-        ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}`;
+        ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
+        ${mood}`;
     }
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
@@ -718,24 +778,24 @@ export function initTiles(host: TilesHost) {
     if (on === active) return;
     active = on;
     button.setAttribute('aria-pressed', String(on));
-    box.hidden = !on;
+    mapButton.setAttribute('aria-pressed', String(!on));
+    modeBox.hidden = !on;
+    mapLenses.hidden = on;
     legend.hidden = !on;
     if (!on) panel.hidden = true;
     host.onToggle?.(on);
     if (on) {
-      status.hidden = false;
-      status.textContent = 'Loading the board…';
+      if (!board) legend.innerHTML = '<div class="tg-sub">Loading the board…</div>';
       try {
         loading ??= load();
         await loading;
       } catch (error) {
         console.error(error);
-        status.textContent = `Could not load the tiles (${(error as Error).message}).`;
+        legend.innerHTML = `<div class="tg-sub">Could not load the tiles (${esc((error as Error).message)}). Choose Map, then Tiles to retry.</div>`;
         loading = null;
         return;
       }
       if (!active) return;
-      status.hidden = true;
     }
     for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     if (on) { stateLens = null; apply(); }
@@ -744,6 +804,19 @@ export function initTiles(host: TilesHost) {
   return {
     active: (): boolean => active,
     toggle,
+    /** A polity's happiness for the shown year; the board is only loaded when some tile has been set. */
+    polityHappiness: async (id: string): Promise<number> => {
+      const moods = host.edit?.branch()?.happiness;
+      if (!moods) return BASE_HAPPINESS;
+      const data = await loadHex(host.base, host.maddison);
+      const b = data.board, year = host.year(), records = host.polities();
+      const own = applyPaint(b, year, records, b.ownersAt(year, records));
+      const grid = await populationFor(b, year).catch(() => null);
+      const { people } = economyAt(b, year, data.maddison, data.food, grid);
+      return averageHappiness(tilesOfPolity(b, records, own, id), people, (s) => tileHappiness(moods, b.hexes[s], year));
+    },
+    /** Play shows polities only. */
+    ownersLens: (): void => setLens('owners'),
     setYear: (): void => { schedule(); if (host.edit?.branch()?.tiles) void updateEditPatches(); },
     /** The alt-history branch changed (edit mode): redraw painted tiles and capitals. */
     setBranch: (): void => { editVersion++; ownerKey = ''; schedule(); void updateEditPatches(); if (selected >= 0) select(selected); },

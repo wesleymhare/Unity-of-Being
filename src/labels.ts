@@ -118,7 +118,7 @@ function ellipsize(text: string, font: number, realm: boolean, limit: number): s
  */
 export class LabelLayer<T extends LabelProps> {
   private readonly map: maplibregl.Map;
-  private readonly onClick: (feature: T) => void;
+  private readonly onClick: (feature: T, event: MouseEvent) => void;
   /** How far a name may overhang the free width and height of its shape (1 = stay inside). */
   private readonly slack: number;
   private all: T[] = [];
@@ -140,7 +140,7 @@ export class LabelLayer<T extends LabelProps> {
    */
   text: ((feature: T) => string | null) | null = null;
 
-  constructor(map: maplibregl.Map, onClick: (feature: T) => void, slack = 1) {
+  constructor(map: maplibregl.Map, onClick: (feature: T, event: MouseEvent) => void, slack = 1) {
     this.map = map;
     this.onClick = onClick;
     this.slack = slack;
@@ -330,7 +330,7 @@ export class LabelLayer<T extends LabelProps> {
     if (f.k === this.selectedKey) el.classList.add('selected');
     el.addEventListener('click', (event) => {
       event.stopPropagation();
-      this.onClick(f);
+      this.onClick(f, event);
     });
     const marker = new maplibregl.Marker({ element: el, anchor: 'center', offset: [0, f.oy ?? 0] })
       .setLngLat([f.lx, f.ly])

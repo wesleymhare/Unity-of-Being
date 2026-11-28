@@ -5,13 +5,16 @@
  * - Nations are the polities alive in the start year; tiles are the board's hexes.
  * - War must be declared before attacking. An attack commits some of your troops against the
  *   defender's TOTAL troops; each side's troops are multiplied by its tech era's flat multiplier.
- * - Attacks go over a shared border or, by sea, onto a coastal tile when both sides have a coast.
+ * - Attacks go over a shared border or, by sea, onto a coastal tile when both sides have a coast. A sea
+ *   attack is a fleet that takes time to cross; it is resolved when it lands.
  * - R = (committed × your multiplier) / (their troops × their multiplier). R ≤ 1 fails. Otherwise
  *   whole tiles change hands: share = min(1, (R − 1) / 2), at least one tile, at 51% + 49% × share
  *   core; R ≥ 3 annexes every tile at 100% core. Tiles nearest the front fall first.
+ * - Puppets (src/hex/puppets.ts) join their overlord's wars and peace, start none, and go free when the
+ *   overlord is annexed.
  * - Core rises 1% a second towards 100%; a tile pays out (people for troops, wealth) by its core.
  */
-import { neighbours } from './grid.ts';
+import { centerLngLat, neighbours } from './grid.ts';
 import type { Board } from './board-data.ts';
 
 /** Flat troop multiplier by history era (owner-approved table, ×1.35 per era). */
@@ -27,10 +30,12 @@ export const CORE_PER_SECOND = 0.01;
 /** Game seconds per year of income (wealth is per year). */
 export const SECONDS_PER_YEAR = 60;
 
-export interface NationSeed { key: string; name: string; colour: string; troops?: number; tech: string; records: number[] }
+export interface NationSeed { key: string; name: string; colour: string; troops?: number; tech: string; records: number[]; overlord?: string }
 export interface Nation {
   id: number; key: string; name: string; colour: string; tech: string; mult: number;
   troops: number; treasury: number; alive: boolean; ai: boolean;
+  /** The nation this one is a puppet of (0 = independent). */
+  overlord: number;
   /** Troops per effective person at the start: sets the troop ceiling as land changes. */
   ratio: number;
   war: Set<number>;
@@ -39,6 +44,11 @@ export interface Nation {
   next: number;
 }
 export interface AttackResult { ok: boolean; reason?: string; ratio?: number; taken: number[]; core?: number; lossA: number; lossD: number; annexed?: boolean }
+
+/** A force at sea: it lands (and the attack is resolved) at game time `end`. */
+export interface Fleet { id: number; att: number; def: number; troops: number; landing: number; path: number[]; start: number; end: number; /** What happened on arrival (a log line). */ report?: string }
+/** Game seconds per hex of water, and the shortest and longest voyage. */
+export const SAIL_SECONDS = 0.25, SAIL_MIN = 2, SAIL_MAX = 14;
 
 export class Campaign {
   readonly board: Board;
@@ -51,6 +61,8 @@ export class Campaign {
   time = 0;
   player = 0;
   log: string[] = [];
+  fleets: Fleet[] = [];
+  private fleetId = 0;
   private random: () => number;
   /** Per-nation totals, rebuilt in one pass whenever ownership or core changed (see refresh). */
   private byNation: number[][] = [];
@@ -81,10 +93,20 @@ export class Campaign {
       const id = i + 1, pop = this.effectivePeople(id);
       const troops = seedNation.troops !== undefined && seedNation.troops >= 0 ? seedNation.troops : pop * 0.01;
       this.nations.push({ id, key: seedNation.key, name: seedNation.name, colour: seedNation.colour, tech: seedNation.tech, mult: techMult(seedNation.tech),
-        troops, treasury: 0, alive: pop > 0 || this.tilesOf(id).length > 0, ai: true, ratio: pop > 0 ? Math.max(0.001, Math.min(0.05, troops / pop)) : 0.01,
+        troops, treasury: 0, overlord: 0, alive: pop > 0 || this.tilesOf(id).length > 0, ai: true, ratio: pop > 0 ? Math.max(0.001, Math.min(0.05, troops / pop)) : 0.01,
         war: new Set(), calm: 0, next: this.random() * 4 });
     });
+    const idOfKey = new Map(this.nations.map((n) => [n.key, n.id]));
+    seeds.forEach((seedNation, i) => {
+      const head = seedNation.overlord ? idOfKey.get(seedNation.overlord) ?? 0 : 0;
+      if (head && head !== i + 1 && this.nation(head).alive) this.nations[i].overlord = head;
+    });
   }
+
+  /** A nation's head: its overlord, or itself. */
+  headOf(id: number): number { return this.nations[id - 1]?.overlord || id; }
+  /** The living members of a nation's family: the head and its puppets. */
+  family(id: number): Nation[] { const head = this.headOf(id); return this.nations.filter((n) => n.alive && (n.id === head || n.overlord === head)); }
 
   nation(id: number): Nation { return this.nations[id - 1]; }
   private refresh(): void {
@@ -127,15 +149,18 @@ export class Campaign {
     return out;
   }
 
+  /** War is between families: an overlord and its puppets declare, fight and make peace together. */
   declare(att: number, def: number): void {
-    if (att === def || !def) return;
-    this.nation(att).war.add(def); this.nation(def).war.add(att);
-    this.nation(att).calm = this.nation(def).calm = this.time + 20;
-    this.log.push(`${this.nation(att).name} declared war on ${this.nation(def).name}`);
+    if (!def || !att || this.headOf(att) === this.headOf(def)) return;
+    for (const a of this.family(att)) for (const d of this.family(def)) {
+      a.war.add(d.id); d.war.add(a.id);
+      a.calm = d.calm = this.time + 20;
+    }
+    this.log.push(`${this.nation(this.headOf(att)).name} declared war on ${this.nation(this.headOf(def)).name}`);
   }
   peace(a: number, b: number): void {
-    this.nation(a).war.delete(b); this.nation(b).war.delete(a);
-    this.log.push(`${this.nation(a).name} and ${this.nation(b).name} made peace`);
+    for (const x of this.family(a)) for (const y of this.family(b)) { x.war.delete(y.id); y.war.delete(x.id); }
+    this.log.push(`${this.nation(this.headOf(a)).name} and ${this.nation(this.headOf(b)).name} made peace`);
   }
 
   /** Attack `def` with `committed` troops, over the border or (with `landing`, a coastal tile of def's) by sea. */
@@ -169,9 +194,78 @@ export class Campaign {
     const lossD = share >= 1 ? D.troops : Math.min(D.troops, D.troops * Math.max(0.1, taken.length / theirs.length));
     A.troops -= lossA; D.troops -= lossD;
     const annexed = taken.length >= theirs.length;
-    if (annexed) { D.alive = false; D.troops = 0; for (const n of this.nations) n.war.delete(def); A.war.delete(def); }
     this.log.push(annexed ? `${A.name} annexed ${D.name}` : `${A.name} took ${taken.length} tile${taken.length > 1 ? 's' : ''} from ${D.name}`);
+    if (annexed) {
+      D.alive = false; D.troops = 0; D.overlord = 0;
+      for (const n of this.nations) n.war.delete(def);
+      // An annexed overlord's puppets go free, out of every war they were in.
+      for (const p of this.nations) {
+        if (p.overlord !== def) continue;
+        p.overlord = 0;
+        for (const enemy of p.war) this.nation(enemy).war.delete(p.id);
+        p.war.clear();
+        if (p.alive) this.log.push(`${p.name} is independent`);
+      }
+    }
     return { ok: true, ratio, taken, core, lossA, lossD, annexed };
+  }
+
+  /** Send troops by sea to a coastal tile of `def`: they leave now and attack when they arrive. */
+  sail(att: number, def: number, committed: number, landing: number): { ok: boolean; reason?: string; fleet?: Fleet } {
+    const A = this.nation(att), D = this.nation(def);
+    if (!A?.alive || !D?.alive || att === def) return { ok: false, reason: 'No such enemy' };
+    if (!A.war.has(def)) return { ok: false, reason: 'Declare war first' };
+    committed = Math.max(0, Math.min(committed, A.troops));
+    if (committed < 1) return { ok: false, reason: 'No troops committed' };
+    if (this.owner[landing] !== def || !this.board.coastal[landing] || !this.hasCoast(att)) return { ok: false, reason: 'A sea landing needs a coast on both sides' };
+    if (this.fleets.some((f) => f.att === att && f.def === def)) return { ok: false, reason: 'A fleet is already on its way there' };
+    const path = this.route(att, landing);
+    const time = Math.max(SAIL_MIN, Math.min(SAIL_MAX, (path.length - 1) * SAIL_SECONDS));
+    const fleet: Fleet = { id: ++this.fleetId, att, def, troops: committed, landing, path, start: this.time, end: this.time + time };
+    A.troops -= committed;
+    this.fleets.push(fleet);
+    this.log.push(`${A.name} sailed for ${D.name}`);
+    return { ok: true, fleet };
+  }
+
+  /** Grid hexes from the attacker's nearest coast over water to the landing tile (straight if no water way). */
+  route(att: number, landing: number): number[] {
+    const board = this.board, end = board.hexes[landing];
+    const water = (j: number): boolean => { const u = board.slot[j]; return u < 0 || !board.isLand(u); };
+    const from = new Map<number, number>([[end, -1]]), queue = [end];
+    for (let q = 0; q < queue.length && queue.length < 60000; q++) {
+      const h = queue[q];
+      let home = -1;
+      neighbours(h, (j) => {
+        const u = board.slot[j];
+        if (h !== end && u >= 0 && this.owner[u] === att) home = j;
+        else if (!from.has(j) && water(j)) { from.set(j, h); queue.push(j); }
+      });
+      if (home >= 0) {
+        const path = [home];
+        for (let at = h; at >= 0; at = from.get(at)!) path.push(at);
+        return path;
+      }
+    }
+    const [x, y] = centerLngLat(end);
+    let best = end, far = Infinity;
+    for (const t of this.tilesOf(att)) {
+      if (!board.coastal[t]) continue;
+      const [u, v] = centerLngLat(board.hexes[t]), d = (u - x) ** 2 + (v - y) ** 2;
+      if (d < far) { far = d; best = board.hexes[t]; }
+    }
+    return [best, end];
+  }
+
+  private land(fleet: Fleet): void {
+    const A = this.nation(fleet.att), D = this.nation(fleet.def);
+    if (!A.alive) return;
+    A.troops += fleet.troops;
+    const at = this.log.length;
+    if (!D.alive || !A.war.has(fleet.def) || this.owner[fleet.landing] !== fleet.def) this.log.push(`${A.name}'s fleet turned back`);
+    else this.attack(fleet.att, fleet.def, fleet.troops, fleet.landing);
+    // The first line added is the landing itself; any after it (puppets freed) follow from it.
+    fleet.report = this.log[at];
   }
 
   /** `count` tiles of `def`, breadth-first from the frontier through def's land, then the rest by distance. */
@@ -200,6 +294,10 @@ export class Campaign {
   /** Advance the game by dt seconds. */
   tick(dt: number): void {
     this.time += dt;
+    for (const fleet of this.fleets.filter((f) => f.end <= this.time)) {
+      this.fleets.splice(this.fleets.indexOf(fleet), 1);
+      this.land(fleet);
+    }
     for (let t = 0; t < this.owner.length; t++) if (this.owner[t] && this.core[t] < 1) { this.core[t] = Math.min(1, this.core[t] + CORE_PER_SECOND * dt); this.dirty = true; }
     for (const n of this.nations) {
       if (!n.alive) continue;
@@ -219,16 +317,18 @@ export class Campaign {
       if ((commit * n.mult) / Math.max(1, e.troops * e.mult) >= 1.25) {
         const front = this.front(n.id, enemy);
         const landing = front.length ? undefined : this.tilesOf(enemy).find((t) => this.board.coastal[t]);
-        if (front.length || (landing !== undefined && this.hasCoast(n.id))) { this.attack(n.id, enemy, commit, landing); return; }
+        if (front.length) { this.attack(n.id, enemy, commit); return; }
+        if (landing !== undefined && this.hasCoast(n.id) && this.sail(n.id, enemy, commit, landing).ok) return;
       }
-      if (this.time > n.calm && this.strength(n.id) < 0.5 * this.strength(enemy) && enemy !== this.player) { this.peace(n.id, enemy); return; }
+      if (!n.overlord && this.time > n.calm && this.strength(n.id) < 0.5 * this.strength(enemy) && this.headOf(enemy) !== this.player) { this.peace(n.id, enemy); return; }
     }
-    if (n.war.size || this.time < 30 || this.random() > 0.08) return;
+    // Puppets fight their overlord's wars but never start one.
+    if (n.overlord || n.war.size || this.time < 30 || this.random() > 0.08) return;
     if (n.troops < 0.8 * this.ceiling(n.id)) return;
-    const targets = [...this.neighboursOf(n.id)].filter((id) => this.nation(id).alive && this.strength(id) < 0.6 * this.strength(n.id));
+    const targets = [...this.neighboursOf(n.id)].filter((id) => this.nation(id).alive && this.headOf(id) !== n.id && this.strength(this.headOf(id)) < 0.6 * this.strength(n.id));
     if (!targets.length) return;
     const target = targets[Math.floor(this.random() * targets.length)];
-    if (target === this.player && this.time < 90) return;
+    if (this.headOf(target) === this.player && this.time < 90) return;
     this.declare(n.id, target);
   }
 }

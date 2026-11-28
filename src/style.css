@@ -58,50 +58,6 @@ a { color: var(--brass); }
   white-space: nowrap;
 }
 
-.lens-switch {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  padding: 2px;
-  background: #10161c;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-}
-.lens-btn {
-  appearance: none;
-  border: 0;
-  border-radius: 5px;
-  padding: 5px 9px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.lens-btn:hover:not(:disabled) { color: var(--text); background: #26323c; }
-.lens-btn.is-active {
-  background: var(--brass);
-  color: #1a130a;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-}
-.lens-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-.era {
-  margin-left: auto;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  color: var(--faint);
-  white-space: nowrap;
-}
-
 #map { position: fixed; inset: 56px 0 156px 0; }
 
 /* First load: a full splash over the whole app. Later lens switches: the same element as a small toast. */
@@ -246,11 +202,11 @@ a { color: var(--brass); }
 /* ---- Panel -------------------------------------------------------------- */
 #panel {
   position: fixed;
-  top: 72px;
+  top: calc(112px + var(--edit-h, 0px));
   right: 16px;
   z-index: 9;
   width: min(360px, calc(100vw - 32px));
-  max-height: calc(100vh - 72px - 172px);
+  max-height: calc(100vh - 112px - 172px);
   overflow: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
@@ -622,8 +578,6 @@ a { color: var(--brass); }
 @media (max-width: 760px) {
   #topbar { height: 52px; padding: 0 12px; gap: 10px; }
   .brand { font-size: 18px; letter-spacing: 1.7px; }
-  .lens-btn { padding: 5px 7px; font-size: 9.5px; letter-spacing: 1px; }
-  .era { display: none; }
 
   #map { inset: 52px 0 136px 0; }
   #map-veil { inset: 52px 0 136px; }
@@ -651,27 +605,7 @@ a { color: var(--brass); }
   #ticks span { font-size: 9px; }
   }
 
-/* Six lenses: drop the date range, then the button words, before the lens names have to scroll. */
-@media (max-width: 1180px) {
-  .era { display: none; }
-}
-@media (max-width: 980px) {
-  .top-txt { display: none; }
-  .lens-btn { padding: 5px 7px; letter-spacing: 0.9px; }
-}
-
 @media (max-width: 520px) {
-  /* Six lenses need the room: the lens bar scrolls sideways if it must. */
-  .brand { display: none; }
-  .lens-switch {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .lens-switch::-webkit-scrollbar { display: none; }
-  .lens-btn { flex: 0 0 auto; padding: 5px 6px; font-size: 9px; letter-spacing: 0.4px; }
   .splash-title { font-size: 25px; }
   .splash-globe { width: 104px; height: 104px; }
 }
@@ -1345,7 +1279,8 @@ a { color: var(--brass); }
 .alt-tag {
   position: fixed;
   top: 64px;
-  left: 60px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 8;
   max-width: min(300px, calc(100vw - 32px));
   padding: 4px 9px;
@@ -1474,23 +1409,14 @@ body.editing #panel { display: none; }
   .step { margin-top: 4px; }
   .step button { height: 32px; font-size: 12.5px; }
 }
-/* Keep every map lens visible when the campaign controls leave less room. */
-@media (max-width: 1180px) {
-  #topbar { height: 98px; flex-wrap: wrap; align-content: center; gap: 6px 12px; padding: 6px 12px; }
-  .lens-switch { order: 10; flex: 0 0 100%; width: 100%; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
-  .lens-btn { min-width: 0; padding: 6px 4px; text-align: center; }
-  #map, #map-veil { top: 98px; }
-  #panel { top: 110px; }
-  .help, .soon { top: 104px; }
-  #loading.compact { top: 110px; }
-}
-@media (max-width: 760px) {
-  #panel { top: auto; }
-}
-@media (max-width: 520px) {
-  #topbar { height: 124px; }
-  .lens-switch { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #map, #map-veil { top: 124px; }
-  .help, .soon { top: 130px; }
-  #loading.compact { top: 136px; }
-}
+
+/* Happiness bar (src/hex/happiness.ts): tile, polity and Conquest panels. */
+.happy { margin: 6px 0 10px; }
+.happy-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.happy-track { height: 8px; border-radius: 5px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.happy-track i { display: block; height: 100%; border-radius: 5px; background: #e2b64a; }
+.happy.low .happy-track i { background: #d96a5a; }
+.happy.high .happy-track i { background: #7cc06a; }
+dd.cq-happy { grid-column: 1 / -1; margin: 0; }
+dd.cq-happy .happy { margin: 2px 0; }
+#p-happy:empty { display: none; }

@@ -1,14 +1,4 @@
-#tiles { position:fixed; left:56px; top:66px; z-index:11; width:min(250px,calc(100vw - 70px)); padding:9px 11px; border:1px solid #b8975a; border-radius:8px; background:#111b30f0; color:#ece4d2; box-shadow:0 6px 24px #0007; font:12px/1.4 system-ui,sans-serif }
-#tiles .tl-head { display:flex; align-items:center; justify-content:space-between }
-#tiles .tl-title { font:700 13px/1 Georgia,serif; letter-spacing:2.5px; text-transform:uppercase; color:#f2dc9c }
-#tiles .tl-close { border:0; background:none; color:#c9bfa6; font-size:19px; line-height:1; cursor:pointer; padding:0 2px }
-#tiles .tl-status { margin:6px 0; color:#d7c592 }
-#tiles .tl-modes { display:flex; flex-wrap:wrap; gap:4px; margin:8px 0 6px }
-#tiles .tl-modes button { padding:4px 7px; border:1px solid #3d4a66; border-radius:12px; background:#18243d; color:#cfd3dc; font:600 11px/1 system-ui,sans-serif; cursor:pointer }
-#tiles .tl-modes button[aria-pressed="true"] { background:#c9a85c; border-color:#f0d58a; color:#1b1608 }
-#tiles .tl-check { display:flex; gap:6px; align-items:center; font-size:11px; color:#aab2c2 }
-
-#tiles-legend { position:fixed; right:16px; top:66px; z-index:10; width:min(290px,calc(100vw - 32px)); padding:10px 12px; border:1px solid #b8975a; border-radius:8px; background:#111b30eb; color:#ece4d2; box-shadow:0 6px 24px #0007; font:12px/1.35 system-ui,sans-serif }
+#tiles-legend { position:fixed; left:56px; top:calc(66px + var(--edit-h, 0px)); z-index:10; width:min(290px,calc(100vw - 32px)); padding:10px 12px; border:1px solid #b8975a; border-radius:8px; background:#111b30eb; color:#ece4d2; box-shadow:0 6px 24px #0007; font:12px/1.35 system-ui,sans-serif }
 #tiles-legend .tg-row { display:flex; gap:10px; align-items:center }
 #tiles-legend .tg-medal, #tiles-panel .tp-medal { flex:none; width:30px; height:30px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:#2a3550; border:2px solid #d2b46c; color:#f2dc9c; font:16px Georgia,serif }
 #tiles-legend .tg-title { font:700 16px/1.1 Georgia,serif; letter-spacing:2px; color:#f2dc9c }
@@ -16,7 +6,7 @@
 #tiles-legend .tg-bar { height:9px; border-radius:2px; margin:10px 0 4px; border:1px solid #0006 }
 #tiles-legend .tg-ends { display:flex; justify-content:space-between; color:#d8dde6; font-size:11px }
 
-#tiles-panel { position:fixed; right:16px; top:148px; z-index:12; width:min(360px,calc(100vw - 32px)); max-height:calc(100vh - 148px - 160px); overflow:auto; overscroll-behavior:contain;
+#tiles-panel { position:fixed; right:16px; top:calc(112px + var(--edit-h, 0px)); z-index:12; width:min(360px,calc(100vw - 32px)); max-height:calc(100vh - 112px - 160px - var(--edit-h, 0px)); overflow:auto; overscroll-behavior:contain;
   padding:16px 18px 14px; border:1px solid #c9a75a; border-radius:9px; background:#13203a; color:#eae2cf; box-shadow:0 10px 30px #000a; font:13px/1.4 system-ui,sans-serif }
 #tiles-panel .tp-x { position:absolute; right:8px; top:6px; border:0; background:none; color:#b9b09a; font-size:20px; cursor:pointer }
 #tiles-panel .tp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-right:16px }
@@ -57,7 +47,6 @@
 #tiles-panel .tp-edit-btns { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 }
 #tiles-panel .tp-edit-btns button { padding:5px 8px; border:1px solid #c9a75a; border-radius:5px; background:#1f2c48; color:#f0e3c0; font:600 11px system-ui,sans-serif; cursor:pointer }
 @media (max-width:600px) {
-  #tiles { left:8px; right:8px; top:auto; bottom:128px; width:auto }
-  #tiles-legend { top:112px; right:8px; left:auto; width:min(230px,calc(100vw - 70px)); padding:7px 9px }
+  #tiles-legend { top:calc(106px + var(--edit-h, 0px)); right:8px; left:auto; width:min(230px,calc(100vw - 70px)); padding:7px 9px }
   #tiles-panel { top:auto; bottom:128px; right:8px; left:8px; width:auto; max-height:45vh }
 }

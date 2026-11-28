@@ -6,6 +6,8 @@
  * data model, validation, import/export and storage; it knows nothing about the map.
  */
 
+import type { Mood } from './hex/happiness.ts';
+
 /** Overrides for one real polity or province record. Absent fields mean "as in the real data". */
 export interface Override {
   name?: string;
@@ -33,6 +35,8 @@ export interface Branch {
   tiles?: Record<string, TileEdit>;
   /** Tiles view: each polity's chosen capital, as the hex index of a city tile, keyed by `polityId`. */
   capitals?: Record<string, number>;
+  /** Tiles set to another happiness than the 50% everything starts at, keyed by hex index. */
+  happiness?: Record<string, Mood>;
 }
 
 export interface TileEdit { o: string; y: number }
@@ -103,13 +107,23 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ops: parent ? structuredClone(parent.ops) : {},
     ...(parent?.tiles ? { tiles: structuredClone(parent.tiles) } : {}),
     ...(parent?.capitals ? { capitals: structuredClone(parent.capitals) } : {}),
+    ...(parent?.happiness ? { happiness: structuredClone(parent.happiness) } : {}),
   };
 }
 
-/** Valid tile edits and capitals from untrusted input (import). */
-export function cleanTileEdits(tiles: unknown, capitals: unknown): { tiles?: Record<string, TileEdit>; capitals?: Record<string, number> } {
-  const out: { tiles?: Record<string, TileEdit>; capitals?: Record<string, number> } = {};
+/** Valid tile edits, capitals and happiness from untrusted input (import). */
+export function cleanTileEdits(tiles: unknown, capitals: unknown, happiness?: unknown): Pick<Branch, 'tiles' | 'capitals' | 'happiness'> {
+  const out: Pick<Branch, 'tiles' | 'capitals' | 'happiness'> = {};
   const isHex = (key: string): boolean => /^\d{1,7}$/.test(key);
+  if (happiness && typeof happiness === 'object') {
+    const h: Record<string, Mood> = {};
+    for (const [key, value] of Object.entries(happiness as Record<string, unknown>).slice(0, MAX_TILE_EDITS)) {
+      const m = value as { v?: unknown; y?: unknown } | null;
+      if (!isHex(key) || !m || typeof m.v !== 'number' || !Number.isFinite(m.v) || typeof m.y !== 'number' || !Number.isFinite(m.y)) continue;
+      h[key] = { v: Math.round(Math.max(0, Math.min(100, m.v))), y: Math.round(Math.max(MIN_YEAR, Math.min(MAX_YEAR, m.y))) };
+    }
+    if (Object.keys(h).length) out.happiness = h;
+  }
   if (tiles && typeof tiles === 'object') {
     const t: Record<string, TileEdit> = {};
     for (const [key, value] of Object.entries(tiles as Record<string, unknown>).slice(0, MAX_TILE_EDITS)) {
@@ -157,7 +171,7 @@ export function importBranch(text: string, baseVersion: string): Branch {
   if (typeof file.version !== 'number' || file.version > FORMAT_VERSION) {
     throw new ImportError('That branch was saved by a newer version of the site.');
   }
-  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown } | null;
+  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown } | null;
   if (!src || typeof src !== 'object' || typeof src.ops !== 'object' || src.ops === null) {
     throw new ImportError('The branch in that file is damaged.');
   }
@@ -170,7 +184,7 @@ export function importBranch(text: string, baseVersion: string): Branch {
     const clean = cleanOverride(value);
     if (clean) branch.ops[key] = clean;
   }
-  Object.assign(branch, cleanTileEdits(src.tiles, src.capitals));
+  Object.assign(branch, cleanTileEdits(src.tiles, src.capitals, src.happiness));
   return branch;
 }
 

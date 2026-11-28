@@ -21,7 +21,7 @@ export interface City { n: string; o?: string; c?: string; lng: number; lat: num
 export interface Wonder { n: string; q: string; k: 'a' | 'c' | 'n'; lng: number; lat: number; h: number; s?: number; e?: number; l: number; a?: string }
 export interface Meta { cols: number; rows: number; popYears?: number[]; koppen: string[]; countries: string[]; cities: City[]; wonders: Wonder[]; sources: Record<string, string> }
 export interface MaddisonCountry { n: string; p?: [number, number][]; g?: [number, number][] }
-export interface PolityRecord { k: number; n: string; q?: string; c: string; s: number; e: number; sz: number; g?: number; w?: string }
+export interface PolityRecord { k: number; n: string; q?: string; c: string; s: number; e: number; sz: number; g?: number; w?: string; m?: string }
 
 export class Board {
   /** Hex index of each listed (land or lake) hex, ascending, and the reverse lookup. */

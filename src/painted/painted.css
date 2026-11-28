@@ -1,0 +1,23 @@
+/* Painted view (src/painted/view.ts): map names in white small capitals, like the painted towns. */
+@font-face { font-family: 'IM Fell'; src: url('/fonts/im-fell-english.woff2') format('woff2'); font-display: swap; }
+
+body.painted .poly-label,
+body.painted .poly-label.realm {
+  font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif;
+  font-weight: 400;
+  font-variant: small-caps;
+  text-transform: none;
+  letter-spacing: 1.4px;
+  color: #ffe9ae;
+  text-shadow: 0 0 2px #120d05, 0 0 4px #120d05, 0 1px 7px rgba(12, 8, 2, 0.9);
+}
+body.painted .poly-label:hover,
+body.painted .poly-label.selected { color: #fff; }
+
+/* The borders box and the painting notice, where the Tiles legend sits (under the view switch on narrow screens). */
+#painted-options { position: fixed; left: 56px; top: calc(66px + var(--edit-h, 0px)); z-index: 10; display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 8px; background: rgba(22, 29, 36, 0.94); color: var(--text); font: 12px/1.2 system-ui, sans-serif; }
+#painted-options[hidden], #painted-status[hidden] { display: none; }
+#painted-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+#painted-status { color: var(--muted); }
+@media (max-width: 760px) { #painted-options { left: auto; right: 8px; top: calc(100px + var(--edit-h, 0px)); } }

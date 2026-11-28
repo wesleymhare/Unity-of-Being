@@ -1,0 +1,121 @@
+/**
+ * Loads what the Painted view paints from, all of it already published with the app: coast, lakes,
+ * rivers, elevation (data/build-painted.py), climate and the historical city list.
+ */
+import { cityPopulation, type Meta } from '../hex/board-data.ts';
+import type { Geography, Line, Town } from './render.ts';
+
+export const mercX = (lng: number): number => (lng + 180) / 360;
+export const mercY = (lat: number): number => (1 - Math.log(Math.tan(Math.PI / 4 + (Math.max(-85.05, Math.min(85.05, lat)) * Math.PI) / 360)) / Math.PI) / 2;
+const latitude = (y: number): number => (Math.atan(Math.sinh(Math.PI * (1 - 2 * y))) * 180) / Math.PI;
+
+/** Etna, Vesuvius and a few other great volcanoes, typed in by hand (longitude, latitude, size). */
+const VOLCANOES: [number, number, number][] = [
+  [14.99, 37.75, 1], [14.43, 40.82, 0.7], [138.73, 35.36, 1], [37.35, -3.07, 1.05], [120.35, 15.13, 0.8], [105.42, -6.1, 0.75],
+  [118.0, -8.25, 0.9], [-98.62, 19.02, 1], [-78.44, -0.68, 0.9], [-19.67, 63.98, 0.9], [44.3, 39.7, 1], [52.11, 35.95, 0.9],
+];
+
+type Geo = { type: string; coordinates?: unknown; geometries?: Geo[] } | null;
+type Ring = [number, number][];
+interface Collection { features: { geometry: Geo; properties?: { e?: number } | null }[] }
+
+const rings = (g: Geo): Ring[] => (!g ? [] : g.type === 'Polygon' ? (g.coordinates as Ring[]) : g.type === 'MultiPolygon' ? (g.coordinates as Ring[][]).flat() : (g.geometries ?? []).flatMap(rings));
+const strands = (g: Geo): Ring[] => (g?.type === 'LineString' ? [g.coordinates as Ring] : g?.type === 'MultiLineString' ? (g.coordinates as Ring[]) : []);
+
+export function toLine(ring: Ring): Line {
+  // Afro-Eurasia is stored a full turn west in land.geojson (it crosses the date line); bring it back.
+  const turn = ring.some(([x]) => x < -180) ? 360 : 0;
+  const pts = new Float64Array(ring.length * 2);
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (let i = 0; i < ring.length; i++) {
+    const x = mercX(ring[i][0] + turn), y = mercY(ring[i][1]);
+    pts[i * 2] = x; pts[i * 2 + 1] = y;
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+  }
+  return { pts, x0, y0, x1, y1 };
+}
+
+async function fetchOk(url: string): Promise<Response> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+  return response;
+}
+
+async function elevation(url: string): Promise<Geography['height']> {
+  const bitmap = await createImageBitmap(await (await fetchOk(url)).blob(), { colorSpaceConversion: 'none' });
+  const size = bitmap.width, c = new OffscreenCanvas(size, size), g = c.getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(bitmap, 0, 0);
+  const rgba = g.getImageData(0, 0, size, size).data;
+  const grid = new Float32Array(size * size);
+  for (let i = 0; i < grid.length; i++) grid[i] = (rgba[i * 4] / 255) ** 2 * 9000;
+  return (x, y) => {
+    const px = ((x - Math.floor(x)) * size - 0.5 + size) % size, py = Math.max(0, Math.min(size - 1.001, y * size - 0.5));
+    const i = px | 0, j = py | 0, fx = px - i, fy = py - j, i2 = (i + 1) % size;
+    return (grid[j * size + i] * (1 - fx) + grid[j * size + i2] * fx) * (1 - fy) + (grid[(j + 1) * size + i] * (1 - fx) + grid[(j + 1) * size + i2] * fx) * fy;
+  };
+}
+
+/** Köppen classes on the Biomes lens's 1/12 degree grid (present-day climate). */
+async function climate(url: string, codes: string[]): Promise<Geography['climate']> {
+  const buf = await (await fetchOk(url)).arrayBuffer(), view = new DataView(buf);
+  const width = view.getUint16(0, true), height = view.getUint16(2, true), data = new Uint8Array(width * height);
+  for (let o = 4, at = 0; o + 3 <= buf.byteLength && at < data.length; o += 3) {
+    const run = view.getUint16(o + 1, true);
+    data.fill(view.getUint8(o), at, at + run);
+    at += run;
+  }
+  return (x, y) => {
+    const col = Math.floor((x - Math.floor(x)) * width), row = Math.floor(((90 - latitude(y)) / 180) * height);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [3, 0], [-3, 0]]) {
+      const v = data[(row + dy) * width + col + dx];
+      if (v) return codes[v] ?? '';
+    }
+    return '';
+  };
+}
+
+export interface Atlas {
+  /** The geography as it was in a year: only lakes that had not yet drained. */
+  at: (year: number) => Geography;
+  /** Cities with a population figure for the year. */
+  towns: (year: number) => Town[];
+  /**
+   * Where the app's polity names will roughly sit when the world is `screen` pixels wide (Mercator centre,
+   * then half width and half height in screen pixels), so that painted town names can keep clear of them.
+   */
+  realmNames: (year: number, screen: number) => [number, number, number, number][];
+}
+
+/** `base` is the app's base address, absolute when called from a worker. */
+export async function loadAtlas(base: string): Promise<Atlas> {
+  const json = async <T>(path: string): Promise<T> => (await fetchOk(base + path)).json() as Promise<T>;
+  const meta = await json<Meta>('data/hex/meta.json');
+  const [land, lakes, rivers, height, climateAt, polities] = await Promise.all([
+    json<Collection>('data/land.geojson'), json<Collection>('data/lakes.geojson'), json<Collection>('data/rivers.geojson'),
+    elevation(`${base}data/painted/height.png`), climate(`${base}data/koppen.bin`, meta.koppen),
+    json<{ n: string; s: number; e: number; g?: number; lx: number; ly: number; sz: number }[]>('data/polities-props.json'),
+  ]);
+  const common = {
+    land: land.features.flatMap((f) => rings(f.geometry)).map(toLine),
+    rivers: rivers.features.flatMap((f) => strands(f.geometry)).map(toLine),
+    height, climate: climateAt, latitude,
+    volcanoes: VOLCANOES.map(([lng, lat, size]) => ({ x: mercX(lng), y: mercY(lat), size })),
+  };
+  const water = lakes.features.map((f) => ({ drained: f.properties?.e, lines: rings(f.geometry).map(toLine) }));
+  return {
+    at: (year) => ({ ...common, lakes: water.filter((l) => l.drained === undefined || l.drained >= year).flatMap((l) => l.lines) }),
+    towns: (year) => meta.cities.flatMap((c) => {
+      const pop = cityPopulation(c, year);
+      return pop ? [{ name: c.n, x: mercX(c.lng), y: mercY(c.lat), pop: pop.value }] : [];
+    }),
+    realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
+      // The same cut as src/labels.ts: a shape under 26 pixels gets no name.
+      if (p.s > year || p.e < year || !Number.isFinite(p.lx) || p.sz * (screen / 360) < 26) return [];
+      const wide = Math.min(75, p.n.length * 3.8);
+      return [[mercX(p.lx), mercY(p.ly), wide, p.n.length > 16 ? 17 : 10]];
+    }),
+  };
+}

@@ -1,8 +1,15 @@
 # Tiles: the hex board
 
-The **Tiles** button (top bar) shows the slider year as a hex strategy board built from real data, in
+The **Tiles** half of the Map / Tiles switch (top right of the map) shows the slider year as a hex strategy board built from real data, in
 the painterly strategy-map style of the owner's reference (Andrej Karpathy's US demo, Nov 2026). All
 art is drawn in code (`src/hex/art.ts`); nothing is copied from any game. Built 27 Nov 2026.
+
+## Top bar (owner's pick, 27 Nov 2026: mockup A, switch at the top right)
+One row: brand, the **lens dropdown** (default Polities), then **Play** (Conquest), **Edit** and Help;
+**Map / Tiles** floats at the map's top right, below the edit toolbar when that is open. In Tiles the
+dropdown lists the tile lenses (Polities, Terrain, Population, Per person, Food, Production, Wealth) and
+the yield-numbers box, and opening Tiles returns the map underneath to the Polities lens. The legend card
+sits top left; panels start below the switch. Code: `src/topbar.ts`, `topbar.css`.
 
 ## Files
 | File | What it is |
@@ -73,7 +80,13 @@ Rules in `src/hex/conquest.ts` (headless checks: `npm run test:conquest-hex`), p
   troops; troops × the tech multiplier of each side's era: Copper 1, Bronze 1.35, Iron 1.8, High axial 2.5,
   Cosmopolitan 3.3, Iron Century 4.5, High Middle Ages 6, Renaissance 8, Early modern 11, Revolutionary 15,
   Long 19th Century 20, Roaring 20s 27, Depression/WWII 36, Postwar 50, Optimism 66, Digital 90.
-- Across a shared border, or by sea onto a selected coastal tile when both sides have a coast.
+- Across a shared border, or by sea onto a selected coastal tile when both sides have a coast. A sea attack is a
+  **fleet** (as in OpenFront): troops leave at once, a small square crosses the water from the nearest coast
+  (0.25 game s per hex, 2 to 14 s) and the attack is resolved on landing. One fleet per attacker and enemy;
+  peace, annexation or the landing tile changing hands turns it back. The status line reports what happened on
+  arrival (`Fleet.report`).
+- On the Polities lens a click on a nation's name picks that nation, as its land does (with the tile under the
+  pointer if it is theirs, which a sea landing needs); realm and province names act as a click on the map.
 - R = committed strength / their strength. R ≤ 1: repulsed, you lose all committed troops, they lose the
   strength you brought. R > 1: share = min(1, (R − 1) / 2) of their tiles (at least one, whole tiles only)
   at 51% + 49% × share core, nearest the front first; R ≥ 3 annexes everything at 100% core. You lose
@@ -95,6 +108,40 @@ city the capital of its owner (badge "CAPITAL"). Stored on the current branch (`
 id is the Wikidata id, else the name, because a polity is stored as many year-by-year records. A painted
 tile belongs to that polity from the year painted on, in every year the polity exists. Branch files carry
 both fields (`cleanTileEdits` validates them on import). The regular map shows painted tiles as hex patches.
+
+## Occupation on the regular map (owner, 27 Nov 2026: no tiles outside the Tiles view)
+Conquest and edit mode count in tiles, but the regular map never draws hexes (`src/hex/occupation.ts`).
+Three states per former polity record (owner, 27 Nov 2026), counting land tiles only:
+- **Partly taken:** the changed tiles become a smoothed, slightly irregular front line (steady between
+  redraws) trimmed to the record's real borders and coast. Leftover scraps holding none of the defender's
+  tiles go with the patch. Opacity follows core.
+- **Fully occupied** (every tile, core below 100%): its real shape, recoloured; border and name stay.
+- **Annexed** (every tile to one owner at 100% core; edit-painted tiles always count as 100%): one merged
+  shape with the owner's own land. The old border, name and province lines are removed
+  (`setMerged` in `src/main.ts`), and clicking it opens the owner.
+
+Smaller polities lying over a shape and not taken are cut out. Shapes come from
+`public/data/polity-shapes/`; clipping uses `polygon-clipping` (MIT).
+
+## Puppets (owner request, 27 Nov 2026)
+A realm member (records' `m` field) is a **puppet** of the realm's head (`src/hex/puppets.ts`): the home
+state listed in `HEADS` (British, Spanish, Portuguese empires), else the polity carrying the realm's name.
+Realms with no head (Taifas, Spring and Autumn states, Five Dynasties) are leagues of equals and stay
+independent. Puppets wear the head's colour; in Tiles their edge with the head or a sister puppet is a thin
+dashed line, and the tile and polity panels say "puppet of". In Conquest a family declares war and makes
+peace together, puppets start no wars, a clicked puppet in the choose step selects its head, and annexing
+the head frees its puppets. Admin provinces (docs/SUBDIVISIONS.md) are already part of their polity.
+
+## Happiness (owner, 27 Nov 2026)
+Every tile starts at 50% (`src/hex/happiness.ts`; `npm run test:happiness`). A polity's figure is the average
+over its tiles weighted by people (a plain average where nobody lives). Shown as a bar under the tile's
+population (with the polity's figure below it), under the polity panel's years, and in the Conquest panel.
+Nothing in the game changes it yet, and a campaign ignores edits. Edit mode sets it for one tile or for
+all of a polity's tiles, from the shown year on (branch field `happiness`: hex index → `{ v, y }`).
+
+## Play shows polities only (owner, 27 Nov 2026)
+While Conquest is on, the lens dropdown is disabled, `setLens` refuses other map lenses and the Tiles view
+is put back on its Polities lens. This replaces the earlier rule that other lenses paused the campaign.
 
 ## Lenses
 Owners (light tint + borders), Terrain, Population (people/km², log), Per person (wealth per person,

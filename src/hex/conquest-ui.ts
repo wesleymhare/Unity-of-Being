@@ -6,28 +6,32 @@
  * Tiles view redraws borders from it, and the regular map gets hex patches where land changed hands.
  * Same interface as the old square-grid module, so src/main.ts only swaps the import.
  */
-import type { Map as MapLibre, GeoJSONSource, MapMouseEvent } from 'maplibre-gl';
-import type { Feature } from 'geojson';
+import { Marker, type Map as MapLibre, type GeoJSONSource, type MapMouseEvent } from 'maplibre-gl';
 import { buildSheet, getCurated, getMaddison } from '../profile';
 import { fromRows } from '../game/starting-stats';
 import { eraLabel } from '../history-eras';
-import { hexAt, ring } from './grid.ts';
+import { centerLngLat, hexAt, ring } from './grid.ts';
 import { economyAt, type PolityRecord } from './board-data.ts';
 import { loadHex, populationFor } from './store.ts';
 import { world } from './world.ts';
-import { ANNEX_RATIO, Campaign, techMult, type NationSeed } from './conquest.ts';
+import { overlords } from './puppets.ts';
+import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
+import { BASE_HAPPINESS, averageHappiness, happinessBar } from './happiness.ts';
+import { ANNEX_RATIO, Campaign, techMult, type Fleet, type NationSeed } from './conquest.ts';
 import '../game/map-conquest.css';
 
 export interface ConquestHost {
   map: MapLibre; base: string; year: () => number; polities: () => PolityRecord[];
   prepare: () => void; lock: (on: boolean) => void;
+  /** Records the map should stop drawing: `hidden` borders (redrawn merged), `gone` names too. */
+  merged: (hidden: number[], gone: number[]) => void;
 }
 type Phase = 'off' | 'loading' | 'choose' | 'play';
 const count = (v: number): string => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.max(0, v));
 const short = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)}K` : `${Math.round(Math.max(0, v))}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const fmtYear = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
-const PATCH_LAYERS = ['cq-patch-fill', 'cq-patch-line'];
+const PATCH_LAYERS = ['cq-patch-fill', 'cq-patch-line', 'cq-trail'];
 
 export function initConquest(host: ConquestHost) {
   const { map, base } = host;
@@ -51,8 +55,14 @@ export function initConquest(host: ConquestHost) {
   const pauseBtn = $<HTMLButtonElement>('.cq-pause');
 
   let phase: Phase = 'off', camp: Campaign | null = null, year = 0;
-  let chosen = 0, selectedTile = -1, selectedNation = 0, paused = false, infoOpen = false, polityLens = true;
+  let chosen = 0, selectedTile = -1, selectedNation = 0, paused = false, infoOpen = false;
   let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0;
+  // The regular map's occupied land: the polity record each tile started in, and finished shapes.
+  const shapeOf = shapeLoader(base), shapeCache = new Map(), homes = new Map<string, number[]>();
+  const boats = new Map<number, { marker: Marker; line: [number, number][] }>();
+  /** The player's fleet the status line is about, until it arrives. */
+  let watched: Fleet | null = null;
+  let startRecord: Int32Array = new Int32Array(0), records: PolityRecord[] = [], drawing = false, redraw = false;
 
   // ---- Lifecycle ------------------------------------------------------------------------------------
   async function enter(): Promise<void> {
@@ -63,11 +73,14 @@ export function initConquest(host: ConquestHost) {
     status.textContent = `Preparing ${fmtYear(year)} on the hex board…`;
     try {
       const data = await loadHex(base, () => getMaddison(base));
-      const board = data.board, records = host.polities();
+      const board = data.board;
+      records = host.polities();
       const [grid, curated] = await Promise.all([populationFor(board, year).catch(() => null), getCurated(base)]);
       if (phase !== 'loading') return;
       const economy = economyAt(board, year, data.maddison, data.food, grid);
       const owners = board.ownersAt(year, records);
+      startRecord = owners;
+      shapeCache.clear();
       const groups = new Map<string, { seed: NationSeed; size: number }>();
       for (let t = 0; t < board.size; t++) {
         const k = owners[t];
@@ -87,9 +100,16 @@ export function initConquest(host: ConquestHost) {
         if (found.army?.[0]?.n !== undefined) seed.troops = found.army[0].n;
         if (found.tech?.[0]?.v) seed.tech = found.tech[0].v;
       }
+      // Puppets wear their overlord's colour.
+      for (const [puppet, head] of overlords(year, records)) {
+        const p = groups.get(puppet), h = groups.get(head);
+        if (p && h) { p.seed.overlord = head; p.seed.colour = h.seed.colour; }
+      }
       camp = new Campaign(board, owners, [...groups.values()].map((g) => g.seed), economy.people, economy.gold, Math.round(Math.random() * 1e6));
+      homes.clear();
+      for (const n of camp.nations) homes.set(String(n.id), groups.get(n.key)!.seed.records);
       const c = camp;
-      world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', version: 0 });
+      world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, version: 0 });
       addPatchLayers();
       phase = 'choose';
       status.textContent = `${fmtYear(year)} · Click a nation on the map to play as it. Changes stay in this session.`;
@@ -102,11 +122,14 @@ export function initConquest(host: ConquestHost) {
 
   function end(): void {
     cancelAnimationFrame(frame); frame = 0;
-    phase = 'off'; camp = null; chosen = 0; selectedNation = 0; selectedTile = -1; paused = false;
+    phase = 'off'; camp = null; chosen = 0; selectedNation = 0; selectedTile = -1; paused = false; watched = null;
     box.hidden = true; toggle.setAttribute('aria-pressed', 'false');
     world.setOverride(null);
     for (const id of PATCH_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
-    if (map.getSource('cq-patch')) map.removeSource('cq-patch');
+    for (const id of ['cq-patch', 'cq-trail']) if (map.getSource(id)) map.removeSource(id);
+    for (const boat of boats.values()) boat.marker.remove();
+    boats.clear();
+    host.merged([], []);
     (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: [] });
     host.lock(false);
   }
@@ -128,44 +151,94 @@ export function initConquest(host: ConquestHost) {
     if (!c || paused || infoOpen) return;
     owed += dt;
     while (owed >= 0.1) { c.tick(0.1); owed -= 0.1; }
+    drawBoats(c.time + owed);
+    if (watched && !c.fleets.includes(watched)) { status.textContent = `${watched.report ?? 'The fleet did not arrive'}.`; watched = null; }
     if (c.log.length !== lastLog) { lastLog = c.log.length; shared(); }
     else if (now - lastShared > 2000) shared();
     if (now - lastPanel > 400) { lastPanel = now; drawPanel(); }
     if (!c.nation(chosen).alive) { paused = true; status.textContent = `${c.nation(chosen).name} has been annexed. Return to history to try again.`; drawPanel(); }
   }
   /** Publish the campaign's owners to the shared record (Tiles view) and repaint the regular-map patches. */
-  function shared(): void { lastShared = performance.now(); world.changed(); updatePatches(); }
+  function shared(): void { lastShared = performance.now(); world.changed(); void updatePatches(); }
+
+  // ---- Fleets ---------------------------------------------------------------------------------------
+  /** The route as a smooth line; longitudes run on past the date line instead of jumping. */
+  function voyage(path: number[]): [number, number][] {
+    let line = path.map((h) => centerLngLat(h) as [number, number]);
+    for (let i = 1; i < line.length; i++) line[i] = [line[i][0] - 360 * Math.round((line[i][0] - line[i - 1][0]) / 360), line[i][1]];
+    for (let pass = 0; pass < 2 && line.length > 2; pass++) {
+      line = [line[0], ...line.slice(0, -1).flatMap((p, i): [number, number][] => {
+        const q = line[i + 1];
+        return [[p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25], [p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]];
+      }), line[line.length - 1]];
+    }
+    return line;
+  }
+  /** One small square per fleet, crossing from its coast to the landing tile, with the way it has come. */
+  function drawBoats(time: number): void {
+    const c = camp!, trails: { type: 'Feature'; properties: { c: string }; geometry: { type: 'LineString'; coordinates: [number, number][] } }[] = [];
+    for (const [id, boat] of boats) if (!c.fleets.some((f) => f.id === id)) { boat.marker.remove(); boats.delete(id); }
+    for (const fleet of c.fleets) {
+      let boat = boats.get(fleet.id);
+      const colour = c.nation(fleet.att).colour;
+      if (!boat) {
+        const line = voyage(fleet.path), el = document.createElement('div');
+        const mine = fleet.att === chosen;
+        el.style.cssText = `width:${mine ? 10 : 7}px;height:${mine ? 10 : 7}px;background:${colour};border:${mine ? 2 : 1}px solid #fff;box-shadow:0 0 0 1px #000;pointer-events:none;`;
+        boat = { line, marker: new Marker({ element: el }).setLngLat(line[0]).addTo(map) };
+        boats.set(fleet.id, boat);
+      }
+      const at = Math.max(0, Math.min(1, (time - fleet.start) / (fleet.end - fleet.start))) * (boat.line.length - 1);
+      const i = Math.min(boat.line.length - 2, Math.floor(at)), p = boat.line[i], q = boat.line[i + 1] ?? p, f = at - i;
+      const here: [number, number] = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+      boat.marker.setLngLat(here);
+      trails.push({ type: 'Feature', properties: { c: colour }, geometry: { type: 'LineString', coordinates: [...boat.line.slice(0, i + 1), here] } });
+    }
+    (map.getSource('cq-trail') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: trails });
+  }
 
   // ---- Regular-map patches --------------------------------------------------------------------------
   function addPatchLayers(): void {
-    if (!map.getSource('cq-patch')) map.addSource('cq-patch', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-    const before = map.getLayer('hex-sea') ? 'hex-sea' : undefined;
-    const vis = polityLens ? 'visible' : 'none';
-    if (!map.getLayer('cq-patch-fill')) map.addLayer({ id: 'cq-patch-fill', type: 'fill', source: 'cq-patch', layout: { visibility: vis }, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': ['get', 'a'], 'fill-antialias': false } }, before);
-    if (!map.getLayer('cq-patch-line')) map.addLayer({ id: 'cq-patch-line', type: 'line', source: 'cq-patch', layout: { visibility: vis }, paint: { 'line-color': 'rgba(20,20,20,.45)', 'line-width': 0.6 } }, before);
+    addOccupationLayers(map, 'cq-patch', true);
+    if (!map.getSource('cq-trail')) map.addSource('cq-trail', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    if (!map.getLayer('cq-trail')) map.addLayer({ id: 'cq-trail', type: 'line', source: 'cq-trail', paint: { 'line-color': ['get', 'c'], 'line-width': 2, 'line-opacity': 0.9, 'line-dasharray': [1, 1.5] } });
   }
-  function updatePatches(): void {
-    const c = camp, source = map.getSource('cq-patch') as GeoJSONSource | undefined;
-    if (!c || !source) return;
-    const features: Feature[] = [];
-    for (let t = 0; t < c.owner.length; t++) {
-      if (c.owner[t] === c.start[t]) continue;
-      const id = c.owner[t];
-      features.push({ type: 'Feature', properties: { c: id ? c.nation(id).colour : '#777', a: 0.55 + 0.4 * c.core[t] }, geometry: { type: 'Polygon', coordinates: [ring(c.board.hexes[t])] } });
+  /** Occupied land as territory shapes (src/hex/occupation.ts); one build at a time, the last wins. */
+  async function updatePatches(): Promise<void> {
+    const c = camp;
+    if (!c) return;
+    if (drawing) { redraw = true; return; }
+    drawing = true;
+    try {
+      const changes = new Map<number, Change>();
+      for (let t = 0; t < c.owner.length; t++) {
+        const id = c.owner[t];
+        if (id !== c.start[t]) changes.set(t, { key: String(id), colour: id ? c.nation(id).colour : '#777', core: c.core[t] });
+      }
+      const result = await occupationPatches(c.board, startRecord, changes, records, shapeOf, (key) => homes.get(key) ?? [], shapeCache);
+      if (camp !== c) return;
+      (map.getSource('cq-patch') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: result.patches });
+      host.merged(result.hidden, result.gone);
+    } finally {
+      drawing = false;
+      if (redraw) { redraw = false; void updatePatches(); }
     }
-    source.setData({ type: 'FeatureCollection', features });
   }
 
   // ---- Panel ----------------------------------------------------------------------------------------
   function row(label: string, value: string): string { return `<dt>${label}</dt><dd>${value}</dd>`; }
   function nationRows(id: number): string {
     const c = camp!, n = c.nation(id);
+    const puppets = c.family(id).filter((m) => m.overlord === id).length;
     return row('Nation', `<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${n.colour}"></span> ${esc(n.name)}`) +
+      (n.overlord ? row('Puppet of', esc(c.nation(n.overlord).name)) : puppets ? row('Puppets', String(puppets)) : '') +
       row('Troops', `${count(n.troops)} · ceiling ${short(c.ceiling(id))}`) +
       row('Tech', `${esc(n.tech)} · ×${n.mult}`) +
       row('People', short(c.effectivePeople(id))) +
       row('Wealth', `${short(c.income(id))} a year${id === chosen ? ` · treasury ${short(n.treasury)}` : ''}`) +
-      row('Tiles', String(c.tilesOf(id).length));
+      row('Tiles', String(c.tilesOf(id).length)) +
+      // Nothing in a campaign changes happiness yet, so every tile is at the start value.
+      `<dd class="cq-happy">${happinessBar(averageHappiness(c.tilesOf(id), c.people, () => BASE_HAPPINESS))}</dd>`;
   }
   function outcome(id: number): string {
     const c = camp!, A = c.nation(chosen), D = c.nation(id);
@@ -188,7 +261,7 @@ export function initConquest(host: ConquestHost) {
     if (phase !== 'play') return;
     me.innerHTML = nationRows(chosen);
     const id = selectedNation;
-    if (!id || id === chosen || !c.nation(id)?.alive) { target.innerHTML = '<p>Click another nation\'s tile to select it.</p>'; }
+    if (!id || c.headOf(id) === chosen || !c.nation(id)?.alive) { target.innerHTML = '<p>Click another nation\'s tile to select it.</p>'; }
     else {
       const atWar = c.nation(chosen).war.has(id), front = c.front(chosen, id).length > 0;
       const sea = selectedTile >= 0 && c.owner[selectedTile] === id && c.board.coastal[selectedTile] === 1 && c.hasCoast(chosen);
@@ -203,6 +276,22 @@ export function initConquest(host: ConquestHost) {
     log.textContent = c.log.slice(-3).reverse().join(' · ');
   }
 
+  // ---- Picking --------------------------------------------------------------------------------------
+  /** Choose or select nation `id`; hex `h` and tile `t` are -1 when only its name was hit. */
+  function pick(id: number, h: number, t: number): void {
+    const c = camp!;
+    if (phase === 'choose') { chosen = c.headOf(id); status.textContent = `${c.nation(chosen).name} · review, then Play.`; drawPanel(); }
+    else if (phase === 'play') { selectedTile = t; selectedNation = id; drawPanel(); }
+    (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData(h >= 0
+      ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(h) } }
+      : { type: 'FeatureCollection', features: [] });
+  }
+  /** The owned land tile at a point, with its grid hex; null on sea or empty land. */
+  function tileAt(at: { lng: number; lat: number }): { h: number; t: number } | null {
+    const c = camp!, h = hexAt(at.lng, at.lat), t = h >= 0 ? c.board.slot[h] : -1;
+    return t < 0 || !c.board.isLand(t) || !c.owner[t] ? null : { h, t };
+  }
+
   // ---- Controls -------------------------------------------------------------------------------------
   toggle.addEventListener('click', () => { if (phase === 'off') void enter(); else end(); });
   $('.cq-end').addEventListener('click', end);
@@ -215,12 +304,18 @@ export function initConquest(host: ConquestHost) {
     if (!act || !c || !id) return;
     if (act === 'declare') c.declare(chosen, id);
     if (act === 'peace') {
-      const accepts = c.strength(id) < c.strength(chosen) || c.tilesOf(id).length < c.tilesOf(chosen).length / 10;
-      if (accepts) c.peace(chosen, id); else status.textContent = `${c.nation(id).name} refuses peace.`;
+      const head = c.headOf(id);
+      const accepts = c.strength(head) < c.strength(chosen) || c.tilesOf(head).length < c.tilesOf(chosen).length / 10;
+      if (accepts) c.peace(chosen, head); else status.textContent = `${c.nation(head).name} refuses peace.`;
     }
-    if (act === 'attack' || act === 'sea') {
+    if (act === 'sea') {
+      const sent = c.sail(chosen, id, (c.nation(chosen).troops * Number(commit.value)) / 100, selectedTile);
+      status.textContent = sent.ok ? `Fleet sailing for ${c.nation(id).name}.` : `${sent.reason}.`;
+      if (sent.ok) { watched = sent.fleet!; drawBoats(c.time); }
+    }
+    if (act === 'attack') {
       const committed = (c.nation(chosen).troops * Number(commit.value)) / 100;
-      const result = c.attack(chosen, id, committed, act === 'sea' ? selectedTile : undefined);
+      const result = c.attack(chosen, id, committed);
       status.textContent = result.ok
         ? (result.annexed ? `Annexed ${c.nation(id).name}.` : `Took ${result.taken.length} tile${result.taken.length > 1 ? 's' : ''} at ${Math.round((result.core ?? 0) * 100)}% core.`)
         : `${result.reason}. Lost ${short(result.lossA)} troops; they lost ${short(result.lossD)}.`;
@@ -233,19 +328,24 @@ export function initConquest(host: ConquestHost) {
     end,
     /** Map click: choose a nation, or select a target tile. Returns true when Conquest handled it. */
     click(event: MapMouseEvent): boolean {
-      const c = camp;
       if (phase === 'off') return false;
-      if (!c) return true;
-      const h = hexAt(event.lngLat.lng, event.lngLat.lat), t = h >= 0 ? c.board.slot[h] : -1;
-      if (t < 0 || !c.board.isLand(t) || !c.owner[t]) return true;
-      if (phase === 'choose') { chosen = c.owner[t]; status.textContent = `${c.nation(chosen).name} · review, then Play.`; drawPanel(); }
-      else if (phase === 'play') { selectedTile = t; selectedNation = c.owner[t]; drawPanel(); }
-      (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(h) } });
+      const hit = camp && tileAt(event.lngLat);
+      if (hit) pick(camp!.owner[hit.t], hit.h, hit.t);
       return true;
     },
-    lensChanged(polities: boolean): void {
-      polityLens = polities;
-      for (const id of PATCH_LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', polities ? 'visible' : 'none');
+    /** Click on a name: that nation, keeping the tile under the pointer if it is theirs. A realm or
+     *  province name (`record` null or a group) counts as a click on the map there. */
+    clickName(record: PolityRecord | null, at: { lng: number; lat: number }): boolean {
+      if (phase === 'off') return false;
+      const c = camp;
+      if (!c) return true;
+      const hit = tileAt(at);
+      if (!record || record.g) { if (hit) pick(c.owner[hit.t], hit.h, hit.t); return true; }
+      const named = c.nations.find((n) => n.key === (record.q || record.n) && n.alive);
+      if (!named) status.textContent = `${record.n} holds no tile of its own on this board.`;
+      else if (hit && c.owner[hit.t] === named.id) pick(named.id, hit.h, hit.t);
+      else pick(named.id, -1, -1);
+      return true;
     },
     setInfoOpen(open: boolean): void { infoOpen = open; last = performance.now(); },
   };

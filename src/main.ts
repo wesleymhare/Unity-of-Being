@@ -1,5 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import { initTiles } from './hex/tiles.ts';
+import { initPainted } from './painted/view.ts';
+import { initTopbar } from './topbar';
 import type { PolityRecord } from './hex/board-data.ts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
@@ -8,6 +10,7 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
+import { BASE_HAPPINESS, happinessBar } from './hex/happiness.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
@@ -15,6 +18,7 @@ import { lineagesOf } from './haplogroups';
 import { organiseInfobox, type OrganisedInfobox } from './infobox-map';
 import { effectiveYears, recordKey, subKey, type Override } from './edit';
 import { initEditUi } from './edit-ui';
+import { overlords } from './hex/puppets.ts';
 import { buildGenericSheet, buildSheet, emptySheet, fmtReign, getCurated, getMaddison, getProfileData, getWorldBank, maddisonCode, type Curated, type MaddisonCountry, type ProfileData, type ProfileGroup, type ProfileRow, type WorldBank } from './profile';
 import {
   getArticlePhoto,
@@ -184,6 +188,7 @@ const legendToggle = $<HTMLButtonElement>('legend-toggle');
 
 const pName = $('p-name');
 const pYears = $('p-years');
+const pHappy = $('p-happy');
 const pNote = $('p-note');
 const pOthers = $('p-others');
 const pOthersList = $('p-others-list');
@@ -212,6 +217,7 @@ const pWdLink = $<HTMLAnchorElement>('p-wd-link');
 const helpBtn = $<HTMLButtonElement>('help-btn');
 const helpBox = $('help');
 const lensButtons = [...document.querySelectorAll<HTMLButtonElement>('.lens-btn')];
+initTopbar();
 
 function setHelp(open: boolean): void {
   helpBox.hidden = !open;
@@ -421,7 +427,7 @@ const YEAR_FILTERS: Record<string, (value: number) => Filter> = {
 };
 
 const LENS_LAYERS: Record<Lens, string[]> = {
-  polities: ['polity-fill', 'polity-line', 'polity-realm-casing', 'polity-realm-line', 'polity-hl', 'edit-fill', 'edit-line', 'edit-hl', 'subedit-fill', 'subedit-line', 'subedit-hl', 'sub-fill', 'sub-line', 'sub-hl'],
+  polities: ['polity-fill', 'polity-line', 'polity-realm-casing', 'polity-realm-line', 'polity-hl', 'edit-fill', 'edit-line', 'edit-hl', 'subedit-fill', 'subedit-line', 'subedit-hl', 'sub-fill', 'sub-line', 'sub-hl', 'ed-patch-fill', 'ed-patch-line'],
   peoples: ['civilization-fill', 'civilization-casing', 'civilization-line', 'civilization-hl'],
   societies: ['ctrl-fill', 'ctrl-line', 'ctrl-hl', 'soc-zone-fill', 'soc-zone-line', 'soc-route-casing', 'soc-route', 'soc-route-sea', 'soc-node', 'soc-mark-badge', 'soc-mark', 'soc-hl-route', 'soc-hl-zone', 'soc-hl-node'],
   ideologies: ['ideo-fill', 'ideo-line', 'ideo-hl'],
@@ -485,7 +491,14 @@ let civilizationProps: Props[] = [];
 let societyProps: Props[] = [];
 let biomeModel: BiomeModel | null = null;
 
-const polityLabels = new LabelLayer<Props>(map, (p) => {
+/** During Play a name picks a nation, as the map under it does. */
+function playTakesName(event: MouseEvent, record: Props | null): boolean {
+  if (!conquest?.active()) return false;
+  const box = map.getContainer().getBoundingClientRect();
+  return conquest.clickName(record as unknown as PolityRecord | null, map.unproject([event.clientX - box.left, event.clientY - box.top]));
+}
+const polityLabels = new LabelLayer<Props>(map, (p, event) => {
+  if (playTakesName(event, p)) return;
   if (activeLens === 'ideologies' || activeLens === 'worldviews') {
     openThemePanel(p);
     return;
@@ -495,12 +508,14 @@ const polityLabels = new LabelLayer<Props>(map, (p) => {
   openPanel(p);
 });
 const activeAt = (item: Props): boolean => item.s <= year && item.e >= year;
-const subLabels = new LabelLayer<Props>(map, (p) => {
+const subLabels = new LabelLayer<Props>(map, (p, event) => {
+  if (playTakesName(event, null)) return;
   // Offer the parent polity next to the province.
   overlapSet = [p, ...polityProps.filter((item) => item.n === p.p && !item.g && activeAt(item)).slice(0, 1)];
   openPanel(p);
 }, 1);
 subLabels.minZoom = SUB_ZOOM;
+subLabels.suppress = (f) => mergedNames.includes(f.p as string);
 const classLabels = (): boolean => activeLens === 'ideologies' || activeLens === 'worldviews';
 polityLabels.suppress = (f) => {
   if (classLabels()) {
@@ -508,6 +523,7 @@ polityLabels.suppress = (f) => {
     // shapes that got no class stay unlabelled.
     return !!f.g || themeVerdicts.get(f.k)?.theme.id === 'unclassified';
   }
+  if (activeLens === 'polities' && mergedGone.has(f.k)) return true;
   return map.getZoom() >= SUB_ZOOM && subParents.has(f.n);
 };
 // Ideologies and Worldviews write the ideology or worldview on the map (hover shows the polity).
@@ -614,7 +630,7 @@ function writeHash(): void {
     null,
     '',
     `#year=${year}&lng=${center.lng.toFixed(2)}&lat=${center.lat.toFixed(2)}` +
-      `&z=${map.getZoom().toFixed(2)}&lens=${activeLens}${tiles?.active() ? '&tiles=1' : ''}`,
+      `&z=${map.getZoom().toFixed(2)}&lens=${activeLens}${tiles?.active() ? '&tiles=1' : ''}${painted?.active() ? '&painted=1' : ''}`,
   );
 }
 function scheduleHash(): void {
@@ -840,6 +856,7 @@ function setYear(next: number): void {
     if (activeLens === 'biomes' && !panel.hidden && biomePoint) scheduleBiomePanel();
     if (!panel.hidden && panelQid && activeLens === 'polities') refreshPanelForYear();
     tiles?.setYear();
+    painted?.setYear();
     if (!panel.hidden && themePanelFor) refreshThemePanel();
     if (!panel.hidden) renderSheet();
     scheduleHash();
@@ -1336,6 +1353,7 @@ function resetPanel(): number {
   panelTicket++;
   panelAbort?.abort();
   panelAbort = new AbortController();
+  pHappy.replaceChildren();
   pFallback.hidden = true;
   pFallback.replaceChildren();
   hideFigure();
@@ -1482,10 +1500,42 @@ async function applyEdits(ops: Map<number, Override>): Promise<number> {
   return failed;
 }
 
+// ---- Annexed land (Conquest and edit mode, src/hex/occupation.ts) ------------------------------
+/** Layers that must not draw a record whose land is now part of a merged shape. */
+const MERGE_HIDES = ['polity-fill', 'polity-line', 'polity-realm-casing', 'polity-realm-line', 'edit-fill', 'edit-line'];
+const mergedBy = new Map<string, { hidden: number[]; gone: number[] }>();
+/** Polity and realm records not drawn, names not shown, and polities whose provinces go with them. */
+let mergedHidden: number[] = [], mergedGone = new Set<number>(), mergedNames: string[] = [];
+function setMerged(source: string, hidden: number[], gone: number[]): void {
+  const before = JSON.stringify([...mergedBy]);
+  if (hidden.length) mergedBy.set(source, { hidden, gone }); else mergedBy.delete(source);
+  if (JSON.stringify([...mergedBy]) === before) return;
+  const all = [...mergedBy.values()];
+  const drop = new Set(all.flatMap((m) => m.hidden));
+  mergedGone = new Set(all.flatMap((m) => m.gone));
+  mergedNames = [...mergedGone].map((k) => basePolityProps[k]?.n).filter(Boolean);
+  // A realm's outline is stale once a member's border moves; its name goes when every member has.
+  for (const group of basePolityProps) {
+    if (!group.g || group.s > year || group.e < year) continue;
+    const members = basePolityProps.filter((p) => !p.g && p.s <= year && p.e >= year && String(p.m ?? '').split(');(').includes(group.n));
+    if (members.some((p) => drop.has(p.k))) drop.add(group.k);
+    if (members.length && members.every((p) => mergedGone.has(p.k))) mergedGone.add(group.k);
+  }
+  mergedHidden = [...drop];
+  applyYearFilters();
+  polityLabels.schedule();
+  subLabels.schedule();
+}
+function withoutMerged(id: string, filter: Filter): Filter {
+  if (MERGE_HIDES.includes(id) && mergedHidden.length) return ['all', filter, ['!', ['in', ['get', 'k'], ['literal', mergedHidden]]]] as Filter;
+  if ((id === 'sub-fill' || id === 'sub-line') && mergedNames.length) return ['all', filter, ['!', ['in', ['get', 'p'], ['literal', mergedNames]]]] as Filter;
+  return filter;
+}
+
 /** Re-run every year filter (the year changed, or edit mode changed what is hidden). */
 function applyYearFilters(): void {
   for (const [id, make] of Object.entries(YEAR_FILTERS)) {
-    if (map.getLayer(id)) map.setFilter(id, make(year));
+    if (map.getLayer(id)) map.setFilter(id, withoutMerged(id, make(year)));
   }
   setHighlight(selectedKey >= 0 ? selectedProps : null);
 }
@@ -1502,6 +1552,8 @@ function setHighlight(p: Props | null): void {
     if (map.getLayer('soc-hl-node')) map.setFilter('soc-hl-node', mine('n'));
     return;
   }
+  // A merged polity's old outline is gone, so it is not highlighted.
+  if (activeLens === 'polities' && mergedHidden.includes(p.k)) return;
   const id = p.k >= SUB_K ? 'sub-hl' : highlightLayerOf(activeLens);
   if (id && map.getLayer(id)) map.setFilter(id, highlightFilter(year, p.k));
   if (id === 'polity-hl' && map.getLayer('edit-hl')) {
@@ -1951,7 +2003,14 @@ function openPanel(p: Props): void {
   const province = p.k >= SUB_K;
   pName.textContent = name;
   pName.title = name;
-  pYears.textContent = province ? `Part of ${p.p} · ${p.era}` : fmtRange(p.s, p.e);
+  // Puppets (src/hex/puppets.ts): a realm member names its overlord in the slider year.
+  const headId = activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
+  const head = headId === undefined ? undefined : basePolityProps.find((x) => !x.g && x.s <= year && year <= x.e && (x.q || x.n) === headId);
+  pYears.textContent = province ? `Part of ${p.p} · ${p.era}` : head ? `Puppet of ${head.n} · ${fmtRange(p.s, p.e)}` : fmtRange(p.s, p.e);
+  if (activeLens === 'polities' && !province && !p.g) {
+    pHappy.innerHTML = happinessBar(BASE_HAPPINESS);
+    void tiles?.polityHappiness(p.q || p.n).then((v) => { if (ticket === panelTicket) pHappy.innerHTML = happinessBar(v); }).catch((error) => console.error(error));
+  }
   pKind.textContent = province ? 'Province' : civilizations ? 'People' : societies ? 'Society' : p.g ? 'Realm' : 'Polity';
   pSource.textContent = province ? 'Approximate borders' : civilizations || societies ? 'Curated' : 'Cliopatria';
   pFine.textContent = province
@@ -2135,6 +2194,8 @@ function updateLensButtons(): void {
 
 function setLens(next: Lens): void {
   if (next === activeLens) return;
+  // Play shows polities only (owner, 27 Nov 2026).
+  if (next !== 'polities' && conquest?.active()) return;
   if (!dataReady) {
     // Still loading: a click used to be dropped silently, so the lens looked broken. Remember the
     // choice; the load handler draws whatever lens is active once the data is in.
@@ -2147,11 +2208,12 @@ function setLens(next: Lens): void {
   if (next === 'societies' && !societyProps.length) return;
   if (next === 'biomes' && !biomeModel) return;
   closePanel();
+  // The painted world carries the political map only.
+  if (next !== 'polities') painted?.toggle(false);
   activeLens = next;
   syncLabelLayers();
   setLensVisibility();
   updateLensButtons();
-  conquest?.lensChanged(next === 'polities');
   if (next === 'biomes') renderBiomes(true);
   setYear(year);
   activeLabels()?.schedule();
@@ -2192,6 +2254,7 @@ let lastTime = 0;
 let fractionalYear = 0;
 let conquest: ReturnType<typeof initConquest> | undefined;
 let tiles: ReturnType<typeof initTiles> | undefined;
+let painted: ReturnType<typeof initPainted> | undefined;
 
 function stopPlaying(): void {
   playing = false;
@@ -2991,7 +3054,7 @@ map.on('load', async () => {
       }
       const fill = fillLayerOf(activeLens);
       const hits = fill
-        ? map.queryRenderedFeatures(event.point, { layers: fill === 'polity-fill' && map.getLayer('edit-fill') ? [fill, 'edit-fill'] : [fill] })
+        ? map.queryRenderedFeatures(event.point, { layers: (fill === 'polity-fill' ? [fill, 'edit-fill', 'ed-patch-fill'] : [fill]).filter((id) => map.getLayer(id)) })
         : [];
       // Provinces under the click: listed first when zoomed in, after the polity otherwise.
       // Looked up before anything else: a province must open even where no polity shape was hit
@@ -3066,17 +3129,24 @@ map.on('load', async () => {
     syncLabelLayers();
     setLensVisibility();
     conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
-      prepare: () => { stopPlaying(); setLens('polities'); if (editActive) editUi?.toggle(); closePanel(); },
+      prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
+      merged: (hidden, gone) => setMerged('conquest', hidden, gone),
       lock: (on) => {
-        for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn')) el.disabled = on;
+        for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn, #lens-toggle')) el.disabled = on;
       },
     });
     tiles = initTiles({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); },
-      onToggle: () => scheduleHash(),
+      merged: (hidden, gone) => setMerged('edit', hidden, gone), polityLens: () => activeLens === 'polities',
+      // The hex board covers the map lenses, so it opens over the political map.
+      onToggle: (on) => { if (on) { painted?.toggle(false); setLens('polities'); } scheduleHash(); },
       edit: { active: () => editActive, branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     tiles.setBranch();
+    const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
+    painted = initPainted({ map, base: BASE, year: () => year, drained,
+      prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
     if (params.get('tiles') === '1') void tiles.toggle(true);
+    else if (params.get('painted') === '1' && activeLens === 'polities') painted.toggle(true);
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);
     relabel();

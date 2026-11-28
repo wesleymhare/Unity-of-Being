@@ -1,0 +1,78 @@
+# Painted view
+
+Owner, 27 Nov 2026: the map should "look like the inkarnate", then "just like the tamriel thing
+stylistically" (reference: a painted Inkarnate-style map of Tamriel). Style only: all art is ours, drawn in
+code; nothing from Inkarnate or any game.
+
+Status: **built into the app** (not committed on 28 Nov; the owner has not judged it yet).
+
+## Using it
+
+- "Painted" button between Map and Tiles. URL: `&painted=1` with the Polities lens.
+- Borders box (left of the screen, under the view switch on phones), remembered in the browser.
+- It is a Polities view: choosing another lens or Tiles leaves it. Clicking a polity, edit mode and Play use
+  the ordinary map layers on top.
+
+## How it works
+
+| File in `src/painted/` | Does |
+| --- | --- |
+| `view.ts` | button, MapLibre `painted://` protocol, workers, two raster layers, light border styles |
+| `worker.ts` | paints tiles off the page, with a cancellable queue |
+| `geography.ts` | loads land, water, height, climate, polity names and cities; volcanoes typed here |
+| `tile.ts` | how large things are painted at each zoom |
+| `render.ts` | paints the ground, and the year's places (fields, roads, ships, towns, names) |
+| `stamps.ts` | all the art; mountains and hills are small lit height models |
+| `noise.ts` | seeded noise, so tiles join and repaints match |
+
+- Two layers: **ground** (repainted only when a lake drains) and **places** (repainted by decade, by quarter
+  century before 1000, at most every 1.2 s while the timeline plays).
+- Everything is seeded in world coordinates, so neighbouring tiles join.
+- Zoomed out, tiles are painted larger and shrunk (`stretch`), and town pictures shrink further than names
+  (`townScale`, `townIcon`).
+- One worker on touch devices, up to three otherwise; sharper screens get tiles up to 1.5 times denser.
+- Land, lake and river layers of the flat map are hidden while painted; paint settings are restored on leaving.
+
+## Data and what is not historical
+
+| Layer | Source | Note |
+| --- | --- | --- |
+| Borders, polity names | Cliopatria (Seshat), CC BY 4.0; Natural Earth from 2016 | approximate, often disputed |
+| Coast, rivers, lakes | Natural Earth, public domain | rivers are the sparse 50 m set; historic lakes by year |
+| Height | AWS Terrain Tiles (SRTM, GMTED2010, ETOPO1 and others) | `public/data/painted/height.png`, about 20 km per pixel |
+| Climate | Köppen–Geiger, Rubel et al. (1951–2000) | **present-day** climate in every year |
+| Cities, populations | Reba, Reitsma & Seto 2016 (Chandler, Modelski), via `hex/meta.json` | only cities with a figure for the year |
+| Volcanoes | 12 typed into `geography.ts` | |
+| Mountain, hill, tree shapes and placement | generated from height and climate | decoration |
+| Woods, fields | invented | no historical land cover |
+| Roads, ships | invented | no data source |
+
+Rebuild the height picture: `python data/build-painted.py` (`npm run data:painted`; needs
+`npm run data:hex:download` first, plus Pillow and numpy). Font: IM Fell English, SIL OFL, `public/fonts/`.
+
+## Checked, 28 Nov (browser pane)
+
+Desktop 1280 px at map zooms 2.4, 5 and 7.6; 375 px; years 1500–1610; Borders on and off; Map, Painted and
+Tiles switching; leaving by lens; polity panel; Play up to choosing a nation. Type check and production build
+pass.
+
+## Limits
+
+- Not tried: a real phone (speed, memory), a capture or edit patch on top of the painting, the published site.
+- First load and each new area take several seconds to paint; timings in the browser pane were unreliable.
+- Trees and mountains are scattered anew at each whole zoom level.
+- Close zooms look plain and soft: the height data is coarse and there are few towns to show.
+- Publishing needs `public/data/painted/height.png` and `public/fonts/` committed.
+
+## Mockup (dev server only)
+
+`painted-mockup.html` (`src/painted/mockup.ts`): Italy and the Alps, 1500, with switches for names, borders and
+roads; `?full` shows the painting alone. Saved picture: `docs/mockups/painted-italy-1500.jpg`, taken with
+headless Edge (`--headless=new --window-size=2200,2407 --virtual-time-budget=90000 --screenshot=<file.png>`,
+a throwaway `--user-data-dir`).
+
+## Swapping in painted art
+
+`makeStamps` in `stamps.ts` is the only place that makes stamps; each is an image plus the point that sits on
+the ground. Transparent PNGs of our own can replace them (art brief in [HANDOFF.md](HANDOFF.md); no loader
+yet).

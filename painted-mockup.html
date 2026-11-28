@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painted mockup · Unity of Being</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #141b21; color: #eadfc2; font: 14px system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    header { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 8px 12px; }
+    header strong { font-family: Georgia, serif; }
+    header label { display: inline-flex; gap: 5px; align-items: center; }
+    button { background: #232d36; color: inherit; border: 1px solid #4a5560; border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+    #status { color: #9fb0b4; }
+    #stage { flex: 1; overflow: hidden; position: relative; touch-action: none; cursor: grab; }
+    #map { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+    body.full { overflow: hidden; }
+    body.full header { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Painted mockup</strong>
+    <label><input id="labels" type="checkbox" checked> Names</label>
+    <label><input id="borders" type="checkbox"> Borders</label>
+    <label title="There is no historical road data: these links between towns are made up"><input id="roads" type="checkbox" checked> Roads (made up)</label>
+    <button id="fit" type="button">Fit</button>
+    <span id="status" role="status">Loading…</span>
+  </header>
+  <div id="stage"><canvas id="map" aria-label="Painted map of Italy and the Alps in 1500"></canvas></div>
+  <script type="module" src="/src/painted/mockup.ts"></script>
+</body>
+</html>

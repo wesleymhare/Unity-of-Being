@@ -10,6 +10,8 @@ export interface OwnerOverride {
   core: Float32Array;
   colour: (key: number) => string;
   name: (key: number) => string;
+  /** The owner key a key is a puppet of (0 = none). */
+  overlord?: (key: number) => number;
   /** Bumped by the mode whenever owner or core changes. */
   version: number;
 }

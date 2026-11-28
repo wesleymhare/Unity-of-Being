@@ -83,6 +83,20 @@ check(camp.attack(x, y, camp.nation(x).troops).reason?.startsWith('No shared bor
 r = camp.attack(x, y, camp.nation(x).troops, landing);
 check(r.ok && r.taken.includes(landing), 'a sea landing on a coastal tile takes that tile first');
 
+// Fleets: they cross over time and attack on arrival.
+camp = fresh(); for (const n of camp.nations) n.ai = false;
+camp.declare(x, y); setTroops(camp, x, y, 20); // far stronger, so regrowth during the voyage cannot change the result
+const sailing = camp.nation(x).troops, sent = camp.sail(x, y, sailing, landing);
+check(sent.ok && camp.owner[landing] === y && camp.nation(x).troops < 1, 'a fleet leaves with its troops and takes nothing yet');
+check(sent.fleet.path.length > 1 && sent.fleet.path.at(-1) === board.hexes[landing] && camp.owner[board.slot[sent.fleet.path[0]]] === x, `it routes from the home coast to the landing (${sent.fleet.path.length} hexes)`);
+check(!camp.sail(x, y, 10, landing).ok, 'one fleet at a time against an enemy');
+while (camp.fleets.length) camp.tick(0.1);
+check(camp.owner[landing] === x, 'on arrival the landing tile falls');
+camp = fresh(); for (const n of camp.nations) n.ai = false;
+camp.declare(x, y); camp.sail(x, y, camp.nation(x).troops / 2, landing); camp.peace(x, y);
+while (camp.fleets.length) camp.tick(0.1);
+check(camp.owner[landing] === y, 'peace turns a fleet back');
+
 // Time: core grows, wealth accrues, and a second of game time stays fast with every nation thinking.
 camp = fresh(); camp.player = a; for (const n of camp.nations) n.ai = false;
 camp.declare(a, b); setTroops(camp, a, b, 1.0001); r = camp.attack(a, b, camp.nation(a).troops);
@@ -93,6 +107,28 @@ const busy = fresh(); const t1 = performance.now(); for (let i = 0; i < 100; i++
 check(Math.abs(camp.core[r.taken[0]] - (r.core + 0.1)) < 0.005, `core rises 10 points over 10 s (${(r.core * 100).toFixed(0)}% → ${(camp.core[r.taken[0]] * 100).toFixed(0)}%)`);
 check(camp.nation(a).treasury > 0, 'treasury accrues');
 check(ms < 60 && aiMs < 60, `one game second of ticks: ${ms.toFixed(1)} ms; with every computer nation thinking ${aiMs.toFixed(1)} ms`);
+
+// Puppets: members of a headed realm answer to its head; leagues of equals stay independent.
+const P = await import(pathToFileURL(`${repo}/src/hex/puppets.ts`).href);
+const heads = P.overlords(YEAR, props);
+const idOfName = (n) => { const p = props.find((q) => !q.g && q.n === n && q.s <= YEAR && q.e >= YEAR); return p && (p.q || p.n); };
+check(heads.get(idOfName('County of Foix')) === idOfName('Kingdom of France'), `County of Foix is France's puppet in ${YEAR} (${heads.size} puppets that year)`);
+check(![...heads.values()].some((v) => heads.has(v)), 'no puppet of a puppet');
+check(P.overlords(-600, props).size === 0, 'a league of equals (Spring and Autumn states) has no puppets in 600 BCE');
+const withHeads = seeds.map((s) => ({ ...s, overlord: heads.get(s.key) }));
+camp = new C.Campaign(board, owners, withHeads, people, wealth, 7);
+const head = id(camp, 'Kingdom of France'), vassal = camp.nations.find((n) => n.overlord === head);
+const foe = camp.nations.find((n) => !n.overlord && n.id !== head && camp.tilesOf(n.id).length > 100 && camp.front(n.id, head).length);
+check(!!vassal && !!foe, `France has a puppet: ${vassal?.name}`);
+camp.declare(head, vassal.id);
+check(!camp.nation(head).war.has(vassal.id), 'no war between an overlord and its puppet');
+camp.declare(foe.id, vassal.id);
+check(camp.nation(foe.id).war.has(head) && camp.nation(head).war.has(foe.id), 'declaring on a puppet brings in the overlord');
+camp.peace(foe.id, head);
+check(!camp.nation(foe.id).war.has(vassal.id), 'peace covers the puppet');
+camp.declare(foe.id, head); setTroops(camp, foe.id, head, 3.2);
+camp.attack(foe.id, head, camp.nation(foe.id).troops);
+check(!camp.nation(head).alive && vassal.overlord === 0 && vassal.war.size === 0, 'annexing the overlord frees the puppet');
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall conquest checks passed');
 process.exit(failures ? 1 : 0);

@@ -4,12 +4,15 @@
  * editor, speed, the #year range) so src/main.ts keeps driving them, and adds:
  *  - the era name under the year (click: the era's page, as the old carets did),
  *  - an overview strip of every era to scale, with the #year range on it and a bracket over the zoom window,
- *  - a zoom strip (100, 500 or 2,000 years) with ticks, to drag the year finely.
+ *  - a zoom strip (500 years) with ticks, to drag the year finely.
+ * The dock centres the year between its step arrows; the speed list shows only while playing.
  */
 import { HISTORY_ERAS, eraAt } from './history-eras';
 import './timeline-bar.css';
 
 const STEP_LABEL: Record<string, string> = { '-100': '«', '-10': '‹', '10': '›', '100': '»' };
+/** Years the zoom strip spans. */
+const ZOOM_YEARS = 500;
 const fmt = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
 /** Muted band colour for an era, steady across reloads. */
 const bandColour = (i: number): string => `hsl(${(i * 47 + 20) % 360} 26% 33%)`;
@@ -34,12 +37,13 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   const era = document.createElement('button');
   era.type = 'button'; era.className = 'tb-era'; era.title = 'About this era';
   yearWrap.append(era);
-  const zoomSel = document.createElement('select');
-  zoomSel.className = 'tb-zoom-sel'; zoomSel.setAttribute('aria-label', 'Zoom strip span');
-  for (const [v, t] of [['100', '100 yr'], ['500', '500 yr'], ['2000', '2,000 yr']]) zoomSel.append(new Option(t, v, v === '500', v === '500'));
   const right = document.createElement('div');
   right.className = 'tb-right';
-  right.append(speed, zoomSel);
+  right.append(speed);
+  // src/main.ts labels the play button "Pause" while the years are running.
+  const showSpeed = (): void => { right.hidden = play.getAttribute('aria-label') !== 'Pause'; };
+  new MutationObserver(showSpeed).observe(play, { attributes: true, attributeFilter: ['aria-label'] });
+  showSpeed();
   // Wrappers keep the class "step": src/main.ts wires hold-to-repeat onto `.step button` after this runs.
   const group = (...buttons: (HTMLButtonElement | null)[]): HTMLElement => {
     const g = document.createElement('span'); g.className = 'step tb-steps'; g.setAttribute('role', 'group');
@@ -47,7 +51,10 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   };
   const back = group(step('-100'), step('-10')), ahead = group(step('10'), step('100'));
   back.setAttribute('aria-label', 'Earlier'); ahead.setAttribute('aria-label', 'Later');
-  dock.append(play, back, yearWrap, ahead, right);
+  const middle = document.createElement('div');
+  middle.className = 'tb-middle';
+  middle.append(back, yearWrap, ahead);
+  dock.append(play, middle, right);
   era.addEventListener('click', () => {
     // The era-timeline module owns the era page; its (hidden) marker for the current era opens it.
     root.querySelector<HTMLButtonElement>('.era-marker[data-current]')?.click();
@@ -90,17 +97,17 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   root.replaceChildren(dock, overRow, zoom, ...[...root.children].filter((c) => c.classList.contains('controls') || c.classList.contains('step') || c.classList.contains('scrub')));
   // The emptied old rows stay (hidden) so nothing that looks them up breaks.
 
-  let year = Number(slider.value), w0 = min, width = 500, dragging = false, drawnKey = '';
+  const width = ZOOM_YEARS;
+  let year = Number(slider.value), w0 = min, dragging = false, drawnKey = '';
   const locked = (): boolean => slider.disabled;
 
   function windowFor(y: number): void {
-    width = Number(zoomSel.value);
     if (dragging) return;
-    if (y < w0 + width * 0.1 || y > w0 + width * 0.9 || drawnKey.split('|')[1] !== String(width)) w0 = Math.round(y - width / 2);
+    if (!drawnKey || y < w0 + width * 0.1 || y > w0 + width * 0.9) w0 = Math.round(y - width / 2);
     w0 = Math.max(min, Math.min(max - width, w0));
   }
   function drawZoom(): void {
-    const key = `${w0}|${width}`;
+    const key = String(w0);
     if (key !== drawnKey) {
       drawnKey = key;
       inner.replaceChildren();
@@ -113,7 +120,7 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
         d.style.left = `${((s - w0) / width) * 100}%`; d.style.width = `${((t - s) / width) * 100}%`; d.style.background = bandColour(i);
         inner.append(d);
       });
-      const tick = width <= 100 ? 5 : width <= 500 ? 10 : 50, label = width <= 100 ? 20 : width <= 500 ? 100 : 500;
+      const tick = 10, label = 100;
       for (let y = Math.ceil(w0 / tick) * tick; y <= w1; y += tick) {
         const x = ((y - w0) / width) * 100, major = y % label === 0;
         const t = document.createElement('div');
@@ -143,7 +150,6 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   const stop = (): void => { if (!dragging) return; dragging = false; windowFor(year); drawZoom(); };
   zoom.addEventListener('pointerup', stop);
   zoom.addEventListener('pointercancel', stop);
-  zoomSel.addEventListener('change', () => { drawnKey = ''; w0 = Math.round(year - Number(zoomSel.value) / 2); windowFor(year); drawZoom(); });
   new ResizeObserver(() => { drawnKey = ''; drawZoom(); }).observe(zoom);
 
   function update(y: number): void {

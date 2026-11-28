@@ -1,0 +1,429 @@
+/**
+ * Painted view renderer (owner, 27 Nov 2026: "look just like the tamriel thing stylistically"). Paints any
+ * rectangle of the world, so the app's map tiles and the mockup page use the same code. Two layers:
+ *
+ *   paintGround   sea and coast rings, ground blended from climate and height, water, mountains, woods
+ *   paintPlaces   fields, roads, towns, ships and town names for one year, on a clear background
+ *
+ * Everything random is keyed to world position, so neighbouring tiles join and a repaint is identical.
+ * docs/PAINTED.md has the design.
+ */
+import { clamp, fbm, hash, mix, noise, seeded, smooth, type RGB } from './noise.ts';
+import { SUPER, type Stamp, type Stamps } from './stamps.ts';
+
+/** A line or ring in Web Mercator, 0..1 across the world, as x, y pairs, with its bounds. */
+export interface Line { pts: Float64Array; x0: number; y0: number; x1: number; y1: number }
+export interface Geography {
+  land: Line[]; lakes: Line[]; rivers: Line[];
+  /** Metres above sea level at a Mercator position; 0 at sea. */
+  height: (x: number, y: number) => number;
+  /** Köppen class code there, '' where unknown. */
+  climate: (x: number, y: number) => string;
+  /** Degrees north of a Mercator y. */
+  latitude: (y: number) => number;
+  volcanoes: { x: number; y: number; size: number }[];
+}
+export interface Town { name: string; x: number; y: number; pop: number }
+/** Design pixels: the world is `world` wide; the picture starts at (left, top); `unit` canvas px each. */
+export interface View { world: number; left: number; top: number; width: number; height: number; unit: number }
+
+type G = OffscreenCanvasRenderingContext2D;
+/** How far outside a picture things are still painted, so that nothing is cut at a tile edge. */
+const PAD = 120;
+
+const canvas = (w: number, h: number): [OffscreenCanvas, G] => {
+  const c = new OffscreenCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
+  return [c, c.getContext('2d', { willReadFrequently: true })!];
+};
+interface Box { x: number; y: number; w: number; h: number }
+
+/** Lines near the box, in design pixels, with a hand-drawn wobble. */
+function trace(lines: Line[], view: View, box: Box, step: number, amp: number, closed: boolean): Path2D {
+  const W = view.world, path = new Path2D(), reach = 30;
+  const x0 = box.x - reach, y0 = box.y - reach, x1 = box.x + box.w + reach, y1 = box.y + box.h + reach;
+  for (const line of lines) {
+    for (const turn of [-1, 0, 1]) {
+      if ((line.x1 + turn) * W < x0 || (line.x0 + turn) * W > x1 || line.y1 * W < y0 || line.y0 * W > y1) continue;
+      const p = line.pts, n = p.length / 2, last = closed ? n : n - 1;
+      const point = (x: number, y: number, first: boolean): void => {
+        const wx = x + (fbm(x / 15, y / 15, 31) - 0.5) * amp * 2, wy = y + (fbm(x / 15, y / 15, 57) - 0.5) * amp * 2;
+        if (first) path.moveTo(wx, wy); else path.lineTo(wx, wy);
+      };
+      for (let i = 0; i < last; i++) {
+        const ax = (p[i * 2] + turn) * W, ay = p[i * 2 + 1] * W, k = (i + 1) % n;
+        const bx = (p[k * 2] + turn) * W, by = p[k * 2 + 1] * W;
+        const near = Math.max(ax, bx) >= x0 && Math.min(ax, bx) <= x1 && Math.max(ay, by) >= y0 && Math.min(ay, by) <= y1;
+        const parts = near ? Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / step)) : 1;
+        for (let s = 0; s < parts; s++) point(ax + ((bx - ax) * s) / parts, ay + ((by - ay) * s) / parts, i === 0 && s === 0);
+      }
+      if (closed) path.closePath();
+      else point((p[(n - 1) * 2] + turn) * W, p[(n - 1) * 2 + 1] * W, false);
+    }
+  }
+  return path;
+}
+
+/** A soft picture computed on a coarse grid that is fixed to the world, then enlarged. */
+function wash(g: G, box: Box, cell: number, colour: (x: number, y: number) => RGB): void {
+  const i0 = Math.floor(box.x / cell) - 1, j0 = Math.floor(box.y / cell) - 1;
+  const nx = Math.ceil(box.w / cell) + 3, ny = Math.ceil(box.h / cell) + 3;
+  const [small, sg] = canvas(nx, ny), img = sg.createImageData(nx, ny);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const c = colour((i0 + i + 0.5) * cell, (j0 + j + 0.5) * cell), at = (j * nx + i) * 4;
+    img.data[at] = c[0]; img.data[at + 1] = c[1]; img.data[at + 2] = c[2]; img.data[at + 3] = 255;
+  }
+  sg.putImageData(img, 0, 0);
+  g.imageSmoothingEnabled = true;
+  g.drawImage(small, i0 * cell, j0 * cell, nx * cell, ny * cell);
+}
+
+/** Points on a jittered grid fixed to the world. */
+function scatter(box: Box, spacing: number, salt: number, each: (x: number, y: number, r: (n: number) => number) => void): void {
+  const j1 = Math.ceil((box.y + box.h) / spacing), i1 = Math.ceil((box.x + box.w) / spacing);
+  for (let j = Math.floor(box.y / spacing) - 1; j <= j1; j++) {
+    for (let i = Math.floor(box.x / spacing) - 1; i <= i1; i++) {
+      const x = (i + (j & 1) * 0.5 + (hash(i, j, salt) - 0.5) * 0.85) * spacing;
+      const y = (j + (hash(i, j, salt + 1) - 0.5) * 0.85) * spacing;
+      each(x, y, (n) => hash(i, j, salt + 2 + n));
+    }
+  }
+}
+
+interface Put { s: Stamp; x: number; y: number; k: number; flip: boolean }
+function put(g: G, { s, x, y, k, flip }: Put): void {
+  const w = (s.img.width / SUPER) * k, h = (s.img.height / SUPER) * k;
+  if (!flip) { g.drawImage(s.img, x - s.ax * k, y - s.ay * k, w, h); return; }
+  g.save(); g.translate(x, y); g.scale(-1, 1); g.drawImage(s.img, -s.ax * k, -s.ay * k, w, h); g.restore();
+}
+const pick = (list: Stamp[], v: number): Stamp => list[Math.floor(v * list.length) % list.length];
+
+// ---- Ground colours -------------------------------------------------------------------------------------
+/** Two colours per climate class, mixed by noise. */
+function earthTones(code: string): [RGB, RGB] {
+  if (code.startsWith('Cs')) return [[150, 146, 70], [190, 168, 92]];
+  if (code.startsWith('BS')) return [[170, 140, 76], [206, 176, 102]];
+  if (code.startsWith('BW')) return [[208, 170, 104], [236, 208, 142]];
+  if (code === 'ET') return [[134, 128, 94], [168, 160, 128]];
+  if (code === 'EF') return [[216, 222, 224], [240, 242, 240]];
+  if (code === 'Dfc' || code === 'Dfd' || code === 'Dsc' || code === 'Dwc' || code === 'Dwd') return [[84, 100, 52], [122, 128, 64]];
+  if (code.startsWith('D')) return [[98, 122, 50], [150, 160, 70]];
+  if (code === 'Af' || code === 'Am') return [[62, 90, 36], [108, 132, 50]];
+  if (code === 'Aw' || code === 'As') return [[134, 138, 58], [190, 168, 82]];
+  return [[104, 132, 48], [164, 174, 74]];
+}
+const warmDry = (code: string): boolean => code.startsWith('Cs') || code.startsWith('BS') || code.startsWith('BW');
+/** Height above which mountains stand white: lower towards the poles. */
+const snowline = (lat: number): number => clamp(2850 - Math.max(0, Math.abs(lat) - 42) * 85 + Math.max(0, 32 - Math.abs(lat)) * 90, 500, 4600);
+
+export function paintGround(geo: Geography, stamps: Stamps, view: View): OffscreenCanvas {
+  const W = view.world, u = view.unit;
+  const box: Box = { x: view.left - PAD, y: view.top - PAD, w: view.width + PAD * 2, h: view.height + PAD * 2 };
+  const [full, g] = canvas(box.w * u, box.h * u);
+  const world = (c: G): void => { c.setTransform(u, 0, 0, u, -box.x * u, -box.y * u); c.lineJoin = 'round'; c.lineCap = 'round'; };
+  world(g);
+
+  const height = (x: number, y: number): number => geo.height(x / W, y / W);
+  const climate = (x: number, y: number): string => geo.climate(x / W, y / W);
+  const coast = trace(geo.land, view, box, 4.5, 2.8, true);
+  const lakes = trace(geo.lakes, view, box, 4, 2, true);
+  const rivers = trace(geo.rivers, view, box, 6, 6.5, false);
+
+  // ---- Sea -------------------------------------------------------------------------------------------
+  wash(g, box, 4, (x, y) => {
+    const broad = fbm(x / 210, y / 210, 3), cloud = fbm(x / 62, y / 62, 5), grain = noise(x / 7, y / 7, 4) - 0.5;
+    const c = mix([84, 111, 115], [112, 142, 143], smooth(0.22, 0.8, broad * 0.7 + cloud * 0.3));
+    return [c[0] + grain * 7, c[1] + grain * 7, c[2] + grain * 7];
+  });
+  for (const [width, alpha] of [[76, 0.045], [56, 0.06], [40, 0.08], [28, 0.1], [17, 0.13], [9, 0.18]]) {
+    g.strokeStyle = `rgba(168,206,200,${alpha})`; g.lineWidth = width; g.stroke(coast);
+  }
+  // Thin pale rings echoing the shore.
+  const [ring, rg] = canvas(box.w * u, box.h * u);
+  for (const [reach, alpha] of [[5.5, 0.75], [10.5, 0.55], [16, 0.38], [22.5, 0.22]]) {
+    rg.setTransform(1, 0, 0, 1, 0, 0); rg.clearRect(0, 0, ring.width, ring.height); world(rg);
+    rg.globalCompositeOperation = 'source-over'; rg.strokeStyle = `rgba(196,222,214,${alpha})`; rg.lineWidth = reach * 2 + 1.5; rg.stroke(coast);
+    rg.globalCompositeOperation = 'destination-out'; rg.strokeStyle = '#000'; rg.lineWidth = reach * 2 - 0.9; rg.stroke(coast);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ring, 0, 0); world(g);
+  }
+
+  // ---- Land ------------------------------------------------------------------------------------------
+  /** Woods grow in patches, thicker on slopes and in cool wet climates. */
+  const woodiness = (x: number, y: number, h: number, code: string): number =>
+    fbm(x / 74, y / 74, 83) * 0.75 + fbm(x / 24, y / 24, 87) * 0.25 + smooth(200, 900, h) * 0.13 +
+    (code.startsWith('BW') ? -0.6 : warmDry(code) ? -0.07 : code.startsWith('D') || code === 'Af' ? 0.08 : code === 'ET' || code === 'EF' ? -0.2 : 0);
+
+  const [earth, eg] = canvas(box.w * u, box.h * u);
+  world(eg);
+  wash(eg, box, 2.5, (x, y) => {
+    // Warp the lookups so that climate edges wander and blend instead of following the data grid.
+    const wx = x + (fbm(x / 60, y / 60, 11) - 0.5) * 70, wy = y + (fbm(x / 60, y / 60, 17) - 0.5) * 70;
+    const mixNoise = smooth(0.3, 0.72, fbm(x / 90, y / 90, 23));
+    let r = 0, gg = 0, b = 0;
+    const code = climate(wx, wy);
+    for (const [dx, dy] of [[0, 0], [-19, 8], [15, -16], [9, 18]]) {
+      const [a, z] = earthTones(climate(wx + dx, wy + dy));
+      r += a[0] + (z[0] - a[0]) * mixNoise; gg += a[1] + (z[1] - a[1]) * mixNoise; b += a[2] + (z[2] - a[2]) * mixNoise;
+    }
+    let c: RGB = [r / 4, gg / 4, b / 4];
+    const h = height(x, y) * (0.84 + 0.32 * fbm(x / 38, y / 38, 7));
+    const dry = code.startsWith('BW');
+    c = mix(c, [178, 146, 82], smooth(0.6, 0.8, fbm(x / 150, y / 150, 29)) * (dry ? 0.2 : 0.5));
+    c = mix(c, [190, 190, 96], smooth(0.62, 0.84, fbm(x / 46, y / 46, 33)) * (dry ? 0 : 0.45));
+    c = mix(c, [62, 80, 34], smooth(0.59, 0.76, woodiness(x, y, h, code)) * 0.62);
+    // Patches of bare ochre earth break up the green.
+    c = mix(c, [156, 118, 60], smooth(0.66, 0.84, fbm(x / 64, y / 64, 47)) * (dry ? 0.25 : 0.55));
+    c = mix(c, dry ? [168, 124, 78] : [126, 108, 68], smooth(450, 1300, h));
+    c = mix(c, [128, 112, 94], smooth(1300, 2300, h));
+    const snow = snowline(geo.latitude(y / W));
+    c = mix(c, [220, 224, 224], smooth(snow - 380, snow + 220, h + (fbm(x / 26, y / 26, 37) - 0.5) * 900));
+    const slope = height(x - 7, y - 7) - height(x + 7, y + 7);
+    const light = 1 + clamp(-slope / 1300, -0.22, 0.22) + (fbm(x / 10, y / 10, 41) - 0.5) * 0.2 + (noise(x / 3.4, y / 3.4, 43) - 0.5) * 0.09;
+    return [c[0] * light, c[1] * light, c[2] * light];
+  });
+  // Brush dabs.
+  scatter(box, 7, 700, (x, y, r) => {
+    eg.fillStyle = r(0) < 0.58 ? `rgba(34,40,8,${0.07 + r(1) * 0.15})` : `rgba(240,226,150,${0.06 + r(1) * 0.13})`;
+    eg.beginPath(); eg.ellipse(x, y, 0.8 + r(2) * 2.2, 0.6 + r(3) * 1.1, -0.4, 0, 7); eg.fill();
+  });
+  // Sandy edge inside the shore.
+  eg.strokeStyle = 'rgba(206,188,128,.45)'; eg.lineWidth = 11; eg.stroke(coast);
+  eg.strokeStyle = 'rgba(226,209,150,.75)'; eg.lineWidth = 4.2; eg.stroke(coast);
+  g.save(); g.clip(coast, 'evenodd'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(earth, 0, 0); g.restore(); world(g);
+  g.strokeStyle = 'rgba(58,60,46,.85)'; g.lineWidth = 1.25; g.stroke(coast);
+
+  // ---- Rivers and lakes ------------------------------------------------------------------------------
+  g.save(); g.clip(coast, 'evenodd');
+  for (const [width, colour] of [[7.6, 'rgba(60,66,34,.5)'], [5.2, '#7ea2a2'], [2.6, '#8fb3b0']] as const) { g.strokeStyle = colour; g.lineWidth = width; g.stroke(rivers); }
+  g.strokeStyle = 'rgba(54,56,32,.75)'; g.lineWidth = 3.6; g.stroke(lakes);
+  g.fillStyle = '#759a9c'; g.fill(lakes, 'evenodd');
+  g.save(); g.clip(lakes, 'evenodd');
+  for (const [width, colour] of [[13, 'rgba(196,222,214,.32)'], [8, '#759a9c'], [4.5, 'rgba(196,222,214,.65)'], [2, '#759a9c']] as const) { g.strokeStyle = colour; g.lineWidth = width; g.stroke(lakes); }
+  g.restore();
+  g.restore();
+
+  // ---- Scenery ---------------------------------------------------------------------------------------
+  // A one-sample-per-design-pixel mask of dry land away from water.
+  const [mask, mg] = canvas(box.w, box.h);
+  mg.translate(-box.x, -box.y); mg.lineJoin = 'round'; mg.lineCap = 'round';
+  mg.fillStyle = '#fff'; mg.fill(coast, 'evenodd');
+  mg.strokeStyle = '#000'; mg.lineWidth = 7; mg.stroke(coast);
+  mg.fillStyle = '#000'; mg.fill(lakes, 'evenodd'); mg.lineWidth = 7; mg.stroke(lakes); mg.lineWidth = 9; mg.stroke(rivers);
+  const dots = mg.getImageData(0, 0, mask.width, mask.height).data;
+  const dry = (x: number, y: number): boolean => {
+    const i = Math.floor(x - box.x), j = Math.floor(y - box.y);
+    return i >= 0 && j >= 0 && i < mask.width && j < mask.height && dots[(j * mask.width + i) * 4] > 160;
+  };
+  const inside = (margin: number): Box => ({ x: view.left - margin, y: view.top - margin, w: view.width + margin * 2, h: view.height + margin * 2 });
+  const puts: Put[] = [];
+  const taken = new Set<number>();
+  const cell = (x: number, y: number): number => Math.floor(y / 7) * 100003 + Math.floor(x / 7);
+  const block = (x: number, y: number, r: number): void => { for (let dy = -r; dy <= r * 0.45; dy += 7) for (let dx = -r; dx <= r; dx += 7) taken.add(cell(x + dx, y + dy)); };
+
+  for (const v of geo.volcanoes) {
+    const x = v.x * W, y = v.y * W;
+    if (x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h) continue;
+    puts.push({ s: stamps.volcano, x, y: y + 5, k: v.size, flip: false });
+    block(x, y, 36 * v.size);
+  }
+  // Mountains: coloured by the country they stand in, white above the snow line, a few giants.
+  scatter(inside(110), 28, 100, (x, y, r) => {
+    if (!dry(x, y)) return;
+    const h = height(x, y);
+    if (h < 450) return;
+    let lo = h, hi = h;
+    for (const [dx, dy] of [[17, 0], [-17, 0], [0, 17], [0, -17], [12, 12], [-12, -12]]) { const n = height(x + dx, y + dy); if (n < lo) lo = n; if (n > hi) hi = n; }
+    const rough = hi - lo;
+    if (h < 760 && rough < 360) return;
+    if (h < 1500 && rough < 230 && r(5) < 0.8) return; // High plateaus are mostly open ground.
+    const snow = snowline(geo.latitude(y / W)), v = h + (r(1) - 0.5) * 620, code = climate(x, y);
+    const kind = code === 'EF' || v > snow + 80 ? 'snow' : v > snow - 850 ? 'alpine' : warmDry(code) ? 'brown' : h > 1500 ? (r(6) < 0.6 ? 'brown' : 'green') : r(6) < 0.25 ? 'brown' : 'green';
+    const giant = r(4) < 0.12 && h > 1400;
+    let k = (0.6 + smooth(700, 2900, h) * 0.55 + (r(0) - 0.5) * 0.3) * (giant ? 1.4 : 1);
+    if (!dry(x - 26 * k, y) || !dry(x + 26 * k, y)) k *= 0.62;
+    puts.push({ s: pick(stamps.mountain[kind], r(2)), x, y: y + 3, k, flip: r(3) < 0.22 });
+    block(x, y, 18 * k);
+  });
+  scatter(inside(70), 19, 200, (x, y, r) => {
+    if (!dry(x, y) || taken.has(cell(x, y))) return;
+    const h = height(x, y);
+    const rough = Math.abs(height(x + 13, y) - height(x - 13, y)) + Math.abs(height(x, y + 13) - height(x, y - 13));
+    const code = climate(x, y), arid = code.startsWith('BW');
+    if (rough < 120 && !(arid && r(4) < 0.06)) return;
+    if (r(0) > smooth(90, 480, rough) * 0.85 && !arid) return;
+    const kind = h > snowline(geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (r(5) < 0.55 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && r(5) < 0.65) ? 'brown' : 'green';
+    puts.push({ s: pick(stamps.hill[kind], r(1)), x, y, k: 0.7 + r(2) * 0.5, flip: r(3) < 0.3 });
+    block(x, y, 7);
+  });
+  scatter(inside(24), 6.6, 300, (x, y, r) => {
+    if (!dry(x, y)) return;
+    const covered = taken.has(cell(x, y));
+    if (covered && r(7) < 0.78) return;
+    const h = height(x, y);
+    const code = climate(x, y), snow = snowline(geo.latitude(y / W));
+    if (h > snow - 250 && r(8) < 0.9) return;
+    if (code === 'EF') return;
+    const wood = woodiness(x, y, h, code), arid = code.startsWith('BW'), dryish = warmDry(code);
+    if (arid) {
+      if (r(5) < 0.012) puts.push({ s: pick(stamps.dune, r(2)), x, y, k: 0.8 + r(3) * 0.7, flip: r(4) < 0.5 });
+      else if (r(5) < 0.016) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.7 + r(3) * 0.5, flip: false });
+      else if (r(5) < 0.0172) puts.push({ s: pick(stamps.palm, r(2)), x, y, k: 0.9, flip: false });
+      return;
+    }
+    const dense = wood > 0.635;
+    // Outside the woods, single trees are sprinkled over the plains.
+    const chance = dense ? 0.9 : code === 'ET' ? 0.02 : wood > 0.56 ? 0.34 : dryish ? 0.06 : 0.085;
+    if (r(0) > chance) {
+      if ((code === 'ET' || code.startsWith('BS')) && r(5) < 0.012) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.6 + r(3) * 0.4, flip: false });
+      return;
+    }
+    const cold = code === 'ET' || code === 'Dfc' || code === 'Dsc' || code === 'Dwc';
+    let list = stamps.pine;
+    if (h > snow - 700 || (cold && geo.latitude(y / W) > 62)) list = stamps.snowPine;
+    else if (code.startsWith('Cs')) list = r(1) < 0.2 ? stamps.cypress : r(1) < 0.68 ? stamps.scrub : stamps.pine;
+    else if (dryish) list = stamps.scrub;
+    else if (code.startsWith('A')) list = r(1) < 0.08 ? stamps.palm : stamps.leaf;
+    else if (!cold && h < 800) list = noise(x / 120, y / 120, 91) + (r(1) - 0.5) * 0.35 > 0.5 ? stamps.leaf : stamps.pine;
+    puts.push({ s: pick(list, r(2)), x, y, k: (dense ? 0.95 : 0.8) + r(3) * 0.36, flip: r(4) < 0.5 });
+  });
+  puts.sort((a, b) => a.y - b.y);
+  for (const p of puts) put(g, p);
+
+  const [out, og] = canvas(view.width * u, view.height * u);
+  og.drawImage(full, -PAD * u, -PAD * u);
+  return out;
+}
+
+// ---- Places ---------------------------------------------------------------------------------------------
+interface Placed extends Town { dx: number; dy: number; stamp: 'hamlet' | 'village' | 'town' | 'city'; r: number; label: { x: number; y: number; size: number; w: number } | null }
+/** `scale` is design pixels per screen pixel: above 1 when zoomed far out, so towns and names stay readable. */
+export interface Layout { world: number; scale: number; icon: number; font: string; placed: Placed[] }
+
+/** How much larger than painted a settlement is drawn. */
+const TOWN_SCALE = 1.18;
+const kindOf = (pop: number): [Placed['stamp'], number] => (pop >= 90000 ? ['city', 40] : pop >= 30000 ? ['town', 28] : pop >= 9000 ? ['village', 20] : ['hamlet', 12]);
+/** The smallest town shown when the world is this many design pixels wide. */
+const smallest = (world: number): number => (world < 2500 ? 250000 : world < 5000 ? 120000 : world < 10000 ? 70000 : world < 20000 ? 35000 : world < 40000 ? 12000 : 0);
+
+/** Which towns show at this size and where their names go: decided once for the whole world, so tiles agree. */
+export function layoutTowns(towns: Town[], world: number, font: string, scale = 1, reserved: [number, number, number, number][] = [], icon = 1): Layout {
+  const [, g] = canvas(1, 1);
+  const floor = smallest(world / scale), cellSize = 128 * scale;
+  const grid = new Map<string, [number, number, number, number][]>();
+  const cells = (b: [number, number, number, number]): string[] => {
+    const out: string[] = [];
+    for (let j = Math.floor(b[1] / cellSize); j <= Math.floor(b[3] / cellSize); j++) for (let i = Math.floor(b[0] / cellSize); i <= Math.floor(b[2] / cellSize); i++) out.push(`${i},${j}`);
+    return out;
+  };
+  const free = (b: [number, number, number, number]): boolean => cells(b).every((k) => !(grid.get(k) ?? []).some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]));
+  const take = (b: [number, number, number, number]): void => { for (const k of cells(b)) { const list = grid.get(k); if (list) list.push(b); else grid.set(k, [b]); } };
+  const placed: Placed[] = [];
+  const clear = (b: [number, number, number, number]): boolean => !reserved.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  for (const t of towns.filter((t) => t.pop >= floor).sort((a, b) => b.pop - a.pop || a.name.localeCompare(b.name))) {
+    const [stamp, radius] = kindOf(t.pop), r = radius * scale * icon, dx = t.x * world, dy = t.y * world;
+    const spot: [number, number, number, number] = [dx - r * 0.55, dy - r * 0.55, dx + r * 0.55, dy + r * 0.3];
+    if (!free(spot)) continue;
+    take(spot);
+    const size = (t.pop >= 90000 ? 27 : t.pop >= 30000 ? 19.5 : 16) * scale;
+    g.font = `small-caps ${size}px ${font}`;
+    const w = g.measureText(t.name).width;
+    let label: Placed['label'] = null;
+    for (const [ox, oy] of [[0, r * 0.4 + size * 0.55], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
+      const b: [number, number, number, number] = [dx + ox - w / 2 - 1, dy + oy - size * 0.45, dx + ox + w / 2 + 1, dy + oy + size * 0.45];
+      if (!free(b) || !clear(b)) continue;
+      take(b);
+      label = { x: dx + ox, y: dy + oy, size, w };
+      break;
+    }
+    placed.push({ ...t, dx, dy, stamp, r, label });
+  }
+  return { world, scale, icon, font, placed };
+}
+
+/** White small capitals with a soft dark shadow. */
+export function writeName(g: G, text: string, x: number, y: number, size: number, font: string, opts: { italic?: boolean; spacing?: number; angle?: number; unit?: number } = {}): void {
+  g.save();
+  g.translate(x, y); g.rotate(opts.angle ?? 0);
+  g.font = `${opts.italic ? 'italic' : 'small-caps'} ${size}px ${font}`;
+  (g as unknown as { letterSpacing: string }).letterSpacing = `${opts.spacing ?? 0.3}px`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.shadowColor = 'rgba(8,8,4,.95)'; g.shadowBlur = Math.max(3, size * 0.32) * (opts.unit ?? 1);
+  g.strokeStyle = 'rgba(22,18,10,.62)'; g.lineWidth = Math.max(2, size * 0.14); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
+  g.shadowBlur = 0; g.fillStyle = '#f7f4ea'; g.fillText(text, 0, 0);
+  g.restore();
+}
+
+export interface PlaceOptions { roads: boolean; names: boolean }
+
+export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: Layout, options: PlaceOptions): OffscreenCanvas {
+  const W = view.world, u = view.unit, S = layout.scale;
+  /** Size of the pictures of towns and what stands round them; roads and names keep S. */
+  const I = S * layout.icon;
+  const [out, g] = canvas(view.width * u, view.height * u);
+  g.setTransform(u, 0, 0, u, -view.left * u, -view.top * u); g.lineJoin = 'round'; g.lineCap = 'round';
+  const margin = PAD * 3 * S;
+  const box: Box = { x: view.left - margin, y: view.top - margin, w: view.width + margin * 2, h: view.height + margin * 2 };
+  const near = layout.placed.filter((t) => t.dx > box.x && t.dy > box.y && t.dx < box.x + box.w && t.dy < box.y + box.h);
+  const atSea = (x: number, y: number): boolean => geo.height(x / W, y / W) <= 0;
+  const coast = trace(geo.land, view, { x: view.left, y: view.top, w: view.width, h: view.height }, 4.5, 2.8, true);
+
+  // Fields round the towns.
+  const puts: Put[] = [];
+  for (const t of near) {
+    const rnd = seeded(Math.floor(hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 5) * 1e9));
+    const count = Math.round(t.r / I / 4.5);
+    for (let i = 0; i < count; i++) {
+      const a = rnd() * Math.PI * 2, d = t.r * (1.05 + rnd() * 0.9), x = t.dx + Math.cos(a) * d, y = t.dy + Math.sin(a) * d * 0.65, s = pick(stamps.field, rnd()), k = (0.6 + rnd() * 0.3) * I;
+      if (!atSea(x, y) && geo.height(x / W, y / W) < 900) put(g, { s, x, y, k, flip: rnd() < 0.5 });
+    }
+  }
+
+  // Roads: invented links between neighbouring towns (there is no historical road data).
+  if (options.roads) {
+    const done = new Set<string>(), paths = new Path2D();
+    // Candidates reach further than the picture so that both neighbouring tiles see the same links.
+    for (const a of near) {
+      const others = layout.placed.map((b) => ({ b, d: Math.hypot(a.dx - b.dx, a.dy - b.dy) })).filter((n) => n.b !== a && n.d < 260 * S).sort((p, q) => p.d - q.d).slice(0, 3);
+      for (const { b, d } of others) {
+        const [from, to] = a.dx < b.dx || (a.dx === b.dx && a.dy < b.dy) ? [a, b] : [b, a];
+        const key = `${from.dx},${from.dy},${to.dx},${to.dy}`;
+        if (done.has(key)) continue;
+        done.add(key);
+        const steps = Math.max(2, Math.ceil(d / (6 * S))), nx = -(to.dy - from.dy) / (d || 1), ny = (to.dx - from.dx) / (d || 1), pts: [number, number][] = [];
+        let wet = 0;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps, x = from.dx + (to.dx - from.dx) * t, y = from.dy + (to.dy - from.dy) * t, bend = Math.sin(Math.PI * t);
+          const off = ((fbm(x / (48 * S), y / (48 * S), 71) - 0.5) * 66 + (noise(x / (12 * S), y / (12 * S), 73) - 0.5) * 12) * S * bend;
+          const px = x + nx * off, py = y + ny * off;
+          if (atSea(px, py)) wet++;
+          pts.push([px, py]);
+        }
+        if (wet > steps * 0.25) continue;
+        pts.forEach(([x, y], i) => (i ? paths.lineTo(x, y) : paths.moveTo(x, y)));
+      }
+    }
+    g.save(); g.clip(coast, 'evenodd');
+    g.strokeStyle = 'rgba(64,44,16,.7)'; g.lineWidth = 4.8 * S; g.stroke(paths);
+    g.strokeStyle = '#efe0ac'; g.lineWidth = 2.5 * S; g.stroke(paths);
+    g.restore();
+  }
+
+  // Ships off the larger ports.
+  for (const t of near) {
+    if (t.pop < 25000) continue;
+    const start = hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 9) * Math.PI * 2;
+    for (let i = 0; i < 12; i++) {
+      const a = start + (i * Math.PI) / 6, x = t.dx + Math.cos(a) * (t.r + 30 * S), y = t.dy + Math.sin(a) * (t.r + 22 * S);
+      if (![[0, 0], [14, 0], [-14, 0], [0, 12], [0, -14]].every(([dx, dy]) => { const px = x + dx * S, py = y + dy * S; return atSea(px, py) && !g.isPointInPath(coast, (px - view.left) * u, (py - view.top) * u, 'evenodd'); })) continue;
+      puts.push({ s: pick(stamps.ship, hash(i, Math.round(t.dx), 11)), x, y, k: 0.85 * I, flip: i % 2 === 0 });
+      break;
+    }
+  }
+  for (const t of near) {
+    const list = stamps[t.stamp];
+    puts.push({ s: pick(list, hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 7)), x: t.dx, y: t.dy, k: I * TOWN_SCALE * (t.stamp === 'city' ? 0.86 + Math.min(0.3, t.pop / 700000) : 1), flip: false });
+  }
+  puts.sort((a, b) => a.y - b.y);
+  for (const p of puts) put(g, p);
+  if (options.names) for (const t of near) if (t.label) writeName(g, t.name, t.label.x, t.label.y, t.label.size, layout.font, { unit: u });
+  return out;
+}

@@ -327,18 +327,22 @@ export function bannerImage(spec: BannerSpec, full: boolean): Img {
 }
 
 // ---- Yield plates ---------------------------------------------------------------------------------
-/** Key: y:<food>:<production>:<gold>. */
+/** Key: y:<food>:<production>:<gold text> (gold is an amount such as 840 or 21.7K). */
 export function yieldImage(key: string): Img {
-  const [, f, p, g] = key.split(':').map(Number);
-  const items = ([[f, '#7fc35a', '#1f3d12'], [p, '#e08a3c', '#3d1f08'], [g, '#f2cf4a', '#3d3008']] as [number, string, string][]).filter(([v]) => v > 0);
-  const W = Math.max(1, items.length) * 15 + 4, H = 15;
-  const [c, ctx] = canvas(W, H);
-  roundRect(ctx, 0, 0, W, H, 4); ctx.fillStyle = 'rgba(12,18,30,.75)'; ctx.fill();
-  items.forEach(([v, fill, ink], k) => {
-    const x = 2 + k * 15 + 6.5, y = H / 2;
-    ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
-    ctx.fillStyle = ink; ctx.font = '800 8px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(String(v), x, y + 0.5);
-  });
+  const [, f, p, g] = key.split(':');
+  const font = '800 8px system-ui, sans-serif', m = canvas(1, 1)[1];
+  m.font = font;
+  const items = ([[f, '#7fc35a', '#1f3d12'], [p, '#e08a3c', '#3d1f08'], [g, '#f2cf4a', '#3d3008']] as [string, string, string][])
+    .filter(([v]) => v && v !== '0').map(([v, fill, ink]) => ({ v, fill, ink, w: Math.max(12, m.measureText(v).width + 6) }));
+  const W = items.reduce((s, it) => s + it.w + 3, 0) + 3, H = 15;
+  const [c, ctx] = canvas(Math.max(W, 8), H);
+  roundRect(ctx, 0, 0, Math.max(W, 8), H, 4); ctx.fillStyle = 'rgba(12,18,30,.75)'; ctx.fill();
+  let x = 3;
+  for (const it of items) {
+    roundRect(ctx, x, 1.5, it.w, 12, 6); ctx.fillStyle = it.fill; ctx.fill();
+    ctx.fillStyle = it.ink; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(it.v, x + it.w / 2, H / 2 + 0.5);
+    x += it.w + 3;
+  }
   return image(c);
 }

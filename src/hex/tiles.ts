@@ -1,7 +1,7 @@
 /**
  * The Tiles view: the regular map's year shown as a hex board built from real data (docs/TILES.md).
  * Terrain from Köppen climate, ecoregions and elevation; borders from the polity shapes of the slider
- * year; cities from Reba et al. 2016; wonders by a published Wikidata rule; food, production and gold
+ * year; cities from Reba et al. 2016; wonders by a published Wikidata rule; food, production and wealth
  * yields from land, rivers, coasts and Maddison GDP. Toggled by the Tiles button in the top bar.
  * The look follows the owner's reference video (painterly strategy-map style); all art is our own.
  */
@@ -10,7 +10,7 @@ import type { FeatureCollection, Feature } from 'geojson';
 import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
 import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
-import { BASE, BASE_OF, Board, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
+import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import './tiles.css';
 
@@ -36,10 +36,10 @@ const LENSES: Lens[] = [
   { key: 'owners', label: 'Owners', title: 'Owners', sub: 'Who held each tile this year', glyph: '♜' },
   { key: 'terrain', label: 'Terrain', title: 'Terrain', sub: 'Climate, vegetation and relief', glyph: '▲' },
   { key: 'population', label: 'Population', title: 'Population', sub: 'People per km² (estimate)', ramp: INFERNO, lo: '≤ 0.1 /km²', hi: '≥ 1,000 /km²', glyph: '☻' },
-  { key: 'wealth', label: 'Wealth', title: 'Wealth', sub: 'Gold per person a year (estimate)', ramp: BLUES, lo: '≤ 10 g', hi: '≥ 1.2 kg', glyph: '◈' },
+  { key: 'wealth', label: 'Per person', title: 'Wealth per person', sub: 'Wealth per person a year (grams of gold, estimate)', ramp: BLUES, lo: '≤ 10 g', hi: '≥ 1.2 kg', glyph: '◈' },
   { key: 'food', label: 'Food', title: 'Food', sub: 'Food yield of each tile', ramp: GREENS, lo: '0', hi: '6', glyph: '❦' },
   { key: 'production', label: 'Production', title: 'Production', sub: 'Production yield of each tile', ramp: AMBERS, lo: '0', hi: '4', glyph: '⚒' },
-  { key: 'gold', label: 'Gold', title: 'Gold', sub: 'Tile GDP against the median tile', ramp: GOLDS, lo: '0', hi: '8', glyph: '◉' },
+  { key: 'gold', label: 'Wealth', title: 'Wealth', sub: 'Wealth a year: the tile\'s output (1 = 1 kg of gold)', ramp: GOLDS, lo: '≤ 1', hi: '≥ 1M', glyph: '◉' },
 ];
 
 const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-city-ground', 'hex-art', 'hex-sel-glow',
@@ -50,13 +50,8 @@ const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [
 const hash = (n: number): number => { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 const fmtYear = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
 const fmtPeople = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}K` : `${Math.round(v)}`);
-/** Output is shown as gold. Maddison's GDP is in constant 2011 prices, so one rate converts every era:
- *  the 2011 LBMA average gold price, US$1,571.52 per troy ounce, × 32,150.75 oz per tonne. */
-const USD_PER_TONNE = 1571.52 * 32150.75;
-const fmtGold = (usd: number): string => {
-  const t = usd / USD_PER_TONNE;
-  return t >= 100 ? `${Math.round(t).toLocaleString()} t` : t >= 1 ? `${t.toFixed(1)} t` : `${Math.max(1, Math.round(t * 1000)).toLocaleString()} kg`;
-};
+/** Wealth amounts (1 wealth = 1 kg of gold a year, see USD_PER_GOLD): 840, 21.7K, 1.4M. */
+const fmtGold = (kg: number): string => (kg >= 1e6 ? `${(kg / 1e6).toFixed(kg >= 1e7 ? 0 : 1)}M` : kg >= 1e3 ? `${(kg / 1e3).toFixed(kg >= 1e4 ? 0 : 1)}K` : `${Math.round(kg)}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** Ground texture of a listed hex. */
@@ -357,7 +352,7 @@ export function initTiles(host: TilesHost) {
       case 'wealth': { const p = economy?.people[s] ?? 0, g = p > 0 ? (economy!.gdp[s] / p) : 0; return g > 0 ? Math.max(0, Math.min(1, (Math.log10(g) - Math.log10(500)) / (Math.log10(60000) - Math.log10(500)))) : -1; }
       case 'food': return food[s] / 6;
       case 'production': return production[s] / 4;
-      case 'gold': return (economy?.gold[s] ?? 0) / 8;
+      case 'gold': return Math.max(0, Math.min(1, Math.log10(Math.max(1, economy?.gold[s] ?? 0)) / 6));
       default: return -1;
     }
   }
@@ -451,7 +446,7 @@ export function initTiles(host: TilesHost) {
       const area = [h]; neighbours(h, (j) => { if (b.slot[j] >= 0 && b.isLand(b.slot[j])) area.push(j); });
       const sum = (arr: Uint8Array): number => area.reduce((a, j) => a + arr[b.slot[j]], 0);
       const gdp = economy ? area.reduce((a, j) => a + economy!.gdp[b.slot[j]], 0) : 0;
-      const stats: [string, string][] = [['gdp', fmtGold(gdp)], ['food', `${sum(food)} food`], ['prod', `${sum(production)} prod.`], ['rank', `#${top.rank}`]];
+      const stats: [string, string][] = [['gdp', `${fmtGold(gdp / USD_PER_GOLD)} wealth`], ['food', `${sum(food)} food`], ['prod', `${sum(production)} prod.`], ['rank', `#${top.rank}`]];
       const key = `${top.city.n}|${popText}|${growth ?? ''}|${tag ?? ''}|${colour}`;
       if (!banners.has(`cb:${key}`)) {
         banners.set(`cb:${key}`, { name: top.city.n, pop: popText, colour, growth });
@@ -532,7 +527,7 @@ export function initTiles(host: TilesHost) {
     for (let row = top; row <= bottom && features.length < 4000; row++) for (let c = left; c <= right; c++) {
       const h = row * COLS + (((c % COLS) + COLS) % COLS), s = b.slot[h];
       if (s < 0 || !b.isLand(s)) continue;
-      features.push({ type: 'Feature', properties: { i: `y:${food[s]}:${production[s]}:${economy?.gold[s] ?? 0}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
+      features.push({ type: 'Feature', properties: { i: `y:${food[s]}:${production[s]}:${fmtGold(economy?.gold[s] ?? 0)}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
     }
     source.setData({ type: 'FeatureCollection', features });
   }
@@ -601,16 +596,15 @@ export function initTiles(host: TilesHost) {
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
     html += `<div class="tp-sec">THE LAND</div><dl>
-      ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${gold}</span> gold</dd>` : ''}
-      ${base !== LAKE && economy ? `<dt>Output</dt><dd>≈ ${fmtGold(gdp)} of gold a year (estimate)</dd>` : ''}
+      ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${fmtGold(gold)}</span> wealth</dd>` : ''}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
       ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Gold: this tile's estimated output (${economy ? fmtGold(gdp) : '—'} a year) against the median tile this year (${economy ? fmtGold(economy.median) : '—'}); each doubling is +1. Output = people × the modern country's GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
-      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Output: Maddison Project 2023 GDP per person, as gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
+      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). Output = people × the modern country's GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price. A polity's wealth is the sum of its tiles'.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];

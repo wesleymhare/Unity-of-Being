@@ -35,13 +35,14 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
   type, texture, marks and yields. Terrain changes only when the era changes (owner request, 27 Nov).
 - **Yields** (`landYields`): food from land type (grassland 2, plains 1, tundra 1, desert/snow 0), river
   +1 (desert floodplain +3), coast +1, rainforest −1, marsh +1; production from plains, woods, taiga,
-  rainforest, hills; mountains 0 food and 2 production. Gold: the tile's estimated GDP against the
-  median tile that year, each doubling +1, from 0 to 8.
+  rainforest, hills; mountains 0 food and 2 production. Wealth: the tile's output itself (below).
 - **People:** the population grid for the year, blended geometrically between the two nearest grid
   years; never fewer than the recorded cities on the tile. **GDP** = people × the modern country's GDP
   per person (Maddison 2023, present-day borders; world average where a country has no series). These
   are estimates and the panel says so.
-- **Gold, not dollars:** output is shown as tonnes of gold a year. Maddison's GDP is in constant 2011
+- **Wealth = gold = GDP (owner, 27 Nov):** one currency, called **wealth** and shown with the gold coin icon.
+  A tile's wealth is its output counted in gold, 1 wealth = 1 kg of gold a year, so wealth adds up across
+  tiles to the polity. It is a game currency for balance, not a claim that wealth is only gold. Maddison's GDP is in constant 2011
   prices, so one rate converts every era: the 2011 LBMA average, US$1,571.52 per troy ounce × 32,150.75 oz
   ≈ US$50.5 million per tonne (Roman Empire c. 150 CE comes out near 1,400 t, close to the ~1,500 t the
   polity sheet derives from sesterces). The Wealth lens is gold per person a year (grams).
@@ -58,8 +59,9 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
   an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
 
 ## Lenses
-Owners (light tint + borders), Terrain, Population (people/km², log), Wealth (GDP per person, log), Food,
-Production, Gold. A data lens is a full-hex choropleth with a legend card; art is hidden.
+Owners (light tint + borders), Terrain, Population (people/km², log), Per person (wealth per person,
+grams of gold, log), Food, Production, Wealth (the tile's wealth, log). A data lens is a full-hex choropleth
+with a legend card; art is hidden.
 
 ## Planned (owner decisions, 27 Nov 2026)
 - **Research:** one slot per polity per history era; tiles add up to their polity. Manual research for

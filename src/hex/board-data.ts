@@ -138,6 +138,11 @@ export function landYields(b: Board, i: number): Yields {
 }
 
 // ---- Population and GDP (gold) ----------------------------------------------------------------------
+/** Wealth, the game's one currency, is a tile's output counted in gold: 1 wealth = 1 kg of gold a year.
+ *  Maddison's GDP is in constant 2011 prices, so one rate converts every era: the 2011 LBMA average,
+ *  US$1,571.52 per troy ounce × 32.15075 oz per kg. A polity's wealth is the sum of its tiles'.
+ *  (Field and lens names keep "gold" internally; everything shown says wealth, with the gold coin icon.) */
+export const USD_PER_GOLD = 1571.52 * 32.15075;
 /** Rough world population totals (millions) before country series begin: HYDE 3.x / McEvedy & Jones
  *  style round figures, used only to scale a country's earliest Maddison population back in time. */
 const WORLD_POP: [number, number][] = [[-5000, 5], [-4000, 7], [-3000, 14], [-2000, 27], [-1000, 50], [-500, 100], [1, 190],
@@ -162,8 +167,8 @@ export interface Economy {
   /** People and GDP (international dollars, Maddison 2011 prices) per listed hex. */
   people: Float64Array;
   gdp: Float64Array;
-  /** Gold yield 0..8: hex GDP relative to the median land hex that year (doubling = +1). */
-  gold: Uint8Array;
+  /** Gold per listed hex: its output as kilograms of gold a year (gdp / USD_PER_GOLD). */
+  gold: Float64Array;
   median: number;
   estimated: Set<string>;
 }
@@ -205,7 +210,7 @@ export function cityPopulation(city: City, year: number): { value: number; held:
  */
 export function economyAt(b: Board, year: number, maddison: Record<string, MaddisonCountry>, food: Uint8Array, grid?: Float64Array | null): Economy {
   if (grid) return economyFromGrid(b, year, maddison, grid);
-  const n = b.size, people = new Float64Array(n), gdp = new Float64Array(n), gold = new Uint8Array(n);
+  const n = b.size, people = new Float64Array(n), gdp = new Float64Array(n), gold = new Float64Array(n);
   const estimated = new Set<string>();
   const codes = b.meta.countries;
   const weight = new Float64Array(n), weightSum = new Float64Array(codes.length), urbanSum = new Float64Array(codes.length);
@@ -249,7 +254,7 @@ export function economyAt(b: Board, year: number, maddison: Record<string, Maddi
   }
   land.sort((a, x) => a - x);
   const median = land[Math.floor(land.length / 2)] || 1;
-  for (let i = 0; i < n; i++) if (b.isLand(i) && gdp[i] > 0) gold[i] = Math.max(0, Math.min(8, Math.round(1 + Math.log2(gdp[i] / median))));
+  for (let i = 0; i < n; i++) if (b.isLand(i)) gold[i] = gdp[i] / USD_PER_GOLD;
   return { people, gdp, gold, median, estimated };
 }
 
@@ -284,7 +289,7 @@ export function blendPopulation(a: Float64Array, c: Float64Array, t: number): Fl
  * average where the country has no series). Gold as in economyAt.
  */
 function economyFromGrid(b: Board, year: number, maddison: Record<string, MaddisonCountry>, grid: Float64Array): Economy {
-  const n = b.size, people = Float64Array.from(grid), gdp = new Float64Array(n), gold = new Uint8Array(n);
+  const n = b.size, people = Float64Array.from(grid), gdp = new Float64Array(n), gold = new Float64Array(n);
   const estimated = new Set<string>(['population-grid']);
   const urban = new Float64Array(n);
   for (const city of b.meta.cities) {
@@ -310,7 +315,7 @@ function economyFromGrid(b: Board, year: number, maddison: Record<string, Maddis
   }
   land.sort((a, x) => a - x);
   const median = land[Math.floor(land.length / 2)] || 1;
-  for (let i = 0; i < n; i++) if (b.isLand(i) && gdp[i] > 0) gold[i] = Math.max(0, Math.min(8, Math.round(1 + Math.log2(gdp[i] / median))));
+  for (let i = 0; i < n; i++) if (b.isLand(i)) gold[i] = gdp[i] / USD_PER_GOLD;
   return { people, gdp, gold, median, estimated };
 }
 

@@ -57,7 +57,9 @@ check(JSON.stringify(D.bracket(meta.popYears, 1550)) === JSON.stringify([1500, 1
 const econ = D.economyAt(board, 150, json('maddison.json'), food, D.blendPopulation(grid(100), grid(200), 0.5));
 const rome = board.slot[G.hexAt(12.49, 41.89)];
 check(econ.people[rome] >= 700e3, `Rome's tile in 150 CE has at least its city (${Math.round(econ.people[rome] / 1e3)}K)`);
-check(econ.gold.every((g) => g >= 0 && g <= 8), 'gold 0..8 everywhere');
+check(econ.gold.every((g, i) => g >= 0 && Math.abs(g - econ.gdp[i] / D.USD_PER_GOLD) < 1e-6), 'gold is each tile\'s output in kg of gold');
+const empire = (() => { const own = board.ownersAt(150, props); let kg = 0; for (let s = 0; s < board.size; s++) if (props[own[s]]?.n === 'Roman Empire') kg += econ.gold[s]; return kg / 1000; })();
+check(empire > 800 && empire < 3000, `Roman Empire gold in 150 CE sums to ${empire.toFixed(0)} t (polity sheet ~1,500 t)`);
 
 // Cities and wonders.
 check(meta.cities.length > 1500, `cities loaded (${meta.cities.length})`);

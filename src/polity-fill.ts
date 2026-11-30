@@ -4,7 +4,8 @@
  * buildSheet's own rows. Happiness is deliberately not here (owner: tiles and Play only). No DOM.
  */
 import type { ProfileGroup, ProfileRow } from './profile';
-import type { Research } from './hex/research.ts';
+import { ARMS, type Arm, type Research } from './hex/research.ts';
+import { firstOf, shortNumber, type Stat } from './stat-strip.ts';
 import { USD_PER_GOLD } from './hex/board-data.ts';
 import { eraAt } from './history-eras.ts';
 import { TBD, type FillKey } from './tbd.ts';
@@ -52,3 +53,46 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
     return { ...group, rows };
   });
 }
+
+/**
+ * The polity panel's stat strip (src/stat-strip.ts), read from the filled sheet so both always agree. Every
+ * stat has a cell; an unfilled one reads TBD. No happiness: that is per tile, and Play's average.
+ */
+export function polityStats(groups: ProfileGroup[], research: Research | null, qid: string | null, year: number): Stat[] {
+  const rows = new Map(groups.flatMap((g) => g.rows).map((r) => [r.label, r as FillRow]));
+  const val = (label: string): string | null => {
+    const r = rows.get(label);
+    return !r || r.tbd || !r.value || r.value === '—' || r.value === '…' ? null : r.value;
+  };
+  const counted = (label: string, unit: RegExp): string | null => {
+    const r = rows.get(label), v = val(label);
+    if (v === null) return null;
+    if (r?.number !== undefined) return shortNumber(r.number);
+    const plain = v.replace(unit, '');
+    return /^[\d,]+$/.test(plain) ? shortNumber(Number(plain.replace(/,/g, ''))) : plain;
+  };
+  const era = eraAt(year);
+  const entry = qid ? research?.polities[qid] : undefined;
+  const slot = era ? entry?.slots[era.id] : undefined;
+  const now = (kind: 'production' | 'luxuries' | 'influence'): string[] =>
+    (entry?.places[kind] ?? []).filter((p) => (p.from ?? -Infinity) <= year && year <= (p.to ?? Infinity)).map((p) => (kind === 'influence' ? p.place : p.what) ?? '?');
+  const gdp = val('GDP per person');
+  const arm = (a: Arm): string | null => {
+    const rate = slot?.troopsPerPerson?.[a];
+    return rate === undefined || slot?.population === undefined ? (slot?.troopsPerPerson ? 'None' : null) : shortNumber(rate * slot.population);
+  };
+  return [
+    { icon: 'people', label: 'People', value: counted('Population', / people$/), fill: 'population' },
+    { icon: 'wealth', label: 'Wealth', value: val('Wealth'), fill: 'wealth' },
+    { icon: 'output', label: 'Output per person', value: gdp && `$${gdp.replace(/ \(2011 dollars\)$/, '')}`, fill: 'gdp_per_person', title: gdp ? `${gdp}, GDP per person a year` : undefined },
+    { icon: 'tech', label: 'Tech era', value: val('Tech era'), fill: 'tech_era' },
+    { icon: 'tier', label: 'Tier', value: val('Tier'), fill: 'tier' },
+    { icon: 'influence', label: 'Influence', value: firstOf(now('influence')), fill: 'influence', title: now('influence').join(', ') || undefined },
+    { icon: 'resources', label: 'Resources', value: firstOf(now('production')), fill: 'production', title: now('production').join(', ') || undefined },
+    { icon: 'luxuries', label: 'Luxuries', value: firstOf(now('luxuries')), fill: 'luxuries', title: now('luxuries').join(', ') || undefined },
+    { icon: 'troops', label: 'Standing troops', value: counted('Standing troops', / personnel$/), fill: 'standing_troops',
+      parts: ARMS.map((a) => ({ label: ARM_NAMES[a], value: arm(a) })) },
+  ];
+}
+
+const ARM_NAMES: Record<Arm, string> = { land: 'Land', cavalry: 'Cavalry', navy: 'Navy', air: 'Air' };

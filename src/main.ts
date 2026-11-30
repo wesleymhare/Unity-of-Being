@@ -10,7 +10,8 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
-import { fillPolityRows, type FillRow } from './polity-fill.ts';
+import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
+import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
@@ -189,6 +190,7 @@ const legendToggle = $<HTMLButtonElement>('legend-toggle');
 
 const pName = $('p-name');
 const pYears = $('p-years');
+const pStats = $('p-stats');
 const pNote = $('p-note');
 const pOthers = $('p-others');
 const pOthersList = $('p-others-list');
@@ -1248,7 +1250,7 @@ const GENERIC_FINE =
 function renderSheet(): void {
   if (profileActive) {
     if (!panelProfile) return; // the dash skeleton stays up until the data arrives
-    drawSheet(fillPolityRows(buildSheet({
+    const groups = fillPolityRows(buildSheet({
       year,
       data: panelProfile.data,
       wb: panelProfile.wb,
@@ -1257,7 +1259,9 @@ function renderSheet(): void {
       realm: panelProfile.realm,
       infobox: panelInfobox ?? undefined,
       leaders: panelProfile.leaders,
-    }), panelResearch, panelProfile.qid, year), POLITY_FINE);
+    }), panelResearch, panelProfile.qid, year);
+    drawSheet(groups, POLITY_FINE);
+    pStats.innerHTML = statStripHtml(polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
     return;
   }
   if (!panelSheet) return;
@@ -1362,6 +1366,7 @@ function resetPanel(): number {
   panelTicket++;
   panelAbort?.abort();
   panelAbort = new AbortController();
+  pStats.replaceChildren();
   pFallback.hidden = true;
   pFallback.replaceChildren();
   hideFigure();

@@ -104,10 +104,10 @@ and colonies are their own polities.
 - Places go to the polity's tile at their coordinates, or a neighbouring one (coasts); others are ignored.
 - Production, luxuries, influence flags and food notes are listed on their tile. Food and production
   numbers still come from terrain.
-- **Shown:** the tile panel's "Resources" section (production, luxuries), its "Research" section (this
-  tile's cities, then the polity's people, wealth, troops and tech with where each came from), Troops,
-  Influence, Food conditions and Control under "The land" (TBD until filled,
-  [FILL-VALUES.md](FILL-VALUES.md)), and the lenses, happiness weighting and Conquest, which all read the
+- **Shown:** the tile card's stat strip (people, food, production, wealth, resources, luxuries, influence,
+  control, tech era, troops by type; TBD until filled, [FILL-VALUES.md](FILL-VALUES.md)), its "Places" list
+  when research gives places, its "Research" section (this tile's cities, then the polity's people, wealth,
+  troops and tech with where each came from), Food conditions under "The land", and the lenses, happiness weighting and Conquest, which all read the
   same tile figures. Conquest takes troops and tech from the
   polity sheet first, then tile research.
 
@@ -224,6 +224,7 @@ with a legend card; art is hidden.
 - **Conquest on hexes** instead of the square grid.
 
 ## Known limits
+- Opening the view covers the map (`src/view-cover.ts`) until everything on screen has drawn, at most 30 s (owner, 29 Nov 2026: it looked broken while filling in). Year changes redraw in place, uncovered.
 - Hexes shrink towards the poles (Mercator); anything counted per hex uses real area.
 - Climate through time is the Biomes lens's rough regional model, not a reconstruction.
 - GDP per person follows present-day borders; cities after 2000 hold their 2000 figure.

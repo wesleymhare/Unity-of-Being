@@ -13,6 +13,11 @@ Owner workflow: finish this placeholder pass, let the owner inspect, then do onl
 
 **Owner UI preference (29 Nov): do not control desktop browsers or other apps for testing.** Use local code/build/data checks and read-only GitHub Pages inspection; the owner performs visual inspection. Native browser verification was interrupted by the owner during this pass; no successful visual QA is claimed.
 
+**Stat strip (29 Nov 2026):** under the years, a strip of coloured icons and amounts (`src/stat-strip.ts`,
+`polityStats` in `src/polity-fill.ts`): people, wealth, output per person, tech era, tier, influence, resources,
+luxuries and standing troops by type. It reads the rows below, so the two always agree; a missing amount
+reads TBD ([FILL-VALUES.md](FILL-VALUES.md)). Map, Painted and Tiles each style it their own way. No happiness.
+
 Every polity panel shows the same rows in the same order, so two polities can be compared at a
 glance. A row with no figure shows a dash instead of disappearing. Order:
 

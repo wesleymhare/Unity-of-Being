@@ -1,0 +1,12 @@
+/* The cover over a view that is still filling in (src/view-cover.ts). Above the map canvas and names, below its buttons. */
+.view-cover { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(210, 173, 100, 0.10), transparent 60%), var(--bg2);
+  transition: opacity 0.35s ease, visibility 0.35s ease; }
+/* Appears at once (nothing half-drawn shows through) and fades away. */
+.view-cover:not(.hide) { transition: none; }
+.view-cover.hide { opacity: 0; visibility: hidden; }
+.view-cover span { font: italic 16px/1.4 Georgia, 'Times New Roman', serif; color: var(--brass-lt); }
+.view-cover i { position: relative; width: 180px; height: 3px; overflow: hidden; border-radius: 2px; background: rgba(210, 173, 100, 0.18); }
+.view-cover i::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 30%; background: var(--brass); animation: view-cover-bar 1.3s ease-in-out infinite; }
+@keyframes view-cover-bar { from { transform: translateX(-110%); } to { transform: translateX(360%); } }
+@media (prefers-reduced-motion: reduce) { .view-cover i::after { animation: none; width: 100%; } }

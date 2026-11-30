@@ -53,3 +53,15 @@
   #tiles-legend { top:calc(106px + var(--edit-h, 0px)); right:8px; left:auto; width:min(230px,calc(100vw - 70px)); padding:7px 9px }
   #tiles-panel { top:auto; bottom:128px; right:8px; left:8px; width:auto; max-height:45vh }
 }
+
+/* Stat strip in the Tiles view (tile card, and the polity panel while Tiles is on): gold medals on navy. */
+#tiles-panel .stat-strip, body.tiles #panel .stat-strip { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; margin: 12px 0 6px; }
+#tiles-panel .ss-cell, body.tiles #panel .ss-cell { padding: 7px 5px 6px 36px; border: 1px solid #3a4a6e; border-radius: 6px; background: #0f1a30; }
+#tiles-panel .ss-ico, body.tiles #panel .ss-ico { left: 5px; top: 6px; width: 26px; height: 26px; border-radius: 50%; background: #2a3550; border: 2px solid #d2b46c;
+  padding: 3.5px; }
+#tiles-panel .ss-ico svg, body.tiles #panel .ss-ico svg { filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6)); }
+#tiles-panel .ss-val, body.tiles #panel .ss-val { font: 700 15px/1.2 Georgia, serif; color: #f3ecd9; }
+#tiles-panel .ss-lbl, body.tiles #panel .ss-lbl { font: 700 9px/1.3 system-ui, sans-serif; letter-spacing: .3px; text-transform: uppercase; color: #d9b86a; }
+#tiles-panel .ss-parts, body.tiles #panel .ss-parts { color: #c9d1de; }
+#tiles-panel .ss-parts i, body.tiles #panel .ss-parts i { color: #9aa6b8; }
+#tiles-panel .stat-strip .tbd, body.tiles #panel .stat-strip .tbd { color: #f0b85a; }

@@ -19,7 +19,9 @@ import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
 import { polityId, type Branch } from '../edit';
 import { BASE_HAPPINESS, happinessBar, tileHappiness, type HappinessIndex } from './happiness.ts';
-import { tbdHtml, type FillKey } from '../tbd.ts';
+import { tbdHtml } from '../tbd.ts';
+import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
+import { firstOf, statStripHtml, type Stat } from '../stat-strip.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -721,6 +723,27 @@ export function initTiles(host: TilesHost) {
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
     const soldiers = found?.troops[s] ?? 0;
+    const lines = found?.byKind.get(s) ?? {};
+    // Every tile stat has a cell; one research has not filled reads TBD (docs/FILL-VALUES.md).
+    const placed = (kind: 'production' | 'luxuries' | 'influence'): string | null =>
+      firstOf((lines[kind] ?? []).map((l) => l.replace(/^(Produces |Luxury: )/, '').replace(/ \((minor|major|dominant)\): .*$/, '').replace(/: .*$/, '')))
+      ?? (totals?.has.includes(kind) ? 'None' : null);
+    const troopsKnown = !!totals && totals.troopsFrom !== 'none';
+    const stats: Stat[] = base === LAKE ? [] : [
+      { icon: 'people', label: 'People', value: fmtPeople(people), title: `${fmtPeople(people)} people on the tile (estimate)` },
+      { icon: 'food', label: 'Food', value: String(y.food), title: (lines.food_notes ?? []).join('; ') || undefined },
+      { icon: 'production', label: 'Production', value: String(y.production) },
+      { icon: 'wealth', label: 'Wealth', value: fmtGold(gold) },
+      { icon: 'resources', label: 'Resources', value: placed('production'), fill: 'production', title: (lines.production ?? []).join('; ') || undefined },
+      { icon: 'luxuries', label: 'Luxuries', value: placed('luxuries'), fill: 'luxuries', title: (lines.luxuries ?? []).join('; ') || undefined },
+      { icon: 'influence', label: 'Influence', value: placed('influence'), fill: 'influence', title: (lines.influence ?? []).join('; ') || undefined },
+      { icon: 'control', label: 'Control', value: null, fill: 'control' },
+      { icon: 'tech', label: 'Tech era', value: totals?.tech ?? null, fill: 'tech_era' },
+      { icon: 'troops', label: 'Troops', value: troopsKnown ? fmtPeople(soldiers) : null, fill: 'tile_troops',
+        title: (lines.garrisons ?? []).join('; ') || undefined,
+        parts: ARMS.map((a) => ({ label: a[0].toUpperCase() + a.slice(1), value: troopsKnown ? fmtPeople(found!.arms[a][s]) : null })) },
+    ];
+    const strip = statStripHtml(stats, 'Tile stats');
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);
@@ -731,6 +754,7 @@ export function initTiles(host: TilesHost) {
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
         ${mood}
+        ${strip}
         <div class="tp-sec">DISTRICTS</div>
         ${ds.length ? ds.map((d) => `<div class="tp-dist"><span class="tp-medal ${d.kind}"></span><div><b>${esc(d.title)}</b><span>${esc(d.detail)}</span></div></div>`).join('') : '<p class="tp-muted">No district rule met this year.</p>'}
         ${sparkline(city.city, year)}`;
@@ -738,24 +762,17 @@ export function initTiles(host: TilesHost) {
     } else {
       html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
-        ${mood}`;
+        ${mood}
+        ${strip}`;
     }
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
-    const lines = found?.byKind.get(s) ?? {};
-    // A value to fill reads TBD until the holder's research covers it (docs/FILL-VALUES.md).
-    const value = (kind: 'production' | 'luxuries' | 'influence' | 'food_notes', key: FillKey): string =>
-      lines[kind]?.length ? lines[kind]!.map(esc).join('<br>') : totals?.has.includes(kind) ? 'None recorded here' : tbdHtml(key);
-    if (base !== LAKE) html += `<div class="tp-sec">RESOURCES</div><dl>
-      <dt>Production</dt><dd>${value('production', 'production')}</dd>
-      <dt>Luxuries</dt><dd>${value('luxuries', 'luxuries')}</dd></dl>`;
+    // The strip holds the amounts; the full researched lines are listed here only when there are some.
+    const listed = (['production', 'luxuries', 'influence', 'garrisons'] as const).flatMap((k) => lines[k] ?? []);
+    if (listed.length) html += `<div class="tp-sec">PLACES</div><ul class="tp-found">${listed.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
     html += researchHtml(lines.cities ?? [], totals);
     html += `<div class="tp-sec">THE LAND</div><dl>
-      ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${fmtGold(gold)}</span> wealth</dd>` : ''}
-      ${base === LAKE ? '' : `<dt>Troops</dt><dd>${totals && totals.troopsFrom !== 'none' ? `≈ ${fmtPeople(soldiers)}${ARMS.filter((a) => found!.arms[a][s] >= 0.5).map((a) => ` · ${a} ${fmtPeople(found!.arms[a][s])}`).join('')}` : tbdHtml('tile_troops')}${(lines.garrisons ?? []).map((l) => `<br>${esc(l)}`).join('')}</dd>
-      <dt>Influence</dt><dd>${value('influence', 'influence')}</dd>
-      <dt>Food conditions</dt><dd>${value('food_notes', 'food_conditions')}</dd>
-      <dt>Control</dt><dd>${tbdHtml('control')}</dd>`}
+      ${base === LAKE ? '' : `<dt>Food conditions</dt><dd>${lines.food_notes?.length ? lines.food_notes.map(esc).join('<br>') : totals?.has.includes('food_notes') ? 'None recorded here' : tbdHtml('food_conditions')}</dd>`}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
       ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
@@ -814,12 +831,16 @@ export function initTiles(host: TilesHost) {
     active = on;
     button.setAttribute('aria-pressed', String(on));
     mapButton.setAttribute('aria-pressed', String(!on));
+    document.body.classList.toggle('tiles', on);
     modeBox.hidden = !on;
     mapLenses.hidden = on;
     legend.hidden = !on;
     if (!on) panel.hidden = true;
     host.onToggle?.(on);
+    const show = (visible: boolean): void => { for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none'); };
+    if (!on) liftCover();
     if (on) {
+      showCover(map, 'Laying out the tiles…');
       if (!board) legend.innerHTML = '<div class="tg-sub">Loading the board…</div>';
       try {
         loading ??= load();
@@ -828,12 +849,14 @@ export function initTiles(host: TilesHost) {
         console.error(error);
         legend.innerHTML = `<div class="tg-sub">Could not load the tiles (${esc((error as Error).message)}). Choose Map, then Tiles to retry.</div>`;
         loading = null;
+        liftCover();
         return;
       }
-      if (!active) return;
+      // Left while the board was loading: its new layers must not stay over the other view.
+      if (!active) { show(false); return; }
     }
-    for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
-    if (on) { stateLens = null; apply(); }
+    show(on);
+    if (on) { stateLens = null; apply(); liftWhenDrawn(map); }
   }
 
   return {

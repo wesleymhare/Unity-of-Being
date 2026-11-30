@@ -5,6 +5,7 @@
  */
 import * as maplibregl from 'maplibre-gl';
 import type { Job, Reply, Request } from './worker.ts';
+import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
 import './painted.css';
 
 export interface PaintedHost {
@@ -19,8 +20,8 @@ export interface PaintedHost {
   onToggle: () => void;
 }
 
-/** Map layers the painting replaces. */
-const REPLACED = ['land-fill', 'land-coast', 'lake-fill', 'lake-line', 'river-line'];
+/** Map layers the painting replaces. The plain land stays under it, so ground not yet painted still shows land. */
+const REPLACED = ['land-coast', 'lake-fill', 'lake-line', 'river-line'];
 /** Political layers drawn lightly over the painting: layer id, then paint properties. */
 const restyles = (borders: boolean): [string, Record<string, unknown>][] => [
   // A faint wash of each polity's colour; even at opacity 0 the shapes stay clickable.
@@ -163,10 +164,13 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     document.body.classList.toggle('painted', on);
     options.hidden = !on;
     if (on) {
+      showCover(map, 'Painting the map…');
       register();
       addLayers();
       restyle(true);
+      liftWhenDrawn(map);
     } else {
+      liftCover();
       for (const id of ['painted-places', 'painted-ground']) {
         if (map.getLayer(id)) map.removeLayer(id);
         if (map.getSource(id)) map.removeSource(id);

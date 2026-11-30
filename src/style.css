@@ -1420,3 +1420,19 @@ body.editing #panel { display: none; }
 dd.cq-happy { grid-column: 1 / -1; margin: 0; }
 dd.cq-happy .happy { margin: 2px 0; }
 .tbd, .prof dd.tbd { color: #b8862c; font-weight: 700; font-size: 11px; letter-spacing: .05em; }
+
+/* Stat strip (src/stat-strip.ts): Map view look. painted.css and hex/tiles.css restyle it for their views. */
+#p-stats:empty { display: none; }
+.stat-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 5px; margin: 10px 0 4px; }
+.ss-cell { position: relative; min-width: 0; padding: 6px 7px 5px 30px; border: 1px solid var(--line-soft); border-radius: 7px; background: rgba(16, 22, 28, 0.55); }
+.ss-cell.wide { grid-column: 1 / -1; }
+/* Era names are long words: give them two cells. */
+.ss-cell.ss-tech { grid-column: span 2; }
+.ss-ico { position: absolute; left: 7px; top: 7px; width: 18px; height: 18px; }
+.ss-ico svg { display: block; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
+.ss-val { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: break-word; font: 700 14px/1.2 Georgia, 'Times New Roman', serif; color: var(--text); }
+.ss-lbl { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 10px; letter-spacing: .4px; color: var(--faint); }
+.ss-cell .tbd { font-size: 11px; }
+.ss-parts { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.ss-parts i { font-style: normal; color: var(--faint); }
+.ss-parts .tbd { font-size: 10px; }

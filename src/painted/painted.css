@@ -21,3 +21,15 @@ body.painted .poly-label.selected { color: #fff; }
 #painted-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
 #painted-status { color: var(--muted); }
 @media (max-width: 760px) { #painted-options { left: auto; right: 8px; top: calc(100px + var(--edit-h, 0px)); } }
+
+/* The polity panel's stat strip in the Painted view: a parchment cartouche in the map's lettering. */
+body.painted #panel .stat-strip { gap: 0; padding: 6px; border: 1px solid #7a5a2c; border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 30%, #f1e4c2, #dcc79a); box-shadow: inset 0 0 0 3px #efe2bf, inset 0 0 0 4px #9c7a44, 0 4px 14px rgba(0, 0, 0, 0.35); }
+body.painted #panel .ss-cell { border: 0; border-radius: 0; background: none; border-bottom: 1px dotted rgba(90, 62, 24, 0.35); }
+body.painted #panel .ss-cell.wide { border-bottom: 0; }
+/* Colours as inks on paper: darker and less bright than on the dark map. */
+body.painted #panel .ss-ico svg { filter: saturate(0.85) brightness(0.62) drop-shadow(0 0.5px 0 rgba(255, 245, 220, 0.6)); }
+body.painted #panel .ss-val { font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; font-weight: 400; font-size: 15px; color: #2b1c0b; }
+body.painted #panel .ss-lbl { font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; font-variant: small-caps; font-size: 12px; letter-spacing: .6px; color: #6b4f2a; }
+body.painted #panel .ss-parts, body.painted #panel .ss-parts i { color: #5b4322; font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; }
+body.painted #panel .stat-strip .tbd { color: #9a3b1a; font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; letter-spacing: 1px; }

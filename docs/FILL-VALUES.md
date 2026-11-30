@@ -7,6 +7,11 @@ The app writes **TBD** where one of these has no figure, tagged `data-tbd="<key>
 yields, curated and wiki facts) is not on this list: do not overwrite it. `data/test-fill.mjs` keeps this
 table and the code in step.
 
+**Where TBD shows (owner, 29 Nov: "make the frame for where it'd all go"):** a stat strip of coloured icons
+and amounts (`src/stat-strip.ts`) at the top of the polity panel (Map and Painted views) and the tile card
+(Tiles view), styled for each view, with one cell per stat and troops split by land, cavalry, navy and air.
+The polity sheet rows below it carry the same TBD marks.
+
 Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md). "Era packet" means
 `data/research/era-batches/era-NNN` (great powers); "figure packet" means `data/research/batches/batch-NNN`.
 
@@ -16,12 +21,12 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 | `gdp_per_person` | GDP per person (2011 dollars) | polity panel | `tile-research.json`: slot or tier rate | era packets; rate packets (paused) |
 | `wealth` | Wealth | polity panel | `public/data/polity-stats.json` (tonnes of gold) | figure packets (`wealth_t_gold`) |
 | `standing_troops` | Standing troops | polity panel | `polity-stats.json` or the era packet's `troops` | figure packets; era packets |
-| `tech_era` | Tech era | polity panel | `polity-stats.json` or the era packet's `tech` | figure packets; era packets |
+| `tech_era` | Tech era | polity panel, tile | `polity-stats.json` or the era packet's `tech` | figure packets; era packets |
 | `tier` | Tier | polity panel | `tile-research.json`: `tags` | `tags-NNN` and `powers-001` packets |
 | `production` | Production resources | tile, polity panel | `tile-research.json`: `where.production` | era packets |
 | `luxuries` | Luxury resources | tile, polity panel | `tile-research.json`: `where.luxuries` | era packets |
 | `tile_troops` | Troops | tile | derived from slot or tier troops, plus `where.garrisons` | era packets; rate packets (paused) |
-| `influence` | Influence | tile | `tile-research.json`: `where.influence` | era packets |
+| `influence` | Influence | tile, polity panel | `tile-research.json`: `where.influence` | era packets |
 | `food_conditions` | Food conditions | tile | `tile-research.json`: `where.food_notes` | era packets |
 | `control` | Control (core, controlled, nominal) | tile | era packets collect it by region, **not yet put on tiles** | code task first (below) |
 | `happiness` | Happiness | tile (under the population); Play mode average | `public/data/hex/happiness.json` | **ask the owner first** (below) |

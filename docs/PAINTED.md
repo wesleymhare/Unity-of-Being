@@ -58,6 +58,7 @@ pass.
 
 ## Limits
 
+- Opening the view covers the map (`src/view-cover.ts`) until everything on screen has drawn, at most 30 s (owner, 29 Nov 2026: it looked broken while filling in). Later pans and year changes paint in place, uncovered.
 - Not tried: a real phone (speed, memory), a capture or edit patch on top of the painting, the published site.
 - First load and each new area take several seconds to paint; timings in the browser pane were unreliable.
 - Trees and mountains are scattered anew at each whole zoom level.

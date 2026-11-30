@@ -5,7 +5,7 @@
  */
 export const FILL_KEYS = [
   'population', 'gdp_per_person', 'wealth', 'standing_troops', 'tech_era', 'tier', 'production', 'luxuries',
-  'tile_troops', 'influence', 'food_conditions', 'control', 'happiness',
+  'tile_troops', 'influence', 'food', 'food_conditions', 'control', 'happiness',
 ] as const;
 export type FillKey = typeof FILL_KEYS[number];
 

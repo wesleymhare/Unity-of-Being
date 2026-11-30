@@ -1,6 +1,12 @@
 # Values ChatGPT fills (29 Nov 2026)
 
 ## Latest owner definitions (29 Nov 2026)
+**Global nonpopulation audit, later 29 Nov:** all existing game-stat values were reviewed, not only the example card. The 222 legacy AI entries (62 troop, 12 wealth, 148 technology) were preserved in `data/research/nonpopulation-audit-2026-11-29.json` and removed from active polity stats; population entries are unchanged. Date-based technology labels and old gold/revenue/treasury estimates are not vetted era figures. Unreviewed World Bank/infobox military fallback is withheld in the display adapter. Food/production formulas and modern-country wealth allocation remain internal game estimates, but no longer fill research cells, yield plates, city banners or numerical lens ramps. Production and luxuries stay numeric TBD until a defensible method/value exists; resource names alone are not numerical output. Ten documented capital influence flags remain. Physical terrain/climate/elevation and population-derived city information are not fabricated game-stat values and are retained.
+
+GDP/person was removed from the visible rows/strip, Production is named Production, and troops display one total with no type breakdown. Legacy storage keys remain for compatibility. Food yield has its own `food` TBD key. Core/control and happiness stay deferred.
+
+Initial city proposal, **not additions**: Reykjavík, Kigali, Doha, Abuja, Port Moresby, Suva. Six geographically separated gaps; verify aliases, existence dates and era populations before importing. The candidate record file contains the proposal and source-location checks. Do not add thousands of settlements merely because the gazetteer contains them.
+
 - Troops are **one total number** for the game. Do not research or classify troops by type or standing/nonstanding status. This supersedes those distinctions in older prompts/docs below. The current UI/importer still has legacy type/standing fields; this data pass did not alter them or mislabel source figures to bypass them. A total-only compatibility update is a separate remaining task.
 - GDP per person is not a requested displayed value. It may remain an internal input for deriving total output; do not add more displayed GDP-per-person figures. "Production resources" is called **Production**; production/luxury quantities need a consistent numerical method, not arbitrary numbers inferred from names.
 - Only commercially reusable data may be added. Attribution is acceptable; public domain/CC0 are acceptable without required credit. Verify the actual data licence, including upstream terms, rather than assuming a software licence covers data.
@@ -36,6 +42,7 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 | `luxuries` | Luxury resources | tile, polity panel | `tile-research.json`: `where.luxuries` | era packets |
 | `tile_troops` | Troops | tile | derived from slot or tier troops, plus `where.garrisons` | era packets; rate packets (paused) |
 | `influence` | Influence | tile, polity panel | `tile-research.json`: `where.influence` | era packets |
+| `food` | Food yield | tile | No vetted numerical yield yet; terrain formula is an uncalibrated game estimate | source/calibration review first |
 | `food_conditions` | Food conditions | tile | `tile-research.json`: `where.food_notes` | era packets |
 | `control` | Control (core, controlled, nominal) | tile | era packets collect it by region, **not yet put on tiles** | code task first (below) |
 | `happiness` | Happiness | tile (under the population); Play mode average | `public/data/hex/happiness.json` | **ask the owner first** (below) |

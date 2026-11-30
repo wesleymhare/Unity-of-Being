@@ -95453,5 +95453,17 @@
    "population": null,
    "historical_period": null
   }
- ]
+ ],
+ "suggested_first_batch": {
+  "status": "proposal only; no cities added",
+  "names": [
+   "Reykjavík",
+   "Kigali",
+   "Doha",
+   "Abuja",
+   "Port Moresby",
+   "Suva"
+  ],
+  "reason": "Six well-separated present-day locations absent from the existing roster under the distance screen; improve Iceland, Africa, Gulf and Pacific coverage. Dates, alias identity and era-appropriate populations must be checked before adding."
+ }
 }

@@ -33,9 +33,10 @@ const sheet = () => [
 const flat = (groups) => new Map(groups.flatMap((g) => g.rows).map((r) => [r.label, r]));
 
 const input = sheet(), empty = flat(fillPolityRows(input, null, 'Q142', 1500));
-const open = ['Population', 'Wealth', 'Standing troops', 'GDP per person', 'Production resources', 'Luxury resources', 'Tier'];
+const open = ['Population', 'Wealth', 'Troops', 'Tech era', 'Production', 'Luxuries', 'Tier'];
 check(open.every((l) => empty.get(l)?.value === TBD && empty.get(l)?.tbd), 'missing research figures read TBD');
-check(empty.get('Tech era').value === 'Renaissance' && empty.get('Government').value === 'monarchy', 'figures on record stay as they are');
+check(empty.get('Tech era').value === TBD && empty.get('Government').value === 'monarchy', 'unreviewed technology is TBD; government facts are untouched');
+check(!empty.has('GDP per person'), 'GDP per person is not displayed');
 check(empty.get('Languages').value === '—', 'rows that research does not fill keep their dash');
 check(![...empty.keys()].some((l) => /happ/i.test(l)), 'the polity panel lists no happiness');
 check(input[1].rows[0].value === '—' && input[0].rows.length === 1, 'the sheet the game reads is not changed');
@@ -43,26 +44,25 @@ check(input[1].rows[0].value === '—' && input[0].rows.length === 1, 'the sheet
 const era = eraAt(1500).id;
 const research = {
   version: 1, tags: { [era]: { Q142: 'great' } }, rates: {},
-  polities: { Q142: { name: 'France', slots: { [era]: { population: 16000000, goldPerPerson: 20, troopsPerPerson: { land: 0.002 } } },
+  polities: { Q142: { name: 'France', slots: { [era]: { population: 16000000, tech: 'Renaissance', goldPerPerson: 20, troopsPerPerson: { land: 0.002 } } },
     places: { production: [{ what: 'Salt', size: 'major', place: 'Guerande', lat: 47.3, lng: -2.4 }] } } },
 };
 const done = flat(fillPolityRows(sheet(), research, 'Q142', 1500));
-check(done.get('Population').value === '16,000,000' && done.get('Standing troops').value === '32,000 personnel', 'accepted research fills the rows');
-check(done.get('Tier').value === 'great' && done.get('Production resources').value.includes('Salt') && done.get('GDP per person').value.includes('2011 dollars'), 'tier, resources and output fill too');
-check(done.get('Luxury resources').value === TBD && done.get('Wealth').value === TBD, 'what research lacks stays TBD');
+check(done.get('Population').value === '16,000,000' && done.get('Troops').value === '32,000 personnel', 'accepted research fills the population and total troop rows');
+check(done.get('Tier').value === 'great' && done.get('Production').value === TBD && !done.has('GDP per person'), 'place names do not become production quantities or a displayed GDP/person');
+check(done.get('Luxuries').value === TBD && done.get('Wealth').value === TBD, 'what research lacks stays TBD');
 
 // The stat strip: every stat has a cell, TBD until filled; no happiness on the polity.
 const strip = polityStats(fillPolityRows(sheet(), null, 'Q142', 1500), null, 'Q142', 1500);
 const byLabel = new Map(strip.map((s) => [s.label, s]));
-check(['People', 'Wealth', 'Output per person', 'Tech era', 'Tier', 'Influence', 'Resources', 'Luxuries', 'Standing troops'].every((l) => byLabel.has(l)), 'the polity strip has a cell for every stat');
-check(strip.filter((s) => s.value === null).length === 8 && byLabel.get('Tech era').value === 'Renaissance', 'unfilled stats read TBD, recorded ones show');
-check(byLabel.get('Standing troops').parts.map((p) => p.label).join() === 'Land,Cavalry,Navy,Air' && byLabel.get('Standing troops').parts.every((p) => p.value === null), 'troops have a TBD cell per type');
+check(['People', 'Wealth', 'Tech era', 'Tier', 'Influence', 'Production', 'Luxuries', 'Troops'].every((l) => byLabel.has(l)), 'the polity strip has the requested stat cells');
+check(strip.filter((s) => s.value === null).length === 8, 'all unvetted nonpopulation stats read TBD');
+check(!byLabel.get('Troops').parts && !byLabel.has('Output per person'), 'troops are one number and GDP/person is absent');
 check(!strip.some((s) => /happ/i.test(s.label)), 'the polity strip has no happiness');
 const html = statStripHtml(strip);
-check((html.match(/data-tbd=/g) ?? []).length === 12 && html.includes('Renaissance'), 'the strip marks each open value TBD');
+check((html.match(/data-tbd=/g) ?? []).length === 8 && !html.includes('Renaissance'), 'the strip marks each unvetted value TBD');
 const filledStrip = new Map(polityStats(fillPolityRows(sheet(), research, 'Q142', 1500), research, 'Q142', 1500).map((s) => [s.label, s]));
-check(filledStrip.get('People').value === '16M' && filledStrip.get('Resources').value === 'Salt' && filledStrip.get('Standing troops').value === '32K' && filledStrip.get('Standing troops').parts[0].value === '32K'
-  && filledStrip.get('Standing troops').parts[1].value === 'None', 'research fills the strip');
+check(filledStrip.get('People').value === '16M' && filledStrip.get('Production').value === null && filledStrip.get('Troops').value === '32K' && !filledStrip.get('Troops').parts, 'research fills total troops without inventing resource quantities');
 check(shortNumber(16e6) === '16M' && shortNumber(950000) === '950K' && shortNumber(1234) === '1,234' && shortNumber(1.25e9) === '1.3B', 'amounts are shortened');
 
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');

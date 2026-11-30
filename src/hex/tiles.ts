@@ -483,10 +483,7 @@ export function initTiles(host: TilesHost) {
     if (!b.isLand(s)) return -1;
     switch (lens.key) {
       case 'population': { const d = (economy?.people[s] ?? 0) / rowKm2[Math.floor(b.hexes[s] / COLS)]; return Math.max(0, Math.min(1, (Math.log10(Math.max(0.1, d)) + 1) / 4)); }
-      case 'wealth': { const p = economy?.people[s] ?? 0, g = p > 0 ? (economy!.gdp[s] / p) : 0; return g > 0 ? Math.max(0, Math.min(1, (Math.log10(g) - Math.log10(500)) / (Math.log10(60000) - Math.log10(500)))) : -1; }
-      case 'food': return food[s] / 6;
-      case 'production': return production[s] / 4;
-      case 'gold': return Math.max(0, Math.min(1, Math.log10(Math.max(1, economy?.gold[s] ?? 0)) / 6));
+      case 'wealth': case 'food': case 'production': case 'gold': return -1; // Unvetted numerical layers remain TBD.
       default: return -1;
     }
   }
@@ -585,7 +582,7 @@ export function initTiles(host: TilesHost) {
       const area = [h]; neighbours(h, (j) => { if (b.slot[j] >= 0 && b.isLand(b.slot[j])) area.push(j); });
       const sum = (arr: Uint8Array): number => area.reduce((a, j) => a + arr[b.slot[j]], 0);
       const gdp = economy ? area.reduce((a, j) => a + economy!.gdp[b.slot[j]], 0) : 0;
-      const stats: [string, string][] = [['gdp', `${fmtGold(gdp / USD_PER_GOLD)} wealth`], ['food', `${sum(food)} food`], ['prod', `${sum(production)} prod.`], ['rank', `#${top.rank}`]];
+      const stats: [string, string][] = [['gdp', 'TBD wealth'], ['food', 'TBD food'], ['prod', 'TBD prod.'], ['rank', `#${top.rank}`]];
       const key = `${top.city.n}|${popText}|${growth ?? ''}|${tag ?? ''}|${colour}`;
       if (!banners.has(`cb:${key}`)) {
         banners.set(`cb:${key}`, { name: top.city.n, pop: popText, colour, growth });
@@ -596,7 +593,7 @@ export function initTiles(host: TilesHost) {
         geometry: { type: 'Point', coordinates: centerLngLat(h) } });
       ground.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
       if (top.rank <= 120 || top.pop >= 100e3) {
-        const ds = districtsFor(b, top, area, taken);
+        const ds: District[] = []; // Model-generated markets/farms are not vetted historical figures.
         districts.set(h, ds);
         for (const d of ds) marks.push({ type: 'Feature', properties: { i: `d:${d.kind}:${d.label}` }, geometry: { type: 'Point', coordinates: centerLngLat(d.h) } });
       }
@@ -666,7 +663,7 @@ export function initTiles(host: TilesHost) {
     for (let row = top; row <= bottom && features.length < 4000; row++) for (let c = left; c <= right; c++) {
       const h = row * COLS + (((c % COLS) + COLS) % COLS), s = b.slot[h];
       if (s < 0 || !b.isLand(s)) continue;
-      features.push({ type: 'Feature', properties: { i: `y:${food[s]}:${production[s]}:${fmtGold(economy?.gold[s] ?? 0)}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
+      features.push({ type: 'Feature', properties: { i: 'y:TBD:TBD:TBD' }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
     }
     source.setData({ type: 'FeatureCollection', features });
   }
@@ -679,8 +676,9 @@ export function initTiles(host: TilesHost) {
   }
   function renderLegend(): void {
     legend.hidden = !active;
-    const bar = lens.ramp ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
-    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${esc(lens.sub)}</div></div></div>${bar}`;
+    const held = ['wealth', 'food', 'production', 'gold'].includes(lens.key);
+    const bar = lens.ramp && !held ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
+    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${held ? 'TBD · numerical values awaiting review' : esc(lens.sub)}</div></div></div>${bar}`;
   }
 
   const person = (on: boolean, tone: string): string =>
@@ -711,7 +709,7 @@ export function initTiles(host: TilesHost) {
     const city = here?.[0];
     const ds = districts.get(h) ?? [];
     const terrainName = base === LAKE ? 'Lake' : [BASE[base], FEATURE[feature], RELIEF[relief]].filter(Boolean).join(' · ');
-    const tileName = geographicNames[String(h)] || city?.city.n || terrainName;
+    const tileName = geographicNames[String(h)] || terrainName;
     const shifted = climate && b.baseOverride[s] ? climate.classAt(lng, lat) : 0;
     const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
@@ -734,17 +732,15 @@ export function initTiles(host: TilesHost) {
     const troopsKnown = !!totals && totals.troopsFrom !== 'none';
     const stats: Stat[] = base === LAKE ? [] : [
       { icon: 'people', label: 'People', value: fmtPeople(people), title: `${fmtPeople(people)} people on the tile (estimate)` },
-      { icon: 'food', label: 'Food', value: String(y.food), title: (lines.food_notes ?? []).join('; ') || undefined },
-      { icon: 'production', label: 'Production', value: String(y.production) },
-      { icon: 'wealth', label: 'Wealth', value: fmtGold(gold) },
-      { icon: 'resources', label: 'Resources', value: placed('production'), fill: 'production', title: (lines.production ?? []).join('; ') || undefined },
-      { icon: 'luxuries', label: 'Luxuries', value: placed('luxuries'), fill: 'luxuries', title: (lines.luxuries ?? []).join('; ') || undefined },
+      { icon: 'food', label: 'Food', value: null, fill: 'food', title: (lines.food_notes ?? []).join('; ') || undefined },
+      { icon: 'production', label: 'Production', value: null, fill: 'production' },
+      { icon: 'wealth', label: 'Wealth', value: found?.wealthSet[s] ? fmtGold(gold) : null, fill: 'wealth' },
+      { icon: 'luxuries', label: 'Luxuries', value: null, fill: 'luxuries', title: (lines.luxuries ?? []).join('; ') || undefined },
       { icon: 'influence', label: 'Influence', value: placed('influence'), fill: 'influence', title: (lines.influence ?? []).join('; ') || undefined },
       { icon: 'control', label: 'Control', value: null, fill: 'control' },
       { icon: 'tech', label: 'Tech era', value: totals?.tech ?? null, fill: 'tech_era' },
       { icon: 'troops', label: 'Troops', value: troopsKnown ? fmtPeople(soldiers) : null, fill: 'tile_troops',
-        title: (lines.garrisons ?? []).join('; ') || undefined,
-        parts: ARMS.map((a) => ({ label: a[0].toUpperCase() + a.slice(1), value: troopsKnown ? fmtPeople(found!.arms[a][s]) : null })) },
+        title: (lines.garrisons ?? []).join('; ') || undefined },
     ];
     const strip = statStripHtml(stats, 'Tile stats');
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
@@ -782,7 +778,7 @@ export function initTiles(host: TilesHost) {
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). ${found?.wealthSet[s] ? `Here it is the tile’s people × the ${totals?.goldFrom === 'research' ? 'researched output' : 'tier default'} per person of ${esc(historic!.n)}.` : 'Output = people × the modern country’s GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price.'} A polity’s wealth is the sum of its tiles’.</li><li>People: ${totals?.peopleFrom === 'research' ? `${esc(historic!.n)}’s researched population, shared over its land in proportion to the population grid (Stadestér, built on HYDE); never fewer than a recorded or researched city on the tile` : economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      ${base !== LAKE ? `<details class="tp-why"><summary>Population and pending values</summary><p>Population follows the existing population grid and recorded cities. Food, production and estimated wealth await calibration and source review; unvetted numbers remain TBD. Internal game estimates are not historical research figures.</p></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
@@ -802,7 +798,7 @@ export function initTiles(host: TilesHost) {
     const row = (name: string, value: string, source: string): string => `<dt>${name}</dt><dd>${value} <span class="tp-from">· ${esc(source)}</span></dd>`;
     html += `<p class="tp-muted">All of ${esc(totals.name)} this year, the sum of ${totals.tiles.toLocaleString()} tile${totals.tiles === 1 ? '' : 's'}:</p><dl>
       ${row('People', fmtPeople(totals.people), from[totals.peopleFrom])}
-      ${row('Wealth', fmtGold(totals.gold), from[totals.goldFrom])}
+      ${row('Wealth', totals.goldFrom === 'research' ? fmtGold(totals.gold) : 'TBD', totals.goldFrom === 'research' ? from[totals.goldFrom] : 'awaiting review')}
       ${totals.troopsFrom !== 'none' ? row('Troops', fmtPeople(totals.troops), from[totals.troopsFrom]) : ''}
       ${totals.tech ? row('Tech', esc(totals.tech), from[totals.techFrom!]) : ''}</dl>`;
     if (totals.slot) html += `<p class="tp-muted">Researched for ${fmtYear(totals.slot.year)} (${esc(totals.slot.conf)} confidence); other years of the era keep the same figures per person. Source given: ${esc(totals.slot.src)}</p>`;

@@ -27,6 +27,12 @@ const props = json('polities-props.json');
 check(board.size > 80000 && board.size < 90000, `board has a plausible number of hexes (${board.size})`);
 const land = (lng, lat) => { const s = board.slot[G.hexAt(lng, lat)]; return s >= 0 && board.isLand(s); };
 check(!land(15.5, 43.0), 'the middle of the Adriatic is sea');
+check(!land(1.4, 51.1), 'owner-reported Dover Channel bridge is sea');
+const connected = new Set([G.hexAt(-1, 52)]), frontier = [...connected];
+for (let i = 0; i < frontier.length; i++) G.neighbours(frontier[i], (h) => {
+  const s = board.slot[h]; if (s >= 0 && board.isLand(s) && !connected.has(h)) { connected.add(h); frontier.push(h); }
+});
+check(!connected.has(G.hexAt(2.35, 48.86)), 'England has no land path to France across the tile board');
 check(land(12.5, 41.9) && land(-74.0, 40.7) && land(116.4, 39.9), 'Rome, New York and Beijing are land');
 
 // Ownership.
@@ -140,9 +146,9 @@ check(readFileSync(B.OUTPUT, 'utf8').replace(/\r\n/g, '\n') === B.bake(), 'publi
 
 // Names are locators, not terrain edits or year-specific settlements.
 const named = json('hex/names.json');
-check(Object.keys(named.names).length === board.size && [...board.hexes].every((h) => typeof named.names[h] === 'string' && named.names[h].trim()), 'every board tile has exactly one nonempty geographic name');
+check(Object.entries(named.names).every(([h, n]) => board.slot[Number(h)] >= 0 && typeof n === 'string' && n.trim() && !n.startsWith('Near ')), 'only specific supported tile names are published, no nearest-place guesses');
 check(named.names[G.hexAt(2.35, 48.86)] === 'Paris' && named.names[G.hexAt(13.4, 52.52)] === 'Berlin', 'known urban tiles use their geographical city names');
-check(named.names[G.hexAt(-65, -5)] === 'Amazon basin', 'unsettled tile can use a named physical region instead of terrain');
+check(!named.names[G.hexAt(-65, -5)] && !named.names[G.hexAt(1.4, 51.1)], 'broad region names and the removed Channel tile are withheld');
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall tiles checks passed');
 process.exit(failures ? 1 : 0);

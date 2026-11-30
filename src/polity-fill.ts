@@ -46,10 +46,14 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
   return groups.map((group) => {
     const rows: FillRow[] = group.rows.map((row) => {
       const known = existing[row.label];
-      return known && row.value === '—' ? filled(row.label, known[0], known[1]) : row;
+      if (!known) return row;
+      const reviewed = row.unverified === false && !!row.source;
+      const keep = row.label === 'Population' ? row.value !== '—' : reviewed;
+      const result = keep ? row : filled(row.label, known[0], known[1]);
+      return row.label === 'Standing troops' ? { ...result, label: 'Troops' } : result;
     });
     if (group.title === 'Government') rows.push(filled('Tier', 'tier', tier));
-    if (group.title === 'Land and economy') rows.splice(1, 0, perHead, places('Production resources', 'production'), places('Luxury resources', 'luxuries'));
+    if (group.title === 'Land and economy') rows.splice(1, 0, filled('Production', 'production', undefined), filled('Luxuries', 'luxuries', undefined));
     return { ...group, rows };
   });
 }
@@ -84,14 +88,12 @@ export function polityStats(groups: ProfileGroup[], research: Research | null, q
   return [
     { icon: 'people', label: 'People', value: counted('Population', / people$/), fill: 'population' },
     { icon: 'wealth', label: 'Wealth', value: val('Wealth'), fill: 'wealth' },
-    { icon: 'output', label: 'Output per person', value: gdp && `$${gdp.replace(/ \(2011 dollars\)$/, '')}`, fill: 'gdp_per_person', title: gdp ? `${gdp}, GDP per person a year` : undefined },
     { icon: 'tech', label: 'Tech era', value: val('Tech era'), fill: 'tech_era' },
     { icon: 'tier', label: 'Tier', value: val('Tier'), fill: 'tier' },
     { icon: 'influence', label: 'Influence', value: firstOf(now('influence')), fill: 'influence', title: now('influence').join(', ') || undefined },
-    { icon: 'resources', label: 'Resources', value: firstOf(now('production')), fill: 'production', title: now('production').join(', ') || undefined },
-    { icon: 'luxuries', label: 'Luxuries', value: firstOf(now('luxuries')), fill: 'luxuries', title: now('luxuries').join(', ') || undefined },
-    { icon: 'troops', label: 'Standing troops', value: counted('Standing troops', / personnel$/), fill: 'standing_troops',
-      parts: ARMS.map((a) => ({ label: ARM_NAMES[a], value: arm(a) })) },
+    { icon: 'production', label: 'Production', value: null, fill: 'production', title: now('production').join(', ') || undefined },
+    { icon: 'luxuries', label: 'Luxuries', value: null, fill: 'luxuries', title: now('luxuries').join(', ') || undefined },
+    { icon: 'troops', label: 'Troops', value: counted('Troops', / personnel$/), fill: 'standing_troops' },
   ];
 }
 

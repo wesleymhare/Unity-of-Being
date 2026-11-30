@@ -68,44 +68,32 @@ def main():
         here = per_hex.get(h, [])
         same_country = [i for i in here if cities[i]['country'] == country]
         # Cities within this actual hex first; population is only a naming tie-break, never imported.
-        if same_country or here:
-            i = max(same_country or here, key=lambda i: cities[i]['population_rank_only'])
+        eligible = same_country if country else here
+        if eligible:
+            i = max(eligible, key=lambda i: cities[i]['population_rank_only'])
             name, method = cities[i]['name'], 'settlement_in_tile'
         else:
-            point = Point(lng, lat)
-            inside = [int(i) for i in region_tree.query(point) if regions[int(i)]['geometry'].covers(point)]
-            if inside:
-                i = min(inside, key=lambda i: regions[i]['geometry'].area)
-                name, method = regions[i]['name'], 'physical_label_area'
-            else:
-                if country in country_trees:
-                    indices, tree = country_trees[country]
-                    _, local = tree.query(xyz(lng, lat))
-                    i = indices[int(local)]
-                else:
-                    _, i = global_tree.query(xyz(lng, lat))
-                    i = int(i)
-                # Explicit relative locator, not a claim that a distant city's footprint covers this tile.
-                name, method = 'Near ' + cities[i]['name'], 'nearest_settlement_locator'
+            # Only settlement points inside this exact tile qualify. No broad areas or nearby guesses.
+            continue
         assert name.strip() and h not in names
         names[h], methods[h] = name, method
         counts[method] += 1
-    assert len(names) == len(grid['tiles'])
+    assert len(names) <= len(grid['tiles'])
     hashes = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in
               [city_path, region_path, 'public/data/hex/board.bin', 'public/data/hex/owners.bin']}
-    output = {'version': 1, 'names': names,
-              'source': 'Natural Earth populated places and physical labels; public domain. Fixed geographic locators, all eras.',
+    output = {'version': 2, 'names': names,
+              'source': 'Natural Earth settlement points inside this exact hex, same country where known; public domain. Uncertain names withheld.',
               'licence': 'https://www.naturalearthdata.com/about/terms-of-use/'}
     (ROOT / 'public/data/hex/names.json').write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
-    audit = {'tiles': len(names), 'unique_labels': len(set(names.values())), 'methods': dict(counts),
+    audit = {'tiles': len(grid['tiles']), 'named': len(names), 'unnamed': len(grid['tiles'])-len(names), 'unique_labels': len(set(names.values())), 'methods': dict(counts),
              'settlement_records': len(cities), 'physical_label_areas': len(regions), 'sha256': hashes,
              'limits': ['Names are geographical locators, not historical city-existence or population claims.',
-                        'Physical label polygons are approximate label areas, not administrative boundaries.',
-                        'Near X fallbacks may be distant in sparsely settled areas; they are explicit relative locators.',
+                        'A settlement point lies in the tile; this is not a claim its urban area covers the whole hex.',
+                        'Broad physical labels and nearest-settlement guesses are withheld.',
                         'Several tiles may share a geographic name; names are not required to be unique.'],
              'method_by_hex': methods}
     (ROOT / 'data/research/tile-names-audit.json').write_text(json.dumps(audit, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-    print(json.dumps({k: audit[k] for k in ('tiles', 'unique_labels', 'methods', 'settlement_records', 'physical_label_areas')}, indent=2))
+    print(json.dumps({k: audit[k] for k in ('tiles', 'named', 'unnamed', 'unique_labels', 'methods')}, indent=2))
 
 
 if __name__ == '__main__':

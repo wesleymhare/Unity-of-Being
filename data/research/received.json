@@ -50,5 +50,29 @@
  "era-011": {
   "date": "2026-11-29",
   "file": "era-011-source-capital.json"
+ },
+ "era-012": {
+  "date": "2026-11-29",
+  "file": "era-012-source-city.json"
+ },
+ "era-013": {
+  "date": "2026-11-29",
+  "file": "era-013-source-city.json"
+ },
+ "era-014": {
+  "date": "2026-11-29",
+  "file": "era-014-source-city.json"
+ },
+ "era-015": {
+  "date": "2026-11-29",
+  "file": "era-015-source-city.json"
+ },
+ "era-016": {
+  "date": "2026-11-29",
+  "file": "era-016-source-city.json"
+ },
+ "era-017": {
+  "date": "2026-11-29",
+  "file": "era-017-source-city.json"
  }
 }

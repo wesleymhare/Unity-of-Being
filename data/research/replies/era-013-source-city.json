@@ -1,0 +1,56 @@
+{
+  "qid": "Q1037",
+  "name": "Republic of Rwanda",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Republic of Rwanda",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q1037 P36 and Q3859 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3859 ; Natural Earth NE_ID 1159149385, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q1037 P36 and Q3859 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3859 ; Natural Earth NE_ID 1159149385, public domain.",
+    "influence": [
+      {
+        "place": "Kigali",
+        "lat": -1.951644,
+        "lng": 30.058586,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Current capital claim only; earlier capital dates not inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Kigali",
+        "lat": -1.951644,
+        "lng": 30.058586,
+        "capital": true,
+        "qid": "Q3859",
+        "display_city": true,
+        "from": 2022,
+        "to": 2026,
+        "populations": [
+          {
+            "year": 2022,
+            "population": 1745555
+          }
+        ],
+        "scope": "City of Kigali administrative area, including its rural residents",
+        "source_claim": "Q3859$ae783d21-4de8-ad7f-ee56-54e0a951b399",
+        "src": "Wikidata Q3859 P1082/P585 (CC0), 2022; https://www.wikidata.org/wiki/Q3859#P1082",
+        "corroboration": "https://www.alpha.statistics.gov.rw/statistical-publications/population-size-and-population-characteristics"
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "qid": "Q846",
+  "name": "State of Qatar",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "State of Qatar",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q846 P36 and Q3861 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3861 ; Natural Earth NE_ID 1159149469, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q846 P36 and Q3861 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3861 ; Natural Earth NE_ID 1159149469, public domain.",
+    "influence": [
+      {
+        "place": "Doha",
+        "lat": 25.286556,
+        "lng": 51.532968,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Current capital claim only; earlier capital dates not inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Doha",
+        "lat": 25.286556,
+        "lng": 51.532968,
+        "capital": true,
+        "qid": "Q3861",
+        "display_city": true,
+        "from": 2020,
+        "to": 2026,
+        "populations": [
+          {
+            "year": 2020,
+            "population": 1186023
+          }
+        ],
+        "scope": "Doha municipality, 2020 census; not metropolitan Doha",
+        "source_claim": "Q3861$7cc3827d-4b6d-2e79-6f7c-2a30598afd6c",
+        "src": "Wikidata Q3861 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q3861#P1082",
+        "corroboration": "https://www.psa.gov.qa/en/statistics1/StatisticsSite/Census/census2020/Pages/default.aspx"
+      }
+    ]
+  }
+}

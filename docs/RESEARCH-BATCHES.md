@@ -11,6 +11,9 @@ One research record per polity × history era, not one per year. Gather a repres
 
 The receiver still uses a slot reference year for arithmetic and placement. That is an implementation anchor, not a demand to source every year in the era. Keep evidence dates distinct in methods/source_refs; do not silently relabel an observation from another year. No schema/importer changes were made by this clarification.
 
+## Reviewed source-only city/capital imports (29 Nov 2026)
+Six automatic source packets era-012–017 were staged with `data/research/collect-city-expansion.py` and received as explicit `*-source-city.json` reply paths. Four city observations plus six current capital influence flags were accepted. These are completed automatic receipts, not six owner paste tasks. Original replies are immutable; claim IDs/revisions/source snapshot hash, held population reasons and scope are in `city-expansion-source-audit.json`. No national totals, tiers or other quantities are inferred. The era queue excludes audited partial source imports in both capital-source-audit.json and city-expansion-source-audit.json from its completed full-era set. City metadata/ownership and four-step spacing follow the single method in [TILES.md](TILES.md#city-additions-ownership-and-spacing-29-nov-2026).
+
 ## Local coverage inventory (29 Nov 2026)
 Run `python data/research/coverage.py` from the repo root. It imports the existing `alive_by_era` and `reference_year` methods without regenerating any packets. Outputs: [coverage report](RESEARCH-COVERAGE.md) and `data/research/coverage.json` (one row per polity-era, legacy source-date leads, missing tile-store fields, input fingerprints and workload scenarios). No download, ingestion, receipt change or source verification occurs. The input hashes identify the local snapshot, not the original upstream revision; downloaders use moving upstream URLs, so that historical revision is not recovered.
 

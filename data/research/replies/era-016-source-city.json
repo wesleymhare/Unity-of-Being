@@ -1,0 +1,34 @@
+{
+  "qid": "Q1033",
+  "name": "Federal Republic of Nigeria",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Federal Republic of Nigeria",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+    "influence": [
+      {
+        "place": "Abuja",
+        "lat": 9.05462,
+        "lng": 7.489505,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Current capital claim only; earlier capital dates not inferred."
+      }
+    ]
+  }
+}

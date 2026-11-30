@@ -11,6 +11,7 @@ import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
 import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
+import { placedCities, spacedCities } from './cities.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
@@ -557,7 +558,7 @@ export function initTiles(host: TilesHost) {
   function drawCities(b: Board, records: PolityRecord[], year: number): void {
     const era = year < 1500 ? 0 : year < 1870 ? 1 : 2;
     const list: CityState[] = [];
-    for (const city of b.meta.cities) {
+    for (const city of spacedCities(placedCities(b, year, records), year)) {
       const pop = cityPopulation(city, year), s = b.slot[city.h];
       if (!pop || s < 0) continue;
       const before = cityPopulation(city, year - 50);
@@ -567,7 +568,7 @@ export function initTiles(host: TilesHost) {
     list.sort((a, c) => c.pop - a.pop);
     list.forEach((c, k) => { c.rank = k + 1; });
     cityCount = list.length;
-    worldUrban = list.reduce((a, c) => a + c.pop, 0);
+    worldUrban = b.meta.cities.reduce((a, c) => a + (cityPopulation(c, year)?.value ?? 0), 0);
     cities = new Map();
     for (const c of list) { const at = cities.get(c.city.h) ?? []; at.push(c); cities.set(c.city.h, at); }
     districts = new Map();
@@ -709,7 +710,7 @@ export function initTiles(host: TilesHost) {
     const city = here?.[0];
     const ds = districts.get(h) ?? [];
     const terrainName = base === LAKE ? 'Lake' : [BASE[base], FEATURE[feature], RELIEF[relief]].filter(Boolean).join(' · ');
-    const tileName = geographicNames[String(h)] || terrainName;
+    const tileName = geographicNames[String(h)] || `${terrainName} · Tile ${h}`;
     const shifted = climate && b.baseOverride[s] ? climate.classAt(lng, lat) : 0;
     const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
@@ -750,6 +751,7 @@ export function initTiles(host: TilesHost) {
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
+        ${city.city.src ? `<p class="tp-muted">${esc(city.city.scope ?? 'Recorded city population')} · ${esc(city.city.src)}</p>` : ''}
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
         ${mood}
@@ -780,7 +782,7 @@ export function initTiles(host: TilesHost) {
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
       ${base !== LAKE ? `<details class="tp-why"><summary>Population and pending values</summary><p>Population follows the existing population grid and recorded cities. Food, production and estimated wealth await calibration and source review; unvetted numbers remain TBD. Internal game estimates are not historical research figures.</p></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
-      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];

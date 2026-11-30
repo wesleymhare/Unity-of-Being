@@ -120,7 +120,7 @@ function holdings(b: Board, records: PolityRecord[], owners: Int32Array): Map<st
 }
 
 /** The polity's tile a place falls on: its own hex, else a neighbouring one it holds (coasts); -1 if none. */
-function tileOf(b: Board, p: Place, mine: Set<number>): number {
+export function tileOf(b: Board, p: Place, mine: Set<number>): number {
   const h = hexAt(p.lng, p.lat);
   if (h < 0) return -1;
   if (mine.has(b.slot[h])) return b.slot[h];

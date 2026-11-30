@@ -10,6 +10,8 @@
  * Run from the repo root:   node data/download-hex-sources.mjs   then   node --max-old-space-size=6000 data/build-hexes.mjs
  */
 import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { updateResearchCities } from './add-research-cities.mjs';
+import { execFileSync } from 'node:child_process';
 import { inflateSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import * as topojson from 'topojson-client';
@@ -469,4 +471,6 @@ const meta = {
   },
 };
 writeFileSync(`${OUT}/meta.json`, JSON.stringify(meta));
+updateResearchCities();
+execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['data/build-city-ownership.py'], { stdio: 'inherit' });
 console.log(`cities: ${cities.length}; wonders: ${wonders.length} (${ancient.length} ancient, ${cultural.length} cultural, ${natural.length} natural); meta ${(JSON.stringify(meta).length / 1e6).toFixed(2)} MB`);

@@ -1,0 +1,56 @@
+{
+  "qid": "Q189",
+  "name": "Republic of Iceland",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Republic of Iceland",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q189 P36 and Q1764 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q1764 ; Natural Earth NE_ID 1159150587, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q189 P36 and Q1764 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q1764 ; Natural Earth NE_ID 1159150587, public domain.",
+    "influence": [
+      {
+        "place": "Reykjavík",
+        "lat": 64.143459,
+        "lng": -21.936546,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Current capital claim only; earlier capital dates not inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Reykjavík",
+        "lat": 64.143459,
+        "lng": -21.936546,
+        "capital": true,
+        "qid": "Q1764",
+        "display_city": true,
+        "from": 2025,
+        "to": 2026,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 138772
+          }
+        ],
+        "scope": "Reykjavík municipality, not the capital metro area",
+        "source_claim": "Q1764$D403F09E-7D5D-4F8D-AB3A-9D8A3673C344",
+        "src": "Wikidata Q1764 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q1764#P1082",
+        "corroboration": "https://statice.is/publications/news-archive/inhabitants/population-in-reykjavik-by-districts-2025/"
+      }
+    ]
+  }
+}

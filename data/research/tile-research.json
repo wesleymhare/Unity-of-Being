@@ -1,5 +1,77 @@
 {
  "polities": {
+  "Q1033": {
+   "name": "Federal Republic of Nigeria",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 9.05462,
+       "lng": 7.489505,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Abuja",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain."
+    }
+   }
+  },
+  "Q1037": {
+   "name": "Republic of Rwanda",
+   "slots": {},
+   "where": {
+    "cities": {
+     "by": "ai",
+     "items": [
+      {
+       "capital": true,
+       "corroboration": "https://www.alpha.statistics.gov.rw/statistical-publications/population-size-and-population-characteristics",
+       "display_city": true,
+       "from": 2022,
+       "lat": -1.951644,
+       "lng": 30.058586,
+       "name": "Kigali",
+       "populations": [
+        {
+         "population": 1745555,
+         "year": 2022
+        }
+       ],
+       "qid": "Q3859",
+       "scope": "City of Kigali administrative area, including its rural residents",
+       "source_claim": "Q3859$ae783d21-4de8-ad7f-ee56-54e0a951b399",
+       "src": "Wikidata Q3859 P1082/P585 (CC0), 2022; https://www.wikidata.org/wiki/Q3859#P1082",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q1037 P36 and Q3859 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3859 ; Natural Earth NE_ID 1159149385, public domain."
+    },
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": -1.951644,
+       "lng": 30.058586,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Kigali",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q1037 P36 and Q3859 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3859 ; Natural Earth NE_ID 1159149385, public domain."
+    }
+   }
+  },
   "Q142": {
    "name": "France",
    "slots": {},
@@ -115,6 +187,55 @@
     }
    }
   },
+  "Q189": {
+   "name": "Republic of Iceland",
+   "slots": {},
+   "where": {
+    "cities": {
+     "by": "ai",
+     "items": [
+      {
+       "capital": true,
+       "corroboration": "https://statice.is/publications/news-archive/inhabitants/population-in-reykjavik-by-districts-2025/",
+       "display_city": true,
+       "from": 2025,
+       "lat": 64.143459,
+       "lng": -21.936546,
+       "name": "Reykjavík",
+       "populations": [
+        {
+         "population": 138772,
+         "year": 2025
+        }
+       ],
+       "qid": "Q1764",
+       "scope": "Reykjavík municipality, not the capital metro area",
+       "source_claim": "Q1764$D403F09E-7D5D-4F8D-AB3A-9D8A3673C344",
+       "src": "Wikidata Q1764 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q1764#P1082",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q189 P36 and Q1764 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q1764 ; Natural Earth NE_ID 1159150587, public domain."
+    },
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 64.143459,
+       "lng": -21.936546,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Reykjavík",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q189 P36 and Q1764 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q1764 ; Natural Earth NE_ID 1159150587, public domain."
+    }
+   }
+  },
   "Q29": {
    "name": "Spain",
    "slots": {},
@@ -227,6 +348,127 @@
       }
      ],
      "src": "Wikidata Q55, P36 capital Q727 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151519 (public domain). https://www.wikidata.org/wiki/Q55#P36"
+    }
+   }
+  },
+  "Q691": {
+   "name": "Papua New Guinea",
+   "slots": {},
+   "where": {
+    "cities": {
+     "by": "ai",
+     "items": [
+      {
+       "capital": true,
+       "corroboration": "https://www.nso.gov.pg/download/51/population-housing/1842/png-final-figures-2011-booklet.pdf",
+       "display_city": true,
+       "from": 2011,
+       "lat": -9.464708,
+       "lng": 147.192504,
+       "name": "Port Moresby",
+       "populations": [
+        {
+         "population": 364125,
+         "year": 2011
+        }
+       ],
+       "qid": "Q36526",
+       "scope": "Port Moresby National Capital District, 2011 census",
+       "source_claim": "Q36526$C4F30CB4-C06B-47C8-8253-F85842EC703E",
+       "src": "Wikidata Q36526 P1082/P585 (CC0), 2011; https://www.wikidata.org/wiki/Q36526#P1082",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q691 P36 and Q36526 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q36526 ; Natural Earth NE_ID 1159150663, public domain."
+    },
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": -9.464708,
+       "lng": 147.192504,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Port Moresby",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q691 P36 and Q36526 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q36526 ; Natural Earth NE_ID 1159150663, public domain."
+    }
+   }
+  },
+  "Q712": {
+   "name": "Republic of Fiji",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": -18.133016,
+       "lng": 178.441707,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Suva",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q712 P36 and Q38807 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q38807 ; Natural Earth NE_ID 1159150917, public domain."
+    }
+   }
+  },
+  "Q846": {
+   "name": "State of Qatar",
+   "slots": {},
+   "where": {
+    "cities": {
+     "by": "ai",
+     "items": [
+      {
+       "capital": true,
+       "corroboration": "https://www.psa.gov.qa/en/statistics1/StatisticsSite/Census/census2020/Pages/default.aspx",
+       "display_city": true,
+       "from": 2020,
+       "lat": 25.286556,
+       "lng": 51.532968,
+       "name": "Doha",
+       "populations": [
+        {
+         "population": 1186023,
+         "year": 2020
+        }
+       ],
+       "qid": "Q3861",
+       "scope": "Doha municipality, 2020 census; not metropolitan Doha",
+       "source_claim": "Q3861$7cc3827d-4b6d-2e79-6f7c-2a30598afd6c",
+       "src": "Wikidata Q3861 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q3861#P1082",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q846 P36 and Q3861 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3861 ; Natural Earth NE_ID 1159149469, public domain."
+    },
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 25.286556,
+       "lng": 51.532968,
+       "note": "Current capital claim only; earlier capital dates not inferred.",
+       "place": "Doha",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q846 P36 and Q3861 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3861 ; Natural Earth NE_ID 1159149469, public domain."
     }
    }
   }

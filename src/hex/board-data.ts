@@ -17,7 +17,7 @@ export const LAKE = 6;
 export const BASE_OF: Record<string, number> = { Af: 1, Am: 1, As: 2, Aw: 2, BSh: 2, BSk: 2, BWh: 3, BWk: 3, Cfa: 1, Cfb: 1, Cfc: 1, Csa: 2, Csb: 2, Csc: 2,
   Cwa: 1, Cwb: 1, Cwc: 1, Dfa: 1, Dfb: 2, Dfc: 2, Dfd: 2, Dsa: 2, Dsb: 2, Dsc: 2, Dsd: 2, Dwa: 1, Dwb: 2, Dwc: 2, Dwd: 2, EF: 5, ET: 4 };
 
-export interface City { n: string; o?: string; c?: string; lng: number; lat: number; h: number; p: number[] }
+export interface City { n: string; o?: string; c?: string; lng: number; lat: number; h: number; p: number[]; q?: string; owner?: string; until?: number; src?: string; scope?: string; polities?: number[] }
 export interface Wonder { n: string; q: string; k: 'a' | 'c' | 'n'; lng: number; lat: number; h: number; s?: number; e?: number; l: number; a?: string }
 export interface Meta { cols: number; rows: number; popYears?: number[]; koppen: string[]; countries: string[]; cities: City[]; wonders: Wonder[]; sources: Record<string, string> }
 export interface MaddisonCountry { n: string; p?: [number, number][]; g?: [number, number][] }
@@ -194,6 +194,7 @@ export function countryGdpPerHead(c: MaddisonCountry | undefined, year: number):
 export const CITY_HOLD = 200;
 export function cityPopulation(city: City, year: number): { value: number; held: boolean; at: number } | null {
   const p = city.p;
+  if (!p.length || (city.until !== undefined && year > city.until)) return null;
   const first = p[0], last = p[p.length - 2];
   if (year < first) return null;
   // Modelski's modern list ends at 2000; a city on it is still there now.

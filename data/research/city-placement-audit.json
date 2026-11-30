@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Kigali",
+    "qid": "Q3859",
+    "owner": "Q1037",
+    "hex": 155253,
+    "point_hex": 155253,
+    "first_observation": 2022,
+    "checked_owner_each_year_through": 2026,
+    "source": "Wikidata Q3859 P1082/P585 (CC0), 2022; https://www.wikidata.org/wiki/Q3859#P1082",
+    "scope": "City of Kigali administrative area, including its rural residents"
+  },
+  {
+    "name": "Reykjavík",
+    "qid": "Q1764",
+    "owner": "Q189",
+    "hex": 41881,
+    "point_hex": 41880,
+    "first_observation": 2025,
+    "checked_owner_each_year_through": 2026,
+    "source": "Wikidata Q1764 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q1764#P1082",
+    "scope": "Reykjavík municipality, not the capital metro area"
+  },
+  {
+    "name": "Port Moresby",
+    "qid": "Q36526",
+    "owner": "Q691",
+    "hex": 165702,
+    "point_hex": 165701,
+    "first_observation": 2011,
+    "checked_owner_each_year_through": 2026,
+    "source": "Wikidata Q36526 P1082/P585 (CC0), 2011; https://www.wikidata.org/wiki/Q36526#P1082",
+    "scope": "Port Moresby National Capital District, 2011 census"
+  },
+  {
+    "name": "Doha",
+    "qid": "Q3861",
+    "owner": "Q846",
+    "hex": 118810,
+    "point_hex": 118811,
+    "first_observation": 2020,
+    "checked_owner_each_year_through": 2026,
+    "source": "Wikidata Q3861 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q3861#P1082",
+    "scope": "Doha municipality, 2020 census; not metropolitan Doha"
+  }
+]

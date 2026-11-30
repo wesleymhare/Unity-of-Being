@@ -1,0 +1,56 @@
+{
+  "qid": "Q691",
+  "name": "Papua New Guinea",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Papua New Guinea",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q691 P36 and Q36526 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q36526 ; Natural Earth NE_ID 1159150663, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q691 P36 and Q36526 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q36526 ; Natural Earth NE_ID 1159150663, public domain.",
+    "influence": [
+      {
+        "place": "Port Moresby",
+        "lat": -9.464708,
+        "lng": 147.192504,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Current capital claim only; earlier capital dates not inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Port Moresby",
+        "lat": -9.464708,
+        "lng": 147.192504,
+        "capital": true,
+        "qid": "Q36526",
+        "display_city": true,
+        "from": 2011,
+        "to": 2026,
+        "populations": [
+          {
+            "year": 2011,
+            "population": 364125
+          }
+        ],
+        "scope": "Port Moresby National Capital District, 2011 census",
+        "source_claim": "Q36526$C4F30CB4-C06B-47C8-8253-F85842EC703E",
+        "src": "Wikidata Q36526 P1082/P585 (CC0), 2011; https://www.wikidata.org/wiki/Q36526#P1082",
+        "corroboration": "https://www.nso.gov.pg/download/51/population-housing/1842/png-final-figures-2011-booklet.pdf"
+      }
+    ]
+  }
+}

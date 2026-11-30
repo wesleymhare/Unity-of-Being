@@ -1,0 +1,37 @@
+{
+  "cities": 1706,
+  "no_polygon_at_any_date": [
+    "Aden",
+    "Alicante",
+    "Amalfi",
+    "Cadiz",
+    "Carthage",
+    "Conakry",
+    "Copenhagen",
+    "Eastbourne",
+    "Florianopolis",
+    "Galveston",
+    "Gibraltar",
+    "Hakodate",
+    "Honolulu",
+    "Hormuz",
+    "Istanbul",
+    "Kure",
+    "Las Palmas",
+    "Leghorn",
+    "Liaotung",
+    "Matsumae",
+    "Rhodes",
+    "Surabaya",
+    "Trapani",
+    "Tyre",
+    "Venice",
+    "Weihai",
+    "Zempoala"
+  ],
+  "sha256": {
+    "public/data/polities.geojson": "714356dd31f45f93c01e656adb43071f15536353389edf2b3107f4537fbd5aba",
+    "public/data/polities-props.json": "cb08185ab1d152cca6101d7bb5dc9758731e026c776cee31c716c32e2e76affc"
+  },
+  "method": "Exact source point, including longitude wrap; polygon boundary counts as intersection. Smallest active polity wins; record order breaks equal-size ties."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "packet": "era-012",
+    "qid": "Q189",
+    "city_qid": "Q1764",
+    "name": "Reykjavík",
+    "population": {
+      "year": 2025,
+      "population": 138772
+    },
+    "scope": "Reykjavík municipality, not the capital metro area",
+    "claim": "Q1764$D403F09E-7D5D-4F8D-AB3A-9D8A3673C344",
+    "lastrevid": 2573155220,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": "https://statice.is/publications/news-archive/inhabitants/population-in-reykjavik-by-districts-2025/",
+    "reply": "data\\research\\replies\\era-012-source-city.json"
+  },
+  {
+    "packet": "era-013",
+    "qid": "Q1037",
+    "city_qid": "Q3859",
+    "name": "Kigali",
+    "population": {
+      "year": 2022,
+      "population": 1745555
+    },
+    "scope": "City of Kigali administrative area, including its rural residents",
+    "claim": "Q3859$ae783d21-4de8-ad7f-ee56-54e0a951b399",
+    "lastrevid": 2572650849,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": "https://www.alpha.statistics.gov.rw/statistical-publications/population-size-and-population-characteristics",
+    "reply": "data\\research\\replies\\era-013-source-city.json"
+  },
+  {
+    "packet": "era-014",
+    "qid": "Q846",
+    "city_qid": "Q3861",
+    "name": "Doha",
+    "population": {
+      "year": 2020,
+      "population": 1186023
+    },
+    "scope": "Doha municipality, 2020 census; not metropolitan Doha",
+    "claim": "Q3861$7cc3827d-4b6d-2e79-6f7c-2a30598afd6c",
+    "lastrevid": 2573193298,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": "https://www.psa.gov.qa/en/statistics1/StatisticsSite/Census/census2020/Pages/default.aspx",
+    "reply": "data\\research\\replies\\era-014-source-city.json"
+  },
+  {
+    "packet": "era-015",
+    "qid": "Q691",
+    "city_qid": "Q36526",
+    "name": "Port Moresby",
+    "population": {
+      "year": 2011,
+      "population": 364125
+    },
+    "scope": "Port Moresby National Capital District, 2011 census",
+    "claim": "Q36526$C4F30CB4-C06B-47C8-8253-F85842EC703E",
+    "lastrevid": 2576100836,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": "https://www.nso.gov.pg/download/51/population-housing/1842/png-final-figures-2011-booklet.pdf",
+    "reply": "data\\research\\replies\\era-015-source-city.json"
+  },
+  {
+    "packet": "era-016",
+    "qid": "Q1033",
+    "city_qid": "Q3787",
+    "name": "Abuja",
+    "population": null,
+    "scope": "Population held: administrative scope needs review",
+    "claim": null,
+    "lastrevid": 2576108558,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": null,
+    "reply": "data\\research\\replies\\era-016-source-city.json"
+  },
+  {
+    "packet": "era-017",
+    "qid": "Q712",
+    "city_qid": "Q38807",
+    "name": "Suva",
+    "population": null,
+    "scope": "Population held: only weakly sourced dated claim in snapshot",
+    "claim": null,
+    "lastrevid": 2576109442,
+    "source_sha256": "dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc",
+    "corroboration": null,
+    "reply": "data\\research\\replies\\era-017-source-city.json"
+  }
+]

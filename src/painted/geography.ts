@@ -2,7 +2,9 @@
  * Loads what the Painted view paints from, all of it already published with the app: coast, lakes,
  * rivers, elevation (data/build-painted.py), climate and the historical city list.
  */
-import { cityPopulation, type Meta } from '../hex/board-data.ts';
+import { Board, cityPopulation, type Meta, type PolityRecord } from '../hex/board-data.ts';
+import { placedCities, spacedCities } from '../hex/cities.ts';
+import { centerLngLat } from '../hex/grid.ts';
 import type { Geography, Line, Town } from './render.ts';
 
 export const mercX = (lng: number): number => (lng + 180) / 360;
@@ -93,11 +95,14 @@ export interface Atlas {
 export async function loadAtlas(base: string): Promise<Atlas> {
   const json = async <T>(path: string): Promise<T> => (await fetchOk(base + path)).json() as Promise<T>;
   const meta = await json<Meta>('data/hex/meta.json');
-  const [land, lakes, rivers, height, climateAt, polities] = await Promise.all([
+  const [land, lakes, rivers, height, climateAt, polities, boardBytes, ownerBytes] = await Promise.all([
     json<Collection>('data/land.geojson'), json<Collection>('data/lakes.geojson'), json<Collection>('data/rivers.geojson'),
     elevation(`${base}data/painted/height.png`), climate(`${base}data/koppen.bin`, meta.koppen),
-    json<{ n: string; s: number; e: number; g?: number; lx: number; ly: number; sz: number }[]>('data/polities-props.json'),
+    json<(PolityRecord & { lx: number; ly: number })[]>('data/polities-props.json'),
+    fetchOk(base + 'data/hex/board.bin').then((r) => r.arrayBuffer()),
+    fetchOk(base + 'data/hex/owners.bin').then((r) => r.arrayBuffer()),
   ]);
+  const board = new Board(boardBytes, ownerBytes, meta);
   const common = {
     land: land.features.flatMap((f) => rings(f.geometry)).map(toLine),
     rivers: rivers.features.flatMap((f) => strands(f.geometry)).map(toLine),
@@ -107,9 +112,10 @@ export async function loadAtlas(base: string): Promise<Atlas> {
   const water = lakes.features.map((f) => ({ drained: f.properties?.e, lines: rings(f.geometry).map(toLine) }));
   return {
     at: (year) => ({ ...common, lakes: water.filter((l) => l.drained === undefined || l.drained >= year).flatMap((l) => l.lines) }),
-    towns: (year) => meta.cities.flatMap((c) => {
+    towns: (year) => spacedCities(placedCities(board, year, polities), year).flatMap((c) => {
       const pop = cityPopulation(c, year);
-      return pop ? [{ name: c.n, x: mercX(c.lng), y: mercY(c.lat), pop: pop.value }] : [];
+      const [lng, lat] = centerLngLat(c.h);
+      return pop ? [{ name: c.n, x: mercX(lng), y: mercY(lat), pop: pop.value }] : [];
     }),
     realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
       // The same cut as src/labels.ts: a shape under 26 pixels gets no name.

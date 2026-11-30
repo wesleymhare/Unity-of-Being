@@ -2,6 +2,7 @@
 // Run from the repo root:   node data/test-tiles.mjs   (npm run test:tiles)
 import { readFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const repo = process.cwd();
 const G = await import(pathToFileURL(`${repo}/src/hex/grid.ts`).href);
@@ -146,9 +147,44 @@ check(readFileSync(B.OUTPUT, 'utf8').replace(/\r\n/g, '\n') === B.bake(), 'publi
 
 // Names are locators, not terrain edits or year-specific settlements.
 const named = json('hex/names.json');
-check(Object.entries(named.names).every(([h, n]) => board.slot[Number(h)] >= 0 && typeof n === 'string' && n.trim() && !n.startsWith('Near ')), 'only specific supported tile names are published, no nearest-place guesses');
-check(named.names[G.hexAt(2.35, 48.86)] === 'Paris' && named.names[G.hexAt(13.4, 52.52)] === 'Berlin', 'known urban tiles use their geographical city names');
-check(!named.names[G.hexAt(-65, -5)] && !named.names[G.hexAt(1.4, 51.1)], 'broad region names and the removed Channel tile are withheld');
+check(Object.entries(named.names).every(([h, n]) => board.slot[Number(h)] >= 0 && typeof n === 'string' && n.trim() && !n.startsWith('Near ')), 'tile names use supported places or honest locators, no nearest-place guesses');
+check(/^Paris(?: ·|$)/.test(named.names[G.hexAt(2.35, 48.86)]) && /^Berlin(?: ·|$)/.test(named.names[G.hexAt(13.4, 52.52)]), 'known urban tiles retain their geographical names, disambiguated where necessary');
+check(Object.keys(named.names).length === board.size && new Set(Object.values(named.names).map((n) => n.normalize('NFKC').toUpperCase())).size === board.size, 'every tile has a unique title, including after uppercase display');
+check(named.names[G.hexAt(-65, -5)]?.startsWith('Tile · ') && !named.names[G.hexAt(1.4, 51.1)], 'unsupported region guesses use coordinates; the removed Channel tile has no label');
+
+const C = await import(pathToFileURL(`${repo}/src/hex/cities.ts`).href);
+check(meta.cities.every((c) => Array.isArray(c.polities)), 'all cities carry polygon membership for historical ownership checks');
+const audit = JSON.parse(readFileSync(`${repo}/data/research/city-ownership-audit.json`, 'utf8'));
+check(Object.entries(audit.sha256).every(([p, hash]) => createHash('sha256').update(readFileSync(`${repo}/${p}`)).digest('hex') === hash), 'city ownership metadata matches the current polygon sources');
+let separated = true, correctlyOwned = true;
+const years = [...new Set([...meta.popYears, -500, 150, 751, 1200, 1750, 1914, 1946, 2011, 2016, 2020, 2022, 2025, 2026])];
+for (const year of years) {
+  const own = board.ownersAt(year, props), shown = C.spacedCities(C.placedCities(board, year, props), year);
+  for (let i = 0; i < shown.length; i++) {
+    const c = shown[i];
+    let point = -1;
+    for (const k of c.polities) if (props[k].s <= year && props[k].e >= year) point = k;
+    const o = own[board.slot[c.h]];
+    if (!(point < 0 ? o === -1 : o === point || props[point].q && props[point].q === props[o]?.q)) correctlyOwned = false;
+    for (let j = 0; j < i; j++) if (G.hexDistance(c.h, shown[j].h) <= 4) separated = false;
+  }
+}
+check(separated, `no displayed cities within four hex steps in ${years.length} historical/modern sample years`);
+check(correctlyOwned, 'displayed city tiles agree with the polity at their actual source point, or remain unowned');
+const added = meta.cities.filter((c) => c.src?.startsWith('Wikidata '));
+check(added.length === 4 && added.every((c) => !D.cityPopulation(c, c.p[0] - 1) && !D.cityPopulation(c, 2027)), 'four new cities appear only within their evidence bounds');
+let addedOwners = true;
+for (const c of added) for (let y = c.p[0]; y <= c.until; y++) {
+  const placed = C.placedCities(board, y, props).find((p) => p.q === c.q);
+  if (!placed || props[board.ownersAt(y, props)[board.slot[placed.h]]]?.q !== c.owner) addedOwners = false;
+}
+check(addedOwners && added.every((c) => C.spacedCities(C.placedCities(board, 2026, props), 2026).some((p) => p.q === c.q)), 'all four additions are shown in 2026 and have the right polity throughout their supported years');
+const testCity = (n, h, p) => ({ n, h, p: [2000, p], lng: 0, lat: 0 });
+const origin = G.hexAt(179.9, 0), wrappedNeighbour = G.hexAt(-179.9, 0);
+check(C.spacedCities([testCity('A', origin, 10), testCity('B', wrappedNeighbour, 1)], 2026).length === 1, 'city exclusion wraps across the date line');
+const radial = Array.from({ length: G.CELLS }, (_, h) => h).filter((h) => G.hexDistance(origin, h) === 4 || G.hexDistance(origin, h) === 5);
+const at4 = radial.find((h) => G.hexDistance(origin, h) === 4), at5 = radial.find((h) => G.hexDistance(origin, h) === 5);
+check(C.spacedCities([testCity('A', origin, 10), testCity('B', at4, 1)], 2026).length === 1 && C.spacedCities([testCity('A', origin, 10), testCity('B', at5, 1)], 2026).length === 2, 'four steps is excluded and five steps is allowed');
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall tiles checks passed');
 process.exit(failures ? 1 : 0);

@@ -33,6 +33,8 @@ Status: **built into the app** (not committed on 28 Nov; the owner has not judge
 - One worker on touch devices, up to three otherwise; sharper screens get tiles up to 1.5 times denser.
 - Land, lake and river layers of the flat map are hidden while painted; paint settings are restored on leaving.
 
+City placement and spacing use `src/hex/cities.ts` in both views. Markers use the selected hex centre; ownership follows source-point polygon membership, with at most one hex of coastal/border correction. Largest active city wins within four steps. Unreconciled markers are withheld; source records/population series remain intact. Regeneration and limitations: [TILES.md](TILES.md#city-additions-ownership-and-spacing-29-nov-2026).
+
 ## Data and what is not historical
 
 | Layer | Source | Note |
@@ -41,7 +43,7 @@ Status: **built into the app** (not committed on 28 Nov; the owner has not judge
 | Coast, rivers, lakes | Natural Earth, public domain | rivers are the sparse 50 m set; historic lakes by year |
 | Height | AWS Terrain Tiles (SRTM, GMTED2010, ETOPO1 and others) | `public/data/painted/height.png`, about 20 km per pixel |
 | Climate | Köppen–Geiger, Rubel et al. (1951–2000) | **present-day** climate in every year |
-| Cities, populations | Reba, Reitsma & Seto 2016 (Chandler, Modelski), via `hex/meta.json` | only cities with a figure for the year |
+| Cities, populations | Reba, Reitsma & Seto 2016 plus four dated Wikidata CC0 additions, via `hex/meta.json` | shared Tiles/Painted source-point ownership and four-step exclusion; administrative scopes differ |
 | Volcanoes | 12 typed into `geography.ts` | |
 | Mountain, hill, tree shapes and placement | generated from height and climate | decoration |
 | Woods, fields | invented | no historical land cover |

@@ -192,6 +192,8 @@ export function countryGdpPerHead(c: MaddisonCountry | undefined, year: number):
 /** Urban population of a city at a year (Reba et al. points, interpolated geometrically), or null when
  *  it is not listed: before its first figure or more than CITY_HOLD years after its last. */
 export const CITY_HOLD = 200;
+/** A figure from 1800 on is not joined to one this many years older: nothing records a city in between. */
+export const CITY_BREAK = 800;
 export function cityPopulation(city: City, year: number): { value: number; held: boolean; at: number } | null {
   const p = city.p;
   if (!p.length || (city.until !== undefined && year > city.until)) return null;
@@ -202,6 +204,11 @@ export function cityPopulation(city: City, year: number): { value: number; held:
   const series: [number, number][] = [];
   for (let i = 0; i < p.length; i += 2) series.push([p[i], p[i + 1] * 1000]);
   if (year > last) return { value: series[series.length - 1][1], held: true, at: last };
+  // Across such a break (Ao: 1360 BCE, then 1975) the old figure holds as above, then the city is unlisted.
+  for (let i = 1; i < series.length; i++) {
+    const [from, value] = series[i - 1], to = series[i][0];
+    if (to >= 1800 && to - from >= CITY_BREAK && year > from && year < to) return year > from + CITY_HOLD ? null : { value, held: true, at: from };
+  }
   return { value: interp(series, year), held: false, at: year };
 }
 

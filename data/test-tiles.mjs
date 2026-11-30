@@ -167,12 +167,19 @@ for (const year of years) {
     let point = -1;
     for (const k of c.polities) if (props[k].s <= year && props[k].e >= year) point = k;
     const o = own[board.slot[c.h]];
-    if (!(point < 0 ? o === -1 : o === point || props[point].q && props[point].q === props[o]?.q)) correctlyOwned = false;
+    if (!(point < 0 ? meta.cities.includes(c) : o === point || props[point].q && props[point].q === props[o]?.q)) correctlyOwned = false;
     for (let j = 0; j < i; j++) if (G.hexDistance(c.h, shown[j].h) < 4) separated = false;
   }
 }
 check(separated, `displayed cities are at least four hex steps apart in ${years.length} historical/modern sample years`);
-check(correctlyOwned, 'displayed city tiles agree with the polity at their actual source point, or remain unowned');
+check(correctlyOwned, 'displayed city tiles agree with the polity at their actual source point; ports outside every polygon keep their own tile');
+const placedNow = new Set(C.placedCities(board, 2026, props).map((c) => c.n));
+check(['New York', 'Lisbon', 'Venice', 'Salvador'].every((n) => placedNow.has(n)), 'coastal cities just outside the simplified coast are not withheld');
+const cairo = C.spacedCities(C.placedCities(board, 1500, props), 1500).some((c) => c.n === 'Cairo');
+check(cairo && !meta.cities.some((c) => c.n === 'Memphis' && c.c === 'Egypt' && D.cityPopulation(c, 1500)), 'the mis-filed 1975 Memphis figure no longer hides Cairo');
+const city = (n) => meta.cities.find((c) => c.n === n);
+check(!D.cityPopulation(city('Ao'), 1500) && D.cityPopulation(city('Ao'), -1200)?.held && D.cityPopulation(city('Ao'), 1975)?.value > 1e6, 'no city is invented between an ancient figure and a modern one');
+check(D.cityPopulation(city('London'), 800)?.value > 0, 'a gap that ends before 1800 is still bridged');
 const added = meta.cities.filter((c) => c.src?.startsWith('Wikidata '));
 const sourceAudit = JSON.parse(readFileSync(`${repo}/data/research/bulk-source-audit.json`, 'utf8'));
 const expectedAdditions = 4 + sourceAudit.reduce((n, a) => n + a.cities.length, 0);

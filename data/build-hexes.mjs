@@ -226,6 +226,9 @@ for (const file of ['chandlerV2.csv', 'modelskiAncientV2.csv', 'modelskiModernV2
     } else cityList.push({ name: r[0].trim(), other: r[1]?.trim() || undefined, country: r[2]?.trim(), lat, lng, certainty: Number(r[5]) || 0, names, series });
   }
 }
+// Source error: chandlerV2 files the 1975 figure for Memphis, Tennessee (846,000) under Memphis, Egypt, which
+// drew the ancient city as a great city for 2,000 years (interpolated from 300 BCE) and hid Cairo.
+for (const c of cityList) if (c.name === 'Memphis' && c.country === 'Egypt') c.series = c.series.filter(([y]) => y !== 1975);
 for (const c of cityList) {
   c.series.sort((a, b) => a[0] - b[0]);
   c.hex = hexAt(c.lng, c.lat);

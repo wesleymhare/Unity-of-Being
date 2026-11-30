@@ -1,7 +1,7 @@
 /**
  * Happiness (owner, 27 and 29 Nov 2026; docs/TILES.md, "Happiness"): a figure per tile, TBD until one is
- * filled in public/data/hex/happiness.json or set in edit mode (branch field `happiness`). A polity has no
- * figure of its own: Play mode shows the average over the tiles it controls, weighted by their people.
+ * filled in public/data/hex/happiness.json or set in edit mode (branch field `happiness`). It belongs to tiles
+ * only: no polity shows a figure or a bar, in any view or in Play (owner, 30 Nov 2026).
  * Nothing in the game changes it yet. No DOM, so it runs under Node.
  */
 import { hexAt } from './grid.ts';
@@ -39,23 +39,9 @@ export function tileHappiness(moods: Record<string, Mood> | undefined, hex: numb
   return found ? found.v : null;
 }
 
-export interface Average { value: number | null; filled: number; total: number }
-
-/** The average over the tiles that have a figure, weighted by people (plain where nobody lives); TBD with none. */
-export function averageHappiness(slots: readonly number[], people: ArrayLike<number> | null, of: (slot: number) => number | null): Average {
-  let weighted = 0, weight = 0, plain = 0, filled = 0;
-  for (const s of slots) {
-    const v = of(s);
-    if (v === null) continue;
-    const p = people?.[s] ?? 0;
-    weighted += v * p; weight += p; plain += v; filled++;
-  }
-  const value = !filled ? null : weight > 0 ? weighted / weight : plain / filled;
-  return { value, filled, total: slots.length };
-}
-
-/** The labelled bar of the tile card and the Conquest panel; TBD where there is no figure. */
-export function happinessBar(value: number | null, label = 'Happiness'): string {
+/** The tile card's labelled bar; TBD where there is no figure. */
+export function happinessBar(value: number | null): string {
+  const label = 'Happiness';
   if (value === null) return `<div class="happy"><div class="happy-head"><span>${label}</span><span>${tbdHtml('happiness')}</span></div></div>`;
   const v = Math.round(Math.max(0, Math.min(100, value)));
   const tone = v < 35 ? 'low' : v > 65 ? 'high' : 'mid';

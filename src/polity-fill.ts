@@ -1,7 +1,7 @@
 /**
  * The polity panel's values to fill (docs/FILL-VALUES.md): a missing research figure reads TBD, and accepted
  * tile research (public/data/hex/research.json) takes its place. Display only: the game still reads
- * buildSheet's own rows. Happiness is deliberately not here (owner: tiles and Play only). No DOM.
+ * buildSheet's own rows. Happiness is deliberately not here (owner: tiles only). No DOM.
  */
 import type { ProfileGroup, ProfileRow } from './profile';
 import { ARMS, wealthTotalAt, type Arm, type Research } from './hex/research.ts';

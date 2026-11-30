@@ -1,5 +1,5 @@
 /** Happiness rules (src/hex/happiness.ts) and its field in branch files: `node data/test-happiness.mjs`. */
-import { averageHappiness, happinessBar, indexHappiness, tileHappiness } from '../src/hex/happiness.ts';
+import { happinessBar, indexHappiness, tileHappiness } from '../src/hex/happiness.ts';
 import { hexAt } from '../src/hex/grid.ts';
 import { cleanTileEdits, exportBranch, importBranch, newBranch } from '../src/edit.ts';
 
@@ -21,12 +21,6 @@ check(tileHappiness(undefined, paris, 1500, filled) === 40 && tileHappiness(unde
   && tileHappiness(undefined, paris, 1701, filled) === 40, 'the filled figure follows its years, latest start first');
 check(tileHappiness({ [paris]: { v: 5, y: 1600 } }, paris, 1650, filled) === 5, 'an edit-mode figure comes first');
 
-const of = (s) => [80, 50, 20, null][s];
-check(averageHappiness([0, 1], [300, 100, 0, 0], of).value === 72.5, 'a polity average is weighted by people');
-check(averageHappiness([1, 2], [0, 0, 0, 0], of).value === 35, 'empty land falls back to a plain average');
-const part = averageHappiness([0, 3], [100, 900, 0, 900], of);
-check(part.value === 80 && part.filled === 1 && part.total === 2, 'unfilled tiles are left out and counted');
-check(averageHappiness([3], null, of).value === null && averageHappiness([], null, of).value === null, 'no figures reads TBD');
 check(happinessBar(null).includes('data-tbd="happiness"') && happinessBar(62.4).includes('62%'), 'the bar shows TBD or the figure');
 
 const clean = cleanTileEdits(undefined, undefined, { 7: { v: 140, y: 1500 }, bad: { v: 1, y: 1 }, 8: { v: 'x', y: 1 } });

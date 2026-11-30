@@ -49,6 +49,12 @@ Inputs: `data/raw/low-hanging-fruit/natural-earth-populated-places.geojson` (7,3
 **Global value vetting:** food, production and unsupported wealth are TBD in cards, full banners, yield plates and numeric lens legends. Auto-inferred market/farm districts are withheld. Nonpopulation legacy AI stats are archived; see FILL-VALUES.md. Internal gameplay estimates remain simulation inputs, not researched values. Population, terrain facts and sourced capital flags stay available. No style/layout redesign.
 
 ### City additions, ownership and spacing (29 Nov 2026)
+**30 Nov correction:** a city whose source point lies in no polygon (ports on the simplified coast, such as New
+York, Lisbon and Venice) keeps its own land tile; it is no longer withheld. This overrides any wording below
+that requires such a tile to be unowned. **Four-step spacing and ownership are for Tiles only**; the Painted view
+shows every city at its source coordinates. One source error is removed at build time: the 1975 figure filed
+under Memphis, Egypt. A figure from 1800 on is no longer joined to one 800 or more years older (`CITY_BREAK`):
+the older figure holds for 200 years, then the city is unlisted until the newer one.
 `src/hex/cities.ts` supplies the same deterministic selection to Tiles and Painted: resolve source-point ownership for the displayed year, then take largest recorded populations first, breaking ties by name/hex. Latest owner correction: **minimum distance four hex steps**. Each accepted marker excludes distances zero through three, including water and date-line wrap. Distance four is allowed; the previous five-step minimum is superseded. Hidden source city records and their population series remain intact. The display subset is not a census or a change to population grids.
 
 `python data/build-city-ownership.py` intersects each original city point with `public/data/polities.geojson`, including wrapped longitudes, and saves sorted record memberships in `hex/meta.json`. Runtime chooses the smallest active polygon (same overlap/tie ordering as Board.ownersAt); a coastal/border marker may move at most one adjacent tile to match that holder. If ownership cannot be reconciled, the marker is withheld; unowned points may show only on unowned land. This is consistency with our approximate map borders, not independent proof of historical sovereignty. Conquest recolours the resulting marker with its current controller. Painted uses the same tile positions.
@@ -224,10 +230,9 @@ the head frees its puppets. Admin provinces (docs/SUBDIVISIONS.md) are already p
 A figure per tile (`src/hex/happiness.ts`; `npm run test:happiness`), **TBD** until it is filled in
 `public/data/hex/happiness.json` or set in edit mode ([FILL-VALUES.md](FILL-VALUES.md)). This replaces the
 27 Nov rule that every tile starts at 50%; 50% is now only where the edit slider starts.
-- Tile card: one bar with the population section. No polity figure there, and none on the polity panel.
-- Play mode (the Conquest panel): a polity's figure is the average of the tiles it controls now, over those
-  with a figure, weighted by people (a plain average where nobody lives). While some are missing it says
-  "N of M tiles"; with none it reads TBD.
+- Tile card: one bar with the population section.
+- **Tiles only** (owner, 30 Nov: "get rid of the happiness bar per polity"). The polity panel and the Conquest
+  panel in Play show none, and no polity average is worked out. This replaces the 29 Nov Play average.
 - Edit mode sets one tile or all of a polity's tiles, from the shown year on (branch field `happiness`:
   hex index → `{ v, y }`). A set figure beats the filled one, on the card and in Play.
 - Nothing in the game changes happiness yet.

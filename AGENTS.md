@@ -1,8 +1,16 @@
 # Project instructions
 
+## Who does what (owner, 30 Nov 2026)
+
+"ill let u handle the cities chat can just handle the tbds now." **Claude owns cities**: the city list and its
+populations, which cities show, spacing, placement, city names and their code and data (`src/hex/cities.ts`,
+`cityPopulation`, city drawing in Tiles and Painted, `meta.json` cities, `data/add-research-cities.mjs`, the
+city collectors and candidate files). **ChatGPT and DeepSeek fill TBD values only** (docs/FILL-VALUES.md) and
+change nothing else; they report a city problem in PROGRESS.md instead of fixing it.
+
 ## Cross-thread methods and handoff
 
-Owner testing preference (29 Nov 2026): do not control desktop browsers or apps. Use local code/build/data checks or read-only GitHub Pages inspection; owner performs visual inspection. The TBD checklist display was removed on 29 Nov at the owner's request (Tiles and Painted views restored); do not put it back unasked. Its field list stays in docs/POLITY-STATS.md, "Era research TBD review". Later the same day the owner asked for values to fill to read TBD: this is done inline, in [docs/FILL-VALUES.md](docs/FILL-VALUES.md); keep recorded figures visible and add no checklist or folded sections. Happiness shows per tile and in Play mode only, never on the polity panel.
+Owner testing preference (29 Nov 2026): do not control desktop browsers or apps. Use local code/build/data checks or read-only GitHub Pages inspection; owner performs visual inspection. The TBD checklist display was removed on 29 Nov at the owner's request (Tiles and Painted views restored); do not put it back unasked. Its field list stays in docs/POLITY-STATS.md, "Era research TBD review". Later the same day the owner asked for values to fill to read TBD: this is done inline, in [docs/FILL-VALUES.md](docs/FILL-VALUES.md); keep recorded figures visible and add no checklist or folded sections. Happiness shows per tile only (owner, 30 Nov): no polity bar or average, in any panel or in Play.
 
 Read the shared [workspace guide](../WORKSPACE_GUIDE.md) for task routing and handoff. Before repeating a task, locate and follow its established method. Save progress in the existing project records and update the existing process description when the method changes; verify the saved handoff before reporting completion. This does not change existing publishing, asset or implementation permissions.
 

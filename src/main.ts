@@ -3140,7 +3140,6 @@ map.on('load', async () => {
     conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
-      moods: () => editUi?.branch()?.happiness,
       lock: (on) => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn, #lens-toggle')) el.disabled = on;
       },

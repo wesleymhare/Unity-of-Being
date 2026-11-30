@@ -47,7 +47,7 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 | `food` | Food yield | tile | No vetted numerical yield yet; terrain formula is an uncalibrated game estimate | source/calibration review first |
 | `food_conditions` | Food conditions | tile | `tile-research.json`: `where.food_notes` | era packets |
 | `control` | Control (core, controlled, nominal) | tile | era packets collect it by region, **not yet put on tiles** | code task first (below) |
-| `happiness` | Happiness | tile (under the population); Play mode average | `public/data/hex/happiness.json` | **ask the owner first** (below) |
+| `happiness` | Happiness | tile (under the population) | `public/data/hex/happiness.json` | **ask the owner first** (below) |
 
 `tile-research.json` is `data/research/tile-research.json`. The receiver and its importers write it,
 `polity-stats.json` and the app's `public/data/hex/research.json`: never type research figures into them by hand.
@@ -60,8 +60,7 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 - Tier rates are held after review (HANDOFF.md), so tier defaults do not fill anything yet.
 
 ## Happiness
-Per tile only; a polity has none of its own. The polity panel does not list it. Play mode shows the average of
-the controlled tiles that have a figure, weighted by people, and says "N of M tiles" while some are missing.
+Per tile only: no polity shows a figure or a bar, in any view or in Play (owner, 30 Nov).
 
 No source or rule exists for the figures. **Before writing any, propose a rule to the owner (what raises or
 lowers it, and for which years) and wait for a yes.** Then add entries to `public/data/hex/happiness.json`:

@@ -1410,15 +1410,13 @@ body.editing #panel { display: none; }
   .step button { height: 32px; font-size: 12.5px; }
 }
 
-/* Happiness bar (src/hex/happiness.ts): tile, polity and Conquest panels. */
+/* Happiness bar (src/hex/happiness.ts): the tile card only. */
 .happy { margin: 6px 0 10px; }
 .happy-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
 .happy-track { height: 8px; border-radius: 5px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .happy-track i { display: block; height: 100%; border-radius: 5px; background: #e2b64a; }
 .happy.low .happy-track i { background: #d96a5a; }
 .happy.high .happy-track i { background: #7cc06a; }
-dd.cq-happy { grid-column: 1 / -1; margin: 0; }
-dd.cq-happy .happy { margin: 2px 0; }
 .tbd, .prof dd.tbd { color: #b8862c; font-weight: 700; font-size: 11px; letter-spacing: .05em; }
 
 /* Stat strip (src/stat-strip.ts): Map view look. painted.css and hex/tiles.css restyle it for their views. */

@@ -726,7 +726,7 @@ export function initTiles(host: TilesHost) {
     const puppetOf = head === null ? '' : ov ? ` · puppet of ${esc(ov.name(head))}` : ` · puppet of <button type="button" class="tp-owner" data-k="${head}">${esc(records[head].n)}</button>`;
     const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span>${puppetOf} · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
       : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${colourOf(o, records)}"></i>${esc(owner.n)}</button>${puppetOf}` : 'No polity on record';
-    // Happiness is the tile's alone; a polity's average shows only in Play (the Conquest panel).
+    // Happiness is the tile's alone: no polity shows a figure.
     const mood = base === LAKE ? '' : happinessBar(tileHappiness(host.edit?.branch()?.happiness, h, year, filledMoods));
     // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;

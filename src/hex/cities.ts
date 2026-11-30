@@ -18,10 +18,13 @@ export function placedCities(b: Board, year: number, records: PolityRecord[]): C
     }
     // No metadata means no ownership assertion; generated metadata is required for new builds.
     if (!city.polities) return [];
-    const qid = pointOwner >= 0 ? records[pointOwner].q : undefined;
+    // Simplified coasts leave many ports just outside every polygon (New York, Lisbon, Venice): with no
+    // owner to check against, the marker stays on its own land tile.
+    if (pointOwner < 0) { const s = b.slot[city.h]; return s >= 0 && b.isLand(s) ? [city] : []; }
+    const qid = records[pointOwner].q;
     const matches = (h: number): boolean => {
       const s = b.slot[h], o = s >= 0 ? owners[s] : -2;
-      return s >= 0 && b.isLand(s) && (pointOwner < 0 ? o === -1 : o === pointOwner || !!qid && records[o]?.q === qid);
+      return s >= 0 && b.isLand(s) && (o === pointOwner || !!qid && records[o]?.q === qid);
     };
     if (matches(city.h)) return [city];
     const origin = hexAt(city.lng, city.lat);

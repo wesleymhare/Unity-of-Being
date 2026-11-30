@@ -5,6 +5,13 @@ Owner direction: once the style work is done, ChatGPT and DeepSeek "wrap up on t
 and history stay in [PROGRESS.md](../PROGRESS.md); the packet method is in
 [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md).
 
+## Scope since 30 Nov 2026: TBD values only
+
+Owner: "ill let u handle the cities chat can just handle the tbds now." ChatGPT and DeepSeek fill the values the
+app marks TBD ([FILL-VALUES.md](FILL-VALUES.md)), plus the receiver, checker and test code those values need.
+They do **not** add, remove, move, space or rename cities, edit city populations or city code, or change terrain,
+borders or the look of any view; Claude owns cities ([AGENTS.md](../AGENTS.md)). This overrides older notes below.
+
 ## Who does what
 
 **Latest local source pass, 29 Nov:** owner corrected city minimum to four hex steps. 57 more cities, 18,689 additional named tiles, 175 current capital flags and 134 usable modern wealth anchors are filled. 141 wealth records accepted; seven unmappable small states flagged. The 195 `*-source-bulk.json` receipts were processed automatically, not owner paste assignments. Coverage inventory regenerated: 141 era slots with accepted output fields, 1,763 source cities; research remains per era, not every year. Holds/citations and next numerical-calibration work are in PROGRESS Current and TILES, Bulk source pass. Earlier “none accepted”/baseline counts below are superseded. No new owner paste is needed to complete this pass.
@@ -58,11 +65,14 @@ point. Great-power packets keep appearing while tag replies arrive.
 ## ChatGPT / Codex: paste this to start
 
 > Open the unity-of-being folder. Read AGENTS.md, START_HERE.md, docs/HANDOFF.md, docs/FILL-VALUES.md and
-> the Current section of PROGRESS.md. Run `data\check.ps1`, then `python data\research\receive.py` for any new replies. Then do the
-> first unfinished code task in docs/HANDOFF.md. Reuse the existing scripts and methods, run the checks,
-> update PROGRESS.md, and do not commit or push unless I ask.
+> the Current section of PROGRESS.md. Run `data\check.ps1`, then `python data\research\receive.py` for any new replies.
+> Your job is filling TBD values only. Do not touch cities (list, populations, placement, spacing or city code),
+> terrain, borders or how any view looks. Reuse the existing scripts and methods, run the checks, update
+> PROGRESS.md, and do not commit or push unless I ask.
 
 ## ChatGPT / Codex code tasks, in order
+
+Only where a task fills a TBD value.
 
 Tasks 1 to 3 and 5 are not started; task 4 is built. The tasks read `data/research/tile-research.json` (created by the first accepted tile reply):
 `tags[eraId][qid] = {tier, by}`, `rates[eraId][tier]`, `polities[qid] = {name, slots[eraId], where}`.

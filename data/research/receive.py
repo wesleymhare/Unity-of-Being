@@ -29,6 +29,9 @@ RECEIVED = os.path.join(HERE, 'received.json')
 LOG = os.path.join(HERE, 'ingest-log.md')
 PACKET = re.compile(r'(batch|tags|powers|rates|era)-\d{3}')
 FOLDER = {'batch': BATCHES, 'tags': tiles.TILE_DIR, 'powers': tiles.TILE_DIR, 'rates': tiles.TILE_DIR, 'era': tiles.ERA_DIR}
+# Queues the owner has paused (docs/HANDOFF.md): not offered as next, and their replies are held unread.
+# Remove an entry only when HANDOFF.md says the queue is open again.
+PAUSED = {'rates': 'paused 29 Nov: every rates-001 row was held after review (data/research/replies/rates-001-review.md)'}
 
 
 def load_received():
@@ -48,8 +51,9 @@ def packet_ids(kind):
 def status():
     received = load_received()
     print('\nNext to paste (the .md file), then save the reply as data/research/replies/<same name>.json')
-    for kind, label in [('rates', 'tier rates'), ('powers', 'great powers from 1776'), ('tags', 'tier tags before 1776'),
-                        ('era', 'great-power eras'), ('batch', 'polity figures')]:
+    queues = [('rates', 'tier rates'), ('powers', 'great powers from 1776'), ('tags', 'tier tags before 1776'),
+              ('era', 'great-power eras'), ('batch', 'polity figures')]
+    for kind, label in [q for q in queues if q[0] not in PAUSED]:
         ids = packet_ids(kind)
         left = [i for i in ids if i not in received]
         if left:
@@ -59,6 +63,8 @@ def status():
             print(f'  {label}: all {len(ids)} received')
         elif kind == 'era':
             print('  great-power eras: none yet; they appear after the great powers or tags replies')
+    for kind, label in [q for q in queues if q[0] in PAUSED]:
+        print(f'  {label}: do not paste, {PAUSED[kind]}')
 
 
 def receive_batch(packet, path, dry):
@@ -163,7 +169,11 @@ def main():
             failed += 1
             continue
         kind = match.group(1)
-        ok = receive_batch(packet, path, args.dry_run) if kind == 'batch' else receive_tiles(packet, kind, path, args.dry_run)
+        if kind in PAUSED:
+            print(f'{packet}: held, nothing written. This queue is {PAUSED[kind]}. See docs/HANDOFF.md.')
+            failed += 1
+            continue
+        ok =receive_batch(packet, path, args.dry_run) if kind == 'batch' else receive_tiles(packet, kind, path, args.dry_run)
         if ok:
             received[packet] = {'file': os.path.basename(path), 'date': date.today().isoformat()}
             tiles.save_json(RECEIVED, received)

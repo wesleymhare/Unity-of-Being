@@ -1,4 +1,7 @@
-# Handoff: ChatGPT and DeepSeek do the research (28 Nov 2026)
+# Handoff: ChatGPT, Gemini and DeepSeek do the research (28 Nov 2026)
+
+Owner, 29 Nov: "is it ready for the chatgpt and gemini heavy lifting?" Gemini web chat takes packets exactly as
+ChatGPT and DeepSeek do: one pasted packet per message, reply saved and received the same way.
 
 Owner direction: once the style work is done, ChatGPT and DeepSeek "wrap up on the heavy lifting"; 28 Nov:
 "make sure UoB is ready to entirely hand to chat and deepseek batches". This page is the work queue. Status
@@ -9,6 +12,7 @@ and history stay in [PROGRESS.md](../PROGRESS.md); the packet method is in
 
 Owner: "ill let u handle the cities chat can just handle the tbds now." ChatGPT and DeepSeek fill the values the
 app marks TBD ([FILL-VALUES.md](FILL-VALUES.md)), plus the receiver, checker and test code those values need.
+Gemini web chat has the same scope.
 They do **not** add, remove, move, space or rename cities, edit city populations or city code, or change terrain,
 borders or the look of any view; Claude owns cities ([AGENTS.md](../AGENTS.md)). This overrides older notes below.
 
@@ -23,7 +27,7 @@ borders or the look of any view; Claude owns cities ([AGENTS.md](../AGENTS.md)).
 
 | Who | Job | Needs the folder? |
 | --- | --- | --- |
-| DeepSeek or ChatGPT web chat | answers one pasted packet at a time | no |
+| ChatGPT, Gemini or DeepSeek web chat | answers one pasted packet at a time | no |
 | Owner | pastes packets, saves replies, double-clicks the receiver, says when to commit and push | |
 | ChatGPT / Codex, opened on this folder | reviews held replies, does the code tasks below, tests | yes |
 
@@ -32,11 +36,15 @@ not wrong history.
 
 ## The batch loop (no assistant needed)
 
-**29 Nov review update:** further **rate** packets are paused: the first reply structurally passes but all 27 rows are held after review. England pilot received and reviewed; citation repair stays local. **Next paste: `data/research/pilots/source-coverage-001.md`** into one browsing-capable research chat; bring the Markdown report back for manual review, not the receiver. Scaling plan: [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md#scaling-after-the-pilot-review-29-nov-2026). Other packet identities and receipts are unchanged; the CLI's rates-001 status does not represent this manual review phase.
+**29 Nov review update:** further **rate** packets are paused: the first reply structurally passes but all 27 rows are held after review. England pilot received and reviewed; citation repair stays local. The source-coverage pilot has been pasted and reviewed (`replies/source-coverage-001-review.md`). Scaling plan: [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md#scaling-after-the-pilot-review-29-nov-2026).
 
-1. Double-click `data/research/Receive replies.cmd`. It lists the next packet in each queue.
-2. Paste that whole `.md` file into DeepSeek or ChatGPT. One packet per message.
-3. Save the reply unchanged as `data/research/replies/<packet name>.json` (for example `rates-001.json`;
+**Paused queues (30 Nov):** the receiver no longer offers a paused queue as next; it lists it last as "do not
+paste", and holds any reply to it with nothing written (`PAUSED` in `data/research/receive.py`). Rates are
+paused. Remove the entry only when this page reopens the queue.
+
+1. Double-click `data/research/Receive replies.cmd`. It lists the next packet in each open queue.
+2. Paste that whole `.md` file into ChatGPT, Gemini or DeepSeek. One packet per message.
+3. Save the reply unchanged as `data/research/replies/<packet name>.json` (for example `tags-001.json`;
    a ```` ```json ```` fence is fine).
 4. Double-click `Receive replies.cmd` again. It checks the reply, keeps what passes, puts accepted tile
    research into the map (`data/build-research.mjs`) and names the next packet.
@@ -51,7 +59,7 @@ not wrong history.
 
 | Queue | Packets | What it gives |
 | --- | --- | --- |
-| Tier rates | `tile-batches/rates-001`, `002` | default output (2011 dollars), troops, production and luxuries per person, per era and tier |
+| Tier rates (**paused**, see above) | `tile-batches/rates-001`, `002` | default output (2011 dollars), troops, production and luxuries per person, per era and tier |
 | Great powers from 1776 | `tile-batches/powers-001` | which polities get researched by hand from 1776 |
 | Tier tags before 1776 | `tile-batches/tags-001` to `014` | great / major / minor / undeveloped for every polity-era |
 | Great-power eras | `era-batches/era-002` onward; written automatically after the two queues above | totals per era and where things were |
@@ -64,11 +72,19 @@ point. Great-power packets keep appearing while tag replies arrive.
 
 ## ChatGPT / Codex: paste this to start
 
-> Open the unity-of-being folder. Read AGENTS.md, START_HERE.md, docs/HANDOFF.md, docs/FILL-VALUES.md and
-> the Current section of PROGRESS.md. Run `data\check.ps1`, then `python data\research\receive.py` for any new replies.
-> Your job is filling TBD values only. Do not touch cities (list, populations, placement, spacing or city code),
-> terrain, borders or how any view looks. Reuse the existing scripts and methods, run the checks, update
-> PROGRESS.md, and do not commit or push unless I ask.
+> Open the unity-of-being folder. Read AGENTS.md, START_HERE.md, docs/HANDOFF.md, docs/FILL-VALUES.md (its
+> "Latest owner definitions" beat anything older) and the Current section of PROGRESS.md. Run `data\check.ps1`.
+> Your job is filling TBD values only. Do not touch cities (list, populations, placement, spacing, city code or
+> data/cities), terrain, borders or how any view looks.
+> First job: make the packets, importer and checker take troops as one total (no types, no standing or
+> non-standing), add no displayed GDP per person, and test it. Then propose how to put numbers on production,
+> luxuries and food, and wait for my yes before writing any. Leave control and happiness alone. Use only data
+> licensed for commercial reuse and never invent figures. Reuse the existing scripts and methods, run the checks,
+> update PROGRESS.md, and do not commit or push unless I ask.
+
+**30 Nov: paste no research packets into a web chat until that first job is done.** The era and figure packets
+still use the older definitions (era packets ask troops by type, figure packets standing troops only), and
+receiving a tags or powers reply writes new era packets in the same old form.
 
 ## ChatGPT / Codex code tasks, in order
 

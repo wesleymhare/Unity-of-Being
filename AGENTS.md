@@ -2,6 +2,8 @@
 
 ## Cross-thread methods and handoff
 
+Owner testing preference (29 Nov 2026): do not control desktop browsers or apps. Use local code/build/data checks or read-only GitHub Pages inspection; owner performs visual inspection. The TBD checklist display was removed on 29 Nov at the owner's request (Tiles and Painted views restored); do not put it back unasked. Its field list stays in docs/POLITY-STATS.md, "Era research TBD review".
+
 Read the shared [workspace guide](../WORKSPACE_GUIDE.md) for task routing and handoff. Before repeating a task, locate and follow its established method. Save progress in the existing project records and update the existing process description when the method changes; verify the saved handoff before reporting completion. This does not change existing publishing, asset or implementation permissions.
 
 For timeline era markers, era cards or technology-era categories, read [docs/HISTORY-ERAS.md](docs/HISTORY-ERAS.md). Regenerate the shared data from its original source; do not invent another era list or discard old research tags.

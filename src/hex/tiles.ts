@@ -20,7 +20,6 @@ import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from
 import { polityId, type Branch } from '../edit';
 import { BASE_HAPPINESS, averageHappiness, happinessBar, tileHappiness } from './happiness.ts';
 import './tiles.css';
-import { researchFieldsHtml } from '../research-fields.ts';
 
 export interface TilesHost {
   map: MapLibre;
@@ -728,8 +727,6 @@ export function initTiles(host: TilesHost) {
       const tag = tagFor(b, city, year);
       html += `<div class="tp-top"><h2>${esc(city.city.n.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
-        ${researchFieldsHtml(year, 'tile')}
-        <details class="research-existing"><summary>Existing figures, terrain and sources</summary>
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
@@ -741,8 +738,6 @@ export function initTiles(host: TilesHost) {
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
-        ${researchFieldsHtml(year, 'tile')}
-        <details class="research-existing"><summary>Existing figures, terrain and sources</summary>
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
         ${mood}`;
     }
@@ -761,7 +756,7 @@ export function initTiles(host: TilesHost) {
       ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). ${found?.wealthSet[s] ? `Here it is the tile’s people × the ${totals?.goldFrom === 'research' ? 'researched output' : 'tier default'} per person of ${esc(historic!.n)}.` : 'Output = people × the modern country’s GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price.'} A polity’s wealth is the sum of its tiles’.</li><li>People: ${totals?.peopleFrom === 'research' ? `${esc(historic!.n)}’s researched population, shared over its land in proportion to the population grid (Stadestér, built on HYDE); never fewer than a recorded or researched city on the tile` : economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
-    panel.innerHTML = html + '</details>';
+    panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];
     (map.getSource('hex-sel') as GeoJSONSource).setData({ type: 'FeatureCollection', features: area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(j) } })) });

@@ -69,6 +69,8 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
   an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
 
 ## Research on tiles (28 Nov 2026, handoff task 4)
+**TBD display pass, owner 29 Nov (superseded the same day: removed at the owner's request, tile card restored):** shared 23-field era checklist in every tile card, implemented in `src/research-fields.ts`/CSS and `src/hex/tiles.ts`; see [POLITY-STATS.md](POLITY-STATS.md#era-research-tbd-review-owner-29-nov-2026) for the full list and review workflow. All review fields initially say TBD; earlier population/terrain/wealth estimates and controls are retained in a collapsed existing-figures section. Calculation/storage is unchanged. Wait for owner layout/scope review before filling.
+
 **Owner reaffirmed 29 Nov 2026: research by era, not every individual year.** The research unit is one polity × history-era slot, with one representative set of figures and located details. Keep the actual date/period and scope of the evidence as provenance; source dates do not create additional research obligations. The slider can derive intermediate views from that slot and the existing population/border data. Those views are computed estimates, not newly researched annual observations. Do not require annual research or automatic extra slots for events. Add exceptional finer detail only when useful and explicitly justified. This reaffirms the 27 Nov era-slot plan and supersedes the 29 Nov scale-up wording wherever it implies year-by-year research.
 
 Owner, 28 Nov: "Follow population map", picked over splitting the unresearched remainder evenly. This

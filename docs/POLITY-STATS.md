@@ -1,5 +1,18 @@
 # Polity stat sheet
 
+## Era research TBD review (owner, 29 Nov 2026)
+**Superseded the same day:** the owner said the Tiles and Painted views were broken and asked for them as they were. The checklist, `src/research-fields.ts` and its CSS, and the folded "Existing figure" sections were removed (commit 6298513 holds that version). The field list and filling rules below remain as research notes only. Ask the owner before showing any of it in the app.
+
+Owner requested the complete value checklist in the site, all marked TBD for layout/scope approval before filling anything. `src/research-fields.ts` and its CSS render the shared 23-field checklist in polity panels (Map/Painted) and tile cards, headed with the current history era. It is a display-only review scaffold: source data and simulation numbers are unchanged; no new importer/storage format or inline editor is introduced. Future filling must use the existing research methods and explicitly replace these placeholder states.
+
+Fields: population; regional population shares; cities and populations; capital; GDP/person (2011 international dollars); derived annual output/wealth; production resources; luxuries; terrain food yield; terrain production yield; food conditions; total standing troops; land troops; cavalry; naval personnel; air personnel; garrisons; tech era; influence flags; derived influence score/bracket; core/control; polity tier; happiness. Source, date/period, territorial scope and provenance are required with filled values. Naval/air non-applicability must be explicit rather than guessed zero. Land and cavalry must not double-count.
+
+Population grids and other baseline data already exist, but are not universally reviewed polity-era totals. They remain accessible as existing figures, not cleared. The four existing polity research rows (Population, Wealth, Standing troops, Tech era) display TBD with their earlier readings folded under "Existing figure"; other government/wiki facts retain their normal display. Tile cards show the full checklist first, with the earlier computed estimates, terrain, sources and editing controls folded under "Existing figures, terrain and sources". This does not certify or discard the earlier estimates. No new research has been filled in.
+
+Owner workflow: finish this placeholder pass, let the owner inspect, then do only the easiest local data reuse before preparing DeepSeek paste packets for the larger research workload. Do not restart broad overview/pilot exercises or fill the checklist before owner review.
+
+**Owner UI preference (29 Nov): do not control desktop browsers or other apps for testing.** Use local code/build/data checks and read-only GitHub Pages inspection; the owner performs visual inspection. Native browser verification was interrupted by the owner during this pass; no successful visual QA is claimed.
+
 Every polity panel shows the same rows in the same order, so two polities can be compared at a
 glance. A row with no figure shows a dash instead of disappearing. Order:
 

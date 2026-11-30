@@ -37,6 +37,9 @@
 #tiles-panel .tp-y { display:inline-block; min-width:16px; text-align:center; padding:0 3px; border-radius:3px; font-weight:800; font-size:11px; color:#111 }
 #tiles-panel .tp-y.f { background:#7fc35a } #tiles-panel .tp-y.p { background:#e08a3c } #tiles-panel .tp-y.g { background:#f2cf4a }
 #tiles-panel .tp-why { margin:8px 0 0; font-size:12px; color:#b5bdca } #tiles-panel .tp-why ul { margin:6px 0 0; padding-left:18px }
+#tiles-panel .tp-found { margin:4px 0 8px; padding-left:18px; font-size:12.5px; overflow-wrap:anywhere }
+#tiles-panel .tp-from { color:#8f9bb0; font-size:11px }
+#tiles-panel .tp-warn { margin:6px 0 0; padding-left:8px; border-left:3px solid #e08a3c; color:#f0c39a; font-size:12px }
 #tiles-panel .tp-spark { width:100%; height:64px; display:block }
 #tiles-panel .tp-spark path { fill:none; stroke:#f0c75a; stroke-width:1.6 } #tiles-panel .tp-spark circle { fill:#f6e3a4 }
 #tiles-panel .tp-spark .now { stroke:#7fb7d6; stroke-dasharray:3 2 } #tiles-panel .tp-spark text { fill:#8f9ab0; font:9px system-ui,sans-serif }

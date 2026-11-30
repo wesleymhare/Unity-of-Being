@@ -11,7 +11,8 @@ import { buildSheet, getCurated, getMaddison } from '../profile';
 import { fromRows } from '../game/starting-stats';
 import { eraLabel } from '../history-eras';
 import { centerLngLat, hexAt, ring } from './grid.ts';
-import { economyAt, type PolityRecord } from './board-data.ts';
+import { type PolityRecord } from './board-data.ts';
+import { tileEconomy } from './research.ts';
 import { loadHex, populationFor } from './store.ts';
 import { world } from './world.ts';
 import { overlords } from './puppets.ts';
@@ -77,7 +78,7 @@ export function initConquest(host: ConquestHost) {
       records = host.polities();
       const [grid, curated] = await Promise.all([populationFor(board, year).catch(() => null), getCurated(base)]);
       if (phase !== 'loading') return;
-      const economy = economyAt(board, year, data.maddison, data.food, grid);
+      const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
       const owners = board.ownersAt(year, records);
       startRecord = owners;
       shapeCache.clear();
@@ -91,7 +92,14 @@ export function initConquest(host: ConquestHost) {
         if (!g.seed.records.includes(k)) g.seed.records.push(k);
         if (p.sz > g.size) { g.size = p.sz; g.seed.name = p.n; g.seed.colour = p.c; }
       }
-      // Starting troops and tech from the regular sheet where the polity has them (curated research).
+      // Starting troops and tech from the tile research, where this era has any.
+      for (const { seed } of groups.values()) {
+        const found = economy.research?.polities.get(seed.key);
+        if (!found) continue;
+        if ((found.troopsFrom === 'research' || found.troopsFrom === 'tier') && found.troops > 0) seed.troops = found.troops;
+        if (found.tech) seed.tech = found.tech;
+      }
+      // The regular sheet's figures (curated research) come before the tile research where it has them.
       for (const { seed } of groups.values()) {
         const q = records[seed.records[0]].q;
         if (!q || !curated[q]) continue;
@@ -253,7 +261,7 @@ export function initConquest(host: ConquestHost) {
     const c = camp;
     if (!c) return;
     if (phase === 'choose') {
-      me.innerHTML = chosen ? nationRows(chosen) + row('Sources', 'troops and tech from the polity sheet where researched; people and wealth from the tiles; otherwise game estimates') : '';
+      me.innerHTML = chosen ? nationRows(chosen) + row('Sources', 'troops and tech from the polity sheet, else tile research; people and wealth from the tiles; otherwise game estimates') : '';
       startBtn.hidden = !chosen; startBtn.textContent = chosen ? `Play as ${c.nation(chosen).name}` : 'Play';
       target.innerHTML = '';
       return;

@@ -6,6 +6,7 @@ import type { PolityRecord } from './hex/board-data.ts';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import './style.css';
+import { researchFieldsHtml } from './research-fields';
 import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
@@ -1192,6 +1193,11 @@ function altsBlock(alts: NonNullable<ProfileRow['alts']>): HTMLElement {
 
 function drawSheet(groups: ProfileGroup[], fineText: string): void {
   pProfile.replaceChildren();
+  if (profileActive) {
+    const checklist = document.createElement('div');
+    checklist.innerHTML = researchFieldsHtml(year, 'polity');
+    pProfile.append(checklist);
+  }
   for (const group of groups) {
     const section = document.createElement('section');
     section.className = 'prof-sec';
@@ -1207,6 +1213,7 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
         dt.title = 'From the Wikipedia infobox';
       }
       const dd = document.createElement('dd');
+      const pendingResearch = profileActive && ['Population', 'Wealth', 'Standing troops', 'Tech era'].includes(row.label);
       if (row.value === '—' || row.value === '…') {
         dd.className = 'empty';
         dd.textContent = row.value;
@@ -1221,6 +1228,17 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
       }
       if (row.alts?.length) dd.append(altsBlock(row.alts));
       if (row.source) dd.title = `Source: ${row.source}`;
+      if (pendingResearch) {
+        const existing = document.createElement('details');
+        existing.className = 'research-existing';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Existing figure';
+        existing.append(summary, ...Array.from(dd.childNodes));
+        const tbd = document.createElement('span');
+        tbd.className = 'research-tbd';
+        tbd.textContent = 'TBD';
+        dd.append(tbd, existing);
+      }
       list.append(dt, dd);
     }
     section.append(title, list);

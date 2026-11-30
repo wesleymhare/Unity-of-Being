@@ -3,6 +3,7 @@
  * board, owners, meta, Maddison, ecoregion names, base yields, and the population grids by year.
  */
 import { Board, blendPopulation, bracket, decodePopulation, landYields, type MaddisonCountry, type Meta } from './board-data.ts';
+import type { Research } from './research.ts';
 
 export interface HexData {
   board: Board;
@@ -11,6 +12,8 @@ export interface HexData {
   /** Base yields per listed hex (the Tiles view rewrites them when an era's climate changes the land). */
   food: Uint8Array;
   production: Uint8Array;
+  /** Baked tile research (public/data/hex/research.json); null when it cannot be read. */
+  research: Research | null;
 }
 
 let loading: Promise<HexData> | null = null;
@@ -23,15 +26,16 @@ export function loadHex(siteBase: string, maddison: () => Promise<Record<string,
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return r;
     };
-    const [b, o, m, mad, eco] = await Promise.all([
+    const [b, o, m, mad, eco, research] = await Promise.all([
       get('hex/board.bin').then((r) => r.arrayBuffer()), get('hex/owners.bin').then((r) => r.arrayBuffer()),
       get('hex/meta.json').then((r) => r.json() as Promise<Meta>), maddison(),
       get('ecoregions.json').then((r) => r.json()).catch(() => null),
+      get('hex/research.json').then((r) => r.json() as Promise<Research>).catch(() => null),
     ]);
     const board = new Board(b, o, m);
     const food = new Uint8Array(board.size), production = new Uint8Array(board.size);
     for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
-    return { board, maddison: mad, eco, food, production };
+    return { board, maddison: mad, eco, food, production, research };
   })();
   loading.catch(() => { loading = null; });
   return loading;

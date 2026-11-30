@@ -16,7 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ingest import check_snapshot, known_polities, num  # noqa: E402
-from schema import ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, ERA_DATA, WEALTH_BASES, identity_problem  # noqa: E402
+from schema import ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, ERA_DATA, identity_problem  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('batches', os.path.join(HERE, 'make-batches.py'))
 batches = importlib.util.module_from_spec(_spec)
@@ -39,6 +39,9 @@ CONTROL = ['core', 'controlled', 'nominal']
 ARMS_OF_SERVICE = ['land', 'cavalry', 'navy', 'air']
 FLAGS = ['capital', 'holy_site', 'cultural_centre', 'trade_hub', 'migrant_destination', 'pilgrimage_tourism', 'backwater']
 ERA_BY_ID = {e['id']: e for e in ERA_DATA}
+# Wealth is researched in one unit for every era, the one the map's own estimate uses (owner, 28 Nov).
+GDP = 'gdp_per_person_2011usd'
+GDP_LIMITS = (200, 250000)   # outside this it is probably a total, or another unit
 
 
 # ---------------------------------------------------------------- shared helpers
@@ -237,8 +240,9 @@ Tiers: "major" (large or well organised regional state), "minor" (small settled 
 institutions), "undeveloped" (thinly organised, without cities or regular taxation).
 
 For every era and tier give:
-- gold_g_per_person: grams of gold-equivalent of ANNUAL output per person, using the money and gold values
-  of that period (not today's gold price).
+- gdp_per_person_2011usd: ANNUAL economic output (GDP) per person in 2011 international dollars, the unit
+  of the Maddison Project Database, in every era. Not money of that period and not gold. If your source uses
+  another unit (such as 1990 dollars), convert it and say how in method.
 - troops_per_1000: standing or permanently embodied personnel per 1,000 people (not wartime levies).
 - production_index and luxury_index: output of ordinary goods and of high-value trade goods per person,
   relative to the "major" tier of the SAME era, which is 1.
@@ -247,9 +251,9 @@ For every era and tier give:
   "medium" or "low". Do not invent sources or precision; null with a reason in method is acceptable.
 
 OUTPUT: ONLY one JSON array in one ```json block, no prose, one object per era and tier:
-[{"era":"era id","tier":"major","gold_g_per_person":null,"troops_per_1000":null,"production_index":null,
+[{"era":"era id","tier":"major","gdp_per_person_2011usd":null,"troops_per_1000":null,"production_index":null,
 "luxury_index":null,"tech_lag":null,"src":"","method":"","conf":"low"}]"""
-RATE_LIMITS = {'gold_g_per_person': (0, 100000), 'troops_per_1000': (0, 100), 'production_index': (0, 10),
+RATE_LIMITS = {GDP: GDP_LIMITS, 'troops_per_1000': (0, 100), 'production_index': (0, 10),
                'luxury_index': (0, 10)}
 
 
@@ -301,7 +305,7 @@ def take_rates(reply, manifest, store):
 
 ERA_PROMPT = f"""You are researching historical statistics for one great power across several history eras. The figures
 are divided among map tiles, so WHERE things were matters as much as the totals. This is not game design.
-This is era contract version 2. Check identity, sources and consistency BEFORE answering and return one
+This is era contract version 4. Check identity, sources and consistency BEFORE answering and return one
 final, corrected result. Estimates are welcome where defensible, with the method stated. A reasoned null
 is a completed answer.
 
@@ -316,21 +320,30 @@ SLOT TOTALS (one set per slot)
    {{"land": n, "cavalry": n, "navy": n, "air": n}} (null for a type that did not exist or is unknown).
    troops_basis "standing", "mixed", "mobilised" or "unknown"; only "standing" totals are used.
 3. tech: one of {json.dumps(ALLOWED_TECH)}, never an era before it began.
-4. wealth_t_gold: tonnes of gold-equivalent of annual GDP (else revenue, else treasury); wealth_basis
-   {json.dumps(WEALTH_BASES)}; wealth_note shows the original amount, the period's conversion and the
-   arithmetic (1 tonne = 1,000,000 g). Do not use today's gold price.
+4. gdp_per_person_2011usd: annual economic output (GDP) per person over the same scope, in 2011
+   international dollars, the unit of the Maddison Project Database. Output only, never state revenue or
+   treasury; not money of that period and not gold. If your source gives a total or another unit (such as
+   1990 dollars), convert it and show the figures and arithmetic in wealth_note.
 
-WHERE (answer ONCE for the polity, not per slot). Add "from" and "to" years to an item only when it was
-true for part of the time. Coordinates are decimal degrees.
-- regions: how people were spread: {{"name", "pop_share" 0 to 1, "control": "core"|"controlled"|"nominal"}}.
-  5 to 20 well-known regions or modern first-level units; shares in force in any one year sum to 1 or less.
-- cities: capitals and largest cities: {{"name","lat","lng","population","capital": true|false}}.
-- garrisons: {{"place","lat","lng","type": "land"|"cavalry"|"navy"|"air","troops"}}; empty rather than guessed.
+WHERE (one set of lists for the polity, not one per slot). EVERY item needs "lat" and "lng" in decimal
+degrees. Add "from" and "to" years to an item only when it was true for part of the time. EVERY population,
+population share or troop number needs the "year" it refers to (negative = BCE, never 0, inside one of the
+eras in the table): use the slot reference years, one entry per year you can support, never an undated number.
+- regions: how people were spread, 5 to 20 regions: {{"name","lat","lng" (a central point),
+  "units": the modern areas it covers, [{{"country": "modern country", "unit": "its first-level province or
+  state, or null for the whole country"}}], "control": "core"|"controlled"|"nominal",
+  "shares": [{{"year","pop_share" 0 to 1}}]}}. List every unit the region mostly covers. Regions must not
+  overlap in the same year, and their shares for any one year sum to 1 or less. If control changed, repeat
+  the region with "from" and "to".
+- cities: capitals and largest cities: {{"name","lat","lng","capital": true|false,
+  "populations": [{{"year","population"}}]}}; an empty list if no figure is defensible.
+- garrisons: {{"place","lat","lng","type": "land"|"cavalry"|"navy"|"air","year","troops"}}; year and troops
+  null if only the location is known; leave the list empty rather than guess.
 - production: main raw materials and industry: {{"what","place","lat","lng","size": "minor"|"major"|"dominant"}}.
 - luxuries: main high-value trade goods, same shape as production.
 - influence: places that mattered beyond their size: {{"place","lat","lng","flags": [...]}} with flags only
   from {json.dumps(FLAGS)}.
-- food_notes: {{"place","effect": "famine"|"surplus"|"irrigation","note"}}.
+- food_notes: {{"place","lat","lng","effect": "famine"|"surplus"|"irrigation","note"}}.
 - where.src: real works supporting the places.
 
 EVIDENCE
@@ -341,7 +354,7 @@ EVIDENCE
 OUTPUT: ONLY one JSON object in one ```json block, no prose. Placeholders show types, not example figures:
 {{"qid":"Q...","name":"","slots":[{{"era":"era id","year":0,"identity_status":"valid","scope":"",
 "population":null,"troops":{{"land":null,"cavalry":null,"navy":null,"air":null}},"troops_basis":"unknown",
-"tech":null,"wealth_t_gold":null,"wealth_basis":null,"wealth_note":"","src":"","conf":"low",
+"tech":null,"gdp_per_person_2011usd":null,"wealth_note":"","src":"","conf":"low",
 "source_refs":{{}},"methods":{{}},"missing_reasons":{{}}}}],
 "where":{{"src":"","regions":[],"cities":[],"garrisons":[],"production":[],"luxuries":[],"influence":[],"food_notes":[]}}}}"""
 
@@ -410,26 +423,83 @@ def valid_item(kind, item):
         if k in item and item[k] is not None and (not isinstance(item[k], int) or isinstance(item[k], bool)):
             return False
     if kind == 'regions':
-        share = item.get('pop_share')
-        return text('name') and num(share) and 0 <= share <= 1 and item.get('control') in CONTROL
+        units = item.get('units')
+        return (text('name') and point() and item.get('control') in CONTROL and isinstance(units, list) and units != []
+                and all(isinstance(u, dict) and isinstance(u.get('country'), str) and u['country'].strip()
+                        and (u.get('unit') is None or (isinstance(u['unit'], str) and u['unit'].strip())) for u in units))
     if kind == 'cities':
-        pop = item.get('population')
-        return text('name') and point() and (pop is None or (num(pop) and 0 <= pop <= 5e7))
+        return text('name') and point()
     if kind == 'garrisons':
-        troops = item.get('troops')
-        return text('place') and point() and item.get('type') in ARMS_OF_SERVICE and (troops is None or (num(troops) and 0 <= troops <= 1.5e7))
+        return text('place') and point() and item.get('type') in ARMS_OF_SERVICE
     if kind in ('production', 'luxuries'):
         return text('what', 'place') and point() and item.get('size') in SIZES
     if kind == 'influence':
         flags = item.get('flags')
         return text('place') and point() and isinstance(flags, list) and flags != [] and all(f in FLAGS for f in flags)
     if kind == 'food_notes':
-        return text('place') and item.get('effect') in ('famine', 'surplus', 'irrigation')
+        return text('place') and point() and item.get('effect') in ('famine', 'surplus', 'irrigation')
     return False
 
 
-def active(item, year):
-    return (item.get('from') is None or item['from'] <= year) and (item.get('to') is None or year <= item['to'])
+# field of each dated number: (list holding {"year", number}, number key, highest allowed)
+SERIES = {'regions': ('shares', 'pop_share', 1), 'cities': ('populations', 'population', 5e7)}
+
+
+def dated(year, spans):
+    """A real year (no year 0) inside one of the packet's eras."""
+    return (isinstance(year, int) and not isinstance(year, bool) and year != 0
+            and any(a <= year <= b for a, b in spans))
+
+
+def keep_dated(kind, item, spans, problems):
+    """The item with only its dated, in-range numbers. Anything else is held and said so; the place stays."""
+    if kind in SERIES:
+        field, key, high = SERIES[kind]
+        rows = item.get(field) if isinstance(item.get(field), list) else []
+        good = {}
+        for row in rows:
+            if isinstance(row, dict) and dated(row.get('year'), spans) and num(row.get(key)) and 0 <= row[key] <= high:
+                good.setdefault(row['year'], row[key])
+            else:
+                problems.append(f'where.{kind}: {item["name"]}: {key} without a usable year, or out of range; held')
+        item = {k: v for k, v in item.items() if k not in (key, 'year')}
+        item[field] = [{'year': y, key: good[y]} for y in sorted(good)]
+        return item
+    if kind == 'garrisons' and item.get('troops') is not None:
+        troops = item['troops']
+        if not (dated(item.get('year'), spans) and num(troops) and 0 <= troops <= 1.5e7):
+            problems.append(f'where.garrisons: {item["place"]}: troops without a usable year, or out of range; held')
+            item = {**item, 'troops': None, 'year': None}
+    return item
+
+
+def merge_places(kind, old, new):
+    """Adds new places to earlier ones and never removes or changes what is there; the same city or region
+    gains the years it did not have."""
+    merged = [dict(x) for x in old]
+    for item in new:
+        if kind not in SERIES:
+            if item not in merged:
+                merged.append(item)
+            continue
+        field = SERIES[kind][0]
+        same = ('name', 'control', 'capital', 'from', 'to')
+        match = next((m for m in merged if all(m.get(k) == item.get(k) for k in same)), None)
+        if match is None:
+            merged.append(item)
+            continue
+        have = {row['year'] for row in match.get(field, [])}
+        match[field] = sorted(match.get(field, []) + [r for r in item[field] if r['year'] not in have],
+                              key=lambda r: r['year'])
+    return merged
+
+
+def overfull_years(regions):
+    totals = {}
+    for region in regions:
+        for row in region.get('shares', []):
+            totals[row['year']] = totals.get(row['year'], 0) + row['pop_share']
+    return {year for year, total in totals.items() if total > 1.001}
 
 
 def take_era(reply, manifest, store, known=None):
@@ -456,8 +526,18 @@ def take_era(reply, manifest, store, known=None):
         total = sum(by_type.values()) if by_type and slot.get('troops_basis') == 'standing' else None
         if by_type and total is None:
             problems.append(f'{key}: troops are not a standing force; held')
-        fields = check_snapshot({**slot, 'troops': total, 'main_arm': None}, known[qid][1], problems)
-        if not fields:
+        fields = check_snapshot({**slot, 'troops': total, 'main_arm': None, 'wealth_t_gold': None},
+                                known[qid][1], problems)
+        # Output per person is checked here, under the same rules for the year, source and confidence.
+        gdp, low, high = slot.get(GDP), *GDP_LIMITS
+        usable = (good_source(slot.get('src')) and slot.get('conf') in CONFIDENCE
+                  and any(s <= year <= e for s, e in known[qid][1]))
+        has_gdp = usable and num(gdp) and low <= gdp <= high
+        if usable and gdp is not None and not has_gdp:
+            problems.append(f'{key}: {GDP} {gdp!r} is not a number from {low} to {high}; field held')
+        if slot.get('wealth_t_gold') is not None:
+            problems.append(f'{key}: wealth_t_gold is not used for tiles ({GDP} is); field held')
+        if not fields and not has_gdp:
             continue
         saved = {'year': year, 'scope': slot['scope'], 'conf': slot['conf'], 'by': 'ai', 'src': slot['src'].strip(),
                  'source_refs': slot.get('source_refs') or {}, 'methods': slot.get('methods') or {}}
@@ -467,30 +547,34 @@ def take_era(reply, manifest, store, known=None):
             saved['troops'] = by_type
         if 'tech' in fields:
             saved['tech'] = slot['tech']
-        if 'wealth' in fields:
-            saved.update(wealth_t_gold=slot['wealth_t_gold'], wealth_basis=slot['wealth_basis'],
-                         wealth_note=slot.get('wealth_note') or '')
+        if has_gdp:
+            saved.update({GDP: gdp, 'wealth_note': slot.get('wealth_note') or ''})
         entry['slots'][key[0]] = saved
-        accepted += len(fields)
+        accepted += len(fields) + has_gdp
     problems.extend(f'{k}: missing slot' for k in sorted(wanted - seen, key=str))
 
     where = reply.get('where')
     if not isinstance(where, dict) or not good_source(where.get('src')):
         problems.append('where: missing or without a real source; places held')
     else:
+        spans = [(ERA_BY_ID[s['era']]['start'], ERA_BY_ID[s['era']]['end']) for s in manifest['slots']]
         for kind in ('regions', 'cities', 'garrisons', 'production', 'luxuries', 'influence', 'food_notes'):
             items = where.get(kind) or []
             good = [x for x in items if valid_item(kind, x)] if isinstance(items, list) else []
             held = (len(items) if isinstance(items, list) else 1) - len(good)
             if held:
-                problems.append(f'where.{kind}: {held} item(s) held (missing or invalid fields)')
-            if kind == 'regions' and any(sum(r['pop_share'] for r in good if active(r, y)) > 1.001 for _, y in wanted):
-                problems.append('where.regions: shares exceed 1 in a slot year; regions held')
-                good = []
+                problems.append(f'where.{kind}: {held} item(s) held (missing or invalid fields, such as coordinates)')
+            good = [keep_dated(kind, x, spans, problems) for x in good]
             if good:
                 # a later packet for the same polity adds to earlier places and never removes them
                 old = entry['where'].get(kind, {}).get('items', [])
-                merged = old + [x for x in good if x not in old]
+                merged = merge_places(kind, old, good)
+                if kind == 'regions':
+                    over = overfull_years(merged)
+                    if over:
+                        problems.append(f'where.regions: shares exceed 1 in {sorted(over)}; the new shares for those years held')
+                        good = [{**x, 'shares': [r for r in x['shares'] if r['year'] not in over]} for x in good]
+                        merged = merge_places(kind, old, good)
                 entry['where'][kind] = {'items': merged, 'src': where['src'].strip(), 'by': 'ai'}
                 accepted += len(good)
     if accepted:

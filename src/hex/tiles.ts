@@ -10,15 +10,17 @@ import type { FeatureCollection, Feature } from 'geojson';
 import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
 import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
-import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, economyAt, landYields, wonderStands, type City, type Economy, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
+import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
+import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEconomy } from './research.ts';
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
 import { polityId, type Branch } from '../edit';
 import { BASE_HAPPINESS, averageHappiness, happinessBar, tileHappiness } from './happiness.ts';
 import './tiles.css';
+import { researchFieldsHtml } from '../research-fields.ts';
 
 export interface TilesHost {
   map: MapLibre;
@@ -106,7 +108,8 @@ export function initTiles(host: TilesHost) {
   let lens: Lens = LENSES[0];
   let owners: Int32Array | null = null, ownerKey = '';
   let food: Uint8Array = new Uint8Array(0), production: Uint8Array = new Uint8Array(0);
-  let economy: Economy | null = null, economyYear = NaN, economyGrid = false;
+  let economy: ResearchedEconomy | null = null, economyYear = NaN, economyGrid = false;
+  let research: Research | null = null;
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
   let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
   let selected = -1;
@@ -275,6 +278,7 @@ export function initTiles(host: TilesHost) {
     board = data.board;
     maddison = data.maddison;
     ecoNames = data.eco;
+    research = data.research;
     const eco = data.eco;
     // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
     try {
@@ -461,7 +465,7 @@ export function initTiles(host: TilesHost) {
     if (economy && economyYear === year && economyGrid) return;
     const grid = gridFor(year);
     if (economy && economyYear === year && !grid) return;
-    economy = economyAt(board, year, maddison, food, grid);
+    economy = tileEconomy(board, year, host.polities(), maddison, food, grid, research);
     economyYear = year;
     economyGrid = !!grid;
     worldPeople = economy.people.reduce((a, v) => a + v, 0) || 1;
@@ -715,11 +719,17 @@ export function initTiles(host: TilesHost) {
     const holderName = !owned(o) ? '' : ov ? ov.name(o) : records[o].n;
     const holderMood = !moods || !holderName ? moodOf(s) : averageHappiness(tilesOfPolity(b, records, owners!, polityId(records[o])), economy?.people ?? null, moodOf);
     const mood = base === LAKE ? '' : happinessBar(moodOf(s)) + (holderName ? happinessBar(holderMood, `${esc(holderName)} overall`) : '');
+    // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
+    const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
+    const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
+    const soldiers = found?.troops[s] ?? 0;
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);
       html += `<div class="tp-top"><h2>${esc(city.city.n.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
+        ${researchFieldsHtml(year, 'tile')}
+        <details class="research-existing"><summary>Existing figures, terrain and sources</summary>
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
         ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
@@ -731,27 +741,48 @@ export function initTiles(host: TilesHost) {
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
+        ${researchFieldsHtml(year, 'tile')}
+        <details class="research-existing"><summary>Existing figures, terrain and sources</summary>
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
         ${mood}`;
     }
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
+    html += researchHtml(found?.places.get(s) ?? [], totals);
     html += `<div class="tp-sec">THE LAND</div><dl>
       ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${fmtGold(gold)}</span> wealth</dd>` : ''}
+      ${totals && totals.troopsFrom !== 'none' ? `<dt>Troops</dt><dd>≈ ${fmtPeople(soldiers)}${ARMS.filter((a) => found!.arms[a][s] >= 0.5).map((a) => ` · ${a} ${fmtPeople(found!.arms[a][s])}`).join('')}</dd>` : ''}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
       ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). Output = people × the modern country's GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price. A polity's wealth is the sum of its tiles'.</li><li>People: ${economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
+      ${base !== LAKE ? `<details class="tp-why"><summary>How the yields are worked out</summary><ul>${y.why.map((w) => `<li>${esc(w)}</li>`).join('')}<li>Wealth: this tile's output, the game's one currency, counted in gold: 1 wealth = 1 kg of gold a year (estimate). ${found?.wealthSet[s] ? `Here it is the tile’s people × the ${totals?.goldFrom === 'research' ? 'researched output' : 'tier default'} per person of ${esc(historic!.n)}.` : 'Output = people × the modern country’s GDP per person (Maddison, 2011 prices), turned into gold at the 2011 price.'} A polity’s wealth is the sum of its tiles’.</li><li>People: ${totals?.peopleFrom === 'research' ? `${esc(historic!.n)}’s researched population, shared over its land in proportion to the population grid (Stadestér, built on HYDE); never fewer than a recorded or researched city on the tile` : economyGrid ? 'population grid for this year (Stadestér, built on HYDE), interpolated between grid years; never fewer than the recorded cities on the tile' : 'still loading the population grid; meanwhile the modern country’s population (Maddison) spread over its tiles by food and area'}.</li></ul></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
-      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata</p>`;
-    panel.innerHTML = html;
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
+    panel.innerHTML = html + '</details>';
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];
     (map.getSource('hex-sel') as GeoJSONSource).setData({ type: 'FeatureCollection', features: area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(j) } })) });
     (map.getSource('hex-selarea') as GeoJSONSource).setData({ type: 'FeatureCollection', features: city ? area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(j)] } })) : [] });
+  }
+
+  /** What research says about the tile and its holder in history (docs/TILES.md, "Research on tiles"). */
+  function researchHtml(here: string[], totals: PolityTotals | undefined): string {
+    if (!totals && !here.length) return '';
+    let html = '<div class="tp-sec">RESEARCH · AI-FILLED, UNVERIFIED</div>';
+    if (here.length) html += `<ul class="tp-found">${here.map((line) => `<li>${esc(line)}</li>`).join('')}</ul>`;
+    if (!totals) return html;
+    const from = { research: 'researched', tier: `${totals.tier} tier default`, grid: 'population map', estimate: 'Maddison estimate', places: 'garrisons only', none: '' };
+    const row = (name: string, value: string, source: string): string => `<dt>${name}</dt><dd>${value} <span class="tp-from">· ${esc(source)}</span></dd>`;
+    html += `<p class="tp-muted">All of ${esc(totals.name)} this year, the sum of ${totals.tiles.toLocaleString()} tile${totals.tiles === 1 ? '' : 's'}:</p><dl>
+      ${row('People', fmtPeople(totals.people), from[totals.peopleFrom])}
+      ${row('Wealth', fmtGold(totals.gold), from[totals.goldFrom])}
+      ${totals.troopsFrom !== 'none' ? row('Troops', fmtPeople(totals.troops), from[totals.troopsFrom]) : ''}
+      ${totals.tech ? row('Tech', esc(totals.tech), from[totals.techFrom!]) : ''}</dl>`;
+    if (totals.slot) html += `<p class="tp-muted">Researched for ${fmtYear(totals.slot.year)} (${esc(totals.slot.conf)} confidence); other years of the era keep the same figures per person. Source given: ${esc(totals.slot.src)}</p>`;
+    return html + totals.warnings.map((w) => `<p class="tp-warn">${esc(w)}</p>`).join('');
   }
 
   function sparkline(city: City, year: number): string {
@@ -812,7 +843,7 @@ export function initTiles(host: TilesHost) {
       const b = data.board, year = host.year(), records = host.polities();
       const own = applyPaint(b, year, records, b.ownersAt(year, records));
       const grid = await populationFor(b, year).catch(() => null);
-      const { people } = economyAt(b, year, data.maddison, data.food, grid);
+      const { people } = tileEconomy(b, year, records, data.maddison, data.food, grid, data.research);
       return averageHappiness(tilesOfPolity(b, records, own, id), people, (s) => tileHappiness(moods, b.hexes[s], year));
     },
     /** Play shows polities only. */

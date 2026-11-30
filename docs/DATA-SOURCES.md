@@ -4,6 +4,13 @@ Checked on 7 Nov 2026 by reading the source's own page or record (not a mirror).
 commercially, so "commercial use OK" matters. Re-check a licence before relying on a new dataset.
 
 ## In use
+### Source-report spot-check, 29 Nov 2026
+The pasted source-coverage report is a proposal, not a replacement for the checked records below. Its original and review are in `data/research/replies/source-coverage-001-original.txt` and `source-coverage-001-review.md`.
+- **HYDE3.3 correction to the older table below:** Utrecht University's [release README](https://raw.githubusercontent.com/UtrechtUniversity/Hyde-Platform/master/backend/README-HYDE-MODEL-v3.3.txt) applies CC BY 3.0 to HYDE data. This supersedes the older CC BY 4.0 label for that release; it also contradicts the new report's unverified NC-SA assertion. Still reconcile the exact version used by our derived grids.
+- [Stadester's current repository](https://github.com/ConfoederatioVF/Stadester) and [LICENSE](https://raw.githubusercontent.com/ConfoederatioVF/Stadester/main/LICENSE) show MIT. Upstream inputs and the local downloaded revision require their own provenance check; a current README may describe a newer population model than ours.
+- MPD2023 release page requires original-paper citations for graphical use as well as subsets under 12 countries. Its published licence remains CC BY 4.0.
+- The new report's Reba/SEDAC restriction is not yet independently confirmed. Do not replace or remove existing data solely on that report.
+
 | Data | Licence | Commercial use | Checked at |
 |---|---|---|---|
 | Cliopatria polity borders | CC BY 4.0 | yes, with credit | repo `LICENSE.md`; Zenodo record 13363121 lists `cc-by-4.0` |

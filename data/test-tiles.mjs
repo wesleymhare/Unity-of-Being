@@ -67,5 +67,76 @@ const giza = meta.wonders.find((w) => w.q === 'Q37200');
 check(giza && D.wonderStands(giza, -2000) && !D.wonderStands(giza, -3000), 'the Great Pyramid stands from its building date');
 check(existsSync(`${repo}/public/data/hex/pop/2025.bin`), 'latest population grid present');
 
+// Research on tiles: a polity's tiles sum to its totals, shared along the population map. Made-up
+// figures, never saved.
+const R = await import(pathToFileURL(`${repo}/src/hex/research.ts`).href);
+const near = (a, b) => Math.abs(a - b) <= Math.max(1e-6, Math.abs(b) * 1e-9);
+const add = (list, v) => list.reduce((s, i) => s + v[i], 0);
+
+const plain = R.share([1, 3], [0, 0], 100), floored = R.share([1, 3, 0], [60, 0, 0], 100), over = R.share([1, 3], [80, 70], 100);
+check(near(plain.values[0], 25) && near(plain.values[1], 75), 'a total is shared in proportion to the weights');
+check(floored.values[0] === 60 && near(floored.values[1], 40) && floored.values[2] === 0 && !floored.exceeded, 'a researched place keeps its figure and the rest follow the weights');
+check(over.exceeded && over.values[0] === 80 && over.values[1] === 70, 'places above the total are kept and flagged');
+
+const record = (year, name) => props.find((p) => p.n === name && p.s <= year && year <= p.e);
+const rome150 = record(150, 'Roman Empire'), era = (await import(pathToFileURL(`${repo}/src/history-eras.ts`).href)).eraAt(150);
+const gridFor = (y) => { const [x, z, t] = D.bracket(meta.popYears, y); return D.blendPopulation(grid(x), grid(z), t); };
+const own150 = board.ownersAt(150, props), g150 = gridFor(150);
+const tilesOf = (owners, qid) => { const out = []; for (let s = 0; s < board.size; s++) if (owners[s] >= 0 && board.isLand(s) && props[owners[s]].q === qid) out.push(s); return out; };
+const romeTiles = tilesOf(own150, rome150.q), romeGrid = add(romeTiles, g150);
+const other = [...new Set(own150)].filter((k) => k >= 0 && props[k].q && props[k].q !== rome150.q)
+  .map((k) => [props[k].q, tilesOf(own150, props[k].q).length]).sort((x, z) => z[1] - x[1])[0][0];
+const where = (items) => ({ items, src: 'made up' });
+const store = {
+  tags: { [era.id]: { [other]: { tier: 'minor' } } },
+  rates: { [era.id]: { minor: { gdp_per_person_2011usd: 1500, troops_per_1000: 4, tech_lag: 1 } } },
+  polities: { [rome150.q]: { name: 'Roman Empire',
+    slots: { [era.id]: { year: 150, conf: 'low', src: 'made up', scope: 'test', population: Math.round(romeGrid * 1.1), tech: 'High axial age',
+      troops: { land: 300000, navy: 40000 }, gdp_per_person_2011usd: 2000 } },
+    where: {
+      cities: where([{ name: 'Rome', lat: 41.89, lng: 12.49, capital: true, populations: [{ year: 150, population: 1100000 }] }]),
+      garrisons: where([{ place: 'Londinium', lat: 51.51, lng: -0.1, type: 'land', year: 150, troops: 20000 }]),
+      production: where([{ what: 'grain', place: 'Alexandria', lat: 31.2, lng: 29.9, size: 'major' }]),
+    } } },
+};
+const baked = R.bakeResearch(store, board, props, gridFor), slot = baked.polities[rome150.q].slots[era.id];
+check(near(slot.factor, store.polities[rome150.q].slots[era.id].population / romeGrid) && slot.warnings.length === 0, 'baking measures the researched people against the map in the slot year');
+const mad = json('maddison.json'), base = D.economyAt(board, 150, mad, food, g150);
+const found = R.applyResearch(board, 150, props, base, g150, baked), mine = found.research.polities.get(rome150.q);
+check(near(add(romeTiles, found.people), slot.population) && near(mine.people, slot.population), 'its tiles sum to the researched population');
+check(near(add(romeTiles, found.gold), (2000 * slot.population) / D.USD_PER_GOLD) && near(add(romeTiles, found.gdp), 2000 * slot.population),
+  'its tiles sum to the researched output per person, in the same gold as the estimate');
+check(near(add(romeTiles, found.research.arms.land), 300000) && near(add(romeTiles, found.research.arms.navy), 40000)
+  && near(add(romeTiles, found.research.troops), 340000), 'its tiles sum to the researched troops, by arm');
+check(found.people[rome] >= 1100000, `the researched city is never below its figure (${Math.round(found.people[rome])})`);
+const london = board.slot[G.hexAt(-0.1, 51.51)];
+check(found.research.arms.land[london] >= 20000, 'a garrison stays on its tile');
+check(found.research.places.get(board.slot[G.hexAt(29.9, 31.2)])?.some((l) => l.includes('grain')) === true, 'a researched product shows on its tile');
+const plainTiles = romeTiles.filter((s) => found.people[s] > base.people[s] && g150[s] > 0 && s !== rome);
+const ratios = plainTiles.slice(0, 500).map((s) => found.people[s] / g150[s]);
+check(ratios.length > 100 && Math.max(...ratios) - Math.min(...ratios) < 1e-6, 'unresearched tiles follow the population map');
+const otherTiles = tilesOf(own150, other), tiered = found.research.polities.get(other);
+check(tiered.peopleFrom === 'grid' && otherTiles.every((s) => found.people[s] === base.people[s]), 'a tier never changes population');
+check(near(add(otherTiles, found.gold), add(otherTiles, found.people) * 1500 / D.USD_PER_GOLD) && near(add(otherTiles, found.research.troops), add(otherTiles, found.people) * 4 / 1000), 'a tier sets wealth and troops per person');
+const outside = base.people.findIndex((v, s) => v > 0 && own150[s] < 0);
+check(found.people[outside] === base.people[outside] && found.gold[outside] === base.gold[outside] && base.people !== found.people, 'other tiles are untouched and the estimate is not rewritten');
+
+// Another year of the same era keeps the figures per person.
+const year2 = era.start <= 120 ? 120 : 160, g2 = gridFor(year2), tiles2 = tilesOf(board.ownersAt(year2, props), rome150.q);
+const later = R.applyResearch(board, year2, props, D.economyAt(board, year2, mad, food, g2), g2, baked).research.polities.get(rome150.q);
+check(later.tiles === tiles2.length && near(later.people, slot.factor * add(tiles2, g2)) && near(later.troops / later.people, 340000 / slot.population), `in ${year2} the same era keeps people to the map and troops per person`);
+
+// Research above the map's figure: flagged. Cities above the total: flagged, others get none.
+const small = structuredClone(store);
+small.polities[rome150.q].slots[era.id].population = 900000;
+const thin = R.bakeResearch(small, board, props, gridFor);
+const short = R.applyResearch(board, 150, props, base, g150, thin).research.polities.get(rome150.q);
+check(thin.polities[rome150.q].slots[era.id].warnings.some((w) => w.includes('different land')) && short.warnings.some((w) => w.includes('Cities on its land hold more')), 'a total the map or the cities contradict is flagged');
+check(R.applyResearch(board, 150, props, base, g150, R.bakeResearch({}, board, props, gridFor)).research === null
+  && R.tileEconomy(board, 150, props, mad, food, null, baked).research === null, 'without research or a grid the estimate stands alone');
+
+const B = await import(pathToFileURL(`${repo}/data/build-research.mjs`).href);
+check(readFileSync(B.OUTPUT, 'utf8').replace(/\r\n/g, '\n') === B.bake(), 'public/data/hex/research.json matches the research store (else run data/build-research.mjs)');
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall tiles checks passed');
 process.exit(failures ? 1 : 0);

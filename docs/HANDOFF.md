@@ -7,6 +7,10 @@ and history stay in [PROGRESS.md](../PROGRESS.md); the packet method is in
 
 ## Who does what
 
+**Coverage inventory completed 29 Nov:** see [RESEARCH-COVERAGE.md](RESEARCH-COVERAGE.md); regenerate with `python data/research/coverage.py`. Keyed queue: 2,934 polity-era slots / 1,465 IDs; legacy source-date leads in 101 slots, none automatically approved as tile data. Gap rows and fingerprints are in `data/research/coverage.json`. Next: use these rows to review historical priority selection and group missing era fields into the existing packet method, reusing legacy observations and datasets first. Area-only workload scenarios are not an approved great-power queue. Initial budget roughly 100–150 packets is a planning range, not complete individual coverage of all polities; exhaustive one-polity manual work would be 1,468 packets. No new research paste is required for this local inventory.
+
+**Owner reaffirmed 29 Nov:** research is per polity × history era, not every year. Keep source dates as provenance; reuse evidence across the slot. Source-coverage reply has now arrived and been reviewed (`data/research/replies/source-coverage-001-review.md`). Earlier "next paste" instructions below are completed historical steps. Next local task is era-slot coverage/version inventory and a targeted gap queue, not another broad research overview. Rates stay held.
+
 | Who | Job | Needs the folder? |
 | --- | --- | --- |
 | DeepSeek or ChatGPT web chat | answers one pasted packet at a time | no |
@@ -18,18 +22,21 @@ not wrong history.
 
 ## The batch loop (no assistant needed)
 
+**29 Nov review update:** further **rate** packets are paused: the first reply structurally passes but all 27 rows are held after review. England pilot received and reviewed; citation repair stays local. **Next paste: `data/research/pilots/source-coverage-001.md`** into one browsing-capable research chat; bring the Markdown report back for manual review, not the receiver. Scaling plan: [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md#scaling-after-the-pilot-review-29-nov-2026). Other packet identities and receipts are unchanged; the CLI's rates-001 status does not represent this manual review phase.
+
 1. Double-click `data/research/Receive replies.cmd`. It lists the next packet in each queue.
 2. Paste that whole `.md` file into DeepSeek or ChatGPT. One packet per message.
 3. Save the reply unchanged as `data/research/replies/<packet name>.json` (for example `rates-001.json`;
    a ```` ```json ```` fence is fine).
-4. Double-click `Receive replies.cmd` again. It checks the reply, keeps what passes and names the next packet.
+4. Double-click `Receive replies.cmd` again. It checks the reply, keeps what passes, puts accepted tile
+   research into the map (`data/build-research.mjs`) and names the next packet.
 5. Anything printed as "held" stays out. Only if a whole reply is held, give it to ChatGPT / Codex.
 
 ## Queues, in this order
 
 | Queue | Packets | What it gives |
 | --- | --- | --- |
-| Tier rates | `tile-batches/rates-001`, `002` | default gold, troops, production and luxuries per person, per era and tier |
+| Tier rates | `tile-batches/rates-001`, `002` | default output (2011 dollars), troops, production and luxuries per person, per era and tier |
 | Great powers from 1776 | `tile-batches/powers-001` | which polities get researched by hand from 1776 |
 | Tier tags before 1776 | `tile-batches/tags-001` to `014` | great / major / minor / undeveloped for every polity-era |
 | Great-power eras | `era-batches/era-002` onward; written automatically after the two queues above | totals per era and where things were |
@@ -49,7 +56,7 @@ point. Great-power packets keep appearing while tag replies arrive.
 
 ## ChatGPT / Codex code tasks, in order
 
-Not started. The tasks read `data/research/tile-research.json` (created by the first accepted tile reply):
+Tasks 1 to 3 are not started; task 4 is built. The tasks read `data/research/tile-research.json` (created by the first accepted tile reply):
 `tags[eraId][qid] = {tier, by}`, `rates[eraId][tier]`, `polities[qid] = {name, slots[eraId], where}`.
 The board is described in [TILES.md](TILES.md).
 
@@ -60,11 +67,9 @@ The board is described in [TILES.md](TILES.md).
    cut-offs fall is an owner question. Done when: stored in the same `tags` shape with `by: "data"`, tested.
 3. **Modern great-power totals** from Maddison and Correlates of War NMC, replacing model estimates from
    1816. Ask the owner before downloading anything and check its licence. Done when: sources recorded, tested.
-4. **Put figures on tiles.** A polity's tiles sum to its totals. Hand-researched values override tier
-   values; tier rates are per person and never set population. Researched places and recorded cities come
-   first; each unresearched tile gets the remainder divided by the number of unresearched tiles, never below 0
-   (flag it if research exceeds the total). Terrain still decides food and production. Done when:
-   `data/test-tiles.mjs` checks the sums.
+4. **Put figures on tiles: done 28 Nov** (owner: "Follow population map", replacing the even split). Rules,
+   limits and open points: [TILES.md](TILES.md), "Research on tiles". Checked with made-up figures only;
+   recheck the flags it raises once real great-power replies arrive (`node data/build-research.mjs` prints them).
 
 ## Rules that do not change
 
@@ -84,11 +89,12 @@ present, otherwise GitHub Desktop's Electron.
 ## Choices Claude made for the new packets (28 Nov; the owner has not reviewed them)
 
 - Tier wording is in the tag prompt (`tiles_research.py`); "unsure" is allowed and held.
-- Rates: gold in grams a year per person, troops per 1,000, production and luxuries as an index with the
+- Rates: GDP a year per person in 2011 dollars (owner, 28 Nov; was grams of gold), troops per 1,000, production and luxuries as an index with the
   era's "major" tier as 1, and a 0 or 1 technology lag.
 - Great powers from 1776 are chosen by the model from the 60 largest shapes per era (it may add others).
-- Great-power packets ask totals per era and places once per polity (dated items allowed). Totals after
-  1815 are model estimates until task 3.
+- Great-power packets ask totals per era and one set of places per polity; every place has coordinates, and
+  every population, share or troop number has a year (contract v4, [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md)).
+  Totals after 1815 are model estimates until task 3.
 
 ## Still open on the style side (owner)
 

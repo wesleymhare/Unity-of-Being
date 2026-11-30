@@ -5,6 +5,41 @@ The assistant handles validation, source spot-checks and exclusions locally. Do 
 partial research back for another pass: reasonable, explained gaps remain labelled game estimates.
 No prompt can guarantee historical correctness; a format pass is never historical approval.
 
+## Owner rule: era-sized research (reaffirmed 29 Nov 2026)
+One research record per polity × history era, not one per year. Gather a representative set of totals, sources and places for that slot; preserve source dates/periods and territorial scope without requiring annual observations. Reuse one dataset/source across many slots and derive tile allocations automatically. Slider-year calculations may use existing grids and borders, but must not be presented as independently researched annual facts. Exceptional additional detail is optional, not the default completion criterion. Do not turn incomplete yearly series into thousands of new research tasks. This reaffirms docs/TILES.md's original one-slot plan and supersedes contrary implications in the 29 Nov scale-up wording.
+
+The receiver still uses a slot reference year for arithmetic and placement. That is an implementation anchor, not a demand to source every year in the era. Keep evidence dates distinct in methods/source_refs; do not silently relabel an observation from another year. No schema/importer changes were made by this clarification.
+
+## Local coverage inventory (29 Nov 2026)
+Run `python data/research/coverage.py` from the repo root. It imports the existing `alive_by_era` and `reference_year` methods without regenerating any packets. Outputs: [coverage report](RESEARCH-COVERAGE.md) and `data/research/coverage.json` (one row per polity-era, legacy source-date leads, missing tile-store fields, input fingerprints and workload scenarios). No download, ingestion, receipt change or source verification occurs. The input hashes identify the local snapshot, not the original upstream revision; downloaders use moving upstream URLs, so that historical revision is not recovered.
+
+Worked run: 2,934 unique polity-era slots, 1,465 keyed polities, 16 populated of 19 defined eras; four non-group map records lack a Wikidata ID and are explicitly outside the keyed slot queue. Independently recomputed all polygon/era overlaps to check the slot set and checked input hashes. All 32 population snapshot files are present. Legacy sheet dates intersect 101 slots, but these are review leads, not 101 verified slots. Period-gold wealth cannot automatically become tile GDP; migrated calendar-tech labels are not independent research. There are no accepted tile-store values yet.
+
+Packet sizing remains the existing one-polity/max-eight-era method. All keyed slots would require 1,468 detailed packets; area-only top-5/10/15-per-era scenarios produce 45/88/130. These are workload estimates, not historical great-power selections; area misses small influential states. A provisional first-pass budget of about 100–150 packets allows the middle/broader shortlist and existing classification/calibration overhead, excluding the independent old sheet queue and unbounded repairs. It does NOT promise every polity individually researched. Reuse datasets and review legacy evidence first; broad global fallback calibration remains held. Use the gap JSON to assemble focused packets after historical selection/scope review, preserving existing packet memberships. Do not auto-promote area candidates to great powers.
+
+## Evidence calibration pilot (29 Nov 2026)
+
+### Scaling after the pilot review (29 Nov 2026)
+Source-coverage reply received 29 Nov; original `data/research/replies/source-coverage-001-original.txt`, review `source-coverage-001-review.md` beside it. It is review material, not receiver input. Source verification and England citation repair stay local; no additional broad overview packet is needed. Historical rate estimates remain paused. Existing numbered packets are preserved. Apply the era-sized research rule above to the scale-up plan below.
+
+Implementation direction (planned, not yet built):
+1. Inventory actual existing dataset coverage first. Reuse gridded population, dated city observations and income datasets. Check new source licences and access before integration. Dataset metadata should be reviewed once per version, rather than rediscovered for every polity.
+2. Maintain original observations with source/version, actual year, territorial scope, definition, unit and provenance. A reviewed dataset can cover many records; model extractions need source spot-checks and anomaly-focused review. Keep raw replies unchanged.
+3. Join evidence to changing polity polygons with explicit crosswalks/overlap weights; do not attach a modern-country total to an historical empire by name. Show approximation where the join cannot resolve geography.
+4. Compute a baseline and researched overrides per polity-era slot from available grids/series. Apply supported polity totals, regional constraints and city floors without double counting; tile sums should reconcile with the corresponding polity scope. Regional shares still require implementation. Source dates and changing borders inform scope checks; do not require a separately researched value for each slider year. Derived intermediate-year views remain estimates. Extra event-specific observations are optional.
+5. Queue research only for meaningful gaps/conflicts, grouped by region, period and statistic so citations and methods are reusable. Prioritize large effects, major discontinuities and frequently viewed states, then expand coverage. Prefer directly researched regional/city/army exceptions over dozens of unsupported tier multipliers.
+6. Store direct/source-reconstructed, project-interpolated, project-allocated and fallback estimates distinctly. Avoid claiming a global accuracy percentage or calling a fine grid measured evidence. Unknown income/troops/tech can remain unknown, with explicitly identified game defaults if needed.
+7. Future queue needs coverage, scope, unit and reconciliation reports. Structural acceptance remains separate from historical review. The existing receiver does not implement a general source registry, boundary crosswalk, evidence-state model or gap-driven queue; do not claim those are done.
+
+This replaces the idea of deriving global tier calibration from the single England pilot; it does not supersede the owner's population-weighted allocation rule or authorise publishing/downloading restricted sources.
+The first real `rates-001` reply passed all structural checks (27 rows) but is held in full after source/method review; see `data/research/replies/rates-001-review.md`. Pause further rate pastes while testing an evidence-first pilot. Existing packets and receipts are preserved.
+
+Pilot packet: `data/research/pilots/england-1700.md`. Paste it into one browsing-capable ChatGPT or DeepSeek chat; return the original report here. It asks for dated, territorially defined population, income, military and city observations with exact source locators. It intentionally uses Markdown for review, not the receiver's JSON schema. Save its original response as a new `.txt` file under `data/research/replies/`; do not pass it to `receive.py`. Review source access, original units, territorial compatibility and calculations before mapping evidence into existing data contracts.
+
+Success means traceable observations and explicit gaps, not all fields filled. Next, reconcile the pilot's scope with the actual map and inspect tile allocation. One pilot cannot establish worldwide tier rates; calibrating fallbacks requires multiple appropriate anchors. Keep assumptions separately identified. No fallback replacement, prompt regeneration or new allocation code has been implemented by this pilot note. Worked example/review will be recorded here after the reply arrives.
+
+Pilot reply received 29 Nov: original `data/research/replies/england-1700-original.txt`; worked review `england-1700-review.md` beside it. London estimate and a legal army ceiling have corroboration, but no new map values ingested. Lessons: homepage URLs and snippets are leads until their exact tables can be checked; failure to retrieve a source is not proof the evidence does not exist. Check existing local datasets before asking a model to rebase or recreate them. Preserve competing estimates separately rather than calling them a published uncertainty range. Army ceilings, actual strength and mobilisation are different observations. City definitions need explicit coverage and overlap checks, not identical administrative boundaries. Finish citation/scope repairs locally rather than routinely asking the owner for another paste.
+
 ## Tech-era vocabulary update (27 Nov, v3)
 The owner replaced the old material tags with tab 03 history-era categories. All numbered prompts
 are refreshed in place. Python and the map share `src/data/history-eras.json`; the method, 148-entry
@@ -59,8 +94,23 @@ prompt affects only packets that do not exist yet; to reissue an unpasted one, d
 including `batch-NNN`, for which it runs the contract check in "Receiving a reply" and merges only a reply
 that passes whole. Tile replies are kept item by item in `data/research/tile-research.json` (`by: "ai"`);
 held items are printed and logged in `ingest-log.md`. `received.json` records which packets are done; a
-corrected reply can be passed by file name (for example `replies/tags-002-b.json`). Nothing in the app reads
-`tile-research.json` yet. Worked check: `data/research/test_tiles_research.py` (made-up replies).
+corrected reply can be passed by file name (for example `replies/tags-002-b.json`). The app reads the baked
+copy, `public/data/hex/research.json` ([TILES.md](TILES.md), "Research on tiles"), which the receiver rebuilds. Worked check: `data/research/test_tiles_research.py` (made-up replies).
+
+Great-power era contract v3 (28 Nov, owner "fix that"; made before any v2 packet was generated): every place
+has `lat`/`lng`; a region also lists the modern countries and first-level units it covers and gives its
+population `shares` by year; a city gives `populations` by year; a garrison troop count has a year. The
+checker holds a place without a location, and holds a number whose year is missing, 0 or outside the packet's
+eras while keeping the place. Shares over 1 in a year are held for that year only. A later packet adds years
+to the same city or region and never rewrites one. Control, capital, production, luxuries and influence take
+optional `from`/`to`. No province boundary file is on this PC, so `units` are names not yet checked against a
+map.
+
+Contract v4 (28 Nov, owner chose 2011 dollars): rates and great-power packets ask wealth as
+`gdp_per_person_2011usd`, GDP per person in 2011 international dollars; no gold conversion, revenue or
+treasury. The two unanswered rates packets were reissued under the same names (earlier text is in commit
+`7705f3c`); no v3 era packet existed. Polity-figure packets (`batches/`) are unchanged and still ask
+`wealth_t_gold` for the polity sheet.
 
 ## Checks and worked example
 `data\check.ps1` runs all research tests; `python data/research/test_workflow.py` runs ten regressions: explained nulls, missing/duplicate/

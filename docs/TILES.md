@@ -21,6 +21,8 @@ sits top left; panels start below the switch. Code: `src/topbar.ts`, `topbar.css
 | `data/download-hex-sources.mjs` | downloads raw inputs into `data/raw/` (not committed) |
 | `data/build-hexes.mjs` | bakes `public/data/hex/` |
 | `data/test-tiles.mjs` | headless checks (`npm run test:tiles`) |
+| `src/hex/research.ts` | research on tiles: the bake and the sharing rules, without DOM |
+| `data/build-research.mjs` | bakes `public/data/hex/research.json` (`npm run data:research`) |
 
 Regenerate: `npm run data:hex:download`, then `npm run data:hex` (Node; on the owner's PC run Node as
 GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after polity shapes change.
@@ -31,6 +33,7 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
 | `hex/board.bin` | land: Natural Earth `land.geojson` (the Köppen grid paints climate over seas, so it is not used for land); climate class: Köppen–Geiger (`koppen.bin`, majority per hex); vegetation: RESOLVE ecoregion biomes; relief and mean elevation: AWS Terrain Tiles zoom 4 (terrarium); rivers and lakes: Natural Earth; modern country (for Maddison) by point in polygon from `world-atlas` |
 | `hex/owners.bin` | for every polity record, the hexes whose centre lies in its shape (a polity too small for any centre gets the hex at its label point), varint runs, identical sets shared |
 | `hex/pop/<year>.bin` | people per hex: Stadestér 5-arcmin population rasters (MIT), built on HYDE 3.x (Klein Goldewijk et al., CC BY 4.0), 32 years from 4000 BCE to 2025. One u16 per listed hex: `code = round(log2(1 + people) * 2600)`. The HYDE originals at Utrecht sit behind a bot check, so this public copy is used |
+| `hex/research.json` | baked from `data/research/tile-research.json` (chat-model replies, unverified); empty until a tile reply is accepted |
 | `hex/meta.json` | cities: Reba, Reitsma & Seto 2016 (Chandler + Modelski V2 files, from the Stadestér repository); wonders: Wikidata rule below; country codes; population years |
 
 ## Rules
@@ -64,6 +67,52 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
 - **Wonders:** the 7 Seven Wonders of the Ancient World (dates from Wikidata, two destruction dates added
   from Wikipedia), the top 120 cultural World Heritage properties by Wikipedia language count that have
   an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
+
+## Research on tiles (28 Nov 2026, handoff task 4)
+**Owner reaffirmed 29 Nov 2026: research by era, not every individual year.** The research unit is one polity × history-era slot, with one representative set of figures and located details. Keep the actual date/period and scope of the evidence as provenance; source dates do not create additional research obligations. The slider can derive intermediate views from that slot and the existing population/border data. Those views are computed estimates, not newly researched annual observations. Do not require annual research or automatic extra slots for events. Add exceptional finer detail only when useful and explicitly justified. This reaffirms the 27 Nov era-slot plan and supersedes the 29 Nov scale-up wording wherever it implies year-by-year research.
+
+Owner, 28 Nov: "Follow population map", picked over splitting the unresearched remainder evenly. This
+replaces the even split decided on 27 Nov. Code: `src/hex/research.ts`; checks in `data/test-tiles.mjs`.
+
+**Flow:** accepted replies sit in `data/research/tile-research.json`; `data/build-research.mjs` turns them
+into `public/data/hex/research.json`. `receive.py` runs it after accepting a tile reply; run it by hand
+after rebuilding polity shapes or population grids. `data\check.ps1` fails when the baked file is stale.
+
+**Which tiles:** a polity's figures go on the land it holds in history that year (same Wikidata id), only
+inside the history era researched. Conquest and painted tiles move ownership, never the figures. Puppets
+and colonies are their own polities.
+
+**Rules, per statistic** (research first, then the tier default, then the old estimate):
+| Statistic | With a researched total | With only a tier tag and rate | Otherwise |
+|---|---|---|---|
+| People | the total shared in proportion to the population grid; a researched or recorded city tile never below its figure | grid (a tier never sets population) | grid |
+| Wealth | people × researched GDP per person | people × the tier's GDP per person | people × Maddison GDP per person |
+| Troops | by arm: garrisons stay on their tile, the rest follows the people | people × troops per 1,000, garrisons as floors | researched garrisons only, else none |
+| Tech | researched era | the year's era, one back if the tier lags | not shown |
+
+- **Wealth unit (owner, 28 Nov, replacing gold at each period's value):** every researched and tier figure is
+  GDP per person in 2011 international dollars (`gdp_per_person_2011usd`), the unit of the Maddison estimate,
+  so the one 2011 gold price turns all of them into wealth. The checker holds values outside 200 to 250,000.
+- A slot's figures are for one reference year. The bake keeps them as rates (researched people ÷ grid people
+  on its tiles that year; output and troops per person), so other years of the era follow the map's growth
+  and borders. In the reference year the tiles sum exactly to the population and troop totals.
+- Cities or garrisons that exceed a total keep their figures, the other tiles get 0, and the panel says so.
+- A researched population above 2× or below half the grid's is applied and flagged: the research may cover
+  other land (for example a whole empire when the map shows the home country).
+- Places go to the polity's tile at their coordinates, or a neighbouring one (coasts); others are ignored.
+- Production, luxuries, influence flags and food notes are listed on their tile. Food and production
+  numbers still come from terrain.
+- **Shown:** the tile panel's "Research" section (this tile's places, then the polity's people, wealth,
+  troops and tech with where each came from), a Troops line under Yields, and the lenses, happiness
+  weighting and Conquest, which all read the same tile figures. Conquest takes troops and tech from the
+  polity sheet first, then tile research.
+
+**Not done or open:**
+- The polity sheet's wealth row (`batches/`) is still tonnes of gold at each period's value, so it cannot be
+  compared with the tiles' wealth.
+- Region shares and units, and the tiers' production and luxury indices, are stored but unused.
+- City banners and the city card's headline still show the Reba figures, not researched city populations.
+- No polity-panel stat strip and no influence score.
 
 ## Modes on the board (27 Nov 2026)
 Regular view, Tiles view, Conquest and Edit share one tile record (`src/hex/world.ts`): history (the
@@ -152,11 +201,11 @@ with a legend card; art is hidden.
 - **Research:** one slot per polity per history era; tiles add up to their polity. Manual research for
   great powers; every other polity-era gets a generic tier: great power (placeholder until researched),
   major, minor, undeveloped. Tiers set per-person rates (wealth, troops, production, luxuries), never
-  population. Unresearched remainder: (polity total − accounted tiles) ÷ unresearched tiles. Details and
-  the packets and queue: [HANDOFF.md](HANDOFF.md) and [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md), "Tile research
-  packets" (the era-001 pilot is superseded).
+  population. Figures reach tiles by "Research on tiles" above. Packets and queue: [HANDOFF.md](HANDOFF.md)
+  and [RESEARCH-BATCHES.md](RESEARCH-BATCHES.md), "Tile research packets" (the era-001 pilot is superseded).
 - **Stats:** population, troops by type, tech era, wealth in gold, production, luxuries, food, influence
-  (flags), core (tiles only). Polity panel: a strip of symbol + amount under the Wikipedia subtitle.
+  (flags), core (tiles only). Still to build: the polity panel's strip of symbol + amount under the
+  Wikipedia subtitle.
 - **City icons by era × influence bracket**, overlaid on the tile's biome art (today: skyline size by
   population, style by era).
 - **Influence is a numeric resource per tile; the banner/panel badge names its bracket** (owner, 27 Nov).

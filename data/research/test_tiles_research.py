@@ -39,7 +39,7 @@ class Packets(unittest.TestCase):
 
     def test_rates_need_source_and_range(self):
         manifest = {'expected': [['e', 'major'], ['e', 'minor']]}
-        good = {'era': 'e', 'tier': 'major', 'gold_g_per_person': 4, 'troops_per_1000': 500, 'production_index': 1,
+        good = {'era': 'e', 'tier': 'major', 'gdp_per_person_2011usd': 1200, 'troops_per_1000': 500, 'production_index': 1,
                 'luxury_index': 1, 'tech_lag': 0, 'src': 'Example work, table 1', 'method': 'average', 'conf': 'low'}
         store = empty()
         accepted, problems = t.take_rates([good, {**good, 'tier': 'minor', 'src': 'various'}], manifest, store)
@@ -47,6 +47,20 @@ class Packets(unittest.TestCase):
         self.assertNotIn('troops_per_1000', store['rates']['e']['major'])
         self.assertNotIn('minor', store['rates']['e'])
         self.assertTrue(problems)
+        self.assertEqual(store['rates']['e']['major']['gdp_per_person_2011usd'], 1200)
+        # a figure in grams of gold is far below any yearly output in dollars
+        store = empty()
+        t.take_rates([{**good, 'gdp_per_person_2011usd': 4}], manifest, store)
+        self.assertNotIn('gdp_per_person_2011usd', store['rates']['e']['major'])
+
+    def test_packets_ask_for_2011_dollars_not_gold(self):
+        for prompt in (t.RATE_PROMPT, t.ERA_PROMPT):
+            self.assertIn('gdp_per_person_2011usd', prompt)
+            self.assertIn('2011', prompt)
+            self.assertNotIn('wealth_t_gold', prompt)
+            self.assertNotIn('gold-equivalent', prompt)
+        for _, text, _ in t.rate_packets(self.alive):
+            self.assertIn('gdp_per_person_2011usd', text)
 
     def test_great_power_gets_one_packet_once(self):
         row = self.alive['history-41'][0]
@@ -67,24 +81,102 @@ class Packets(unittest.TestCase):
         reply = {'qid': 'Q30', 'slots': [{
             'era': 'history-42', 'year': 1883, 'identity_status': 'valid', 'scope': 'states and territories',
             'population': 50000000, 'troops': {'land': 25000, 'navy': 8000, 'air': None}, 'troops_basis': 'standing',
-            'tech': 'The Long 19th Century', 'wealth_t_gold': 15000, 'wealth_basis': 'GDP', 'wealth_note': 'made up',
+            'tech': 'The Long 19th Century', 'gdp_per_person_2011usd': 5000, 'wealth_note': 'made up',
             'src': 'Example work, table 2', 'conf': 'low', 'source_refs': {}, 'methods': {}, 'missing_reasons': {}}],
-            'where': {'src': 'Example atlas', 'production': [place, {**place, 'size': 'big'}],
-                      'regions': [{'name': 'A', 'pop_share': 0.7, 'control': 'core'},
-                                  {'name': 'B', 'pop_share': 0.7, 'control': 'core'}]}}
+            'where': {'src': 'Example atlas', 'production': [place, {**place, 'size': 'big'}]}}
         store = empty()
         accepted, problems = t.take_era(copy.deepcopy(reply), manifest, store, known)
         saved = store['polities']['Q30']
         self.assertEqual(saved['slots']['history-42']['troops'], {'land': 25000, 'navy': 8000})
         self.assertEqual(saved['where']['production']['items'], [place])
-        self.assertNotIn('regions', saved['where'])
         self.assertEqual(accepted, 5)
         self.assertTrue(problems)
+        self.assertEqual(saved['slots']['history-42']['gdp_per_person_2011usd'], 5000)
+        # output alone is enough to keep a slot; a total or an old gold figure is held
+        only = {k: v for k, v in reply['slots'][0].items() if k not in ('population', 'troops', 'tech')}
+        store = empty()
+        self.assertEqual(t.take_era({'qid': 'Q30', 'slots': [only]}, manifest, store, known)[0], 1)
+        self.assertIn('history-42', store['polities']['Q30']['slots'])
+        wrong = {**only, 'gdp_per_person_2011usd': 250000000000, 'wealth_t_gold': 15000, 'wealth_basis': 'GDP'}
+        accepted, problems = t.take_era({'qid': 'Q30', 'slots': [wrong]}, manifest, empty(), known)
+        self.assertEqual(accepted, 0)
+        self.assertTrue(any('wealth_t_gold' in p for p in problems))
+        self.assertEqual(t.take_era({'qid': 'Q30', 'slots': [{**only, 'src': 'various'}]}, manifest, empty(), known)[0], 0)
         reply['slots'][0]['troops_basis'] = 'mobilised'
         store = empty()
         t.take_era(reply, manifest, store, known)
         self.assertNotIn('troops', store['polities']['Q30']['slots']['history-42'])
         self.assertEqual(t.take_era({'qid': 'Q1'}, manifest, empty(), known)[0], 0)
+
+
+class Places(unittest.TestCase):
+    """Great-power places: everything has a location, and every population or troop number has a year."""
+    manifest = {'qid': 'Q30', 'name': 'United States', 'slots': [{'era': 'history-42', 'year': 1883}]}
+    known = {'Q30': ('United States', [(1776, 2026)])}
+    region = {'name': 'North-east', 'lat': 42.0, 'lng': -74.0, 'control': 'core',
+              'units': [{'country': 'United States', 'unit': 'New York'}, {'country': 'United States', 'unit': 'Maine'}],
+              'shares': [{'year': 1883, 'pop_share': 0.3}]}
+    city = {'name': 'New York', 'lat': 40.7, 'lng': -74.0, 'capital': False,
+            'populations': [{'year': 1883, 'population': 1900000}]}
+
+    def take(self, where, store=None):
+        store = empty() if store is None else store
+        reply = {'qid': 'Q30', 'slots': [], 'where': {'src': 'Example atlas', **copy.deepcopy(where)}}
+        accepted, problems = t.take_era(reply, self.manifest, store, self.known)
+        entry = store['polities'].get('Q30', {'where': {}})
+        return {k: v['items'] for k, v in entry['where'].items()}, accepted, problems, store
+
+    def test_packet_asks_for_locations_units_and_years(self):
+        for words in ('"units"', '"shares": [{"year"', '"populations": [{"year"', '"year","troops"',
+                      '"place","lat","lng","effect"', 'contract version 4'):
+            self.assertIn(words, t.ERA_PROMPT)
+
+    def test_complete_places_are_kept(self):
+        saved, accepted, problems, _ = self.take({'regions': [self.region], 'cities': [self.city]})
+        self.assertEqual(saved, {'regions': [self.region], 'cities': [self.city]})
+        self.assertEqual(accepted, 2)
+        self.assertFalse([p for p in problems if p.startswith('where')])
+
+    def test_places_without_a_location_are_held(self):
+        nowhere = {k: v for k, v in self.region.items() if k not in ('lat', 'lng')}
+        no_units = {**self.region, 'units': []}
+        bad_unit = {**self.region, 'units': [{'unit': 'New York'}]}
+        famine = {'place': 'Somewhere', 'effect': 'famine', 'note': 'made up'}
+        saved, accepted, problems, _ = self.take({'regions': [nowhere, no_units, bad_unit], 'food_notes': [famine]})
+        self.assertEqual((saved, accepted), ({}, 0))
+        self.assertTrue(problems)
+
+    def test_numbers_without_a_usable_year_are_held_but_the_place_stays(self):
+        city = {**self.city, 'population': 5, 'populations': [
+            {'population': 7}, {'year': 0, 'population': 7}, {'year': 1200, 'population': 7},
+            {'year': 1900, 'population': 3000000}]}
+        garrison = {'place': 'Fort', 'lat': 40.0, 'lng': -75.0, 'type': 'land', 'troops': 500}
+        dated = {**garrison, 'place': 'Camp', 'year': 1883}
+        saved, _, problems, _ = self.take({'cities': [city], 'garrisons': [garrison, dated]})
+        self.assertEqual(saved['cities'], [{**self.city, 'populations': [{'year': 1900, 'population': 3000000}]}])
+        self.assertEqual(saved['garrisons'], [{**garrison, 'troops': None, 'year': None}, dated])
+        self.assertEqual(len([p for p in problems if p.startswith('where.')]), 4)
+
+    def test_shares_over_one_hold_only_that_year(self):
+        a = {**self.region, 'shares': [{'year': 1860, 'pop_share': 0.7}, {'year': 1883, 'pop_share': 0.4}]}
+        b = {**a, 'name': 'South', 'shares': [{'year': 1860, 'pop_share': 0.7}, {'year': 1883, 'pop_share': 0.4}]}
+        saved, _, problems, store = self.take({'regions': [a, b]})
+        self.assertEqual([r['shares'] for r in saved['regions']], [[{'year': 1883, 'pop_share': 0.4}]] * 2)
+        self.assertTrue(any('1860' in p for p in problems))
+        # a later packet cannot push an earlier year over 1, and cannot rewrite it
+        c = {**self.region, 'name': 'West', 'shares': [{'year': 1883, 'pop_share': 0.5}, {'year': 1900, 'pop_share': 0.1}]}
+        again = {**a, 'shares': [{'year': 1883, 'pop_share': 0.9}, {'year': 1910, 'pop_share': 0.2}]}
+        saved, _, _, _ = self.take({'regions': [c, again]}, store)
+        by_name = {r['name']: r['shares'] for r in saved['regions']}
+        self.assertEqual(by_name['West'], [{'year': 1900, 'pop_share': 0.1}])
+        self.assertEqual(by_name['North-east'], [{'year': 1883, 'pop_share': 0.4}, {'year': 1910, 'pop_share': 0.2}])
+
+    def test_a_city_gains_years_from_a_later_packet(self):
+        _, _, _, store = self.take({'cities': [self.city]})
+        later = {**self.city, 'lat': 40.71, 'populations': [{'year': 1900, 'population': 3400000}]}
+        saved, _, _, _ = self.take({'cities': [later]}, store)
+        self.assertEqual(len(saved['cities']), 1)
+        self.assertEqual([r['year'] for r in saved['cities'][0]['populations']], [1883, 1900])
 
 
 if __name__ == '__main__':

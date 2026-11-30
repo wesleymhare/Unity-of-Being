@@ -5,6 +5,7 @@ This standalone project is distinct from similarly named material in The Path Fo
 ## Relevant originals
 - [README.md](README.md)
 - [PROGRESS.md](PROGRESS.md)
+- [docs/RESEARCH-COVERAGE.md](docs/RESEARCH-COVERAGE.md): generated local polity-era gap inventory and packet-count scenarios; method in docs/RESEARCH-BATCHES.md.
 
 Read the repository instructions, then the current status and task-specific documents. Search for the relevant topic before reading large directories. Source code, saved assets, builds, generated outputs and archives are not default context attachments.
 

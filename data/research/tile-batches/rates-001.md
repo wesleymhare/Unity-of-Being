@@ -7,8 +7,9 @@ Tiers: "major" (large or well organised regional state), "minor" (small settled 
 institutions), "undeveloped" (thinly organised, without cities or regular taxation).
 
 For every era and tier give:
-- gold_g_per_person: grams of gold-equivalent of ANNUAL output per person, using the money and gold values
-  of that period (not today's gold price).
+- gdp_per_person_2011usd: ANNUAL economic output (GDP) per person in 2011 international dollars, the unit
+  of the Maddison Project Database, in every era. Not money of that period and not gold. If your source uses
+  another unit (such as 1990 dollars), convert it and say how in method.
 - troops_per_1000: standing or permanently embodied personnel per 1,000 people (not wartime levies).
 - production_index and luxury_index: output of ordinary goods and of high-value trade goods per person,
   relative to the "major" tier of the SAME era, which is 1.
@@ -17,7 +18,7 @@ For every era and tier give:
   "medium" or "low". Do not invent sources or precision; null with a reason in method is acceptable.
 
 OUTPUT: ONLY one JSON array in one ```json block, no prose, one object per era and tier:
-[{"era":"era id","tier":"major","gold_g_per_person":null,"troops_per_1000":null,"production_index":null,
+[{"era":"era id","tier":"major","gdp_per_person_2011usd":null,"troops_per_1000":null,"production_index":null,
 "luxury_index":null,"tech_lag":null,"src":"","method":"","conf":"low"}]
 
 ## Eras (answer all three tiers for each)

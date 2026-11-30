@@ -171,6 +171,8 @@ export interface Economy {
   gold: Float64Array;
   median: number;
   estimated: Set<string>;
+  /** GDP per person used on each hex (grid economy only); research reuses it where it sets no wealth. */
+  perHead?: Float64Array;
 }
 
 /** Population of a Maddison country at a year: its own series, scaled back by world population
@@ -306,17 +308,18 @@ function economyFromGrid(b: Board, year: number, maddison: Record<string, Maddis
   }
   for (let i = 0; i < n; i++) { const g = perHead[b.country[i]]; if (Number.isFinite(g)) { weighted += g * people[i]; weight += people[i]; } }
   const world = weight > 0 ? weighted / weight : 1000;
-  const land: number[] = [];
+  const land: number[] = [], heads = new Float64Array(n);
   for (let i = 0; i < n; i++) {
     if (!b.isLand(i)) continue;
     const g = perHead[b.country[i]];
-    gdp[i] = people[i] * (Number.isFinite(g) ? g : world);
+    heads[i] = Number.isFinite(g) ? g : world;
+    gdp[i] = people[i] * heads[i];
     if (gdp[i] > 0) land.push(gdp[i]);
   }
   land.sort((a, x) => a - x);
   const median = land[Math.floor(land.length / 2)] || 1;
   for (let i = 0; i < n; i++) if (b.isLand(i)) gold[i] = gdp[i] / USD_PER_GOLD;
-  return { people, gdp, gold, median, estimated };
+  return { people, gdp, gold, median, estimated, perHead: heads };
 }
 
 /** Wonders standing at a year: ancient and cultural ones between their dates, natural ones always. */

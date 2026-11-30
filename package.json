@@ -23,6 +23,7 @@
     "test:conquest": "node data/test-map-conquest.mjs",
     "data:hex:download": "node data/download-hex-sources.mjs",
     "data:hex": "node --max-old-space-size=6000 data/build-hexes.mjs",
+    "data:research": "node data/build-research.mjs",
     "test:happiness": "node data/test-happiness.mjs",
     "test:tiles": "node data/test-tiles.mjs",
     "data:painted": "python3 data/build-painted.py",

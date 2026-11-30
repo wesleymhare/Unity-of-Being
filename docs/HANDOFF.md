@@ -32,6 +32,11 @@ not wrong history.
    research into the map (`data/build-research.mjs`) and names the next packet.
 5. Anything printed as "held" stays out. Only if a whole reply is held, give it to ChatGPT / Codex.
 
+## What to fill
+
+[FILL-VALUES.md](FILL-VALUES.md) lists every value the app marks **TBD** and where each is written (owner,
+29 Nov). Happiness has no rule yet: propose one and wait for the owner before writing figures.
+
 ## Queues, in this order
 
 | Queue | Packets | What it gives |
@@ -49,14 +54,14 @@ point. Great-power packets keep appearing while tag replies arrive.
 
 ## ChatGPT / Codex: paste this to start
 
-> Open the unity-of-being folder. Read AGENTS.md, START_HERE.md, docs/HANDOFF.md and the Current section of
-> PROGRESS.md. Run `data\check.ps1`, then `python data\research\receive.py` for any new replies. Then do the
+> Open the unity-of-being folder. Read AGENTS.md, START_HERE.md, docs/HANDOFF.md, docs/FILL-VALUES.md and
+> the Current section of PROGRESS.md. Run `data\check.ps1`, then `python data\research\receive.py` for any new replies. Then do the
 > first unfinished code task in docs/HANDOFF.md. Reuse the existing scripts and methods, run the checks,
 > update PROGRESS.md, and do not commit or push unless I ask.
 
 ## ChatGPT / Codex code tasks, in order
 
-Tasks 1 to 3 are not started; task 4 is built. The tasks read `data/research/tile-research.json` (created by the first accepted tile reply):
+Tasks 1 to 3 and 5 are not started; task 4 is built. The tasks read `data/research/tile-research.json` (created by the first accepted tile reply):
 `tags[eraId][qid] = {tier, by}`, `rates[eraId][tier]`, `polities[qid] = {name, slots[eraId], where}`.
 The board is described in [TILES.md](TILES.md).
 
@@ -71,6 +76,10 @@ The board is described in [TILES.md](TILES.md).
    limits and open points: [TILES.md](TILES.md), "Research on tiles". Checked with made-up figures only;
    recheck the flags it raises once real great-power replies arrive (`node data/build-research.mjs` prints them).
 
+5. **Control on tiles.** Era packets collect `control` per region; put it on tiles so the tile card's
+   Control row stops reading TBD. Region shares are not allocated yet either ([TILES.md](TILES.md)). Done
+   when: shown on tiles, tested.
+
 ## Rules that do not change
 
 - Never invent figures, sources or conversions. A reasoned gap is a valid answer; model replies stay marked
@@ -82,7 +91,7 @@ The board is described in [TILES.md](TILES.md).
 
 ## Checks
 
-`powershell -NoProfile -ExecutionPolicy Bypass -File data\check.ps1` runs the type check, the seven
+`powershell -NoProfile -ExecutionPolicy Bypass -File data\check.ps1` runs the type check, the eight
 `data/test-*.mjs` scripts and the research tests; add `-Build` for the production build. It uses Node if
 present, otherwise GitHub Desktop's Electron.
 

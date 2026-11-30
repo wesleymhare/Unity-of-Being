@@ -15,6 +15,7 @@ Read the repository instructions, then the current status and task-specific docu
 - [docs/POLITY-STATS.md](docs/POLITY-STATS.md): the entity sheet (one fact block for polities, provinces, civilizations, societies and ecoregions), where each figure comes from, the curated-figures file format. Read before changing the side panel or adding researched figures.
 - [docs/GAME.md](docs/GAME.md): the real-time strategy game at `game.html`: its files, tile maps, rules and how figures are used. Read before changing the game; rerun `data/build-game.mjs` after polity data changes.
 - [docs/HANDOFF.md](docs/HANDOFF.md): the research work queue for ChatGPT and DeepSeek, the receive command and `data\check.ps1` (28 November 2026).
+- [docs/FILL-VALUES.md](docs/FILL-VALUES.md): the values marked TBD in the app and where ChatGPT writes each one (29 November 2026).
 - [docs/PAINTED.md](docs/PAINTED.md): the Painted view (`src/painted/`): data, method and limits.
 - [docs/TILES.md](docs/TILES.md): the Tiles hex board: grid, data sources, the population grids, per-era terrain, yields, cities, districts, wonders, and the agreed research plan (polity-era slots, generic tiers, tiles summing to polities). Read before changing `src/hex/` or its data.
 

@@ -10,7 +10,8 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
-import { BASE_HAPPINESS, happinessBar } from './hex/happiness.ts';
+import { fillPolityRows, type FillRow } from './polity-fill.ts';
+import type { Research } from './hex/research.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
@@ -188,7 +189,6 @@ const legendToggle = $<HTMLButtonElement>('legend-toggle');
 
 const pName = $('p-name');
 const pYears = $('p-years');
-const pHappy = $('p-happy');
 const pNote = $('p-note');
 const pOthers = $('p-others');
 const pOthersList = $('p-others-list');
@@ -1111,7 +1111,7 @@ async function loadSubdivisions(qid: string, ticket: number, signal: AbortSignal
 let profileActive = false;
 let panelInfobox: OrganisedInfobox | null = null;
 let panelSheet: { own: WikiFact[]; wikidata: WikiFact[] } | null = null;
-let panelProfile: { data: ProfileData | null; wb: WorldBank | null; maddison?: MaddisonCountry; curated: Curated[string] | undefined; realm?: string; leaders?: Leader[] } | null = null;
+let panelProfile: { qid: string | null; data: ProfileData | null; wb: WorldBank | null; maddison?: MaddisonCountry; curated: Curated[string] | undefined; realm?: string; leaders?: Leader[] } | null = null;
 
 let rulersOpen = false;
 
@@ -1207,7 +1207,12 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
         dt.title = 'From the Wikipedia infobox';
       }
       const dd = document.createElement('dd');
-      if (row.value === '—' || row.value === '…') {
+      const toFill = (row as FillRow).tbd;
+      if (toFill) {
+        dd.className = 'tbd';
+        dd.dataset.tbd = toFill;
+        dd.textContent = row.value;
+      } else if (row.value === '—' || row.value === '…') {
         dd.className = 'empty';
         dd.textContent = row.value;
       } else {
@@ -1235,7 +1240,7 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
 }
 
 const POLITY_FINE =
-  'Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say; rows in a dimmer label come straight from the Wikipedia infobox. Sources: curated figures, World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
+  'TBD marks a value still to be filled. Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say; rows in a dimmer label come straight from the Wikipedia infobox. Sources: curated figures, World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
 const GENERIC_FINE =
   'Only rows with data are listed. “Also reported” lists what other sources say; every Wikipedia infobox row is kept. Sources: this project’s curated data, Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
 
@@ -1243,7 +1248,7 @@ const GENERIC_FINE =
 function renderSheet(): void {
   if (profileActive) {
     if (!panelProfile) return; // the dash skeleton stays up until the data arrives
-    drawSheet(buildSheet({
+    drawSheet(fillPolityRows(buildSheet({
       year,
       data: panelProfile.data,
       wb: panelProfile.wb,
@@ -1252,7 +1257,7 @@ function renderSheet(): void {
       realm: panelProfile.realm,
       infobox: panelInfobox ?? undefined,
       leaders: panelProfile.leaders,
-    }), POLITY_FINE);
+    }), panelResearch, panelProfile.qid, year), POLITY_FINE);
     return;
   }
   if (!panelSheet) return;
@@ -1264,6 +1269,10 @@ function renderSheet(): void {
     infobox: panelInfobox ?? undefined,
   }), GENERIC_FINE);
 }
+
+/** Baked tile research, for the panel's values to fill; null until loaded or when it cannot be read. */
+let panelResearch: Research | null = null;
+void fetch(`${BASE}data/hex/research.json`).then((r) => (r.ok ? r.json() : null)).then((r: Research | null) => { panelResearch = r; }).catch(() => {});
 
 async function loadProfile(qid: string | null, realm: string | undefined, ticket: number, signal: AbortSignal): Promise<void> {
   profileActive = true;
@@ -1279,7 +1288,7 @@ async function loadProfile(qid: string | null, realm: string | undefined, ticket
     const [wb, maddisonAll] = await Promise.all([getWorldBank(data?.iso, signal), getMaddison(BASE)]);
     if (ticket !== panelTicket) return;
     const code = maddisonCode(qid ?? undefined, data?.iso);
-    panelProfile = { data, wb, maddison: code ? maddisonAll[code] : undefined, curated: qid ? curatedAll[qid] : undefined, realm };
+    panelProfile = { qid, data, wb, maddison: code ? maddisonAll[code] : undefined, curated: qid ? curatedAll[qid] : undefined, realm };
     renderSheet();
     const leaders = await rulers;
     if (ticket !== panelTicket) return;
@@ -1288,7 +1297,7 @@ async function loadProfile(qid: string | null, realm: string | undefined, ticket
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return;
     if (ticket !== panelTicket) return;
-    panelProfile = { data: null, wb: null, curated: undefined, realm, leaders: [] };
+    panelProfile = { qid, data: null, wb: null, curated: undefined, realm, leaders: [] };
     renderSheet();
   }
 }
@@ -1353,7 +1362,6 @@ function resetPanel(): number {
   panelTicket++;
   panelAbort?.abort();
   panelAbort = new AbortController();
-  pHappy.replaceChildren();
   pFallback.hidden = true;
   pFallback.replaceChildren();
   hideFigure();
@@ -2007,10 +2015,6 @@ function openPanel(p: Props): void {
   const headId = activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
   const head = headId === undefined ? undefined : basePolityProps.find((x) => !x.g && x.s <= year && year <= x.e && (x.q || x.n) === headId);
   pYears.textContent = province ? `Part of ${p.p} · ${p.era}` : head ? `Puppet of ${head.n} · ${fmtRange(p.s, p.e)}` : fmtRange(p.s, p.e);
-  if (activeLens === 'polities' && !province && !p.g) {
-    pHappy.innerHTML = happinessBar(BASE_HAPPINESS);
-    void tiles?.polityHappiness(p.q || p.n).then((v) => { if (ticket === panelTicket) pHappy.innerHTML = happinessBar(v); }).catch((error) => console.error(error));
-  }
   pKind.textContent = province ? 'Province' : civilizations ? 'People' : societies ? 'Society' : p.g ? 'Realm' : 'Polity';
   pSource.textContent = province ? 'Approximate borders' : civilizations || societies ? 'Curated' : 'Cliopatria';
   pFine.textContent = province
@@ -3131,6 +3135,7 @@ map.on('load', async () => {
     conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
+      moods: () => editUi?.branch()?.happiness,
       lock: (on) => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #edit-btn, #lens-toggle')) el.disabled = on;
       },

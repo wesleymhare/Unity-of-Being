@@ -1419,4 +1419,4 @@ body.editing #panel { display: none; }
 .happy.high .happy-track i { background: #7cc06a; }
 dd.cq-happy { grid-column: 1 / -1; margin: 0; }
 dd.cq-happy .happy { margin: 2px 0; }
-#p-happy:empty { display: none; }
+.tbd, .prof dd.tbd { color: #b8862c; font-weight: 700; font-size: 11px; letter-spacing: .05em; }

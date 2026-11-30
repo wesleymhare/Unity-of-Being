@@ -18,7 +18,8 @@ import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEco
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
 import { polityId, type Branch } from '../edit';
-import { BASE_HAPPINESS, averageHappiness, happinessBar, tileHappiness } from './happiness.ts';
+import { BASE_HAPPINESS, happinessBar, tileHappiness, type HappinessIndex } from './happiness.ts';
+import { tbdHtml, type FillKey } from '../tbd.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -109,6 +110,7 @@ export function initTiles(host: TilesHost) {
   let food: Uint8Array = new Uint8Array(0), production: Uint8Array = new Uint8Array(0);
   let economy: ResearchedEconomy | null = null, economyYear = NaN, economyGrid = false;
   let research: Research | null = null;
+  let filledMoods: HappinessIndex = new Map();
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
   let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
   let selected = -1;
@@ -205,7 +207,7 @@ export function initTiles(host: TilesHost) {
     const current = owners && owners[s] >= 0 ? polityId(records[owners[s]]) : '';
     const options = [...byId.entries()].map(([id, k]) => [id, records[k].n] as const).sort((a, c) => a[1].localeCompare(c[1]));
     const pick = paintOwner ?? current;
-    const mood = tileHappiness(host.edit.branch()?.happiness, h, year), set = !!host.edit.branch()?.happiness?.[String(h)];
+    const mood = tileHappiness(host.edit.branch()?.happiness, h, year, filledMoods) ?? BASE_HAPPINESS, set = !!host.edit.branch()?.happiness?.[String(h)];
     const holder = owners && owners[s] >= 0 ? records[owners[s]].n : '';
     return `<div class="tp-sec">ALT-HISTORY EDIT</div>
       <label class="tp-edit">Give this tile to <select data-edit-owner>${options.map(([id, n]) => `<option value="${esc(id)}"${id === pick ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
@@ -278,6 +280,7 @@ export function initTiles(host: TilesHost) {
     maddison = data.maddison;
     ecoNames = data.eco;
     research = data.research;
+    filledMoods = data.happiness;
     const eco = data.eco;
     // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
     try {
@@ -712,12 +715,8 @@ export function initTiles(host: TilesHost) {
     const puppetOf = head === null ? '' : ov ? ` · puppet of ${esc(ov.name(head))}` : ` · puppet of <button type="button" class="tp-owner" data-k="${head}">${esc(records[head].n)}</button>`;
     const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span>${puppetOf} · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
       : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${colourOf(o, records)}"></i>${esc(owner.n)}</button>${puppetOf}` : 'No polity on record';
-    // Happiness: the tile's, then its polity's average. A campaign runs on history, so edits do not apply.
-    const moods = ov ? undefined : host.edit?.branch()?.happiness;
-    const moodOf = (t: number): number => tileHappiness(moods, b.hexes[t], year);
-    const holderName = !owned(o) ? '' : ov ? ov.name(o) : records[o].n;
-    const holderMood = !moods || !holderName ? moodOf(s) : averageHappiness(tilesOfPolity(b, records, owners!, polityId(records[o])), economy?.people ?? null, moodOf);
-    const mood = base === LAKE ? '' : happinessBar(moodOf(s)) + (holderName ? happinessBar(holderMood, `${esc(holderName)} overall`) : '');
+    // Happiness is the tile's alone; a polity's average shows only in Play (the Conquest panel).
+    const mood = base === LAKE ? '' : happinessBar(tileHappiness(host.edit?.branch()?.happiness, h, year, filledMoods));
     // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
@@ -743,10 +742,20 @@ export function initTiles(host: TilesHost) {
     }
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
-    html += researchHtml(found?.places.get(s) ?? [], totals);
+    const lines = found?.byKind.get(s) ?? {};
+    // A value to fill reads TBD until the holder's research covers it (docs/FILL-VALUES.md).
+    const value = (kind: 'production' | 'luxuries' | 'influence' | 'food_notes', key: FillKey): string =>
+      lines[kind]?.length ? lines[kind]!.map(esc).join('<br>') : totals?.has.includes(kind) ? 'None recorded here' : tbdHtml(key);
+    if (base !== LAKE) html += `<div class="tp-sec">RESOURCES</div><dl>
+      <dt>Production</dt><dd>${value('production', 'production')}</dd>
+      <dt>Luxuries</dt><dd>${value('luxuries', 'luxuries')}</dd></dl>`;
+    html += researchHtml(lines.cities ?? [], totals);
     html += `<div class="tp-sec">THE LAND</div><dl>
       ${base !== LAKE ? `<dt>Yields</dt><dd><span class="tp-y f">${y.food}</span> food <span class="tp-y p">${y.production}</span> production <span class="tp-y g">${fmtGold(gold)}</span> wealth</dd>` : ''}
-      ${totals && totals.troopsFrom !== 'none' ? `<dt>Troops</dt><dd>≈ ${fmtPeople(soldiers)}${ARMS.filter((a) => found!.arms[a][s] >= 0.5).map((a) => ` · ${a} ${fmtPeople(found!.arms[a][s])}`).join('')}</dd>` : ''}
+      ${base === LAKE ? '' : `<dt>Troops</dt><dd>${totals && totals.troopsFrom !== 'none' ? `≈ ${fmtPeople(soldiers)}${ARMS.filter((a) => found!.arms[a][s] >= 0.5).map((a) => ` · ${a} ${fmtPeople(found!.arms[a][s])}`).join('')}` : tbdHtml('tile_troops')}${(lines.garrisons ?? []).map((l) => `<br>${esc(l)}`).join('')}</dd>
+      <dt>Influence</dt><dd>${value('influence', 'influence')}</dd>
+      <dt>Food conditions</dt><dd>${value('food_notes', 'food_conditions')}</dd>
+      <dt>Control</dt><dd>${tbdHtml('control')}</dd>`}
       ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
       ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
@@ -830,17 +839,6 @@ export function initTiles(host: TilesHost) {
   return {
     active: (): boolean => active,
     toggle,
-    /** A polity's happiness for the shown year; the board is only loaded when some tile has been set. */
-    polityHappiness: async (id: string): Promise<number> => {
-      const moods = host.edit?.branch()?.happiness;
-      if (!moods) return BASE_HAPPINESS;
-      const data = await loadHex(host.base, host.maddison);
-      const b = data.board, year = host.year(), records = host.polities();
-      const own = applyPaint(b, year, records, b.ownersAt(year, records));
-      const grid = await populationFor(b, year).catch(() => null);
-      const { people } = tileEconomy(b, year, records, data.maddison, data.food, grid, data.research);
-      return averageHappiness(tilesOfPolity(b, records, own, id), people, (s) => tileHappiness(moods, b.hexes[s], year));
-    },
     /** Play shows polities only. */
     ownersLens: (): void => setLens('owners'),
     setYear: (): void => { schedule(); if (host.edit?.branch()?.tiles) void updateEditPatches(); },

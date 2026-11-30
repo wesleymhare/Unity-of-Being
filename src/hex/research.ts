@@ -60,6 +60,8 @@ export interface PolityTotals {
   goldFrom: 'research' | 'tier' | 'estimate';
   troopsFrom: 'research' | 'tier' | 'places' | 'none';
   tier?: Tier; tech?: string; techFrom?: 'research' | 'tier';
+  /** The kinds of place researched for this year, so a tile without one reads "none recorded", not TBD. */
+  has: Kind[];
   slot?: Slot; warnings: string[];
 }
 export interface ResearchYear {
@@ -74,6 +76,8 @@ export interface ResearchYear {
   polities: Map<string, PolityTotals>;
   /** Researched places on a listed hex, as plain lines. */
   places: Map<number, string[]>;
+  /** The same lines by kind of place. */
+  byKind: Map<number, Partial<Record<Kind, string[]>>>;
 }
 export type ResearchedEconomy = Economy & { research: ResearchYear | null };
 
@@ -230,7 +234,14 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
   const troops = new Float64Array(b.size), wealthSet = new Uint8Array(b.size);
   const arms = Object.fromEntries(ARMS.map((a) => [a, new Float64Array(b.size)])) as Record<Arm, Float64Array>;
   const polities = new Map<string, PolityTotals>(), notes = new Map<number, string[]>();
-  const note = (s: number, line: string): void => { const list = notes.get(s) ?? []; if (!list.includes(line)) list.push(line); notes.set(s, list); };
+  const byKind = new Map<number, Partial<Record<Kind, string[]>>>();
+  const note = (s: number, kind: Kind, line: string): void => {
+    const list = notes.get(s) ?? [];
+    if (list.includes(line)) return;
+    list.push(line); notes.set(s, list);
+    const kinds = byKind.get(s) ?? {};
+    (kinds[kind] ??= []).push(line); byKind.set(s, kinds);
+  };
 
   for (const qid of known) {
     const list = held.get(qid);
@@ -257,7 +268,7 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
       peopleFrom = 'research';
       if (shared.exceeded) warnings.push(`Cities on its land hold more than the researched ${count(total)} people, so the other tiles have none.`);
     } else list.forEach((s, i) => { people[s] = Math.max(grid[s], floors[i]); });
-    for (const [s, c] of cities) for (const [name, n] of c.names) note(s, `City: ${name}, ${count(n)} people`);
+    for (const [s, c] of cities) for (const [name, n] of c.names) note(s, 'cities', `City: ${name}, ${count(n)} people`);
     const totalPeople = sum(list, people);
 
     // Wealth: researched output per person, else the tier's, else the Maddison estimate.
@@ -273,13 +284,13 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
     const stationed = new Map<string, { p: Place; s: number }>();
     onTile('garrisons', (p, s) => {
       const key = `${p.place}|${p.type}`, old = stationed.get(key);
-      if (!inEra(era, p.year) || !finite(p.troops)) { note(s, `Garrison: ${p.place} (${p.type}), strength unknown`); return; }
+      if (!inEra(era, p.year) || !finite(p.troops)) { note(s, 'garrisons', `Garrison: ${p.place} (${p.type}), strength unknown`); return; }
       if (!old || Math.abs(p.year! - year) < Math.abs(old.p.year! - year)) stationed.set(key, { p, s });
     });
     const posted = Object.fromEntries(ARMS.map((a) => [a, new Map<number, number>()])) as Record<Arm, Map<number, number>>;
     for (const { p, s } of stationed.values()) {
       posted[p.type!].set(s, (posted[p.type!].get(s) ?? 0) + p.troops!);
-      note(s, `Garrison: ${p.place}, ${count(p.troops!)} ${p.type} (year ${p.year})`);
+      note(s, 'garrisons', `Garrison: ${p.place}, ${count(p.troops!)} ${p.type} (year ${p.year})`);
     }
     const weights = list.map((s) => people[s]);
     const put = (values: number[], into?: Float64Array): void => list.forEach((s, i) => { troops[s] += values[i]; if (into) into[s] += values[i]; });
@@ -305,10 +316,10 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
       } else if (stationed.size) { troopsFrom = 'places'; put(fixed); }
     }
 
-    onTile('production', (p, s) => note(s, `Produces ${p.what} (${p.size}): ${p.place}`));
-    onTile('luxuries', (p, s) => note(s, `Luxury: ${p.what} (${p.size}): ${p.place}`));
-    onTile('influence', (p, s) => note(s, `${p.place}: ${(p.flags ?? []).map(words).join(', ')}`));
-    onTile('food_notes', (p, s) => note(s, `Food, ${p.place}: ${p.effect}${p.note ? `. ${p.note}` : ''}`));
+    onTile('production', (p, s) => note(s, 'production', `Produces ${p.what} (${p.size}): ${p.place}`));
+    onTile('luxuries', (p, s) => note(s, 'luxuries', `Luxury: ${p.what} (${p.size}): ${p.place}`));
+    onTile('influence', (p, s) => note(s, 'influence', `${p.place}: ${(p.flags ?? []).map(words).join(', ')}`));
+    onTile('food_notes', (p, s) => note(s, 'food_notes', `Food, ${p.place}: ${p.effect}${p.note ? `. ${p.note}` : ''}`));
     if (outside && !placed && !cities.size) warnings.push('None of its researched places fall on the land it holds this year.');
 
     const byArm: Partial<Record<Arm, number>> = {};
@@ -318,9 +329,10 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
       qid, name: entry?.name ?? records[owners[list[0]]].n, tiles: list.length,
       people: totalPeople, gold: sum(list, gold), troops: sum(list, troops), arms: byArm,
       peopleFrom, goldFrom, troopsFrom, tier, tech, techFrom: slot?.tech ? 'research' : tech ? 'tier' : undefined, slot, warnings,
+      has: KINDS.filter((kind) => (places[kind] ?? []).some((p) => active(p, year))),
     });
   }
-  return { people, gdp, gold, median: base.median, estimated: base.estimated, perHead: base.perHead, research: { era, owners, troops, arms, wealthSet, polities, places: notes } };
+  return { people, gdp, gold, median: base.median, estimated: base.estimated, perHead: base.perHead, research: { era, owners, troops, arms, wealthSet, polities, places: notes, byKind } };
 }
 
 /** The tiles' figures for a year: the estimate from the grid, with research over it. Without a grid

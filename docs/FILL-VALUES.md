@@ -1,0 +1,56 @@
+# Values ChatGPT fills (29 Nov 2026)
+
+Owner: "demarcated for chatgpt what values it needs to fill. mark any value that needs filling TBD."
+
+The app writes **TBD** where one of these has no figure, tagged `data-tbd="<key>"` (`src/tbd.ts`).
+**Fill these and only these.** A figure the app already shows (grid population, estimated wealth, terrain
+yields, curated and wiki facts) is not on this list: do not overwrite it. `data/test-fill.mjs` keeps this
+table and the code in step.
+
+Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md). "Era packet" means
+`data/research/era-batches/era-NNN` (great powers); "figure packet" means `data/research/batches/batch-NNN`.
+
+| Key | Shown as | Where it shows | Where it is written | How to fill |
+| --- | --- | --- | --- | --- |
+| `population` | Population | polity panel | `public/data/polity-stats.json` or the era packet's `population` | figure packets; era packets |
+| `gdp_per_person` | GDP per person (2011 dollars) | polity panel | `tile-research.json`: slot or tier rate | era packets; rate packets (paused) |
+| `wealth` | Wealth | polity panel | `public/data/polity-stats.json` (tonnes of gold) | figure packets (`wealth_t_gold`) |
+| `standing_troops` | Standing troops | polity panel | `polity-stats.json` or the era packet's `troops` | figure packets; era packets |
+| `tech_era` | Tech era | polity panel | `polity-stats.json` or the era packet's `tech` | figure packets; era packets |
+| `tier` | Tier | polity panel | `tile-research.json`: `tags` | `tags-NNN` and `powers-001` packets |
+| `production` | Production resources | tile, polity panel | `tile-research.json`: `where.production` | era packets |
+| `luxuries` | Luxury resources | tile, polity panel | `tile-research.json`: `where.luxuries` | era packets |
+| `tile_troops` | Troops | tile | derived from slot or tier troops, plus `where.garrisons` | era packets; rate packets (paused) |
+| `influence` | Influence | tile | `tile-research.json`: `where.influence` | era packets |
+| `food_conditions` | Food conditions | tile | `tile-research.json`: `where.food_notes` | era packets |
+| `control` | Control (core, controlled, nominal) | tile | era packets collect it by region, **not yet put on tiles** | code task first (below) |
+| `happiness` | Happiness | tile (under the population); Play mode average | `public/data/hex/happiness.json` | **ask the owner first** (below) |
+
+`tile-research.json` is `data/research/tile-research.json`. The receiver and its importers write it,
+`polity-stats.json` and the app's `public/data/hex/research.json`: never type research figures into them by hand.
+
+## What stays TBD with today's packets
+- Era packets cover great powers only, so places (production, luxuries, influence, food conditions) on other
+  polities' tiles stay TBD. A tile reads "None recorded here" once its holder's research lists places of that
+  kind but none on that tile.
+- `control` stays TBD on every tile until someone writes the step that puts region control on tiles.
+- Tier rates are held after review (HANDOFF.md), so tier defaults do not fill anything yet.
+
+## Happiness
+Per tile only; a polity has none of its own. The polity panel does not list it. Play mode shows the average of
+the controlled tiles that have a figure, weighted by people, and says "N of M tiles" while some are missing.
+
+No source or rule exists for the figures. **Before writing any, propose a rule to the owner (what raises or
+lowers it, and for which years) and wait for a yes.** Then add entries to `public/data/hex/happiness.json`:
+
+```json
+[{"lat": 48.86, "lng": 2.35, "v": 55, "from": 1500, "to": 1572, "why": "the rule that gave this figure"}]
+```
+
+`lat`/`lng` is any point inside the tile; `v` is 0 to 100; `from` and `to` (years, negative = BCE) are
+optional. Where two entries cover a year, the later `from` wins. An edit-mode figure beats the file. Invalid
+entries are ignored: check with `data\check.ps1` and by reading the entry count back.
+
+## Rules
+Those in HANDOFF.md, "Rules that do not change": never invent figures, sources or conversions; a reasoned gap
+stays TBD; model figures stay marked AI-filled and unverified.

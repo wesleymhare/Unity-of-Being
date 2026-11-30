@@ -17,7 +17,7 @@ import { loadHex, populationFor } from './store.ts';
 import { world } from './world.ts';
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
-import { BASE_HAPPINESS, averageHappiness, happinessBar } from './happiness.ts';
+import { averageHappiness, happinessBar, tileHappiness, type HappinessIndex, type Mood } from './happiness.ts';
 import { ANNEX_RATIO, Campaign, techMult, type Fleet, type NationSeed } from './conquest.ts';
 import '../game/map-conquest.css';
 
@@ -26,6 +26,8 @@ export interface ConquestHost {
   prepare: () => void; lock: (on: boolean) => void;
   /** Records the map should stop drawing: `hidden` borders (redrawn merged), `gone` names too. */
   merged: (hidden: number[], gone: number[]) => void;
+  /** Tile happiness set in edit mode, if any. */
+  moods: () => Record<string, Mood> | undefined;
 }
 type Phase = 'off' | 'loading' | 'choose' | 'play';
 const count = (v: number): string => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.max(0, v));
@@ -57,6 +59,7 @@ export function initConquest(host: ConquestHost) {
 
   let phase: Phase = 'off', camp: Campaign | null = null, year = 0;
   let chosen = 0, selectedTile = -1, selectedNation = 0, paused = false, infoOpen = false;
+  let filledMoods: HappinessIndex = new Map();
   let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0;
   // The regular map's occupied land: the polity record each tile started in, and finished shapes.
   const shapeOf = shapeLoader(base), shapeCache = new Map(), homes = new Map<string, number[]>();
@@ -78,6 +81,7 @@ export function initConquest(host: ConquestHost) {
       records = host.polities();
       const [grid, curated] = await Promise.all([populationFor(board, year).catch(() => null), getCurated(base)]);
       if (phase !== 'loading') return;
+      filledMoods = data.happiness;
       const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
       const owners = board.ownersAt(year, records);
       startRecord = owners;
@@ -245,8 +249,14 @@ export function initConquest(host: ConquestHost) {
       row('People', short(c.effectivePeople(id))) +
       row('Wealth', `${short(c.income(id))} a year${id === chosen ? ` · treasury ${short(n.treasury)}` : ''}`) +
       row('Tiles', String(c.tilesOf(id).length)) +
-      // Nothing in a campaign changes happiness yet, so every tile is at the start value.
-      `<dd class="cq-happy">${happinessBar(averageHappiness(c.tilesOf(id), c.people, () => BASE_HAPPINESS))}</dd>`;
+      `<dd class="cq-happy">${polityHappiness(c, id)}</dd>`;
+  }
+  /** A polity's happiness: the average of the tiles it controls now. Nothing in a campaign changes a tile's yet. */
+  function polityHappiness(c: Campaign, id: number): string {
+    const moods = host.moods();
+    const avg = averageHappiness(c.tilesOf(id), c.people, (t) => tileHappiness(moods, c.board.hexes[t], year, filledMoods));
+    const partial = avg.value !== null && avg.filled < avg.total;
+    return happinessBar(avg.value, partial ? `Happiness (${avg.filled} of ${avg.total} tiles)` : 'Happiness');
   }
   function outcome(id: number): string {
     const c = camp!, A = c.nation(chosen), D = c.nation(id);

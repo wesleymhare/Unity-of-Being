@@ -104,9 +104,11 @@ and colonies are their own polities.
 - Places go to the polity's tile at their coordinates, or a neighbouring one (coasts); others are ignored.
 - Production, luxuries, influence flags and food notes are listed on their tile. Food and production
   numbers still come from terrain.
-- **Shown:** the tile panel's "Research" section (this tile's places, then the polity's people, wealth,
-  troops and tech with where each came from), a Troops line under Yields, and the lenses, happiness
-  weighting and Conquest, which all read the same tile figures. Conquest takes troops and tech from the
+- **Shown:** the tile panel's "Resources" section (production, luxuries), its "Research" section (this
+  tile's cities, then the polity's people, wealth, troops and tech with where each came from), Troops,
+  Influence, Food conditions and Control under "The land" (TBD until filled,
+  [FILL-VALUES.md](FILL-VALUES.md)), and the lenses, happiness weighting and Conquest, which all read the
+  same tile figures. Conquest takes troops and tech from the
   polity sheet first, then tile research.
 
 **Not done or open:**
@@ -183,12 +185,17 @@ dashed line, and the tile and polity panels say "puppet of". In Conquest a famil
 peace together, puppets start no wars, a clicked puppet in the choose step selects its head, and annexing
 the head frees its puppets. Admin provinces (docs/SUBDIVISIONS.md) are already part of their polity.
 
-## Happiness (owner, 27 Nov 2026)
-Every tile starts at 50% (`src/hex/happiness.ts`; `npm run test:happiness`). A polity's figure is the average
-over its tiles weighted by people (a plain average where nobody lives). Shown as a bar under the tile's
-population (with the polity's figure below it), under the polity panel's years, and in the Conquest panel.
-Nothing in the game changes it yet, and a campaign ignores edits. Edit mode sets it for one tile or for
-all of a polity's tiles, from the shown year on (branch field `happiness`: hex index → `{ v, y }`).
+## Happiness (owner, 27 and 29 Nov 2026)
+A figure per tile (`src/hex/happiness.ts`; `npm run test:happiness`), **TBD** until it is filled in
+`public/data/hex/happiness.json` or set in edit mode ([FILL-VALUES.md](FILL-VALUES.md)). This replaces the
+27 Nov rule that every tile starts at 50%; 50% is now only where the edit slider starts.
+- Tile card: one bar with the population section. No polity figure there, and none on the polity panel.
+- Play mode (the Conquest panel): a polity's figure is the average of the tiles it controls now, over those
+  with a figure, weighted by people (a plain average where nobody lives). While some are missing it says
+  "N of M tiles"; with none it reads TBD.
+- Edit mode sets one tile or all of a polity's tiles, from the shown year on (branch field `happiness`:
+  hex index → `{ v, y }`). A set figure beats the filled one, on the card and in Play.
+- Nothing in the game changes happiness yet.
 
 ## Play shows polities only (owner, 27 Nov 2026)
 While Conquest is on, the lens dropdown is disabled, `setLens` refuses other map lenses and the Tiles view

@@ -4,6 +4,7 @@
  */
 import { Board, blendPopulation, bracket, decodePopulation, landYields, type MaddisonCountry, type Meta } from './board-data.ts';
 import type { Research } from './research.ts';
+import { indexHappiness, type HappinessIndex } from './happiness.ts';
 
 export interface HexData {
   board: Board;
@@ -14,6 +15,8 @@ export interface HexData {
   production: Uint8Array;
   /** Baked tile research (public/data/hex/research.json); null when it cannot be read. */
   research: Research | null;
+  /** Filled tile happiness (public/data/hex/happiness.json); empty until filled. */
+  happiness: HappinessIndex;
 }
 
 let loading: Promise<HexData> | null = null;
@@ -26,16 +29,17 @@ export function loadHex(siteBase: string, maddison: () => Promise<Record<string,
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return r;
     };
-    const [b, o, m, mad, eco, research] = await Promise.all([
+    const [b, o, m, mad, eco, research, happiness] = await Promise.all([
       get('hex/board.bin').then((r) => r.arrayBuffer()), get('hex/owners.bin').then((r) => r.arrayBuffer()),
       get('hex/meta.json').then((r) => r.json() as Promise<Meta>), maddison(),
       get('ecoregions.json').then((r) => r.json()).catch(() => null),
       get('hex/research.json').then((r) => r.json() as Promise<Research>).catch(() => null),
+      get('hex/happiness.json').then((r) => r.json()).catch(() => []),
     ]);
     const board = new Board(b, o, m);
     const food = new Uint8Array(board.size), production = new Uint8Array(board.size);
     for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
-    return { board, maddison: mad, eco, food, production, research };
+    return { board, maddison: mad, eco, food, production, research, happiness: indexHappiness(happiness) };
   })();
   loading.catch(() => { loading = null; });
   return loading;

@@ -25,6 +25,7 @@
     "data:hex": "node --max-old-space-size=6000 data/build-hexes.mjs",
     "data:research": "node data/build-research.mjs",
     "test:happiness": "node data/test-happiness.mjs",
+    "test:painted": "node data/test-painted.mjs",
     "test:fill": "node data/test-fill.mjs",
     "test:tiles": "node data/test-tiles.mjs",
     "data:painted": "python3 data/build-painted.py",

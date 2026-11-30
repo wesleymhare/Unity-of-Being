@@ -31,9 +31,14 @@ type G = OffscreenCanvasRenderingContext2D;
 /** How far outside a picture things are still painted, so that nothing is cut at a tile edge. */
 const PAD = 120;
 
-const canvas = (w: number, h: number): [OffscreenCanvas, G] => {
+/**
+ * `readBack` is only for a canvas whose pixels are read. It keeps the canvas in main memory, and every stamp
+ * drawn on such a canvas is then fetched back from the graphics card: one ground tile took 3 to 5 seconds that
+ * way and under 1 second without (30 Nov 2026).
+ */
+const canvas = (w: number, h: number, readBack = false): [OffscreenCanvas, G] => {
   const c = new OffscreenCanvas(Math.max(1, Math.ceil(w)), Math.max(1, Math.ceil(h)));
-  return [c, c.getContext('2d', { willReadFrequently: true })!];
+  return [c, c.getContext('2d', { willReadFrequently: readBack })!];
 };
 interface Box { x: number; y: number; w: number; h: number }
 
@@ -203,7 +208,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 
   // ---- Scenery ---------------------------------------------------------------------------------------
   // A one-sample-per-design-pixel mask of dry land away from water.
-  const [mask, mg] = canvas(box.w, box.h);
+  const [mask, mg] = canvas(box.w, box.h, true);
   mg.translate(-box.x, -box.y); mg.lineJoin = 'round'; mg.lineCap = 'round';
   mg.fillStyle = '#fff'; mg.fill(coast, 'evenodd');
   mg.strokeStyle = '#000'; mg.lineWidth = 7; mg.stroke(coast);

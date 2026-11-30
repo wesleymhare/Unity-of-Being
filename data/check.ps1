@@ -24,7 +24,7 @@ function Invoke-Check($name, $exe, $arguments) {
 }
 
 Invoke-Check 'types' 'node_modules\@typescript\typescript-win32-x64\lib\tsc.exe' @('--noEmit')
-foreach ($t in 'tiles', 'conquest', 'occupation', 'happiness', 'fill', 'map-conquest', 'history-eras', 'game') {
+foreach ($t in 'tiles', 'conquest', 'occupation', 'happiness', 'fill', 'map-conquest', 'history-eras', 'painted', 'game') {
     Invoke-Check "test-$t" $node @("data\test-$t.mjs")
 }
 Invoke-Check 'research' $python @('-m', 'unittest', 'discover', '-s', 'data\research', '-p', 'test_*.py')

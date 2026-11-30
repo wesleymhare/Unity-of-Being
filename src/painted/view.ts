@@ -4,7 +4,8 @@
  * lightly on top. Choosing another lens or the Tiles view leaves it. docs/PAINTED.md has the design.
  */
 import * as maplibregl from 'maplibre-gl';
-import type { Job, Reply, Request } from './worker.ts';
+import { createPool, type Pool } from './pool.ts';
+import type { Job } from './worker.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
 import './painted.css';
 
@@ -56,57 +57,21 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   const density = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5);
 
   let active = false;
-  let workers: Worker[] = [];
-  const waiting = new Map<number, { worker: number; done: (reply: Reply) => void }>();
-  const load: number[] = [];
-  let nextId = 1;
+  let pool: Pool | null = null;
   let registered = false;
   const saved: [string, string, unknown][] = [];
 
-  const say = (): void => { status.textContent = active && waiting.size ? 'Painting…' : ''; status.hidden = !status.textContent; };
+  const say = (): void => {
+    status.textContent = !active || !pool ? '' : pool.broken() ? 'Painting stopped: reload the page' : pool.busy() ? 'Painting…' : '';
+    status.hidden = !status.textContent;
+  };
 
-  function startWorkers(): void {
-    if (workers.length) return;
-    const count = phone ? 1 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 4) - 2));
-    const absolute = new URL(host.base, location.href).href;
-    workers = Array.from({ length: count }, (_, index) => {
-      const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
-      worker.onmessage = ({ data }: MessageEvent<Reply>) => waiting.get(data.id)?.done(data);
-      worker.onerror = (event) => {
-        console.error('Painting worker:', event.message);
-        for (const [id, item] of waiting) if (item.worker === index) item.done({ id, error: event.message || 'The painter stopped' });
-      };
-      worker.postMessage({ type: 'start', base: absolute } satisfies Request);
-      load[index] = 0;
-      return worker;
-    });
-  }
-
-  function paint(job: Omit<Job, 'id'>, abort: AbortSignal): Promise<ImageBitmap> {
-    startWorkers();
-    const id = nextId++;
-    const worker = load.indexOf(Math.min(...load));
-    load[worker]++;
-    return new Promise((resolve, reject) => {
-      const finish = (): void => { waiting.delete(id); load[worker]--; abort.removeEventListener('abort', cancel); say(); };
-      const cancel = (): void => {
-        workers[worker].postMessage({ type: 'cancel', id } satisfies Request);
-        finish();
-        reject(new DOMException('Tile no longer needed', 'AbortError'));
-      };
-      waiting.set(id, {
-        worker,
-        done: (reply) => {
-          finish();
-          if ('bitmap' in reply) resolve(reply.bitmap);
-          else reject(new Error(reply.error));
-        },
-      });
-      abort.addEventListener('abort', cancel);
-      workers[worker].postMessage({ type: 'paint', job: { ...job, id } } satisfies Request);
-      say();
-    });
-  }
+  const painters = (): Pool => (pool ??= createPool({
+    count: phone ? 1 : Math.max(1, Math.min(3, (navigator.hardwareConcurrency || 4) - 2)),
+    create: () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    base: new URL(host.base, location.href).href,
+    changed: () => say(),
+  }));
 
   function register(): void {
     if (registered) return;
@@ -114,7 +79,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     maplibregl.addProtocol('painted', async (request, controller) => {
       const [kind, year, z, x, y] = request.url.replace('painted://', '').split('/');
       const job = { kind: kind as Job['kind'], year: Number(year), z: Number(z), x: Number(x), y: Number(y), density };
-      return { data: await paint(job, controller.signal) };
+      return { data: await painters().paint(job, controller.signal) };
     });
   }
 

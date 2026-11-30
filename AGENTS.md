@@ -14,4 +14,6 @@ For research packets, replies or the tile research queue, read [docs/HANDOFF.md]
 
 ## Tiles hex board
 
+For fixed geographical tile names, follow docs/TILES.md, "Fixed geographical tile names" and data/name-tiles.py. The owner explicitly says names are the same across eras and must not change terrain. Current fill definitions: one total troop number (no type or standing/nonstanding distinction), commercial reuse required, no displayed GDP per person, Production is numeric; control is polygon-overlap percentage and is deferred with happiness. Older importer contracts still require migration; never invent classifications to bypass them.
+
 Before changing `src/hex/`, `data/build-hexes.mjs` or tile research, read [docs/TILES.md](docs/TILES.md).

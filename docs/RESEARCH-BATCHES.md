@@ -6,6 +6,7 @@ partial research back for another pass: reasonable, explained gaps remain labell
 No prompt can guarantee historical correctness; a format pass is never historical approval.
 
 ## Owner rule: era-sized research (reaffirmed 29 Nov 2026)
+Latest owner definitions are at the top of FILL-VALUES.md: one troop total, no type or standing/nonstanding classification; commercial reuse mandatory; geographic-area control and happiness deferred. Older packet contracts have not yet been migrated—do not mislabel data to satisfy them.
 One research record per polity × history era, not one per year. Gather a representative set of totals, sources and places for that slot; preserve source dates/periods and territorial scope without requiring annual observations. Reuse one dataset/source across many slots and derive tile allocations automatically. Slider-year calculations may use existing grids and borders, but must not be presented as independently researched annual facts. Exceptional additional detail is optional, not the default completion criterion. Do not turn incomplete yearly series into thousands of new research tasks. This reaffirms docs/TILES.md's original one-slot plan and supersedes contrary implications in the 29 Nov scale-up wording.
 
 The receiver still uses a slot reference year for arithmetic and placement. That is an implementation anchor, not a demand to source every year in the era. Keep evidence dates distinct in methods/source_refs; do not silently relabel an observation from another year. No schema/importer changes were made by this clarification.
@@ -86,6 +87,8 @@ AI results retain `by: ai`, source and confidence. No game-map rebake is needed 
 conquest reads the same researched figures as the polity sheet at runtime.
 
 ## Tile research packets (28 Nov 2026)
+**Documented source-only imports (29 Nov):** `data/research/collect-capitals.py` stages ten extracted Wikidata P36 capital flags joined to Natural Earth coordinates using the existing era manifests and receiver. Source originals/audit and replies are preserved; `era-002`–`011` were processed automatically, not tasks for owner pasting. They contain no researched totals. `capital-source-audit.json` distinguishes these partial place imports: `era_packets` excludes them from its completed full-era set, so they cannot block later population/economy/troop research. The receiver retains its conservative AI-filled/unverified labels even for these source extractions. Worked commands: run collector once on preserved raw source files, then `python data/research/receive.py --dry-run data/research/replies/era-002-source-capital.json` and, after review, the same command without --dry-run (and likewise 003–011). Re-running the collector refuses to overwrite the audit or earlier replies. Source access/licences and temporal limits are in DATA-SOURCES.md; tile names have their own nonresearch generator documented in TILES.md.
+
 `python data/research/tiles_research.py packets` writes any missing packet: `tile-batches/` (rates, powers,
 tags) and, for named great powers, `era-batches/era-NNN`. Existing packets are never rewritten, so changing a
 prompt affects only packets that do not exist yet; to reissue an unpasted one, delete its `.md` and `.json`.

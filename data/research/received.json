@@ -10,5 +10,45 @@
  "batch-003": {
   "date": "2026-11-26",
   "file": "batch-003-reviewed.json"
+ },
+ "era-002": {
+  "date": "2026-11-29",
+  "file": "era-002-source-capital.json"
+ },
+ "era-003": {
+  "date": "2026-11-29",
+  "file": "era-003-source-capital.json"
+ },
+ "era-004": {
+  "date": "2026-11-29",
+  "file": "era-004-source-capital.json"
+ },
+ "era-005": {
+  "date": "2026-11-29",
+  "file": "era-005-source-capital.json"
+ },
+ "era-006": {
+  "date": "2026-11-29",
+  "file": "era-006-source-capital.json"
+ },
+ "era-007": {
+  "date": "2026-11-29",
+  "file": "era-007-source-capital.json"
+ },
+ "era-008": {
+  "date": "2026-11-29",
+  "file": "era-008-source-capital.json"
+ },
+ "era-009": {
+  "date": "2026-11-29",
+  "file": "era-009-source-capital.json"
+ },
+ "era-010": {
+  "date": "2026-11-29",
+  "file": "era-010-source-capital.json"
+ },
+ "era-011": {
+  "date": "2026-11-29",
+  "file": "era-011-source-capital.json"
  }
 }

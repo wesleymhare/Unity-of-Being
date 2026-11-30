@@ -380,7 +380,14 @@ def era_manifests(folder):
 
 def era_packets(store, alive, folder=ERA_DIR):
     """One packet per great power, for the eras that do not have one yet. Largest polities first."""
-    done = {(m['qid'], s['era']) for m in era_manifests(folder).values() for s in m['slots']}
+    # Source-only capital imports fill one place flag, not the polity's whole era research.
+    audit_path = os.path.join(HERE, 'capital-source-audit.json')
+    source_only = set()
+    if os.path.exists(audit_path):
+        with open(audit_path, encoding='utf-8') as f:
+            source_only = {(r['packet'], r['qid']) for r in json.load(f)}
+    done = {(m['qid'], s['era']) for name, m in era_manifests(folder).items()
+            if (name, m['qid']) not in source_only for s in m['slots']}
     todo = {}
     for era_id, rows in alive.items():
         for row in rows:

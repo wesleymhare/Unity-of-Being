@@ -37,6 +37,17 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
 | `hex/meta.json` | cities: Reba, Reitsma & Seto 2016 (Chandler + Modelski V2 files, from the Stadestér repository); wonders: Wikidata rule below; country codes; population years |
 
 ## Rules
+### Fixed geographical tile names (owner, 29 Nov 2026)
+One name per listed tile, the same in every era; **no terrain change**. Generator: `python data/name-tiles.py`, using the original JS grid and Board through `data/tile-name-grid.mjs`. Python dependencies already in data/requirements.txt: shapely, numpy, scipy. Inputs in `data/raw/low-hanging-fruit/`: `natural-earth-populated-places.geojson` and `natural-earth-geography-regions.geojson`, downloaded from the corresponding `geojson/ne_10m_populated_places.geojson` and `geojson/ne_10m_geography_regions_polys.geojson` files in `nvkelso/natural-earth-vector` on GitHub. Raw files are retained, hashes recorded; upstream master URLs are not immutable version pins.
+
+Outputs: `public/data/hex/names.json` (hex ID → single name) and `data/research/tile-names-audit.json` (methods/counts/source and board hashes). `src/hex/store.ts` loads the name table; `src/hex/tiles.ts` uses it as the existing card heading. Terrain still appears under The Land. No new map labels, layout, controls, terrain, population, borders or yields were introduced by naming.
+
+Order: (1) a settlement actually in the hex, preferring same-country matches and the largest population rank only as a tie-break; (2) smallest containing Natural Earth physical label area; (3) explicit "Near [settlement]" locator, choosing the closest same-country settlement where available, otherwise the closest globally. Nearest searches use 3D unit-sphere coordinates, including across the date line. No fictional "Dragons-be-here" labels or continent-only labels. Physical label areas are approximate cartographic areas, not precise boundaries; distant Near locators are approximate and names can repeat across adjacent tiles. Contemporary names are geographical locators, not historical city-existence claims.
+
+Worked run: 84,552 names; 6,248 settlement-in-tile, 63,647 physical-area, 14,657 nearest-settlement locators. Examples: Paris, Berlin, Rome, Amazon basin, Ténéré. All 7,342 settlement and 1,047 raw physical-feature records were obtained under Natural Earth's [public-domain terms](https://www.naturalearthdata.com/about/terms-of-use/), which permit commercial use without required credit. Of the physical features, 1,034 pass the generator's geometry/category filters. This did not expand historical city populations or city drawings: those remain the original 1,702 city records. Additional settlement locations are staged separately for review in `data/research/city-candidates.json`; a distance-only screen is not an identity proof.
+
+Checks are part of `data/check.ps1 -Build`: complete names for every tile and known geographic samples in test-tiles. Audit source/board fingerprints are checked locally after generation. Do not run data/build-hexes.mjs merely to update names; it would unnecessarily rebuild terrain/population/owners. Re-run the naming generator after a legitimate board rebuild.
+
 - **Owner of a hex** in a year: the active polity records' hex sets painted largest first, so a smaller
   shape (vassal, enclave) shows over the realm around it; the same order as Conquest.
 - **Terrain by era:** a hex's base land type comes from today's Köppen class, but in the Tiles view the

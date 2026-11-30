@@ -1,5 +1,14 @@
 # Values ChatGPT fills (29 Nov 2026)
 
+## Latest owner definitions (29 Nov 2026)
+- Troops are **one total number** for the game. Do not research or classify troops by type or standing/nonstanding status. This supersedes those distinctions in older prompts/docs below. The current UI/importer still has legacy type/standing fields; this data pass did not alter them or mislabel source figures to bypass them. A total-only compatibility update is a separate remaining task.
+- GDP per person is not a requested displayed value. It may remain an internal input for deriving total output; do not add more displayed GDP-per-person figures. "Production resources" is called **Production**; production/luxury quantities need a consistent numerical method, not arbitrary numbers inferred from names.
+- Only commercially reusable data may be added. Attribution is acceptable; public domain/CC0 are acceptable without required credit. Verify the actual data licence, including upstream terms, rather than assuming a software licence covers data.
+- Core/control means **the share of the tile's geographic area covered by that polity**, not the old core/controlled/nominal historical classification. Core/control and happiness are deferred; do not fill them now.
+- Each tile gets one fixed geographical name for all eras. Names identify locations; they must not alter terrain or imply that a modern city existed in ancient times. Naming method is in docs/TILES.md, "Fixed geographical tile names".
+
+The key table below describes the existing implementation/storage, not permission to reinstate superseded owner definitions. Existing recorded values are still protected.
+
 Owner: "demarcated for chatgpt what values it needs to fill. mark any value that needs filling TBD."
 
 The app writes **TBD** where one of these has no figure, tagged `data-tbd="<key>"` (`src/tbd.ts`).

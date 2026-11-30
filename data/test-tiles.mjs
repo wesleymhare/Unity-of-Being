@@ -138,5 +138,11 @@ check(R.applyResearch(board, 150, props, base, g150, R.bakeResearch({}, board, p
 const B = await import(pathToFileURL(`${repo}/data/build-research.mjs`).href);
 check(readFileSync(B.OUTPUT, 'utf8').replace(/\r\n/g, '\n') === B.bake(), 'public/data/hex/research.json matches the research store (else run data/build-research.mjs)');
 
+// Names are locators, not terrain edits or year-specific settlements.
+const named = json('hex/names.json');
+check(Object.keys(named.names).length === board.size && [...board.hexes].every((h) => typeof named.names[h] === 'string' && named.names[h].trim()), 'every board tile has exactly one nonempty geographic name');
+check(named.names[G.hexAt(2.35, 48.86)] === 'Paris' && named.names[G.hexAt(13.4, 52.52)] === 'Berlin', 'known urban tiles use their geographical city names');
+check(named.names[G.hexAt(-65, -5)] === 'Amazon basin', 'unsettled tile can use a named physical region instead of terrain');
+
 console.log(failures ? `\n${failures} check(s) failed` : '\nall tiles checks passed');
 process.exit(failures ? 1 : 0);

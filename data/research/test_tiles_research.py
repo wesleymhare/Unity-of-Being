@@ -3,6 +3,8 @@ import copy
 import os
 import tempfile
 import unittest
+import json
+from unittest.mock import patch
 
 import tiles_research as t
 
@@ -21,6 +23,21 @@ class Packets(unittest.TestCase):
         early = [(e, p['qid']) for e, rows in self.alive.items() if t.ERA_BY_ID[e]['start'] < 1776 for p in rows]
         self.assertEqual(sorted(asked), sorted(early))
         self.assertEqual(len(asked), len(set(asked)))
+
+    def test_capital_only_import_does_not_complete_full_era_research(self):
+        era_id = next(e['id'] for e in t.ERA_DATA if e['start'] <= 2026 <= e['end'])
+        row = next(r for r in self.alive[era_id] if r['qid'] == 'Q30')
+        store = empty()
+        store['tags'] = {era_id: {'Q30': {'tier': 'great', 'by': 'ai'}}}
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = {'kind': 'era', 'qid': 'Q30', 'name': row['name'],
+                        'slots': [{'era': era_id, 'year': 2026}]}
+            t.write_packet(folder, 'era-002', 'Source-only capital test fixture', manifest)
+            with open(os.path.join(folder, 'capital-source-audit.json'), 'w', encoding='utf-8') as f:
+                json.dump([{'packet': 'era-002', 'qid': 'Q30'}], f)
+            with patch.object(t, 'HERE', folder):
+                made = t.era_packets(store, {era_id: [row]}, folder)
+            self.assertEqual(made, ['era-003'])
 
     def test_tags_keep_good_rows_and_hold_the_rest(self):
         manifest = {'expected': [['e', 'Q1'], ['e', 'Q2'], ['e', 'Q3']]}

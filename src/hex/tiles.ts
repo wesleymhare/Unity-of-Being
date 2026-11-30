@@ -112,6 +112,7 @@ export function initTiles(host: TilesHost) {
   let food: Uint8Array = new Uint8Array(0), production: Uint8Array = new Uint8Array(0);
   let economy: ResearchedEconomy | null = null, economyYear = NaN, economyGrid = false;
   let research: Research | null = null;
+  let geographicNames: Record<string, string> = {};
   let filledMoods: HappinessIndex = new Map();
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
   let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
@@ -282,6 +283,7 @@ export function initTiles(host: TilesHost) {
     maddison = data.maddison;
     ecoNames = data.eco;
     research = data.research;
+    geographicNames = data.names;
     filledMoods = data.happiness;
     const eco = data.eco;
     // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
@@ -709,6 +711,7 @@ export function initTiles(host: TilesHost) {
     const city = here?.[0];
     const ds = districts.get(h) ?? [];
     const terrainName = base === LAKE ? 'Lake' : [BASE[base], FEATURE[feature], RELIEF[relief]].filter(Boolean).join(' · ');
+    const tileName = geographicNames[String(h)] || city?.city.n || terrainName;
     const shifted = climate && b.baseOverride[s] ? climate.classAt(lng, lat) : 0;
     const kc = CLASSES[shifted || b.koppen[s]];
     const eco = ecoNames && b.eco[s] ? ecoNames.eco[b.eco[s] - 1] : null;
@@ -747,7 +750,7 @@ export function initTiles(host: TilesHost) {
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);
-      html += `<div class="tp-top"><h2>${esc(city.city.n.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
+      html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
@@ -760,7 +763,7 @@ export function initTiles(host: TilesHost) {
         ${sparkline(city.city, year)}`;
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
     } else {
-      html += `<div class="tp-top"><h2>${esc(terrainName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
+      html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
         ${mood}
         ${strip}`;
@@ -773,7 +776,7 @@ export function initTiles(host: TilesHost) {
     html += researchHtml(lines.cities ?? [], totals);
     html += `<div class="tp-sec">THE LAND</div><dl>
       ${base === LAKE ? '' : `<dt>Food conditions</dt><dd>${lines.food_notes?.length ? lines.food_notes.map(esc).join('<br>') : totals?.has.includes('food_notes') ? 'None recorded here' : tbdHtml('food_conditions')}</dd>`}
-      ${city ? `<dt>Terrain</dt><dd>${esc(terrainName)}</dd>` : ''}
+      <dt>Terrain</dt><dd>${esc(terrainName)}</dd>
       ${base !== LAKE ? `<dt>Elevation</dt><dd>≈ ${b.elevation[s].toLocaleString()} m</dd>` : ''}
       ${kc ? `<dt>Climate</dt><dd>${kc.code} · ${esc(kc.name)} (${shifted ? `${eraAt(year)?.label ?? fmtYear(year)}, Biomes lens model` : 'modern'})</dd>` : ''}
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}

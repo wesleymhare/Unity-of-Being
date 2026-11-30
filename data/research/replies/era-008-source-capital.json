@@ -1,0 +1,37 @@
+{
+  "qid": "Q29",
+  "name": "Spain",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Spain",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium",
+      "methods": {
+        "influence": "Documented capital flag only; no score or extra figures inferred."
+      }
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+    "influence": [
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "from": 2026,
+        "to": 2026,
+        "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted."
+      }
+    ]
+  }
+}

@@ -230,6 +230,16 @@ for (const c of cityList) {
   if (c.hex >= 0 && kind[c.hex] !== LAND) kind[c.hex] = LAND; // a city on a small island or a lake shore keeps its tile
 }
 
+// Owner corrections override coarse city-forced land. Keep real coastal cities on remaining land.
+const seaOverrides = new Set(read('data/hex-sea-overrides.json').hexes);
+for (const h of seaOverrides) kind[h] = 0;
+for (const c of cityList) if (seaOverrides.has(c.hex)) {
+  const near = []; neighbours(c.hex, (h) => { if (kind[h] === LAND) near.push(h); });
+  const distance = (h) => { const [lng, lat] = centerLngLat(h); return ((lng - c.lng) * Math.cos(c.lat * Math.PI / 180)) ** 2 + (lat - c.lat) ** 2; };
+  if (!near.length) throw new Error(`No coastal land for ${c.name}`);
+  c.hex = near.sort((a, b) => distance(a) - distance(b))[0];
+}
+
 // ---- Terrain classes --------------------------------------------------------------------------------
 // base: 1 grassland, 2 plains, 3 desert, 4 tundra, 5 snow, 6 lake   feature: 0 none, 1 woods, 2 taiga, 3 jungle, 4 marsh
 // relief: 0 flat, 1 hills, 2 mountains

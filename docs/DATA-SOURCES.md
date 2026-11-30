@@ -1,5 +1,10 @@
 # Data sources: licences checked, and what we use
 
+## Low-hanging-fruit pass, 29 Nov 2026
+- **Natural Earth populated places + physical label areas:** [terms](https://www.naturalearthdata.com/about/terms-of-use/) explicitly place the map data in the public domain and permit commercial use without required credit. Downloaded 7,342 settlement points and 1,047 physical label-area records to `data/raw/low-hanging-fruit/`. Tile names use location/label data only; POP_MAX is a naming tie-break, not a newly dated historical population. [Populated places documentation](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/) describes mixed metro estimates; [physical labels documentation](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/) warns polygons are approximate label areas. Raw hashes in tile-names-audit.json.
+- **Wikidata P36 capital claims:** [structured-data licensing](https://www.wikidata.org/wiki/Wikidata:Licensing) confirms CC0. Raw 10-country snapshot `data/raw/wikidata-capitals-2026-11-29.json` retained; SHA256 and entity/claim/coordinate provenance in `data/research/capital-source-audit.json` and source replies. Joined capital IDs to Natural Earth coordinates. Ten documented influence flags imported; no population, troop, technology, tier or economic figures inferred. Dated start qualifiers permit 2016–2026 bounds for seven records; London, Madrid, Amsterdam lack a usable start here and are limited to retrieval year 2026.
+- **Maddison MPD2023:** official release rechecked, CC BY4.0 with original-paper attribution conditions. No new country-income figures imported in this pass: existing values are preserved and the owner removed GDP/person from requested display. No military dataset with unresolved commercial terms was imported.
+
 Checked on 7 Nov 2026 by reading the source's own page or record (not a mirror). The site may be run
 commercially, so "commercial use OK" matters. Re-check a licence before relying on a new dataset.
 

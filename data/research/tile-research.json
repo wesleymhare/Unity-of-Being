@@ -1,0 +1,237 @@
+{
+ "polities": {
+  "Q142": {
+   "name": "France",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 48.858092,
+       "lng": 2.352992,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Paris",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q142, P36 capital Q90 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151613 (public domain). https://www.wikidata.org/wiki/Q142#P36"
+    }
+   }
+  },
+  "Q145": {
+   "name": "United Kingdom",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 51.501941,
+       "lng": -0.118668,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "London",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q145, P36 capital Q84 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151577 (public domain). https://www.wikidata.org/wiki/Q145#P36"
+    }
+   }
+  },
+  "Q16": {
+   "name": "Canada",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 45.418643,
+       "lng": -75.701961,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Ottawa",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q16, P36 capital Q1930 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151059 (public domain). https://www.wikidata.org/wiki/Q16#P36"
+    }
+   }
+  },
+  "Q17": {
+   "name": "Japan",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 35.686963,
+       "lng": 139.749462,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Tokyo",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q17, P36 capital Q1490 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151609 (public domain). https://www.wikidata.org/wiki/Q17#P36"
+    }
+   }
+  },
+  "Q183": {
+   "name": "Federated Republic of Germany",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 52.523764,
+       "lng": 13.399603,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Berlin",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q183, P36 capital Q64 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151529 (public domain). https://www.wikidata.org/wiki/Q183#P36"
+    }
+   }
+  },
+  "Q29": {
+   "name": "Spain",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 40.401972,
+       "lng": -3.685297,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Madrid",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36"
+    }
+   }
+  },
+  "Q30": {
+   "name": "United States of America",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 38.901495,
+       "lng": -77.011364,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Washington",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36"
+    }
+   }
+  },
+  "Q38": {
+   "name": "Italy",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": 41.897902,
+       "lng": 12.481313,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Rome",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q38, P36 capital Q220 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151593 (public domain). https://www.wikidata.org/wiki/Q38#P36"
+    }
+   }
+  },
+  "Q408": {
+   "name": "Commonwealth of Australia",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2016,
+       "lat": -35.283029,
+       "lng": 149.129026,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Canberra",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36"
+    }
+   }
+  },
+  "Q55": {
+   "name": "Netherlands",
+   "slots": {},
+   "where": {
+    "influence": {
+     "by": "ai",
+     "items": [
+      {
+       "flags": [
+        "capital"
+       ],
+       "from": 2026,
+       "lat": 52.351914,
+       "lng": 4.914694,
+       "note": "Capital identity and dated qualifiers from Wikidata; coordinates from Natural Earth. No city population asserted.",
+       "place": "Amsterdam",
+       "to": 2026
+      }
+     ],
+     "src": "Wikidata Q55, P36 capital Q727 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151519 (public domain). https://www.wikidata.org/wiki/Q55#P36"
+    }
+   }
+  }
+ },
+ "rates": {},
+ "tags": {},
+ "version": 1
+}

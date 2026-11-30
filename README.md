@@ -39,6 +39,10 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishe
 One-time setup: repo Settings, Pages, Source = GitHub Actions.
 
 ## Data and credits
+
+- Tile settlement names also use [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); selected/disambiguated by this project. The names are geographical locators, not ancient city-existence claims.
+- Annual output anchors use MPD2023 2022 source quantities, converted and allocated as labelled game estimates. [Complete original-paper citations](public/data/maddison-sources.html) are published with the app.
+
 - Borders: Cliopatria (Seshat Global History Databank), CC BY 4.0, simplified for the web. Group shapes such as "(British Empire)" are used only for realm names, outlines and colours, never drawn as a second layer of fill.
 - Societies: curated networks in `data/societies_data.py` (project data, CC BY 4.0), schematic routes and approximate hubs.
 - Civilizations: curated footprints in `data/civilizations_data.py` (project data, CC BY 4.0). They are approximations, not scholarly boundaries.

@@ -1,0 +1,802 @@
+[
+  {
+    "kind": "wealth",
+    "code": "ARM",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "AUS",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "AZE",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "CHN",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "CSK",
+    "reason": "No unambiguous active state/country identifier join"
+  },
+  {
+    "kind": "wealth",
+    "code": "CYP",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "DNK",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "FIN",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "FRA",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "GBR",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "GEO",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "HKG",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "IND",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "ISR",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "MAR",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "MDA",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "NLD",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "NZL",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "PAK",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "PRI",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "PSE",
+    "reason": "No unambiguous active state/country identifier join"
+  },
+  {
+    "kind": "wealth",
+    "code": "RUS",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "SRB",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "SUN",
+    "reason": "No unambiguous active state/country identifier join"
+  },
+  {
+    "kind": "wealth",
+    "code": "TWN",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "UKR",
+    "reason": "Territorial/economic coverage requires specific review"
+  },
+  {
+    "kind": "wealth",
+    "code": "USA",
+    "reason": "Map realm merges territories; country GDP is not a verified full-realm total"
+  },
+  {
+    "kind": "wealth",
+    "code": "YUG",
+    "reason": "No unambiguous active state/country identifier join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q126125",
+    "city": "Q200605",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q129003",
+    "city": "Q839559",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q25362",
+    "city": "Q34112",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q26273",
+    "city": "Q30958",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q31057",
+    "city": "Q30963",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q33788",
+    "city": "Q9733",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q34617",
+    "city": "Q185678",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q35086",
+    "city": "Q393878",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q35555",
+    "city": "Q31002",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q35672",
+    "city": "Q48273",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q43448",
+    "city": "Q184851",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q223",
+    "city": "Q226",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q35",
+    "city": "Q1748",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q45",
+    "city": "Q597",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q77",
+    "city": "Q1335",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q244",
+    "city": "Q36168",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q398",
+    "city": "Q3882",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q423",
+    "city": "Q18808",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q672",
+    "city": "Q34126",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q695",
+    "city": "Q515229",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q697",
+    "city": "Q31026",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q709",
+    "city": "Q12919",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q710",
+    "city": "Q131233",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q712",
+    "city": "Q38807",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q757",
+    "city": "Q41474",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q760",
+    "city": "Q41699",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q778",
+    "city": "Q2467",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q785",
+    "city": "Q147738",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q801",
+    "city": "Q1218",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q805",
+    "city": "Q131694",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q237",
+    "city": "Q237",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q811",
+    "city": "Q131546626",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q1005",
+    "city": "Q3726",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q1006",
+    "city": "Q3733",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q1011",
+    "city": "Q3751",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q1014",
+    "city": "Q3748",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q11703",
+    "city": "Q51681",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q13353",
+    "city": "Q31006",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q13353",
+    "city": "Q30990",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q16644",
+    "city": "Q49755159",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q18221",
+    "city": "Q34205",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q25228",
+    "city": "Q30994",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q25230",
+    "city": "Q174262",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q25305",
+    "city": "Q179431",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q878",
+    "city": "Q1519",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q977",
+    "city": "Q3604",
+    "reason": "Source point does not match map holder"
+  },
+  {
+    "kind": "capital",
+    "qid": "Q983",
+    "city": "Q1140136",
+    "reason": "No unique gazetteer coordinate join"
+  },
+  {
+    "kind": "city",
+    "name": "Yaoundé",
+    "qid": "Q3808",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bamako",
+    "qid": "Q3703",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Monrovia",
+    "qid": "Q3748",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Djibouti",
+    "qid": "Q3604",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bangui",
+    "qid": "Q3832",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Abu Dhabi",
+    "qid": "Q1519",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bloemfontein",
+    "qid": "Q37701",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bissau",
+    "qid": "Q3739",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Windhoek",
+    "qid": "Q3935",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Dili",
+    "qid": "Q9310",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Nassau",
+    "qid": "Q2467",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Suva",
+    "qid": "Q38807",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Honiara",
+    "qid": "Q40921",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Lubumbashi",
+    "qid": "Q187593",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Chifeng",
+    "qid": "Q570829",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Mudanjiang",
+    "qid": "Q217646",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Benghazi",
+    "qid": "Q40816",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Torreón",
+    "qid": "Q386991",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Sharjah",
+    "qid": "Q289693",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Huambo",
+    "qid": "Q207322",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Port Elizabeth",
+    "qid": "Q125434",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Guwahati",
+    "qid": "Q199605",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Mombasa",
+    "qid": "Q225641",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Ciudad Madero Tamaulipas",
+    "qid": "Q273014",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Culiacán",
+    "qid": "Q211760",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Qui Nhơn",
+    "qid": "Q36081",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Antalya",
+    "qid": "Q6487",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Hamhung",
+    "qid": "Q109356",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Quetta",
+    "qid": "Q185458",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Ciudad Guayana",
+    "qid": "Q507080",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Denpasar",
+    "qid": "Q11506",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Sulaymaniyah",
+    "qid": "Q191204",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Moshi",
+    "qid": "Q271733",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Chongjin",
+    "qid": "Q109336",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Kikwit",
+    "qid": "Q261887",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Rourkela",
+    "qid": "Q1012706",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Palu",
+    "qid": "Q15826",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Samsun",
+    "qid": "Q160450",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Barcelona",
+    "qid": "Q391221",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Blantyre",
+    "qid": "Q188693",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Mar del Plata",
+    "qid": "Q52607",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Beira",
+    "qid": "Q211563",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Kota Bharu",
+    "qid": "Q651131",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Mwanza",
+    "qid": "Q110218",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Port Sudan",
+    "qid": "Q208718",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Nasiriya",
+    "qid": "Q38811",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Chlef",
+    "qid": "Q849561",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bamenda",
+    "qid": "Q528432",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Garoua",
+    "qid": "Q157915",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Arak",
+    "qid": "Q15185885",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Kassala",
+    "qid": "Q686813",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Buraidah",
+    "qid": "Q259253",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Sandakan",
+    "qid": "Q137203",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Nampula",
+    "qid": "Q323801",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Saudi Arabia",
+    "qid": "Q675568",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "San Juan de Pasto",
+    "qid": "Q320015",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Bobo Dioulasso",
+    "qid": "Q223761",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Cà Mau",
+    "qid": "Q25262",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Rahim Yar Khan",
+    "qid": "Q989297",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Camagüey",
+    "qid": "Q115329",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Mérida",
+    "qid": "Q23551",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "East London",
+    "qid": "Q209537",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  },
+  {
+    "kind": "city",
+    "name": "Hat Yai",
+    "qid": "Q651286",
+    "reason": "No recent referenced whole-entity population or country/point-owner mismatch"
+  }
+]

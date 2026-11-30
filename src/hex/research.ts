@@ -30,7 +30,8 @@ export interface Store {
   polities?: Record<string, {
     name: string;
     slots?: Record<string, { year: number; scope?: string; conf?: string; src?: string; population?: number; tech?: string;
-      troops?: Partial<Record<Arm, number>>; gdp_per_person_2011usd?: number }>;
+      troops?: Partial<Record<Arm, number>>; gdp_per_person_2011usd?: number;
+      wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number }>;
     where?: Record<string, { items: Place[]; src?: string }>;
   }>;
 }
@@ -41,6 +42,8 @@ export interface Slot {
   /** The researched population at `year`, and that figure over the grid's people on its tiles then. */
   population?: number; factor?: number;
   goldPerPerson?: number;
+  /** Annual source output converted to kg gold-equivalent. Fixed era anchor, allocated by people. */
+  goldTotal?: number; wealthFrom?: number; wealthTo?: number;
   troopsPerPerson?: Partial<Record<Arm, number>>;
   tech?: string;
   warnings: string[];
@@ -83,6 +86,11 @@ export type ResearchedEconomy = Economy & { research: ResearchYear | null };
 
 const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const sum = (list: number[], values: ArrayLike<number>): number => list.reduce((a, s) => a + values[s], 0);
+
+export function wealthTotalAt(slot: Slot | undefined, year: number): number | undefined {
+  return slot?.goldTotal !== undefined && slot.wealthFrom !== undefined && slot.wealthTo !== undefined
+    && year >= slot.wealthFrom && year <= slot.wealthTo ? slot.goldTotal : undefined;
+}
 
 /**
  * Shares a total over tiles in proportion to their weights, giving no tile less than its floor (a
@@ -198,6 +206,10 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
       }
       // Output per person in 2011 dollars, the estimate's unit, so one gold price converts both.
       if (finite(raw.gdp_per_person_2011usd)) slot.goldPerPerson = raw.gdp_per_person_2011usd / USD_PER_GOLD;
+      if (finite(raw.wealth_total_2011usd)) {
+        slot.goldTotal = raw.wealth_total_2011usd / USD_PER_GOLD;
+        slot.wealthFrom = raw.wealth_from; slot.wealthTo = raw.wealth_to;
+      }
       for (const arm of ARMS) {
         const n = raw.troops?.[arm];
         if (finite(n)) (slot.troopsPerPerson ??= {})[arm] = n / people;
@@ -273,11 +285,12 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
 
     // Wealth: researched output per person, else the tier's, else the Maddison estimate.
     const goldRate = slot?.goldPerPerson ?? (finite(rate?.gdp_per_person_2011usd) ? rate.gdp_per_person_2011usd / USD_PER_GOLD : undefined);
-    const goldFrom: PolityTotals['goldFrom'] = slot?.goldPerPerson !== undefined ? 'research' : goldRate !== undefined ? 'tier' : 'estimate';
+    const goldTotal = totalPeople > 0 ? wealthTotalAt(slot, year) : undefined;
+    const goldFrom: PolityTotals['goldFrom'] = goldTotal !== undefined || slot?.goldPerPerson !== undefined ? 'research' : goldRate !== undefined ? 'tier' : 'estimate';
     for (const s of list) {
-      gold[s] = goldRate !== undefined ? goldRate * people[s] : (people[s] * (base.perHead?.[s] ?? 0)) / USD_PER_GOLD;
+      gold[s] = goldTotal !== undefined ? goldTotal * people[s] / totalPeople : goldRate !== undefined ? goldRate * people[s] : (people[s] * (base.perHead?.[s] ?? 0)) / USD_PER_GOLD;
       gdp[s] = gold[s] * USD_PER_GOLD;
-      if (goldRate !== undefined) wealthSet[s] = 1;
+      if (goldTotal !== undefined || goldRate !== undefined) wealthSet[s] = 1;
     }
 
     // Troops: researched garrisons stay where they are; the rest follows the people.

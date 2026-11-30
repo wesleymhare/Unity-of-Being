@@ -484,7 +484,13 @@ export function initTiles(host: TilesHost) {
     if (!b.isLand(s)) return -1;
     switch (lens.key) {
       case 'population': { const d = (economy?.people[s] ?? 0) / rowKm2[Math.floor(b.hexes[s] / COLS)]; return Math.max(0, Math.min(1, (Math.log10(Math.max(0.1, d)) + 1) / 4)); }
-      case 'wealth': case 'food': case 'production': case 'gold': return -1; // Unvetted numerical layers remain TBD.
+      case 'wealth': {
+        if (!economy?.research?.wealthSet[s]) return -1;
+        const grams = 1000 * economy.gold[s] / Math.max(1, economy.people[s]);
+        return Math.max(0, Math.min(1, Math.log10(Math.max(10, grams) / 10) / Math.log10(120)));
+      }
+      case 'gold': return economy?.research?.wealthSet[s] ? Math.max(0, Math.min(1, Math.log10(Math.max(1, economy.gold[s])) / 6)) : -1;
+      case 'food': case 'production': return -1;
       default: return -1;
     }
   }
@@ -580,15 +586,14 @@ export function initTiles(host: TilesHost) {
       const popText = fmtPeople(top.pop);
       const growth = top.growth === undefined ? undefined : `${top.growth < 0 ? '−' : '+'}${Math.abs(top.growth * 100).toFixed(1)}%`;
       const tag = tagFor(b, top, year);
-      const area = [h]; neighbours(h, (j) => { if (b.slot[j] >= 0 && b.isLand(b.slot[j])) area.push(j); });
-      const sum = (arr: Uint8Array): number => area.reduce((a, j) => a + arr[b.slot[j]], 0);
-      const gdp = economy ? area.reduce((a, j) => a + economy!.gdp[b.slot[j]], 0) : 0;
-      const stats: [string, string][] = [['gdp', 'TBD wealth'], ['food', 'TBD food'], ['prod', 'TBD prod.'], ['rank', `#${top.rank}`]];
+      const wealth = economy?.research?.wealthSet[s] ? `${fmtGold(economy.gold[s])} wealth` : 'TBD wealth';
+      const stats: [string, string][] = [['gdp', wealth], ['food', 'TBD food'], ['prod', 'TBD prod.'], ['rank', `#${top.rank}`]];
       const key = `${top.city.n}|${popText}|${growth ?? ''}|${tag ?? ''}|${colour}`;
       if (!banners.has(`cb:${key}`)) {
         banners.set(`cb:${key}`, { name: top.city.n, pop: popText, colour, growth });
-        banners.set(`cbf:${key}|${stats.map((x) => x[1]).join(',')}`, { name: top.city.n, pop: popText, colour, growth, tag, stats });
       }
+      const fullKey = `cbf:${key}|${stats.map((x) => x[1]).join(',')}`;
+      if (!banners.has(fullKey)) banners.set(fullKey, { name: top.city.n, pop: popText, colour, growth, tag, stats });
       const tier = top.pop < 40e3 ? 0 : top.pop < 150e3 ? 1 : top.pop < 600e3 ? 2 : top.pop < 3e6 ? 3 : 4;
       features.push({ type: 'Feature', properties: { i: `city:${tier}:${era}`, b: `cb:${key}`, bf: `cbf:${key}|${stats.map((x) => x[1]).join(',')}`, rank: top.rank, h },
         geometry: { type: 'Point', coordinates: centerLngLat(h) } });
@@ -677,9 +682,11 @@ export function initTiles(host: TilesHost) {
   }
   function renderLegend(): void {
     legend.hidden = !active;
-    const held = ['wealth', 'food', 'production', 'gold'].includes(lens.key);
+    const hasWealth = !!economy?.research?.wealthSet.some((v) => v === 1);
+    const output = lens.key === 'wealth' || lens.key === 'gold';
+    const held = ['food', 'production'].includes(lens.key) || output && !hasWealth;
     const bar = lens.ramp && !held ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
-    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${held ? 'TBD · numerical values awaiting review' : esc(lens.sub)}</div></div></div>${bar}`;
+    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${held ? 'TBD · numerical values awaiting review' : output ? 'Source output allocated by population · unfilled tiles TBD' : esc(lens.sub)}</div></div></div>${bar}`;
   }
 
   const person = (on: boolean, tone: string): string =>
@@ -782,7 +789,7 @@ export function initTiles(host: TilesHost) {
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
       ${base !== LAKE ? `<details class="tp-why"><summary>Population and pending values</summary><p>Population follows the existing population grid and recorded cities. Food, production and estimated wealth await calibration and source review; unvetted numbers remain TBD. Internal game estimates are not historical research figures.</p></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
-      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Wealth: Maddison Project 2023 GDP per person, counted in gold at the 2011 price · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
+      <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Names: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, selected/disambiguated) + Natural Earth · Wealth: <a href="${esc(host.base)}data/maddison-sources.html" target="_blank" rel="noopener noreferrer">Maddison 2023, 2022 anchor and original citations</a>, allocated gold-equivalent output · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
     panel.hidden = false;
     const area = [h, ...ds.map((d) => d.h)];

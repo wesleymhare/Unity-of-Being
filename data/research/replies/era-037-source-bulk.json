@@ -1,0 +1,106 @@
+{
+  "qid": "Q1036",
+  "name": "Uganda",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Uganda",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 101995420981.43784,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 122609, UGA, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Kampala",
+        "lat": 0.318605,
+        "lng": 32.581378,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q1036-5CF64F6B-B449-4B2B-A3F2-1E72D9FD4CA4; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Mbale",
+        "qid": "Q1015727",
+        "lat": 1.09041,
+        "lng": 34.169997,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 586300
+          }
+        ],
+        "scope": "Population of the Wikidata Q1015727 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q1015727$d2ec35c3-44e2-e020-ee3e-c45d331d115f",
+        "lastrevid": 2523303549,
+        "src": "Wikidata Q1015727 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q1015727#P1082",
+        "source_references": [
+          {
+            "hash": "645a1fbb9a73df4de637c53c0be1872908146093",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "fbc104a7135f9cdace074b2e9a9cac6cc58e30ea",
+                  "datavalue": {
+                    "value": "https://www.citypopulation.de/en/uganda/eastern/admin/026__mbale/",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          },
+          {
+            "hash": "3acb8cd92834e7efdca7b70fbda40a4a575760b3",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "2059574604ba77c36bf55185ec7828576ae88b09",
+                  "datavalue": {
+                    "value": "https://www.ubos.org/wp-content/uploads/2024/12/National-Population-and-Housing-Census-2024-Final-Report-Volume-1-Main.pdf",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

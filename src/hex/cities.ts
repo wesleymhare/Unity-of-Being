@@ -2,7 +2,7 @@
 import { cityPopulation, type Board, type City, type PolityRecord } from './board-data.ts';
 import { hexAt, neighbours } from './grid.ts';
 
-export const CITY_EXCLUSION_STEPS = 4;
+export const CITY_MIN_DISTANCE = 4;
 
 /** Place a marker on land held by the polity containing its actual source point. This resolves
  * centre-sampled border/coast errors without changing borders, terrain or city population records.
@@ -31,7 +31,7 @@ export function placedCities(b: Board, year: number, records: PolityRecord[]): C
   });
 }
 
-/** Largest active cities first; deterministic ties. Four hex steps around each winner stay empty,
+/** Largest active cities first; deterministic ties. Distances below four hex steps stay empty,
  * including across seas and the date line. Re-evaluate whenever the displayed year changes. */
 export function spacedCities(cities: City[], year: number, eligible: (c: City) => boolean = () => true): City[] {
   const ranked = cities.flatMap((city) => {
@@ -44,7 +44,7 @@ export function spacedCities(cities: City[], year: number, eligible: (c: City) =
     selected.push(city);
     const seen = new Set([city.h]);
     let edge = [city.h];
-    for (let step = 0; step < CITY_EXCLUSION_STEPS; step++) {
+    for (let step = 1; step < CITY_MIN_DISTANCE; step++) {
       const next: number[] = [];
       for (const h of edge) neighbours(h, (j) => { if (!seen.has(j)) { seen.add(j); next.push(j); } });
       edge = next;

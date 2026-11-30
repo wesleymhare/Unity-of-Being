@@ -1,0 +1,97 @@
+{
+  "qid": "Q242",
+  "name": "Belize",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Belize",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Belmopan",
+        "lat": 17.252033,
+        "lng": -88.767073,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q242-3750BFAD-54C1-4A4F-9E82-15444CB766FF; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Belmopan",
+        "qid": "Q3043",
+        "lat": 17.252033,
+        "lng": -88.767073,
+        "from": 2022,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2022,
+            "population": 20754
+          }
+        ],
+        "scope": "Population of the Wikidata Q3043 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q3043$86c0bde2-414f-9226-cb22-32bbe8c7268d",
+        "lastrevid": 2576108177,
+        "src": "Wikidata Q3043 P1082/P585 (CC0), 2022; https://www.wikidata.org/wiki/Q3043#P1082",
+        "source_references": [
+          {
+            "hash": "7df50fa1323c0686d29d142ad9b6c7245296943e",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "8eb91b82166d2629199830b7d4a9a455b4208a6f",
+                  "datavalue": {
+                    "value": "https://sib.org.bz/census/2022-census/",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "7d777e2c2d457dccb2c6d13aa1dd0f4fc464fa7e",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-03-16T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

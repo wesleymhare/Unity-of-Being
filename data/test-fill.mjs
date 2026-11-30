@@ -65,5 +65,16 @@ const filledStrip = new Map(polityStats(fillPolityRows(sheet(), research, 'Q142'
 check(filledStrip.get('People').value === '16M' && filledStrip.get('Production').value === null && filledStrip.get('Troops').value === '32K' && !filledStrip.get('Troops').parts, 'research fills total troops without inventing resource quantities');
 check(shortNumber(16e6) === '16M' && shortNumber(950000) === '950K' && shortNumber(1234) === '1,234' && shortNumber(1.25e9) === '1.3B', 'amounts are shortened');
 
+const currentEra = eraAt(2022).id;
+const annual = { version: 1, tags: {}, rates: {}, polities: { Q142: { name: 'France', places: {},
+  slots: { [currentEra]: { year: 2022, src: 'Source fixture', warnings: [], goldTotal: 120000, wealthFrom: 2016, wealthTo: 2026 } } } } };
+const annualRows = fillPolityRows(sheet(), annual, 'Q142', 2022);
+check(flat(annualRows).get('Wealth').value === '120,000 kg gold-equivalent/year' && polityStats(annualRows, annual, 'Q142', 2022).find((s) => s.label === 'Wealth').value === '120K', 'annual source totals fill the polity wealth row and strip in the same unit as tiles');
+check(flat(fillPolityRows(sheet(), annual, 'Q142', 2015)).get('Wealth').value === TBD && !flat(annualRows).has('GDP per person'), 'modern output is not projected onto older polities or displayed as GDP per person');
+const reviewedInput = sheet();
+reviewedInput[2].rows[0] = { label: 'Wealth', value: 'reviewed custom reading', unverified: false, source: 'Reviewed source' };
+const reviewedRows = fillPolityRows(reviewedInput, annual, 'Q142', 2022);
+check(flat(reviewedRows).get('Wealth').value === 'reviewed custom reading' && polityStats(reviewedRows, annual, 'Q142', 2022).find((s) => s.label === 'Wealth').value === 'reviewed custom reading', 'a reviewed existing wealth value stays protected and agrees with its strip');
+
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');
 process.exit(failed ? 1 : 0);

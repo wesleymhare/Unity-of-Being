@@ -10,11 +10,29 @@ Usage:  python3 data/build-maddison.py     (after: npm run data:maddison:downloa
 """
 import json
 import sys
+import hashlib
 
 import openpyxl
 
 SRC = 'data/raw/maddison/mpd2023_web.xlsx'
 DST = 'public/data/maddison.json'
+
+
+def review_modern():
+    """Extract exact 2022 anchors and complete source sheets, without changing existing app data."""
+    from pathlib import Path
+    wb = openpyxl.load_workbook(SRC, read_only=True, data_only=True)
+    sources = [{'sheet': n, 'rows': list(wb[n].values)} for n in wb.sheetnames if 'source' in n.lower()]
+    rows = wb['Full data'].iter_rows(values_only=True)
+    assert list(next(rows)) == ['countrycode', 'country', 'region', 'year', 'gdppc', 'pop']
+    modern = []
+    for row_number, (code, name, region, year, gdp, population) in enumerate(rows, start=2):
+        if year == 2022 and code and gdp is not None and population is not None:
+            modern.append({'code': code, 'name': name, 'year': 2022, 'gdppc_2011usd': gdp,
+                           'population_thousands': population, 'sheet_row': row_number})
+    output = {'source_sha256': hashlib.sha256(Path(SRC).read_bytes()).hexdigest(), 'rows': modern, 'sources': sources}
+    Path('data/raw/maddison/reviewed-2022.json').write_text(json.dumps(output, ensure_ascii=False, default=str), encoding='utf8')
+    print(f'Preserved {len(modern)} exact 2022 anchors and both original source sheets.')
 
 
 def main():
@@ -41,4 +59,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    review_modern() if '--review-modern' in sys.argv else main()

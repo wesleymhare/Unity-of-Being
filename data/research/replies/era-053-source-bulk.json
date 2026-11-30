@@ -1,0 +1,240 @@
+{
+  "qid": "Q159",
+  "name": "Russia",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Russia",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q159-4379ECB7-0257-47EB-899D-66BB62F4B02E; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Tyumen",
+        "qid": "Q5815",
+        "lat": 57.140012,
+        "lng": 65.529995,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 872077
+          }
+        ],
+        "scope": "Population of the Wikidata Q5815 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q5815$288d0c16-4864-b5ce-ea1c-803bc6ec8e3a",
+        "lastrevid": 2575438703,
+        "src": "Wikidata Q5815 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q5815#P1082",
+        "source_references": [
+          {
+            "hash": "fd993a9c13bb7891b0137df5bf8563b664d8d6a7",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "7b9a6e9ff8f0c3ffc7f5f1d24dc62f467bc972bd",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 133797648,
+                      "id": "Q133797648"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Naberezhnye Chelny",
+        "qid": "Q95041",
+        "lat": 55.731906,
+        "lng": 52.39244,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 548221
+          }
+        ],
+        "scope": "Population of the Wikidata Q95041 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q95041$49febc39-47ca-6884-1b22-e053a03ae082",
+        "lastrevid": 2570984056,
+        "src": "Wikidata Q95041 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q95041#P1082",
+        "source_references": [
+          {
+            "hash": "fd993a9c13bb7891b0137df5bf8563b664d8d6a7",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "7b9a6e9ff8f0c3ffc7f5f1d24dc62f467bc972bd",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 133797648,
+                      "id": "Q133797648"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Kirov",
+        "qid": "Q5384",
+        "lat": 58.590053,
+        "lng": 49.669981,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 475871
+          }
+        ],
+        "scope": "Population of the Wikidata Q5384 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q5384$e9ff7b30-42cb-49f2-a1e4-de865aaea662",
+        "lastrevid": 2575423230,
+        "src": "Wikidata Q5384 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q5384#P1082",
+        "source_references": [
+          {
+            "hash": "2b1c8919d7892e0b39eb11f858bdddc4aac72f77",
+            "snaks": {
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "27dc3a6e84a0ea9562a90b6edb7b1b6d03736d8b",
+                  "datavalue": {
+                    "value": {
+                      "text": "Численность постоянного населения Российской Федерации по муниципальным образованиям на 1 января 2025 года",
+                      "language": "ru"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P123": [
+                {
+                  "snaktype": "value",
+                  "property": "P123",
+                  "hash": "69fad232262e4ea5790e08dcf85f7c26d67a2fcc",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 2624680,
+                      "id": "Q2624680"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P577": [
+                {
+                  "snaktype": "value",
+                  "property": "P577",
+                  "hash": "662b787d145a7cb6159b30f01f1e7c434dbefbc7",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-04-25T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "dc8c1a7281fe77cf42c2cb78c20ff9eba181fda8",
+                  "datavalue": {
+                    "value": "https://rosstat.gov.ru/storage/mediabank/%D0%A1hisl_MO_01-01-2025.xlsx",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "5e317a39daa4bb49e35b1bdc4b6c9d8bf3341dc8",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-04-29T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1476",
+              "P123",
+              "P577",
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

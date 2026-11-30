@@ -126,6 +126,26 @@ class Packets(unittest.TestCase):
         self.assertEqual(t.take_era({'qid': 'Q1'}, manifest, empty(), known)[0], 0)
 
 
+    def test_annual_output_total_requires_date_bounds_and_preserves_population(self):
+        manifest = {'qid': 'Q30', 'name': 'United States', 'slots': [{'era': 'history-45', 'year': 2022}]}
+        known = {'Q30': ('United States', [(1776, 2026)])}
+        slot = {'era': 'history-45', 'year': 2022, 'identity_status': 'valid', 'scope': 'Source country',
+                'src': 'Maddison Project Database 2023, Full data row 100', 'conf': 'medium',
+                'wealth_total_2011usd': 1000000000, 'wealth_from': 2016, 'wealth_to': 2026}
+        reply = {'qid': 'Q30', 'slots': [slot], 'where': {'src': 'Maddison Project Database 2023'}}
+        store = empty()
+        accepted, problems = t.take_era(copy.deepcopy(reply), manifest, store, known)
+        self.assertEqual(accepted, 1)
+        self.assertFalse(problems)
+        saved = store['polities']['Q30']['slots']['history-45']
+        self.assertEqual(saved['wealth_total_2011usd'], 1000000000)
+        self.assertNotIn('population', saved)
+        for changes in ({'wealth_from': None}, {'wealth_to': 2021}, {'wealth_from': True},
+                        {'wealth_total_2011usd': -1}, {'wealth_total_2011usd': 1e18}, {'src': 'various'}):
+            bad = {**reply, 'slots': [{**slot, **changes}]}
+            self.assertEqual(t.take_era(bad, manifest, empty(), known)[0], 0)
+
+
 class Places(unittest.TestCase):
     """Great-power places: everything has a location, and every population or troop number has a year."""
     manifest = {'qid': 'Q30', 'name': 'United States', 'slots': [{'era': 'history-42', 'year': 1883}]}

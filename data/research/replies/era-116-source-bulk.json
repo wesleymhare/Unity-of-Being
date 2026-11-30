@@ -1,0 +1,65 @@
+{
+  "qid": "Q408",
+  "name": "Commonwealth of Australia",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Commonwealth of Australia",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [],
+    "cities": [
+      {
+        "name": "Canberra",
+        "qid": "Q3114",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 473855
+          }
+        ],
+        "scope": "Population of the Wikidata Q3114 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q3114$59cf2875-48fe-5963-de0f-faf2fc566935",
+        "lastrevid": 2576110410,
+        "src": "Wikidata Q3114 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q3114#P1082",
+        "source_references": [
+          {
+            "hash": "c76a5e347d5a26d1ab0d49566e6f3f304ab7b1bd",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "53ebb076205cb8f830ccc75bf6fd29c14c2e2a55",
+                  "datavalue": {
+                    "value": "https://www.abs.gov.au/statistics/people/population/regional-population/2023-24",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

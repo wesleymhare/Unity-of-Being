@@ -1,6 +1,8 @@
 # Values ChatGPT fills (29 Nov 2026)
 
 ## Latest owner definitions (29 Nov 2026)
+**Latest bulk pass:** wealth now fills for 134 compatible modern polities from exact MPD2023 2022 annual output anchors (141 source records, seven currently unmappable); bounded to 2016–2026, allocated across tiles by population. No national population is overwritten. Raw input is GDP/person × source population; display is the existing gold-equivalent/year game unit, not physical gold holdings or wealth stocks. Source dates and allocation labels remain explicit. Polity and tile strips, city banners and wealth lenses use only the accepted anchors. 57 additional dated city observations and 175 current capital flags were received; named tile coverage is 24,676. City minimum is **four hex steps**, excluding distances below four. Source/hold/citation details and regeneration method: TILES.md, Bulk source pass and annual output anchors. Older blanket wealth-TBD statements below apply to unvetted values, not these sourced anchors.
+
 **Global nonpopulation audit, later 29 Nov:** all existing game-stat values were reviewed, not only the example card. The 222 legacy AI entries (62 troop, 12 wealth, 148 technology) were preserved in `data/research/nonpopulation-audit-2026-11-29.json` and removed from active polity stats; population entries are unchanged. Date-based technology labels and old gold/revenue/treasury estimates are not vetted era figures. Unreviewed World Bank/infobox military fallback is withheld in the display adapter. Food/production formulas and modern-country wealth allocation remain internal game estimates, but no longer fill research cells, yield plates, city banners or numerical lens ramps. Production and luxuries stay numeric TBD until a defensible method/value exists; resource names alone are not numerical output. Ten documented capital influence flags remain. Physical terrain/climate/elevation and population-derived city information are not fabricated game-stat values and are retained.
 
 GDP/person was removed from the visible rows/strip, Production is named Production, and troops display one total with no type breakdown. Legacy storage keys remain for compatibility. Food yield has its own `food` TBD key. Core/control and happiness stay deferred.
@@ -34,7 +36,7 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 | --- | --- | --- | --- | --- |
 | `population` | Population | polity panel | `public/data/polity-stats.json` or the era packet's `population` | figure packets; era packets |
 | `gdp_per_person` | GDP per person (2011 dollars) | polity panel | `tile-research.json`: slot or tier rate | era packets; rate packets (paused) |
-| `wealth` | Wealth | polity panel | `public/data/polity-stats.json` (tonnes of gold) | figure packets (`wealth_t_gold`) |
+| `wealth` | Wealth | polity panel, tile, banners/lenses | era slot `wealth_total_2011usd` with explicit bounds; legacy polity-stats gold entries retained separately | received source output anchor; convert once and allocate by people, no inferred stock wealth |
 | `standing_troops` | Standing troops | polity panel | `polity-stats.json` or the era packet's `troops` | figure packets; era packets |
 | `tech_era` | Tech era | polity panel, tile | `polity-stats.json` or the era packet's `tech` | figure packets; era packets |
 | `tier` | Tier | polity panel | `tile-research.json`: `tags` | `tags-NNN` and `powers-001` packets |

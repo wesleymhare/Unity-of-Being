@@ -1,0 +1,275 @@
+{
+  "qid": "Q30",
+  "name": "United States of America",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "United States of America",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [],
+    "cities": [
+      {
+        "name": "Minneapolis",
+        "qid": "Q36091",
+        "lat": 44.981925,
+        "lng": -93.253732,
+        "from": 2020,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2020,
+            "population": 429954
+          }
+        ],
+        "scope": "Population of the Wikidata Q36091 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q36091$7e0ab584-4570-7280-7cea-0ff62a5b6e60",
+        "lastrevid": 2575394538,
+        "src": "Wikidata Q36091 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q36091#P1082",
+        "source_references": [
+          {
+            "hash": "c96621778dd910563bc91d5358a46b4b49a7035d",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "f2aa212191493887dad3c406b2f299fa031dc8df",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 23766566,
+                      "id": "Q23766566"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "f35d18af24eb138c5a536ea17c812702277e33ef",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2022-01-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "3c6fb71cbbfdd05a96eabfe36a92cb2670c59eab",
+                  "datavalue": {
+                    "value": "https://data.census.gov/cedsci/table?t=Populations%20and%20People&g=0100000US,%241600000&y=2020",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P98": [
+                {
+                  "snaktype": "value",
+                  "property": "P98",
+                  "hash": "c251cf301d2789da796f3c96729d524dab612d5f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 637413,
+                      "id": "Q637413"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P813",
+              "P854",
+              "P98"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Las Vegas",
+        "qid": "Q23768",
+        "lat": 36.164763,
+        "lng": -115.151362,
+        "from": 2020,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2020,
+            "population": 641903
+          }
+        ],
+        "scope": "Population of the Wikidata Q23768 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q23768$8A737179-BA65-456F-B90D-2B09B352BFE9",
+        "lastrevid": 2576109253,
+        "src": "Wikidata Q23768 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q23768#P1082",
+        "source_references": [
+          {
+            "hash": "c96621778dd910563bc91d5358a46b4b49a7035d",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "f2aa212191493887dad3c406b2f299fa031dc8df",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 23766566,
+                      "id": "Q23766566"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "f35d18af24eb138c5a536ea17c812702277e33ef",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2022-01-01T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "3c6fb71cbbfdd05a96eabfe36a92cb2670c59eab",
+                  "datavalue": {
+                    "value": "https://data.census.gov/cedsci/table?t=Populations%20and%20People&g=0100000US,%241600000&y=2020",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P98": [
+                {
+                  "snaktype": "value",
+                  "property": "P98",
+                  "hash": "c251cf301d2789da796f3c96729d524dab612d5f",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 637413,
+                      "id": "Q637413"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248",
+              "P813",
+              "P854",
+              "P98"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Raleigh",
+        "qid": "Q41087",
+        "lat": 35.772696,
+        "lng": -78.647035,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 506306
+          }
+        ],
+        "scope": "Population of the Wikidata Q41087 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q41087$52182c56-4a87-4a79-72cb-ea1929360356",
+        "lastrevid": 2570450776,
+        "src": "Wikidata Q41087 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q41087#P1082",
+        "source_references": [
+          {
+            "hash": "296078f97861d1d162b5b0ee094d33f7ba18f813",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "90746a597c96dc9728dd42b01017e722604be311",
+                  "datavalue": {
+                    "value": "https://www.census.gov/quickfacts/fact/table/raleighcitynorthcarolina/PST045225",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "55e1f210cd3306353863fb311c966d271fb32615",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2026-11-16T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

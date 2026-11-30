@@ -1,0 +1,228 @@
+{
+  "qid": "Q155",
+  "name": "Republic of Brazil",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 3187412924480.3994,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 15521, BRA, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Brasília",
+        "lat": -15.781394,
+        "lng": -47.917998,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q155-14A8A9D4-F7D1-4B46-BB83-C015F95E7DF3; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Vitoria",
+        "qid": "Q168376",
+        "lat": -20.332042,
+        "lng": -40.353943,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 343378
+          }
+        ],
+        "scope": "Population of the Wikidata Q168376 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q168376$563385DC-AE6D-4738-ACB7-3182805E75A6",
+        "lastrevid": 2558526420,
+        "src": "Wikidata Q168376 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q168376#P1082",
+        "source_references": [
+          {
+            "hash": "f6dec881e640e4ea6fc6d2e1b6067ac3092bd7d1",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "44b7719d94d0c902030666eb004a7282d544ddc8",
+                  "datavalue": {
+                    "value": "https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2025/estimativa_dou_2025.ods",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "be0f65a8a25ac524806c92dd048042c6a3739f9a",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-08-29T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Natal",
+        "qid": "Q131620",
+        "lat": -5.778077,
+        "lng": -35.24195,
+        "from": 2022,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2022,
+            "population": 751300
+          }
+        ],
+        "scope": "Population of the Wikidata Q131620 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q131620$DF6AEEE6-6EAC-457D-AC45-DFEE54F2B992",
+        "lastrevid": 2575297765,
+        "src": "Wikidata Q131620 P1082/P585 (CC0), 2022; https://www.wikidata.org/wiki/Q131620#P1082",
+        "source_references": [
+          {
+            "hash": "46a38c6d0670d2e63b279832c02356b605e60976",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "a5dec704928db921678a692686a4af8baa1d9193",
+                  "datavalue": {
+                    "value": "https://www.ibge.gov.br/estatisticas/sociais/populacao/22827-censo-demografico-2022.html?edicao=37225",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "bd159e5fc58d9a01f1b4d05bac0725410af318a1",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2023-10-24T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Campo Grande",
+        "qid": "Q168929",
+        "lat": -20.448086,
+        "lng": -54.618571,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 962883
+          }
+        ],
+        "scope": "Population of the Wikidata Q168929 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q168929$3D1156FB-5B5E-43BD-BF2C-3D05C983EE3C",
+        "lastrevid": 2575593902,
+        "src": "Wikidata Q168929 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q168929#P1082",
+        "source_references": [
+          {
+            "hash": "f6dec881e640e4ea6fc6d2e1b6067ac3092bd7d1",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "44b7719d94d0c902030666eb004a7282d544ddc8",
+                  "datavalue": {
+                    "value": "https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2025/estimativa_dou_2025.ods",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "be0f65a8a25ac524806c92dd048042c6a3739f9a",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-08-29T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

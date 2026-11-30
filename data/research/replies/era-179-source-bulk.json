@@ -1,0 +1,86 @@
+{
+  "qid": "Q863",
+  "name": "Tajikistan",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Tajikistan",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 50544009034.26229,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 117177, TJK, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Dushanbe",
+        "lat": 38.560035,
+        "lng": 68.773879,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q863-668982C8-96A2-4010-B6F1-9C48B7C16E9B; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Dushanbe",
+        "qid": "Q9365",
+        "lat": 38.560035,
+        "lng": 68.773879,
+        "from": 2020,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2020,
+            "population": 948251
+          }
+        ],
+        "scope": "Population of the Wikidata Q9365 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q9365$5C00D912-1A43-457E-9954-E962C0518FF0",
+        "lastrevid": 2576108989,
+        "src": "Wikidata Q9365 P1082/P585 (CC0), 2020; https://www.wikidata.org/wiki/Q9365#P1082",
+        "source_references": [
+          {
+            "hash": "cf42590bb5220a582908a6bf6a0bd2ffb7589bf3",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "f15419f0f5010ab2a33db57cc14849e622c8f175",
+                  "datavalue": {
+                    "value": "https://www.stat.tj/wp-content/uploads/2024/05/tablicza-1.-chislennost-postoyannogo-naseleniya-po-oblastyam-rajonam-gorodskim-poseleniyam-rajonnym-czentram-i-selskim-naselennym-punktam-s-chis.pdf",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

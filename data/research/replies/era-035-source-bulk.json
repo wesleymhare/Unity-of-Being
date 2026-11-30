@@ -1,0 +1,122 @@
+{
+  "qid": "Q1032",
+  "name": "Republic of the Niger",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Republic of the Niger",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 24776754317.38191,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 86137, NER, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Niamey",
+        "lat": 13.518652,
+        "lng": 2.11471,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q1032-00309B55-2893-4781-9CD8-47A9410BBA77; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Niamey",
+        "qid": "Q3674",
+        "lat": 13.518652,
+        "lng": 2.11471,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 1496260
+          }
+        ],
+        "scope": "Population of the Wikidata Q3674 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q3674$2e6b597d-445e-bfbf-a58a-e368ae1383e5",
+        "lastrevid": 2576108361,
+        "src": "Wikidata Q3674 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q3674#P1082",
+        "source_references": [
+          {
+            "hash": "94e75d4561d4033259dd8442315304071d794ef0",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "914c640457e3c42a6f605e7e80f9ef50dcda22d3",
+                  "datavalue": {
+                    "value": "https://worldpopulationreview.com/cities/niger/niamey",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "effea1188ca9173e623577b44738e35304852f10",
+                  "datavalue": {
+                    "value": {
+                      "text": "Niamey, Niger Population 2024",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "778aeb090d394af7e4e07b8e186665c3c9e63066",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-01-04T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P1476",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

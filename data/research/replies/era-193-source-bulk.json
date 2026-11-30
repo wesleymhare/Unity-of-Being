@@ -1,0 +1,478 @@
+{
+  "qid": "Q928",
+  "name": "Republic of the Philippines",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Republic of the Philippines",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 1014811010394.3865,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 94673, PHL, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Manila",
+        "lat": 14.606105,
+        "lng": 120.980271,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/Q928-f8d0b41c-48a8-23ef-80b9-36229907e432; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Bacolod",
+        "qid": "Q5217",
+        "lat": 10.631688,
+        "lng": 122.981682,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 624787
+          }
+        ],
+        "scope": "Population of the Wikidata Q5217 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q5217$B7AD19BC-C54B-4066-9E1E-05CC5862A0A4",
+        "lastrevid": 2562485058,
+        "src": "Wikidata Q5217 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q5217#P1082",
+        "source_references": [
+          {
+            "hash": "029e173a81d83e02d38e98b89a313a49846dfdaf",
+            "snaks": {
+              "P123": [
+                {
+                  "snaktype": "value",
+                  "property": "P123",
+                  "hash": "76fe1a4ebbece0957aaba7f1cb7c29779cffc100",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 17067223,
+                      "id": "Q17067223"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "fcbfdbff7073b1f2098c6dc1f0f79f7d6779965e",
+                  "datavalue": {
+                    "value": {
+                      "text": "2024 Census of Population (POPCEN) Population Counts Declared Official by the President",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P577": [
+                {
+                  "snaktype": "value",
+                  "property": "P577",
+                  "hash": "6a16c65e551abe82fd775eb1b647a1a04d846e52",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-17T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "a52d1f9d1b542d7500e29b7a3027d3a9fc8c608b",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-18T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "8b2ebe3f5ac4dcd368e2a65c2bfe960096d64f1e",
+                  "datavalue": {
+                    "value": "https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P123",
+              "P1476",
+              "P577",
+              "P813",
+              "P854"
+            ]
+          },
+          {
+            "hash": "1cfe0c50dde72ca0542c82261a19213ebdf71184",
+            "snaks": {
+              "P1065": [
+                {
+                  "snaktype": "value",
+                  "property": "P1065",
+                  "hash": "c6715235fc1e2d852a3296cccd1ba91fce4df3e9",
+                  "datavalue": {
+                    "value": "https://web.archive.org/web/20250718061604/https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president?vcode=kKpA",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "03db989a38d2e3b81e5bc4bd599cf1e381907aff",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 127963148,
+                      "id": "Q127963148"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1065",
+              "P248"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Zamboanga City",
+        "qid": "Q1629",
+        "lat": 6.921923,
+        "lng": 122.078085,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 1018849
+          }
+        ],
+        "scope": "Population of the Wikidata Q1629 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q1629$C4012CB8-2971-4FD2-BD15-5439A6586EA9",
+        "lastrevid": 2573743035,
+        "src": "Wikidata Q1629 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q1629#P1082",
+        "source_references": [
+          {
+            "hash": "6c6b7a617eb7874cbd70ba091f1cde3e73065620",
+            "snaks": {
+              "P123": [
+                {
+                  "snaktype": "value",
+                  "property": "P123",
+                  "hash": "76fe1a4ebbece0957aaba7f1cb7c29779cffc100",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 17067223,
+                      "id": "Q17067223"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "fcbfdbff7073b1f2098c6dc1f0f79f7d6779965e",
+                  "datavalue": {
+                    "value": {
+                      "text": "2024 Census of Population (POPCEN) Population Counts Declared Official by the President",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "03db989a38d2e3b81e5bc4bd599cf1e381907aff",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 127963148,
+                      "id": "Q127963148"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P577": [
+                {
+                  "snaktype": "value",
+                  "property": "P577",
+                  "hash": "6a16c65e551abe82fd775eb1b647a1a04d846e52",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-17T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "a52d1f9d1b542d7500e29b7a3027d3a9fc8c608b",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-18T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "8b2ebe3f5ac4dcd368e2a65c2bfe960096d64f1e",
+                  "datavalue": {
+                    "value": "https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P123",
+              "P1476",
+              "P248",
+              "P577",
+              "P813",
+              "P854"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Naga",
+        "qid": "Q2207",
+        "lat": 13.619155,
+        "lng": 123.181359,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 210545
+          }
+        ],
+        "scope": "Population of the Wikidata Q2207 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q2207$8ADFE905-01E3-45C5-855C-4DAE360BB1EB",
+        "lastrevid": 2573792908,
+        "src": "Wikidata Q2207 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q2207#P1082",
+        "source_references": [
+          {
+            "hash": "029e173a81d83e02d38e98b89a313a49846dfdaf",
+            "snaks": {
+              "P123": [
+                {
+                  "snaktype": "value",
+                  "property": "P123",
+                  "hash": "76fe1a4ebbece0957aaba7f1cb7c29779cffc100",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 17067223,
+                      "id": "Q17067223"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "fcbfdbff7073b1f2098c6dc1f0f79f7d6779965e",
+                  "datavalue": {
+                    "value": {
+                      "text": "2024 Census of Population (POPCEN) Population Counts Declared Official by the President",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P577": [
+                {
+                  "snaktype": "value",
+                  "property": "P577",
+                  "hash": "6a16c65e551abe82fd775eb1b647a1a04d846e52",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-17T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "a52d1f9d1b542d7500e29b7a3027d3a9fc8c608b",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-18T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ],
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "8b2ebe3f5ac4dcd368e2a65c2bfe960096d64f1e",
+                  "datavalue": {
+                    "value": "https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P123",
+              "P1476",
+              "P577",
+              "P813",
+              "P854"
+            ]
+          },
+          {
+            "hash": "1cfe0c50dde72ca0542c82261a19213ebdf71184",
+            "snaks": {
+              "P1065": [
+                {
+                  "snaktype": "value",
+                  "property": "P1065",
+                  "hash": "c6715235fc1e2d852a3296cccd1ba91fce4df3e9",
+                  "datavalue": {
+                    "value": "https://web.archive.org/web/20250718061604/https://psa.gov.ph/content/2024-census-population-popcen-population-counts-declared-official-president?vcode=kKpA",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "03db989a38d2e3b81e5bc4bd599cf1e381907aff",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 127963148,
+                      "id": "Q127963148"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P1065",
+              "P248"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

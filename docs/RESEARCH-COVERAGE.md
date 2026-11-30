@@ -13,11 +13,11 @@ Research unit: polity × history era. Source years remain provenance, not annual
 - polity_era_slots: 2934
 - full_manual_packets_one_qid_max8: 1468
 - mixed_polity_max8_theoretical_lower_bound: 367
-- slots_with_legacy_leads: 101
-- slots_with_any_tile_store_fields: 0
+- slots_with_legacy_leads: 98
+- slots_with_any_tile_store_fields: 141
 - non_group_map_records_without_qid: 4
 - maddison_country_series: 169
-- city_points: 1702
+- city_points: 1763
 - population_snapshots: 32
 
 ## Era coverage
@@ -25,20 +25,20 @@ Research unit: polity × history era. Source years remain provenance, not annual
 | Era | Slots | Population leads | Army leads | Wealth leads | Tech leads | GDP country series* |
 |---|---:|---:|---:|---:|---:|---:|
 | Copper age | 1 | 0 | 0 | 0 | 0 | 0 |
-| Bronze Age | 23 | 1 | 0 | 0 | 1 | 0 |
-| Iron Age | 52 | 1 | 0 | 0 | 1 | 0 |
-| High axial age | 67 | 3 | 0 | 1 | 3 | 0 |
-| Cosmopolitan empires | 319 | 20 | 9 | 3 | 20 | 15 |
-| The Iron Century | 227 | 8 | 4 | 0 | 8 | 6 |
-| High Middle Ages | 379 | 12 | 4 | 1 | 13 | 10 |
-| Renaissance | 287 | 13 | 6 | 1 | 14 | 15 |
-| Early modern and Enlightenment | 213 | 17 | 9 | 1 | 16 | 20 |
-| Revolutionary Era | 267 | 9 | 6 | 1 | 8 | 60 |
-| The Long 19th Century | 220 | 8 | 5 | 1 | 7 | 82 |
-| Roaring 20s | 108 | 1 | 0 | 0 | 1 | 68 |
-| Depression and World War II | 106 | 2 | 0 | 0 | 2 | 74 |
-| Postwar era | 219 | 2 | 1 | 0 | 3 | 169 |
-| Era of optimism | 174 | 1 | 1 | 0 | 1 | 169 |
+| Bronze Age | 23 | 1 | 0 | 0 | 0 | 0 |
+| Iron Age | 52 | 1 | 0 | 0 | 0 | 0 |
+| High axial age | 67 | 3 | 0 | 0 | 0 | 0 |
+| Cosmopolitan empires | 319 | 20 | 0 | 0 | 0 | 15 |
+| The Iron Century | 227 | 8 | 0 | 0 | 0 | 6 |
+| High Middle Ages | 379 | 12 | 0 | 0 | 0 | 10 |
+| Renaissance | 287 | 13 | 0 | 0 | 0 | 15 |
+| Early modern and Enlightenment | 213 | 17 | 0 | 0 | 0 | 20 |
+| Revolutionary Era | 267 | 9 | 0 | 0 | 0 | 60 |
+| The Long 19th Century | 220 | 8 | 0 | 0 | 0 | 82 |
+| Roaring 20s | 108 | 1 | 0 | 0 | 0 | 68 |
+| Depression and World War II | 106 | 2 | 0 | 0 | 0 | 74 |
+| Postwar era | 219 | 2 | 0 | 0 | 0 | 169 |
+| Era of optimism | 174 | 1 | 0 | 0 | 0 | 169 |
 | Digital globalization and now | 272 | 0 | 0 | 0 | 0 | 169 |
 
 *Country series with at least one GDP observation inside the era; no historical-polity join implied.
@@ -73,6 +73,6 @@ Food remains terrain-derived; research notes only famine/surplus/irrigation. Pop
 
 - area candidates are workload scenarios, not historical great-power classifications
 - legacy years are presence only, not verified figures or approved transfers
-- modern-country GDP series lack an approved polity crosswalk
+- modern-country GDP joins are accepted only for the audited bulk subset; unmapped small states remain flagged
 - missing tile-store fields do not mean the underlying historical evidence is absent
 - file hashes identify this local snapshot; they do not recover upstream revisions

@@ -1,0 +1,139 @@
+{
+  "qid": "Q783",
+  "name": "Honduras",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Honduras",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 49738251968.210304,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 49665, HND, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Tegucigalpa",
+        "lat": 14.103991,
+        "lng": -87.219475,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q783-98063A75-A31B-47C1-AD53-AB96E08F7EF1; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Tegucigalpa",
+        "qid": "Q3238",
+        "lat": 14.103991,
+        "lng": -87.219475,
+        "from": 2025,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2025,
+            "population": 850848
+          }
+        ],
+        "scope": "Population of the Wikidata Q3238 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q3238$b1231856-4bb2-650e-44e9-ca28a326815e",
+        "lastrevid": 2576108218,
+        "src": "Wikidata Q3238 P1082/P585 (CC0), 2025; https://www.wikidata.org/wiki/Q3238#P1082",
+        "source_references": [
+          {
+            "hash": "d6c3e19b010cd710fa443f620d37aa2b4776f49c",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "54e1bf8bd3e59a12a0af733f80a7a6e83f9aa4cb",
+                  "datavalue": {
+                    "value": "https://worldpopulationreview.com/countries/honduras",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "71194ad6103752878c150f3d9294d54def7cfb20",
+                  "datavalue": {
+                    "value": {
+                      "text": "Honduras Population 2025",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ],
+              "P407": [
+                {
+                  "snaktype": "value",
+                  "property": "P407",
+                  "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 1860,
+                      "id": "Q1860"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ],
+              "P813": [
+                {
+                  "snaktype": "value",
+                  "property": "P813",
+                  "hash": "b97d8358132f6c4cad6e9cbe0eb472d1177fb2b1",
+                  "datavalue": {
+                    "value": {
+                      "time": "+2025-07-11T00:00:00Z",
+                      "timezone": 0,
+                      "before": 0,
+                      "after": 0,
+                      "precision": 11,
+                      "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                    },
+                    "type": "time"
+                  },
+                  "datatype": "time"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P1476",
+              "P407",
+              "P813"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

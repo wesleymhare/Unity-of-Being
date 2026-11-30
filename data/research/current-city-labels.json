@@ -1,0 +1,474 @@
+{
+  "source": "Wikidata English labels (CC0), retrieved 2026-11-29",
+  "snapshot_sha256": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+  "labels": {
+    "Q3808": {
+      "name": "Yaoundé",
+      "lastrevid": 2576108592
+    },
+    "Q3703": {
+      "name": "Bamako",
+      "lastrevid": 2576108390
+    },
+    "Q3070": {
+      "name": "San José",
+      "lastrevid": 2576108194
+    },
+    "Q2449": {
+      "name": "Mogadishu",
+      "lastrevid": 2576108076
+    },
+    "Q9365": {
+      "name": "Dushanbe",
+      "lastrevid": 2576108989
+    },
+    "Q3748": {
+      "name": "Monrovia",
+      "lastrevid": 2576108479
+    },
+    "Q3238": {
+      "name": "Tegucigalpa",
+      "lastrevid": 2576108218
+    },
+    "Q3604": {
+      "name": "Djibouti",
+      "lastrevid": 2576110451
+    },
+    "Q3674": {
+      "name": "Niamey",
+      "lastrevid": 2576108361
+    },
+    "Q9361": {
+      "name": "Bishkek",
+      "lastrevid": 2576108974
+    },
+    "Q3832": {
+      "name": "Bangui",
+      "lastrevid": 2576108628
+    },
+    "Q3688": {
+      "name": "Nouakchott",
+      "lastrevid": 2576108373
+    },
+    "Q23438": {
+      "name": "Ashgabat",
+      "lastrevid": 2576109192
+    },
+    "Q3876": {
+      "name": "Lilongwe",
+      "lastrevid": 2576108698
+    },
+    "Q1519": {
+      "name": "Abu Dhabi",
+      "lastrevid": 2576179179
+    },
+    "Q3825": {
+      "name": "Libreville",
+      "lastrevid": 2576110460
+    },
+    "Q37701": {
+      "name": "Bloemfontein",
+      "lastrevid": 2576109400
+    },
+    "Q3739": {
+      "name": "Bissau",
+      "lastrevid": 2576108462
+    },
+    "Q1520": {
+      "name": "Astana",
+      "lastrevid": 2576161504
+    },
+    "Q3114": {
+      "name": "Canberra",
+      "lastrevid": 2576110410
+    },
+    "Q3935": {
+      "name": "Windhoek",
+      "lastrevid": 2576108803
+    },
+    "Q9310": {
+      "name": "Dili",
+      "lastrevid": 2576108936
+    },
+    "Q2467": {
+      "name": "Nassau",
+      "lastrevid": 2576104328
+    },
+    "Q3919": {
+      "name": "Gaborone",
+      "lastrevid": 2576108767
+    },
+    "Q3768": {
+      "name": "Yamoussoukro",
+      "lastrevid": 2576098217
+    },
+    "Q38807": {
+      "name": "Suva",
+      "lastrevid": 2576109442
+    },
+    "Q9270": {
+      "name": "Thimphu",
+      "lastrevid": 2576243876
+    },
+    "Q40921": {
+      "name": "Honiara",
+      "lastrevid": 2576100846
+    },
+    "Q3043": {
+      "name": "Belmopan",
+      "lastrevid": 2576108177
+    },
+    "Q572089": {
+      "name": "Hechi",
+      "lastrevid": 2575430972
+    },
+    "Q36091": {
+      "name": "Minneapolis",
+      "lastrevid": 2575394538
+    },
+    "Q170688": {
+      "name": "Santa Cruz de la Sierra",
+      "lastrevid": 2573953962
+    },
+    "Q23768": {
+      "name": "Las Vegas",
+      "lastrevid": 2576109253
+    },
+    "Q168376": {
+      "name": "Vitória",
+      "lastrevid": 2558526420
+    },
+    "Q187593": {
+      "name": "Lubumbashi",
+      "lastrevid": 2575103152
+    },
+    "Q319660": {
+      "name": "Mbuji-Mayi",
+      "lastrevid": 2563819055
+    },
+    "Q570829": {
+      "name": "Chifeng",
+      "lastrevid": 2575876919
+    },
+    "Q217646": {
+      "name": "Mudanjiang",
+      "lastrevid": 2575885722
+    },
+    "Q40816": {
+      "name": "Benghazi",
+      "lastrevid": 2572536997
+    },
+    "Q41087": {
+      "name": "Raleigh",
+      "lastrevid": 2570450776
+    },
+    "Q386991": {
+      "name": "Torreón",
+      "lastrevid": 2556468493
+    },
+    "Q36312": {
+      "name": "Calgary",
+      "lastrevid": 2572369552
+    },
+    "Q289693": {
+      "name": "Sharjah",
+      "lastrevid": 2575379743
+    },
+    "Q207322": {
+      "name": "Huambo",
+      "lastrevid": 2567514713
+    },
+    "Q131620": {
+      "name": "Natal",
+      "lastrevid": 2575297765
+    },
+    "Q125434": {
+      "name": "Gqeberha",
+      "lastrevid": 2532329307
+    },
+    "Q217432": {
+      "name": "Port Harcourt",
+      "lastrevid": 2532331615
+    },
+    "Q243766": {
+      "name": "Bucaramanga",
+      "lastrevid": 2575358324
+    },
+    "Q199605": {
+      "name": "Guwahati",
+      "lastrevid": 2556445588
+    },
+    "Q225641": {
+      "name": "Mombasa",
+      "lastrevid": 2573512908
+    },
+    "Q273014": {
+      "name": "Tampico",
+      "lastrevid": 2563745188
+    },
+    "Q170525": {
+      "name": "Agadir",
+      "lastrevid": 2571912592
+    },
+    "Q211760": {
+      "name": "Culiacán",
+      "lastrevid": 2562057391
+    },
+    "Q36081": {
+      "name": "Quy Nhon",
+      "lastrevid": 2567124791
+    },
+    "Q6487": {
+      "name": "Antalya",
+      "lastrevid": 2575391657
+    },
+    "Q168929": {
+      "name": "Campo Grande",
+      "lastrevid": 2575593902
+    },
+    "Q109356": {
+      "name": "Hamhung",
+      "lastrevid": 2574288365
+    },
+    "Q1629": {
+      "name": "Zamboanga",
+      "lastrevid": 2573743035
+    },
+    "Q185458": {
+      "name": "Quetta",
+      "lastrevid": 2561357408
+    },
+    "Q214173": {
+      "name": "Trujillo",
+      "lastrevid": 2575323408
+    },
+    "Q507080": {
+      "name": "Ciudad Guayana",
+      "lastrevid": 2544793263
+    },
+    "Q11506": {
+      "name": "Denpasar",
+      "lastrevid": 2575287274
+    },
+    "Q191204": {
+      "name": "Sulaymaniyah",
+      "lastrevid": 2568779036
+    },
+    "Q271733": {
+      "name": "Moshi",
+      "lastrevid": 2575371006
+    },
+    "Q193250": {
+      "name": "Bulawayo",
+      "lastrevid": 2575352514
+    },
+    "Q109336": {
+      "name": "Chongjin",
+      "lastrevid": 2574280607
+    },
+    "Q223920": {
+      "name": "Pointe-Noire",
+      "lastrevid": 2575339552
+    },
+    "Q261887": {
+      "name": "Kikwit",
+      "lastrevid": 2575103037
+    },
+    "Q1012706": {
+      "name": "Rourkela",
+      "lastrevid": 2554084050
+    },
+    "Q15826": {
+      "name": "Palu",
+      "lastrevid": 2575319867
+    },
+    "Q160450": {
+      "name": "Samsun",
+      "lastrevid": 2573941323
+    },
+    "Q130514": {
+      "name": "Luxor",
+      "lastrevid": 2573391861
+    },
+    "Q14168": {
+      "name": "Pontianak",
+      "lastrevid": 2575253828
+    },
+    "Q140561": {
+      "name": "Zahedan",
+      "lastrevid": 2565600539
+    },
+    "Q188693": {
+      "name": "Blantyre",
+      "lastrevid": 2575341898
+    },
+    "Q52607": {
+      "name": "Mar del Plata",
+      "lastrevid": 2573426277
+    },
+    "Q244232": {
+      "name": "Tabuk",
+      "lastrevid": 2575358597
+    },
+    "Q211563": {
+      "name": "Beira",
+      "lastrevid": 2575320827
+    },
+    "Q5815": {
+      "name": "Tyumen",
+      "lastrevid": 2575438703
+    },
+    "Q36307": {
+      "name": "Salta",
+      "lastrevid": 2575394648
+    },
+    "Q651131": {
+      "name": "Kota Bharu",
+      "lastrevid": 2532335005
+    },
+    "Q110218": {
+      "name": "Mwanza",
+      "lastrevid": 2532329036
+    },
+    "Q208718": {
+      "name": "Port Sudan",
+      "lastrevid": 2575317265
+    },
+    "Q95041": {
+      "name": "Naberezhnye Chelny",
+      "lastrevid": 2570984056
+    },
+    "Q193289": {
+      "name": "Iquitos",
+      "lastrevid": 2575352609
+    },
+    "Q5384": {
+      "name": "Kirov",
+      "lastrevid": 2575423230
+    },
+    "Q38811": {
+      "name": "Nasiriyah",
+      "lastrevid": 2509109102
+    },
+    "Q849561": {
+      "name": "Chlef",
+      "lastrevid": 2540072667
+    },
+    "Q528432": {
+      "name": "Bamenda",
+      "lastrevid": 2575421488
+    },
+    "Q157915": {
+      "name": "Garoua",
+      "lastrevid": 2575319728
+    },
+    "Q44243": {
+      "name": "San Luis",
+      "lastrevid": 2574291722
+    },
+    "Q15185885": {
+      "name": "Arak",
+      "lastrevid": 2549969619
+    },
+    "Q180103": {
+      "name": "Ardabil",
+      "lastrevid": 2572045947
+    },
+    "Q1015727": {
+      "name": "Mbale City",
+      "lastrevid": 2523303549
+    },
+    "Q686813": {
+      "name": "Kassala",
+      "lastrevid": 2575395676
+    },
+    "Q259253": {
+      "name": "Burayda",
+      "lastrevid": 2554361500
+    },
+    "Q223966": {
+      "name": "Piura",
+      "lastrevid": 2575339574
+    },
+    "Q309475": {
+      "name": "El-Obeid",
+      "lastrevid": 2575382351
+    },
+    "Q137203": {
+      "name": "Sandakan",
+      "lastrevid": 2532329494
+    },
+    "Q323801": {
+      "name": "Nampula",
+      "lastrevid": 2520771099
+    },
+    "Q675568": {
+      "name": "Ha'il",
+      "lastrevid": 2554475308
+    },
+    "Q320015": {
+      "name": "Pasto",
+      "lastrevid": 2569836875
+    },
+    "Q217040": {
+      "name": "Tamale",
+      "lastrevid": 2575326522
+    },
+    "Q223761": {
+      "name": "Bobo-Dioulasso",
+      "lastrevid": 2575339339
+    },
+    "Q486545": {
+      "name": "Taraz",
+      "lastrevid": 2573888769
+    },
+    "Q146699": {
+      "name": "Zanjan",
+      "lastrevid": 2532329661
+    },
+    "Q47138": {
+      "name": "Encarnación",
+      "lastrevid": 2575405181
+    },
+    "Q25262": {
+      "name": "Cà Mau",
+      "lastrevid": 2570053834
+    },
+    "Q989297": {
+      "name": "Rahim Yar Khan",
+      "lastrevid": 2568523557
+    },
+    "Q115329": {
+      "name": "Camagüey",
+      "lastrevid": 2575287469
+    },
+    "Q23551": {
+      "name": "Mérida",
+      "lastrevid": 2532331907
+    },
+    "Q209537": {
+      "name": "East London",
+      "lastrevid": 2575134318
+    },
+    "Q633036": {
+      "name": "Nakhon Ratchasima",
+      "lastrevid": 2540241033
+    },
+    "Q486282": {
+      "name": "Pavlodar",
+      "lastrevid": 2550825734
+    },
+    "Q651286": {
+      "name": "Hat Yai",
+      "lastrevid": 2530499452
+    },
+    "Q29888": {
+      "name": "Aswan",
+      "lastrevid": 2566535966
+    },
+    "Q3612": {
+      "name": "Antofagasta",
+      "lastrevid": 2572024655
+    }
+  }
+}

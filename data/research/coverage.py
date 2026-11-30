@@ -58,9 +58,10 @@ def build():
                     leads[field] += 1
             slot = store.get('polities', {}).get(qid, {}).get('slots', {}).get(era_id, {})
             missing = [f for f in ('population', 'troops', 'gdp_per_person_2011usd', 'tech')
-                       if slot.get(f) is None or slot.get(f) == {}]
-            present_fields = [f for f in ('population', 'troops', 'gdp_per_person_2011usd', 'tech')
-                              if f not in missing]
+                       if (slot.get(f) is None or slot.get(f) == {})
+                       and not (f == 'gdp_per_person_2011usd' and slot.get('wealth_total_2011usd') is not None)]
+            present_fields = [f for f in ('population', 'troops', 'gdp_per_person_2011usd', 'wealth_total_2011usd', 'tech')
+                              if slot.get(f) is not None and slot.get(f) != {}]
             # Local importer acceptance is not source verification. Never call this "verified".
             rows.append({'qid': qid, 'name': polity['name'], 'era': era_id,
                          'reference_year': tiles.reference_year(polity),
@@ -110,7 +111,7 @@ def build():
     result = {'summary': summary, 'era_counts': eras, 'packet_scenarios': scenarios,
               'limits': ['area candidates are workload scenarios, not historical great-power classifications',
                          'legacy years are presence only, not verified figures or approved transfers',
-                         'modern-country GDP series lack an approved polity crosswalk',
+                         'modern-country GDP joins are accepted only for the audited bulk subset; unmapped small states remain flagged',
                          'missing tile-store fields do not mean the underlying historical evidence is absent',
                          'file hashes identify this local snapshot; they do not recover upstream revisions'],
               'inputs': files, 'metadata_sources_as_recorded': meta.get('sources'), 'slots': rows}

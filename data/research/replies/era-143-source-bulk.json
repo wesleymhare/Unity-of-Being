@@ -1,0 +1,101 @@
+{
+  "qid": "Q750",
+  "name": "Bolivia",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2022,
+      "identity_status": "valid",
+      "scope": "Bolivia",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium",
+      "wealth_total_2011usd": 78165309479.0443,
+      "wealth_from": 2016,
+      "wealth_to": 2026,
+      "source_refs": {
+        "wealth": "MPD2023 Full data row 14745, BOL, 2022; workbook SHA256 ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
+      },
+      "methods": {
+        "wealth": "Exact source GDP/person × source population (thousands × 1000), annual 2011 international dollars. Fixed era anchor 2016–2026, source date 2022; tile allocation follows existing people, not measured tile GDP."
+      }
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "La Paz",
+        "lat": -16.496028,
+        "lng": -68.151931,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/Q750-2df55a60-4400-a0c9-f2a5-9fda7656a114; current snapshot only, no earlier date inferred."
+      },
+      {
+        "place": "Sucre",
+        "lat": -19.040971,
+        "lng": -65.259516,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/Q750-7a026b7b-463f-c9b1-91c7-cb3112f7b02c; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Santa Cruz de la Sierra",
+        "qid": "Q170688",
+        "lat": -17.751972,
+        "lng": -63.227942,
+        "from": 2024,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2024,
+            "population": 3122605
+          }
+        ],
+        "scope": "Population of the Wikidata Q170688 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q170688$A84CBA56-D255-4B09-B380-FE03CEC93A19",
+        "lastrevid": 2573953962,
+        "src": "Wikidata Q170688 P1082/P585 (CC0), 2024; https://www.wikidata.org/wiki/Q170688#P1082",
+        "source_references": [
+          {
+            "hash": "8da745c6cd52cd193b582fde03c69ba85fc3a676",
+            "snaks": {
+              "P248": [
+                {
+                  "snaktype": "value",
+                  "property": "P248",
+                  "hash": "99924b7f38637fe3a6a69c0fca83cf90feaead3a",
+                  "datavalue": {
+                    "value": {
+                      "entity-type": "item",
+                      "numeric-id": 110268722,
+                      "id": "Q110268722"
+                    },
+                    "type": "wikibase-entityid"
+                  },
+                  "datatype": "wikibase-item"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P248"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

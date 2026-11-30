@@ -4,7 +4,7 @@
  * buildSheet's own rows. Happiness is deliberately not here (owner: tiles and Play only). No DOM.
  */
 import type { ProfileGroup, ProfileRow } from './profile';
-import { ARMS, type Arm, type Research } from './hex/research.ts';
+import { ARMS, wealthTotalAt, type Arm, type Research } from './hex/research.ts';
 import { firstOf, shortNumber, type Stat } from './stat-strip.ts';
 import { USD_PER_GOLD } from './hex/board-data.ts';
 import { eraAt } from './history-eras.ts';
@@ -35,10 +35,11 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
     : filled('GDP per person', 'gdp_per_person', standard !== undefined ? `${number(standard)} (2011 dollars)` : undefined, `${tier} tier default`);
   const troops = slot?.population !== undefined && slot.troopsPerPerson
     ? Object.values(slot.troopsPerPerson).reduce((a, v) => a + v * slot.population!, 0) : undefined;
+  const wealth = wealthTotalAt(slot, year);
   /** The sheet's own rows that research fills, with what tile research can put in an empty one. */
   const existing: Record<string, [FillKey, string | undefined]> = {
     Population: ['population', slot?.population !== undefined ? number(slot.population) : undefined],
-    Wealth: ['wealth', undefined],
+    Wealth: ['wealth', wealth !== undefined ? `${number(wealth)} kg gold-equivalent/year` : undefined],
     'Standing troops': ['standing_troops', troops !== undefined ? `${number(troops)} personnel` : undefined],
     'Tech era': ['tech_era', slot?.tech],
   };
@@ -49,7 +50,9 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
       if (!known) return row;
       const reviewed = row.unverified === false && !!row.source;
       const keep = row.label === 'Population' ? row.value !== '—' : reviewed;
-      const result = keep ? row : filled(row.label, known[0], known[1]);
+      const result = keep ? row : filled(row.label, known[0], known[1], row.label === 'Wealth' && wealth !== undefined
+        ? `${slot?.year} output anchor, allocated estimate · ${slot?.src}` : 'tile research, unverified');
+      if (!keep && row.label === 'Wealth' && wealth !== undefined) return { ...result, number: wealth };
       return row.label === 'Standing troops' ? { ...result, label: 'Troops' } : result;
     });
     if (group.title === 'Government') rows.push(filled('Tier', 'tier', tier));
@@ -87,7 +90,7 @@ export function polityStats(groups: ProfileGroup[], research: Research | null, q
   };
   return [
     { icon: 'people', label: 'People', value: counted('Population', / people$/), fill: 'population' },
-    { icon: 'wealth', label: 'Wealth', value: val('Wealth'), fill: 'wealth' },
+    { icon: 'wealth', label: 'Wealth', value: counted('Wealth', / kg gold-equivalent\/year$/), fill: 'wealth', title: val('Wealth') ?? undefined },
     { icon: 'tech', label: 'Tech era', value: val('Tech era'), fill: 'tech_era' },
     { icon: 'tier', label: 'Tier', value: val('Tier'), fill: 'tier' },
     { icon: 'influence', label: 'Influence', value: firstOf(now('influence')), fill: 'influence', title: now('influence').join(', ') || undefined },

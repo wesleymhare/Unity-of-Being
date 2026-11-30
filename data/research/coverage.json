@@ -6,11 +6,11 @@
     "polity_era_slots": 2934,
     "full_manual_packets_one_qid_max8": 1468,
     "mixed_polity_max8_theoretical_lower_bound": 367,
-    "slots_with_legacy_leads": 101,
-    "slots_with_any_tile_store_fields": 0,
+    "slots_with_legacy_leads": 98,
+    "slots_with_any_tile_store_fields": 141,
     "non_group_map_records_without_qid": 4,
     "maddison_country_series": 169,
-    "city_points": 1702,
+    "city_points": 1763,
     "population_snapshots": 32
   },
   "era_counts": [
@@ -26,8 +26,7 @@
       "label": "Bronze Age",
       "slots": 23,
       "legacy_leads": {
-        "population": 1,
-        "tech": 1
+        "population": 1
       },
       "maddison_country_series_intersecting_era": 0
     },
@@ -36,8 +35,7 @@
       "label": "Iron Age",
       "slots": 52,
       "legacy_leads": {
-        "population": 1,
-        "tech": 1
+        "population": 1
       },
       "maddison_country_series_intersecting_era": 0
     },
@@ -46,9 +44,7 @@
       "label": "High axial age",
       "slots": 67,
       "legacy_leads": {
-        "population": 3,
-        "tech": 3,
-        "wealth": 1
+        "population": 3
       },
       "maddison_country_series_intersecting_era": 0
     },
@@ -57,10 +53,7 @@
       "label": "Cosmopolitan empires",
       "slots": 319,
       "legacy_leads": {
-        "population": 20,
-        "tech": 20,
-        "army": 9,
-        "wealth": 3
+        "population": 20
       },
       "maddison_country_series_intersecting_era": 15
     },
@@ -69,9 +62,7 @@
       "label": "The Iron Century",
       "slots": 227,
       "legacy_leads": {
-        "population": 8,
-        "army": 4,
-        "tech": 8
+        "population": 8
       },
       "maddison_country_series_intersecting_era": 6
     },
@@ -80,10 +71,7 @@
       "label": "High Middle Ages",
       "slots": 379,
       "legacy_leads": {
-        "population": 12,
-        "army": 4,
-        "tech": 13,
-        "wealth": 1
+        "population": 12
       },
       "maddison_country_series_intersecting_era": 10
     },
@@ -92,10 +80,7 @@
       "label": "Renaissance",
       "slots": 287,
       "legacy_leads": {
-        "population": 13,
-        "tech": 14,
-        "army": 6,
-        "wealth": 1
+        "population": 13
       },
       "maddison_country_series_intersecting_era": 15
     },
@@ -104,10 +89,7 @@
       "label": "Early modern and Enlightenment",
       "slots": 213,
       "legacy_leads": {
-        "population": 17,
-        "tech": 16,
-        "army": 9,
-        "wealth": 1
+        "population": 17
       },
       "maddison_country_series_intersecting_era": 20
     },
@@ -116,10 +98,7 @@
       "label": "Revolutionary Era",
       "slots": 267,
       "legacy_leads": {
-        "population": 9,
-        "army": 6,
-        "tech": 8,
-        "wealth": 1
+        "population": 9
       },
       "maddison_country_series_intersecting_era": 60
     },
@@ -128,10 +107,7 @@
       "label": "The Long 19th Century",
       "slots": 220,
       "legacy_leads": {
-        "population": 8,
-        "tech": 7,
-        "army": 5,
-        "wealth": 1
+        "population": 8
       },
       "maddison_country_series_intersecting_era": 82
     },
@@ -140,8 +116,7 @@
       "label": "Roaring 20s",
       "slots": 108,
       "legacy_leads": {
-        "population": 1,
-        "tech": 1
+        "population": 1
       },
       "maddison_country_series_intersecting_era": 68
     },
@@ -150,8 +125,7 @@
       "label": "Depression and World War II",
       "slots": 106,
       "legacy_leads": {
-        "population": 2,
-        "tech": 2
+        "population": 2
       },
       "maddison_country_series_intersecting_era": 74
     },
@@ -160,9 +134,7 @@
       "label": "Postwar era",
       "slots": 219,
       "legacy_leads": {
-        "population": 2,
-        "tech": 3,
-        "army": 1
+        "population": 2
       },
       "maddison_country_series_intersecting_era": 169
     },
@@ -171,9 +143,7 @@
       "label": "Era of optimism",
       "slots": 174,
       "legacy_leads": {
-        "population": 1,
-        "army": 1,
-        "tech": 1
+        "population": 1
       },
       "maddison_country_series_intersecting_era": 169
     },
@@ -208,7 +178,7 @@
   "limits": [
     "area candidates are workload scenarios, not historical great-power classifications",
     "legacy years are presence only, not verified figures or approved transfers",
-    "modern-country GDP series lack an approved polity crosswalk",
+    "modern-country GDP joins are accepted only for the audited bulk subset; unmapped small states remain flagged",
     "missing tile-store fields do not mean the underlying historical evidence is absent",
     "file hashes identify this local snapshot; they do not recover upstream revisions"
   ],
@@ -228,8 +198,8 @@
     {
       "path": "public/data/polity-stats.json",
       "present": true,
-      "bytes": 172941,
-      "sha256": "567cdbf8e42e9127d3a64e094da472600a0f9706d63adb523b2caa4a407f201d"
+      "bytes": 54510,
+      "sha256": "0e34eda96f82e5e0f7be1f5071d02863c16ab485930a3ae7f47484a988660be6"
     },
     {
       "path": "public/data/maddison.json",
@@ -240,14 +210,14 @@
     {
       "path": "public/data/hex/meta.json",
       "present": true,
-      "bytes": 256039,
-      "sha256": "81bf32a272899e067e421350dcbefeacde211b09648ffa352e37add646e2f041"
+      "bytes": 1690317,
+      "sha256": "b9a9a6cdba5a6aae157924d5b94c9149444b8a9014294e582ad881b84eff9f6b"
     },
     {
       "path": "public/data/hex/board.bin",
       "present": true,
-      "bytes": 1014636,
-      "sha256": "46b00b1d10a80d80bd46651a76edce7d0fbe01d54a5180295c5a4d878175a905"
+      "bytes": 1014624,
+      "sha256": "48b02a8b6fcdee59e951fceec615f3d922191ad655d8df28ae8e43bfacc83618"
     },
     {
       "path": "public/data/hex/owners.bin",
@@ -258,221 +228,227 @@
     {
       "path": "public/data/hex/research.json",
       "present": true,
-      "bytes": 49,
-      "sha256": "28cda45b33c6fbc1f8f8f52bf2d1ae3dbe89bffb67c43700c8b79e813912b97f"
+      "bytes": 208593,
+      "sha256": "0d3043f939229df9bf17ad1f05a4a9b53a8cdcf160f32b1c3449bf863825a4ab"
     },
     {
       "path": "data/research/tile-research.json",
-      "present": false
+      "present": true,
+      "bytes": 448811,
+      "sha256": "0bdec3d91b4df1262d23040922bf7f4641e0ac9135b30bf18523cc5fb9e68ba7"
     },
     {
       "path": "data/research/received.json",
       "present": true,
-      "bytes": 243,
-      "sha256": "1f2e330d513c2272babbff2fbfda74af4c1f01de5f0995e65cda413bb5568657"
+      "bytes": 16942,
+      "sha256": "bf7b7e07db2f8b88ad6413e9bca68b1c5f769038047ca3882ec9915650c9ce4e"
     },
     {
       "path": "data/raw/maddison/mpd2023_web.xlsx",
-      "present": false
+      "present": true,
+      "bytes": 4903804,
+      "sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6"
     },
     {
       "path": "public/data/hex/pop/-4000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "61014275265a647c004d2939027d77942bb23d3e492f13cc7c46a425768c6f50"
+      "bytes": 169114,
+      "sha256": "7855d854346cfef2c85d8625b3877ec7acddadd5f873432592ffc7f3bf95ef41"
     },
     {
       "path": "public/data/hex/pop/-3000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "84afe1a306213b710d77bc0b7acfa3f6fd15b8a05381bf8f9fd974a6b3ac2f24"
+      "bytes": 169114,
+      "sha256": "dbe14f81ae9065d44ef21d36a31d4cb323c52d87655ea05836998fe306db6e2e"
     },
     {
       "path": "public/data/hex/pop/-2000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "67b2159d25040ae8ef235d10034539aef1e18c45dffff48c03642c2383d5a84f"
+      "bytes": 169114,
+      "sha256": "50f6b77b7fb95b44bfa2fc88926ce2ce0164fc3489ef86fd23f47cd67e57e2dd"
     },
     {
       "path": "public/data/hex/pop/-1000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "fbcd8187512f1c2cf07f5f6a8cf407b6029776da856b909bbcb5c832fa4753d8"
+      "bytes": 169114,
+      "sha256": "4931422182bde34bdef835583d2dbfff390fc393382892e8ae4d413679f54442"
     },
     {
       "path": "public/data/hex/pop/0.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "134ee8c8825b1175205099f4c4066ed27238c05ebed4bb085d9132d96bd57589"
+      "bytes": 169114,
+      "sha256": "81a34ccf126dcab18673b6bee61fc718693dd148fbf81dcdc53195aec34a18e6"
     },
     {
       "path": "public/data/hex/pop/100.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "50907c362fcabb1865b224bb9619b0189d152549116f0b5e72a706b7b78a90ea"
+      "bytes": 169114,
+      "sha256": "9b8a1e465e13e0c36ecd744c5c1a25d3929da79c38b6881f148279e87b1ab50a"
     },
     {
       "path": "public/data/hex/pop/200.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "5fe08a254aebcd1ac3aaa437e1e4e731aa7534292e4b38f114fcc08dd47b8b12"
+      "bytes": 169114,
+      "sha256": "b81b38b8bff92589e3e363490b5b7c61e75e25b2ab9c0927473e30ba2d3907e0"
     },
     {
       "path": "public/data/hex/pop/300.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "bbc7000e29f4ad3d61ab7e2a3e032d652cd1363dc65ecd1d6cfc60dc8509587c"
+      "bytes": 169114,
+      "sha256": "8b3430102b0afc35acb195a417b8dc025e987eda8673fdc1326995b1d5ee92e1"
     },
     {
       "path": "public/data/hex/pop/400.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "55fe4d4d69db4596f787d13afe2ce21c4ee7efcfc0fdb2e266e8ce1b8c3aa154"
+      "bytes": 169114,
+      "sha256": "cb0a63a0d5e1629555748a5aa38611dae175aa3bba9308807d45f14dc97e8f49"
     },
     {
       "path": "public/data/hex/pop/500.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "e15aa5835d996f306e69e1629c7c92be86a940e1479427a09c2d27ab09899374"
+      "bytes": 169114,
+      "sha256": "81522c2ef903d257f43ae95cdd4d1b5956a801e3ce61a2bd95c0c052bea420fa"
     },
     {
       "path": "public/data/hex/pop/600.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "193965885e9b8394e708c0c10341de94883836c36f609dad65f17995d9f6f663"
+      "bytes": 169114,
+      "sha256": "b9b5c06114287965f03a34ab73daf034c7fbc7c74f6b6725f42b973041e22ce7"
     },
     {
       "path": "public/data/hex/pop/700.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "40b4bd401127d1a2c7427d8bfa8c41b089ac05b79223b290a10892e3deffe6aa"
+      "bytes": 169114,
+      "sha256": "3022851a002aa7551a6cc380de97947ea8fd31c1c6b183d8e8b2f4116a2db09f"
     },
     {
       "path": "public/data/hex/pop/800.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "75ec9170e60601355ff1fa619bebd6b7af8275864738d5f37ea5bd2106f057bb"
+      "bytes": 169114,
+      "sha256": "a8e7df803ee41579739a3f35ff0ca736bfe73ad5104c1a52a1cdaa3173d0a880"
     },
     {
       "path": "public/data/hex/pop/900.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "f47eac8ca47836ef57b8abf75341bf20096937598bcc19e848e45ec20014679b"
+      "bytes": 169114,
+      "sha256": "ed5c92c2f6ceac7687f71018bb51cfa356e4a69c7fe21ecb79fc23362dd8e8bd"
     },
     {
       "path": "public/data/hex/pop/1000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "365559f481db6229f822002be43f0a85a4296727d82fa6caeae0a8c99d609dba"
+      "bytes": 169114,
+      "sha256": "2a34ee14a4d739bc179b3e657134099e5f034f1ed4929eea0207f7ffaf1a0b5e"
     },
     {
       "path": "public/data/hex/pop/1100.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "074441721f755e3c351d4c0b4b76d52252673091d791668a119736d922a715e5"
+      "bytes": 169114,
+      "sha256": "4e79aceecc582932263dbd04d2efbd67d6778e63c1e0423ad3e5768e31702da8"
     },
     {
       "path": "public/data/hex/pop/1200.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "7b709b039aadf19968eefc91116ab42653c3c1f7956af2718bacd198aaeffbd7"
+      "bytes": 169114,
+      "sha256": "bbc62acce561e3124b065df4b0ece167fa293624bb726ed0567ba2bf6434ce2a"
     },
     {
       "path": "public/data/hex/pop/1300.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "4815ff90cf2f226a80d50b928c665a5415d7f5a1dd867bca59656357edfaab49"
+      "bytes": 169114,
+      "sha256": "f5291ed5f1778521a44b23bc83cd63364ea40eacd11b6c71d89a73e50b1b976e"
     },
     {
       "path": "public/data/hex/pop/1400.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "b2880e093a00a036d191b0683876d3c902233399ec94fe53d87ba70f81551096"
+      "bytes": 169114,
+      "sha256": "10b7dbae51eb2955add161fe4751651f8c608a1b00a1ef9ecd7d6f2f3cc0e07c"
     },
     {
       "path": "public/data/hex/pop/1500.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "b8534e1a3bbc80896bd157aaf8d183250139e7fd369f8f0b047a9a65ecb2a20d"
+      "bytes": 169114,
+      "sha256": "2f803ba3b17afc9d714423427f92f18d5d4f62c77260e706042f644859918584"
     },
     {
       "path": "public/data/hex/pop/1600.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "43685dbd3c78ac41d78d331496db2c3a7f87adb1093d881ffd99cecae6c656e0"
+      "bytes": 169114,
+      "sha256": "f48e23d1765fc787903f64e1656ec6333a620631ede61c8cdeb25539222cc2c6"
     },
     {
       "path": "public/data/hex/pop/1700.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "b360519c714658b9988530a822d0411f31388416ce48330b7d016b21e4890480"
+      "bytes": 169114,
+      "sha256": "bf218c760dae277b54bb338a45f69f132eba8433250c6d8455cfc6c569f710da"
     },
     {
       "path": "public/data/hex/pop/1750.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "37a3be988b00bb6c7b261eee0328bd851fd8cf3e0963c32b3eab949f776231d5"
+      "bytes": 169114,
+      "sha256": "f45ce702b55ffd159ddde0d504bab1e576493d1b558fc533f6907a569e7eebe2"
     },
     {
       "path": "public/data/hex/pop/1800.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "a336c9528eddf0987e4ba3e838fdc9c2cd7dd280ac38864cd63114fa3203ba89"
+      "bytes": 169114,
+      "sha256": "904564abc82cef9d302766fdaa44b804b1d8613ff2b6a402ecbee3e1bfcc6ae7"
     },
     {
       "path": "public/data/hex/pop/1850.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "2847528e089d7c01ced3c8785bb319194311769ac2d0939b43b9ef256739c193"
+      "bytes": 169114,
+      "sha256": "33dce4dbdd28b8251f03c54ba7d3880c3089f43917b91793881bc5cb335c4ea5"
     },
     {
       "path": "public/data/hex/pop/1900.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "4f2bbd3e2715dc63e396661ed75b1ad37e892d0805ffb2a1c4098882b7a67caa"
+      "bytes": 169114,
+      "sha256": "e8ec442d70ccabb5e6619c86f60fa9867ad9ddecbde7e976a0752b670a94820f"
     },
     {
       "path": "public/data/hex/pop/1920.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "86aa70d47434484107d0fe2cceb8737ff55c729fe0974dce3f900f4b825be6a3"
+      "bytes": 169114,
+      "sha256": "ee2d9bba7d7989d2e3351b5f7c3097192560aafc59f1bebedccf8805974d9ff9"
     },
     {
       "path": "public/data/hex/pop/1940.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "eb882def433b8efdb934377d7c11eb8971428449841bcd9efb9123bf1d0ad1a9"
+      "bytes": 169114,
+      "sha256": "cff1187fcab51854d2d81bcf38e260ff45205875cf910eae2427a462f460bcd0"
     },
     {
       "path": "public/data/hex/pop/1950.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "5f22852680147336867eca7b977b938e732b9eeb0aacd1c2518cb88df7bb5b89"
+      "bytes": 169114,
+      "sha256": "16797a43184b5de764a003f05a83208f18f6d70b54369cc5e76350e5d774db1a"
     },
     {
       "path": "public/data/hex/pop/1975.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "cdd08c874a7d2f36bbaad292b48c90be3ed6a6d6b2d968435434b01b3384258c"
+      "bytes": 169114,
+      "sha256": "672a73bb85b35c9c061232d82b8a81db9a05ba1b982217a6763430c64b803623"
     },
     {
       "path": "public/data/hex/pop/2000.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "2723a298896fd8ebbc6e4d3bdb5dde1b7f302049ac85dfd0ec5b1063fe49314c"
+      "bytes": 169114,
+      "sha256": "08835d61febbeb8cc23c35c33f461641f75307ae191286d98d38f1a3aa9d3f72"
     },
     {
       "path": "public/data/hex/pop/2025.bin",
       "present": true,
-      "bytes": 169116,
-      "sha256": "9def9e3962509b3e312239155b253ff25abaeb56dff86c5f836515bbe8fc5463"
+      "bytes": 169114,
+      "sha256": "a4582ee1bed1c15cb81451e972277776f5549fb057e83427f6a438a14b0e3b40"
     }
   ],
   "metadata_sources_as_recorded": {
     "cities": "Reba, Reitsma & Seto (2016), Spatializing 6,000 years of global urbanization, Scientific Data 3:160034 (Chandler and Modelski)",
     "elevation": "AWS Terrain Tiles (Mapzen; SRTM, GMTED2010, ETOPO1 and others)",
     "wonders": "Wikidata (CC0): World Heritage properties and the Seven Wonders of the Ancient World",
-    "population": "Stadestér population rasters (MIT), built on HYDE 3.x (Klein Goldewijk et al., CC BY 4.0)"
+    "population": "Stadestér population rasters (MIT), built on HYDE 3.x (Klein Goldewijk et al., CC BY 4.0)",
+    "researchedCities": "Dated Wikidata P1082/P585 city observations (CC0), Natural Earth coordinates (public domain); original replies/claims in data/research/city-expansion-source-audit.json and bulk-source-audit.json. Selected current names in current-city-labels.json (CC0). Administrative scopes vary; not uniform metropolitan populations.",
+    "cityOwnership": "Source coordinates intersected with the map polity polygons; same date/overlap ordering as tile owners. See data/build-city-ownership.py. Coastal markers may move one hex; unresolved mismatches are withheld."
   },
   "slots": [
     {
@@ -653,11 +629,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -2550,
-          -2200,
-          -1850
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -2631,9 +2603,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -670
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -3804,10 +3774,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -585,
-          -435
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -4025,9 +3992,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -485
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -5268,16 +5233,8 @@
           -360
         ],
         "army": [],
-        "wealth": [
-          -515,
-          -440,
-          -360
-        ],
-        "tech": [
-          -515,
-          -440,
-          -360
-        ]
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -6205,9 +6162,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -290
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -6299,9 +6254,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -300
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -8079,19 +8032,9 @@
           -180,
           -75
         ],
-        "army": [
-          -285,
-          -180,
-          -75
-        ],
-        "wealth": [
-          -285
-        ],
-        "tech": [
-          -285,
-          -180,
-          -75
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -8673,11 +8616,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -280,
-          -190,
-          -100
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -9899,11 +9838,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -170,
-          1,
-          165
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -10341,17 +10276,9 @@
           -30,
           100
         ],
-        "army": [
-          -155,
-          -30,
-          100
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          -155,
-          -30,
-          100
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -10609,11 +10536,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          -135,
-          30,
-          170
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -12775,20 +12698,9 @@
           300,
           535
         ],
-        "army": [
-          70,
-          300,
-          535
-        ],
-        "wealth": [
-          70,
-          535
-        ],
-        "tech": [
-          70,
-          300,
-          535
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -13248,11 +13160,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          85,
-          150,
-          210
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -13380,11 +13288,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          160,
-          285,
-          415
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -13940,17 +13844,9 @@
           430,
           580
         ],
-        "army": [
-          280,
-          430,
-          580
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          280,
-          430,
-          580
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -14430,9 +14326,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          290
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -16286,11 +16180,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          425,
-          480,
-          530
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -17276,15 +17166,9 @@
           655,
           790
         ],
-        "army": [
-          790
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          520,
-          655,
-          790
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -20590,11 +20474,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          655,
-          735,
-          815
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -20743,15 +20623,9 @@
           665,
           765
         ],
-        "army": [
-          665,
-          765
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          665,
-          765
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -21107,15 +20981,9 @@
         "population": [
           760
         ],
-        "army": [
-          760
-        ],
-        "wealth": [
-          760
-        ],
-        "tech": [
-          760
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -21500,15 +21368,9 @@
           680,
           730
         ],
-        "army": [
-          680,
-          730
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          680,
-          730
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -22504,13 +22366,9 @@
         "population": [
           795
         ],
-        "army": [
-          795
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          795
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -22580,9 +22438,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          825
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -24651,15 +24507,9 @@
           900,
           1010
         ],
-        "army": [
-          900,
-          1010
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          900,
-          1010
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -25695,9 +25545,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          960
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -26339,9 +26187,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          990
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -27827,13 +27673,9 @@
         "population": [
           865
         ],
-        "army": [
-          865
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          865
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -28935,9 +28777,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          945
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -29463,13 +29303,9 @@
         "population": [
           935
         ],
-        "army": [
-          935
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          935
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -32209,13 +32045,9 @@
         "population": [
           1010
         ],
-        "army": [
-          1010
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1010
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -32317,9 +32149,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          995
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -34126,15 +33956,9 @@
           1060,
           1185
         ],
-        "army": [
-          1060,
-          1185
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1060,
-          1185
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -34277,17 +34101,9 @@
           1050,
           1340
         ],
-        "army": [
-          1050,
-          1340
-        ],
-        "wealth": [
-          1050
-        ],
-        "tech": [
-          1050,
-          1340
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -34657,9 +34473,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1090
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -34812,10 +34626,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1075,
-          1155
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -37021,13 +36832,11 @@
         "population": [],
         "army": [],
         "wealth": [],
-        "tech": [
-          1335
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
-      "research_status": "review_existing"
+      "research_status": "gap"
     },
     {
       "qid": "Q202266",
@@ -37092,10 +36901,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1135,
-          1320
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -37523,9 +37329,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1120
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -37997,9 +37801,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1160
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -40585,13 +40387,9 @@
         "population": [
           1120
         ],
-        "army": [
-          1120
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1120
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -41772,10 +41570,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1065,
-          1120
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -42448,10 +42243,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1120,
-          1285
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -45453,9 +45245,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1260
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -49843,13 +49633,9 @@
         "population": [
           1330
         ],
-        "army": [
-          1330
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1330
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -52775,9 +52561,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1385
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -52951,15 +52735,9 @@
         "population": [
           1400
         ],
-        "army": [
-          1400
-        ],
-        "wealth": [
-          1400
-        ],
-        "tech": [
-          1400
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -53841,9 +53619,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1415
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -54444,15 +54220,9 @@
           1420,
           1510
         ],
-        "army": [
-          1420,
-          1510
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1420,
-          1510
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -55730,13 +55500,11 @@
         "population": [],
         "army": [],
         "wealth": [],
-        "tech": [
-          1420
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
-      "research_status": "review_existing"
+      "research_status": "gap"
     },
     {
       "qid": "Q207521",
@@ -57522,13 +57290,9 @@
         "population": [
           1530
         ],
-        "army": [
-          1530
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1530
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -59369,10 +59133,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1355,
-          1495
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -61157,10 +60918,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1410,
-          1475
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -61331,15 +61089,9 @@
           1415,
           1510
         ],
-        "army": [
-          1415,
-          1510
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1415,
-          1510
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -62483,11 +62235,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1455,
-          1510,
-          1565
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -63841,9 +63589,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1525
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -63938,10 +63684,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1495,
-          1550
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -64863,13 +64606,9 @@
         "population": [
           1565
         ],
-        "army": [
-          1565
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1565
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -65363,13 +65102,9 @@
         "population": [
           1570
         ],
-        "army": [
-          1570
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1570
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -67411,9 +67146,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1680
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -67587,13 +67320,9 @@
         "population": [
           1615
         ],
-        "army": [
-          1615
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1615
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -67853,9 +67582,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1660
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -69407,16 +69134,9 @@
           1635,
           1695
         ],
-        "army": [
-          1575,
-          1635
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1575,
-          1635,
-          1695
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -69498,9 +69218,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1610
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -69796,13 +69514,9 @@
         "population": [
           1705
         ],
-        "army": [
-          1705
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1705
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -70112,9 +69826,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1720
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -71177,17 +70889,9 @@
           1580,
           1695
         ],
-        "army": [
-          1580,
-          1695
-        ],
-        "wealth": [
-          1580
-        ],
-        "tech": [
-          1580,
-          1695
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -72274,14 +71978,9 @@
           1590,
           1735
         ],
-        "army": [
-          1735
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1590,
-          1735
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -73071,13 +72770,9 @@
         "population": [
           1700
         ],
-        "army": [
-          1700
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1700
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -73359,13 +73054,9 @@
         "population": [
           1605
         ],
-        "army": [
-          1605
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1605
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -74335,9 +74026,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1720
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -74546,10 +74235,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1640,
-          1715
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -75719,13 +75405,9 @@
         "population": [
           1685
         ],
-        "army": [
-          1685
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1685
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -77037,9 +76719,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1750
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -77449,13 +77129,9 @@
         "population": [
           1750
         ],
-        "army": [
-          1750
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1750
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -79281,13 +78957,9 @@
         "population": [
           1830
         ],
-        "army": [
-          1830
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1830
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -79447,9 +79119,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1790
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -81717,15 +81387,9 @@
         "population": [
           1815
         ],
-        "army": [
-          1815
-        ],
-        "wealth": [
-          1815
-        ],
-        "tech": [
-          1815
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -81983,9 +81647,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1810
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -82149,13 +81811,9 @@
         "population": [
           1820
         ],
-        "army": [
-          1820
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1820
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -82605,13 +82263,9 @@
         "population": [
           1795
         ],
-        "army": [
-          1795
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1795
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -83849,13 +83503,9 @@
         "population": [
           1825
         ],
-        "army": [
-          1825
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1825
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -84545,13 +84195,9 @@
         "population": [
           1780
         ],
-        "army": [
-          1780
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1780
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -92999,9 +92645,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1875
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -93047,13 +92691,9 @@
         "population": [
           1850
         ],
-        "army": [
-          1850
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1850
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -94139,15 +93779,9 @@
         "population": [
           1900
         ],
-        "army": [
-          1900
-        ],
-        "wealth": [
-          1900
-        ],
-        "tech": [
-          1900
-        ]
+        "army": [],
+        "wealth": [],
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -94467,13 +94101,9 @@
         "population": [
           1885
         ],
-        "army": [
-          1885
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1885
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -96927,9 +96557,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1855
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -97039,13 +96667,9 @@
         "population": [
           1870
         ],
-        "army": [
-          1870
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1870
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -98575,13 +98199,9 @@
         "population": [
           1905
         ],
-        "army": [
-          1905
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1905
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -100597,9 +100217,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1925
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -105045,9 +104663,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1930
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -106283,9 +105899,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1935
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -108929,9 +108543,7 @@
         ],
         "army": [],
         "wealth": [],
-        "tech": [
-          1990
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -109927,13 +109539,9 @@
         "population": [
           1990
         ],
-        "army": [
-          1990
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1990
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -111589,13 +111197,11 @@
         "population": [],
         "army": [],
         "wealth": [],
-        "tech": [
-          1955
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
-      "research_status": "review_existing"
+      "research_status": "gap"
     },
     {
       "qid": "Q869",
@@ -118699,13 +118305,9 @@
         "population": [
           1995
         ],
-        "army": [
-          1995
-        ],
+        "army": [],
         "wealth": [],
-        "tech": [
-          1995
-        ]
+        "tech": []
       },
       "legacy_wealth_compatible_with_tile_gdp": false,
       "baseline": "grid/terrain available; spatial scope not audited per slot",
@@ -121483,11 +121085,12 @@
         ]
       ],
       "size_proxy": 4.64,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121517,11 +121120,12 @@
         ]
       ],
       "size_proxy": 0.97,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121551,11 +121155,12 @@
         ]
       ],
       "size_proxy": 1.64,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121585,11 +121190,12 @@
         ]
       ],
       "size_proxy": 5.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121619,11 +121225,12 @@
         ]
       ],
       "size_proxy": 6.17,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121653,11 +121260,12 @@
         ]
       ],
       "size_proxy": 1.88,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121687,11 +121295,12 @@
         ]
       ],
       "size_proxy": 2.88,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121721,11 +121330,12 @@
         ]
       ],
       "size_proxy": 7.46,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121755,11 +121365,12 @@
         ]
       ],
       "size_proxy": 3.2,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121789,11 +121400,12 @@
         ]
       ],
       "size_proxy": 9.83,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121857,11 +121469,12 @@
         ]
       ],
       "size_proxy": 8.32,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121891,11 +121504,12 @@
         ]
       ],
       "size_proxy": 8.86,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121925,11 +121539,12 @@
         ]
       ],
       "size_proxy": 10.27,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121959,11 +121574,12 @@
         ]
       ],
       "size_proxy": 8.74,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121993,11 +121609,12 @@
         ]
       ],
       "size_proxy": 4.43,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122027,11 +121644,12 @@
         ]
       ],
       "size_proxy": 1.44,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122061,11 +121679,12 @@
         ]
       ],
       "size_proxy": 4.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122095,11 +121714,12 @@
         ]
       ],
       "size_proxy": 2.5,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122167,11 +121787,12 @@
         ]
       ],
       "size_proxy": 14.71,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122205,11 +121826,12 @@
         ]
       ],
       "size_proxy": 1.34,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122269,11 +121891,12 @@
         ]
       ],
       "size_proxy": 6.94,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122307,11 +121930,12 @@
         ]
       ],
       "size_proxy": 9.69,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122341,11 +121965,12 @@
         ]
       ],
       "size_proxy": 4.47,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122519,11 +122144,12 @@
         ]
       ],
       "size_proxy": 26.99,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122595,11 +122221,12 @@
         ]
       ],
       "size_proxy": 57.09,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122693,11 +122320,12 @@
         ]
       ],
       "size_proxy": 8.61,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122727,11 +122355,12 @@
         ]
       ],
       "size_proxy": 6.95,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122821,11 +122450,12 @@
         ]
       ],
       "size_proxy": 6.98,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122855,11 +122485,12 @@
         ]
       ],
       "size_proxy": 3.76,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -122919,11 +122550,12 @@
         ]
       ],
       "size_proxy": 13.82,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123043,11 +122675,12 @@
         ]
       ],
       "size_proxy": 4.22,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123077,11 +122710,12 @@
         ]
       ],
       "size_proxy": 3.92,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123111,11 +122745,12 @@
         ]
       ],
       "size_proxy": 1.84,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123213,11 +122848,12 @@
         ]
       ],
       "size_proxy": 1.91,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123247,11 +122883,12 @@
         ]
       ],
       "size_proxy": 2.99,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123285,11 +122922,12 @@
         ]
       ],
       "size_proxy": 2.85,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123425,11 +123063,12 @@
         ]
       ],
       "size_proxy": 22.29,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123519,11 +123158,12 @@
         ]
       ],
       "size_proxy": 3.26,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123591,11 +123231,12 @@
         ]
       ],
       "size_proxy": 12.58,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123655,11 +123296,12 @@
         ]
       ],
       "size_proxy": 11.45,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123689,11 +123331,12 @@
         ]
       ],
       "size_proxy": 15.54,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123727,11 +123370,12 @@
         ]
       ],
       "size_proxy": 8.05,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123821,11 +123465,12 @@
         ]
       ],
       "size_proxy": 8.37,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123855,11 +123500,12 @@
         ]
       ],
       "size_proxy": 11.97,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123927,11 +123573,12 @@
         ]
       ],
       "size_proxy": 2.48,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -123995,11 +123642,12 @@
         ]
       ],
       "size_proxy": 0.24,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124059,11 +123707,12 @@
         ]
       ],
       "size_proxy": 14.05,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124123,11 +123772,12 @@
         ]
       ],
       "size_proxy": 8.17,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124157,11 +123807,12 @@
         ]
       ],
       "size_proxy": 4.0,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124221,11 +123872,12 @@
         ]
       ],
       "size_proxy": 6.85,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124255,11 +123907,12 @@
         ]
       ],
       "size_proxy": 2.66,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124395,11 +124048,12 @@
         ]
       ],
       "size_proxy": 18.1,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124429,11 +124083,12 @@
         ]
       ],
       "size_proxy": 10.5,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124467,11 +124122,12 @@
         ]
       ],
       "size_proxy": 4.15,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124501,11 +124157,12 @@
         ]
       ],
       "size_proxy": 3.93,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124577,11 +124234,12 @@
         ]
       ],
       "size_proxy": 10.24,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124611,11 +124269,12 @@
         ]
       ],
       "size_proxy": 3.57,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -124893,11 +124552,12 @@
         ]
       ],
       "size_proxy": 10.6,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125097,11 +124757,12 @@
         ]
       ],
       "size_proxy": 16.35,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125165,11 +124826,12 @@
         ]
       ],
       "size_proxy": 8.75,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125233,11 +124895,12 @@
         ]
       ],
       "size_proxy": 6.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125301,11 +124964,12 @@
         ]
       ],
       "size_proxy": 4.55,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125335,11 +124999,12 @@
         ]
       ],
       "size_proxy": 9.67,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125369,11 +125034,12 @@
         ]
       ],
       "size_proxy": 9.81,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125403,11 +125069,12 @@
         ]
       ],
       "size_proxy": 0.99,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125437,11 +125104,12 @@
         ]
       ],
       "size_proxy": 4.58,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125471,11 +125139,12 @@
         ]
       ],
       "size_proxy": 3.08,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125569,11 +125238,12 @@
         ]
       ],
       "size_proxy": 3.15,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125603,11 +125273,12 @@
         ]
       ],
       "size_proxy": 2.19,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125637,11 +125308,12 @@
         ]
       ],
       "size_proxy": 10.08,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125671,11 +125343,12 @@
         ]
       ],
       "size_proxy": 1.56,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125705,11 +125378,12 @@
         ]
       ],
       "size_proxy": 1.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125739,11 +125413,12 @@
         ]
       ],
       "size_proxy": 13.58,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125777,11 +125452,12 @@
         ]
       ],
       "size_proxy": 7.11,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125811,11 +125487,12 @@
         ]
       ],
       "size_proxy": 2.15,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125887,11 +125564,12 @@
         ]
       ],
       "size_proxy": 2.62,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125925,11 +125603,12 @@
         ]
       ],
       "size_proxy": 3.16,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125959,11 +125638,12 @@
         ]
       ],
       "size_proxy": 3.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -125993,11 +125673,12 @@
         ]
       ],
       "size_proxy": 5.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126027,11 +125708,12 @@
         ]
       ],
       "size_proxy": 1.38,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126061,11 +125743,12 @@
         ]
       ],
       "size_proxy": 4.56,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126125,11 +125808,12 @@
         ]
       ],
       "size_proxy": 5.31,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126159,11 +125843,12 @@
         ]
       ],
       "size_proxy": 7.95,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126193,11 +125878,12 @@
         ]
       ],
       "size_proxy": 3.96,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126227,11 +125913,12 @@
         ]
       ],
       "size_proxy": 5.41,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126299,11 +125986,12 @@
         ]
       ],
       "size_proxy": 1.1,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126333,11 +126021,12 @@
         ]
       ],
       "size_proxy": 13.67,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126367,11 +126056,12 @@
         ]
       ],
       "size_proxy": 2.47,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126405,11 +126095,12 @@
         ]
       ],
       "size_proxy": 4.33,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126439,11 +126130,12 @@
         ]
       ],
       "size_proxy": 6.8,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126473,11 +126165,12 @@
         ]
       ],
       "size_proxy": 8.0,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126507,11 +126200,12 @@
         ]
       ],
       "size_proxy": 2.77,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126541,11 +126235,12 @@
         ]
       ],
       "size_proxy": 5.57,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126609,11 +126304,12 @@
         ]
       ],
       "size_proxy": 8.71,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126643,11 +126339,12 @@
         ]
       ],
       "size_proxy": 3.75,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126677,11 +126374,12 @@
         ]
       ],
       "size_proxy": 10.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126745,11 +126443,12 @@
         ]
       ],
       "size_proxy": 8.8,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126779,11 +126478,12 @@
         ]
       ],
       "size_proxy": 5.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126817,11 +126517,12 @@
         ]
       ],
       "size_proxy": 7.15,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126851,11 +126552,12 @@
         ]
       ],
       "size_proxy": 2.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126885,11 +126587,12 @@
         ]
       ],
       "size_proxy": 4.33,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126919,11 +126622,12 @@
         ]
       ],
       "size_proxy": 8.06,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126953,11 +126657,12 @@
         ]
       ],
       "size_proxy": 5.95,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -126987,11 +126692,12 @@
         ]
       ],
       "size_proxy": 3.12,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127021,11 +126727,12 @@
         ]
       ],
       "size_proxy": 7.43,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127055,11 +126762,12 @@
         ]
       ],
       "size_proxy": 4.83,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127089,11 +126797,12 @@
         ]
       ],
       "size_proxy": 1.49,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127127,11 +126836,12 @@
         ]
       ],
       "size_proxy": 13.77,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127161,11 +126871,12 @@
         ]
       ],
       "size_proxy": 1.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127199,11 +126910,12 @@
         ]
       ],
       "size_proxy": 4.54,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127267,11 +126979,12 @@
         ]
       ],
       "size_proxy": 1.43,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127369,11 +127082,12 @@
         ]
       ],
       "size_proxy": 12.83,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127493,11 +127207,12 @@
         ]
       ],
       "size_proxy": 4.53,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127523,11 +127238,12 @@
         ]
       ],
       "size_proxy": 0.55,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127553,11 +127269,12 @@
         ]
       ],
       "size_proxy": 0.42,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127583,11 +127300,12 @@
         ]
       ],
       "size_proxy": 0.28,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -127613,11 +127331,12 @@
         ]
       ],
       "size_proxy": 0.12,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128033,11 +127752,12 @@
         ]
       ],
       "size_proxy": 6.87,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128153,11 +127873,12 @@
         ]
       ],
       "size_proxy": 3.0,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128183,11 +127904,12 @@
         ]
       ],
       "size_proxy": 6.26,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128213,11 +127935,12 @@
         ]
       ],
       "size_proxy": 4.1,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128243,11 +127966,12 @@
         ]
       ],
       "size_proxy": 2.0,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128333,11 +128057,12 @@
         ]
       ],
       "size_proxy": 0.16,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128513,11 +128238,12 @@
         ]
       ],
       "size_proxy": 0.18,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128753,11 +128479,12 @@
         ]
       ],
       "size_proxy": 3.93,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128783,11 +128510,12 @@
         ]
       ],
       "size_proxy": 4.03,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -128873,11 +128601,12 @@
         ]
       ],
       "size_proxy": 0.72,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129173,11 +128902,12 @@
         ]
       ],
       "size_proxy": 0.23,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129203,11 +128933,12 @@
         ]
       ],
       "size_proxy": 3.87,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129233,11 +128964,12 @@
         ]
       ],
       "size_proxy": 4.19,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129683,11 +129415,12 @@
         ]
       ],
       "size_proxy": 0.65,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129743,11 +129476,12 @@
         ]
       ],
       "size_proxy": 0.22,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129863,11 +129597,12 @@
         ]
       ],
       "size_proxy": 0.25,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129923,11 +129658,12 @@
         ]
       ],
       "size_proxy": 6.29,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -129953,11 +129689,12 @@
         ]
       ],
       "size_proxy": 1.09,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130013,11 +129750,12 @@
         ]
       ],
       "size_proxy": 4.75,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130103,11 +129841,12 @@
         ]
       ],
       "size_proxy": 3.48,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130133,11 +129872,12 @@
         ]
       ],
       "size_proxy": 10.62,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130193,11 +129933,12 @@
         ]
       ],
       "size_proxy": 13.78,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130283,11 +130024,12 @@
         ]
       ],
       "size_proxy": 0.36,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -130313,11 +130055,12 @@
         ]
       ],
       "size_proxy": 5.3,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,

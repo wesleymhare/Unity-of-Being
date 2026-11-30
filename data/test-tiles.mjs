@@ -150,7 +150,9 @@ const named = json('hex/names.json');
 check(Object.entries(named.names).every(([h, n]) => board.slot[Number(h)] >= 0 && typeof n === 'string' && n.trim() && !n.startsWith('Near ')), 'tile names use supported places or honest locators, no nearest-place guesses');
 check(/^Paris(?: ·|$)/.test(named.names[G.hexAt(2.35, 48.86)]) && /^Berlin(?: ·|$)/.test(named.names[G.hexAt(13.4, 52.52)]), 'known urban tiles retain their geographical names, disambiguated where necessary');
 check(Object.keys(named.names).length === board.size && new Set(Object.values(named.names).map((n) => n.normalize('NFKC').toUpperCase())).size === board.size, 'every tile has a unique title, including after uppercase display');
-check(named.names[G.hexAt(-65, -5)]?.startsWith('Tile · ') && !named.names[G.hexAt(1.4, 51.1)], 'unsupported region guesses use coordinates; the removed Channel tile has no label');
+check(named.names[G.hexAt(-65, -5)] !== 'Amazon basin' && !named.names[G.hexAt(1.4, 51.1)], 'broad region guesses remain withheld and the removed Channel tile has no label');
+const nameAudit = JSON.parse(readFileSync(`${repo}/data/research/tile-names-audit.json`, 'utf8'));
+check(nameAudit.named_settlements >= 24000 && nameAudit.methods.geonames_settlement_in_tile > 18000 && named.attribution.includes('GeoNames'), 'the larger gazetteer adds exact-tile names with attribution');
 
 const C = await import(pathToFileURL(`${repo}/src/hex/cities.ts`).href);
 check(meta.cities.every((c) => Array.isArray(c.polities)), 'all cities carry polygon membership for historical ownership checks');
@@ -166,25 +168,48 @@ for (const year of years) {
     for (const k of c.polities) if (props[k].s <= year && props[k].e >= year) point = k;
     const o = own[board.slot[c.h]];
     if (!(point < 0 ? o === -1 : o === point || props[point].q && props[point].q === props[o]?.q)) correctlyOwned = false;
-    for (let j = 0; j < i; j++) if (G.hexDistance(c.h, shown[j].h) <= 4) separated = false;
+    for (let j = 0; j < i; j++) if (G.hexDistance(c.h, shown[j].h) < 4) separated = false;
   }
 }
-check(separated, `no displayed cities within four hex steps in ${years.length} historical/modern sample years`);
+check(separated, `displayed cities are at least four hex steps apart in ${years.length} historical/modern sample years`);
 check(correctlyOwned, 'displayed city tiles agree with the polity at their actual source point, or remain unowned');
 const added = meta.cities.filter((c) => c.src?.startsWith('Wikidata '));
-check(added.length === 4 && added.every((c) => !D.cityPopulation(c, c.p[0] - 1) && !D.cityPopulation(c, 2027)), 'four new cities appear only within their evidence bounds');
+const sourceAudit = JSON.parse(readFileSync(`${repo}/data/research/bulk-source-audit.json`, 'utf8'));
+const expectedAdditions = 4 + sourceAudit.reduce((n, a) => n + a.cities.length, 0);
+check(added.length === expectedAdditions && added.every((c) => !D.cityPopulation(c, c.p[0] - 1) && !D.cityPopulation(c, 2027)), 'all added cities appear only within their source date bounds');
 let addedOwners = true;
 for (const c of added) for (let y = c.p[0]; y <= c.until; y++) {
   const placed = C.placedCities(board, y, props).find((p) => p.q === c.q);
   if (!placed || props[board.ownersAt(y, props)[board.slot[placed.h]]]?.q !== c.owner) addedOwners = false;
 }
-check(addedOwners && added.every((c) => C.spacedCities(C.placedCities(board, 2026, props), 2026).some((p) => p.q === c.q)), 'all four additions are shown in 2026 and have the right polity throughout their supported years');
+const shownNow = C.spacedCities(C.placedCities(board, 2026, props), 2026);
+check(addedOwners && added.filter((c) => shownNow.some((p) => p.q === c.q)).length >= 50, 'the larger city batch is visible and each addition has the right polity throughout its supported years');
 const testCity = (n, h, p) => ({ n, h, p: [2000, p], lng: 0, lat: 0 });
 const origin = G.hexAt(179.9, 0), wrappedNeighbour = G.hexAt(-179.9, 0);
 check(C.spacedCities([testCity('A', origin, 10), testCity('B', wrappedNeighbour, 1)], 2026).length === 1, 'city exclusion wraps across the date line');
-const radial = Array.from({ length: G.CELLS }, (_, h) => h).filter((h) => G.hexDistance(origin, h) === 4 || G.hexDistance(origin, h) === 5);
-const at4 = radial.find((h) => G.hexDistance(origin, h) === 4), at5 = radial.find((h) => G.hexDistance(origin, h) === 5);
-check(C.spacedCities([testCity('A', origin, 10), testCity('B', at4, 1)], 2026).length === 1 && C.spacedCities([testCity('A', origin, 10), testCity('B', at5, 1)], 2026).length === 2, 'four steps is excluded and five steps is allowed');
+const radial = Array.from({ length: G.CELLS }, (_, h) => h).filter((h) => G.hexDistance(origin, h) === 3 || G.hexDistance(origin, h) === 4);
+const at3 = radial.find((h) => G.hexDistance(origin, h) === 3), at4 = radial.find((h) => G.hexDistance(origin, h) === 4);
+check(C.spacedCities([testCity('A', origin, 10), testCity('B', at3, 1)], 2026).length === 1 && C.spacedCities([testCity('A', origin, 10), testCity('B', at4, 1)], 2026).length === 2, 'three steps is excluded and four steps is allowed');
+
+const modernBaked = JSON.parse(B.bake());
+const modern = R.tileEconomy(board, 2022, props, mad, food, gridFor(2022), modernBaked);
+let wealthConserves = true, wealthCoverage = 0, unplacedWealth = 0;
+for (const a of sourceAudit.filter((a) => a.wealth)) {
+  const total = modern.research.polities.get(a.qid), expected = a.wealth.wealth_total_2011usd / D.USD_PER_GOLD;
+  if (!total || total.goldFrom !== 'research') {
+    const entry = modernBaked.polities[a.qid];
+    if (!entry.slots[modern.research.era.id]?.warnings.some((w) => w.includes('no people on its land'))) wealthConserves = false;
+    unplacedWealth++;
+  } else if (Math.abs(total.gold - expected) > expected * 1e-10) wealthConserves = false;
+  if (total?.goldFrom === 'research') wealthCoverage += total.tiles;
+}
+check(wealthConserves && wealthCoverage > 10000 && unplacedWealth < 10, 'mapped annual output totals reconcile to tile sums; unmapped small states are explicitly flagged');
+const firstWealth = sourceAudit.find((a) => a.wealth), modernEra = modern.research.era.id;
+const sourceSlot = modern.research.polities.get(firstWealth.qid).slot;
+check(R.wealthTotalAt(sourceSlot, 2015) === undefined && R.wealthTotalAt(sourceSlot, 2016) > 0 && R.wealthTotalAt(sourceSlot, 2027) === undefined, 'modern annual output anchors respect their explicit bounds');
+check(Object.values(modernBaked.polities).flatMap((p) => Object.values(p.slots)).filter((s) => s.goldTotal !== undefined).every((s) => s.population === undefined), 'wealth source populations do not replace population grid totals');
+check(sourceAudit.filter((a) => a.wealth).every((a) => Math.abs(a.wealth.wealth_total_2011usd - a.wealth.gdppc_2011usd * a.wealth.population_thousands * 1000) < 1), 'annual output anchors use the documented source quantities and thousands-to-people conversion');
+check(meta.cities.find((c) => c.q === 'Q1520')?.n === 'Astana', 'the expanded city batch uses the reviewed current name Astana');
 
 console.log(failures ? `\n${failures} check(s) failed` : '\nall tiles checks passed');
 process.exit(failures ? 1 : 0);

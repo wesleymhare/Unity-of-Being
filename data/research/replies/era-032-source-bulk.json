@@ -1,0 +1,77 @@
+{
+  "qid": "Q1028",
+  "name": "Morocco",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Morocco",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Rabat",
+        "lat": 34.025307,
+        "lng": -6.836408,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q1028-EF2DF7B3-8610-45B5-9021-C42B8E5CF783; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Agadir",
+        "qid": "Q170525",
+        "lat": 30.439988,
+        "lng": -9.620044,
+        "from": 2023,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2023,
+            "population": 538000
+          }
+        ],
+        "scope": "Population of the Wikidata Q170525 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q170525$f15c911f-4d2e-6f80-724f-fb481e721e42",
+        "lastrevid": 2571912592,
+        "src": "Wikidata Q170525 P1082/P585 (CC0), 2023; https://www.wikidata.org/wiki/Q170525#P1082",
+        "source_references": [
+          {
+            "hash": "0094002b74fc8a093bb0cf3ed992e36930a8dd0e",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "9b3abaf2474cf60a9688dba320551e2055c1b93e",
+                  "datavalue": {
+                    "value": "https://www.citypopulation.de/en/morocco/cities/?cityid=1342",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

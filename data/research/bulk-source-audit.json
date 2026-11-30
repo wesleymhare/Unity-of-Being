@@ -1,0 +1,5056 @@
+[
+  {
+    "packet": "era-018",
+    "qid": "Q1000",
+    "name": "Gabon",
+    "wealth": {
+      "code": "GAB",
+      "name": "Gabon",
+      "year": 2022,
+      "gdppc_2011usd": 15720.901058150084,
+      "population_thousands": 2292.19,
+      "sheet_row": 41129,
+      "wealth_total_2011usd": 36035292196.48104,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Libreville",
+        "qid": "Q3825",
+        "claim": "Q3825$2a953213-4e46-f90c-66be-1d1674e623e4",
+        "lastrevid": 2576110460
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-018-source-bulk.json"
+  },
+  {
+    "packet": "era-019",
+    "qid": "Q1005",
+    "name": "Republic of The Gambia",
+    "wealth": {
+      "code": "GMB",
+      "name": "Gambia",
+      "year": 2022,
+      "gdppc_2011usd": 2010.5322346934486,
+      "population_thousands": 2316.19955211222,
+      "sheet_row": 45009,
+      "wealth_total_2011usd": 4656793861.504146,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-019-source-bulk.json"
+  },
+  {
+    "packet": "era-020",
+    "qid": "Q1006",
+    "name": "Guinea",
+    "wealth": {
+      "code": "GIN",
+      "name": "Guinea",
+      "year": 2022,
+      "gdppc_2011usd": 1809.2665668339273,
+      "population_thousands": 13087.213349674757,
+      "sheet_row": 44233,
+      "wealth_total_2011usd": 23678257566.58919,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-020-source-bulk.json"
+  },
+  {
+    "packet": "era-021",
+    "qid": "Q1007",
+    "name": "Guinea-Bissau",
+    "wealth": {
+      "code": "GNB",
+      "name": "Guinea-Bissau",
+      "year": 2022,
+      "gdppc_2011usd": 1625.3875971486987,
+      "population_thousands": 2005.2533969895399,
+      "sheet_row": 45785,
+      "wealth_total_2011usd": 3259314000.607094,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-021-source-bulk.json"
+  },
+  {
+    "packet": "era-022",
+    "qid": "Q1008",
+    "name": "Republic of Côte d'Ivoire",
+    "wealth": {
+      "code": "CIV",
+      "name": "Côte d'Ivoire",
+      "year": 2022,
+      "gdppc_2011usd": 4011.712273194948,
+      "population_thousands": 30279.34,
+      "sheet_row": 21729,
+      "wealth_total_2011usd": 121471999902.24272,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Yamoussoukro",
+        "qid": "Q3768",
+        "claim": "Q3768$df3d4604-4546-85cb-7128-8c51af82880f",
+        "lastrevid": 2576098217
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-022-source-bulk.json"
+  },
+  {
+    "packet": "era-023",
+    "qid": "Q1009",
+    "name": "Cameroon",
+    "wealth": {
+      "code": "CMR",
+      "name": "Cameroon",
+      "year": 2022,
+      "gdppc_2011usd": 2812.214739145369,
+      "population_thousands": 29417.31,
+      "sheet_row": 22505,
+      "wealth_total_2011usd": 82727792768.00845,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-023-source-bulk.json"
+  },
+  {
+    "packet": "era-024",
+    "qid": "Q1011",
+    "name": "Cabo Verde",
+    "wealth": {
+      "code": "CPV",
+      "name": "Cabo Verde",
+      "year": 2022,
+      "gdppc_2011usd": 7202.7671988606635,
+      "population_thousands": 590.2113027913068,
+      "sheet_row": 26385,
+      "wealth_total_2011usd": 4251154612.142044,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-024-source-bulk.json"
+  },
+  {
+    "packet": "era-025",
+    "qid": "Q1013",
+    "name": "Lesotho",
+    "wealth": {
+      "code": "LSO",
+      "name": "Lesotho",
+      "year": 2022,
+      "gdppc_2011usd": 2312.9582259665026,
+      "population_thousands": 2058.715485514898,
+      "sheet_row": 70617,
+      "wealth_total_2011usd": 4761722917.146305,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-025-source-bulk.json"
+  },
+  {
+    "packet": "era-026",
+    "qid": "Q1014",
+    "name": "Republic of Liberia",
+    "wealth": {
+      "code": "LBR",
+      "name": "Liberia",
+      "year": 2022,
+      "gdppc_2011usd": 811.2146171951392,
+      "population_thousands": 5216.327634261199,
+      "sheet_row": 67513,
+      "wealth_total_2011usd": 4231561224.9916244,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-026-source-bulk.json"
+  },
+  {
+    "packet": "era-027",
+    "qid": "Q1016",
+    "name": "Libya",
+    "wealth": {
+      "code": "LBY",
+      "name": "Libya",
+      "year": 2022,
+      "gdppc_2011usd": 12755.20378686715,
+      "population_thousands": 7169.19,
+      "sheet_row": 68289,
+      "wealth_total_2011usd": 91444479436.7701,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-027-source-bulk.json"
+  },
+  {
+    "packet": "era-028",
+    "qid": "Q1019",
+    "name": "Madagascar",
+    "wealth": {
+      "code": "MDG",
+      "name": "Madagascar",
+      "year": 2022,
+      "gdppc_2011usd": 1367.0937832263344,
+      "population_thousands": 28236.68,
+      "sheet_row": 75273,
+      "wealth_total_2011usd": 38602189686.95137,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-028-source-bulk.json"
+  },
+  {
+    "packet": "era-029",
+    "qid": "Q1020",
+    "name": "Malawi",
+    "wealth": {
+      "code": "MWI",
+      "name": "Malawi",
+      "year": 2022,
+      "gdppc_2011usd": 1190.0508476931934,
+      "population_thousands": 22238.84,
+      "sheet_row": 83809,
+      "wealth_total_2011usd": 26465350393.7133,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Lilongwe",
+        "qid": "Q3876",
+        "claim": "Q3876$bf7242a6-491a-1f50-eba6-8587f9e2fba3",
+        "lastrevid": 2576108698
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-029-source-bulk.json"
+  },
+  {
+    "packet": "era-030",
+    "qid": "Q1025",
+    "name": "Mauritania",
+    "wealth": {
+      "code": "MRT",
+      "name": "Mauritania",
+      "year": 2022,
+      "gdppc_2011usd": 3680.3662462241155,
+      "population_thousands": 4258.963274421454,
+      "sheet_row": 82257,
+      "wealth_total_2011usd": 15674544679.088856,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Nouakchott",
+        "qid": "Q3688",
+        "claim": "Q3688$66e7a3b7-4286-516d-35dd-3a0a78c02749",
+        "lastrevid": 2576108373
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-030-source-bulk.json"
+  },
+  {
+    "packet": "era-031",
+    "qid": "Q1027",
+    "name": "Mauritius",
+    "wealth": {
+      "code": "MUS",
+      "name": "Mauritius",
+      "year": 2022,
+      "gdppc_2011usd": 20643.093950299542,
+      "population_thousands": 1307.39,
+      "sheet_row": 83033,
+      "wealth_total_2011usd": 26988574599.68212,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-031-source-bulk.json"
+  },
+  {
+    "packet": "era-032",
+    "qid": "Q1028",
+    "name": "Morocco",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Agadir",
+        "qid": "Q170525",
+        "claim": "Q170525$f15c911f-4d2e-6f80-724f-fb481e721e42",
+        "lastrevid": 2571912592
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-032-source-bulk.json"
+  },
+  {
+    "packet": "era-033",
+    "qid": "Q1029",
+    "name": "Mozambique",
+    "wealth": {
+      "code": "MOZ",
+      "name": "Mozambique",
+      "year": 2022,
+      "gdppc_2011usd": 1087.8360020802634,
+      "population_thousands": 28903,
+      "sheet_row": 81481,
+      "wealth_total_2011usd": 31441723968.125854,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-033-source-bulk.json"
+  },
+  {
+    "packet": "era-034",
+    "qid": "Q1030",
+    "name": "Namibia",
+    "wealth": {
+      "code": "NAM",
+      "name": "Namibia",
+      "year": 2022,
+      "gdppc_2011usd": 7979.328208841891,
+      "population_thousands": 2739.42,
+      "sheet_row": 85361,
+      "wealth_total_2011usd": 21858731281.865654,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-034-source-bulk.json"
+  },
+  {
+    "packet": "era-035",
+    "qid": "Q1032",
+    "name": "Republic of the Niger",
+    "wealth": {
+      "code": "NER",
+      "name": "Niger",
+      "year": 2022,
+      "gdppc_2011usd": 1007.7209474542525,
+      "population_thousands": 24586.92,
+      "sheet_row": 86137,
+      "wealth_total_2011usd": 24776754317.38191,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Niamey",
+        "qid": "Q3674",
+        "claim": "Q3674$2e6b597d-445e-bfbf-a58a-e368ae1383e5",
+        "lastrevid": 2576108361
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-035-source-bulk.json"
+  },
+  {
+    "packet": "era-036",
+    "qid": "Q1033",
+    "name": "Federal Republic of Nigeria",
+    "wealth": {
+      "code": "NGA",
+      "name": "Nigeria",
+      "year": 2022,
+      "gdppc_2011usd": 5070.492915765747,
+      "population_thousands": 223735.37,
+      "sheet_row": 86913,
+      "wealth_total_2011usd": 1134448608591.2283,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Port Harcourt",
+        "qid": "Q217432",
+        "claim": "Q217432$d32afdfc-4374-8eb8-4859-84ea002d1eab",
+        "lastrevid": 2532331615
+      }
+    ],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-036-source-bulk.json"
+  },
+  {
+    "packet": "era-037",
+    "qid": "Q1036",
+    "name": "Uganda",
+    "wealth": {
+      "code": "UGA",
+      "name": "Uganda",
+      "year": 2022,
+      "gdppc_2011usd": 2122.027929667799,
+      "population_thousands": 48065.07,
+      "sheet_row": 122609,
+      "wealth_total_2011usd": 101995420981.43784,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Mbale",
+        "qid": "Q1015727",
+        "claim": "Q1015727$d2ec35c3-44e2-e020-ee3e-c45d331d115f",
+        "lastrevid": 2523303549
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-037-source-bulk.json"
+  },
+  {
+    "packet": "era-038",
+    "qid": "Q1037",
+    "name": "Republic of Rwanda",
+    "wealth": {
+      "code": "RWA",
+      "name": "Rwanda",
+      "year": 2022,
+      "gdppc_2011usd": 2198.066263846081,
+      "population_thousands": 12950.59,
+      "sheet_row": 102433,
+      "wealth_total_2011usd": 28466254975.902416,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-038-source-bulk.json"
+  },
+  {
+    "packet": "era-039",
+    "qid": "Q1039",
+    "name": "São Tomé and Principe",
+    "wealth": {
+      "code": "STP",
+      "name": "Sao Tome and Principe",
+      "year": 2022,
+      "gdppc_2011usd": 3751.6428186651638,
+      "population_thousands": 219.9672123173594,
+      "sheet_row": 108641,
+      "wealth_total_2011usd": 825238412.4322168,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-039-source-bulk.json"
+  },
+  {
+    "packet": "era-040",
+    "qid": "Q1041",
+    "name": "Republic of Senegal",
+    "wealth": {
+      "code": "SEN",
+      "name": "Senegal",
+      "year": 2022,
+      "gdppc_2011usd": 2660.681725052497,
+      "population_thousands": 19511.54,
+      "sheet_row": 104761,
+      "wealth_total_2011usd": 51913997905.6308,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-040-source-bulk.json"
+  },
+  {
+    "packet": "era-041",
+    "qid": "Q1042",
+    "name": "Seychelles",
+    "wealth": {
+      "code": "SYC",
+      "name": "Seychelles",
+      "year": 2022,
+      "gdppc_2011usd": 31055.390262848887,
+      "population_thousands": 98.32007152209968,
+      "sheet_row": 113297,
+      "wealth_total_2011usd": 3053368191.7900205,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-041-source-bulk.json"
+  },
+  {
+    "packet": "era-042",
+    "qid": "Q1044",
+    "name": "Sierra Leone",
+    "wealth": {
+      "code": "SLE",
+      "name": "Sierra Leone",
+      "year": 2022,
+      "gdppc_2011usd": 1690.498186605573,
+      "population_thousands": 6909.957350235417,
+      "sheet_row": 106313,
+      "wealth_total_2011usd": 11681270370.094822,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-042-source-bulk.json"
+  },
+  {
+    "packet": "era-043",
+    "qid": "Q1045",
+    "name": "Federal Republic of Somalia",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Mogadishu",
+        "qid": "Q2449",
+        "claim": "Q2449$a2d95057-4083-9e17-fb45-51f7020c0291",
+        "lastrevid": 2576108076
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-043-source-bulk.json"
+  },
+  {
+    "packet": "era-044",
+    "qid": "Q1049",
+    "name": "Republic of Sudan",
+    "wealth": {
+      "code": "SDN",
+      "name": "Sudan (Former)",
+      "year": 2022,
+      "gdppc_2011usd": 2405.274971339159,
+      "population_thousands": 46497.72,
+      "sheet_row": 103985,
+      "wealth_total_2011usd": 111839802140.33624,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Al-Ubayyid",
+        "qid": "Q309475",
+        "claim": "Q309475$c39dd0f9-41da-6934-3fc0-54e34f2e8986",
+        "lastrevid": 2575382351
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-044-source-bulk.json"
+  },
+  {
+    "packet": "era-045",
+    "qid": "Q1050",
+    "name": "Eswatini",
+    "wealth": {
+      "code": "SWZ",
+      "name": "Swaziland",
+      "year": 2022,
+      "gdppc_2011usd": 8522.449728189442,
+      "population_thousands": 1125.8394523399988,
+      "sheet_row": 112521,
+      "wealth_total_2011usd": 9594910134.579973,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 2,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-045-source-bulk.json"
+  },
+  {
+    "packet": "era-046",
+    "qid": "Q114",
+    "name": "Kenya",
+    "wealth": {
+      "code": "KEN",
+      "name": "Kenya",
+      "year": 2022,
+      "gdppc_2011usd": 3403.923807340963,
+      "population_thousands": 55924.33,
+      "sheet_row": 62081,
+      "wealth_total_2011usd": 190362158296.59244,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-046-source-bulk.json"
+  },
+  {
+    "packet": "era-047",
+    "qid": "Q115",
+    "name": "Ethiopia",
+    "wealth": {
+      "code": "ETH",
+      "name": "Ethiopia",
+      "year": 2022,
+      "gdppc_2011usd": 2289.40903790425,
+      "population_thousands": 117924.42,
+      "sheet_row": 38801,
+      "wealth_total_2011usd": 269977232937.6167,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-047-source-bulk.json"
+  },
+  {
+    "packet": "era-048",
+    "qid": "Q117",
+    "name": "Ghana",
+    "wealth": {
+      "code": "GHA",
+      "name": "Ghana",
+      "year": 2022,
+      "gdppc_2011usd": 4242.41066928283,
+      "population_thousands": 34280.48,
+      "sheet_row": 43457,
+      "wealth_total_2011usd": 145431874100.13666,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Tamale",
+        "qid": "Q217040",
+        "claim": "Q217040$9e3e8f0b-4cdb-aa6b-4f66-6a2d9b012549",
+        "lastrevid": 2575326522
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-048-source-bulk.json"
+  },
+  {
+    "packet": "era-049",
+    "qid": "Q1183",
+    "name": "Puerto Rico",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-049-source-bulk.json"
+  },
+  {
+    "packet": "era-050",
+    "qid": "Q1246",
+    "name": "Kosovo",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-050-source-bulk.json"
+  },
+  {
+    "packet": "era-051",
+    "qid": "Q148",
+    "name": "People's Republic of China",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Hechi",
+        "qid": "Q572089",
+        "claim": "Q572089$7bb6f416-4f89-4a16-5a3d-4ace0203ffff",
+        "lastrevid": 2575430972
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-051-source-bulk.json"
+  },
+  {
+    "packet": "era-052",
+    "qid": "Q155",
+    "name": "Republic of Brazil",
+    "wealth": {
+      "code": "BRA",
+      "name": "Brazil",
+      "year": 2022,
+      "gdppc_2011usd": 14640.076122577277,
+      "population_thousands": 217718.33,
+      "sheet_row": 15521,
+      "wealth_total_2011usd": 3187412924480.3994,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Vitoria",
+        "qid": "Q168376",
+        "claim": "Q168376$563385DC-AE6D-4738-ACB7-3182805E75A6",
+        "lastrevid": 2558526420
+      },
+      {
+        "name": "Natal",
+        "qid": "Q131620",
+        "claim": "Q131620$DF6AEEE6-6EAC-457D-AC45-DFEE54F2B992",
+        "lastrevid": 2575297765
+      },
+      {
+        "name": "Campo Grande",
+        "qid": "Q168929",
+        "claim": "Q168929$3D1156FB-5B5E-43BD-BF2C-3D05C983EE3C",
+        "lastrevid": 2575593902
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-052-source-bulk.json"
+  },
+  {
+    "packet": "era-053",
+    "qid": "Q159",
+    "name": "Russia",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Tyumen",
+        "qid": "Q5815",
+        "claim": "Q5815$288d0c16-4864-b5ce-ea1c-803bc6ec8e3a",
+        "lastrevid": 2575438703
+      },
+      {
+        "name": "Naberezhnye Chelny",
+        "qid": "Q95041",
+        "claim": "Q95041$49febc39-47ca-6884-1b22-e053a03ae082",
+        "lastrevid": 2570984056
+      },
+      {
+        "name": "Kirov",
+        "qid": "Q5384",
+        "claim": "Q5384$e9ff7b30-42cb-49f2-a1e4-de865aaea662",
+        "lastrevid": 2575423230
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-053-source-bulk.json"
+  },
+  {
+    "packet": "era-054",
+    "qid": "Q16",
+    "name": "Canada",
+    "wealth": {
+      "code": "CAN",
+      "name": "Canada",
+      "year": 2022,
+      "gdppc_2011usd": 45529.64560835027,
+      "population_thousands": 38684.59,
+      "sheet_row": 18625,
+      "wealth_total_2011usd": 1761295673204.3306,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Calgary",
+        "qid": "Q36312",
+        "claim": "Q36312$93FDD0C4-F603-4FAB-85BC-FEBB6C61525C",
+        "lastrevid": 2572369552
+      }
+    ],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-054-source-bulk.json"
+  },
+  {
+    "packet": "era-055",
+    "qid": "Q16635",
+    "name": "Guam",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-055-source-bulk.json"
+  },
+  {
+    "packet": "era-056",
+    "qid": "Q16641",
+    "name": "American Samoa",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-056-source-bulk.json"
+  },
+  {
+    "packet": "era-057",
+    "qid": "Q17",
+    "name": "Japan",
+    "wealth": {
+      "code": "JPN",
+      "name": "Japan",
+      "year": 2022,
+      "gdppc_2011usd": 38268.788301490815,
+      "population_thousands": 124762.11,
+      "sheet_row": 60529,
+      "wealth_total_2011usd": 4774494775637.31,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-057-source-bulk.json"
+  },
+  {
+    "packet": "era-058",
+    "qid": "Q183",
+    "name": "Federated Republic of Germany",
+    "wealth": {
+      "code": "DEU",
+      "name": "Germany",
+      "year": 2022,
+      "gdppc_2011usd": 46647.79191665137,
+      "population_thousands": 83811.31,
+      "sheet_row": 31041,
+      "wealth_total_2011usd": 3909612549141.962,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-058-source-bulk.json"
+  },
+  {
+    "packet": "era-059",
+    "qid": "Q184",
+    "name": "Republic of Belarus",
+    "wealth": {
+      "code": "BLR",
+      "name": "Belarus",
+      "year": 2022,
+      "gdppc_2011usd": 18699.798236612733,
+      "population_thousands": 9399.77,
+      "sheet_row": 13969,
+      "wealth_total_2011usd": 175773802470.56525,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-059-source-bulk.json"
+  },
+  {
+    "packet": "era-060",
+    "qid": "Q189",
+    "name": "Republic of Iceland",
+    "wealth": {
+      "code": "ISL",
+      "name": "Iceland",
+      "year": 2022,
+      "gdppc_2011usd": 42145.593546320735,
+      "population_thousands": 380.1,
+      "sheet_row": 56649,
+      "wealth_total_2011usd": 16019540106.956512,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-060-source-bulk.json"
+  },
+  {
+    "packet": "era-061",
+    "qid": "Q191",
+    "name": "Republic of Estonia",
+    "wealth": {
+      "code": "EST",
+      "name": "Estonia",
+      "year": 2022,
+      "gdppc_2011usd": 30067.39540974229,
+      "population_thousands": 1330.34,
+      "sheet_row": 38025,
+      "wealth_total_2011usd": 39999858809.39656,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-061-source-bulk.json"
+  },
+  {
+    "packet": "era-062",
+    "qid": "Q20",
+    "name": "Kingdom of Norway",
+    "wealth": {
+      "code": "NOR",
+      "name": "Norway",
+      "year": 2022,
+      "gdppc_2011usd": 88366.21932847245,
+      "population_thousands": 5458.29,
+      "sheet_row": 89241,
+      "wealth_total_2011usd": 482328451298.40784,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-062-source-bulk.json"
+  },
+  {
+    "packet": "era-063",
+    "qid": "Q211",
+    "name": "Republic of Latvia",
+    "wealth": {
+      "code": "LVA",
+      "name": "Latvia",
+      "year": 2022,
+      "gdppc_2011usd": 27220.30360627796,
+      "population_thousands": 1882.73,
+      "sheet_row": 72945,
+      "wealth_total_2011usd": 51248482208.647705,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-063-source-bulk.json"
+  },
+  {
+    "packet": "era-064",
+    "qid": "Q212",
+    "name": "Ukraine",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-064-source-bulk.json"
+  },
+  {
+    "packet": "era-065",
+    "qid": "Q21203",
+    "name": "Aruba",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-065-source-bulk.json"
+  },
+  {
+    "packet": "era-066",
+    "qid": "Q213",
+    "name": "Czech Republic",
+    "wealth": {
+      "code": "CZE",
+      "name": "Czech Republic",
+      "year": 2022,
+      "gdppc_2011usd": 32247.395241658513,
+      "population_thousands": 10635.49,
+      "sheet_row": 30265,
+      "wealth_total_2011usd": 342966849618.7067,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-066-source-bulk.json"
+  },
+  {
+    "packet": "era-067",
+    "qid": "Q214",
+    "name": "Slovakia",
+    "wealth": {
+      "code": "SVK",
+      "name": "Slovakia",
+      "year": 2022,
+      "gdppc_2011usd": 27519.287937396715,
+      "population_thousands": 5463.82,
+      "sheet_row": 110193,
+      "wealth_total_2011usd": 150360435818.10693,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-067-source-bulk.json"
+  },
+  {
+    "packet": "era-068",
+    "qid": "Q215",
+    "name": "Slovenia",
+    "wealth": {
+      "code": "SVN",
+      "name": "Slovenia",
+      "year": 2022,
+      "gdppc_2011usd": 32673.760789455726,
+      "population_thousands": 2123.58,
+      "sheet_row": 110969,
+      "wealth_total_2011usd": 69385344937.27238,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-068-source-bulk.json"
+  },
+  {
+    "packet": "era-069",
+    "qid": "Q217",
+    "name": "Moldova",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-069-source-bulk.json"
+  },
+  {
+    "packet": "era-070",
+    "qid": "Q218",
+    "name": "Romania",
+    "wealth": {
+      "code": "ROU",
+      "name": "Romania",
+      "year": 2022,
+      "gdppc_2011usd": 26197.90495028856,
+      "population_thousands": 19266.49,
+      "sheet_row": 100881,
+      "wealth_total_2011usd": 504741673745.6851,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-070-source-bulk.json"
+  },
+  {
+    "packet": "era-071",
+    "qid": "Q219",
+    "name": "Bulgaria",
+    "wealth": {
+      "code": "BGR",
+      "name": "Bulgaria",
+      "year": 2022,
+      "gdppc_2011usd": 20592.455194814112,
+      "population_thousands": 6720.43,
+      "sheet_row": 11641,
+      "wealth_total_2011usd": 138390153664.88458,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-071-source-bulk.json"
+  },
+  {
+    "packet": "era-072",
+    "qid": "Q221",
+    "name": "Former Yugoslav Republic of Macedonia",
+    "wealth": {
+      "code": "MKD",
+      "name": "TFYR of Macedonia",
+      "year": 2022,
+      "gdppc_2011usd": 14050.995220494258,
+      "population_thousands": 2047.56,
+      "sheet_row": 76825,
+      "wealth_total_2011usd": 28770255773.67522,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-072-source-bulk.json"
+  },
+  {
+    "packet": "era-073",
+    "qid": "Q222",
+    "name": "Albania",
+    "wealth": {
+      "code": "ALB",
+      "name": "Albania",
+      "year": 2022,
+      "gdppc_2011usd": 12978.100729433238,
+      "population_thousands": 2787.08,
+      "sheet_row": 2329,
+      "wealth_total_2011usd": 36171004980.988785,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-073-source-bulk.json"
+  },
+  {
+    "packet": "era-074",
+    "qid": "Q224",
+    "name": "Croatia",
+    "wealth": {
+      "code": "HRV",
+      "name": "Croatia",
+      "year": 2022,
+      "gdppc_2011usd": 26986.75134468592,
+      "population_thousands": 3790.18,
+      "sheet_row": 50441,
+      "wealth_total_2011usd": 102284645211.60167,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-074-source-bulk.json"
+  },
+  {
+    "packet": "era-075",
+    "qid": "Q225",
+    "name": "Bosnia and Herzegovina",
+    "wealth": {
+      "code": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "year": 2022,
+      "gdppc_2011usd": 12142.863201077287,
+      "population_thousands": 3876.28,
+      "sheet_row": 13193,
+      "wealth_total_2011usd": 47069137769.07187,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-075-source-bulk.json"
+  },
+  {
+    "packet": "era-076",
+    "qid": "Q227",
+    "name": "Azerbaijan",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-076-source-bulk.json"
+  },
+  {
+    "packet": "era-077",
+    "qid": "Q228",
+    "name": "Principality of Andorra",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-077-source-bulk.json"
+  },
+  {
+    "packet": "era-078",
+    "qid": "Q229",
+    "name": "Cyprus",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-078-source-bulk.json"
+  },
+  {
+    "packet": "era-079",
+    "qid": "Q230",
+    "name": "Georgia",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-079-source-bulk.json"
+  },
+  {
+    "packet": "era-080",
+    "qid": "Q232",
+    "name": "Kazakhstan",
+    "wealth": {
+      "code": "KAZ",
+      "name": "Kazakhstan",
+      "year": 2022,
+      "gdppc_2011usd": 26491.8568103925,
+      "population_thousands": 19010.9,
+      "sheet_row": 61305,
+      "wealth_total_2011usd": 503634040636.6908,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Nur-Sultan",
+        "qid": "Q1520",
+        "claim": "Q1520$a7aa566e-4b84-7aae-1106-7151854b195d",
+        "lastrevid": 2576161504
+      },
+      {
+        "name": "Taraz",
+        "qid": "Q486545",
+        "claim": "Q486545$99680061-534A-465A-9811-E3C0311DBC7D",
+        "lastrevid": 2573888769
+      },
+      {
+        "name": "Pavlodar",
+        "qid": "Q486282",
+        "claim": "Q486282$CCC052EE-3B0B-45A3-A3D0-6BAEA2ED2CFA",
+        "lastrevid": 2550825734
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-080-source-bulk.json"
+  },
+  {
+    "packet": "era-081",
+    "qid": "Q233",
+    "name": "Malta",
+    "wealth": {
+      "code": "MLT",
+      "name": "Malta",
+      "year": 2022,
+      "gdppc_2011usd": 34496.338374992985,
+      "population_thousands": 530.35,
+      "sheet_row": 78377,
+      "wealth_total_2011usd": 18295133057.17753,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-081-source-bulk.json"
+  },
+  {
+    "packet": "era-082",
+    "qid": "Q235",
+    "name": "Monaco",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-082-source-bulk.json"
+  },
+  {
+    "packet": "era-083",
+    "qid": "Q236",
+    "name": "Montenegro",
+    "wealth": {
+      "code": "MNE",
+      "name": "Montenegro",
+      "year": 2022,
+      "gdppc_2011usd": 20941.804623317003,
+      "population_thousands": 609.9951562945895,
+      "sheet_row": 79929,
+      "wealth_total_2011usd": 12774399384.291012,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-083-source-bulk.json"
+  },
+  {
+    "packet": "era-084",
+    "qid": "Q23635",
+    "name": "Bermuda",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-084-source-bulk.json"
+  },
+  {
+    "packet": "era-085",
+    "qid": "Q238",
+    "name": "San Marino",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-085-source-bulk.json"
+  },
+  {
+    "packet": "era-086",
+    "qid": "Q241",
+    "name": "Communist Cuba",
+    "wealth": {
+      "code": "CUB",
+      "name": "Cuba",
+      "year": 2022,
+      "gdppc_2011usd": 7648.704164323107,
+      "population_thousands": 11002.513291877896,
+      "sheet_row": 28713,
+      "wealth_total_2011usd": 84154969233.6068,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-086-source-bulk.json"
+  },
+  {
+    "packet": "era-087",
+    "qid": "Q242",
+    "name": "Belize",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Belmopan",
+        "qid": "Q3043",
+        "claim": "Q3043$86c0bde2-414f-9226-cb22-32bbe8c7268d",
+        "lastrevid": 2576108177
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-087-source-bulk.json"
+  },
+  {
+    "packet": "era-088",
+    "qid": "Q244",
+    "name": "Barbados",
+    "wealth": {
+      "code": "BRB",
+      "name": "Barbados",
+      "year": 2022,
+      "gdppc_2011usd": 11545.847277090235,
+      "population_thousands": 295.17158113683814,
+      "sheet_row": 16297,
+      "wealth_total_2011usd": 3408005996.343182,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-088-source-bulk.json"
+  },
+  {
+    "packet": "era-089",
+    "qid": "Q252",
+    "name": "Republic of Indonesia",
+    "wealth": {
+      "code": "IDN",
+      "name": "Indonesia",
+      "year": 2022,
+      "gdppc_2011usd": 12801.67093446864,
+      "population_thousands": 273409.14,
+      "sheet_row": 52769,
+      "wealth_total_2011usd": 3500093840756.068,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Pontianak",
+        "qid": "Q14168",
+        "claim": "Q14168$69875323-4935-c4c6-db54-ff8473cfe3d4",
+        "lastrevid": 2575253828
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-089-source-bulk.json"
+  },
+  {
+    "packet": "era-090",
+    "qid": "Q25279",
+    "name": "Curaçao",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-090-source-bulk.json"
+  },
+  {
+    "packet": "era-091",
+    "qid": "Q258",
+    "name": "South Africa",
+    "wealth": {
+      "code": "ZAF",
+      "name": "South Africa",
+      "year": 2022,
+      "gdppc_2011usd": 11415.886895189935,
+      "population_thousands": 63381.79,
+      "sheet_row": 129593,
+      "wealth_total_2011usd": 723559345854.6804,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 3,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-091-source-bulk.json"
+  },
+  {
+    "packet": "era-092",
+    "qid": "Q262",
+    "name": "People's Democratic Republic of Algeria",
+    "wealth": {
+      "code": "DZA",
+      "name": "Algeria",
+      "year": 2022,
+      "gdppc_2011usd": 13506.44438931578,
+      "population_thousands": 44113.76,
+      "sheet_row": 34921,
+      "wealth_total_2011usd": 595820046243.6229,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-092-source-bulk.json"
+  },
+  {
+    "packet": "era-093",
+    "qid": "Q265",
+    "name": "Uzbekistan",
+    "wealth": {
+      "code": "UZB",
+      "name": "Uzbekistan",
+      "year": 2022,
+      "gdppc_2011usd": 12559.401549577795,
+      "population_thousands": 31336.88,
+      "sheet_row": 125713,
+      "wealth_total_2011usd": 393572459230.9334,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-093-source-bulk.json"
+  },
+  {
+    "packet": "era-094",
+    "qid": "Q26988",
+    "name": "Cook Islands",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-094-source-bulk.json"
+  },
+  {
+    "packet": "era-095",
+    "qid": "Q27",
+    "name": "Ireland",
+    "wealth": {
+      "code": "IRL",
+      "name": "Ireland",
+      "year": 2022,
+      "gdppc_2011usd": 60257.083715207715,
+      "population_thousands": 5117.92,
+      "sheet_row": 54321,
+      "wealth_total_2011usd": 308390933887.73584,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-095-source-bulk.json"
+  },
+  {
+    "packet": "era-096",
+    "qid": "Q28",
+    "name": "Hungary",
+    "wealth": {
+      "code": "HUN",
+      "name": "Hungary",
+      "year": 2022,
+      "gdppc_2011usd": 29451.85578718789,
+      "population_thousands": 9689.89,
+      "sheet_row": 51993,
+      "wealth_total_2011usd": 285385242873.71405,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-096-source-bulk.json"
+  },
+  {
+    "packet": "era-097",
+    "qid": "Q29",
+    "name": "Spain",
+    "wealth": {
+      "code": "ESP",
+      "name": "Spain",
+      "year": 2022,
+      "gdppc_2011usd": 34123.386709528146,
+      "population_thousands": 47625.4,
+      "sheet_row": 37249,
+      "wealth_total_2011usd": 1625139941395.9617,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-097-source-bulk.json"
+  },
+  {
+    "packet": "era-098",
+    "qid": "Q298",
+    "name": "Republic of Chile",
+    "wealth": {
+      "code": "CHL",
+      "name": "Chile",
+      "year": 2022,
+      "gdppc_2011usd": 22740.72142369102,
+      "population_thousands": 19715.21,
+      "sheet_row": 20177,
+      "wealth_total_2011usd": 448338098419.5674,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Antofagasta",
+        "qid": "Q3612",
+        "claim": "Q3612$5f8eeedc-46dc-6cbb-a127-87bb902c9a41",
+        "lastrevid": 2572024655
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-098-source-bulk.json"
+  },
+  {
+    "packet": "era-099",
+    "qid": "Q30",
+    "name": "United States of America",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Minneapolis",
+        "qid": "Q36091",
+        "claim": "Q36091$7e0ab584-4570-7280-7cea-0ff62a5b6e60",
+        "lastrevid": 2575394538
+      },
+      {
+        "name": "Las Vegas",
+        "qid": "Q23768",
+        "claim": "Q23768$8A737179-BA65-456F-B90D-2B09B352BFE9",
+        "lastrevid": 2576109253
+      },
+      {
+        "name": "Raleigh",
+        "qid": "Q41087",
+        "claim": "Q41087$52182c56-4a87-4a79-72cb-ea1929360356",
+        "lastrevid": 2570450776
+      }
+    ],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-099-source-bulk.json"
+  },
+  {
+    "packet": "era-100",
+    "qid": "Q30971",
+    "name": "French Polynesia",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-100-source-bulk.json"
+  },
+  {
+    "packet": "era-101",
+    "qid": "Q31",
+    "name": "Belgium",
+    "wealth": {
+      "code": "BEL",
+      "name": "Belgium",
+      "year": 2022,
+      "gdppc_2011usd": 41872.39284922108,
+      "population_thousands": 11694.54,
+      "sheet_row": 8537,
+      "wealth_total_2011usd": 489678373070.92993,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-101-source-bulk.json"
+  },
+  {
+    "packet": "era-102",
+    "qid": "Q32",
+    "name": "Luxembourg",
+    "wealth": {
+      "code": "LUX",
+      "name": "Luxembourg",
+      "year": 2022,
+      "gdppc_2011usd": 55484.778101286385,
+      "population_thousands": 651.14,
+      "sheet_row": 72169,
+      "wealth_total_2011usd": 36128358412.87161,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-102-source-bulk.json"
+  },
+  {
+    "packet": "era-103",
+    "qid": "Q33",
+    "name": "Republic of Finland",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-103-source-bulk.json"
+  },
+  {
+    "packet": "era-104",
+    "qid": "Q334",
+    "name": "Republic of Singapore",
+    "wealth": {
+      "code": "SGP",
+      "name": "Singapore",
+      "year": 2022,
+      "gdppc_2011usd": 80320.0872024852,
+      "population_thousands": 5749.51,
+      "sheet_row": 105537,
+      "wealth_total_2011usd": 461801144571.56067,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-104-source-bulk.json"
+  },
+  {
+    "packet": "era-105",
+    "qid": "Q34",
+    "name": "Kingdom of Sweden",
+    "wealth": {
+      "code": "SWE",
+      "name": "Sweden",
+      "year": 2022,
+      "gdppc_2011usd": 47126.12706715542,
+      "population_thousands": 10487.06,
+      "sheet_row": 111745,
+      "wealth_total_2011usd": 494214522120.88293,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-105-source-bulk.json"
+  },
+  {
+    "packet": "era-106",
+    "qid": "Q34020",
+    "name": "Niue",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-106-source-bulk.json"
+  },
+  {
+    "packet": "era-107",
+    "qid": "Q347",
+    "name": "Liechtenstein",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-107-source-bulk.json"
+  },
+  {
+    "packet": "era-108",
+    "qid": "Q36",
+    "name": "Poland",
+    "wealth": {
+      "code": "POL",
+      "name": "Poland",
+      "year": 2022,
+      "gdppc_2011usd": 32468.40269329398,
+      "population_thousands": 37914.44,
+      "sheet_row": 95449,
+      "wealth_total_2011usd": 1231021305810.7332,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-108-source-bulk.json"
+  },
+  {
+    "packet": "era-109",
+    "qid": "Q37",
+    "name": "Lithuania",
+    "wealth": {
+      "code": "LTU",
+      "name": "Lithuania",
+      "year": 2022,
+      "gdppc_2011usd": 30863.32101606195,
+      "population_thousands": 2748.06,
+      "sheet_row": 71393,
+      "wealth_total_2011usd": 84814257951.39919,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-109-source-bulk.json"
+  },
+  {
+    "packet": "era-110",
+    "qid": "Q38",
+    "name": "Italy",
+    "wealth": {
+      "code": "ITA",
+      "name": "Italy",
+      "year": 2022,
+      "gdppc_2011usd": 36224.29371800584,
+      "population_thousands": 58966.21,
+      "sheet_row": 58201,
+      "wealth_total_2011usd": 2136009310477.6133,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-110-source-bulk.json"
+  },
+  {
+    "packet": "era-111",
+    "qid": "Q39",
+    "name": "Switzerland",
+    "wealth": {
+      "code": "CHE",
+      "name": "Switzerland",
+      "year": 2022,
+      "gdppc_2011usd": 63323.25280180889,
+      "population_thousands": 8833.8,
+      "sheet_row": 19401,
+      "wealth_total_2011usd": 559384950600.6193,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-111-source-bulk.json"
+  },
+  {
+    "packet": "era-112",
+    "qid": "Q398",
+    "name": "Bahrain",
+    "wealth": {
+      "code": "BHR",
+      "name": "Bahrain",
+      "year": 2022,
+      "gdppc_2011usd": 38651.60104817371,
+      "population_thousands": 1520.5,
+      "sheet_row": 12417,
+      "wealth_total_2011usd": 58769759393.74812,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-112-source-bulk.json"
+  },
+  {
+    "packet": "era-113",
+    "qid": "Q399",
+    "name": "Republic of Armenia",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-113-source-bulk.json"
+  },
+  {
+    "packet": "era-114",
+    "qid": "Q40",
+    "name": "Austria",
+    "wealth": {
+      "code": "AUT",
+      "name": "Austria",
+      "year": 2022,
+      "gdppc_2011usd": 43792.856399897166,
+      "population_thousands": 9106.86,
+      "sheet_row": 6209,
+      "wealth_total_2011usd": 398815412233.9675,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-114-source-bulk.json"
+  },
+  {
+    "packet": "era-115",
+    "qid": "Q403",
+    "name": "Republic of Serbia",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-115-source-bulk.json"
+  },
+  {
+    "packet": "era-116",
+    "qid": "Q408",
+    "name": "Commonwealth of Australia",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Canberra",
+        "qid": "Q3114",
+        "claim": "Q3114$59cf2875-48fe-5963-de0f-faf2fc566935",
+        "lastrevid": 2576110410
+      }
+    ],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-116-source-bulk.json"
+  },
+  {
+    "packet": "era-117",
+    "qid": "Q41",
+    "name": "Greece",
+    "wealth": {
+      "code": "GRC",
+      "name": "Greece",
+      "year": 2022,
+      "gdppc_2011usd": 25283.906880841605,
+      "population_thousands": 10437.18,
+      "sheet_row": 47337,
+      "wealth_total_2011usd": 263892687218.5824,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-117-source-bulk.json"
+  },
+  {
+    "packet": "era-118",
+    "qid": "Q414",
+    "name": "Argentina",
+    "wealth": {
+      "code": "ARG",
+      "name": "Argentina",
+      "year": 2022,
+      "gdppc_2011usd": 18292.31782465981,
+      "population_thousands": 46736.25,
+      "sheet_row": 3881,
+      "wealth_total_2011usd": 854914338932.7571,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Salta",
+        "qid": "Q36307",
+        "claim": "Q36307$7A2C63FE-8C33-4F87-9F23-457FB0F3CB07",
+        "lastrevid": 2575394648
+      },
+      {
+        "name": "San Luis",
+        "qid": "Q44243",
+        "claim": "Q44243$86360ADA-0166-4D72-948F-1FD729E80D35",
+        "lastrevid": 2574291722
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-118-source-bulk.json"
+  },
+  {
+    "packet": "era-119",
+    "qid": "Q419",
+    "name": "Republic of Peru",
+    "wealth": {
+      "code": "PER",
+      "name": "Peru",
+      "year": 2022,
+      "gdppc_2011usd": 12762.966819894918,
+      "population_thousands": 26771.02,
+      "sheet_row": 93897,
+      "wealth_total_2011usd": 341677639994.7433,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Trujillo",
+        "qid": "Q214173",
+        "claim": "Q214173$c22cc21f-4978-c01f-0113-599d097093c1",
+        "lastrevid": 2575323408
+      },
+      {
+        "name": "Iquitos",
+        "qid": "Q193289",
+        "claim": "Q193289$D86EF43E-A749-4C3A-9FB7-8A9564D94FEF",
+        "lastrevid": 2575352609
+      },
+      {
+        "name": "Piura",
+        "qid": "Q223966",
+        "claim": "Q223966$8A830988-3E1D-4C4A-ADC1-AA090DF5F590",
+        "lastrevid": 2575339574
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-119-source-bulk.json"
+  },
+  {
+    "packet": "era-120",
+    "qid": "Q423",
+    "name": "Democratic People's Republic of Korea",
+    "wealth": {
+      "code": "PRK",
+      "name": "D.P.R. of Korea",
+      "year": 2022,
+      "gdppc_2011usd": 1568.8469895998494,
+      "population_thousands": 25808.028209628625,
+      "sheet_row": 97001,
+      "wealth_total_2011usd": 40488847364.18386,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-120-source-bulk.json"
+  },
+  {
+    "packet": "era-121",
+    "qid": "Q424",
+    "name": "Kingdom of Cambodia",
+    "wealth": {
+      "code": "KHM",
+      "name": "Cambodia",
+      "year": 2022,
+      "gdppc_2011usd": 3944.2467702969593,
+      "population_thousands": 16514.33,
+      "sheet_row": 63633,
+      "wealth_total_2011usd": 65136592766.118195,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-121-source-bulk.json"
+  },
+  {
+    "packet": "era-122",
+    "qid": "Q43",
+    "name": "Turkey",
+    "wealth": {
+      "code": "TUR",
+      "name": "Turkey",
+      "year": 2022,
+      "gdppc_2011usd": 27361.987659454844,
+      "population_thousands": 87201.13,
+      "sheet_row": 120281,
+      "wealth_total_2011usd": 2385996242950.5176,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-122-source-bulk.json"
+  },
+  {
+    "packet": "era-123",
+    "qid": "Q45",
+    "name": "Portugal",
+    "wealth": {
+      "code": "PRT",
+      "name": "Portugal",
+      "year": 2022,
+      "gdppc_2011usd": 28992.058292173202,
+      "population_thousands": 10199.79,
+      "sheet_row": 97777,
+      "wealth_total_2011usd": 295712906247.92535,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-123-source-bulk.json"
+  },
+  {
+    "packet": "era-124",
+    "qid": "Q4628",
+    "name": "Faroe Islands",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-124-source-bulk.json"
+  },
+  {
+    "packet": "era-125",
+    "qid": "Q5689",
+    "name": "Åland",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-125-source-bulk.json"
+  },
+  {
+    "packet": "era-126",
+    "qid": "Q574",
+    "name": "East Timor",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-126-source-bulk.json"
+  },
+  {
+    "packet": "era-127",
+    "qid": "Q5785",
+    "name": "Cayman Islands",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-127-source-bulk.json"
+  },
+  {
+    "packet": "era-128",
+    "qid": "Q657",
+    "name": "Republic of Chad",
+    "wealth": {
+      "code": "TCD",
+      "name": "Chad",
+      "year": 2022,
+      "gdppc_2011usd": 1393.5634155801695,
+      "population_thousands": 17306.72,
+      "sheet_row": 114849,
+      "wealth_total_2011usd": 24118011835.689632,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-128-source-bulk.json"
+  },
+  {
+    "packet": "era-129",
+    "qid": "Q664",
+    "name": "New Zealand",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-129-source-bulk.json"
+  },
+  {
+    "packet": "era-130",
+    "qid": "Q668",
+    "name": "Republic of India",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-130-source-bulk.json"
+  },
+  {
+    "packet": "era-131",
+    "qid": "Q678",
+    "name": "Tonga",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-131-source-bulk.json"
+  },
+  {
+    "packet": "era-132",
+    "qid": "Q683",
+    "name": "Samoa",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-132-source-bulk.json"
+  },
+  {
+    "packet": "era-133",
+    "qid": "Q685",
+    "name": "Solomon Islands",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-133-source-bulk.json"
+  },
+  {
+    "packet": "era-134",
+    "qid": "Q686",
+    "name": "Vanuatu",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-134-source-bulk.json"
+  },
+  {
+    "packet": "era-135",
+    "qid": "Q702",
+    "name": "Micronesia",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-135-source-bulk.json"
+  },
+  {
+    "packet": "era-136",
+    "qid": "Q711",
+    "name": "Mongolia",
+    "wealth": {
+      "code": "MNG",
+      "name": "Mongolia",
+      "year": 2022,
+      "gdppc_2011usd": 13442.906241343515,
+      "population_thousands": 3333.3167504736903,
+      "sheet_row": 80705,
+      "wealth_total_2011usd": 44809464549.31766,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-136-source-bulk.json"
+  },
+  {
+    "packet": "era-137",
+    "qid": "Q717",
+    "name": "Venezuela",
+    "wealth": {
+      "code": "VEN",
+      "name": "Venezuela (Bolivarian Republic of)",
+      "year": 2022,
+      "gdppc_2011usd": 5267.1753046442545,
+      "population_thousands": 28417.9,
+      "sheet_row": 126489,
+      "wealth_total_2011usd": 149682061089.84998,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-137-source-bulk.json"
+  },
+  {
+    "packet": "era-138",
+    "qid": "Q730",
+    "name": "Republic of Suriname",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-138-source-bulk.json"
+  },
+  {
+    "packet": "era-139",
+    "qid": "Q733",
+    "name": "Paraguay",
+    "wealth": {
+      "code": "PRY",
+      "name": "Paraguay",
+      "year": 2022,
+      "gdppc_2011usd": 8762.771473614272,
+      "population_thousands": 7432.31,
+      "sheet_row": 98553,
+      "wealth_total_2011usd": 65127634051.05809,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Encarnación",
+        "qid": "Q47138",
+        "claim": "Q47138$7F3BCF2F-55B3-4608-9307-0ABBEA5705D4",
+        "lastrevid": 2575405181
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-139-source-bulk.json"
+  },
+  {
+    "packet": "era-140",
+    "qid": "Q734",
+    "name": "Guyana",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-140-source-bulk.json"
+  },
+  {
+    "packet": "era-141",
+    "qid": "Q736",
+    "name": "Ecuador",
+    "wealth": {
+      "code": "ECU",
+      "name": "Ecuador",
+      "year": 2022,
+      "gdppc_2011usd": 10124.076562210608,
+      "population_thousands": 17288.38,
+      "sheet_row": 35697,
+      "wealth_total_2011usd": 175028882756.59064,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-141-source-bulk.json"
+  },
+  {
+    "packet": "era-142",
+    "qid": "Q739",
+    "name": "Republic of Colombia",
+    "wealth": {
+      "code": "COL",
+      "name": "Colombia",
+      "year": 2022,
+      "gdppc_2011usd": 14468.963898271351,
+      "population_thousands": 51331.73,
+      "sheet_row": 24833,
+      "wealth_total_2011usd": 742716948205.8126,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Bucaramanga",
+        "qid": "Q243766",
+        "claim": "Q243766$c056763a-4805-e58b-623c-2728338fd703",
+        "lastrevid": 2575358324
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-142-source-bulk.json"
+  },
+  {
+    "packet": "era-143",
+    "qid": "Q750",
+    "name": "Bolivia",
+    "wealth": {
+      "code": "BOL",
+      "name": "Bolivia (Plurinational State of)",
+      "year": 2022,
+      "gdppc_2011usd": 6481.39044234345,
+      "population_thousands": 12059.96,
+      "sheet_row": 14745,
+      "wealth_total_2011usd": 78165309479.0443,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Santa Cruz de la Sierra",
+        "qid": "Q170688",
+        "claim": "Q170688$A84CBA56-D255-4B09-B380-FE03CEC93A19",
+        "lastrevid": 2573953962
+      }
+    ],
+    "capital_flags": 2,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-143-source-bulk.json"
+  },
+  {
+    "packet": "era-144",
+    "qid": "Q754",
+    "name": "Trinidad and Tobago",
+    "wealth": {
+      "code": "TTO",
+      "name": "Trinidad and Tobago",
+      "year": 2022,
+      "gdppc_2011usd": 25773.004998991753,
+      "population_thousands": 1455.53,
+      "sheet_row": 118729,
+      "wealth_total_2011usd": 37513381966.182465,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-144-source-bulk.json"
+  },
+  {
+    "packet": "era-145",
+    "qid": "Q760",
+    "name": "Saint Lucia",
+    "wealth": {
+      "code": "LCA",
+      "name": "Saint Lucia",
+      "year": 2022,
+      "gdppc_2011usd": 10452.164586324086,
+      "population_thousands": 167.3419908594171,
+      "sheet_row": 69065,
+      "wealth_total_2011usd": 1749086030.6657686,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-145-source-bulk.json"
+  },
+  {
+    "packet": "era-146",
+    "qid": "Q763",
+    "name": "Saint Kitts and Nevis",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-146-source-bulk.json"
+  },
+  {
+    "packet": "era-147",
+    "qid": "Q766",
+    "name": "Jamaica",
+    "wealth": {
+      "code": "JAM",
+      "name": "Jamaica",
+      "year": 2022,
+      "gdppc_2011usd": 7481.66835778115,
+      "population_thousands": 2675.77,
+      "sheet_row": 58977,
+      "wealth_total_2011usd": 20019223741.70007,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-147-source-bulk.json"
+  },
+  {
+    "packet": "era-148",
+    "qid": "Q769",
+    "name": "Grenada",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-148-source-bulk.json"
+  },
+  {
+    "packet": "era-149",
+    "qid": "Q77",
+    "name": "Oriental Republic of Uruguay",
+    "wealth": {
+      "code": "URY",
+      "name": "Uruguay",
+      "year": 2022,
+      "gdppc_2011usd": 20181.93966293775,
+      "population_thousands": 3422.18,
+      "sheet_row": 124161,
+      "wealth_total_2011usd": 69066230275.71231,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-149-source-bulk.json"
+  },
+  {
+    "packet": "era-150",
+    "qid": "Q774",
+    "name": "Guatemala",
+    "wealth": {
+      "code": "GTM",
+      "name": "Guatemala",
+      "year": 2022,
+      "gdppc_2011usd": 7969.431184869257,
+      "population_thousands": 18348.19,
+      "sheet_row": 48113,
+      "wealth_total_2011usd": 146224637571.90625,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-150-source-bulk.json"
+  },
+  {
+    "packet": "era-151",
+    "qid": "Q781",
+    "name": "Antigua and Barbuda",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-151-source-bulk.json"
+  },
+  {
+    "packet": "era-152",
+    "qid": "Q783",
+    "name": "Honduras",
+    "wealth": {
+      "code": "HND",
+      "name": "Honduras",
+      "year": 2022,
+      "gdppc_2011usd": 5186.530263450101,
+      "population_thousands": 9589.889471718654,
+      "sheet_row": 49665,
+      "wealth_total_2011usd": 49738251968.210304,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Tegucigalpa",
+        "qid": "Q3238",
+        "claim": "Q3238$b1231856-4bb2-650e-44e9-ca28a326815e",
+        "lastrevid": 2576108218
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-152-source-bulk.json"
+  },
+  {
+    "packet": "era-153",
+    "qid": "Q784",
+    "name": "Dominica",
+    "wealth": {
+      "code": "DMA",
+      "name": "Dominica",
+      "year": 2022,
+      "gdppc_2011usd": 8879.645784360697,
+      "population_thousands": 76.02758848114313,
+      "sheet_row": 32593,
+      "wealth_total_2011usd": 675098055.5516925,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-153-source-bulk.json"
+  },
+  {
+    "packet": "era-154",
+    "qid": "Q786",
+    "name": "Dominican Republic",
+    "wealth": {
+      "code": "DOM",
+      "name": "Dominican Republic",
+      "year": 2022,
+      "gdppc_2011usd": 17713.520299462227,
+      "population_thousands": 10793.02,
+      "sheet_row": 34145,
+      "wealth_total_2011usd": 191182378862.5018,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-154-source-bulk.json"
+  },
+  {
+    "packet": "era-155",
+    "qid": "Q79",
+    "name": "Arab Republic of Egypt",
+    "wealth": {
+      "code": "EGY",
+      "name": "Egypt",
+      "year": 2022,
+      "gdppc_2011usd": 13205.40639831306,
+      "population_thousands": 110593.14,
+      "sheet_row": 36473,
+      "wealth_total_2011usd": 1460427358565.532,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Luxor",
+        "qid": "Q130514",
+        "claim": "Q130514$7956a4e7-423d-002a-965b-255ea47dc2bc",
+        "lastrevid": 2573391861
+      },
+      {
+        "name": "Aswan",
+        "qid": "Q29888",
+        "claim": "Q29888$9aaada15-49a2-0260-a133-67446f6ba9db",
+        "lastrevid": 2566535966
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-155-source-bulk.json"
+  },
+  {
+    "packet": "era-156",
+    "qid": "Q790",
+    "name": "Haiti",
+    "wealth": {
+      "code": "HTI",
+      "name": "Haiti",
+      "year": 2022,
+      "gdppc_2011usd": 1546.42219420341,
+      "population_thousands": 11349.36942986833,
+      "sheet_row": 51217,
+      "wealth_total_2011usd": 17550916776.562088,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-156-source-bulk.json"
+  },
+  {
+    "packet": "era-157",
+    "qid": "Q792",
+    "name": "Republic of El Salvador",
+    "wealth": {
+      "code": "SLV",
+      "name": "El Salvador",
+      "year": 2022,
+      "gdppc_2011usd": 9218.905498814594,
+      "population_thousands": 6429.281312202552,
+      "sheet_row": 107089,
+      "wealth_total_2011usd": 59270936842.49002,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-157-source-bulk.json"
+  },
+  {
+    "packet": "era-158",
+    "qid": "Q794",
+    "name": "Islamic Republic of Iran",
+    "wealth": {
+      "code": "IRN",
+      "name": "Iran (Islamic Republic of)",
+      "year": 2022,
+      "gdppc_2011usd": 18473.065452494615,
+      "population_thousands": 85108.18,
+      "sheet_row": 55097,
+      "wealth_total_2011usd": 1572208979682.693,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Zahedan",
+        "qid": "Q140561",
+        "claim": "Q140561$d224c628-44c7-6534-d775-3e91a9e8ebb6",
+        "lastrevid": 2565600539
+      },
+      {
+        "name": "Ardabil",
+        "qid": "Q180103",
+        "claim": "Q180103$8e9ef5f3-4829-d272-614d-238eca9dd9f1",
+        "lastrevid": 2572045947
+      },
+      {
+        "name": "Zanjan",
+        "qid": "Q146699",
+        "claim": "Q146699$DA829199-D633-474D-92AD-0AB18EA0AC46",
+        "lastrevid": 2532329661
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-158-source-bulk.json"
+  },
+  {
+    "packet": "era-159",
+    "qid": "Q796",
+    "name": "Iraqi Republic",
+    "wealth": {
+      "code": "IRQ",
+      "name": "Iraq",
+      "year": 2022,
+      "gdppc_2011usd": 13071.940065372299,
+      "population_thousands": 40364.27,
+      "sheet_row": 55873,
+      "wealth_total_2011usd": 527639318222.50507,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-159-source-bulk.json"
+  },
+  {
+    "packet": "era-160",
+    "qid": "Q800",
+    "name": "Republic of Costa Rica",
+    "wealth": {
+      "code": "CRI",
+      "name": "Costa Rica",
+      "year": 2022,
+      "gdppc_2011usd": 15496.820570794214,
+      "population_thousands": 5184.67,
+      "sheet_row": 27161,
+      "wealth_total_2011usd": 80345900708.77963,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "San José",
+        "qid": "Q3070",
+        "claim": "Q3070$49446147-4a30-1937-5063-97e85be0ed74",
+        "lastrevid": 2576108194
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-160-source-bulk.json"
+  },
+  {
+    "packet": "era-161",
+    "qid": "Q804",
+    "name": "Republic of Panama",
+    "wealth": {
+      "code": "PAN",
+      "name": "Panama",
+      "year": 2022,
+      "gdppc_2011usd": 23557.019553502487,
+      "population_thousands": 4022.670142923783,
+      "sheet_row": 93121,
+      "wealth_total_2011usd": 94762119214.1462,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-161-source-bulk.json"
+  },
+  {
+    "packet": "era-162",
+    "qid": "Q805",
+    "name": "Yemen",
+    "wealth": {
+      "code": "YEM",
+      "name": "Yemen",
+      "year": 2022,
+      "gdppc_2011usd": 1959.3194980156538,
+      "population_thousands": 31058.23,
+      "sheet_row": 128041,
+      "wealth_total_2011usd": 60852995612.85472,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-162-source-bulk.json"
+  },
+  {
+    "packet": "era-163",
+    "qid": "Q810",
+    "name": "Kingdom of Jordan",
+    "wealth": {
+      "code": "JOR",
+      "name": "Jordan",
+      "year": 2022,
+      "gdppc_2011usd": 9151.478800964958,
+      "population_thousands": 10848.72,
+      "sheet_row": 59753,
+      "wealth_total_2011usd": 99281831097.60455,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-163-source-bulk.json"
+  },
+  {
+    "packet": "era-164",
+    "qid": "Q811",
+    "name": "Republic of Nicaragua",
+    "wealth": {
+      "code": "NIC",
+      "name": "Nicaragua",
+      "year": 2022,
+      "gdppc_2011usd": 5092.841227313294,
+      "population_thousands": 6433.497614508797,
+      "sheet_row": 87689,
+      "wealth_total_2011usd": 32764781886.99213,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-164-source-bulk.json"
+  },
+  {
+    "packet": "era-165",
+    "qid": "Q813",
+    "name": "Kyrgyzstan",
+    "wealth": {
+      "code": "KGZ",
+      "name": "Kyrgyzstan",
+      "year": 2022,
+      "gdppc_2011usd": 5304.840702135427,
+      "population_thousands": 5976.24,
+      "sheet_row": 62857,
+      "wealth_total_2011usd": 31703001197.729824,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Bishkek",
+        "qid": "Q9361",
+        "claim": "Q9361$322ff901-4d2b-1b22-156d-7ac6e15ac512",
+        "lastrevid": 2576108974
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-165-source-bulk.json"
+  },
+  {
+    "packet": "era-166",
+    "qid": "Q817",
+    "name": "Kuwait",
+    "wealth": {
+      "code": "KWT",
+      "name": "Kuwait",
+      "year": 2022,
+      "gdppc_2011usd": 71533.5138641709,
+      "population_thousands": 3060.96,
+      "sheet_row": 65185,
+      "wealth_total_2011usd": 218961224597.67258,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-166-source-bulk.json"
+  },
+  {
+    "packet": "era-167",
+    "qid": "Q819",
+    "name": "Communist Laos",
+    "wealth": {
+      "code": "LAO",
+      "name": "Lao People's DR",
+      "year": 2022,
+      "gdppc_2011usd": 7168.190637426723,
+      "population_thousands": 7666.356606908566,
+      "sheet_row": 65961,
+      "wealth_total_2011usd": 54953905652.81648,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-167-source-bulk.json"
+  },
+  {
+    "packet": "era-168",
+    "qid": "Q822",
+    "name": "Lebanon",
+    "wealth": {
+      "code": "LBN",
+      "name": "Lebanon",
+      "year": 2022,
+      "gdppc_2011usd": 10341.159377973654,
+      "population_thousands": 4713.37,
+      "sheet_row": 66737,
+      "wealth_total_2011usd": 48741710377.35968,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-168-source-bulk.json"
+  },
+  {
+    "packet": "era-169",
+    "qid": "Q826",
+    "name": "Maldives",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-169-source-bulk.json"
+  },
+  {
+    "packet": "era-170",
+    "qid": "Q833",
+    "name": "Malaysia",
+    "wealth": {
+      "code": "MYS",
+      "name": "Malaysia",
+      "year": 2022,
+      "gdppc_2011usd": 26628.70757540267,
+      "population_thousands": 32956.32,
+      "sheet_row": 84585,
+      "wealth_total_2011usd": 877584208041.3945,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-170-source-bulk.json"
+  },
+  {
+    "packet": "era-171",
+    "qid": "Q836",
+    "name": "Union of Myanmar",
+    "wealth": {
+      "code": "MMR",
+      "name": "Myanmar",
+      "year": 2022,
+      "gdppc_2011usd": 5177.432821804038,
+      "population_thousands": 56210.31,
+      "sheet_row": 79153,
+      "wealth_total_2011usd": 291025103917.7797,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-171-source-bulk.json"
+  },
+  {
+    "packet": "era-172",
+    "qid": "Q837",
+    "name": "Nepal",
+    "wealth": {
+      "code": "NPL",
+      "name": "Nepal",
+      "year": 2022,
+      "gdppc_2011usd": 3013.5177675161785,
+      "population_thousands": 31845.144620307663,
+      "sheet_row": 90017,
+      "wealth_total_2011usd": 95965909122.41939,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-172-source-bulk.json"
+  },
+  {
+    "packet": "era-173",
+    "qid": "Q842",
+    "name": "Sultanate of Oman",
+    "wealth": {
+      "code": "OMN",
+      "name": "Oman",
+      "year": 2022,
+      "gdppc_2011usd": 47988.64770074963,
+      "population_thousands": 3695.77,
+      "sheet_row": 91569,
+      "wealth_total_2011usd": 177355004512.99945,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-173-source-bulk.json"
+  },
+  {
+    "packet": "era-174",
+    "qid": "Q843",
+    "name": "Islamic Republic of Pakistan",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-174-source-bulk.json"
+  },
+  {
+    "packet": "era-175",
+    "qid": "Q846",
+    "name": "State of Qatar",
+    "wealth": {
+      "code": "QAT",
+      "name": "Qatar",
+      "year": 2022,
+      "gdppc_2011usd": 149171.10570103163,
+      "population_thousands": 2559.33,
+      "sheet_row": 100105,
+      "wealth_total_2011usd": 381778085953.8212,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-175-source-bulk.json"
+  },
+  {
+    "packet": "era-176",
+    "qid": "Q851",
+    "name": "Kingdom of Saudi Arabia",
+    "wealth": {
+      "code": "SAU",
+      "name": "Saudi Arabia",
+      "year": 2022,
+      "gdppc_2011usd": 53516.909037017474,
+      "population_thousands": 34080.56,
+      "sheet_row": 103209,
+      "wealth_total_2011usd": 1823886229450.6162,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Tabuk",
+        "qid": "Q244232",
+        "claim": "Q244232$150E6374-F055-492B-ADCC-FE8753B3302A",
+        "lastrevid": 2575358597
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-176-source-bulk.json"
+  },
+  {
+    "packet": "era-177",
+    "qid": "Q854",
+    "name": "Sri Lanka",
+    "wealth": {
+      "code": "LKA",
+      "name": "Sri Lanka",
+      "year": 2022,
+      "gdppc_2011usd": 10705.481483137308,
+      "population_thousands": 23796.09,
+      "sheet_row": 69841,
+      "wealth_total_2011usd": 254748600866.06888,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 2,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-177-source-bulk.json"
+  },
+  {
+    "packet": "era-178",
+    "qid": "Q858",
+    "name": "Syria",
+    "wealth": {
+      "code": "SYR",
+      "name": "Syrian Arab Republic",
+      "year": 2022,
+      "gdppc_2011usd": 2494.7612946409154,
+      "population_thousands": 20985.23,
+      "sheet_row": 114073,
+      "wealth_total_2011usd": 52353139563.137375,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-178-source-bulk.json"
+  },
+  {
+    "packet": "era-179",
+    "qid": "Q863",
+    "name": "Tajikistan",
+    "wealth": {
+      "code": "TJK",
+      "name": "Tajikistan",
+      "year": 2022,
+      "gdppc_2011usd": 5507.545199832879,
+      "population_thousands": 9177.23,
+      "sheet_row": 117177,
+      "wealth_total_2011usd": 50544009034.26229,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Dushanbe",
+        "qid": "Q9365",
+        "claim": "Q9365$5C00D912-1A43-457E-9954-E962C0518FF0",
+        "lastrevid": 2576108989
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-179-source-bulk.json"
+  },
+  {
+    "packet": "era-180",
+    "qid": "Q865",
+    "name": "Taiwan",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-180-source-bulk.json"
+  },
+  {
+    "packet": "era-181",
+    "qid": "Q869",
+    "name": "Kingdom of Thailand",
+    "wealth": {
+      "code": "THA",
+      "name": "Thailand",
+      "year": 2022,
+      "gdppc_2011usd": 16421.072993706417,
+      "population_thousands": 68457.39,
+      "sheet_row": 116401,
+      "wealth_total_2011usd": 1124143798148.6277,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Nakhon Ratchasima",
+        "qid": "Q633036",
+        "claim": "Q633036$0074de6f-474f-86a4-c3b6-26b73c49fa28",
+        "lastrevid": 2540241033
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-181-source-bulk.json"
+  },
+  {
+    "packet": "era-182",
+    "qid": "Q874",
+    "name": "Turkmenistan",
+    "wealth": {
+      "code": "TKM",
+      "name": "Turkmenistan",
+      "year": 2022,
+      "gdppc_2011usd": 17234.555571228917,
+      "population_thousands": 5657.41,
+      "sheet_row": 117953,
+      "wealth_total_2011usd": 97502947034.22618,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Ashgabat",
+        "qid": "Q23438",
+        "claim": "Q23438$C98ED1E9-1261-4518-A35D-5A0DE3EB1635",
+        "lastrevid": 2576109192
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-182-source-bulk.json"
+  },
+  {
+    "packet": "era-183",
+    "qid": "Q878",
+    "name": "United Arab Emirates",
+    "wealth": {
+      "code": "ARE",
+      "name": "United Arab Emirates",
+      "year": 2022,
+      "gdppc_2011usd": 77203.67024077299,
+      "population_thousands": 10099.28,
+      "sheet_row": 3105,
+      "wealth_total_2011usd": 779701482789.2339,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-183-source-bulk.json"
+  },
+  {
+    "packet": "era-184",
+    "qid": "Q881",
+    "name": "Socialist Republic of Vietnam",
+    "wealth": {
+      "code": "VNM",
+      "name": "Viet Nam",
+      "year": 2022,
+      "gdppc_2011usd": 8050.358830663885,
+      "population_thousands": 103573.51,
+      "sheet_row": 127265,
+      "wealth_total_2011usd": 833803920851.3541,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-184-source-bulk.json"
+  },
+  {
+    "packet": "era-185",
+    "qid": "Q884",
+    "name": "South Korea",
+    "wealth": {
+      "code": "KOR",
+      "name": "Republic of Korea",
+      "year": 2022,
+      "gdppc_2011usd": 41320.89777310909,
+      "population_thousands": 51730.69,
+      "sheet_row": 64409,
+      "wealth_total_2011usd": 2137558553222.397,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-185-source-bulk.json"
+  },
+  {
+    "packet": "era-186",
+    "qid": "Q889",
+    "name": "Afghanistan",
+    "wealth": {
+      "code": "AFG",
+      "name": "Afghanistan",
+      "year": 2022,
+      "gdppc_2011usd": 1357.9878225212838,
+      "population_thousands": 39251.804727056006,
+      "sheet_row": 777,
+      "wealth_total_2011usd": 53303472831.32542,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-186-source-bulk.json"
+  },
+  {
+    "packet": "era-187",
+    "qid": "Q902",
+    "name": "People's Republic of Bangladesh",
+    "wealth": {
+      "code": "BGD",
+      "name": "Bangladesh",
+      "year": 2022,
+      "gdppc_2011usd": 4925.721185547546,
+      "population_thousands": 174216.9,
+      "sheet_row": 10865,
+      "wealth_total_2011usd": 858143875210.4182,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-187-source-bulk.json"
+  },
+  {
+    "packet": "era-188",
+    "qid": "Q912",
+    "name": "Mali",
+    "wealth": {
+      "code": "MLI",
+      "name": "Mali",
+      "year": 2022,
+      "gdppc_2011usd": 1651.941309062707,
+      "population_thousands": 18494.05,
+      "sheet_row": 77601,
+      "wealth_total_2011usd": 30551085166.871155,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-188-source-bulk.json"
+  },
+  {
+    "packet": "era-189",
+    "qid": "Q916",
+    "name": "People's Republic of Angola",
+    "wealth": {
+      "code": "AGO",
+      "name": "Angola",
+      "year": 2022,
+      "gdppc_2011usd": 6118.904896629408,
+      "population_thousands": 25878.2,
+      "sheet_row": 1553,
+      "wealth_total_2011usd": 158346244695.95514,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-189-source-bulk.json"
+  },
+  {
+    "packet": "era-190",
+    "qid": "Q917",
+    "name": "Kingdom of Bhutan",
+    "wealth": null,
+    "cities": [
+      {
+        "name": "Thimphu",
+        "qid": "Q9270",
+        "claim": "Q9270$abe2f208-41a1-4a5c-e4f2-426b32a85fab",
+        "lastrevid": 2576243876
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-190-source-bulk.json"
+  },
+  {
+    "packet": "era-191",
+    "qid": "Q921",
+    "name": "Brunei",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-191-source-bulk.json"
+  },
+  {
+    "packet": "era-192",
+    "qid": "Q924",
+    "name": "Tanzania",
+    "wealth": {
+      "code": "TZA",
+      "name": "U.R. of Tanzania: Mainland",
+      "year": 2022,
+      "gdppc_2011usd": 3057.3287251849197,
+      "population_thousands": 64834.51,
+      "sheet_row": 121833,
+      "wealth_total_2011usd": 198220409806.28894,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-192-source-bulk.json"
+  },
+  {
+    "packet": "era-193",
+    "qid": "Q928",
+    "name": "Republic of the Philippines",
+    "wealth": {
+      "code": "PHL",
+      "name": "Philippines",
+      "year": 2022,
+      "gdppc_2011usd": 8370.666118920128,
+      "population_thousands": 121234.2,
+      "sheet_row": 94673,
+      "wealth_total_2011usd": 1014811010394.3865,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Bacolod",
+        "qid": "Q5217",
+        "claim": "Q5217$B7AD19BC-C54B-4066-9E1E-05CC5862A0A4",
+        "lastrevid": 2562485058
+      },
+      {
+        "name": "Zamboanga City",
+        "qid": "Q1629",
+        "claim": "Q1629$C4012CB8-2971-4FD2-BD15-5439A6586EA9",
+        "lastrevid": 2573743035
+      },
+      {
+        "name": "Naga",
+        "qid": "Q2207",
+        "claim": "Q2207$8ADFE905-01E3-45C5-855C-4DAE360BB1EB",
+        "lastrevid": 2573792908
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-193-source-bulk.json"
+  },
+  {
+    "packet": "era-194",
+    "qid": "Q929",
+    "name": "Central African Republic",
+    "wealth": {
+      "code": "CAF",
+      "name": "Central African Republic",
+      "year": 2022,
+      "gdppc_2011usd": 596.3929987333512,
+      "population_thousands": 6291.248726525581,
+      "sheet_row": 17849,
+      "wealth_total_2011usd": 3752056693.7899685,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-194-source-bulk.json"
+  },
+  {
+    "packet": "era-195",
+    "qid": "Q945",
+    "name": "Togo",
+    "wealth": {
+      "code": "TGO",
+      "name": "Togo",
+      "year": 2022,
+      "gdppc_2011usd": 1586.588847532188,
+      "population_thousands": 8991.403296919261,
+      "sheet_row": 115625,
+      "wealth_total_2011usd": 14265660194.556248,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-195-source-bulk.json"
+  },
+  {
+    "packet": "era-196",
+    "qid": "Q948",
+    "name": "Tunisia",
+    "wealth": {
+      "code": "TUN",
+      "name": "Tunisia",
+      "year": 2022,
+      "gdppc_2011usd": 10913.845489085925,
+      "population_thousands": 11861.81,
+      "sheet_row": 119505,
+      "wealth_total_2011usd": 129457961560.89432,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-196-source-bulk.json"
+  },
+  {
+    "packet": "era-197",
+    "qid": "Q953",
+    "name": "Zambia",
+    "wealth": {
+      "code": "ZMB",
+      "name": "Zambia",
+      "year": 2022,
+      "gdppc_2011usd": 3342.4213246285044,
+      "population_thousands": 20485.03,
+      "sheet_row": 130369,
+      "wealth_total_2011usd": 68469601107.65465,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-197-source-bulk.json"
+  },
+  {
+    "packet": "era-198",
+    "qid": "Q954",
+    "name": "Republic of Zimbabwe",
+    "wealth": {
+      "code": "ZWE",
+      "name": "Zimbabwe",
+      "year": 2022,
+      "gdppc_2011usd": 1703.5293725691904,
+      "population_thousands": 15204.66,
+      "sheet_row": 131145,
+      "wealth_total_2011usd": 25901584909.927868,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Bulawayo",
+        "qid": "Q193250",
+        "claim": "Q193250$4f58fc08-4e15-6a7f-96ad-b38408493373",
+        "lastrevid": 2575352514
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-198-source-bulk.json"
+  },
+  {
+    "packet": "era-199",
+    "qid": "Q958",
+    "name": "South Sudan",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-199-source-bulk.json"
+  },
+  {
+    "packet": "era-200",
+    "qid": "Q96",
+    "name": "Mexico",
+    "wealth": {
+      "code": "MEX",
+      "name": "Mexico",
+      "year": 2022,
+      "gdppc_2011usd": 16235.455392709897,
+      "population_thousands": 125246.73,
+      "sheet_row": 76049,
+      "wealth_total_2011usd": 2033437697997.7803,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-200-source-bulk.json"
+  },
+  {
+    "packet": "era-201",
+    "qid": "Q962",
+    "name": "Republic of Benin",
+    "wealth": {
+      "code": "BEN",
+      "name": "Benin",
+      "year": 2022,
+      "gdppc_2011usd": 2477.090227847233,
+      "population_thousands": 13439.300397556146,
+      "sheet_row": 9313,
+      "wealth_total_2011usd": 33290359683.889767,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-201-source-bulk.json"
+  },
+  {
+    "packet": "era-202",
+    "qid": "Q963",
+    "name": "Republic of Botswana",
+    "wealth": {
+      "code": "BWA",
+      "name": "Botswana",
+      "year": 2022,
+      "gdppc_2011usd": 16351.910361085182,
+      "population_thousands": 2403.02,
+      "sheet_row": 17073,
+      "wealth_total_2011usd": 39293967635.89491,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Gaborone",
+        "qid": "Q3919",
+        "claim": "Q3919$20db9aad-4e19-bd85-e591-76afc79d04e9",
+        "lastrevid": 2576108767
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-202-source-bulk.json"
+  },
+  {
+    "packet": "era-203",
+    "qid": "Q9648",
+    "name": "Falkland Islands",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-203-source-bulk.json"
+  },
+  {
+    "packet": "era-204",
+    "qid": "Q965",
+    "name": "Burkina Faso",
+    "wealth": {
+      "code": "BFA",
+      "name": "Burkina Faso",
+      "year": 2022,
+      "gdppc_2011usd": 1704.9658849384389,
+      "population_thousands": 21889.26,
+      "sheet_row": 10089,
+      "wealth_total_2011usd": 37320441546.54757,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-204-source-bulk.json"
+  },
+  {
+    "packet": "era-205",
+    "qid": "Q967",
+    "name": "Burundi",
+    "wealth": {
+      "code": "BDI",
+      "name": "Burundi",
+      "year": 2022,
+      "gdppc_2011usd": 717.2284287075476,
+      "population_thousands": 12795.194367621601,
+      "sheet_row": 7761,
+      "wealth_total_2011usd": 9177077151.296904,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-205-source-bulk.json"
+  },
+  {
+    "packet": "era-206",
+    "qid": "Q9676",
+    "name": "Isle of Man",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-206-source-bulk.json"
+  },
+  {
+    "packet": "era-207",
+    "qid": "Q970",
+    "name": "Comoros",
+    "wealth": {
+      "code": "COM",
+      "name": "Comoros",
+      "year": 2022,
+      "gdppc_2011usd": 1900.3982544914195,
+      "population_thousands": 885.118096613093,
+      "sheet_row": 25609,
+      "wealth_total_2011usd": 1682076885.8222897,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-207-source-bulk.json"
+  },
+  {
+    "packet": "era-208",
+    "qid": "Q971",
+    "name": "Republic of the Congo",
+    "wealth": {
+      "code": "COG",
+      "name": "Congo",
+      "year": 2022,
+      "gdppc_2011usd": 4187.506998858619,
+      "population_thousands": 5654.68,
+      "sheet_row": 24057,
+      "wealth_total_2011usd": 23679012076.30586,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Pointe-Noire",
+        "qid": "Q223920",
+        "claim": "Q223920$3ec0186c-4650-d85d-670c-ee2216e858f4",
+        "lastrevid": 2575339552
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-208-source-bulk.json"
+  },
+  {
+    "packet": "era-209",
+    "qid": "Q974",
+    "name": "Democratic Republic of the Congo",
+    "wealth": {
+      "code": "COD",
+      "name": "D.R. of the Congo",
+      "year": 2022,
+      "gdppc_2011usd": 844.1719774649216,
+      "population_thousands": 108171.07,
+      "sheet_row": 23281,
+      "wealth_total_2011usd": 91314986066.39645,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [
+      {
+        "name": "Mbuji-Mayi",
+        "qid": "Q319660",
+        "claim": "Q319660$ffdeb5ba-4dd2-ab14-6d0f-62559aa2fd93",
+        "lastrevid": 2563819055
+      }
+    ],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-209-source-bulk.json"
+  },
+  {
+    "packet": "era-210",
+    "qid": "Q977",
+    "name": "Republic of Djibouti",
+    "wealth": {
+      "code": "DJI",
+      "name": "Djibouti",
+      "year": 2022,
+      "gdppc_2011usd": 3623.060244174469,
+      "population_thousands": 937.241245663537,
+      "sheet_row": 31817,
+      "wealth_total_2011usd": 3395681496.364118,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-210-source-bulk.json"
+  },
+  {
+    "packet": "era-211",
+    "qid": "Q983",
+    "name": "Guinea",
+    "wealth": {
+      "code": "GNQ",
+      "name": "Equatorial Guinea",
+      "year": 2022,
+      "gdppc_2011usd": 22707.220253154966,
+      "population_thousands": 889.2051872729415,
+      "sheet_row": 46561,
+      "wealth_total_2011usd": 20191378037.654594,
+      "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+      "from": 2016,
+      "to": 2026
+    },
+    "cities": [],
+    "capital_flags": 0,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-211-source-bulk.json"
+  },
+  {
+    "packet": "era-212",
+    "qid": "Q986",
+    "name": "State of Eritrea",
+    "wealth": null,
+    "cities": [],
+    "capital_flags": 1,
+    "sha256": {
+      "cities": "7c108fb45ef01705fb964120fefe8ff7866f2bf8a895929df2ed32508c6b2ed2",
+      "capitals": "3b15a80f6f34feb48268028833f46545b6f07c248f35c5bef95c193c17838afa",
+      "mpd": "60e2d0fded299bbb91ce17c07f8591220b609f27e2cb336d98718e167e503cb9",
+      "countries": "3e458fc036ad0a66411f2c1e6cac49c5d7bfb81cb1123bc513b22511a2b7fdeb",
+      "places": "9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b"
+    },
+    "reply": "data/research/replies/era-212-source-bulk.json"
+  }
+]

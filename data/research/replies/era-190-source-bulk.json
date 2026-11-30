@@ -1,0 +1,93 @@
+{
+  "qid": "Q917",
+  "name": "Kingdom of Bhutan",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Kingdom of Bhutan",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Thimphu",
+        "lat": 27.472986,
+        "lng": 89.639014,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q917-72A29554-0F5A-405C-A1AD-D5B63F6E38E1; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Thimphu",
+        "qid": "Q9270",
+        "lat": 27.472986,
+        "lng": 89.639014,
+        "from": 2017,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2017,
+            "population": 114551
+          }
+        ],
+        "scope": "Population of the Wikidata Q9270 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q9270$abe2f208-41a1-4a5c-e4f2-426b32a85fab",
+        "lastrevid": 2576243876,
+        "src": "Wikidata Q9270 P1082/P585 (CC0), 2017; https://www.wikidata.org/wiki/Q9270#P1082",
+        "source_references": [
+          {
+            "hash": "c9420dbdcf404e3c41e2dec46205b83b6458f804",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "508b3469768f039f4a26e84721161df3c9e70a65",
+                  "datavalue": {
+                    "value": "https://www.citypopulation.de/en/bhutan/cities/",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ],
+              "P1476": [
+                {
+                  "snaktype": "value",
+                  "property": "P1476",
+                  "hash": "5765358f9c28e74ad0cff23568a587cff0182120",
+                  "datavalue": {
+                    "value": {
+                      "text": "Bhutan: Districts & Major Towns - Population Statistics, Maps, Charts, Weather and Web Information",
+                      "language": "en"
+                    },
+                    "type": "monolingualtext"
+                  },
+                  "datatype": "monolingualtext"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854",
+              "P1476"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

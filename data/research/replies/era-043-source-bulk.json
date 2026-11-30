@@ -1,0 +1,77 @@
+{
+  "qid": "Q1045",
+  "name": "Federal Republic of Somalia",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "identity_status": "valid",
+      "scope": "Federal Republic of Somalia",
+      "population": null,
+      "troops": {},
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Mogadishu",
+        "lat": 2.068627,
+        "lng": 45.364732,
+        "from": 2026,
+        "to": 2026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata CC0 P36 statement http://www.wikidata.org/entity/statement/q1045-087FC40D-E947-46C7-BFD1-DCCA3346DF5E; current snapshot only, no earlier date inferred."
+      }
+    ],
+    "cities": [
+      {
+        "name": "Mogadishu",
+        "qid": "Q2449",
+        "lat": 2.068627,
+        "lng": 45.364732,
+        "from": 2019,
+        "to": 2026,
+        "display_city": true,
+        "populations": [
+          {
+            "year": 2019,
+            "population": 2330708
+          }
+        ],
+        "scope": "Population of the Wikidata Q2449 settlement entity; urban/administrative boundaries are not standardised.",
+        "source_claim": "Q2449$a2d95057-4083-9e17-fb45-51f7020c0291",
+        "lastrevid": 2576108076,
+        "src": "Wikidata Q2449 P1082/P585 (CC0), 2019; https://www.wikidata.org/wiki/Q2449#P1082",
+        "source_references": [
+          {
+            "hash": "d4bd7242144d4798306d8324dbdd20f42017b079",
+            "snaks": {
+              "P854": [
+                {
+                  "snaktype": "value",
+                  "property": "P854",
+                  "hash": "21f2123aaf3f5ad0d52709b1fe851a36a37d12a6",
+                  "datavalue": {
+                    "value": "https://www.citypopulation.de/en/somalia/admin/22__banaadir/",
+                    "type": "string"
+                  },
+                  "datatype": "url"
+                }
+              ]
+            },
+            "snaks-order": [
+              "P854"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

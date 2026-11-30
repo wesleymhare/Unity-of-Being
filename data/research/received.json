@@ -74,5 +74,785 @@
  "era-017": {
   "date": "2026-11-29",
   "file": "era-017-source-city.json"
+ },
+ "era-018": {
+  "date": "2026-11-29",
+  "file": "era-018-source-bulk.json"
+ },
+ "era-019": {
+  "date": "2026-11-29",
+  "file": "era-019-source-bulk.json"
+ },
+ "era-020": {
+  "date": "2026-11-29",
+  "file": "era-020-source-bulk.json"
+ },
+ "era-021": {
+  "date": "2026-11-29",
+  "file": "era-021-source-bulk.json"
+ },
+ "era-022": {
+  "date": "2026-11-29",
+  "file": "era-022-source-bulk.json"
+ },
+ "era-023": {
+  "date": "2026-11-29",
+  "file": "era-023-source-bulk.json"
+ },
+ "era-024": {
+  "date": "2026-11-29",
+  "file": "era-024-source-bulk.json"
+ },
+ "era-025": {
+  "date": "2026-11-29",
+  "file": "era-025-source-bulk.json"
+ },
+ "era-026": {
+  "date": "2026-11-29",
+  "file": "era-026-source-bulk.json"
+ },
+ "era-027": {
+  "date": "2026-11-29",
+  "file": "era-027-source-bulk.json"
+ },
+ "era-028": {
+  "date": "2026-11-29",
+  "file": "era-028-source-bulk.json"
+ },
+ "era-029": {
+  "date": "2026-11-29",
+  "file": "era-029-source-bulk.json"
+ },
+ "era-030": {
+  "date": "2026-11-29",
+  "file": "era-030-source-bulk.json"
+ },
+ "era-031": {
+  "date": "2026-11-29",
+  "file": "era-031-source-bulk.json"
+ },
+ "era-032": {
+  "date": "2026-11-29",
+  "file": "era-032-source-bulk.json"
+ },
+ "era-033": {
+  "date": "2026-11-29",
+  "file": "era-033-source-bulk.json"
+ },
+ "era-034": {
+  "date": "2026-11-29",
+  "file": "era-034-source-bulk.json"
+ },
+ "era-035": {
+  "date": "2026-11-29",
+  "file": "era-035-source-bulk.json"
+ },
+ "era-036": {
+  "date": "2026-11-29",
+  "file": "era-036-source-bulk.json"
+ },
+ "era-037": {
+  "date": "2026-11-29",
+  "file": "era-037-source-bulk.json"
+ },
+ "era-038": {
+  "date": "2026-11-29",
+  "file": "era-038-source-bulk.json"
+ },
+ "era-039": {
+  "date": "2026-11-29",
+  "file": "era-039-source-bulk.json"
+ },
+ "era-040": {
+  "date": "2026-11-29",
+  "file": "era-040-source-bulk.json"
+ },
+ "era-041": {
+  "date": "2026-11-29",
+  "file": "era-041-source-bulk.json"
+ },
+ "era-042": {
+  "date": "2026-11-29",
+  "file": "era-042-source-bulk.json"
+ },
+ "era-043": {
+  "date": "2026-11-29",
+  "file": "era-043-source-bulk.json"
+ },
+ "era-044": {
+  "date": "2026-11-29",
+  "file": "era-044-source-bulk.json"
+ },
+ "era-045": {
+  "date": "2026-11-29",
+  "file": "era-045-source-bulk.json"
+ },
+ "era-046": {
+  "date": "2026-11-29",
+  "file": "era-046-source-bulk.json"
+ },
+ "era-047": {
+  "date": "2026-11-29",
+  "file": "era-047-source-bulk.json"
+ },
+ "era-048": {
+  "date": "2026-11-29",
+  "file": "era-048-source-bulk.json"
+ },
+ "era-049": {
+  "date": "2026-11-29",
+  "file": "era-049-source-bulk.json"
+ },
+ "era-050": {
+  "date": "2026-11-29",
+  "file": "era-050-source-bulk.json"
+ },
+ "era-051": {
+  "date": "2026-11-29",
+  "file": "era-051-source-bulk.json"
+ },
+ "era-052": {
+  "date": "2026-11-29",
+  "file": "era-052-source-bulk.json"
+ },
+ "era-053": {
+  "date": "2026-11-29",
+  "file": "era-053-source-bulk.json"
+ },
+ "era-054": {
+  "date": "2026-11-29",
+  "file": "era-054-source-bulk.json"
+ },
+ "era-055": {
+  "date": "2026-11-29",
+  "file": "era-055-source-bulk.json"
+ },
+ "era-056": {
+  "date": "2026-11-29",
+  "file": "era-056-source-bulk.json"
+ },
+ "era-057": {
+  "date": "2026-11-29",
+  "file": "era-057-source-bulk.json"
+ },
+ "era-058": {
+  "date": "2026-11-29",
+  "file": "era-058-source-bulk.json"
+ },
+ "era-059": {
+  "date": "2026-11-29",
+  "file": "era-059-source-bulk.json"
+ },
+ "era-060": {
+  "date": "2026-11-29",
+  "file": "era-060-source-bulk.json"
+ },
+ "era-061": {
+  "date": "2026-11-29",
+  "file": "era-061-source-bulk.json"
+ },
+ "era-062": {
+  "date": "2026-11-29",
+  "file": "era-062-source-bulk.json"
+ },
+ "era-063": {
+  "date": "2026-11-29",
+  "file": "era-063-source-bulk.json"
+ },
+ "era-064": {
+  "date": "2026-11-29",
+  "file": "era-064-source-bulk.json"
+ },
+ "era-065": {
+  "date": "2026-11-29",
+  "file": "era-065-source-bulk.json"
+ },
+ "era-066": {
+  "date": "2026-11-29",
+  "file": "era-066-source-bulk.json"
+ },
+ "era-067": {
+  "date": "2026-11-29",
+  "file": "era-067-source-bulk.json"
+ },
+ "era-068": {
+  "date": "2026-11-29",
+  "file": "era-068-source-bulk.json"
+ },
+ "era-069": {
+  "date": "2026-11-29",
+  "file": "era-069-source-bulk.json"
+ },
+ "era-070": {
+  "date": "2026-11-29",
+  "file": "era-070-source-bulk.json"
+ },
+ "era-071": {
+  "date": "2026-11-29",
+  "file": "era-071-source-bulk.json"
+ },
+ "era-072": {
+  "date": "2026-11-29",
+  "file": "era-072-source-bulk.json"
+ },
+ "era-073": {
+  "date": "2026-11-29",
+  "file": "era-073-source-bulk.json"
+ },
+ "era-074": {
+  "date": "2026-11-29",
+  "file": "era-074-source-bulk.json"
+ },
+ "era-075": {
+  "date": "2026-11-29",
+  "file": "era-075-source-bulk.json"
+ },
+ "era-076": {
+  "date": "2026-11-29",
+  "file": "era-076-source-bulk.json"
+ },
+ "era-077": {
+  "date": "2026-11-29",
+  "file": "era-077-source-bulk.json"
+ },
+ "era-078": {
+  "date": "2026-11-29",
+  "file": "era-078-source-bulk.json"
+ },
+ "era-079": {
+  "date": "2026-11-29",
+  "file": "era-079-source-bulk.json"
+ },
+ "era-080": {
+  "date": "2026-11-29",
+  "file": "era-080-source-bulk.json"
+ },
+ "era-081": {
+  "date": "2026-11-29",
+  "file": "era-081-source-bulk.json"
+ },
+ "era-082": {
+  "date": "2026-11-29",
+  "file": "era-082-source-bulk.json"
+ },
+ "era-083": {
+  "date": "2026-11-29",
+  "file": "era-083-source-bulk.json"
+ },
+ "era-084": {
+  "date": "2026-11-29",
+  "file": "era-084-source-bulk.json"
+ },
+ "era-085": {
+  "date": "2026-11-29",
+  "file": "era-085-source-bulk.json"
+ },
+ "era-086": {
+  "date": "2026-11-29",
+  "file": "era-086-source-bulk.json"
+ },
+ "era-087": {
+  "date": "2026-11-29",
+  "file": "era-087-source-bulk.json"
+ },
+ "era-088": {
+  "date": "2026-11-29",
+  "file": "era-088-source-bulk.json"
+ },
+ "era-089": {
+  "date": "2026-11-29",
+  "file": "era-089-source-bulk.json"
+ },
+ "era-090": {
+  "date": "2026-11-29",
+  "file": "era-090-source-bulk.json"
+ },
+ "era-091": {
+  "date": "2026-11-29",
+  "file": "era-091-source-bulk.json"
+ },
+ "era-092": {
+  "date": "2026-11-29",
+  "file": "era-092-source-bulk.json"
+ },
+ "era-093": {
+  "date": "2026-11-29",
+  "file": "era-093-source-bulk.json"
+ },
+ "era-094": {
+  "date": "2026-11-29",
+  "file": "era-094-source-bulk.json"
+ },
+ "era-095": {
+  "date": "2026-11-29",
+  "file": "era-095-source-bulk.json"
+ },
+ "era-096": {
+  "date": "2026-11-29",
+  "file": "era-096-source-bulk.json"
+ },
+ "era-097": {
+  "date": "2026-11-29",
+  "file": "era-097-source-bulk.json"
+ },
+ "era-098": {
+  "date": "2026-11-29",
+  "file": "era-098-source-bulk.json"
+ },
+ "era-099": {
+  "date": "2026-11-29",
+  "file": "era-099-source-bulk.json"
+ },
+ "era-100": {
+  "date": "2026-11-29",
+  "file": "era-100-source-bulk.json"
+ },
+ "era-101": {
+  "date": "2026-11-29",
+  "file": "era-101-source-bulk.json"
+ },
+ "era-102": {
+  "date": "2026-11-29",
+  "file": "era-102-source-bulk.json"
+ },
+ "era-103": {
+  "date": "2026-11-29",
+  "file": "era-103-source-bulk.json"
+ },
+ "era-104": {
+  "date": "2026-11-29",
+  "file": "era-104-source-bulk.json"
+ },
+ "era-105": {
+  "date": "2026-11-29",
+  "file": "era-105-source-bulk.json"
+ },
+ "era-106": {
+  "date": "2026-11-29",
+  "file": "era-106-source-bulk.json"
+ },
+ "era-107": {
+  "date": "2026-11-29",
+  "file": "era-107-source-bulk.json"
+ },
+ "era-108": {
+  "date": "2026-11-29",
+  "file": "era-108-source-bulk.json"
+ },
+ "era-109": {
+  "date": "2026-11-29",
+  "file": "era-109-source-bulk.json"
+ },
+ "era-110": {
+  "date": "2026-11-29",
+  "file": "era-110-source-bulk.json"
+ },
+ "era-111": {
+  "date": "2026-11-29",
+  "file": "era-111-source-bulk.json"
+ },
+ "era-112": {
+  "date": "2026-11-29",
+  "file": "era-112-source-bulk.json"
+ },
+ "era-113": {
+  "date": "2026-11-29",
+  "file": "era-113-source-bulk.json"
+ },
+ "era-114": {
+  "date": "2026-11-29",
+  "file": "era-114-source-bulk.json"
+ },
+ "era-115": {
+  "date": "2026-11-29",
+  "file": "era-115-source-bulk.json"
+ },
+ "era-116": {
+  "date": "2026-11-29",
+  "file": "era-116-source-bulk.json"
+ },
+ "era-117": {
+  "date": "2026-11-29",
+  "file": "era-117-source-bulk.json"
+ },
+ "era-118": {
+  "date": "2026-11-29",
+  "file": "era-118-source-bulk.json"
+ },
+ "era-119": {
+  "date": "2026-11-29",
+  "file": "era-119-source-bulk.json"
+ },
+ "era-120": {
+  "date": "2026-11-29",
+  "file": "era-120-source-bulk.json"
+ },
+ "era-121": {
+  "date": "2026-11-29",
+  "file": "era-121-source-bulk.json"
+ },
+ "era-122": {
+  "date": "2026-11-29",
+  "file": "era-122-source-bulk.json"
+ },
+ "era-123": {
+  "date": "2026-11-29",
+  "file": "era-123-source-bulk.json"
+ },
+ "era-124": {
+  "date": "2026-11-29",
+  "file": "era-124-source-bulk.json"
+ },
+ "era-125": {
+  "date": "2026-11-29",
+  "file": "era-125-source-bulk.json"
+ },
+ "era-126": {
+  "date": "2026-11-29",
+  "file": "era-126-source-bulk.json"
+ },
+ "era-127": {
+  "date": "2026-11-29",
+  "file": "era-127-source-bulk.json"
+ },
+ "era-128": {
+  "date": "2026-11-29",
+  "file": "era-128-source-bulk.json"
+ },
+ "era-129": {
+  "date": "2026-11-29",
+  "file": "era-129-source-bulk.json"
+ },
+ "era-130": {
+  "date": "2026-11-29",
+  "file": "era-130-source-bulk.json"
+ },
+ "era-131": {
+  "date": "2026-11-29",
+  "file": "era-131-source-bulk.json"
+ },
+ "era-132": {
+  "date": "2026-11-29",
+  "file": "era-132-source-bulk.json"
+ },
+ "era-133": {
+  "date": "2026-11-29",
+  "file": "era-133-source-bulk.json"
+ },
+ "era-134": {
+  "date": "2026-11-29",
+  "file": "era-134-source-bulk.json"
+ },
+ "era-135": {
+  "date": "2026-11-29",
+  "file": "era-135-source-bulk.json"
+ },
+ "era-136": {
+  "date": "2026-11-29",
+  "file": "era-136-source-bulk.json"
+ },
+ "era-137": {
+  "date": "2026-11-29",
+  "file": "era-137-source-bulk.json"
+ },
+ "era-138": {
+  "date": "2026-11-29",
+  "file": "era-138-source-bulk.json"
+ },
+ "era-139": {
+  "date": "2026-11-29",
+  "file": "era-139-source-bulk.json"
+ },
+ "era-140": {
+  "date": "2026-11-29",
+  "file": "era-140-source-bulk.json"
+ },
+ "era-141": {
+  "date": "2026-11-29",
+  "file": "era-141-source-bulk.json"
+ },
+ "era-142": {
+  "date": "2026-11-29",
+  "file": "era-142-source-bulk.json"
+ },
+ "era-143": {
+  "date": "2026-11-29",
+  "file": "era-143-source-bulk.json"
+ },
+ "era-144": {
+  "date": "2026-11-29",
+  "file": "era-144-source-bulk.json"
+ },
+ "era-145": {
+  "date": "2026-11-29",
+  "file": "era-145-source-bulk.json"
+ },
+ "era-146": {
+  "date": "2026-11-29",
+  "file": "era-146-source-bulk.json"
+ },
+ "era-147": {
+  "date": "2026-11-29",
+  "file": "era-147-source-bulk.json"
+ },
+ "era-148": {
+  "date": "2026-11-29",
+  "file": "era-148-source-bulk.json"
+ },
+ "era-149": {
+  "date": "2026-11-29",
+  "file": "era-149-source-bulk.json"
+ },
+ "era-150": {
+  "date": "2026-11-29",
+  "file": "era-150-source-bulk.json"
+ },
+ "era-151": {
+  "date": "2026-11-29",
+  "file": "era-151-source-bulk.json"
+ },
+ "era-152": {
+  "date": "2026-11-29",
+  "file": "era-152-source-bulk.json"
+ },
+ "era-153": {
+  "date": "2026-11-29",
+  "file": "era-153-source-bulk.json"
+ },
+ "era-154": {
+  "date": "2026-11-29",
+  "file": "era-154-source-bulk.json"
+ },
+ "era-155": {
+  "date": "2026-11-29",
+  "file": "era-155-source-bulk.json"
+ },
+ "era-156": {
+  "date": "2026-11-29",
+  "file": "era-156-source-bulk.json"
+ },
+ "era-157": {
+  "date": "2026-11-29",
+  "file": "era-157-source-bulk.json"
+ },
+ "era-158": {
+  "date": "2026-11-29",
+  "file": "era-158-source-bulk.json"
+ },
+ "era-159": {
+  "date": "2026-11-29",
+  "file": "era-159-source-bulk.json"
+ },
+ "era-160": {
+  "date": "2026-11-29",
+  "file": "era-160-source-bulk.json"
+ },
+ "era-161": {
+  "date": "2026-11-29",
+  "file": "era-161-source-bulk.json"
+ },
+ "era-162": {
+  "date": "2026-11-29",
+  "file": "era-162-source-bulk.json"
+ },
+ "era-163": {
+  "date": "2026-11-29",
+  "file": "era-163-source-bulk.json"
+ },
+ "era-164": {
+  "date": "2026-11-29",
+  "file": "era-164-source-bulk.json"
+ },
+ "era-165": {
+  "date": "2026-11-29",
+  "file": "era-165-source-bulk.json"
+ },
+ "era-166": {
+  "date": "2026-11-29",
+  "file": "era-166-source-bulk.json"
+ },
+ "era-167": {
+  "date": "2026-11-29",
+  "file": "era-167-source-bulk.json"
+ },
+ "era-168": {
+  "date": "2026-11-29",
+  "file": "era-168-source-bulk.json"
+ },
+ "era-169": {
+  "date": "2026-11-29",
+  "file": "era-169-source-bulk.json"
+ },
+ "era-170": {
+  "date": "2026-11-29",
+  "file": "era-170-source-bulk.json"
+ },
+ "era-171": {
+  "date": "2026-11-29",
+  "file": "era-171-source-bulk.json"
+ },
+ "era-172": {
+  "date": "2026-11-29",
+  "file": "era-172-source-bulk.json"
+ },
+ "era-173": {
+  "date": "2026-11-29",
+  "file": "era-173-source-bulk.json"
+ },
+ "era-174": {
+  "date": "2026-11-29",
+  "file": "era-174-source-bulk.json"
+ },
+ "era-175": {
+  "date": "2026-11-29",
+  "file": "era-175-source-bulk.json"
+ },
+ "era-176": {
+  "date": "2026-11-29",
+  "file": "era-176-source-bulk.json"
+ },
+ "era-177": {
+  "date": "2026-11-29",
+  "file": "era-177-source-bulk.json"
+ },
+ "era-178": {
+  "date": "2026-11-29",
+  "file": "era-178-source-bulk.json"
+ },
+ "era-179": {
+  "date": "2026-11-29",
+  "file": "era-179-source-bulk.json"
+ },
+ "era-180": {
+  "date": "2026-11-29",
+  "file": "era-180-source-bulk.json"
+ },
+ "era-181": {
+  "date": "2026-11-29",
+  "file": "era-181-source-bulk.json"
+ },
+ "era-182": {
+  "date": "2026-11-29",
+  "file": "era-182-source-bulk.json"
+ },
+ "era-183": {
+  "date": "2026-11-29",
+  "file": "era-183-source-bulk.json"
+ },
+ "era-184": {
+  "date": "2026-11-29",
+  "file": "era-184-source-bulk.json"
+ },
+ "era-185": {
+  "date": "2026-11-29",
+  "file": "era-185-source-bulk.json"
+ },
+ "era-186": {
+  "date": "2026-11-29",
+  "file": "era-186-source-bulk.json"
+ },
+ "era-187": {
+  "date": "2026-11-29",
+  "file": "era-187-source-bulk.json"
+ },
+ "era-188": {
+  "date": "2026-11-29",
+  "file": "era-188-source-bulk.json"
+ },
+ "era-189": {
+  "date": "2026-11-29",
+  "file": "era-189-source-bulk.json"
+ },
+ "era-190": {
+  "date": "2026-11-29",
+  "file": "era-190-source-bulk.json"
+ },
+ "era-191": {
+  "date": "2026-11-29",
+  "file": "era-191-source-bulk.json"
+ },
+ "era-192": {
+  "date": "2026-11-29",
+  "file": "era-192-source-bulk.json"
+ },
+ "era-193": {
+  "date": "2026-11-29",
+  "file": "era-193-source-bulk.json"
+ },
+ "era-194": {
+  "date": "2026-11-29",
+  "file": "era-194-source-bulk.json"
+ },
+ "era-195": {
+  "date": "2026-11-29",
+  "file": "era-195-source-bulk.json"
+ },
+ "era-196": {
+  "date": "2026-11-29",
+  "file": "era-196-source-bulk.json"
+ },
+ "era-197": {
+  "date": "2026-11-29",
+  "file": "era-197-source-bulk.json"
+ },
+ "era-198": {
+  "date": "2026-11-29",
+  "file": "era-198-source-bulk.json"
+ },
+ "era-199": {
+  "date": "2026-11-29",
+  "file": "era-199-source-bulk.json"
+ },
+ "era-200": {
+  "date": "2026-11-29",
+  "file": "era-200-source-bulk.json"
+ },
+ "era-201": {
+  "date": "2026-11-29",
+  "file": "era-201-source-bulk.json"
+ },
+ "era-202": {
+  "date": "2026-11-29",
+  "file": "era-202-source-bulk.json"
+ },
+ "era-203": {
+  "date": "2026-11-29",
+  "file": "era-203-source-bulk.json"
+ },
+ "era-204": {
+  "date": "2026-11-29",
+  "file": "era-204-source-bulk.json"
+ },
+ "era-205": {
+  "date": "2026-11-29",
+  "file": "era-205-source-bulk.json"
+ },
+ "era-206": {
+  "date": "2026-11-29",
+  "file": "era-206-source-bulk.json"
+ },
+ "era-207": {
+  "date": "2026-11-29",
+  "file": "era-207-source-bulk.json"
+ },
+ "era-208": {
+  "date": "2026-11-29",
+  "file": "era-208-source-bulk.json"
+ },
+ "era-209": {
+  "date": "2026-11-29",
+  "file": "era-209-source-bulk.json"
+ },
+ "era-210": {
+  "date": "2026-11-29",
+  "file": "era-210-source-bulk.json"
+ },
+ "era-211": {
+  "date": "2026-11-29",
+  "file": "era-211-source-bulk.json"
+ },
+ "era-212": {
+  "date": "2026-11-29",
+  "file": "era-212-source-bulk.json"
  }
 }

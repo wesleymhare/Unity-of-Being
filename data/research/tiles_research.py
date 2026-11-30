@@ -382,7 +382,7 @@ def era_packets(store, alive, folder=ERA_DIR):
     """One packet per great power, for the eras that do not have one yet. Largest polities first."""
     # Source-only capital imports fill one place flag, not the polity's whole era research.
     source_only = set()
-    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json'):
+    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json'):
         audit_path = os.path.join(HERE, audit_name)
         if os.path.exists(audit_path):
             with open(audit_path, encoding='utf-8') as f:
@@ -543,9 +543,18 @@ def take_era(reply, manifest, store, known=None):
         has_gdp = usable and num(gdp) and low <= gdp <= high
         if usable and gdp is not None and not has_gdp:
             problems.append(f'{key}: {GDP} {gdp!r} is not a number from {low} to {high}; field held')
+        wealth = slot.get('wealth_total_2011usd')
+        wealth_from, wealth_to = slot.get('wealth_from'), slot.get('wealth_to')
+        span = ERA_BY_ID[key[0]]
+        has_wealth = (usable and num(wealth) and 0 < wealth <= 1e16
+                      and isinstance(wealth_from, int) and not isinstance(wealth_from, bool)
+                      and isinstance(wealth_to, int) and not isinstance(wealth_to, bool)
+                      and span['start'] <= wealth_from <= year <= wealth_to <= span['end'])
+        if wealth is not None and not has_wealth:
+            problems.append(f'{key}: invalid annual output total or explicit era bounds; wealth held')
         if slot.get('wealth_t_gold') is not None:
             problems.append(f'{key}: wealth_t_gold is not used for tiles ({GDP} is); field held')
-        if not fields and not has_gdp:
+        if not fields and not has_gdp and not has_wealth:
             continue
         saved = {'year': year, 'scope': slot['scope'], 'conf': slot['conf'], 'by': 'ai', 'src': slot['src'].strip(),
                  'source_refs': slot.get('source_refs') or {}, 'methods': slot.get('methods') or {}}
@@ -557,8 +566,10 @@ def take_era(reply, manifest, store, known=None):
             saved['tech'] = slot['tech']
         if has_gdp:
             saved.update({GDP: gdp, 'wealth_note': slot.get('wealth_note') or ''})
+        if has_wealth:
+            saved.update(wealth_total_2011usd=wealth, wealth_from=wealth_from, wealth_to=wealth_to)
         entry['slots'][key[0]] = saved
-        accepted += len(fields) + has_gdp
+        accepted += len(fields) + has_gdp + has_wealth
     problems.extend(f'{k}: missing slot' for k in sorted(wanted - seen, key=str))
 
     where = reply.get('where')

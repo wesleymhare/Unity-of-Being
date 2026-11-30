@@ -5,8 +5,17 @@ The assistant handles validation, source spot-checks and exclusions locally. Do 
 partial research back for another pass: reasonable, explained gaps remain labelled game estimates.
 No prompt can guarantee historical correctness; a format pass is never historical approval.
 
+## Total-only troop migration (30 Nov 2026, local/uncommitted)
+The current figure prompt is contract **v4**; newly generated era manifests/prompts are **v5**. Both accept one numeric `troops` total or null; sources describe actual coverage/date and never need a service-status label or branch breakdown. Explicit zero is valid, missing is not zero. Counts over the scoped population or the broad 100,000,000-person input guard are held; this is an input sanity limit, not a historical estimate. Boolean, negative, infinite and typed-map values are held. Dated garrison totals are also untyped; incoming legacy type metadata is not promoted into a new classification. Original replies are unchanged. Existing typed store/rate data has read-only bake compatibility; new totals leave branch arrays empty.
+
+Era slots save numeric `troops`, `troops_year`, `troops_src`, `troops_method`, `troops_scope`, `troops_conf`. A troop-only partial reply fills a missing troop value while retaining all previous slot values and metadata, including a different wealth anchor year. A repeat/new replacement is held for review. Other new fields with a conflicting existing reference year are held rather than silently redated. The bake stores `troopsTotal` plus an allocation rate based on its own source-year population; no separate researched population is required. Reference-year troop sums conserve the total; garrison over-allocation remains flagged. Figure entries retain the legacy `army` key and a receiver `troop_total` provenance flag; the profile data adapter carries it through to the existing Troops row, preserving AI/unverified markings. This is a data-binding change, not a visual redesign.
+
+`python data/research/make-batches.py --refresh-prompts` updates **pending** figure packets only: batch-004–035 (32 packets). Received batch-001–003 and every original reply/receipt are preserved. Paused rates-001/002 wording was refreshed using `rate_packets` after checking manifests match; rates remain paused. There were no pending manual era packets to rewrite; original source-only era packets remain archival. Future `era_packets` output includes version 5 and cannot import city/region/control or unapproved production/luxury records. Future prompts ask only allowed totals, garrisons, influence and supported food-condition notes. Do not paste the superseded pilot.
+
+Regression checks cover numeric totals and zero, scope/date/source requirements, protected existing values, differing troop/wealth reference dates, garrison floors, conserved tile sums and no invented force types. Proposed production/luxury/food units are in FILL-VALUES.md and await owner approval. No numerical research observations were added during this migration.
+
 ## Owner rule: era-sized research (reaffirmed 29 Nov 2026)
-Latest owner definitions are at the top of FILL-VALUES.md: one troop total, no type or standing/nonstanding classification; commercial reuse mandatory; geographic-area control and happiness deferred. Older packet contracts have not yet been migrated—do not mislabel data to satisfy them.
+Latest owner definitions are at the top of FILL-VALUES.md: one troop total, no type or standing/nonstanding classification; commercial reuse mandatory; geographic-area control and happiness deferred. Current figure/era contracts are v4/v5; legacy archival inputs are preserved. Never mislabel source data to satisfy an obsolete contract.
 One research record per polity × history era, not one per year. Gather a representative set of totals, sources and places for that slot; preserve source dates/periods and territorial scope without requiring annual observations. Reuse one dataset/source across many slots and derive tile allocations automatically. Slider-year calculations may use existing grids and borders, but must not be presented as independently researched annual facts. Exceptional additional detail is optional, not the default completion criterion. Do not turn incomplete yearly series into thousands of new research tasks. This reaffirms docs/TILES.md's original one-slot plan and supersedes contrary implications in the 29 Nov scale-up wording.
 
 The receiver still uses a slot reference year for arithmetic and placement. That is an implementation anchor, not a demand to source every year in the era. Keep evidence dates distinct in methods/source_refs; do not silently relabel an observation from another year. No schema/importer changes were made by this clarification.
@@ -56,14 +65,14 @@ this vocabulary change. The existing v2 coverage/scope/null-reason contract belo
 
 ## Packet generation
 `python data/research/make-batches.py --refresh-prompts` upgrades the existing numbered queue in place.
-All 35 existing packet numbers/memberships are retained; no replies are overwritten. Each packet has
+All existing packet numbers/memberships are retained; only the 32 pending figure packets are upgraded. Received packets and original replies are preserved. Each packet has
 a same-name JSON manifest of expected Wikidata-id/year pairs. A fresh full generation is still
 `python data/research/make-batches.py --min-years 100 --size 20`; it rebuilds the queue, so do not run
 it in the middle of an owner batch sequence merely to change wording.
 
 V2 requires the model to check identity and territory BEFORE figures, distinguish map coverage from
-historical existence, use the same territory for population/army/wealth, separate standing personnel
-from levies/mobilisation, research every wealth field with period conversion arithmetic, give per-field
+historical existence, use the same territory for population/army/wealth, record one troop total with its
+source coverage and date, research wealth with explicit conversion arithmetic, give per-field
 references/methods, explain each null and self-correct in the SAME response. Estimates are welcome;
 invented citations, conversions and precision are not. A reasoned null is a completed research attempt.
 Known historical exclusions live in `schema.py`, with evidence: Golden Horde research after 1502 is
@@ -74,7 +83,7 @@ held out. The map's original dates are unchanged; other map identities still nee
    that filename already exists). Never overwrite an earlier different reply.
 2. Run `python data/research/ingest.py --dry-run --batch data/research/batches/batch-NNN.md data/research/replies/batch-NNN.json`.
    V2 preflight checks exact coverage, duplicates/substitutions, identity/scope, references/methods,
-   standing-force classification and per-field null reasons BEFORE writing anything. All files
+   one numeric troop total and per-field null reasons BEFORE writing anything. All files
    passed to one --batch invocation must individually be complete responses for that packet.
 3. Review the response locally. Save individual held fields and reasons alongside it; keep all original
    data. Accept plausible estimates as AI-filled/unverified; do not silently certify them. Do not let

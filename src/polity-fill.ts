@@ -33,8 +33,8 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
   const perHead = gdp !== undefined
     ? filled('GDP per person', 'gdp_per_person', `${number(gdp)} (2011 dollars)`)
     : filled('GDP per person', 'gdp_per_person', standard !== undefined ? `${number(standard)} (2011 dollars)` : undefined, `${tier} tier default`);
-  const troops = slot?.population !== undefined && slot.troopsPerPerson
-    ? Object.values(slot.troopsPerPerson).reduce((a, v) => a + v * slot.population!, 0) : undefined;
+  const troops = slot?.troopsTotal ?? (slot?.population !== undefined && slot.troopsPerPerson
+    ? Object.values(slot.troopsPerPerson).reduce((a, v) => a + v * slot.population!, 0) : undefined);
   const wealth = wealthTotalAt(slot, year);
   /** The sheet's own rows that research fills, with what tile research can put in an empty one. */
   const existing: Record<string, [FillKey, string | undefined]> = {
@@ -48,10 +48,12 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
     const rows: FillRow[] = group.rows.map((row) => {
       const known = existing[row.label];
       if (!known) return row;
-      const reviewed = row.unverified === false && !!row.source;
+      const reviewed = !!row.source && (row.unverified === false || row.label === 'Standing troops' && row.troopTotal === true);
       const keep = row.label === 'Population' ? row.value !== '—' : reviewed;
       const result = keep ? row : filled(row.label, known[0], known[1], row.label === 'Wealth' && wealth !== undefined
-        ? `${slot?.year} output anchor, allocated estimate · ${slot?.src}` : 'tile research, unverified');
+        ? `${slot?.year} output anchor, allocated estimate · ${slot?.src}`
+        : row.label === 'Standing troops' && troops !== undefined ? `${slot?.troopsYear ?? slot?.year} troop total · ${slot?.troopsSrc ?? slot?.src} · unverified`
+        : 'tile research, unverified');
       if (!keep && row.label === 'Wealth' && wealth !== undefined) return { ...result, number: wealth };
       return row.label === 'Standing troops' ? { ...result, label: 'Troops' } : result;
     });

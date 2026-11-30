@@ -13,7 +13,9 @@ def calendar_era(year):
 ALLOWED_ARMS = ['infantry', 'cavalry', 'archers', 'chariots', 'navy', 'artillery', 'mixed']
 WEALTH_BASES = ['GDP', 'revenue', 'treasury']
 CONFIDENCE = ['high', 'medium', 'low']
-PROMPT_VERSION = 3
+PROMPT_VERSION = 4
+# Broad input guard, not a historical estimate or a force classification.
+TROOPS_LIMIT = 100_000_000
 
 # Reviewed exceptions to the map's date ranges, not a blanket historical certification.
 # Library of Congress, Mongolia: A Country Study, Historical Setting (Great Horde destroyed 1502):

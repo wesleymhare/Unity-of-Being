@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "The Gambia",
+ "qid": "Q1005",
+ "slots": [
+  {
+   "era": "history-45",
+   "year": 2020
+  }
+ ],
+ "version": 5
+}

@@ -118,6 +118,27 @@ check(near(add(romeTiles, found.research.arms.land), 300000) && near(add(romeTil
 check(found.people[rome] >= 1100000, `the researched city is never below its figure (${Math.round(found.people[rome])})`);
 const london = board.slot[G.hexAt(-0.1, 51.51)];
 check(found.research.arms.land[london] >= 20000, 'a garrison stays on its tile');
+
+// New totals are not classified as a legacy service and need no separate population observation.
+const totalStore = structuredClone(store), totalRaw = totalStore.polities[rome150.q].slots[era.id];
+totalRaw.troops = 500000;
+delete totalRaw.population;
+delete totalStore.polities[rome150.q].where.garrisons.items[0].type;
+const totalBaked = R.bakeResearch(totalStore, board, props, gridFor);
+const totalEconomy = R.tileEconomy(board, 150, props, mad, food, g150, totalBaked);
+const totalReport = totalEconomy.research.polities.get(rome150.q);
+check(totalBaked.polities[rome150.q].slots[era.id].troopsTotal === 500000 && near(totalReport.troops, 500000), 'a single total fills troops and conserves its tile sum without a population-source requirement');
+check(Object.keys(totalReport.arms).length === 0 && totalEconomy.research.troops[london] >= 20000, 'untyped garrisons stay placed without assigning the total to an invented force type');
+const separatelyDated = structuredClone(totalStore);
+separatelyDated.polities[rome150.q].slots[era.id].troops_year = 160;
+const datedBaked = R.bakeResearch(separatelyDated, board, props, gridFor);
+const dated = R.tileEconomy(board, 160, props, mad, food, gridFor(160), datedBaked);
+check(datedBaked.polities[rome150.q].slots[era.id].year === 150 && near(dated.research.polities.get(rome150.q).troops, 500000), 'troops keep their own reference year without redating the other era values');
+const zeroStore = structuredClone(totalStore);
+zeroStore.polities[rome150.q].slots[era.id].troops = 0;
+zeroStore.polities[rome150.q].where.garrisons.items = [];
+const zero = R.tileEconomy(board, 150, props, mad, food, g150, R.bakeResearch(zeroStore, board, props, gridFor));
+check(zero.research.polities.get(rome150.q).troopsFrom === 'research' && zero.research.polities.get(rome150.q).troops === 0, 'a sourced zero total is known rather than silently changed to TBD');
 check(found.research.places.get(board.slot[G.hexAt(29.9, 31.2)])?.some((l) => l.includes('grain')) === true, 'a researched product shows on its tile');
 const plainTiles = romeTiles.filter((s) => found.people[s] > base.people[s] && g150[s] > 0 && s !== rome);
 const ratios = plainTiles.slice(0, 500).map((s) => found.people[s] / g150[s]);

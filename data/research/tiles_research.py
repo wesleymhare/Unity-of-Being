@@ -16,7 +16,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from ingest import check_snapshot, known_polities, num  # noqa: E402
-from schema import ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, ERA_DATA, identity_problem  # noqa: E402
+from schema import ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, ERA_DATA, identity_problem, TROOPS_LIMIT  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location('batches', os.path.join(HERE, 'make-batches.py'))
 batches = importlib.util.module_from_spec(_spec)
@@ -243,7 +243,8 @@ For every era and tier give:
 - gdp_per_person_2011usd: ANNUAL economic output (GDP) per person in 2011 international dollars, the unit
   of the Maddison Project Database, in every era. Not money of that period and not gold. If your source uses
   another unit (such as 1990 dollars), convert it and say how in method.
-- troops_per_1000: standing or permanently embodied personnel per 1,000 people (not wartime levies).
+- troops_per_1000: one total military-personnel count per 1,000 people. State coverage and source date;
+  do not divide into force types or require a service-status classification. This queue remains paused.
 - production_index and luxury_index: output of ordinary goods and of high-value trade goods per person,
   relative to the "major" tier of the SAME era, which is 1.
 - tech_lag: 0 if this tier usually used the era's own level of technology, 1 if one era behind.
@@ -305,7 +306,7 @@ def take_rates(reply, manifest, store):
 
 ERA_PROMPT = f"""You are researching historical statistics for one great power across several history eras. The figures
 are divided among map tiles, so WHERE things were matters as much as the totals. This is not game design.
-This is era contract version 4. Check identity, sources and consistency BEFORE answering and return one
+This is era contract version 5. Check identity, sources and consistency BEFORE answering and return one
 final, corrected result. Estimates are welcome where defensible, with the method stated. A reasoned null
 is a completed answer.
 
@@ -316,9 +317,10 @@ FIRST: IDENTITY AND TERRITORY
 
 SLOT TOTALS (one set per slot)
 1. population: people.
-2. troops: standing or permanently embodied personnel by type, not wartime mobilisation:
-   {{"land": n, "cavalry": n, "navy": n, "air": n}} (null for a type that did not exist or is unknown).
-   troops_basis "standing", "mixed", "mobilised" or "unknown"; only "standing" totals are used.
+2. troops: ONE numerical total of military personnel for the stated scope and reference period, or null.
+   Use a dated count or defensible estimate. Do not split by force type or classify service status.
+   Avoid overlapping counts, paper establishments, casualties, cumulative enlistments across a war,
+   and the entire recruitable population. State the source date/coverage and uncertainty in methods.troops.
 3. tech: one of {json.dumps(ALLOWED_TECH)}, never an era before it began.
 4. gdp_per_person_2011usd: annual economic output (GDP) per person over the same scope, in 2011
    international dollars, the unit of the Maddison Project Database. Output only, never state revenue or
@@ -329,18 +331,8 @@ WHERE (one set of lists for the polity, not one per slot). EVERY item needs "lat
 degrees. Add "from" and "to" years to an item only when it was true for part of the time. EVERY population,
 population share or troop number needs the "year" it refers to (negative = BCE, never 0, inside one of the
 eras in the table): use the slot reference years, one entry per year you can support, never an undated number.
-- regions: how people were spread, 5 to 20 regions: {{"name","lat","lng" (a central point),
-  "units": the modern areas it covers, [{{"country": "modern country", "unit": "its first-level province or
-  state, or null for the whole country"}}], "control": "core"|"controlled"|"nominal",
-  "shares": [{{"year","pop_share" 0 to 1}}]}}. List every unit the region mostly covers. Regions must not
-  overlap in the same year, and their shares for any one year sum to 1 or less. If control changed, repeat
-  the region with "from" and "to".
-- cities: capitals and largest cities: {{"name","lat","lng","capital": true|false,
-  "populations": [{{"year","population"}}]}}; an empty list if no figure is defensible.
-- garrisons: {{"place","lat","lng","type": "land"|"cavalry"|"navy"|"air","year","troops"}}; year and troops
+- garrisons: {{"place","lat","lng","year","troops"}}; one total per place, year and troops
   null if only the location is known; leave the list empty rather than guess.
-- production: main raw materials and industry: {{"what","place","lat","lng","size": "minor"|"major"|"dominant"}}.
-- luxuries: main high-value trade goods, same shape as production.
 - influence: places that mattered beyond their size: {{"place","lat","lng","flags": [...]}} with flags only
   from {json.dumps(FLAGS)}.
 - food_notes: {{"place","lat","lng","effect": "famine"|"surplus"|"irrigation","note"}}.
@@ -349,14 +341,18 @@ eras in the table): use the slot reference years, one entry per year you can sup
 EVIDENCE
 - Each slot needs src (real works, with locators where possible), conf "high"|"medium"|"low",
   source_refs and methods for the totals, and missing_reasons for every null total.
+- Use only commercially reusable data and record the dataset licence/source URL in methods.
+- TBD scope only: do not supply city records or city populations. Leave regions/control and
+  production/luxury quantities out; their numerical method needs owner approval. Food yield and
+  happiness remain deferred.
 - Never invent citations, page numbers, precision or conversions. If you cannot browse, say so in methods.
 
 OUTPUT: ONLY one JSON object in one ```json block, no prose. Placeholders show types, not example figures:
 {{"qid":"Q...","name":"","slots":[{{"era":"era id","year":0,"identity_status":"valid","scope":"",
-"population":null,"troops":{{"land":null,"cavalry":null,"navy":null,"air":null}},"troops_basis":"unknown",
+"population":null,"troops":null,
 "tech":null,"gdp_per_person_2011usd":null,"wealth_note":"","src":"","conf":"low",
 "source_refs":{{}},"methods":{{}},"missing_reasons":{{}}}}],
-"where":{{"src":"","regions":[],"cities":[],"garrisons":[],"production":[],"luxuries":[],"influence":[],"food_notes":[]}}}}"""
+"where":{{"src":"","garrisons":[],"influence":[],"food_notes":[]}}}}"""
 
 
 def reference_year(row):
@@ -382,7 +378,7 @@ def era_packets(store, alive, folder=ERA_DIR):
     """One packet per great power, for the eras that do not have one yet. Largest polities first."""
     # Source-only capital imports fill one place flag, not the polity's whole era research.
     source_only = set()
-    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json'):
+    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json', 'troop-source-audit.json'):
         audit_path = os.path.join(HERE, audit_name)
         if os.path.exists(audit_path):
             with open(audit_path, encoding='utf-8') as f:
@@ -404,7 +400,7 @@ def era_packets(store, alive, folder=ERA_DIR):
             number += 1
             packet_id = f'era-{number:03d}'
             name = part[-1][1]['name']
-            manifest = {'kind': 'era', 'qid': qid, 'name': name,
+            manifest = {'kind': 'era', 'version': 5, 'qid': qid, 'name': name,
                         'slots': [{'era': e, 'year': reference_year(r)} for e, r in part]}
             table = '\n'.join(
                 f"| {e} | {ERA_BY_ID[e]['label']} | {r['name']} | {batches.fmt_year(r['s'])} to {batches.fmt_year(r['e'])} | {s['year']} |"
@@ -438,7 +434,7 @@ def valid_item(kind, item):
     if kind == 'cities':
         return text('name') and point()
     if kind == 'garrisons':
-        return text('place') and point() and item.get('type') in ARMS_OF_SERVICE
+        return text('place') and point()
     if kind in ('production', 'luxuries'):
         return text('what', 'place') and point() and item.get('size') in SIZES
     if kind == 'influence':
@@ -473,9 +469,11 @@ def keep_dated(kind, item, spans, problems):
         item = {k: v for k, v in item.items() if k not in (key, 'year')}
         item[field] = [{'year': y, key: good[y]} for y in sorted(good)]
         return item
+    if kind == 'garrisons':
+        item = {k: v for k, v in item.items() if k != 'type'}
     if kind == 'garrisons' and item.get('troops') is not None:
         troops = item['troops']
-        if not (dated(item.get('year'), spans) and num(troops) and 0 <= troops <= 1.5e7):
+        if not (dated(item.get('year'), spans) and num(troops) and 0 <= troops <= TROOPS_LIMIT):
             problems.append(f'where.garrisons: {item["place"]}: troops without a usable year, or out of range; held')
             item = {**item, 'troops': None, 'year': None}
     return item
@@ -529,11 +527,11 @@ def take_era(reply, manifest, store, known=None):
         if issue or slot.get('identity_status') != 'valid' or not str(slot.get('scope') or '').strip():
             problems.append(issue or f'{key}: identity not confirmed with a scope; slot held')
             continue
-        troops = slot.get('troops') if isinstance(slot.get('troops'), dict) else {}
-        by_type = {k: v for k, v in troops.items() if k in ARMS_OF_SERVICE and num(v) and v >= 0}
-        total = sum(by_type.values()) if by_type and slot.get('troops_basis') == 'standing' else None
-        if by_type and total is None:
-            problems.append(f'{key}: troops are not a standing force; held')
+        total = slot.get('troops')
+        if isinstance(total, dict):
+            if total:
+                problems.append(f'{key}: troops must be one total number, not a type breakdown; held')
+            total = None  # Empty legacy placeholders are gaps, never a fabricated zero.
         fields = check_snapshot({**slot, 'troops': total, 'main_arm': None, 'wealth_t_gold': None},
                                 known[qid][1], problems)
         # Output per person is checked here, under the same rules for the year, source and confidence.
@@ -561,15 +559,38 @@ def take_era(reply, manifest, store, known=None):
         if 'population' in fields:
             saved['population'] = fields['population']['n']
         if 'army' in fields:
-            saved['troops'] = by_type
+            saved.update(troops=fields['army']['n'], troops_year=year, troops_src=fields['army']['src'],
+                         troops_method=fields['army'].get('method'), troops_scope=slot['scope'], troops_conf=slot['conf'])
         if 'tech' in fields:
             saved['tech'] = slot['tech']
         if has_gdp:
             saved.update({GDP: gdp, 'wealth_note': slot.get('wealth_note') or ''})
         if has_wealth:
             saved.update(wealth_total_2011usd=wealth, wealth_from=wealth_from, wealth_to=wealth_to)
-        entry['slots'][key[0]] = saved
-        accepted += len(fields) + has_gdp + has_wealth
+        old = entry['slots'].get(key[0])
+        if old:
+            # Fill blanks only. Troops retain their own source year so an existing wealth anchor
+            # does not silently become a figure for the new troop reference year.
+            added = 0
+            for field in ('population', 'troops', 'tech', GDP, 'wealth_total_2011usd'):
+                if field not in saved:
+                    continue
+                if old.get(field) is not None:
+                    problems.append(f'{key}: existing {field} preserved; replacement needs review')
+                    continue
+                if field != 'troops' and old['year'] != year:
+                    problems.append(f'{key}: {field} has a different existing reference year; held for scope review')
+                    continue
+                old[field] = saved[field]
+                if field == 'troops':
+                    old.update({k: saved[k] for k in ('troops_year', 'troops_src', 'troops_method', 'troops_scope', 'troops_conf')})
+                if field == 'wealth_total_2011usd':
+                    old.update(wealth_from=wealth_from, wealth_to=wealth_to)
+                added += 1
+            accepted += added
+        else:
+            entry['slots'][key[0]] = saved
+            accepted += len(fields) + has_gdp + has_wealth
     problems.extend(f'{k}: missing slot' for k in sorted(wanted - seen, key=str))
 
     where = reply.get('where')
@@ -579,6 +600,9 @@ def take_era(reply, manifest, store, known=None):
         spans = [(ERA_BY_ID[s['era']]['start'], ERA_BY_ID[s['era']]['end']) for s in manifest['slots']]
         for kind in ('regions', 'cities', 'garrisons', 'production', 'luxuries', 'influence', 'food_notes'):
             items = where.get(kind) or []
+            if manifest.get('version', 0) >= 5 and items and kind in ('cities', 'regions', 'production', 'luxuries'):
+                problems.append(f'where.{kind}: outside current TBD scope or awaiting method approval; held')
+                continue
             good = [x for x in items if valid_item(kind, x)] if isinstance(items, list) else []
             held = (len(items) if isinstance(items, list) else 1) - len(good)
             if held:

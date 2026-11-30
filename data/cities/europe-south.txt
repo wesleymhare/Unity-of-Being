@@ -1,0 +1,558 @@
+# Format and sources: see west-asia.txt.
+
+# Greece, Crete and the Aegean
+Sesklo 39.36 22.81 -6500:-4400
+Dimini 39.35 22.89 -4800:-1100
+Knossos 35.30 25.16 -7000:700 *-1900:-1400
+Phaistos 35.05 24.81 -4000:-150
+Chania 35.51 24.02 -2000
+Gortyn 35.06 24.95 -1600:830
+Heraklion 35.34 25.14 828
+Rethymno 35.37 24.47 -600
+Sitia 35.21 26.10 -600
+Rhodes 36.44 28.22 -408
+Kos 36.89 27.29 -700
+Samos 37.69 26.94 -1000
+Chios 38.37 26.14 -900
+Mytilene 39.10 26.55 -1000
+Delos 37.40 25.27 -900:-80
+Naxos 37.10 25.38 -1000
+Thera Akrotiri 36.35 25.40 -3000:-1600
+Mycenae 37.73 22.76 -2000:-468 *-1600:-1100
+Tiryns 37.60 22.80 -2000:-468
+Argos 37.63 22.72 -2000
+Corinth 37.91 22.88 -900 *-700:-146,-44:500
+Sparta 37.08 22.42 -900 *-650:-370
+Pylos 37.03 21.70 -1800:-1180
+Messene 37.18 21.92 -369:600
+Kalamata 37.04 22.11 700
+Methoni 36.82 21.70 -700
+Monemvasia 36.69 23.04 583
+Mystras 37.07 22.37 1249:1830
+Tripoli Greece 37.51 22.37 1400
+Tegea 37.46 22.42 -900:600
+Megalopolis 37.40 22.14 -371:600
+Elis 37.89 21.38 -900:600
+Patras 38.25 21.73 -1000
+Athens 37.98 23.73 -3000 *-600:-100,100:500,1880:
+Piraeus 37.94 23.65 -490
+Megara 38.00 23.34 -900
+Chalcis 38.46 23.60 -900
+Eretria 38.40 23.80 -900:600
+Thebes Greece 38.32 23.32 -2000
+Delphi 38.48 22.50 -800:600
+Amfissa 38.53 22.38 -600
+Lamia 38.90 22.43 -500
+Naupactus 38.39 21.83 -700
+Missolonghi 38.37 21.43 1500
+Nicopolis 39.01 20.73 -29:1000
+Arta 39.16 20.99 -700
+Ioannina 39.67 20.85 500
+Dodona 39.55 20.79 -800:600
+Corfu 39.62 19.92 -734
+Larissa 39.64 22.42 -2000
+Pharsalus 39.29 22.38 -700
+Trikala 39.55 21.77 -400
+Volos 39.36 22.94 600
+Pherae 39.38 22.74 -900:300
+Katerini 40.27 22.50 1500
+Dion 40.17 22.49 -500:500
+Pella 40.76 22.52 -400:300 *-380:-168
+Aigai Vergina 40.48 22.32 -800:100
+Edessa Macedonia 40.80 22.05 -400
+Beroea 40.52 22.20 -500
+Kastoria 40.52 21.27 500
+Kozani 40.30 21.79 1400
+Florina 40.78 21.41 1300
+Thessalonica 40.64 22.94 -315 *100:1430,1900:
+Olynthus 40.30 23.35 -800:-348
+Potidaea 40.19 23.33 -600:540
+Serres 41.09 23.55 -500
+Amphipolis 40.82 23.85 -437:800
+Philippi 41.01 24.28 -356:800
+Kavala 40.94 24.41 -600
+Drama 41.15 24.15 800
+Xanthi 41.14 24.89 1200
+Komotini 41.12 25.41 300
+Alexandroupoli 40.85 25.87 1850
+
+# Italy
+Aosta 45.74 7.32 -25
+Susa Italy 45.14 7.05 -100
+Turin 45.07 7.69 -28 *1560:
+Ivrea 45.47 7.88 -100
+Vercelli 45.32 8.42 -400
+Novara 45.45 8.62 -200
+Alessandria 44.91 8.61 1168
+Asti 44.90 8.21 -100
+Alba 44.70 8.03 -100
+Cuneo 44.39 7.55 1198
+Saluzzo 44.64 7.49 1100
+Casale 45.13 8.45 900
+Genoa 44.41 8.93 -500 *1000:1800,1861:
+Savona 44.31 8.48 -200
+Albenga 44.05 8.21 -300
+Ventimiglia 43.79 7.61 -200
+La Spezia 44.10 9.82 1250
+Luni 44.06 10.02 -177:1200
+Domodossola 46.12 8.29 100
+Como 45.81 9.09 -200
+Varese 45.82 8.83 900
+Milan 45.46 9.19 -500 *286:402,1100:
+Monza 45.58 9.27 500
+Pavia 45.19 9.16 -200 *570:774
+Lodi 45.31 9.50 -100
+Piacenza 45.05 9.69 -218
+Cremona 45.13 10.02 -218
+Bergamo 45.70 9.67 -500
+Brescia 45.54 10.22 -500
+Mantua 45.16 10.79 -500
+Verona 45.44 10.99 -300 *1250:1400
+Vicenza 45.55 11.55 -200
+Padua 45.41 11.88 -800 *1200:1400
+Treviso 45.67 12.24 -100
+Belluno 46.14 12.22 100
+Venice 45.44 12.33 600 *900:1800
+Chioggia 45.22 12.28 600
+Adria 45.05 12.06 -600
+Rovigo 45.07 11.79 900
+Aquileia 45.77 13.37 -181:1000 *-100:452
+Udine 46.06 13.23 983
+Cividale 46.09 13.43 -50
+Pordenone 45.96 12.66 1200
+Gorizia 45.94 13.62 1001
+Trieste 45.65 13.78 -100 *1780:1918
+Trento 46.07 11.12 -50
+Bolzano 46.50 11.35 1170
+Merano 46.67 11.16 800
+Sondrio 46.17 9.87 1000
+Parma 44.80 10.33 -183
+Reggio Emilia 44.70 10.63 -175
+Modena 44.65 10.93 -183
+Bologna 44.49 11.34 -500 *1200:1500,1900:
+Marzabotto 44.35 11.20 -600:-350
+Ferrara 44.84 11.62 700 *1400:1600
+Spina 44.69 12.13 -520:-250
+Ravenna 44.42 12.20 -300 *402:751
+Imola 44.35 11.71 -82
+Forli 44.22 12.04 -188
+Rimini 44.06 12.57 -268
+San Marino 43.94 12.45 600
+Pesaro 43.91 12.91 -184
+Urbino 43.73 12.64 -200
+Ancona 43.62 13.52 -390
+Macerata 43.30 13.45 1100
+Fermo 43.16 13.72 -264
+Ascoli 42.85 13.58 -300
+Luni Pontremoli 44.38 9.88 1000
+Massa 44.03 10.14 900
+Lucca 43.84 10.50 -180
+Pisa 43.72 10.40 -500 *1050:1400
+Pistoia 43.93 10.91 -100
+Prato 43.88 11.10 900
+Florence 43.77 11.26 -59 *1250:
+Fiesole 43.81 11.29 -800:1125
+Livorno 43.55 10.31 1500
+Volterra 43.40 10.86 -700
+Siena 43.32 11.33 -30 *1200:1450
+Arezzo 43.46 11.88 -600
+Cortona 43.28 11.99 -700
+Populonia 42.99 10.49 -800:500
+Piombino 42.92 10.53 1100
+Massa Marittima 43.05 10.89 800
+Grosseto 42.76 11.11 900
+Roselle 42.83 11.16 -700:1100
+Vulci 42.42 11.63 -900:400
+Cosa 42.41 11.29 -273:500
+Perugia 43.11 12.39 -600
+Chiusi 43.02 11.95 -800
+Orvieto 42.72 12.11 -800
+Gubbio 43.35 12.58 -400
+Assisi 43.07 12.62 -300
+Spoleto 42.74 12.74 -241
+Foligno 42.96 12.70 -300
+Terni 42.56 12.64 -300
+Rieti 42.40 12.86 -300
+Viterbo 42.42 12.11 700
+Tarquinia 42.25 11.77 -900
+Civitavecchia 42.09 11.80 106
+Caere 42.00 12.10 -900:400
+Veii 42.02 12.40 -900:-100
+Rome 41.89 12.49 -800 *-400:600,800:900,1450:
+Ostia 41.76 12.29 -350:800
+Tivoli 41.96 12.80 -800
+Praeneste 41.84 12.89 -800
+Velletri 41.69 12.78 -500
+Latina Antium 41.45 12.63 -600
+Terracina 41.29 13.25 -500
+Frosinone 41.64 13.35 -300
+Cassino 41.49 13.83 -300
+Gaeta 41.21 13.57 600
+L'Aquila 42.35 13.40 1230
+Sulmona 42.05 13.93 -200
+Teramo 42.66 13.70 -300
+Pescara 42.46 14.21 -200
+Chieti 42.35 14.17 -300
+Lanciano 42.23 14.39 -100
+Isernia 41.59 14.23 -263
+Campobasso 41.56 14.66 900
+Termoli 42.00 14.99 700
+Capua 41.08 14.25 -600:840 *-500:-211
+Capua Nova 41.11 14.21 856
+Caserta 41.07 14.33 1100
+Cumae 40.85 14.05 -730:1200
+Puteoli 40.82 14.12 -520
+Naples 40.85 14.27 -600 *1250:
+Pompeii 40.75 14.49 -600:79
+Salerno 40.68 14.77 -200
+Amalfi 40.63 14.60 500
+Benevento 41.13 14.78 -300
+Avellino 40.91 14.79 100
+Paestum 40.42 15.01 -600:900
+Velia 40.16 15.15 -540:800
+Sala Consilina 40.40 15.60 100
+Potenza 40.64 15.80 -200
+Venosa 40.96 15.81 -291
+Melfi 40.99 15.65 900
+Matera 40.67 16.60 -300
+Metapontum 40.38 16.82 -630:200
+Foggia 41.46 15.55 1000
+Lucera 41.51 15.34 -314
+Arpi 41.52 15.57 -500:-100
+Manfredonia 41.63 15.92 1256
+Siponto 41.61 15.90 -194:1256
+Barletta 41.32 16.28 -300
+Canosa 41.22 16.07 -400
+Andria 41.23 16.30 900
+Bari 41.12 16.87 -300
+Monopoli 40.95 17.30 500
+Altamura 40.83 16.55 1200
+Taranto 40.47 17.24 -706 *-450:-272
+Brindisi 40.64 17.94 -500
+Lecce 40.35 18.17 -200
+Otranto 40.15 18.49 -300
+Gallipoli 40.06 17.99 -300
+Sybaris 39.72 16.49 -720:-510
+Thurii 39.71 16.50 -443:200
+Castrovillari 39.81 16.20 900
+Rossano 39.58 16.63 100
+Cosenza 39.30 16.25 -400
+Croton 39.08 17.13 -710
+Catanzaro 38.91 16.59 900
+Vibo Valentia 38.68 16.10 -600
+Locri 38.23 16.24 -680:900
+Reggio Calabria 38.11 15.65 -720
+Messina 38.19 15.55 -730
+Taormina 37.85 15.29 -358
+Catania 37.50 15.09 -729
+Leontini 37.28 15.00 -729:1300
+Syracuse 37.07 15.29 -734 *-480:-212,300:878
+Noto 36.89 15.07 -300
+Ragusa 36.93 14.73 -300
+Gela 37.07 14.25 -688:-282,1233
+Caltagirone 37.24 14.51 800
+Enna 37.57 14.28 -600
+Caltanissetta 37.49 14.06 900
+Agrigento 37.31 13.58 -582
+Sciacca 37.51 13.08 -200
+Selinunte 37.58 12.82 -628:-250
+Mazara 37.65 12.59 -600
+Marsala 37.80 12.43 -397
+Motya 37.87 12.47 -800:-397
+Trapani 38.02 12.51 -500
+Segesta 37.94 12.83 -700:900
+Palermo 38.12 13.36 -734 *850:1300,1700:
+Cefalu 38.04 14.02 -400
+Himera 37.97 13.82 -648:-409
+Sassari 40.73 8.56 1100
+Porto Torres 40.84 8.40 -50
+Olbia 40.92 9.50 -500
+Nuoro 40.32 9.33 1100
+Oristano 39.90 8.59 1070
+Tharros 39.87 8.44 -800:1070
+Barumini 39.71 9.00 -1600:-200
+Cagliari 39.22 9.12 -700
+Sulci 39.07 8.45 -750
+Aleria 42.10 9.51 -565:800
+Ajaccio 41.93 8.74 1492
+Bastia 42.70 9.45 1380
+Calvi 42.57 8.76 100
+Bonifacio 41.39 9.16 833
+Corte 42.31 9.15 1000
+Valletta 35.90 14.51 1566
+Mdina 35.89 14.40 -700
+
+# Spain, Portugal, Andalusia
+Los Millares 36.96 -2.52 -3200:-2200
+El Argar 37.24 -1.92 -2200:-1500
+Cadiz 36.53 -6.29 -800 *-300:200,1717:1800
+Tartessos Huelva 37.26 -6.95 -900
+Seville 37.39 -5.99 -800 *1000:1700,1900:
+Italica 37.44 -6.04 -206:700
+Carmona 37.47 -5.64 -700
+Ecija 37.54 -5.08 -300
+Cordoba 37.88 -4.78 -200 *756:1236
+Jaen 37.77 -3.79 -200
+Castulo 38.04 -3.62 -700:900
+Ubeda 38.01 -3.37 900
+Granada 37.18 -3.60 -500 *1238:1492,1900:
+Guadix 37.30 -3.14 -100
+Baza 37.49 -2.77 -400
+Almeria 36.84 -2.46 955 *1000:1150
+Motril 36.75 -3.52 900
+Malaga 36.72 -4.42 -700
+Antequera 37.02 -4.56 -100
+Ronda 36.74 -5.17 -300
+Algeciras 36.13 -5.45 711
+Gibraltar 36.14 -5.35 1160
+Jerez 36.69 -6.14 711
+Niebla 37.36 -6.68 -700
+Ayamonte 37.21 -7.40 1200
+Faro 37.02 -7.93 -300
+Silves 37.19 -8.44 700
+Lagos 37.10 -8.67 -100
+Beja 38.02 -7.86 -100
+Mertola 37.64 -7.66 -300
+Evora 38.57 -7.91 -100
+Elvas 38.88 -7.16 900
+Alcacer do Sal 38.37 -8.51 -700
+Setubal 38.52 -8.89 1200
+Lisbon 38.72 -9.14 -800 *1450:
+Santarem 39.24 -8.69 -200
+Leiria 39.74 -8.81 1135
+Coimbra 40.21 -8.43 -100
+Aveiro 40.64 -8.65 950
+Viseu 40.66 -7.91 500
+Guarda 40.54 -7.27 1199
+Castelo Branco 39.82 -7.49 1200
+Portalegre 39.29 -7.43 1250
+Porto 41.15 -8.61 -300 *1700:
+Braga 41.55 -8.43 -20
+Guimaraes 41.44 -8.29 900
+Viana do Castelo 41.69 -8.83 1258
+Braganza 41.81 -6.76 1130
+Vila Real 41.30 -7.74 1289
+Badajoz 38.88 -6.97 875
+Merida 38.92 -6.34 -25 *1:700
+Medellin Spain 38.96 -5.96 -79
+Caceres 39.47 -6.37 -25
+Plasencia 40.03 -6.09 1186
+Trujillo 39.46 -5.88 700
+Zafra 38.42 -6.42 1000
+Salamanca 40.97 -5.66 -300
+Ciudad Rodrigo 40.60 -6.53 1100
+Zamora 41.50 -5.75 800
+Avila 40.66 -4.70 -100
+Segovia 40.95 -4.12 -100
+Valladolid 41.65 -4.72 1072 *1500:1606
+Medina del Campo 41.31 -4.91 1070
+Palencia 42.01 -4.53 -100
+Burgos 42.34 -3.70 884
+Clunia 41.78 -3.37 -50:500
+Aranda 41.67 -3.69 1000
+Soria 41.76 -2.46 1100
+Numantia 41.81 -2.44 -350:-133
+Leon 42.60 -5.57 74
+Astorga 42.46 -6.05 -15
+Ponferrada 42.55 -6.60 1082
+Oviedo 43.36 -5.85 761
+Gijon 43.54 -5.66 -50
+Santander 43.46 -3.80 100
+Bilbao 43.26 -2.93 1300
+San Sebastian 43.32 -1.98 1180
+Vitoria 42.85 -2.67 1181
+Pamplona 42.82 -1.64 -75
+Tudela 42.06 -1.61 802
+Logrono 42.47 -2.45 900
+Calahorra 42.30 -1.96 -200
+Santiago de Compostela 42.88 -8.54 830
+A Coruna 43.37 -8.40 100
+Lugo 43.01 -7.56 -13
+Ourense 42.34 -7.86 -20
+Pontevedra 42.43 -8.65 100
+Vigo 42.24 -8.72 1500
+Ferrol 43.48 -8.23 1200
+Mondonedo 43.43 -7.36 1100
+Madrid 40.42 -3.70 860 *1561:
+Alcala de Henares 40.48 -3.36 -100
+Guadalajara Spain 40.63 -3.17 720
+Siguenza 41.07 -2.64 -100
+Toledo 39.86 -4.02 -200 *550:711,1085:1560
+Talavera 39.96 -4.83 -100
+Ciudad Real 38.99 -3.93 1255
+Calatrava 39.08 -3.83 785:1250
+Almaden 38.78 -4.84 -300
+Alcazar de San Juan 39.39 -3.21 900
+Cuenca 40.07 -2.14 784
+Segobriga 39.89 -2.81 -100:800
+Albacete 38.99 -1.86 1200
+Teruel 40.34 -1.11 1171
+Zaragoza 41.65 -0.89 -300
+Huesca 42.14 -0.41 -300
+Jaca 42.57 -0.55 -200
+Calatayud 41.35 -1.64 716
+Caspe 41.23 0.04 700
+Lleida 41.62 0.62 -400
+Tarragona 41.12 1.25 -218 *-27:400
+Reus 41.16 1.11 1150
+Tortosa 40.81 0.52 -300
+Barcelona 41.39 2.17 -200 *1200:1500,1750:
+Girona 41.98 2.82 -79
+Empuries 42.13 3.12 -575:900
+Vic 41.93 2.25 -300
+Manresa 41.73 1.83 -200
+La Seu d'Urgell 42.36 1.46 500
+Andorra 42.51 1.52 800
+Perpignan 42.70 2.89 900
+Castellon 39.99 -0.04 1251
+Sagunto 39.68 -0.27 -500
+Valencia 39.47 -0.38 -138 *1000:
+Xativa 38.99 -0.52 -200
+Denia 38.84 0.11 -600
+Alicante 38.35 -0.48 -300
+Elche 38.27 -0.70 -500
+Orihuela 38.08 -0.94 700
+Murcia 37.99 -1.13 825
+Lorca 37.67 -1.70 700
+Cartagena 37.60 -0.99 -227 *-227:100
+Palma 39.57 2.65 -123
+Mahon 39.89 4.27 -200
+Ibiza 38.91 1.43 -654
+Las Palmas 28.10 -15.41 1478
+Santa Cruz de Tenerife 28.47 -16.25 1494
+Funchal 32.65 -16.91 1424
+Ponta Delgada 37.74 -25.67 1450
+
+# Balkans
+Vinca 44.76 20.62 -5500:-4500
+Lepenski Vir 44.56 22.03 -7000:-5500
+Sofia 42.70 23.32 -600 *1900:
+Plovdiv 42.14 24.75 -4000
+Stara Zagora 42.43 25.63 -300
+Sliven 42.68 26.32 1000
+Yambol 42.48 26.50 100
+Burgas 42.50 27.47 500
+Mesembria 42.66 27.73 -600
+Apollonia Pontica 42.42 27.69 -610
+Varna 43.21 27.91 -570
+Dobrich 43.57 27.83 1500
+Shumen 43.27 26.93 -200
+Pliska 43.37 27.13 680:1000 *681:893
+Preslav 43.16 26.81 800:1400 *893:972
+Targovishte 43.25 26.57 1500
+Razgrad 43.53 26.52 100
+Ruse 43.85 25.95 70
+Silistra 44.12 27.26 100
+Veliko Tarnovo 43.08 25.63 1100 *1185:1393
+Nicopolis ad Istrum 43.22 25.61 100:600
+Gabrovo 42.87 25.32 1400
+Pleven 43.42 24.62 1200
+Nikopol Bulgaria 43.70 24.90 629
+Lovech 43.14 24.72 1100
+Vratsa 43.21 23.55 -300
+Vidin 43.99 22.88 -300
+Montana 43.41 23.23 100
+Kyustendil 42.28 22.69 -100
+Blagoevgrad 42.02 23.10 1500
+Sandanski 41.57 23.28 -100
+Pazardzhik 42.19 24.33 1400
+Haskovo 41.93 25.55 1000
+Kardzhali 41.64 25.37 900
+Skopje 42.00 21.43 -100
+Stobi 41.55 21.97 -300:600
+Bitola 41.03 21.33 -350
+Ohrid 41.12 20.80 -300 *880:1018
+Prilep 41.35 21.55 900
+Veles 41.72 21.78 -200
+Stip 41.74 22.20 100
+Strumica 41.44 22.64 -200
+Tetovo 42.01 20.97 1300
+Prizren 42.21 20.74 500
+Pristina 42.66 21.17 1300
+Ulpiana 42.60 21.18 100:600
+Peja 42.66 20.29 100
+Nis 43.32 21.90 -300
+Leskovac 43.00 21.95 1300
+Vranje 42.55 21.90 1100
+Krusevac 43.58 21.33 1370
+Ras 43.12 20.42 800:1300
+Novi Pazar 43.14 20.51 1460
+Uzice 43.86 19.85 1300
+Kraljevo 43.72 20.69 1300
+Kragujevac 44.01 20.91 1476
+Jagodina 43.98 21.26 1400
+Zajecar 43.90 22.28 1400
+Viminacium 44.74 21.22 1:600
+Smederevo 44.66 20.93 1019
+Pozarevac 44.62 21.19 1400
+Belgrade 44.82 20.46 -300 *1521:1688,1870:
+Sirmium 44.98 19.61 -100:1500 *250:450
+Sabac 44.75 19.70 1400
+Valjevo 44.27 19.89 1390
+Novi Sad 45.25 19.84 1690
+Subotica 46.10 19.66 1390
+Zrenjanin 45.38 20.39 1320
+Pancevo 44.87 20.64 1150
+Sombor 45.77 19.11 1340
+Sarajevo 43.86 18.41 1460 *1550:1700,1950:
+Visoko 43.99 18.18 1200
+Tuzla 44.54 18.67 950
+Zenica 44.20 17.91 1430
+Travnik 44.23 17.67 1400
+Jajce 44.34 17.27 1390
+Banja Luka 44.77 17.19 1490
+Bihac 44.81 15.87 1260
+Mostar 43.34 17.81 1450
+Trebinje 42.71 18.34 900
+Foca 43.51 18.78 1360
+Dubrovnik 42.65 18.09 600 *1350:1600
+Kotor 42.42 18.77 -100
+Doclea 42.47 19.26 -100:600
+Podgorica 42.44 19.26 1300
+Cetinje 42.39 18.92 1480
+Bar 42.09 19.10 800
+Niksic 42.78 18.95 300
+Shkoder 42.07 19.51 -400
+Lezhe 41.78 19.64 -385
+Kruje 41.51 19.79 800
+Dyrrhachium 41.32 19.45 -627
+Tirana 41.33 19.82 1614
+Elbasan 41.11 20.08 100
+Apollonia Illyria 40.72 19.47 -588:500
+Berat 40.71 19.95 -300
+Vlore 40.47 19.49 -500
+Korce 40.62 20.78 1280
+Gjirokaster 40.08 20.14 1200
+Butrint 39.75 20.02 -800:1500
+Salona 43.54 16.48 -300:640
+Split 43.51 16.44 305
+Zadar 44.12 15.23 -300
+Sibenik 43.74 15.89 1060
+Knin 44.04 16.20 900
+Makarska 43.29 17.02 500
+Senj 44.99 14.91 -300
+Rijeka 45.33 14.44 100
+Pula 44.87 13.85 -46
+Pazin 45.24 13.94 980
+Koper 45.55 13.73 -50
+Zagreb 45.81 15.98 1094 *1850:
+Siscia 45.49 16.37 -35:600
+Karlovac 45.49 15.55 1579
+Varazdin 46.31 16.34 1181
+Bjelovar 45.90 16.84 1750
+Osijek 45.55 18.69 -100
+Vukovar 45.35 19.00 1200
+Slavonski Brod 45.16 18.02 1200
+Pozega 45.33 17.67 1200
+Ljubljana 46.05 14.51 -50
+Maribor 46.55 15.65 1150
+Celje 46.23 15.26 -45
+Ptuj 46.42 15.87 -70
+Novo Mesto 45.80 15.17 1365
+Kranj 46.24 14.36 600
+
+# Thrace (Turkish Europe) and straits
+Perinthus 40.97 27.96 -600:1100
+Tekirdag 40.98 27.51 400
+Kirklareli 41.74 27.23 1360
+Gallipoli Thrace 40.41 26.67 -300

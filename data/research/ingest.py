@@ -18,7 +18,7 @@ from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from schema import (ALLOWED_ARMS, ALLOWED_TECH, BAD_SOURCES, CONFIDENCE, TECH_NOT_BEFORE,  # noqa: E402
-                    WEALTH_BASES, identity_problem, LEGACY_TECH, calendar_era)
+                    WEALTH_BASES, identity_problem, LEGACY_TECH, calendar_era, TROOPS_LIMIT)
 
 
 def audit_contract(reply, manifest):
@@ -62,8 +62,8 @@ def audit_contract(reply, manifest):
                     problems.append(prefix + 'invalid identity cannot carry numeric/technology data')
                 elif not str(refs.get(field) or '').strip() or not str(methods.get(field) or '').strip():
                     problems.append(prefix + field + ' needs reference and method')
-            if snap.get('troops') is not None and snap.get('troops_basis') != 'standing':
-                problems.append(prefix + 'non-standing personnel cannot fill standing troops')
+            if snap.get('troops') is not None and (not num(snap['troops']) or snap['troops'] < 0):
+                problems.append(prefix + 'troops must be one nonnegative total number or null')
             if snap.get('wealth_t_gold') is not None and not str(snap.get('wealth_note') or '').strip():
                 problems.append(prefix + 'wealth needs amount, conversion and arithmetic')
     for key in sorted(expected - seen):
@@ -150,15 +150,15 @@ def check_snapshot(snap, runs, problems):
 
     troops = snap.get('troops')
     if troops is not None:
-        # Standing forces: never more than a quarter of the people, and never beyond what any state kept
-        # permanently under arms (about 1.5 million before 1700, 15 million after).
-        limit = min(0.25 * pop if num(pop) else 1e9, 1.5e6 if year < 1700 else 1.5e7)
+        # One point-in-time personnel total; no force or service-status categories inferred.
+        limit = min(pop if num(pop) else TROOPS_LIMIT, TROOPS_LIMIT)
         if num(troops) and 0 <= troops <= limit:
             note = snap.get('troops_note')
             note = f' ({note.strip()})' if isinstance(note, str) and len(note.strip()) >= 2 else ''
-            out['army'] = {**base, 'v': f'{count_text(troops)}{note}', 'n': troops}
+            out['army'] = {**base, 'v': f'{count_text(troops)}{note}', 'n': troops,
+                           'troop_total': snap.get('identity_status') == 'valid' and bool(str(snap.get('scope') or '').strip())}
         else:
-            problems.append(f'{year}: troops {troops!r} is not a number, or is over a quarter of the population or beyond any standing army of the era; field dropped')
+            problems.append(f'{year}: troops {troops!r} is not one nonnegative total within the population/input limit; field dropped')
 
     tech = snap.get('tech')
     if tech is not None:
@@ -196,16 +196,15 @@ def check_snapshot(snap, runs, problems):
             entry['src'] = refs[field]
         if isinstance(methods, dict) and methods.get(field):
             entry['method'] = methods[field]
-        if key == 'army' and snap.get('troops_basis'):
-            entry['troops_basis'] = snap['troops_basis']
     return out
 
 
 def merge(stats, qid, year_entries):
     for key, entry in year_entries.items():
         slot = stats.setdefault(qid, {}).setdefault(key, [])
-        # Replace an earlier AI figure for the same year; never touch curated ones.
-        slot[:] = [e for e in slot if not (e.get('by') == 'ai' and e.get('y') == entry['y'])]
+        # TBD fill only. A replacement, including an AI figure, needs a separate source review.
+        if any(e.get('y') == entry['y'] for e in slot):
+            continue
         slot.append(entry)
         slot.sort(key=lambda e: e.get('y', 0))
 
@@ -271,6 +270,10 @@ def main():
                     problems.append(issue)
                     continue
                 fields = check_snapshot(snap if isinstance(snap, dict) else {}, runs, problems)
+                for key, entry in list(fields.items()):
+                    if any(old.get('y') == entry['y'] for old in stats.get(qid, {}).get(key, [])):
+                        problems.append(f'{entry["y"]}: existing {key} preserved; replacement requires review')
+                        del fields[key]
                 if fields and not args.dry_run:
                     merge(stats, qid, fields)
                 accepted += len(fields)

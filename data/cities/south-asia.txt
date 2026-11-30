@@ -1,0 +1,667 @@
+# Format and sources: see west-asia.txt.
+
+# Indus valley, Pakistan, Afghanistan
+Mehrgarh 29.39 67.62 -7000:-2500
+Mundigak 31.90 65.52 -4000:-1500
+Harappa 30.63 72.87 -3300:-1300 *-2600:-1900
+Mohenjo-daro 27.33 68.14 -2600:-1700 *
+Ganweriwala 28.60 71.10 -2600:-1900 *
+Kot Diji 27.35 68.70 -3300:-2000
+Amri 26.15 68.02 -3600:-1900
+Chanhudaro 26.17 68.32 -2600:-1700
+Sutkagen Dor 25.50 61.95 -2500:-1900
+Rehman Dheri 31.97 70.90 -3300:-1900
+Taxila 33.75 72.79 -800:500 *-400:300
+Rawalpindi 33.60 73.04 1100
+Islamabad 33.69 73.05 1961 *1970:
+Pushkalavati 34.17 71.74 -700:700
+Peshawar 34.01 71.58 -100 *100:300,1800:
+Kohat 33.59 71.44 1500
+Bannu 32.99 70.60 -300
+Mingora 34.77 72.36 -300
+Chitral 35.85 71.79 1300
+Gilgit 35.92 74.31 600
+Skardu 35.30 75.63 1500
+Attock 33.77 72.36 1580
+Jhelum 32.93 73.73 -300
+Gujrat Pakistan 32.57 74.08 1500
+Sialkot 32.49 74.53 -300
+Gujranwala 32.16 74.19 1750
+Lahore 31.55 74.34 100 *1100:1200,1560:
+Kasur 31.12 74.45 1500
+Sargodha 32.08 72.67 1900
+Bhera 32.48 72.91 -300
+Faisalabad 31.42 73.08 1892 *1950:
+Jhang 31.27 72.32 1300
+Sahiwal 30.66 73.11 1865
+Dipalpur 30.67 73.65 600
+Multan 30.20 71.47 -500 *700:1400
+Dera Ghazi Khan 30.05 70.63 1500
+Dera Ismail Khan 31.83 70.90 1500
+Bahawalpur 29.40 71.68 1748
+Uch 29.24 71.06 -300
+Rahim Yar Khan 28.42 70.30 1750
+Sukkur 27.70 68.86 700
+Aror 27.64 68.92 -300:960
+Larkana 27.56 68.21 1600
+Shikarpur 27.96 68.64 1617
+Jacobabad 28.28 68.44 1847
+Nawabshah 26.25 68.41 1912
+Sehwan 26.42 67.86 -300
+Hyderabad Sindh 25.39 68.37 1768
+Mansura 25.88 68.78 730:1030 *
+Banbhore 24.75 67.52 -100:1220
+Thatta 24.75 67.92 1300 *1400:1650
+Badin 24.66 68.84 1700
+Mirpur Khas 25.53 69.01 1800
+Umarkot 25.36 69.74 1000
+Karachi 24.86 67.01 1729 *1850:
+Las Bela 26.23 66.31 700
+Gwadar 25.13 62.33 1500
+Turbat 26.00 63.05 800
+Panjgur 26.97 64.09 800
+Kharan 28.58 65.42 1600
+Khuzdar 27.81 66.61 700
+Kalat 29.03 66.59 1400
+Quetta 30.18 66.98 1876
+Sibi 29.54 67.88 1300
+Zhob 31.34 69.45 1890
+Loralai 30.37 68.60 1850
+Chaman 30.92 66.45 1890
+Kapisa Begram 34.97 69.30 -500:800 *100:250
+Kabul 34.53 69.17 -500 *1504:1530,1776:
+Jalalabad 34.43 70.45 200
+Hadda 34.36 70.47 -100:800
+Gardez 33.60 69.23 700
+Khost 33.34 69.92 1500
+Ghazni 33.55 68.42 -300 *977:1160
+Zurmat Qalat 32.11 66.90 1000
+Kandahar 31.61 65.71 -330 *1738:1776
+Lashkar Gah 31.58 64.37 1000
+Bost 31.52 64.36 -100:1400
+Girishk 31.82 64.57 1200
+Farah 32.37 62.11 -400
+Herat 34.35 62.20 -500 *1000:1220,1400:1510
+Qala-i-Naw 34.99 63.13 1000
+Jam Firuzkoh 34.40 64.52 1100:1222 *
+Chaghcharan 34.52 65.25 1200
+Bamyan 34.82 67.83 200
+Maymana 35.92 64.78 500
+Andkhoy 36.95 65.12 500
+Sheberghan 36.67 65.75 -500
+Balkh 36.76 66.90 -1500 *-500:100,700:1220
+Mazar-i-Sharif 36.71 67.11 1100 *1866:
+Tashkurgan 36.70 67.69 700
+Samangan 36.27 68.02 300
+Baghlan 36.13 68.70 800
+Surkh Kotal 36.03 68.57 100:300
+Kunduz 36.73 68.86 -300
+Ai-Khanoum 37.17 69.41 -300:-145 *
+Shortughai 37.32 69.52 -2300:-1700
+Taloqan 36.74 69.54 700
+Faizabad Badakhshan 37.12 70.58 1500
+
+# Gandhara east, Kashmir, Punjab, Haryana
+Leh 34.17 77.58 1000
+Kargil 34.56 76.13 1500
+Srinagar 34.08 74.80 -250 *1300:1600
+Baramulla 34.20 74.34 600
+Anantnag 33.73 75.15 -200
+Jammu 32.73 74.86 800
+Rajouri 33.38 74.31 600
+Chamba 32.55 76.13 920
+Mandi 31.71 76.93 1520
+Shimla 31.10 77.17 1815
+Kangra 32.10 76.27 -300
+Amritsar 31.63 74.87 1577 *1750:
+Pathankot 32.27 75.65 100
+Jalandhar 31.33 75.58 100
+Ludhiana 30.90 75.85 1480
+Firozpur 30.93 74.61 1360
+Bathinda 30.21 74.95 600
+Patiala 30.34 76.39 1763
+Sirhind 30.62 76.38 500
+Ambala 30.38 76.78 1300
+Chandigarh 30.73 76.78 1953
+Kalibangan 29.47 74.13 -3000:-1900
+Rakhigarhi 29.29 76.11 -3500:-1900 *-2600:-1900
+Banawali 29.60 75.39 -2900:-1900
+Sirsa 29.53 75.03 -200
+Hisar 29.15 75.72 1354
+Hansi 29.10 75.96 800
+Thanesar 29.97 76.82 -400 *600:700
+Karnal 29.69 76.99 900
+Panipat 29.39 76.97 800
+Rohtak 28.90 76.61 100
+Delhi 28.65 77.23 -300 *1200:1400,1630:
+Indraprastha 28.61 77.24 -900:-200
+Gurgaon 28.46 77.03 1700
+Rewari 28.20 76.62 1000
+Narnaul 28.04 76.11 1100
+Meerut 28.98 77.71 -200
+Hastinapur 29.16 78.01 -1100:-300
+Saharanpur 29.97 77.55 1340
+Muzaffarnagar 29.47 77.70 1630
+Haridwar 29.95 78.16 -100
+Dehradun 30.32 78.03 1676
+Srinagar Garhwal 30.22 78.78 1500
+Almora 29.60 79.66 1563
+Pithoragarh 29.58 80.22 1300
+
+# Rajasthan
+Bikaner 28.02 73.31 1488
+Ganganagar 29.91 73.88 1900
+Suratgarh 29.32 73.90 1790
+Churu 28.30 74.97 1620
+Jhunjhunu 28.13 75.40 1450
+Sikar 27.61 75.14 1687
+Nagaur 27.20 73.73 300
+Jaisalmer 26.92 70.91 1156
+Phalodi 27.13 72.37 1450
+Jodhpur 26.24 73.02 1459
+Mandore 26.35 73.04 300:1459
+Barmer 25.75 71.39 1300
+Jalore 25.35 72.62 700
+Bhinmal 25.00 72.27 -100
+Pali 25.77 73.33 1000
+Sirohi 24.89 72.86 1405
+Ajmer 26.45 74.64 1100
+Bairat 27.45 76.18 -600:700
+Jaipur 26.91 75.79 1727 *1750:
+Amber 26.99 75.85 900
+Alwar 27.55 76.63 1100
+Bharatpur 27.22 77.49 1733
+Dausa 26.89 76.33 1000
+Tonk 26.17 75.79 1650
+Bundi 25.44 75.64 1342
+Kota 25.18 75.83 1579
+Ranthambore 26.02 76.45 950
+Bhilwara 25.35 74.64 1100
+Chittorgarh 24.88 74.63 700 *1300:1568
+Nagari 24.99 74.66 -300:600
+Udaipur 24.58 73.71 1559
+Banswara 23.55 74.44 1500
+Jhalawar 24.60 76.16 1100
+Sawai Madhopur 26.00 76.35 1763
+
+# Uttar Pradesh, Bihar, Jharkhand, Nepal
+Moradabad 28.84 78.77 1625
+Rampur 28.80 79.03 1774
+Bareilly 28.37 79.43 1537
+Ahichchhatra 28.37 79.13 -600:1100
+Pilibhit 28.63 79.80 1750
+Shahjahanpur 27.88 79.91 1647
+Budaun 28.04 79.12 900
+Aligarh 27.88 78.08 1194
+Bulandshahr 28.40 77.85 -100
+Mathura 27.49 77.67 -600 *-100:300
+Agra 27.18 78.02 1000 *1500:1800
+Fatehpur Sikri 27.09 77.66 1569:1610
+Mainpuri 27.23 79.02 1400
+Etawah 26.77 79.02 1000
+Kannauj 27.06 79.92 -300 *600:1018
+Farrukhabad 27.39 79.58 1714
+Sitapur 27.57 80.68 1200
+Lakhimpur 27.95 80.78 1500
+Lucknow 26.85 80.95 1100 *1750:
+Kanpur 26.45 80.33 1750 *1850:
+Unnao 26.54 80.49 1200
+Rae Bareli 26.23 81.24 1000
+Fatehpur 25.93 80.81 1300
+Banda 25.48 80.34 1000
+Hamirpur 25.95 80.15 1100
+Jhansi 25.45 78.57 1613
+Lalitpur 24.69 78.41 1500
+Mahoba 25.29 79.87 800
+Kalinjar 25.00 80.49 500
+Kaushambi 25.34 81.40 -800:500
+Allahabad 25.44 81.85 -600
+Jaunpur 25.75 82.69 1359 *1394:1480
+Mirzapur 25.15 82.57 1600
+Varanasi 25.32 83.01 -1000 *-500:200,1600:
+Ghazipur 25.58 83.58 600
+Azamgarh 26.07 83.19 1665
+Ayodhya 26.80 82.20 -700
+Faizabad 26.77 82.14 1730
+Sultanpur 26.26 82.07 1300
+Gonda 27.13 81.97 1200
+Bahraich 27.57 81.60 1000
+Shravasti 27.52 82.05 -600:1000
+Basti 26.80 82.73 1600
+Gorakhpur 26.76 83.37 900
+Deoria 26.50 83.79 1500
+Kushinagar 26.74 83.89 -500:900
+Ballia 25.76 84.15 1500
+Kapilavastu 27.58 83.06 -600:400
+Lumbini 27.47 83.28 -300:900
+Pokhara 28.21 83.99 1750
+Gorkha 28.00 84.63 1500
+Jumla 29.27 82.19 1100
+Surkhet 28.60 81.62 1100
+Nepalgunj 28.05 81.62 1860
+Dhangadhi 28.70 80.60 1900
+Butwal 27.70 83.45 1850
+Kathmandu 27.71 85.32 300 *1700:
+Birgunj 27.01 84.88 1850
+Janakpur 26.73 85.92 1650
+Okhaldhunga 27.31 86.50 1800
+Biratnagar 26.45 87.28 1919
+Dhankuta 26.98 87.35 1750
+Bettiah 26.80 84.50 1400
+Motihari 26.65 84.92 1700
+Chhapra 25.78 84.73 1600
+Siwan 26.22 84.36 1500
+Gopalganj 26.47 84.44 1700
+Muzaffarpur 26.12 85.39 1750
+Vaishali 25.99 85.13 -700:700
+Darbhanga 26.15 85.90 1300
+Sitamarhi 26.59 85.49 1400
+Madhubani 26.35 86.07 1500
+Saharsa 25.88 86.60 1600
+Purnia 25.78 87.47 1600
+Kishanganj 26.10 87.95 1600
+Katihar 25.54 87.57 1700
+Samastipur 25.86 85.78 1600
+Pataliputra 25.61 85.14 -490:600 *-400:550
+Patna 25.61 85.14 600 *1550:
+Arrah 25.56 84.66 1400
+Buxar 25.56 83.98 900
+Sasaram 24.95 84.03 -250
+Rohtas 24.62 83.92 1100
+Gaya 24.80 85.00 -500
+Aurangabad Bihar 24.75 84.37 1650
+Rajgir 25.03 85.42 -1000:600 *-600:-460
+Nalanda 25.14 85.44 -200:1200
+Bihar Sharif 25.20 85.52 800
+Nawada 24.89 85.54 1500
+Munger 25.38 86.47 -200
+Champa Bhagalpur 25.24 86.97 -800
+Deoghar 24.48 86.70 1000
+Dumka 24.27 87.25 1800
+Rajmahal 25.05 87.84 1595
+Hazaribagh 23.99 85.36 1790
+Dhanbad 23.80 86.43 1890
+Ranchi 23.36 85.33 1700
+Daltonganj 24.04 84.07 1750
+Gumla 23.04 84.54 1800
+Chaibasa 22.55 85.81 1837
+Jamshedpur 22.80 86.20 1908 *1950:
+Purulia 23.33 86.36 1700
+
+# Bengal, Assam and the north-east, Sikkim, Bhutan, Bangladesh
+Gangtok 27.33 88.61 1894
+Darjeeling 27.04 88.26 1835
+Jalpaiguri 26.52 88.73 1800
+Cooch Behar 26.32 89.45 1500
+Malda 25.01 88.14 1680
+Gauda 24.87 88.13 500:1575 *1100:1560
+Pandua Bengal 25.13 88.16 1300:1600
+Balurghat 25.22 88.77 1700
+Murshidabad 24.18 88.27 1700 *1704:1760
+Karnasuvarna 23.99 88.19 500:900
+Berhampore 24.10 88.25 1760
+Suri 23.91 87.53 1700
+Burdwan 23.23 87.86 600
+Chandraketugarh 22.70 88.70 -300:600
+Asansol 23.68 86.98 1850
+Bankura 23.23 87.07 1600
+Bishnupur 23.08 87.32 900
+Midnapore 22.43 87.32 1500
+Tamralipta 22.30 87.92 -500:900
+Satgaon 22.98 88.38 600:1650 *1300:1550
+Hooghly 22.90 88.39 1500
+Calcutta 22.57 88.36 1690 *1750:
+Krishnanagar 23.40 88.50 1700
+Dinajpur 25.63 88.64 1500
+Rangpur 25.75 89.25 1575
+Mahasthangarh 24.96 89.34 -400:1500 *-300:1100
+Bogra 24.85 89.37 1300
+Paharpur 25.03 88.98 780:1100
+Rajshahi 24.37 88.60 1600
+Pabna 24.01 89.24 1700
+Sirajganj 24.45 89.70 1800
+Kushtia 23.90 89.12 1750
+Jessore 23.17 89.21 1500
+Khulna 22.82 89.55 1500
+Bagerhat 22.66 89.79 1440 *1440:1500
+Barisal 22.70 90.37 1700
+Faridpur 23.61 89.84 1600
+Dhaka 23.81 90.41 700 *1608:1717,1900:
+Sonargaon 23.65 90.60 1200:1700 *1300:1600
+Mymensingh 24.75 90.40 1787
+Jamalpur 24.92 89.95 1700
+Netrakona 24.88 90.73 1800
+Sylhet 24.90 91.87 900
+Brahmanbaria 23.96 91.11 1800
+Comilla 23.46 91.18 700
+Devaparvata 23.43 91.13 700:1300
+Noakhali 22.87 91.10 1800
+Chittagong 22.36 91.78 -100 *1500:
+Cox's Bazar 21.44 91.97 1790
+Rangamati 22.65 92.18 1800
+Wari-Bateshwar 24.09 90.82 -500:600
+Agartala 23.83 91.28 1500
+Aizawl 23.73 92.72 1890
+Silchar 24.83 92.78 1850
+Imphal 24.82 93.94 700
+Kohima 25.67 94.11 1878
+Dimapur 25.91 93.73 900
+Shillong 25.58 91.89 1864
+Tura 25.51 90.22 1866
+Dhubri 26.02 89.99 1850
+Goalpara 26.18 90.62 1500
+Guwahati 26.14 91.74 350
+Tezpur 26.63 92.80 600
+Nagaon 26.35 92.68 1833
+Jorhat 26.75 94.20 1794
+Sibsagar 26.98 94.64 1699 *1700:1788
+Dibrugarh 27.47 94.91 1840
+Itanagar 27.08 93.61 1975
+Pasighat 28.07 95.33 1911
+Thimphu 27.47 89.64 1641
+Paro 27.43 89.41 1500
+Trongsa 27.50 90.51 1543
+
+# Gujarat, Malwa and Central India
+Dholavira 23.89 70.21 -3000:-1500 *-2500:-1900
+Lothal 22.52 72.25 -2400:-1600
+Bhuj 23.25 69.67 1549
+Mandvi 22.83 69.36 1580
+Rapar 23.57 70.65 1500
+Dwarka 22.24 68.97 -200
+Jamnagar 22.47 70.07 1540
+Rajkot 22.30 70.80 1612
+Morbi 22.82 70.84 1700
+Porbandar 21.64 69.61 1000
+Junagadh 21.52 70.46 -300
+Somnath 20.89 70.40 300
+Amreli 21.60 71.22 1700
+Bhavnagar 21.76 72.15 1724
+Valabhi 21.89 71.88 470:780 *
+Surendranagar 22.73 71.65 1700
+Patan 23.85 72.13 750 *942:1300
+Palanpur 24.17 72.43 700
+Mehsana 23.60 72.40 1400
+Idar 23.84 73.00 800
+Ahmedabad 23.03 72.58 1000 *1411:
+Cambay 22.32 72.62 100 *1200:1600
+Anand 22.56 72.95 1300
+Vadodara 22.31 73.19 600 *1750:
+Champaner 22.49 73.54 750:1560 *1484:1535
+Godhra 22.78 73.62 1200
+Dahod 22.84 74.26 1400
+Bharuch 21.70 72.99 -600
+Surat 21.17 72.83 900 *1520:
+Navsari 20.95 72.93 700
+Valsad 20.61 72.93 1000
+Daman 20.41 72.85 1400
+Ratlam 23.33 75.04 1652
+Mandsaur 24.07 75.07 -100
+Neemuch 24.47 74.87 1500
+Ujjain 23.18 75.78 -700 *-300:500
+Indore 22.72 75.86 1715 *1800:
+Dhar 22.60 75.30 800
+Mandu 22.34 75.40 600:1700 *1400:1560
+Maheshwar 22.18 75.59 -500
+Khargone 21.82 75.61 1500
+Khandwa 21.83 76.35 600
+Burhanpur 21.31 76.23 1399 *1500:1700
+Dewas 22.97 76.05 1500
+Shajapur 23.43 76.27 1640
+Vidisha 23.53 77.81 -700 *-300:100
+Sanchi 23.48 77.74 -250:1300
+Bhopal 23.26 77.41 1000
+Sehore 23.20 77.09 1400
+Hoshangabad 22.75 77.73 1405
+Betul 21.91 77.90 1500
+Guna 24.65 77.31 1700
+Shivpuri 25.42 77.66 1400
+Gwalior 26.22 78.18 500 *1500:
+Morena 26.50 78.00 1500
+Bhind 26.56 78.79 1400
+Datia 25.67 78.46 1500
+Tikamgarh 24.74 78.83 1600
+Chhatarpur 24.92 79.59 1700
+Khajuraho 24.85 79.92 900:1300
+Panna 24.72 80.19 1600
+Sagar 23.84 78.74 1660
+Damoh 23.83 79.44 1400
+Eran 24.09 78.17 -600:600
+Jabalpur 23.17 79.94 800
+Tripuri 23.14 79.88 -300:1200
+Katni 23.83 80.40 1700
+Satna 24.58 80.83 1700
+Rewa 24.53 81.30 1550
+Sidhi 24.40 81.88 1700
+Shahdol 23.30 81.36 1500
+Mandla 22.60 80.38 1100
+Balaghat 21.81 80.19 1800
+Seoni 22.09 79.54 1774
+Chhindwara 22.06 78.94 1700
+Narsinghpur 22.95 79.19 1700
+
+# Chhattisgarh, Odisha
+Ambikapur 23.12 83.20 1700
+Korba 22.35 82.68 1900
+Bilaspur 22.08 82.15 1600
+Ratanpur 22.30 82.17 1050
+Sirpur 21.35 82.18 500:1200
+Raipur 21.25 81.63 900
+Durg 21.19 81.28 800
+Rajnandgaon 21.10 81.03 1700
+Dhamtari 20.71 81.55 1500
+Kanker 20.27 81.49 1300
+Jagdalpur 19.08 82.03 1770
+Barsur 19.12 81.37 800:1400
+Dantewada 18.90 81.35 1300
+Raigarh 21.90 83.40 1600
+Sundargarh 22.12 84.03 1600
+Sambalpur 21.47 83.97 1000
+Bolangir 20.71 83.49 1400
+Bhawanipatna 19.91 83.17 1500
+Jeypore 18.86 82.57 1600
+Koraput 18.81 82.71 1700
+Baripada 21.93 86.73 1400
+Balasore 21.49 86.93 1500
+Keonjhar 21.63 85.58 1500
+Angul 20.84 85.10 1700
+Phulbani 20.47 84.23 1800
+Jajpur 20.85 86.33 600
+Cuttack 20.46 85.88 989 *1200:1750
+Sisupalgarh 20.23 85.85 -500:400 *-300:200
+Bhubaneswar 20.30 85.82 600 *1950:
+Puri 19.81 85.83 800
+Berhampur Odisha 19.31 84.79 1500
+Mukhalingam 18.60 83.96 600:1400
+
+# Maharashtra and Goa
+Daimabad 19.50 74.70 -2200:-1000
+Inamgaon 18.60 74.53 -1600:-700
+Dhule 20.90 74.78 1600
+Nandurbar 21.37 74.24 1000
+Jalgaon 21.01 75.57 1600
+Buldhana 20.53 76.18 1700
+Akola 20.71 77.00 1500
+Achalpur 21.26 77.51 1000
+Amravati 20.93 77.75 1100
+Yavatmal 20.39 78.12 1500
+Wardha 20.74 78.60 1866
+Nagpur 21.15 79.09 1700 *1750:
+Paunar 20.77 78.68 -200:900
+Bhandara 21.17 79.65 1100
+Chandrapur 19.95 79.30 1200
+Gadchiroli 20.18 80.00 1800
+Nashik 20.00 73.79 -200
+Malegaon 20.55 74.53 1740
+Sopara 19.42 72.81 -500:1300
+Thane 19.20 72.97 900
+Bombay 18.96 72.82 1530 *1750:
+Chaul 18.55 72.93 -100:1700
+Junnar 19.21 73.88 -100
+Pune 18.52 73.86 800 *1730:
+Ahmednagar 19.09 74.74 1490 *1500:1630
+Paithan 19.48 75.38 -300 *-200:200
+Aurangabad 19.88 75.32 1610 *1650:1750
+Daulatabad 19.94 75.21 1187 *1300:1500
+Jalna 19.84 75.88 1600
+Beed 18.99 75.76 1000
+Parbhani 19.27 76.77 1300
+Nanded 19.15 77.32 -200
+Latur 18.40 76.56 700
+Osmanabad Ter 18.32 76.13 -300:900
+Solapur 17.66 75.91 1100
+Pandharpur 17.68 75.33 900
+Satara 17.69 74.00 1500 *1700:1750
+Karad 17.29 74.18 -200
+Raigad 18.23 73.44 1650:1700
+Chiplun 17.53 73.51 700
+Ratnagiri 16.99 73.30 1500
+Sangli 16.85 74.56 1100
+Kolhapur 16.70 74.23 -100
+Sawantwadi 15.90 73.82 1600
+Panaji 15.50 73.83 1750
+Old Goa 15.50 73.91 1400:1840 *1500:1700
+Chandor 15.26 74.05 300:1100
+
+# Deccan: Karnataka, Telangana, Andhra
+Belgaum 15.85 74.50 1150
+Gulbarga 17.33 76.83 800 *1347:1425
+Malkhed 17.19 77.16 800:1000 *814:972
+Bidar 17.91 77.52 900 *1425:1530
+Basavakalyan 17.87 76.95 970 *1000:1160
+Bijapur 16.83 75.72 900 *1490:1686
+Bagalkot 16.18 75.70 1100
+Badami 15.92 75.68 200 *540:750
+Aihole 16.02 75.88 400:1300
+Raichur 16.21 77.36 1100
+Anegondi 15.35 76.49 600
+Vijayanagara 15.34 76.46 1336:1565 *
+Hospet 15.27 76.39 1520
+Bellary 15.14 76.92 1100
+Maski 15.96 76.65 -1000:600
+Koppal 15.35 76.15 700
+Gadag 15.43 75.63 1000
+Lakkundi 15.39 75.72 900:1300
+Hubli 15.36 75.12 1000
+Karwar 14.81 74.13 1600
+Banavasi 14.54 75.02 -200:1300
+Haveri 14.79 75.40 1100
+Davangere 14.46 75.92 1750
+Chitradurga 14.23 76.40 1000
+Chandravalli 14.20 76.39 -200:500
+Shimoga 13.93 75.57 1600
+Ikkeri 14.12 75.01 1500:1700
+Barkur 13.48 74.75 800:1600
+Mangalore 12.91 74.86 100
+Udupi 13.34 74.75 1000
+Chikmagalur 13.32 75.77 1200
+Halebidu 13.22 75.99 1000:1350 *1050:1300
+Hassan 13.01 76.10 1100
+Tumkur 13.34 77.10 1400
+Bangalore 12.97 77.59 1537 *1800:
+Kolar 13.14 78.13 200
+Mysore 12.30 76.65 900 *1800:
+Seringapatam 12.42 76.69 900 *1610:1800
+Talakad 12.19 77.03 500:1650
+Madikeri 12.42 75.74 1680
+Hyderabad 17.39 78.49 1591 *1600:
+Golconda 17.38 78.40 1100:1700 *1500:1600
+Warangal 17.98 79.59 1100 *1163:1323
+Karimnagar 18.44 79.13 1200
+Nizamabad 18.67 78.10 900
+Bodhan 18.66 77.90 -300
+Adilabad 19.67 78.53 1500
+Medak 18.05 78.26 1100
+Mahbubnagar 16.74 77.99 1500
+Nalgonda 17.05 79.27 1100
+Khammam 17.25 80.15 1000
+Kotilingala 18.87 79.20 -300:300
+Kurnool 15.83 78.04 1100
+Adoni 15.63 77.27 1000
+Anantapur 14.68 77.60 1500
+Penukonda 14.08 77.60 1350
+Kadapa 14.47 78.82 1100
+Chandragiri 13.59 79.31 1000
+Tirupati 13.63 79.42 500
+Chittoor 13.22 79.10 1600
+Nellore 14.44 79.99 -300
+Ongole 15.51 80.05 1000
+Udayagiri Nellore 14.87 79.29 1100
+Amaravati 16.57 80.36 -300 *-100:300
+Guntur 16.31 80.44 900
+Nagarjunakonda 16.52 79.24 200:400 *
+Vijayawada 16.51 80.65 600
+Masulipatnam 16.19 81.14 -100 *1600:1700
+Eluru 16.71 81.10 600
+Rajahmundry 17.00 81.80 1000
+Kakinada 16.99 82.25 1750
+Visakhapatnam 17.69 83.22 800
+Vizianagaram 18.11 83.40 1700
+Srikakulam 18.30 83.90 600
+Dantapura 18.40 83.85 -500:600
+
+# Tamil Nadu, Kerala, Sri Lanka, islands
+Arikamedu 11.90 79.82 -300:700
+Madras 13.08 80.27 1640 *1750:
+Mylapore 13.03 80.27 -100:1640
+Mamallapuram 12.62 80.19 600
+Kanchipuram 12.83 79.70 -300 *400:900
+Vellore 12.92 79.13 1200
+Krishnagiri 12.52 78.21 1500
+Dharmapuri 12.13 78.16 600
+Tiruvannamalai 12.23 79.07 900
+Villupuram 11.94 79.49 1100
+Pondicherry 11.93 79.83 1674
+Cuddalore 11.75 79.77 1600
+Chidambaram 11.40 79.69 900
+Gangaikonda 11.21 79.45 1025:1280 *
+Salem 11.65 78.16 900
+Erode 11.34 77.72 1000
+Karur 10.96 78.08 -200
+Coimbatore 11.02 76.96 900 *1900:
+Ooty 11.41 76.70 1820
+Uraiyur Tiruchirappalli 10.81 78.69 -300
+Thanjavur 10.79 79.14 600 *850:1280
+Kumbakonam 10.96 79.38 600
+Kaveripattinam 11.14 79.85 -300:900 *-100:500
+Nagapattinam 10.77 79.84 300
+Pudukkottai 10.38 78.82 1600
+Dindigul 10.37 77.98 1100
+Madurai 9.93 78.12 -500 *-200:300,1200:1330,1550:1740
+Ramanathapuram 9.37 78.83 1600
+Korkai 8.63 78.07 -600:600
+Kayal 8.57 78.12 800:1600
+Tuticorin 8.76 78.13 1540
+Tirunelveli 8.73 77.70 700
+Nagercoil 8.18 77.43 1400
+Kasaragod 12.50 74.99 900
+Kannur 11.87 75.37 900
+Calicut 11.25 75.78 1000 *1300:1600
+Wayanad 11.61 76.08 1500
+Muziris 10.15 76.20 -300:500 *-100:300
+Palakkad 10.78 76.65 1400
+Thrissur 10.52 76.21 800
+Cochin 9.97 76.24 1341 *1500:
+Kottayam 9.59 76.52 1200
+Alappuzha 9.50 76.34 1762
+Kollam 8.89 76.61 825 *900:1500
+Trivandrum 8.52 76.94 900 *1750:
+Jaffna 9.66 80.02 100
+Kantarodai 9.76 80.02 -500:1300
+Mannar 8.98 79.91 -200
+Anuradhapura 8.31 80.40 -500:1100,1870 *-300:1000
+Sigiriya 7.96 80.76 400:1200
+Polonnaruwa 7.94 81.00 800:1300 *1056:1232
+Trincomalee 8.59 81.21 -300
+Batticaloa 7.72 81.70 1200
+Dambadeniya 7.37 80.15 1220:1350
+Kurunegala 7.49 80.36 1300
+Kandy 7.29 80.63 1350 *1590:1815
+Kotte 6.89 79.90 1370:1600 *1410:1565
+Colombo 6.93 79.85 800 *1600:
+Ratnapura 6.68 80.40 1200
+Badulla 6.99 81.06 1200
+Galle 6.04 80.22 100
+Tissamaharama 6.28 81.29 -300
+Hambantota 6.12 81.12 1800
+Male 4.18 73.51 1100

@@ -1,0 +1,347 @@
+# Format and sources: see west-asia.txt.
+
+# Germany
+Flensburg 54.78 9.44 1200
+Hedeby 54.49 9.57 770:1066 *850:1050
+Schleswig 54.52 9.56 1066
+Kiel 54.32 10.14 1233
+Husum 54.48 9.05 1250
+Heide 54.20 9.10 1400
+Itzehoe 53.92 9.52 830
+Lubeck 53.87 10.69 1143 *1200:1600
+Wismar 53.89 11.46 1229
+Schwerin 53.63 11.42 1018
+Rostock 54.09 12.14 1200
+Stralsund 54.31 13.09 1234
+Greifswald 54.10 13.39 1240
+Neubrandenburg 53.56 13.26 1248
+Waren 53.52 12.68 1250
+Hamburg 53.55 9.99 810 *1250:
+Stade 53.60 9.48 994
+Cuxhaven 53.86 8.69 1400
+Bremen 53.08 8.80 780 *1250:1500,1850:
+Bremerhaven 53.54 8.58 1827
+Oldenburg 53.14 8.21 1108
+Wilhelmshaven 53.53 8.11 1869
+Emden 53.37 7.21 800
+Lingen 52.52 7.32 975
+Osnabruck 52.28 8.05 780
+Vechta 52.73 8.29 1150
+Luneburg 53.25 10.41 956
+Uelzen 52.96 10.56 1270
+Celle 52.63 10.08 990
+Hanover 52.38 9.73 1150 *1850:
+Hildesheim 52.15 9.95 815
+Brunswick 52.27 10.52 1030
+Wolfsburg 52.42 10.79 1938
+Goslar 51.91 10.43 920
+Gottingen 51.54 9.92 953
+Hameln 52.10 9.36 850
+Minden 52.29 8.92 798
+Bielefeld 52.02 8.53 1214
+Paderborn 51.72 8.75 777
+Munster 51.96 7.63 793
+Rheine 52.28 7.44 840
+Bocholt 51.84 6.62 780
+Wesel 51.66 6.62 1240
+Cleves 51.79 6.14 1100
+Dortmund 51.51 7.47 880 *1850:
+Essen 51.46 7.01 850 *1850:
+Duisburg 51.43 6.76 880
+Dusseldorf 51.23 6.78 1190 *1880:
+Wuppertal 51.26 7.15 1070
+Krefeld 51.33 6.56 1100
+Cologne 50.94 6.96 -38 *50:300,1000:
+Bonn 50.73 7.10 -12
+Aachen 50.78 6.08 100 *790:900
+Trier 49.75 6.64 -16 *290:400
+Koblenz 50.36 7.59 -9
+Siegen 50.87 8.02 1000
+Soest 51.57 8.11 830
+Arnsberg 51.40 8.06 1070
+Kassel 51.31 9.49 913
+Marburg 50.81 8.77 1140
+Giessen 50.58 8.68 1150
+Wetzlar 50.56 8.50 890
+Fulda 50.55 9.68 744
+Frankfurt 50.11 8.68 794 *1150:
+Wiesbaden 50.08 8.24 -10
+Mainz 50.00 8.27 -13 *750:1300
+Darmstadt 49.87 8.65 1100
+Worms 49.63 8.36 -15
+Speyer 49.32 8.43 -10
+Heidelberg 49.40 8.69 1190
+Mannheim 49.49 8.47 766
+Kaiserslautern 49.44 7.77 1150
+Saarbrucken 49.24 7.00 999
+Bad Kreuznach 49.84 7.87 800
+Prum 50.21 6.43 721
+Karlsruhe 49.01 8.40 1715
+Pforzheim 48.89 8.70 90
+Stuttgart 48.78 9.18 950 *1850:
+Heilbronn 49.14 9.22 740
+Schwabisch Hall 49.11 9.74 1100
+Ulm 48.40 9.99 850
+Tubingen 48.52 9.06 1080
+Reutlingen 48.49 9.21 1180
+Rottweil 48.17 8.63 73
+Freiburg 47.99 7.85 1120
+Offenburg 48.47 7.94 1100
+Baden-Baden 48.76 8.24 80
+Villingen 48.06 8.46 999
+Constance 47.66 9.18 300
+Ravensburg 47.78 9.61 1088
+Lindau 47.55 9.68 880
+Friedrichshafen 47.66 9.48 850
+Sigmaringen 48.09 9.22 1077
+Heuneburg 48.09 9.41 -700:-450
+Manching 48.71 11.53 -300:-50
+Augsburg 48.37 10.90 -15 *1300:1600
+Kempten 47.73 10.31 -15
+Memmingen 47.98 10.18 1128
+Fussen 47.57 10.70 100
+Garmisch 47.49 11.10 800
+Munich 48.14 11.58 1158 *1500:
+Freising 48.40 11.75 700
+Rosenheim 47.86 12.12 1230
+Ingolstadt 48.76 11.43 806
+Landshut 48.54 12.15 1150
+Regensburg 49.02 12.10 -100 *800:1300
+Straubing 48.88 12.57 -100
+Passau 48.57 13.45 -100
+Deggendorf 48.84 12.96 1000
+Weiden 49.68 12.16 1240
+Amberg 49.44 11.86 1030
+Nuremberg 49.45 11.08 1050 *1200:
+Furth 49.48 10.99 1000
+Ansbach 49.30 10.57 750
+Nordlingen 48.85 10.49 900
+Rothenburg 49.38 10.18 1140
+Wurzburg 49.79 9.95 700
+Aschaffenburg 49.98 9.15 950
+Schweinfurt 50.05 10.23 790
+Bamberg 49.89 10.90 900
+Bayreuth 49.95 11.58 1190
+Coburg 50.26 10.96 1050
+Hof 50.31 11.92 1230
+Erfurt 50.98 11.03 729 *1300:1500
+Eisenach 50.98 10.32 1150
+Muhlhausen 51.21 10.46 960
+Nordhausen 51.50 10.79 927
+Weimar 50.98 11.33 899
+Jena 50.93 11.59 1200
+Gera 50.88 12.08 995
+Suhl 50.61 10.69 1300
+Meiningen 50.57 10.42 982
+Leipzig 51.34 12.37 1015 *1700:
+Halle 51.48 11.97 806
+Merseburg 51.36 11.99 850
+Naumburg 51.15 11.81 1012
+Zwickau 50.72 12.50 1118
+Chemnitz 50.83 12.92 1143
+Plauen 50.50 12.14 1120
+Freiberg 50.91 13.34 1170
+Dresden 51.05 13.74 1200 *1700:
+Meissen 51.16 13.47 929
+Bautzen 51.18 14.42 1000
+Gorlitz 51.15 14.99 1070
+Cottbus 51.76 14.33 1150
+Wittenberg 51.87 12.65 1180
+Dessau 51.84 12.25 1210
+Torgau 51.56 13.00 970
+Magdeburg 52.13 11.63 805 *950:1631
+Halberstadt 51.90 11.05 800
+Quedlinburg 51.79 11.14 920
+Stendal 52.61 11.86 1020
+Brandenburg 52.41 12.55 900
+Potsdam 52.39 13.06 993
+Berlin 52.52 13.40 1240 *1650:
+Frankfurt Oder 52.35 14.55 1220
+Neuruppin 52.93 12.80 1250
+Eberswalde 52.83 13.82 1250
+Wittenberge 52.99 11.75 1300
+
+# Poland
+Biskupin 52.79 17.73 -750:-400
+Szczecin 53.43 14.55 900
+Koszalin 54.19 16.18 1220
+Kolobrzeg 54.18 15.58 900
+Slupsk 54.46 17.03 1240
+Truso 54.15 19.45 780:950
+Gdansk 54.35 18.65 980 *1350:1800
+Elblag 54.16 19.40 1237
+Malbork 54.04 19.03 1276
+Olsztyn 53.78 20.48 1348
+Elk 53.83 22.36 1425
+Suwalki 54.10 22.93 1690
+Bialystok 53.13 23.16 1437
+Lomza 53.18 22.07 1000
+Ostroleka 53.09 21.57 1370
+Plock 52.55 19.71 975
+Torun 53.01 18.60 1233
+Bydgoszcz 53.12 18.01 1238
+Grudziadz 53.49 18.75 1060
+Chojnice 53.70 17.56 1275
+Pila 53.15 16.74 1380
+Gorzow 52.73 15.24 1257
+Zielona Gora 51.94 15.51 1250
+Poznan 52.41 16.93 940
+Gniezno 52.53 17.60 940
+Konin 52.22 18.25 1280
+Kalisz 51.76 18.09 1000
+Leszno 51.84 16.57 1400
+Wloclawek 52.65 19.07 1000
+Warsaw 52.23 21.01 1300 *1600:
+Siedlce 52.17 22.29 1450
+Radom 51.40 21.15 1150
+Lodz 51.76 19.46 1423 *1870:
+Piotrkow 51.41 19.70 1200
+Sieradz 51.60 18.73 1000
+Kielce 50.87 20.63 1100
+Sandomierz 50.68 21.75 1000
+Lublin 51.25 22.57 1000
+Chelm 51.13 23.47 1000
+Zamosc 50.72 23.25 1580
+Biala Podlaska 52.03 23.12 1345
+Przemysl 49.78 22.77 900
+Rzeszow 50.04 22.00 1340
+Tarnow 50.01 20.99 1125
+Nowy Sacz 49.62 20.69 1290
+Krakow 50.06 19.94 900 *1040:1600
+Katowice 50.26 19.02 1600
+Gliwice 50.29 18.67 1200
+Czestochowa 50.81 19.12 1220
+Bielsko 49.82 19.05 1290
+Opole 50.67 17.93 1000
+Raciborz 50.09 18.22 1100
+Wroclaw 51.11 17.04 940 *1300:
+Legnica 51.21 16.16 1150
+Glogow 51.66 16.09 1000
+Jelenia Gora 50.90 15.73 1280
+Walbrzych 50.77 16.28 1400
+Klodzko 50.43 16.66 981
+
+# Czechia and Slovakia
+Prague 50.09 14.42 880 *950:
+Kutna Hora 49.95 15.27 1290
+Pilsen 49.75 13.38 976
+Cheb 50.08 12.37 1060
+Karlovy Vary 50.23 12.87 1350
+Usti 50.66 14.04 990
+Most 50.50 13.64 1040
+Liberec 50.77 15.06 1350
+Hradec Kralove 50.21 15.83 900
+Pardubice 50.04 15.78 1295
+Ceske Budejovice 48.97 14.47 1265
+Tabor 49.41 14.66 1420
+Klatovy 49.40 13.29 1260
+Jihlava 49.40 15.59 1233
+Brno 49.20 16.61 1000
+Mikulcice 48.80 17.09 750:950
+Znojmo 48.86 16.05 1050
+Olomouc 49.59 17.25 900
+Zlin 49.22 17.67 1320
+Opava 49.94 17.90 1195
+Ostrava 49.82 18.26 1270 *1880:
+Bratislava 48.15 17.11 -150
+Devin Nitra 48.31 18.09 700
+Trnava 48.38 17.59 1238
+Trencin 48.89 18.04 180
+Zilina 49.22 18.74 1200
+Banska Bystrica 48.74 19.15 1255
+Banska Stiavnica 48.46 18.89 1150
+Komarno 47.76 18.13 -10
+Lucenec 48.33 19.67 1240
+Poprad 49.06 20.30 1250
+Levoca 49.02 20.59 1240
+Presov 49.00 21.24 1240
+Kosice 48.72 21.26 1230
+Michalovce 48.75 21.92 1240
+
+# Hungary
+Sopron 47.68 16.59 -10
+Szombathely 47.23 16.62 45
+Gyor 47.69 17.64 -10
+Veszprem 47.09 17.91 1000
+Zalaegerszeg 46.84 16.84 1250
+Nagykanizsa 46.46 16.99 1250
+Kaposvar 46.36 17.78 1000
+Pecs 46.07 18.23 100
+Szekszard 46.35 18.71 1000
+Szekesfehervar 47.19 18.41 972
+Tata 47.65 18.32 1200
+Esztergom 47.79 18.74 970 *1000:1250
+Visegrad 47.78 18.97 1000
+Aquincum 47.56 19.04 89:430
+Buda 47.50 19.04 1240 *1360:1541
+Budapest 47.50 19.05 1873 *1873:
+Vac 47.78 19.13 1000
+Salgotarjan 48.10 19.80 1800
+Eger 47.90 20.37 1000
+Miskolc 48.10 20.78 1200
+Sarospatak 48.32 21.57 1200
+Nyiregyhaza 47.96 21.72 1209
+Debrecen 47.53 21.63 1200
+Szolnok 47.17 20.18 1075
+Kecskemet 46.91 19.69 1350
+Kalocsa 46.53 18.98 1000
+Baja 46.18 18.95 1300
+Szeged 46.25 20.15 1180
+Bekescsaba 46.68 21.09 1330
+
+# Romania and Moldova
+Cucuteni 47.29 26.93 -4800:-3000
+Histria 44.55 28.77 -657:650
+Constanta 44.17 28.63 -600
+Tulcea 45.18 28.80 -300
+Braila 45.27 27.96 1350
+Galati 45.44 28.05 1440
+Buzau 45.15 26.82 1430
+Focsani 45.70 27.18 1570
+Bacau 46.57 26.91 1400
+Roman 46.93 26.93 1390
+Piatra Neamt 46.93 26.37 1450
+Vaslui 46.64 27.73 1370
+Iasi 47.16 27.59 1400
+Suceava 47.65 26.26 1388
+Botosani 47.75 26.66 1440
+Bucharest 44.43 26.10 1459 *1700:
+Targoviste 44.93 25.46 1400 *1418:1660
+Ploiesti 44.94 26.03 1600
+Pitesti 44.86 24.87 1380
+Curtea de Arges 45.14 24.68 1300
+Ramnicu Valcea 45.10 24.37 1380
+Targu Jiu 45.04 23.27 1400
+Craiova 44.33 23.80 1470
+Turnu Severin 44.63 22.66 100
+Slatina 44.43 24.37 1360
+Giurgiu 43.90 25.97 1390
+Calarasi 44.20 27.33 1500
+Brasov 45.66 25.61 1235
+Sfantu Gheorghe 45.86 25.79 1330
+Miercurea Ciuc 46.36 25.80 1550
+Sibiu 45.80 24.15 1190
+Alba Iulia 46.07 23.57 106
+Sarmizegetusa 45.51 22.79 100:400
+Sarmizegetusa Regia 45.62 23.31 -50:106
+Deva 45.88 22.90 1270
+Hunedoara 45.75 22.90 1300
+Targu Mures 46.54 24.56 1300
+Sighisoara 46.22 24.79 1190
+Cluj 46.77 23.59 110
+Bistrita 47.13 24.50 1200
+Zalau 47.18 23.06 1200
+Satu Mare 47.79 22.89 970
+Baia Mare 47.66 23.58 1320
+Sighetu 47.93 23.89 1330
+Oradea 47.07 21.92 1110
+Arad 46.17 21.32 1130
+Timisoara 45.75 21.23 1210
+Resita 45.30 21.89 1750
+Chisinau 47.01 28.86 1436 *1820:
+Orhei 47.38 28.82 1300
+Balti 47.76 27.93 1620
+Soroca 48.16 28.30 1500
+Bender 46.83 29.48 1400
+Cahul 45.90 28.19 1500
+Tiraspol 46.84 29.63 1792

@@ -82,9 +82,7 @@ point. Great-power packets keep appearing while tag replies arrive.
 > licensed for commercial reuse and never invent figures. Reuse the existing scripts and methods, run the checks,
 > update PROGRESS.md, and do not commit or push unless I ask.
 
-**30 Nov: paste no research packets into a web chat until that first job is done.** The era and figure packets
-still use the older definitions (era packets ask troops by type, figure packets standing troops only), and
-receiving a tags or powers reply writes new era packets in the same old form.
+**30 Nov, prerequisite completed locally:** figure v4 and future era v5 packets, importer/checker and troop data bindings now use one numeric total. The 32 pending figure packets are refreshed; received packets/replies are preserved. Source/identity/null checks still apply, and rate queues remain paused. No new replies were present and no values have been invented. First-job regression checks pass; the existing chronology source/copy mismatch remains. Proposed numerical Production/Luxuries/Food units are in FILL-VALUES.md and await the owner's yes before any values are written. No commits/pushes or city/view/terrain/border changes are authorised by this status note.
 
 ## ChatGPT / Codex code tasks, in order
 

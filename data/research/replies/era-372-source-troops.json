@@ -1,0 +1,33 @@
+{
+  "qid": "Q958",
+  "name": "South Sudan",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2020,
+      "identity_status": "valid",
+      "scope": "South Sudan: national armed-force personnel covered by WDI MS.MIL.TOTL.P1",
+      "population": null,
+      "troops": 53000,
+      "troops_note": "Source total covers active armed forces and qualifying active paramilitary personnel; non-active reservists are excluded. Some national values are estimates. One source count retained without a force-type split or additional classification. This is a dated era anchor, not a measured 2026 strength; tile allocations are estimates.",
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "World Bank World Development Indicators, MS.MIL.TOTL.P1, SSD, 2020: 53000 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/SSD/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 4dda446ab4d4ef99fe6b0a008fc28106b43135cfd34b9252ce24069752f80511.",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "World Bank World Development Indicators, MS.MIL.TOTL.P1, SSD, 2020: 53000 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/SSD/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 4dda446ab4d4ef99fe6b0a008fc28106b43135cfd34b9252ce24069752f80511."
+      },
+      "methods": {
+        "troops": "Source total covers active armed forces and qualifying active paramilitary personnel; non-active reservists are excluded. Some national values are estimates. One source count retained without a force-type split or additional classification. This is a dated era anchor, not a measured 2026 strength; tile allocations are estimates."
+      },
+      "missing_reasons": {
+        "population": "Existing population data preserved",
+        "tech": "Not researched in this source extraction",
+        "gdp_per_person_2011usd": "Existing income/wealth anchors preserved"
+      }
+    }
+  ],
+  "where": {
+    "src": "World Bank World Development Indicators, MS.MIL.TOTL.P1, SSD, 2020: 53000 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/SSD/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 4dda446ab4d4ef99fe6b0a008fc28106b43135cfd34b9252ce24069752f80511."
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Fiji",
+ "qid": "Q712",
+ "slots": [
+  {
+   "era": "history-45",
+   "year": 2020
+  }
+ ],
+ "version": 5
+}

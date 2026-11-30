@@ -97,14 +97,14 @@ class Packets(unittest.TestCase):
         place = {'what': 'cotton', 'place': 'Mississippi', 'lat': 33.0, 'lng': -90.0, 'size': 'major'}
         reply = {'qid': 'Q30', 'slots': [{
             'era': 'history-42', 'year': 1883, 'identity_status': 'valid', 'scope': 'states and territories',
-            'population': 50000000, 'troops': {'land': 25000, 'navy': 8000, 'air': None}, 'troops_basis': 'standing',
+            'population': 50000000, 'troops': 33000,
             'tech': 'The Long 19th Century', 'gdp_per_person_2011usd': 5000, 'wealth_note': 'made up',
             'src': 'Example work, table 2', 'conf': 'low', 'source_refs': {}, 'methods': {}, 'missing_reasons': {}}],
             'where': {'src': 'Example atlas', 'production': [place, {**place, 'size': 'big'}]}}
         store = empty()
         accepted, problems = t.take_era(copy.deepcopy(reply), manifest, store, known)
         saved = store['polities']['Q30']
-        self.assertEqual(saved['slots']['history-42']['troops'], {'land': 25000, 'navy': 8000})
+        self.assertEqual(saved['slots']['history-42']['troops'], 33000)
         self.assertEqual(saved['where']['production']['items'], [place])
         self.assertEqual(accepted, 5)
         self.assertTrue(problems)
@@ -122,7 +122,12 @@ class Packets(unittest.TestCase):
         reply['slots'][0]['troops_basis'] = 'mobilised'
         store = empty()
         t.take_era(reply, manifest, store, known)
+        self.assertEqual(store['polities']['Q30']['slots']['history-42']['troops'], 33000)
+        reply['slots'][0]['troops'] = {'land': 33000}
+        store = empty()
+        _, problems = t.take_era(reply, manifest, store, known)
         self.assertNotIn('troops', store['polities']['Q30']['slots']['history-42'])
+        self.assertTrue(any('type breakdown' in p for p in problems))
         self.assertEqual(t.take_era({'qid': 'Q1'}, manifest, empty(), known)[0], 0)
 
 
@@ -145,6 +150,26 @@ class Packets(unittest.TestCase):
             bad = {**reply, 'slots': [{**slot, **changes}]}
             self.assertEqual(t.take_era(bad, manifest, empty(), known)[0], 0)
 
+    def test_troop_only_partial_keeps_existing_output_and_its_source_year(self):
+        store = empty()
+        original = {'year': 2022, 'scope': 'Original scope', 'src': 'Existing income source', 'conf': 'medium',
+                    'wealth_total_2011usd': 1230000000, 'wealth_from': 2016, 'wealth_to': 2026}
+        store['polities']['Q30'] = {'name': 'United States', 'slots': {'history-45': copy.deepcopy(original)}, 'where': {}}
+        manifest = {'version': 5, 'qid': 'Q30', 'name': 'United States', 'slots': [{'era': 'history-45', 'year': 2025}]}
+        reply = {'qid': 'Q30', 'slots': [{'era': 'history-45', 'year': 2025, 'identity_status': 'valid',
+                 'scope': 'Military count scope', 'troops': 0, 'src': 'Dated troop source, table 2', 'conf': 'medium'}],
+                 'where': {'src': 'Dated troop source, table 2', 'cities': [{'name': 'Outside scope', 'lat': 1, 'lng': 1}]}}
+        n, problems = t.take_era(reply, manifest, store, {'Q30': ('United States', [(1776, 2026)])})
+        saved = store['polities']['Q30']['slots']['history-45']
+        self.assertEqual(n, 1)
+        self.assertTrue(all(saved[k] == v for k, v in original.items()))
+        self.assertEqual((saved['troops'], saved['troops_year']), (0, 2025))
+        self.assertNotIn('cities', store['polities']['Q30']['where'])
+        self.assertTrue(any('current TBD scope' in p for p in problems))
+        reply['slots'][0]['troops'] = 500
+        t.take_era(reply, manifest, store, {'Q30': ('United States', [(1776, 2026)])})
+        self.assertEqual(saved['troops'], 0)
+
 
 class Places(unittest.TestCase):
     """Great-power places: everything has a location, and every population or troop number has a year."""
@@ -164,9 +189,11 @@ class Places(unittest.TestCase):
         return {k: v['items'] for k, v in entry['where'].items()}, accepted, problems, store
 
     def test_packet_asks_for_locations_units_and_years(self):
-        for words in ('"units"', '"shares": [{"year"', '"populations": [{"year"', '"year","troops"',
-                      '"place","lat","lng","effect"', 'contract version 4'):
+        for words in ('"year","troops"', '"place","lat","lng","effect"', 'contract version 5'):
             self.assertIn(words, t.ERA_PROMPT)
+        self.assertNotIn('troops_basis', t.ERA_PROMPT)
+        self.assertNotIn('"type": "land"', t.ERA_PROMPT)
+        self.assertNotIn('"cities":', t.ERA_PROMPT)
 
     def test_complete_places_are_kept(self):
         saved, accepted, problems, _ = self.take({'regions': [self.region], 'cities': [self.city]})
@@ -187,7 +214,7 @@ class Places(unittest.TestCase):
         city = {**self.city, 'population': 5, 'populations': [
             {'population': 7}, {'year': 0, 'population': 7}, {'year': 1200, 'population': 7},
             {'year': 1900, 'population': 3000000}]}
-        garrison = {'place': 'Fort', 'lat': 40.0, 'lng': -75.0, 'type': 'land', 'troops': 500}
+        garrison = {'place': 'Fort', 'lat': 40.0, 'lng': -75.0, 'troops': 500}
         dated = {**garrison, 'place': 'Camp', 'year': 1883}
         saved, _, problems, _ = self.take({'cities': [city], 'garrisons': [garrison, dated]})
         self.assertEqual(saved['cities'], [{**self.city, 'populations': [{'year': 1900, 'population': 3000000}]}])

@@ -30,7 +30,8 @@ export interface Store {
   polities?: Record<string, {
     name: string;
     slots?: Record<string, { year: number; scope?: string; conf?: string; src?: string; population?: number; tech?: string;
-      troops?: Partial<Record<Arm, number>>; gdp_per_person_2011usd?: number;
+      troops?: number | Partial<Record<Arm, number>>; troops_year?: number; troops_src?: string;
+      gdp_per_person_2011usd?: number;
       wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number }>;
     where?: Record<string, { items: Place[]; src?: string }>;
   }>;
@@ -45,6 +46,8 @@ export interface Slot {
   /** Annual source output converted to kg gold-equivalent. Fixed era anchor, allocated by people. */
   goldTotal?: number; wealthFrom?: number; wealthTo?: number;
   troopsPerPerson?: Partial<Record<Arm, number>>;
+  /** One sourced total; legacy branch rates above remain read-only compatibility. */
+  troopsTotal?: number; totalTroopsPerPerson?: number; troopsYear?: number; troopsSrc?: string;
   tech?: string;
   warnings: string[];
 }
@@ -191,6 +194,10 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
       if (!raw) continue;
       const slot: Slot = { year: raw.year, conf: raw.conf ?? 'low', src: raw.src ?? '', scope: raw.scope ?? '', warnings: [] };
       if (raw.tech) slot.tech = raw.tech;
+      if (finite(raw.troops)) {
+        slot.troopsTotal = raw.troops; slot.troopsYear = raw.troops_year ?? raw.year;
+        slot.troopsSrc = raw.troops_src ?? raw.src;
+      }
       slots[era.id] = slot;
       const { tiles, grid, urban } = at(raw.year);
       const mine = tiles.get(qid) ?? [], gridSum = sum(mine, grid);
@@ -210,7 +217,19 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
         slot.goldTotal = raw.wealth_total_2011usd / USD_PER_GOLD;
         slot.wealthFrom = raw.wealth_from; slot.wealthTo = raw.wealth_to;
       }
-      for (const arm of ARMS) {
+      if (finite(raw.troops)) {
+        let troopPeople = people;
+        if (slot.troopsYear !== raw.year) {
+          const other = at(slot.troopsYear!);
+          const otherMine = other.tiles.get(qid) ?? [];
+          const otherCities = researchedUrban(b, places.cities ?? [], era, slot.troopsYear!, new Set(otherMine));
+          const floorSum = otherMine.reduce((n, s) => n + Math.max(other.urban[s], otherCities.get(s)?.total ?? 0), 0);
+          troopPeople = slot.factor !== undefined ? Math.max(floorSum, slot.factor * sum(otherMine, other.grid))
+            : otherMine.reduce((n, s) => n + Math.max(other.grid[s], other.urban[s], otherCities.get(s)?.total ?? 0), 0);
+        }
+        if (troopPeople > 0) slot.totalTroopsPerPerson = raw.troops / troopPeople;
+        else slot.warnings.push('The troop source year has no population on its mapped land; its total is not allocated.');
+      } else if (typeof raw.troops === 'object') for (const arm of ARMS) {
         const n = raw.troops?.[arm];
         if (finite(n)) (slot.troopsPerPerson ??= {})[arm] = n / people;
       }
@@ -296,20 +315,29 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
     // Troops: researched garrisons stay where they are; the rest follows the people.
     const stationed = new Map<string, { p: Place; s: number }>();
     onTile('garrisons', (p, s) => {
-      const key = `${p.place}|${p.type}`, old = stationed.get(key);
-      if (!inEra(era, p.year) || !finite(p.troops)) { note(s, 'garrisons', `Garrison: ${p.place} (${p.type}), strength unknown`); return; }
+      const key = `${p.place}|${p.type ?? 'total'}|${p.lat}|${p.lng}`, old = stationed.get(key);
+      if (!inEra(era, p.year) || !finite(p.troops)) { note(s, 'garrisons', `Garrison: ${p.place}, strength unknown`); return; }
       if (!old || Math.abs(p.year! - year) < Math.abs(old.p.year! - year)) stationed.set(key, { p, s });
     });
     const posted = Object.fromEntries(ARMS.map((a) => [a, new Map<number, number>()])) as Record<Arm, Map<number, number>>;
+    const postedTotal = new Map<number, number>(), untyped = new Map<number, number>();
     for (const { p, s } of stationed.values()) {
-      posted[p.type!].set(s, (posted[p.type!].get(s) ?? 0) + p.troops!);
-      note(s, 'garrisons', `Garrison: ${p.place}, ${count(p.troops!)} ${p.type} (year ${p.year})`);
+      postedTotal.set(s, (postedTotal.get(s) ?? 0) + p.troops!);
+      const target = p.type && posted[p.type] ? posted[p.type] : untyped;
+      target.set(s, (target.get(s) ?? 0) + p.troops!);
+      note(s, 'garrisons', `Garrison: ${p.place}, ${count(p.troops!)} personnel (year ${p.year})`);
     }
     const weights = list.map((s) => people[s]);
     const put = (values: number[], into?: Float64Array): void => list.forEach((s, i) => { troops[s] += values[i]; if (into) into[s] += values[i]; });
     let troopsFrom: PolityTotals['troopsFrom'] = 'none';
     const over = (what: string, total: number): void => { warnings.push(`Garrisons hold more than the ${what} of ${count(total)}, so the other tiles have none.`); };
-    if (slot?.troopsPerPerson) {
+    if (slot?.totalTroopsPerPerson !== undefined) {
+      troopsFrom = 'research';
+      const total = slot.totalTroopsPerPerson * totalPeople;
+      const shared = share(weights, list.map((s) => postedTotal.get(s) ?? 0), total);
+      put(shared.values);
+      if (shared.exceeded) over('researched total', total);
+    } else if (slot?.troopsPerPerson) {
       troopsFrom = 'research';
       for (const arm of ARMS) {
         const perPerson = slot.troopsPerPerson[arm], fixed = list.map((s) => posted[arm].get(s) ?? 0);
@@ -320,7 +348,7 @@ export function applyResearch(b: Board, year: number, records: PolityRecord[], b
       }
     } else {
       for (const arm of ARMS) for (const [s, n] of posted[arm]) arms[arm][s] += n;
-      const fixed = list.map((s) => ARMS.reduce((a, arm) => a + (posted[arm].get(s) ?? 0), 0));
+      const fixed = list.map((s) => postedTotal.get(s) ?? 0);
       if (finite(rate?.troops_per_1000)) {
         const total = (rate.troops_per_1000 * totalPeople) / 1000, shared = share(weights, fixed, total);
         troopsFrom = 'tier';

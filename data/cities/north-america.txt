@@ -1,0 +1,529 @@
+# Format and sources: see west-asia.txt.
+
+# Pre-colonial North America
+Cahokia 38.66 -90.06 700:1400 *1050:1250
+Moundville 33.00 -87.63 1000:1450
+Etowah 34.13 -84.81 1000:1550
+Spiro 35.31 -94.57 800:1450
+Poverty Point 32.64 -91.41 -1700:-1100
+Pueblo Bonito 36.06 -107.96 850:1150
+Mesa Verde 37.18 -108.49 600:1300
+Taos Pueblo 36.44 -105.55 1000
+Acoma 34.90 -107.58 1100
+Zuni 35.07 -108.85 1000
+Snaketown 33.19 -111.92 300:1100
+Paquime 30.37 -107.95 1130:1450
+Hochelaga 45.51 -73.57 1300:1600
+Stadacona 46.81 -71.21 1300:1600
+Onondaga 42.93 -76.10 1300:1800
+
+# Canada
+Quebec City 46.81 -71.21 1608
+Montreal 45.50 -73.57 1642 *1850:1950
+Trois-Rivieres 46.35 -72.55 1634
+Sherbrooke 45.40 -71.89 1818
+Saguenay 48.43 -71.07 1838
+Rimouski 48.45 -68.52 1696
+Gaspe 48.83 -64.48 1700
+Sept-Iles 50.21 -66.38 1650
+Gatineau 45.48 -75.70 1800
+Ottawa 45.42 -75.70 1826
+Kingston 44.23 -76.49 1673
+Toronto 43.65 -79.38 1793
+Hamilton 43.26 -79.87 1813
+London Ontario 42.98 -81.25 1826
+Windsor 42.31 -83.04 1749
+Kitchener 43.45 -80.49 1807
+Niagara 43.25 -79.07 1781
+Barrie 44.39 -79.69 1830
+Sudbury 46.49 -80.99 1883
+North Bay 46.31 -79.46 1882
+Sault Ste. Marie 46.52 -84.35 1668
+Thunder Bay 48.38 -89.25 1803
+Timmins 48.48 -81.33 1912
+Kenora 49.77 -94.49 1836
+Moose Factory 51.26 -80.61 1673
+Halifax 44.65 -63.57 1749
+Louisbourg 45.92 -59.97 1713:1760
+Port Royal 44.71 -65.61 1605:1710
+Annapolis Royal 44.74 -65.52 1710
+Sydney Nova Scotia 46.14 -60.19 1785
+Truro 45.37 -63.28 1761
+Saint John 45.27 -66.06 1631
+Fredericton 45.96 -66.64 1783
+Moncton 46.09 -64.78 1766
+Charlottetown 46.24 -63.13 1764
+St. John's 47.56 -52.71 1620
+Corner Brook 48.95 -57.95 1767
+Gander 48.95 -54.61 1936
+Happy Valley-Goose Bay 53.30 -60.33 1941
+Labrador City 52.94 -66.91 1962
+Winnipeg 49.90 -97.14 1738
+Brandon 49.85 -99.95 1881
+York Factory 57.00 -92.30 1684:1957
+Churchill 58.77 -94.17 1717
+The Pas 53.83 -101.25 1750
+Thompson 55.74 -97.86 1957
+Regina 50.45 -104.61 1882
+Saskatoon 52.13 -106.67 1883
+Prince Albert 53.20 -105.75 1866
+Moose Jaw 50.39 -105.53 1882
+Swift Current 50.29 -107.80 1882
+Cumberland House 53.95 -102.27 1774
+Edmonton 53.55 -113.49 1795
+Calgary 51.05 -114.07 1875
+Red Deer 52.27 -113.81 1882
+Lethbridge 49.69 -112.84 1870
+Medicine Hat 50.04 -110.68 1883
+Grande Prairie 55.17 -118.80 1909
+Fort McMurray 56.73 -111.38 1870
+Fort Chipewyan 58.71 -111.15 1788
+Peace River 56.23 -117.29 1788
+Vancouver 49.28 -123.12 1886
+Victoria 48.43 -123.37 1843
+Nanaimo 49.17 -123.94 1852
+Kamloops 50.67 -120.33 1812
+Kelowna 49.89 -119.50 1859
+Prince George 53.92 -122.75 1807
+Prince Rupert 54.31 -130.32 1910
+Fort St. John 56.25 -120.85 1794
+Nelson 49.49 -117.29 1887
+Williams Lake 52.14 -122.14 1860
+Whitehorse 60.72 -135.06 1898
+Dawson City 64.06 -139.43 1896
+Yellowknife 62.45 -114.37 1934
+Hay River 60.82 -115.80 1868
+Fort Simpson 61.86 -121.35 1804
+Inuvik 68.36 -133.72 1955
+Iqaluit 63.75 -68.52 1942
+Rankin Inlet 62.81 -92.08 1957
+Cambridge Bay 69.12 -105.06 1950
+
+# Greenland
+Nuuk 64.18 -51.72 1728
+Sisimiut 66.94 -53.67 1756
+Ilulissat 69.22 -51.10 1741
+Qaqortoq 60.72 -46.04 1775
+Tasiilaq 65.61 -37.64 1894
+Brattahlid 61.15 -45.51 985:1450
+
+# North-east United States
+Boston 42.36 -71.06 1630 *1700:1800
+Plymouth 41.96 -70.67 1620
+Salem 42.52 -70.90 1626
+Worcester 42.26 -71.80 1673
+Springfield Massachusetts 42.10 -72.59 1636
+Pittsfield 42.45 -73.25 1761
+New Bedford 41.64 -70.93 1652
+Lowell 42.63 -71.32 1826
+Providence 41.82 -71.41 1636
+Newport 41.49 -71.31 1639
+Hartford 41.76 -72.68 1635
+New Haven 41.31 -72.92 1638
+Bridgeport 41.18 -73.19 1800
+New London 41.36 -72.10 1646
+Portland Maine 43.66 -70.26 1633
+Bangor 44.80 -68.77 1769
+Augusta Maine 44.31 -69.78 1754
+Presque Isle 46.68 -68.02 1828
+Portsmouth 43.07 -70.76 1623
+Manchester New Hampshire 42.99 -71.46 1751
+Concord 43.21 -71.54 1725
+Burlington 44.48 -73.21 1763
+Montpelier 44.26 -72.58 1787
+Rutland 43.61 -72.97 1761
+New York 40.71 -74.01 1624 *1800:
+Albany 42.65 -73.75 1614
+Schenectady 42.81 -73.94 1661
+Utica 43.10 -75.23 1773
+Syracuse 43.05 -76.15 1786
+Rochester 43.16 -77.61 1803
+Buffalo 42.89 -78.88 1789
+Binghamton 42.10 -75.91 1802
+Elmira 42.09 -76.81 1788
+Ithaca 42.44 -76.50 1789
+Plattsburgh 44.70 -73.45 1785
+Watertown 43.97 -75.91 1800
+Poughkeepsie 41.70 -73.92 1687
+Kingston New York 41.93 -74.00 1652
+Jamestown New York 42.10 -79.24 1810
+Newark 40.74 -74.17 1666
+Trenton 40.22 -74.76 1679
+Atlantic City 39.36 -74.42 1854
+Philadelphia 39.95 -75.17 1682 *1750:1830
+Pittsburgh 40.44 -80.00 1758
+Harrisburg 40.27 -76.88 1785
+Lancaster 40.04 -76.31 1730
+Reading 40.34 -75.93 1748
+Allentown 40.60 -75.49 1762
+Scranton 41.41 -75.66 1778
+Erie 42.13 -80.09 1795
+Williamsport 41.24 -77.00 1795
+Altoona 40.52 -78.39 1849
+State College 40.79 -77.86 1859
+Wilmington Delaware 39.74 -75.55 1638
+Dover Delaware 39.16 -75.52 1717
+Baltimore 39.29 -76.61 1729
+Annapolis 38.98 -76.49 1649
+Hagerstown 39.64 -77.72 1762
+Salisbury Maryland 38.36 -75.60 1732
+Washington 38.90 -77.04 1791
+Cumberland Maryland 39.65 -78.76 1787
+
+# South-east United States
+Richmond 37.54 -77.44 1737
+Jamestown 37.21 -76.78 1607:1699
+Williamsburg 37.27 -76.71 1699
+Norfolk 36.85 -76.29 1682
+Alexandria 38.80 -77.05 1749
+Fredericksburg 38.30 -77.46 1728
+Charlottesville 38.03 -78.48 1762
+Lynchburg 37.41 -79.14 1786
+Roanoke 37.27 -79.94 1852
+Winchester 39.19 -78.16 1744
+Danville 36.59 -79.40 1793
+Charleston West Virginia 38.35 -81.63 1788
+Wheeling 40.06 -80.72 1769
+Huntington 38.42 -82.45 1871
+Morgantown 39.63 -79.96 1772
+Raleigh 35.78 -78.64 1792
+Charlotte 35.23 -80.84 1768
+Greensboro 36.07 -79.79 1808
+Winston-Salem 36.10 -80.24 1766
+Durham 35.99 -78.90 1853
+Fayetteville North Carolina 35.05 -78.88 1783
+Wilmington North Carolina 34.23 -77.94 1739
+New Bern 35.11 -77.04 1710
+Asheville 35.60 -82.55 1797
+Greenville North Carolina 35.61 -77.37 1774
+Columbia South Carolina 34.00 -81.03 1786
+Charleston 32.78 -79.93 1670 *1700:1800
+Greenville South Carolina 34.85 -82.40 1797
+Florence South Carolina 34.20 -79.76 1871
+Beaufort 32.43 -80.67 1711
+Augusta 33.47 -81.97 1736
+Savannah 32.08 -81.09 1733
+Atlanta 33.75 -84.39 1837
+Macon 32.84 -83.63 1823
+Columbus Georgia 32.46 -84.99 1828
+Albany Georgia 31.58 -84.16 1836
+Athens Georgia 33.96 -83.38 1806
+Valdosta 30.83 -83.28 1860
+Brunswick Georgia 31.15 -81.49 1771
+St. Augustine 29.90 -81.31 1565
+Jacksonville 30.33 -81.66 1822
+Pensacola 30.42 -87.22 1698
+Tallahassee 30.44 -84.28 1824
+Gainesville 29.65 -82.32 1854
+Orlando 28.54 -81.38 1875
+Tampa 27.95 -82.46 1824
+Fort Myers 26.64 -81.87 1886
+Miami 25.76 -80.19 1896
+West Palm Beach 26.72 -80.05 1894
+Key West 24.56 -81.78 1828
+Daytona Beach 29.21 -81.02 1876
+Panama City Florida 30.16 -85.66 1909
+Mobile 30.69 -88.04 1702
+Montgomery 32.38 -86.30 1819
+Birmingham 33.52 -86.80 1871
+Huntsville 34.73 -86.59 1805
+Tuscaloosa 33.21 -87.57 1819
+Dothan 31.22 -85.39 1885
+Jackson 32.30 -90.18 1821
+Natchez 31.56 -91.40 1716
+Vicksburg 32.35 -90.88 1825
+Biloxi 30.40 -88.89 1699
+Meridian 32.36 -88.70 1860
+Hattiesburg 31.33 -89.29 1882
+Tupelo 34.26 -88.70 1859
+Greenville Mississippi 33.41 -91.06 1870
+New Orleans 29.95 -90.07 1718 *1800:1870
+Baton Rouge 30.45 -91.15 1719
+Lafayette 30.22 -92.02 1821
+Lake Charles 30.23 -93.22 1861
+Shreveport 32.53 -93.75 1836
+Monroe 32.51 -92.12 1785
+Alexandria Louisiana 31.31 -92.45 1805
+Natchitoches 31.76 -93.09 1714
+Nashville 36.16 -86.78 1779
+Memphis 35.15 -90.05 1819
+Knoxville 35.96 -83.92 1786
+Chattanooga 35.05 -85.31 1839
+Jackson Tennessee 35.61 -88.81 1822
+Johnson City 36.31 -82.35 1856
+Louisville 38.25 -85.76 1778
+Lexington 38.04 -84.50 1775
+Frankfort 38.20 -84.87 1786
+Bowling Green 36.99 -86.44 1798
+Paducah 37.08 -88.60 1827
+Owensboro 37.77 -87.11 1797
+Little Rock 34.75 -92.29 1821
+Fort Smith 35.39 -94.40 1817
+Fayetteville Arkansas 36.06 -94.16 1828
+Jonesboro 35.84 -90.70 1859
+Pine Bluff 34.23 -92.00 1832
+Arkansas Post 34.02 -91.35 1686:1830
+
+# Midwest
+Chicago 41.88 -87.63 1833 *1880:
+Springfield Illinois 39.80 -89.65 1821
+Peoria 40.69 -89.59 1691
+Rockford 42.27 -89.09 1834
+Champaign 40.12 -88.24 1855
+Kaskaskia 37.92 -89.91 1703:1881
+Cairo Illinois 37.01 -89.18 1837
+Quincy 39.94 -91.41 1825
+Galena 42.42 -90.43 1826
+Bloomington Illinois 40.48 -88.99 1831
+Joliet 41.53 -88.08 1834
+Detroit 42.33 -83.05 1701 *1920:1960
+Grand Rapids 42.96 -85.67 1826
+Lansing 42.73 -84.56 1847
+Flint 43.01 -83.69 1819
+Saginaw 43.42 -83.95 1819
+Kalamazoo 42.29 -85.59 1829
+Ann Arbor 42.28 -83.74 1824
+Traverse City 44.76 -85.62 1847
+Marquette 46.55 -87.40 1849
+Mackinac 45.85 -84.62 1715
+Escanaba 45.75 -87.06 1863
+Cleveland 41.50 -81.69 1796
+Columbus 39.96 -83.00 1812
+Cincinnati 39.10 -84.51 1788
+Toledo 41.65 -83.54 1833
+Dayton 39.76 -84.19 1796
+Akron 41.08 -81.52 1825
+Youngstown 41.10 -80.65 1797
+Chillicothe 39.33 -82.98 1796
+Marietta 39.42 -81.45 1788
+Lima 40.74 -84.11 1831
+Zanesville 39.94 -82.01 1797
+Indianapolis 39.77 -86.16 1821
+Fort Wayne 41.08 -85.14 1794
+Evansville 37.97 -87.57 1812
+South Bend 41.68 -86.25 1820
+Terre Haute 39.47 -87.41 1816
+Vincennes 38.68 -87.53 1732
+Lafayette Indiana 40.42 -86.88 1825
+Muncie 40.19 -85.39 1827
+Gary 41.59 -87.35 1906
+Milwaukee 43.04 -87.91 1818
+Madison 43.07 -89.40 1836
+Green Bay 44.51 -88.01 1634
+La Crosse 43.80 -91.24 1841
+Eau Claire 44.81 -91.50 1845
+Wausau 44.96 -89.63 1839
+Prairie du Chien 43.05 -91.14 1781
+Superior 46.72 -92.10 1854
+Minneapolis 44.98 -93.27 1850
+Saint Paul 44.95 -93.09 1841
+Duluth 46.79 -92.10 1856
+Rochester Minnesota 44.02 -92.47 1854
+St. Cloud 45.56 -94.16 1856
+Mankato 44.16 -94.00 1852
+Bemidji 47.47 -94.88 1896
+Des Moines 41.59 -93.62 1843
+Cedar Rapids 41.98 -91.67 1838
+Davenport 41.52 -90.58 1836
+Dubuque 42.50 -90.66 1833
+Sioux City 42.50 -96.40 1854
+Iowa City 41.66 -91.53 1839
+Council Bluffs 41.26 -95.86 1846
+Waterloo 42.49 -92.34 1845
+Mason City 43.15 -93.20 1853
+St. Louis 38.63 -90.20 1764 *1850:1920
+Kansas City 39.10 -94.58 1838
+Springfield Missouri 37.21 -93.29 1830
+Jefferson City 38.58 -92.17 1821
+Columbia Missouri 38.95 -92.33 1821
+St. Joseph 39.77 -94.85 1843
+Joplin 37.08 -94.51 1873
+Cape Girardeau 37.31 -89.52 1793
+Hannibal 39.71 -91.36 1819
+Sainte Genevieve 37.98 -90.04 1735
+Omaha 41.26 -95.93 1854
+Lincoln 40.81 -96.70 1856
+Grand Island 40.93 -98.34 1857
+North Platte 41.12 -100.77 1866
+Scottsbluff 41.87 -103.66 1899
+Kearney 40.70 -99.08 1871
+Wichita 37.69 -97.34 1870
+Topeka 39.05 -95.68 1854
+Lawrence 38.97 -95.24 1854
+Salina 38.84 -97.61 1858
+Dodge City 37.75 -100.02 1872
+Hays 38.88 -99.33 1867
+Garden City 37.97 -100.87 1879
+Fargo 46.88 -96.79 1871
+Bismarck 46.81 -100.78 1872
+Grand Forks 47.93 -97.03 1870
+Minot 48.23 -101.30 1886
+Williston 48.15 -103.62 1887
+Sioux Falls 43.55 -96.73 1856
+Rapid City 44.08 -103.23 1876
+Pierre 44.37 -100.35 1880
+Aberdeen South Dakota 45.46 -98.49 1881
+Deadwood 44.38 -103.73 1876
+
+# South-west and the plains
+Houston 29.76 -95.37 1836
+Dallas 32.78 -96.80 1841
+Fort Worth 32.76 -97.33 1849
+San Antonio 29.42 -98.49 1718
+Austin 30.27 -97.74 1839
+El Paso 31.76 -106.49 1680
+Galveston 29.30 -94.80 1839
+Corpus Christi 27.80 -97.40 1839
+Laredo 27.51 -99.51 1755
+Brownsville 25.90 -97.50 1848
+Beaumont 30.08 -94.13 1835
+Waco 31.55 -97.15 1849
+Tyler 32.35 -95.30 1846
+Nacogdoches 31.60 -94.66 1779
+Lubbock 33.58 -101.86 1890
+Amarillo 35.22 -101.83 1887
+Abilene 32.45 -99.73 1881
+Midland 32.00 -102.08 1881
+San Angelo 31.46 -100.44 1867
+Del Rio 29.36 -100.90 1868
+Wichita Falls 33.91 -98.49 1882
+Victoria Texas 28.81 -97.00 1824
+Goliad 28.67 -97.39 1749
+Oklahoma City 35.47 -97.52 1889
+Tulsa 36.15 -95.99 1836
+Lawton 34.61 -98.39 1901
+Enid 36.40 -97.88 1893
+Muskogee 35.75 -95.37 1872
+Tahlequah 35.92 -94.97 1839
+Guymon 36.68 -101.48 1890
+Santa Fe 35.69 -105.94 1610
+Albuquerque 35.08 -106.65 1706
+Las Cruces 32.31 -106.78 1849
+Roswell 33.39 -104.52 1869
+Gallup 35.53 -108.74 1881
+Farmington 36.73 -108.22 1876
+Clovis 34.40 -103.21 1906
+Socorro 34.06 -106.89 1816
+Phoenix 33.45 -112.07 1868
+Tucson 32.22 -110.97 1775
+Flagstaff 35.20 -111.65 1876
+Yuma 32.69 -114.62 1854
+Prescott 34.54 -112.47 1864
+Kingman 35.19 -114.05 1882
+Show Low 34.25 -110.03 1870
+Denver 39.74 -104.99 1858
+Colorado Springs 38.83 -104.82 1871
+Pueblo 38.25 -104.61 1842
+Grand Junction 39.06 -108.55 1881
+Durango 37.28 -107.88 1880
+Fort Collins 40.59 -105.08 1864
+Leadville 39.25 -106.29 1877
+Alamosa 37.47 -105.87 1878
+Salt Lake City 40.76 -111.89 1847
+Ogden 41.22 -111.97 1846
+Provo 40.23 -111.66 1849
+St. George 37.10 -113.58 1861
+Moab 38.57 -109.55 1878
+Cedar City 37.68 -113.06 1851
+Price 39.60 -110.81 1879
+Las Vegas 36.17 -115.14 1905
+Reno 39.53 -119.81 1868
+Carson City 39.16 -119.77 1858
+Virginia City 39.31 -119.65 1859
+Elko 40.83 -115.76 1869
+Ely 39.25 -114.89 1878
+Winnemucca 40.97 -117.74 1868
+Tonopah 38.07 -117.23 1900
+Cheyenne 41.14 -104.82 1867
+Casper 42.85 -106.32 1888
+Laramie 41.31 -105.59 1868
+Rock Springs 41.59 -109.20 1868
+Sheridan 44.80 -106.96 1882
+Cody 44.53 -109.06 1896
+Billings 45.78 -108.50 1882
+Helena 46.59 -112.04 1864
+Butte 46.00 -112.53 1864
+Missoula 46.87 -113.99 1860
+Great Falls 47.50 -111.30 1884
+Bozeman 45.68 -111.04 1864
+Miles City 46.41 -105.84 1877
+Havre 48.55 -109.68 1891
+Kalispell 48.20 -114.31 1891
+Glasgow Montana 48.20 -106.64 1887
+Boise 43.62 -116.20 1863
+Pocatello 42.87 -112.45 1889
+Idaho Falls 43.49 -112.03 1864
+Twin Falls 42.56 -114.46 1904
+Lewiston 46.42 -117.02 1861
+Coeur d'Alene 47.68 -116.78 1878
+
+# Pacific coast and Alaska
+Los Angeles 34.05 -118.24 1781 *1950:
+San Diego 32.72 -117.16 1769
+San Francisco 37.77 -122.42 1776 *1860:1920
+Oakland 37.80 -122.27 1852
+San Jose 37.34 -121.89 1777
+Sacramento 38.58 -121.49 1839
+Monterey 36.60 -121.89 1770
+Santa Barbara 34.42 -119.70 1782
+San Luis Obispo 35.28 -120.66 1772
+Fresno 36.74 -119.79 1872
+Bakersfield 35.37 -119.02 1863
+Stockton 37.96 -121.29 1849
+Modesto 37.64 -121.00 1870
+Santa Rosa 38.44 -122.71 1833
+Eureka 40.80 -124.16 1850
+Redding 40.59 -122.39 1872
+Chico 39.73 -121.84 1860
+Riverside 33.95 -117.40 1870
+San Bernardino 34.11 -117.29 1810
+Palm Springs 33.83 -116.55 1884
+El Centro 32.79 -115.56 1905
+Barstow 34.90 -117.02 1886
+Bishop 37.36 -118.40 1861
+Crescent City 41.76 -124.20 1853
+Salinas 36.68 -121.66 1856
+Merced 37.30 -120.48 1872
+Portland 45.52 -122.68 1845
+Eugene 44.05 -123.09 1846
+Salem Oregon 44.94 -123.04 1842
+Medford 42.33 -122.87 1883
+Bend 44.06 -121.31 1904
+Astoria 46.19 -123.83 1811
+Coos Bay 43.37 -124.22 1853
+Pendleton 45.67 -118.79 1868
+Klamath Falls 42.22 -121.78 1867
+The Dalles 45.60 -121.18 1838
+Burns 43.59 -119.05 1884
+Seattle 47.61 -122.33 1851
+Tacoma 47.25 -122.44 1868
+Spokane 47.66 -117.43 1871
+Olympia 47.04 -122.90 1846
+Bellingham 48.75 -122.48 1852
+Yakima 46.60 -120.51 1884
+Walla Walla 46.06 -118.34 1856
+Wenatchee 47.42 -120.31 1892
+Aberdeen Washington 46.98 -123.82 1884
+Port Angeles 48.12 -123.43 1862
+Kennewick 46.21 -119.14 1883
+Vancouver Washington 45.64 -122.66 1825
+Anchorage 61.22 -149.90 1914
+Fairbanks 64.84 -147.72 1901
+Juneau 58.30 -134.42 1880
+Sitka 57.05 -135.33 1799
+Kodiak 57.79 -152.41 1792
+Nome 64.50 -165.41 1899
+Ketchikan 55.34 -131.64 1885
+Bethel 60.79 -161.76 1885
+Utqiagvik 71.29 -156.79 1900
+Valdez 61.13 -146.35 1897
+Dillingham 59.04 -158.46 1884
+Kotzebue 66.90 -162.60 1899
+Unalaska 53.87 -166.54 1774
+
+# Hawaii
+Honolulu 21.31 -157.86 1800
+Hilo 19.72 -155.08 1800
+Kailua-Kona 19.64 -155.99 1812
+Lahaina 20.88 -156.68 1802
+Lihue 21.98 -159.37 1849

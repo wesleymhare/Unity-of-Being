@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Colombia",
+ "qid": "Q739",
+ "slots": [
+  {
+   "era": "history-45",
+   "year": 2020
+  }
+ ],
+ "version": 5
+}

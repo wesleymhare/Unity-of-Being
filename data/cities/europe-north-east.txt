@@ -1,0 +1,448 @@
+# Format and sources: see west-asia.txt.
+
+# Denmark, Norway, Sweden, Finland, Iceland
+Copenhagen 55.68 12.57 1100 *1450:
+Roskilde 55.64 12.08 980
+Helsingor 56.04 12.61 1200
+Naestved 55.23 11.76 1135
+Odense 55.40 10.39 980
+Svendborg 55.06 10.61 1200
+Ribe 55.33 8.76 710
+Esbjerg 55.47 8.45 1868
+Kolding 55.49 9.47 1200
+Vejle 55.71 9.54 1250
+Aarhus 56.16 10.21 770
+Viborg 56.45 9.40 900
+Herning 56.14 8.97 1800
+Randers 56.46 10.04 1000
+Aalborg 57.05 9.92 990
+Hjorring 57.46 9.98 1240
+Thisted 56.96 8.69 1400
+Ronne 55.10 14.71 1300
+Torshavn 62.01 -6.77 900
+Oslo 59.91 10.75 1040 *1850:
+Tonsberg 59.27 10.41 900
+Kaupang 59.04 10.11 780:950
+Skien 59.21 9.61 1000
+Drammen 59.74 10.20 1300
+Fredrikstad 59.22 10.94 1567
+Sarpsborg 59.28 11.11 1016
+Hamar 60.79 11.07 1050
+Lillehammer 61.12 10.47 1390
+Kristiansand 58.15 8.00 1641
+Arendal 58.46 8.77 1400
+Stavanger 58.97 5.73 1125
+Haugesund 59.41 5.27 1850
+Bergen 60.39 5.32 1070 *1200:1650
+Alesund 62.47 6.15 1840
+Molde 62.74 7.16 1600
+Kristiansund 63.11 7.73 1600
+Trondheim 63.43 10.40 997
+Steinkjer 64.01 11.50 1000
+Mosjoen 65.84 13.19 1800
+Mo i Rana 66.31 14.14 1800
+Bodo 67.28 14.40 1816
+Narvik 68.44 17.43 1890
+Harstad 68.80 16.54 1900
+Tromso 69.65 18.96 1250
+Alta 69.97 23.27 1700
+Hammerfest 70.66 23.68 1789
+Vardo 70.37 31.11 1307
+Kirkenes 69.73 30.05 1900
+Birka 59.34 17.54 750:975
+Sigtuna 59.62 17.72 980
+Stockholm 59.33 18.07 1252 *1500:
+Uppsala 59.86 17.64 600
+Vasteras 59.61 16.55 990
+Orebro 59.27 15.21 1250
+Eskilstuna 59.37 16.51 1100
+Nykoping 58.75 17.01 1100
+Norrkoping 58.59 16.19 1100
+Linkoping 58.41 15.62 1100
+Jonkoping 57.78 14.16 1284
+Vaxjo 56.88 14.81 1050
+Kalmar 56.66 16.36 1100
+Visby 57.63 18.30 900 *1200:1360
+Karlskrona 56.16 15.59 1680
+Kristianstad 56.03 14.16 1614
+Lund 55.70 13.19 990
+Malmo 55.61 13.00 1170
+Helsingborg 56.05 12.69 1085
+Halmstad 56.67 12.86 1200
+Gothenburg 57.71 11.97 1621 *1850:
+Skara 58.39 13.44 988
+Boras 57.72 12.94 1621
+Karlstad 59.38 13.50 1200
+Falun 60.61 15.63 1300
+Mora 61.00 14.54 1300
+Gavle 60.67 17.14 1200
+Sundsvall 62.39 17.31 1621
+Ostersund 63.18 14.64 1786
+Harnosand 62.63 17.94 1585
+Ornskoldsvik 63.29 18.72 1840
+Umea 63.83 20.26 1500
+Skelleftea 64.75 20.95 1300
+Lulea 65.58 22.16 1320
+Gallivare 67.14 20.65 1740
+Kiruna 67.86 20.23 1900
+Lycksele 64.60 18.68 1600
+Turku 60.45 22.27 1229 *1300:1812
+Helsinki 60.17 24.94 1550 *1850:
+Porvoo 60.39 25.66 1346
+Vyborg 60.71 28.75 1293
+Lappeenranta 61.06 28.19 1649
+Kotka 60.47 26.95 1878
+Lahti 60.98 25.66 1870
+Hameenlinna 61.00 24.46 1280
+Tampere 61.50 23.76 1405
+Pori 61.48 21.80 1347
+Rauma 61.13 21.51 1300
+Mikkeli 61.69 27.27 1500
+Savonlinna 61.87 28.88 1475
+Jyvaskyla 62.24 25.75 1600
+Kuopio 62.89 27.68 1600
+Joensuu 62.60 29.76 1848
+Vaasa 63.10 21.62 1400
+Seinajoki 62.79 22.84 1550
+Kokkola 63.84 23.13 1620
+Oulu 65.01 25.47 1375
+Kajaani 64.23 27.73 1604
+Kemi 65.74 24.56 1500
+Rovaniemi 66.50 25.73 1450
+Kuusamo 65.96 29.19 1675
+Sodankyla 67.42 26.59 1600
+Mariehamn 60.10 19.94 1861
+Reykjavik 64.15 -21.94 874
+Akureyri 65.68 -18.09 1602
+Isafjordur 66.07 -23.12 1560
+Egilsstadir 65.26 -14.39 1945
+Selfoss 63.93 -21.00 1890
+
+# Baltic states
+Tallinn 59.44 24.75 1150 *1300:
+Narva 59.38 28.19 1250
+Rakvere 59.35 26.36 1220
+Tartu 58.38 26.72 1030
+Viljandi 58.36 25.59 1150
+Parnu 58.39 24.50 1250
+Haapsalu 58.94 23.54 1260
+Kuressaare 58.25 22.49 1380
+Riga 56.95 24.11 1150 *1300:
+Jurmala Tukums 56.97 23.16 1250
+Ventspils 57.39 21.56 1290
+Liepaja 56.51 21.01 1250
+Kuldiga 56.97 21.97 1240
+Jelgava 56.65 23.72 1265
+Cesis 57.31 25.27 1200
+Valmiera 57.54 25.43 1280
+Jekabpils 56.50 25.87 1230
+Daugavpils 55.87 26.54 1275
+Rezekne 56.51 27.34 1285
+Gulbene 57.18 26.75 1300
+Vilnius 54.69 25.28 1250 *1323:
+Kaunas 54.90 23.91 1280
+Trakai 54.64 24.93 1300
+Klaipeda 55.70 21.14 1252
+Telsiai 55.98 22.25 1400
+Siauliai 55.93 23.31 1250
+Panevezys 55.73 24.36 1500
+Utena 55.50 25.60 1260
+Marijampole 54.56 23.35 1750
+Alytus 54.40 24.05 1350
+Taurage 55.25 22.29 1500
+Kaliningrad 54.71 20.51 1255 *1500:
+Sovetsk 55.08 21.89 1400
+Chernyakhovsk 54.63 21.82 1337
+
+# Belarus
+Polotsk 55.49 28.79 862 *950:1300
+Vitebsk 55.19 30.20 974
+Orsha 54.51 30.42 1067
+Mogilev 53.90 30.33 1267
+Gomel 52.44 30.98 1142
+Rechytsa 52.36 30.39 1213
+Mazyr 52.05 29.25 1155
+Turov 52.07 27.74 980
+Pinsk 52.12 26.07 1097
+Brest Litovsk 52.09 23.68 1019
+Kobryn 52.21 24.36 1287
+Baranavichy 53.13 26.01 1870
+Slutsk 53.03 27.55 1116
+Salihorsk 52.79 27.54 1958
+Babruysk 53.15 29.22 1387
+Minsk 53.90 27.57 1067 *1900:
+Barysaw 54.23 28.50 1102
+Maladziechna 54.31 26.85 1388
+Hrodna 53.68 23.83 1128
+Navahrudak 53.60 25.83 1044
+Lida 53.89 25.30 1180
+Hlybokaye 55.14 27.69 1400
+
+# Ukraine
+Talianki 48.80 30.52 -3900:-3400
+Maidanets 48.81 30.68 -3900:-3400
+Olbia Pontica 46.69 31.90 -600:370
+Tyras 46.20 30.35 -600:1500
+Akkerman 46.19 30.34 1300
+Chersonesus 44.61 33.49 -520:1390
+Sevastopol 44.62 33.52 1783 *1850:
+Panticapaeum Kerch 45.35 36.47 -600 *-400:100
+Theodosia 45.03 35.38 -600
+Sudak 44.85 34.97 212
+Yalta 44.50 34.17 1100
+Bakhchisaray 44.75 33.86 1450
+Scythian Neapolis 44.95 34.12 -300:300
+Simferopol 44.95 34.10 1784
+Yevpatoria 45.19 33.37 -500
+Dzhankoi 45.71 34.39 1800
+Kamianske Scythian 47.47 34.40 -500:-200
+Tanais 47.27 39.33 -300:450
+Odesa 46.48 30.73 1415 *1800:
+Izmail 45.35 28.84 1400
+Mykolaiv 46.98 32.00 1789
+Kherson 46.64 32.62 1778
+Nova Kakhovka 46.75 33.37 1950
+Melitopol 46.85 35.37 1784
+Berdiansk 46.76 36.80 1827
+Mariupol 47.10 37.54 1778
+Donetsk 48.02 37.80 1869 *1900:
+Luhansk 48.57 39.31 1795
+Bakhmut 48.59 38.00 1570
+Sloviansk 48.85 37.62 1645
+Zaporizhzhia 47.84 35.14 1770
+Nikopol Ukraine 47.57 34.40 1520
+Dnipro 48.46 35.05 1776 *1890:
+Kryvyi Rih 47.91 33.39 1775
+Kropyvnytskyi 48.51 32.26 1752
+Oleksandriia 48.67 33.12 1750
+Kremenchuk 49.07 33.42 1571
+Poltava 49.59 34.55 1170
+Lubny 50.02 32.99 988
+Myrhorod 49.97 33.61 1575
+Kharkiv 49.99 36.23 1654 *1850:
+Izium 49.21 37.27 1571
+Kupiansk 49.71 37.62 1655
+Sumy 50.91 34.80 1652
+Konotop 51.24 33.20 1640
+Hlukhiv 51.68 33.91 1152
+Chernihiv 51.49 31.29 907 *1000:1239
+Novhorod-Siverskyi 51.99 33.27 1044
+Nizhyn 51.05 31.89 1140
+Pryluky 50.59 32.39 1085
+Pereiaslav 50.07 31.45 907
+Kyiv 50.45 30.52 480 *900:1240,1800:
+Bila Tserkva 49.80 30.12 1032
+Cherkasy 49.44 32.06 1286
+Uman 48.75 30.22 1616
+Vinnytsia 49.23 28.47 1363
+Haisyn 48.81 29.39 1545
+Mohyliv 48.45 27.80 1595
+Zhytomyr 50.25 28.66 884
+Korosten 50.95 28.65 900
+Ovruch 51.32 28.81 977
+Berdychiv 49.89 28.58 1430
+Rivne 50.62 26.25 1283
+Sarny 51.34 26.60 1880
+Lutsk 50.75 25.34 1085
+Kovel 51.22 24.71 1310
+Volodymyr 50.85 24.33 988 *1000:1340
+Lviv 49.84 24.03 1256 *1370:
+Drohobych 49.35 23.50 1090
+Stryi 49.26 23.85 1385
+Halych 49.12 24.73 1140 *1140:1250
+Ivano-Frankivsk 48.92 24.71 1662
+Kolomyia 48.53 25.04 1240
+Ternopil 49.55 25.59 1540
+Chortkiv 49.02 25.80 1522
+Khmelnytskyi 49.42 26.99 1431
+Kamianets 48.68 26.58 1100
+Shepetivka 50.18 27.06 1594
+Chernivtsi 48.29 25.94 1408
+Khotyn 48.51 26.49 1000
+Uzhhorod 48.62 22.29 900
+Mukachevo 48.44 22.72 900
+
+# European Russia
+Staraya Ladoga 59.99 32.30 750:1700 *750:900
+Veliky Novgorod 58.52 31.27 860 *900:1478
+Staraya Russa 57.99 31.36 1167
+Borovichi 58.39 33.91 1495
+Pskov 57.82 28.33 903 *1300:1550
+Izborsk 57.71 27.86 862:1500
+Velikiye Luki 56.34 30.52 1166
+Saint Petersburg 59.94 30.31 1703 *1703:
+Gatchina 59.57 30.13 1500
+Tikhvin 59.65 33.53 1383
+Petrozavodsk 61.79 34.35 1703
+Olonets 60.98 32.97 1137
+Sortavala 61.70 30.69 1468
+Medvezhyegorsk 62.92 34.47 1916
+Belomorsk 64.52 34.77 1419
+Kem 64.95 34.59 1450
+Kandalaksha 67.15 32.41 1500
+Apatity 67.56 33.40 1930
+Murmansk 68.97 33.08 1916
+Arkhangelsk 64.54 40.54 1584 *1600:1700
+Kholmogory 64.23 41.65 1130
+Severodvinsk 64.56 39.83 1938
+Onega 63.92 38.09 1650
+Pinega 64.70 43.39 1600
+Mezen 65.84 44.24 1545
+Kargopol 61.50 38.95 1146
+Velsk 61.07 42.10 1137
+Kotlas 61.26 46.66 1900
+Veliky Ustyug 60.76 46.31 1150
+Syktyvkar 61.67 50.84 1586
+Ukhta 63.57 53.70 1929
+Pechora 65.15 57.22 1950
+Inta 66.04 60.17 1950
+Vorkuta 67.50 64.05 1936
+Naryan-Mar 67.64 53.01 1930
+Usinsk 66.00 57.53 1960
+Vologda 59.22 39.88 1147
+Cherepovets 59.13 37.91 1362
+Belozersk 60.03 37.79 862
+Totma 59.97 42.76 1137
+Tver 56.86 35.90 1135 *1300:1480
+Torzhok 57.04 34.96 1139
+Rzhev 56.26 34.33 1216
+Vyshny Volochyok 57.59 34.56 1437
+Bezhetsk 57.77 36.69 1137
+Rybinsk 58.05 38.86 1071
+Yaroslavl 57.63 39.87 1010 *1600:1700
+Rostov Veliky 57.19 39.41 862
+Pereslavl 56.74 38.85 1152
+Uglich 57.52 38.30 937
+Kostroma 57.77 40.93 1152
+Galich Russia 58.38 42.35 1159
+Sharya 58.37 45.52 1906
+Ivanovo 57.00 40.97 1561
+Vladimir 56.13 40.41 990 *1157:1300
+Suzdal 56.42 40.45 999 *1024:1160
+Murom 55.58 42.05 862
+Nizhny Novgorod 56.33 44.00 1221 *1600:
+Arzamas 55.39 43.82 1578
+Moscow 55.75 37.62 1147 *1320:
+Kolomna 55.08 38.78 1140
+Serpukhov 54.92 37.42 1339
+Mozhaysk 55.51 36.03 1231
+Volokolamsk 56.04 35.96 1135
+Dmitrov 56.34 37.52 1154
+Sergiyev Posad 56.31 38.13 1337
+Orekhovo 55.81 38.98 1600
+Ryazan 54.63 39.74 1095 *1300:1500
+Old Ryazan 54.40 39.58 1000:1237
+Kasimov 54.94 41.39 1152
+Sasovo 54.35 41.92 1642
+Tula 54.19 37.62 1146
+Novomoskovsk 54.01 38.29 1930
+Yefremov 53.15 38.09 1637
+Kaluga 54.51 36.26 1371
+Obninsk 55.11 36.61 1946
+Kozelsk 54.04 35.78 1146
+Smolensk 54.78 32.05 863 *900:1400
+Gnezdovo 54.78 31.87 850:1050
+Vyazma 55.21 34.29 1239
+Roslavl 53.95 32.86 1137
+Bryansk 53.24 34.36 985
+Klintsy 52.76 32.24 1707
+Trubchevsk 52.58 33.77 975
+Oryol 52.97 36.07 1566
+Mtsensk 53.28 36.57 1146
+Livny 52.43 37.60 1586
+Kursk 51.73 36.19 1032
+Rylsk 51.57 34.68 1152
+Belgorod 50.60 36.59 1596
+Stary Oskol 51.30 37.84 1593
+Voronezh 51.66 39.20 1586
+Borisoglebsk 51.37 42.09 1698
+Rossosh 50.20 39.57 1750
+Pavlovsk 50.46 40.10 1709
+Liski 50.98 39.50 1571
+Lipetsk 52.61 39.60 1703
+Yelets 52.62 38.50 1146
+Tambov 52.72 41.45 1636
+Michurinsk 52.89 40.49 1635
+Penza 53.20 45.00 1663
+Kuznetsk 53.12 46.60 1700
+Saransk 54.19 45.18 1641
+Ulyanovsk 54.31 48.40 1648
+Syzran 53.16 48.47 1683
+Dimitrovgrad 54.22 49.62 1698
+Samara 53.20 50.15 1586 *1880:
+Tolyatti 53.51 49.42 1737
+Buzuluk 52.79 52.26 1736
+Saratov 51.53 46.03 1590 *1850:
+Balakovo 52.03 47.80 1762
+Balashov 51.54 43.17 1780
+Kamyshin 50.08 45.41 1668
+Uryupinsk 50.80 42.01 1618
+Mikhaylovka 50.06 43.24 1762
+Volgograd 48.71 44.51 1589 *1900:
+Elista 46.31 44.26 1865
+Bolgar 54.98 49.06 900:1431 *950:1360
+Bilyar 54.97 50.38 900:1236
+Suwar 54.60 49.30 900:1400
+Kazan 55.79 49.12 1005 *1440:
+Yelabuga 55.76 52.06 1000
+Chistopol 55.37 50.64 1700
+Naberezhnye Chelny 55.74 52.40 1626
+Almetyevsk 54.90 52.30 1750
+Bugulma 54.54 52.80 1736
+Yoshkar-Ola 56.63 47.89 1584
+Cheboksary 56.13 47.25 1469
+Alatyr 54.84 46.57 1552
+Kirov 58.60 49.66 1181
+Kotelnich 58.30 48.35 1143
+Slobodskoy 58.73 50.18 1505
+Glazov 58.14 52.66 1678
+Izhevsk 56.85 53.21 1760
+Sarapul 56.46 53.80 1596
+Perm 58.01 56.25 1723 *1900:
+Solikamsk 59.65 56.77 1430
+Cherdyn 60.40 56.48 1451
+Berezniki 59.41 56.79 1670
+Kungur 57.43 56.95 1648
+Ufa 54.74 55.97 1574 *1900:
+Birsk 55.42 55.53 1663
+Sterlitamak 53.63 55.95 1766
+Neftekamsk 56.09 54.25 1950
+Beloretsk 53.96 58.41 1762
+Orenburg 51.77 55.10 1743
+Orsk 51.20 58.57 1735
+Sorochinsk 52.43 53.16 1737
+Astrakhan 46.35 48.03 1300 *1550:
+Itil 46.30 47.90 750:968 *
+Sarai Batu 47.17 47.44 1250:1480 *1260:1395
+Sarai Berke 48.70 45.30 1280:1450 *1330:1395
+Majar 44.80 44.43 1250:1500
+Rostov-on-Don 47.24 39.71 1749 *1850:
+Azov 47.11 39.42 1067
+Sarkel 47.74 42.13 833:1100
+Taganrog 47.21 38.92 1698
+Novocherkassk 47.42 40.09 1805
+Millerovo 48.92 40.39 1786
+Volgodonsk 47.51 42.15 1950
+Salsk 46.48 41.54 1897
+Krasnodar 45.04 38.98 1793 *1900:
+Tamatarha 45.22 36.72 -550:1500
+Anapa 44.89 37.32 -500
+Novorossiysk 44.72 37.77 1838
+Tuapse 44.10 39.07 1838
+Sochi 43.59 39.72 1838
+Maykop 44.61 40.11 1857
+Armavir Russia 44.99 41.12 1839
+Tikhoretsk 45.86 40.13 1874
+Yeysk 46.71 38.27 1848
+Stavropol 45.04 41.97 1777
+Pyatigorsk 44.05 43.06 1780
+Cherkessk 44.23 42.05 1804
+Nalchik 43.49 43.62 1724
+Vladikavkaz 43.02 44.68 1784
+Grozny 43.32 45.69 1818
+Magas Alan 43.20 45.30 900:1240
+Makhachkala 42.98 47.50 1844
+Kizlyar 43.85 46.71 1735
+Samandar 43.30 46.90 700:970
+Budyonnovsk 44.78 44.17 1799
+Pustozersk 67.45 52.55 1499:1760

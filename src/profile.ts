@@ -56,6 +56,8 @@ export interface ProfileRow {
   number?: number;
   figureYear?: number;
   unverified?: boolean;
+  /** Numeric troop-total provenance set by the research receiver, not a force classification. */
+  troopTotal?: boolean;
   /** Where the figure comes from or which year it is for. */
   note?: string;
   /** The figure is from a year far from the one shown. */
@@ -127,6 +129,7 @@ interface CuratedEntry {
   /** The number behind `v` (tonnes of gold-equivalent, troops, people), kept for comparing polities. */
   n?: number;
   classification?: string;
+  troop_total?: boolean;
 }
 /**
  * Researched figures per Wikidata id: `population`, `wealth` (gold-equivalent), `army` (standing
@@ -378,7 +381,8 @@ function curatedAt(entries: CuratedEntry[] | undefined, year: number): { row: Pr
   const note = [yearNote, ai ? `unverified${best.conf ? `, ${best.conf} confidence` : ''}` : undefined,
     best.classification === 'calendar-era-migration' ? 'era estimated from snapshot date' : undefined].filter(Boolean).join(' · ') || undefined;
   const source = ai ? `${best.src ?? 'AI-filled'} (AI-filled, unverified)` : best.src ?? 'Curated';
-  return { row: { label: '', value: best.v, number: best.n, figureYear: best.y, unverified: ai, note, far: distance > 120, source } };
+  return { row: { label: '', value: best.v, number: best.n, figureYear: best.y, unverified: ai,
+    troopTotal: best.troop_total === true && typeof best.n === 'number' && Number.isFinite(best.n), note, far: distance > 120, source } };
 }
 
 // ---- Rulers -----------------------------------------------------------------------------------

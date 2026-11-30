@@ -1,0 +1,747 @@
+# Format and sources: see west-asia.txt. Egypt and Sudan are in west-asia.txt.
+
+# Libya, Tunisia, Algeria, Morocco, Mauritania
+Cyrene 32.82 21.86 -631:643 *-500:100
+Apollonia Libya 32.90 21.97 -600:700
+Ptolemais 32.71 20.95 -250:700
+Berenice Benghazi 32.12 20.07 -450
+Derna 32.77 22.64 -300
+Tobruk 32.08 23.96 -500
+Ajdabiya 30.76 20.22 -100
+Sirte 31.21 16.59 -400
+Leptis Magna 32.64 14.29 -650:650 *1:300
+Oea Tripoli 32.89 13.19 -600 *1550:
+Sabratha 32.79 12.48 -500:700
+Misrata 32.38 15.09 1000
+Zawiya 32.76 12.73 1100
+Gharyan 32.17 13.02 1000
+Nalut 31.87 10.98 1100
+Ghadames 30.13 9.50 -20
+Garama 26.55 13.07 -500:700 *-100:500
+Sebha 27.04 14.43 1000
+Murzuq 25.92 13.91 1310
+Ghat 24.96 10.17 100
+Zawila 26.17 15.12 600:1500
+Awjila 29.11 21.29 -500
+Kufra 24.18 23.29 1700
+Utica 37.06 10.06 -800:700
+Carthage 36.85 10.32 -814:-146,-44:698 *-600:-146,1:698
+Tunis 36.81 10.17 -500 *1200:
+Bizerte 37.27 9.87 -800
+Beja Tunisia 36.73 9.18 -300
+Bulla Regia 36.56 8.76 -300:700
+El Kef 36.17 8.71 -450
+Dougga 36.42 9.22 -400:600
+Zama 36.07 9.22 -300:600
+Nabeul 36.45 10.74 -400
+Sousse 35.83 10.64 -900
+Monastir 35.78 10.83 -300
+Kairouan 35.68 10.10 670 *700:1057
+Mahdia 35.50 11.06 916 *916:973
+Thysdrus 35.30 10.71 -100:700
+Sbeitla 35.24 9.12 60:700
+Kasserine 35.17 8.83 100
+Sfax 34.74 10.76 849
+Gafsa 34.43 8.78 -100
+Tozeur 33.92 8.13 -20
+Gabes 33.88 10.10 -300
+Djerba 33.87 10.86 -600
+Tataouine 32.93 10.45 1890
+Hippo Regius 36.88 7.75 -800:1000
+Annaba 36.90 7.77 1033
+Calama Guelma 36.46 7.43 -200
+Cirta 36.37 6.61 -300 *-200:-46
+Skikda 36.88 6.91 -600
+Jijel 36.82 5.77 -500
+Bejaia 36.75 5.08 -27 *1067:1500
+Qalaa Beni Hammad 35.82 4.79 1007:1152 *
+Setif 36.19 5.41 -100
+Msila 35.71 4.54 925
+Timgad 35.48 6.47 100:700
+Lambaesis 35.49 6.26 100:600
+Batna 35.56 6.17 1844
+Tebessa 35.40 8.12 -200
+Biskra 34.85 5.73 100
+Touggourt 33.10 6.06 700
+El Oued 33.37 6.87 1400
+Ouargla 31.95 5.33 900
+Sedrata 31.88 5.26 900:1275
+Ghardaia 32.49 3.67 1053
+Laghouat 33.80 2.87 1000
+Djelfa 34.67 3.25 1850
+Bou Saada 35.21 4.17 1100
+Algiers 36.75 3.06 -400 *1520:
+Tipasa 36.59 2.44 -500:600
+Cherchell 36.61 2.19 -400 *-25:40
+Tizi Ouzou 36.71 4.05 1600
+Medea 36.27 2.75 950
+Chlef 36.17 1.33 100
+Mostaganem 35.93 0.09 1000
+Mascara 35.40 0.14 1000
+Tahert 35.40 1.32 761:1000 *776:909
+Oran 35.70 -0.63 903 *1700:
+Tlemcen 34.88 -1.32 100 *1236:1550
+Sidi Bel Abbes 35.19 -0.63 1843
+Saida 34.83 0.15 1850
+Bechar 31.62 -2.22 1700
+Beni Abbes 30.13 -2.17 1200
+Timimoun 29.26 0.23 1100
+Adrar Tuat 27.87 -0.29 1200
+In Salah 27.19 2.47 1200
+Djanet 24.55 9.48 1500
+Tamanrasset 22.79 5.52 1900
+Illizi 26.48 8.47 1900
+Tindouf 27.67 -8.15 1850
+Tangier 35.77 -5.81 -700
+Tetouan 35.57 -5.37 -300
+Ceuta 35.89 -5.32 -600
+Melilla 35.29 -2.94 -500
+Lixus 35.20 -6.11 -800:900
+Larache 35.19 -6.16 900
+Chefchaouen 35.17 -5.26 1471
+Al Hoceima 35.25 -3.94 1920
+Nador 35.17 -2.93 1900
+Oujda 34.68 -1.91 994
+Taza 34.21 -4.01 700
+Fez 34.03 -5.00 789 *808:1070,1250:1550,1650:
+Meknes 33.89 -5.55 1000 *1672:1727
+Volubilis 34.07 -5.55 -300:800
+Ouezzane 34.80 -5.58 1727
+Sale 34.04 -6.82 -300
+Rabat 34.02 -6.84 1150 *1912:
+Kenitra 34.26 -6.58 1913
+Casablanca 33.57 -7.59 700 *1900:
+El Jadida 33.23 -8.50 1506
+Settat 33.00 -7.62 1700
+Safi 32.30 -9.24 -500
+Essaouira 31.51 -9.77 -600
+Marrakesh 31.63 -7.99 1062 *1070:1270,1550:
+Aghmat 31.42 -7.80 700:1300
+Beni Mellal 32.34 -6.36 1000
+Khenifra 32.94 -5.67 1600
+Midelt 32.68 -4.73 1500
+Errachidia 31.93 -4.43 1900
+Sijilmasa 31.28 -4.28 757:1500 *800:1360
+Rissani 31.28 -4.26 1500
+Ouarzazate 30.92 -6.91 1200
+Zagora 30.33 -5.84 1000
+Tamdult 29.70 -8.30 800:1500
+Taroudant 30.47 -8.88 1000
+Agadir 30.42 -9.60 1500
+Tiznit 29.70 -9.73 1100
+Guelmim 28.99 -10.06 1000
+Tan-Tan 28.44 -11.10 1940
+Laayoune 27.15 -13.20 1938
+Smara 26.74 -11.67 1898
+Dakhla Western Sahara 23.68 -15.96 1884
+Tichitt 18.45 -9.50 -1000
+Walata 17.30 -7.03 1000
+Oualata Audaghost 17.42 -10.40 700:1500 *800:1050
+Koumbi Saleh 15.77 -7.97 500:1450 *800:1200
+Chinguetti 20.46 -12.36 1100
+Ouadane 20.93 -11.62 1147
+Atar 20.52 -13.05 1675
+Nouadhibou 20.94 -17.04 1907
+Nouakchott 18.08 -15.98 1958 *1975:
+Rosso 16.51 -15.81 1900
+Kaedi 16.15 -13.50 1500
+Kiffa 16.62 -11.40 1700
+Nema 16.62 -7.26 1700
+
+# Sahel and West Africa
+Saint-Louis Senegal 16.02 -16.49 1659
+Podor 16.65 -14.96 1000
+Takrur Matam 15.66 -13.26 800
+Louga 15.62 -16.22 1850
+Thies 14.79 -16.93 1700
+Dakar 14.69 -17.44 1857 *1920:
+Mbour 14.42 -16.96 1700
+Kaolack 14.14 -16.07 1700
+Diourbel 14.65 -16.23 1600
+Linguere 15.39 -15.12 1600
+Tambacounda 13.77 -13.67 1800
+Bakel 14.90 -12.46 1500
+Kedougou 12.56 -12.18 1800
+Ziguinchor 12.57 -16.27 1645
+Kolda 12.89 -14.94 1850
+Banjul 13.45 -16.58 1816
+Juffure Georgetown 13.54 -14.76 1650
+Bissau 11.86 -15.58 1687
+Bafata 12.17 -14.66 1700
+Cacheu 12.27 -16.17 1588
+Conakry 9.54 -13.68 1887 *1950:
+Boke 10.93 -14.29 1800
+Kindia 10.05 -12.86 1800
+Labe 11.32 -12.29 1750
+Timbo 10.64 -11.84 1700
+Mamou 10.38 -12.09 1900
+Kankan 10.39 -9.31 1650
+Siguiri 11.42 -9.17 1300
+Niani 11.38 -8.38 900:1650 *1235:1450
+Kissidougou 9.18 -10.10 1800
+Nzerekore 7.75 -8.82 1800
+Freetown 8.48 -13.23 1787 *1850:
+Makeni 8.89 -12.04 1850
+Bo 7.96 -11.74 1880
+Kenema 7.88 -11.19 1900
+Koidu 8.64 -10.97 1920
+Monrovia 6.30 -10.80 1822 *1900:
+Buchanan 5.88 -10.05 1835
+Gbarnga 7.00 -9.47 1850
+Zwedru 6.07 -8.13 1900
+Harper 4.38 -7.72 1833
+Kayes 14.45 -11.43 1800
+Nioro 15.23 -9.59 1600
+Bamako 12.64 -8.00 1650 *1900:
+Segou 13.43 -6.26 1620 *1712:1861
+Jenne-jeno 13.89 -4.56 -250:1400 *400:1100
+Djenne 13.91 -4.55 1100 *1300:1650
+Mopti 14.49 -4.20 1500
+Bandiagara 14.35 -3.61 1770
+Sikasso 11.32 -5.67 1850
+Koutiala 12.39 -5.46 1750
+Dia 14.05 -4.99 -800
+Niafunke 15.93 -4.00 1100
+Timbuktu 16.77 -3.01 1100 *1300:1600
+Gao 16.27 -0.04 700 *850:1600
+Kidal 18.44 1.41 1900
+Tadmakka 18.46 1.20 800:1500
+Menaka 15.92 2.40 1700
+Takedda 17.50 6.80 900:1500
+Agadez 16.97 7.99 1100 *1450:1700
+Assode 18.45 8.45 1000:1800
+Arlit 18.74 7.39 1969
+Bilma 18.69 12.92 900
+Zinder 13.81 8.99 1730
+Maradi 13.50 7.10 1800
+Tahoua 14.89 5.27 1800
+Dosso 13.05 3.19 1750
+Niamey 13.51 2.11 1890 *1960:
+Tera 14.01 0.75 1750
+Diffa 13.32 12.61 1850
+Nguigmi 14.25 13.11 1800
+Ouagadougou 12.37 -1.52 1100 *1500:
+Bobo-Dioulasso 11.18 -4.30 1100
+Koudougou 12.25 -2.36 1700
+Ouahigouya 13.58 -2.42 1757
+Dori 14.03 -0.03 1700
+Fada N'Gourma 12.06 0.36 1500
+Tenkodogo 11.78 -0.37 1300
+Gaoua 10.32 -3.17 1700
+Banfora 10.63 -4.76 1800
+Dedougou 12.46 -3.46 1700
+Kong 9.15 -4.61 1100 *1700:1897
+Korhogo 9.46 -5.63 1500
+Odienne 9.51 -7.56 1700
+Man 7.41 -7.55 1800
+Bouake 7.69 -5.03 1850
+Bondoukou 8.04 -2.80 1400
+Yamoussoukro 6.83 -5.29 1900
+Daloa 6.88 -6.45 1850
+Abengourou 6.73 -3.50 1850
+Abidjan 5.35 -4.01 1898 *1930:
+Grand-Bassam 5.20 -3.74 1840
+San-Pedro 4.75 -6.64 1960
+Sassandra 4.95 -6.09 1700
+Gagnoa 6.13 -5.95 1850
+Wa 10.06 -2.50 1650
+Bolgatanga 10.79 -0.85 1750
+Navrongo 10.90 -1.09 1700
+Tamale 9.40 -0.84 1700
+Yendi 9.44 -0.01 1600
+Salaga 8.55 -0.52 1550
+Begho 8.17 -2.32 1100:1800 *1400:1700
+Bono Manso 7.82 -1.88 1200:1750 *1450:1720
+Techiman 7.58 -1.94 1700
+Sunyani 7.34 -2.33 1800
+Kumasi 6.69 -1.62 1680 *1700:
+Obuasi 6.21 -1.66 1897
+Cape Coast 5.11 -1.25 1500
+Elmina 5.09 -1.35 1482
+Takoradi 4.90 -1.76 1650
+Accra 5.56 -0.19 1500 *1880:
+Koforidua 6.09 -0.26 1875
+Ho 6.61 0.47 1700
+Lome 6.13 1.22 1750 *1920:
+Atakpame 7.53 1.13 1800
+Sokode 8.98 1.13 1700
+Kara 9.55 1.19 1750
+Dapaong 10.86 0.21 1800
+Ouidah 6.36 2.09 1580
+Porto-Novo 6.50 2.60 1600
+Cotonou 6.37 2.42 1830 *1950:
+Allada 6.67 2.15 1400
+Abomey 7.18 1.99 1620 *1650:1894
+Savalou 7.93 1.98 1600
+Parakou 9.34 2.63 1700
+Djougou 9.71 1.67 1700
+Nikki 9.94 3.21 1500
+Kandi 11.13 2.94 1700
+Natitingou 10.30 1.38 1800
+Lagos 6.46 3.39 1450 *1850:
+Ijebu Ode 6.82 3.92 1000
+Abeokuta 7.15 3.35 1830
+Ibadan 7.38 3.90 1829 *1850:
+Old Oyo 8.97 4.30 1100:1837 *1600:1790
+Oyo 7.85 3.93 1837
+Ilesha 7.63 4.74 1350
+Ife 7.47 4.56 500 *1000:1500
+Oshogbo 7.77 4.56 1700
+Ilorin 8.50 4.55 1700
+Ogbomosho 8.13 4.25 1650
+Iseyin 7.97 3.59 1500
+Shaki 8.67 3.39 1500
+Ondo 7.09 4.84 1500
+Akure 7.25 5.20 1100
+Owo 7.20 5.59 1200
+Ado Ekiti 7.62 5.22 1300
+Benin City 6.34 5.62 900 *1400:1897
+Warri 5.52 5.75 1480
+Sapele 5.89 5.68 1800
+Agbor 6.25 6.19 1500
+Onitsha 6.15 6.79 1550
+Asaba 6.20 6.73 1500
+Igbo-Ukwu 6.02 7.02 800:1200
+Awka 6.21 7.07 900
+Enugu 6.44 7.50 1909
+Nsukka 6.86 7.40 1500
+Owerri 5.48 7.04 1500
+Aba 5.11 7.37 1900
+Umuahia 5.52 7.49 1850
+Arochukwu 5.39 7.91 1650
+Port Harcourt 4.82 7.05 1912 *1960:
+Bonny 4.45 7.17 1500
+Brass 4.31 6.24 1500
+Yenagoa 4.92 6.26 1900
+Calabar 4.96 8.33 1500
+Uyo 5.04 7.91 1800
+Ogoja 6.66 8.80 1700
+Idah 7.11 6.74 1400
+Lokoja 7.80 6.74 1857
+Okene 7.55 6.24 1750
+Auchi 7.07 6.27 1700
+Makurdi 7.73 8.52 1900
+Wukari 7.87 9.78 1500
+Gboko 7.32 9.00 1900
+Lafia 8.49 8.52 1700
+Abuja 9.08 7.40 1980 *1991:
+Keffi 8.85 7.87 1800
+Bida 9.08 6.01 1550
+Minna 9.61 6.55 1900
+Kontagora 10.40 5.47 1860
+New Bussa 10.13 4.84 1500
+Birnin Kebbi 12.45 4.20 1500
+Argungu 12.74 4.52 1500
+Surame 13.08 4.95 1515:1750
+Sokoto 13.06 5.24 1809 *1815:1900
+Gusau 12.16 6.66 1800
+Katsina 12.99 7.60 1100 *1450:1807
+Daura 13.04 8.32 700
+Kano 12.00 8.52 900 *1400:
+Hadejia 12.45 10.04 1400
+Zaria 11.07 7.70 1100
+Kaduna 10.52 7.44 1913
+Bauchi 10.31 9.84 1809
+Jos 9.90 8.86 1915
+Gombe 10.29 11.17 1824
+Potiskum 11.71 11.07 1700
+Nguru 12.88 10.45 1400
+Birni Gazargamo 13.02 12.43 1460:1810 *
+Damaturu 11.75 11.96 1900
+Maiduguri 11.85 13.16 1814 *1850:
+Dikwa 12.04 13.92 1600
+Biu 10.61 12.20 1500
+Mubi 10.27 13.26 1800
+Yola 9.21 12.48 1841
+Jalingo 8.89 11.37 1870
+Daima 12.20 14.50 -600:1100
+
+# Chad, Cameroon, Central Africa
+Njimi 14.10 14.80 900:1400 *
+Mao 14.12 15.31 1300
+Zouar 20.46 16.52 1000
+Faya 17.93 19.11 1600
+Abeche 13.83 20.83 1700 *1850:1909
+Wara 14.00 20.80 1635:1850
+Am Timan 11.03 20.28 1800
+Massenya 11.40 16.17 1512:1900
+Ndjamena 12.13 15.06 1900 *1960:
+Zouan Mongo 12.18 18.69 1800
+Bongor 10.28 15.37 1700
+Moundou 8.57 16.08 1900
+Sarh 9.15 18.39 1880
+Maroua 10.59 14.32 1750
+Garoua 9.30 13.40 1800
+Ngaoundere 7.32 13.58 1835
+Banyo 6.75 11.82 1830
+Foumban 5.73 10.90 1600
+Bamenda 5.96 10.16 1800
+Bafoussam 5.48 10.42 1800
+Douala 4.05 9.70 1650 *1900:
+Buea 4.16 9.23 1850
+Yaounde 3.87 11.52 1888 *1920:
+Kribi 2.94 9.91 1800
+Ebolowa 2.92 11.15 1900
+Bertoua 4.58 13.68 1880
+Yokadouma 3.52 15.05 1900
+Malabo 3.75 8.78 1827
+Bata 1.86 9.77 1900
+Sao Tome 0.34 6.73 1485
+Libreville 0.39 9.45 1849 *1900:
+Port-Gentil -0.72 8.78 1900
+Lambarene -0.70 10.24 1870
+Franceville -1.63 13.58 1880
+Oyem 1.60 11.58 1900
+Brazzaville -4.27 15.28 1880 *1900:
+Pointe-Noire -4.78 11.86 1922
+Loango -4.65 11.82 1400:1900 *1600:1800
+Dolisie -4.20 12.67 1934
+Ouesso 1.61 16.05 1900
+Impfondo 1.62 18.06 1900
+Bangui 4.39 18.56 1889 *1930:
+Berberati 4.26 15.79 1900
+Bouar 5.93 15.59 1900
+Bambari 5.77 20.68 1900
+Bria 6.54 21.99 1920
+Bangassou 4.74 22.82 1880
+Ndele 8.41 20.65 1896
+Obo 5.40 26.49 1900
+Kinshasa -4.32 15.31 1881 *1920:
+Matadi -5.82 13.46 1879
+Boma -5.85 13.05 1600
+Mbanza Kongo -6.27 14.25 1390 *1450:1678
+Kikwit -5.04 18.82 1900
+Bandundu -3.32 17.37 1900
+Mbandaka 0.05 18.26 1883
+Gemena 3.26 19.77 1900
+Lisala 2.15 21.51 1890
+Gbadolite 4.28 21.01 1960
+Bumba 2.19 22.47 1900
+Kisangani 0.52 25.19 1883 *1940:
+Isiro 2.77 27.62 1920
+Buta 2.79 24.73 1900
+Bunia 1.56 30.25 1900
+Butembo 0.14 29.29 1920
+Goma -1.68 29.22 1900
+Bukavu -2.51 28.86 1901
+Uvira -3.40 29.14 1850
+Kindu -2.95 25.92 1880
+Nyangwe -4.22 26.19 1860:1900
+Kalemie -5.95 29.19 1891
+Kananga -5.90 22.42 1884
+Mbuji-Mayi -6.15 23.60 1914
+Tshikapa -6.42 20.80 1910
+Mwene-Ditu -7.01 23.45 1900
+Kabinda -6.13 24.48 1880
+Lodja -3.52 23.60 1900
+Ilebo -4.32 20.58 1900
+Kamina -8.74 25.00 1900
+Kongolo -5.39 26.99 1880
+Kolwezi -10.72 25.47 1938
+Likasi -10.98 26.74 1917
+Lubumbashi -11.66 27.48 1910 *1920:
+
+# Horn of Africa and East Africa
+Adulis 15.26 39.66 -400:700
+Massawa 15.61 39.45 700
+Asmara 15.33 38.93 1100 *1900:
+Keren 15.78 38.45 1800
+Agordat 15.55 37.89 1800
+Assab 13.01 42.74 1000
+Yeha 14.29 39.02 -800:300
+Matara 14.68 39.43 -500:700
+Aksum 14.13 38.72 -100 *100:700
+Adwa 14.16 38.89 1600
+Adigrat 14.28 39.46 1500
+Mekele 13.50 39.47 1850
+Lalibela 12.03 39.04 700 *1180:1270
+Debarq 13.16 37.90 1500
+Gondar 12.61 37.47 1635 *1636:1855
+Debre Tabor 11.85 38.02 1300
+Bahir Dar 11.59 37.39 1650
+Debre Markos 10.34 37.73 1850
+Weldiya 11.83 39.60 1700
+Dessie 11.13 39.63 1880
+Ankober 9.58 39.73 1270
+Debre Berhan 9.68 39.53 1456
+Addis Ababa 9.03 38.74 1886 *1890:
+Nekemte 9.09 36.55 1870
+Gambela 8.25 34.59 1900
+Jimma 7.67 36.83 1830
+Bonga 7.28 36.23 1600
+Sodo 6.86 37.76 1890
+Arba Minch 6.04 37.55 1960
+Jinka 5.65 36.65 1950
+Hawassa 7.06 38.48 1950
+Dilla 6.41 38.31 1900
+Goba 7.01 39.98 1890
+Asella 7.95 39.14 1900
+Harar 9.31 42.12 700 *1500:1880
+Dire Dawa 9.59 41.87 1902
+Jijiga 9.35 42.80 1890
+Degehabur 8.22 43.56 1900
+Gode 5.95 43.55 1920
+Negele 5.33 39.58 1900
+Moyale 3.52 39.05 1900
+Djibouti 11.59 43.15 1888
+Tadjoura 11.79 42.88 800
+Zeila 11.35 43.47 100:1900 *1300:1550
+Berbera 10.44 45.01 -100
+Hargeisa 9.56 44.06 1700
+Borama 9.94 43.18 1800
+Burao 9.52 45.53 1800
+Las Anod 8.48 47.36 1900
+Erigavo 10.62 47.37 1800
+Bosaso 11.28 49.18 1500
+Hafun 10.42 51.27 -100:900
+Eyl 7.98 49.82 1300
+Garowe 8.40 48.48 1900
+Galkayo 6.77 47.43 1700
+Dhusamareb 5.54 46.39 1800
+Hobyo 5.35 48.53 1300
+Beledweyne 4.74 45.20 1700
+Mogadishu 2.05 45.32 800 *1200:1500,1900:
+Merca 1.71 44.77 700
+Baraawe 1.11 44.03 900
+Baidoa 3.11 43.65 1800
+Luuq 3.80 42.55 1200
+Bardera 2.34 42.28 1800
+Kismayo -0.36 42.55 1200
+Ras Hafun Opone 10.43 51.20 -200:500
+Shanga -2.14 41.05 750:1440
+Lamu -2.27 40.90 1370
+Pate -2.14 41.00 800
+Gedi -3.31 40.02 1100:1650
+Malindi -3.22 40.12 900
+Mombasa -4.04 39.67 900 *1900:
+Voi -3.40 38.56 1900
+Garissa -0.45 39.65 1900
+Wajir 1.75 40.06 1900
+Mandera 3.94 41.86 1900
+Marsabit 2.33 37.99 1900
+Lodwar 3.12 35.60 1900
+Meru 0.05 37.65 1900
+Nyeri -0.42 36.95 1902
+Nairobi -1.29 36.82 1899 *1910:
+Nakuru -0.30 36.07 1904
+Eldoret 0.51 35.27 1910
+Kisumu -0.09 34.77 1901
+Kericho -0.37 35.28 1902
+Narok -1.08 35.87 1900
+Engaruka -2.99 35.96 1400:1750
+Unguja Ukuu -6.30 39.35 600:900
+Zanzibar -6.16 39.20 1000 *1700:1890
+Chake Chake -5.25 39.77 1000
+Tanga -5.07 39.10 1300
+Bagamoyo -6.44 38.90 1750
+Dar es Salaam -6.79 39.21 1862 *1900:
+Kilwa -8.96 39.51 800:1850 *1100:1505
+Lindi -10.00 39.71 1500
+Mtwara -10.27 40.18 1940
+Songea -10.68 35.65 1900
+Mbeya -8.90 33.46 1927
+Iringa -7.77 35.69 1890
+Morogoro -6.82 37.66 1850
+Dodoma -6.16 35.75 1907
+Singida -4.82 34.75 1900
+Tabora -5.02 32.80 1840
+Ujiji -4.91 29.68 1800
+Sumbawanga -7.97 31.62 1900
+Shinyanga -3.66 33.42 1900
+Mwanza -2.52 32.90 1890
+Musoma -1.50 33.80 1900
+Bukoba -1.33 31.81 1890
+Arusha -3.37 36.68 1900
+Moshi -3.35 37.34 1890
+Kampala 0.35 32.58 1860 *1920:
+Entebbe 0.06 32.47 1893
+Ntusi 0.05 31.22 1000:1500
+Bigo 0.22 31.20 1300:1600
+Jinja 0.44 33.20 1901
+Mbale 1.08 34.18 1900
+Soroti 1.72 33.61 1910
+Gulu 2.77 32.30 1910
+Arua 3.02 30.91 1914
+Moroto 2.53 34.66 1920
+Masindi 1.67 31.71 1890
+Hoima 1.43 31.35 1850
+Fort Portal 0.66 30.27 1893
+Mbarara -0.61 30.65 1850
+Kabale -1.25 29.99 1913
+Kigali -1.95 30.06 1907
+Butare Nyanza -2.60 29.74 1700
+Bujumbura -3.38 29.36 1897
+Gitega -3.43 29.92 1700
+Juba 4.85 31.58 1920
+Gondokoro 4.90 31.66 1850:1900
+Yei 4.09 30.68 1900
+Torit 4.41 32.57 1900
+Rumbek 6.81 29.68 1900
+Wau 7.70 28.00 1890
+Yambio 4.57 28.40 1880
+Bor 6.21 31.56 1900
+Malakal 9.54 31.65 1900
+Kodok Fashoda 9.89 32.11 1690
+Bentiu 9.23 29.83 1920
+Aweil 8.77 27.39 1920
+
+# Southern Africa and Madagascar
+Luanda -8.84 13.23 1576 *1650:
+Soyo -6.13 12.37 1500
+Uige -7.61 15.06 1920
+Ndalatando -9.30 14.91 1850
+Malanje -9.54 16.34 1850
+Saurimo -9.66 20.39 1900
+Dundo -7.38 20.83 1920
+Luena -11.78 19.92 1900
+Sumbe -11.20 13.84 1768
+Benguela -12.58 13.41 1617
+Lobito -12.36 13.54 1843
+Huambo -12.78 15.74 1912
+Kuito -12.38 16.93 1800
+Menongue -14.66 17.69 1900
+Lubango -14.92 13.49 1885
+Namibe -15.20 12.15 1840
+Ondjiva -17.07 15.73 1900
+Rundu -17.92 19.77 1930
+Ondangwa -17.91 15.98 1880
+Katima Mulilo -17.50 24.27 1935
+Grootfontein -19.57 18.12 1890
+Otjiwarongo -20.46 16.65 1906
+Swakopmund -22.68 14.53 1892
+Walvis Bay -22.96 14.51 1840
+Windhoek -22.56 17.08 1890 *1920:
+Gobabis -22.45 18.97 1860
+Mariental -24.63 17.96 1912
+Luderitz -26.65 15.16 1883
+Keetmanshoop -26.58 18.13 1866
+Maun -19.98 23.42 1915
+Ghanzi -21.70 21.65 1900
+Francistown -21.17 27.51 1897
+Serowe -22.39 26.71 1903
+Gaborone -24.65 25.91 1965
+Molepolole -24.41 25.50 1860
+Tsabong -26.02 22.40 1900
+Kasane -17.81 25.15 1900
+Mongu -15.25 23.13 1880
+Livingstone -17.85 25.86 1905
+Kalomo -17.03 26.49 1900
+Ingombe Ilede -16.20 28.80 800:1600
+Lusaka -15.42 28.28 1905 *1935:
+Kabwe -14.45 28.45 1904
+Ndola -12.97 28.64 1900
+Kitwe -12.80 28.21 1936
+Solwezi -12.18 26.40 1900
+Zambezi -13.54 23.10 1900
+Mansa -11.20 28.89 1900
+Kasama -10.21 31.18 1900
+Mbala -8.84 31.37 1890
+Mpika -11.83 31.45 1900
+Chipata -13.63 32.65 1899
+Mzuzu -11.46 34.02 1940
+Karonga -9.93 33.93 1870
+Nkhotakota -12.93 34.30 1850
+Lilongwe -13.96 33.79 1904
+Mangochi -14.48 35.26 1890
+Blantyre -15.79 35.01 1876
+Tete -16.16 33.59 1500
+Pemba -12.97 40.52 1850
+Ibo -12.35 40.58 1750
+Lichinga -13.31 35.24 1930
+Nampula -15.12 39.27 1900
+Mozambique Island -15.04 40.73 1000 *1508:1898
+Angoche -16.23 39.91 1400
+Quelimane -17.88 36.89 1500
+Sena -17.44 35.03 1500
+Chimoio -19.12 33.48 1893
+Sofala -20.15 34.73 900:1900
+Beira -19.84 34.84 1887
+Chibuene -22.04 35.32 700:1450
+Vilankulo -22.00 35.32 1850
+Inhambane -23.87 35.38 1535
+Xai-Xai -25.04 33.65 1897
+Maputo -25.97 32.58 1781 *1900:
+Chokwe -24.53 32.98 1920
+Harare -17.83 31.05 1890 *1920:
+Bulawayo -20.15 28.58 1840
+Great Zimbabwe -20.27 30.93 1100:1500 *1200:1450
+Khami -20.16 28.38 1450:1650 *
+Danangombe -19.95 29.38 1550:1850
+Mount Fura -16.70 31.60 1430:1700
+Masvingo -20.07 30.83 1890
+Gweru -19.45 29.82 1894
+Mutare -18.97 32.67 1890
+Chinhoyi -17.36 30.20 1900
+Hwange -18.37 26.50 1900
+Beitbridge -22.22 30.00 1929
+Mapungubwe -22.21 29.37 1000:1300 *1220:1290
+Toutswe -22.00 26.90 700:1300
+Polokwane -23.90 29.45 1886
+Pretoria -25.75 28.19 1855 *1900:
+Johannesburg -26.20 28.05 1886 *1890:
+Rustenburg -25.67 27.24 1851
+Kaditshwene -25.30 26.20 1600:1823
+Nelspruit -25.47 30.97 1895
+Mbabane -26.32 31.13 1902
+Manzini -26.50 31.38 1890
+Mahikeng -25.87 25.64 1857
+Vryburg -26.96 24.73 1882
+Kuruman -27.46 23.43 1821
+Upington -28.45 21.26 1873
+Springbok -29.66 17.89 1862
+Kimberley -28.74 24.76 1871
+Welkom -27.98 26.74 1947
+Bloemfontein -29.12 26.22 1846
+Bethlehem South Africa -28.23 28.31 1860
+Maseru -29.32 27.48 1869
+Newcastle South Africa -27.76 29.93 1864
+Ulundi -28.34 31.42 1873
+Richards Bay -28.78 32.09 1935
+Pietermaritzburg -29.60 30.38 1838
+Durban -29.86 31.03 1824 *1880:
+Port Shepstone -30.74 30.45 1867
+Mthatha -31.59 28.78 1869
+East London -33.02 27.90 1836
+Queenstown -31.90 26.88 1853
+Grahamstown -33.31 26.52 1812
+Gqeberha -33.96 25.60 1815 *1900:
+Graaff-Reinet -32.25 24.54 1786
+Beaufort West -32.35 22.58 1818
+George -33.96 22.46 1811
+Mossel Bay -34.18 22.14 1787
+Swellendam -34.02 20.44 1747
+Worcester South Africa -33.65 19.45 1820
+Stellenbosch -33.93 18.86 1679
+Cape Town -33.92 18.42 1652 *1700:
+Vredendal -31.66 18.50 1900
+Calvinia -31.47 19.78 1850
+De Aar -30.65 24.01 1900
+Mahilaka -13.75 48.40 900:1500
+Antsiranana -12.28 49.29 1830
+Sambava -14.27 50.17 1900
+Mahajanga -15.72 46.32 1700
+Maintirano -18.06 44.03 1800
+Antsohihy -14.88 47.99 1850
+Toamasina -18.15 49.40 1700
+Maroantsetra -15.43 49.74 1750
+Ambatondrazaka -17.83 48.42 1750
+Antananarivo -18.88 47.51 1610 *1790:
+Antsirabe -19.87 47.03 1870
+Morondava -20.29 44.28 1800
+Manakara -22.14 48.01 1700
+Mananjary -21.23 48.34 1600
+Fianarantsoa -21.45 47.09 1831
+Ihosy -22.40 46.12 1800
+Toliara -23.35 43.67 1850
+Ambovombe -25.18 46.09 1850
+Taolagnaro -25.03 46.99 1643
+Moroni -11.70 43.25 900
+Mutsamudu -12.17 44.40 1480
+Dzaoudzi -12.79 45.28 1500
+Port Louis -20.16 57.50 1638
+Saint-Denis Reunion -20.88 55.45 1668
+Saint-Pierre Reunion -21.34 55.48 1735
+Victoria Seychelles -4.62 55.45 1778
+Praia 14.93 -23.51 1615
+Mindelo 16.89 -24.98 1800
+Ribeira Grande Cape Verde 14.92 -23.61 1462:1770

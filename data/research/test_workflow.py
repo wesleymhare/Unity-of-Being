@@ -6,7 +6,7 @@ import os
 import tempfile
 import unittest
 
-from ingest import audit_contract, check_snapshot
+from ingest import audit_contract, check_snapshot, merge
 from schema import identity_problem
 
 spec = importlib.util.spec_from_file_location('batches', os.path.join(os.path.dirname(__file__), 'make-batches.py'))
@@ -36,12 +36,35 @@ class Workflow(unittest.TestCase):
         self.reply[0]['snapshots'][1]['year'] = 200
         self.assertTrue(any('unrequested' in p for p in audit_contract(self.reply, self.manifest)))
 
-    def test_unexplained_null_and_mixed_army(self):
+    def test_unexplained_null_and_total_without_status_gate(self):
         self.snap['missing_reasons'].pop('wealth')
         self.assertTrue(any('wealth null' in p for p in audit_contract(self.reply, self.manifest)))
         self.snap['troops'] = 100
         self.snap['troops_basis'] = 'mobilised'
-        self.assertTrue(any('non-standing' in p for p in audit_contract(self.reply, self.manifest)))
+        self.snap['missing_reasons']['wealth'] = 'No conversion available'
+        self.snap['source_refs']['troops'] = 'Dated personnel count, table 2'
+        self.snap['methods']['troops'] = 'One scoped headcount; no overlapping figures added'
+        self.assertFalse(audit_contract(self.reply, self.manifest))
+        saved = check_snapshot(self.snap, [(1, 200)], [])['army']
+        self.assertEqual(saved['n'], 100)
+        self.assertTrue(saved['troop_total'])
+        self.assertNotIn('troops_basis', saved)
+
+    def test_total_bounds_zero_and_existing_values(self):
+        for value in (True, -1, float('inf'), {'land': 10}, 10001):
+            self.snap['troops'] = value
+            self.assertNotIn('army', check_snapshot(self.snap, [(1, 200)], []))
+        self.snap['troops'] = 0
+        entry = check_snapshot(self.snap, [(1, 200)], [])['army']
+        self.assertEqual(entry['n'], 0)
+        stats = {'Q1': {'army': [{**entry, 'n': 25}]}}
+        merge(stats, 'Q1', {'army': entry})
+        self.assertEqual(stats['Q1']['army'][0]['n'], 25)
+
+    def test_current_packet_has_one_total_and_no_type_requests(self):
+        self.assertNotIn('troops_basis', writer.PROMPT)
+        self.assertNotIn('main_arm', writer.PROMPT)
+        self.assertIn('ONE numerical total', writer.PROMPT)
 
     def test_reviewed_date_guard(self):
         self.assertIsNotNone(identity_problem('Q79965', 1635))

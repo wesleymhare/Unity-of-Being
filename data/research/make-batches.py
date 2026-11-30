@@ -115,17 +115,16 @@ FIRST: IDENTITY AND TERRITORY
 RESEARCH ALL FOUR FIELDS FOR EVERY REQUESTED YEAR
 1. population: people within the stated polity/scope, not today's borders. A nearby dated count may be
    interpolated/extrapolated conservatively; state the reference year and method in methods.population.
-2. troops: standing/permanently embodied personnel, including permanently paid garrisons/auxiliaries
-   where appropriate. NOT the total levy, wartime mobilisation, paper establishment or all adult men.
-   troops_basis must be "standing", "mixed", "mobilised" or "unknown". A mixed/mobilised figure is not
-   a standing-army answer: leave troops null unless a standing component can be defensibly separated.
-   troops_note: a few words naming included services/forces. Check unit names against the exact year
-   (for example, do not put streltsy in Moscow in 1510). Explain uncertainty in methods.troops.
+2. troops: ONE numerical total of military personnel for the stated scope and reference period, or null.
+   Use a dated headcount or a defensible estimate. Do not split it into force types or require a service-
+   status classification. Do not add overlapping counts. Exclude casualties, authorised establishments,
+   cumulative enlistments across a whole war, and the entire recruitable population. Describe the source's
+   coverage and date in troops_note and methods.troops; explain any estimate and uncertainty.
 3. tech: ONE era from the owner's history scheme below, replacing the former material tags.
    Choose the closest supported era of the polity's regular technological/institutional capability;
    don't claim the calendar alone proves its capabilities. Older eras can persist locally; don't use
-   an era before its starting date. If insufficient evidence, null with a reason. main_arm: one of
-   {json.dumps(ALLOWED_ARMS)}. Explain the classification in methods.tech and cite its basis.
+   an era before its starting date. If insufficient evidence, null with a reason.
+   Explain the classification in methods.tech and cite its basis.
    Era reference (label, start/end CE; negative = BCE):
    {json.dumps([[e['label'], e['start'], e['end']] for e in ERA_DATA])}
    The editorial gap in 1946 is "Between eras"; do not invent a new historical era for it.
@@ -142,6 +141,7 @@ EVIDENCE AND GAPS
   dated figure where available. source_refs maps each non-null field (population, troops, tech, wealth)
   to the particular reference and locator supporting it. Reuse compact references where appropriate.
 - Do not fabricate citations, page numbers, access claims, exact-year measurements or precision.
+  Use only commercially reusable source data; state the dataset licence and its source URL in methods.
   If you cannot browse, say so in methods; distinguish remembered estimates from inspected evidence.
 - conf: "high", "medium" or "low"; interpolations and uncertain reconstructions are normally low.
 - A defensible estimate is better than an unexplained null. If evidence or a monetary conversion is
@@ -150,7 +150,7 @@ EVIDENCE AND GAPS
 
 FINAL SELF-CHECK (do this silently before answering)
 - Every table polity/year appears exactly once. No omitted or substituted years; no year zero.
-- Identity/territorial scope checked, permanent vs mobilised forces distinguished, technology dated.
+- Identity/territorial scope checked, one troop total without double counting, technology dated.
 - All four fields explicitly answered or null with a reason. All wealth nulls individually justified.
 - Gold conversion arithmetic/units checked. Troops/population sensible. No invented sources.
 - Fix inconsistencies in this SAME response. Do not claim uncertain estimates are verified facts.
@@ -159,8 +159,8 @@ OUTPUT: ONLY one JSON array in one ```json block. Keep the table order. No prose
 Use this shape (the placeholders below describe types, NOT historical example numbers):
 [{{"qid":"Q...","name":"name from table","snapshots":[{{
  "year":150,"identity_status":"valid","scope":"territory and services included",
- "population":null,"troops":null,"troops_basis":"unknown","troops_note":"",
- "tech":null,"main_arm":null,"wealth_t_gold":null,"wealth_basis":null,"wealth_note":"",
+ "population":null,"troops":null,"troops_note":"",
+ "tech":null,"wealth_t_gold":null,"wealth_basis":null,"wealth_note":"",
  "src":"specific real reference(s)","conf":"low",
  "source_refs":{{}},"methods":{{}},
  "missing_reasons":{{"population":"specific gap","troops":"specific gap","tech":"specific gap","wealth":"specific gap"}}
@@ -170,9 +170,15 @@ filled-in copy of the null template. Keep prose concise so the full array fits i
 
 
 def refresh_prompts():
-    """Upgrade the existing numbered queue without changing its membership or touching replies."""
+    """Upgrade pending packets only, retaining received packets and all original replies."""
+    receipt_path = os.path.join(ROOT, 'data', 'research', 'received.json')
+    received = (json.load(open(receipt_path, encoding='utf-8'))
+                if os.path.realpath(OUT) == os.path.realpath(os.path.join(ROOT, 'data', 'research', 'batches'))
+                and os.path.exists(receipt_path) else {})
     for name in sorted(os.listdir(OUT)):
         if not re.fullmatch(r'batch-\d{3}\.md', name):
+            continue
+        if name[:-3] in received:
             continue
         path = os.path.join(OUT, name)
         with open(path, encoding='utf-8') as f:

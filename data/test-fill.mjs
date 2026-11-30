@@ -63,6 +63,19 @@ const html = statStripHtml(strip);
 check((html.match(/data-tbd=/g) ?? []).length === 8 && !html.includes('Renaissance'), 'the strip marks each unvetted value TBD');
 const filledStrip = new Map(polityStats(fillPolityRows(sheet(), research, 'Q142', 1500), research, 'Q142', 1500).map((s) => [s.label, s]));
 check(filledStrip.get('People').value === '16M' && filledStrip.get('Production').value === null && filledStrip.get('Troops').value === '32K' && !filledStrip.get('Troops').parts, 'research fills total troops without inventing resource quantities');
+
+const oneTotal = structuredClone(research);
+oneTotal.polities.Q142.slots[era].troopsTotal = 0;
+delete oneTotal.polities.Q142.slots[era].population;
+delete oneTotal.polities.Q142.slots[era].troopsPerPerson;
+const zeroTroops = fillPolityRows(sheet(), oneTotal, 'Q142', 1500);
+check(flat(zeroTroops).get('Troops').value === '0 personnel' && polityStats(zeroTroops, oneTotal, 'Q142', 1500).find((s) => s.label === 'Troops').value === '0', 'one era troop total fills the existing cells even without a researched population');
+const importedSheet = sheet();
+importedSheet[3].rows[0] = { label: 'Standing troops', value: 'about 12,000', number: 12000, source: 'Scoped troop source (AI-filled, unverified)', unverified: true, troopTotal: true };
+const importedRows = fillPolityRows(importedSheet, null, 'Q142', 1500);
+check(flat(importedRows).get('Troops').value === 'about 12,000' && flat(importedRows).get('Troops').unverified === true, 'validated figure totals fill TBD while keeping their unverified provenance');
+delete importedSheet[3].rows[0].troopTotal;
+check(flat(fillPolityRows(importedSheet, null, 'Q142', 1500)).get('Troops').value === TBD, 'untagged legacy military fallbacks remain withheld');
 check(shortNumber(16e6) === '16M' && shortNumber(950000) === '950K' && shortNumber(1234) === '1,234' && shortNumber(1.25e9) === '1.3B', 'amounts are shortened');
 
 const currentEra = eraAt(2022).id;

@@ -10,7 +10,8 @@ For every era and tier give:
 - gdp_per_person_2011usd: ANNUAL economic output (GDP) per person in 2011 international dollars, the unit
   of the Maddison Project Database, in every era. Not money of that period and not gold. If your source uses
   another unit (such as 1990 dollars), convert it and say how in method.
-- troops_per_1000: standing or permanently embodied personnel per 1,000 people (not wartime levies).
+- troops_per_1000: one total military-personnel count per 1,000 people. State coverage and source date;
+  do not divide into force types or require a service-status classification. This queue remains paused.
 - production_index and luxury_index: output of ordinary goods and of high-value trade goods per person,
   relative to the "major" tier of the SAME era, which is 1.
 - tech_lag: 0 if this tier usually used the era's own level of technology, 1 if one era behind.

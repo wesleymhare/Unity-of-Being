@@ -854,5 +854,469 @@
  "era-212": {
   "date": "2026-11-29",
   "file": "era-212-source-bulk.json"
+ },
+ "era-213": {
+  "date": "2026-11-30",
+  "file": "era-213-source-troops.json"
+ },
+ "era-214": {
+  "date": "2026-11-30",
+  "file": "era-214-source-troops.json"
+ },
+ "era-215": {
+  "date": "2026-11-30",
+  "file": "era-215-source-troops.json"
+ },
+ "era-216": {
+  "date": "2026-11-30",
+  "file": "era-216-source-troops.json"
+ },
+ "era-217": {
+  "date": "2026-11-30",
+  "file": "era-217-source-troops.json"
+ },
+ "era-218": {
+  "date": "2026-11-30",
+  "file": "era-218-source-troops.json"
+ },
+ "era-219": {
+  "date": "2026-11-30",
+  "file": "era-219-source-troops.json"
+ },
+ "era-220": {
+  "date": "2026-11-30",
+  "file": "era-220-source-troops.json"
+ },
+ "era-221": {
+  "date": "2026-11-30",
+  "file": "era-221-source-troops.json"
+ },
+ "era-222": {
+  "date": "2026-11-30",
+  "file": "era-222-source-troops.json"
+ },
+ "era-223": {
+  "date": "2026-11-30",
+  "file": "era-223-source-troops.json"
+ },
+ "era-224": {
+  "date": "2026-11-30",
+  "file": "era-224-source-troops.json"
+ },
+ "era-225": {
+  "date": "2026-11-30",
+  "file": "era-225-source-troops.json"
+ },
+ "era-226": {
+  "date": "2026-11-30",
+  "file": "era-226-source-troops.json"
+ },
+ "era-227": {
+  "date": "2026-11-30",
+  "file": "era-227-source-troops.json"
+ },
+ "era-228": {
+  "date": "2026-11-30",
+  "file": "era-228-source-troops.json"
+ },
+ "era-229": {
+  "date": "2026-11-30",
+  "file": "era-229-source-troops.json"
+ },
+ "era-230": {
+  "date": "2026-11-30",
+  "file": "era-230-source-troops.json"
+ },
+ "era-231": {
+  "date": "2026-11-30",
+  "file": "era-231-source-troops.json"
+ },
+ "era-232": {
+  "date": "2026-11-30",
+  "file": "era-232-source-troops.json"
+ },
+ "era-233": {
+  "date": "2026-11-30",
+  "file": "era-233-source-troops.json"
+ },
+ "era-234": {
+  "date": "2026-11-30",
+  "file": "era-234-source-troops.json"
+ },
+ "era-235": {
+  "date": "2026-11-30",
+  "file": "era-235-source-troops.json"
+ },
+ "era-236": {
+  "date": "2026-11-30",
+  "file": "era-236-source-troops.json"
+ },
+ "era-237": {
+  "date": "2026-11-30",
+  "file": "era-237-source-troops.json"
+ },
+ "era-238": {
+  "date": "2026-11-30",
+  "file": "era-238-source-troops.json"
+ },
+ "era-239": {
+  "date": "2026-11-30",
+  "file": "era-239-source-troops.json"
+ },
+ "era-240": {
+  "date": "2026-11-30",
+  "file": "era-240-source-troops.json"
+ },
+ "era-241": {
+  "date": "2026-11-30",
+  "file": "era-241-source-troops.json"
+ },
+ "era-242": {
+  "date": "2026-11-30",
+  "file": "era-242-source-troops.json"
+ },
+ "era-243": {
+  "date": "2026-11-30",
+  "file": "era-243-source-troops.json"
+ },
+ "era-244": {
+  "date": "2026-11-30",
+  "file": "era-244-source-troops.json"
+ },
+ "era-245": {
+  "date": "2026-11-30",
+  "file": "era-245-source-troops.json"
+ },
+ "era-246": {
+  "date": "2026-11-30",
+  "file": "era-246-source-troops.json"
+ },
+ "era-247": {
+  "date": "2026-11-30",
+  "file": "era-247-source-troops.json"
+ },
+ "era-248": {
+  "date": "2026-11-30",
+  "file": "era-248-source-troops.json"
+ },
+ "era-249": {
+  "date": "2026-11-30",
+  "file": "era-249-source-troops.json"
+ },
+ "era-250": {
+  "date": "2026-11-30",
+  "file": "era-250-source-troops.json"
+ },
+ "era-251": {
+  "date": "2026-11-30",
+  "file": "era-251-source-troops.json"
+ },
+ "era-252": {
+  "date": "2026-11-30",
+  "file": "era-252-source-troops.json"
+ },
+ "era-253": {
+  "date": "2026-11-30",
+  "file": "era-253-source-troops.json"
+ },
+ "era-254": {
+  "date": "2026-11-30",
+  "file": "era-254-source-troops.json"
+ },
+ "era-255": {
+  "date": "2026-11-30",
+  "file": "era-255-source-troops.json"
+ },
+ "era-256": {
+  "date": "2026-11-30",
+  "file": "era-256-source-troops.json"
+ },
+ "era-257": {
+  "date": "2026-11-30",
+  "file": "era-257-source-troops.json"
+ },
+ "era-258": {
+  "date": "2026-11-30",
+  "file": "era-258-source-troops.json"
+ },
+ "era-259": {
+  "date": "2026-11-30",
+  "file": "era-259-source-troops.json"
+ },
+ "era-260": {
+  "date": "2026-11-30",
+  "file": "era-260-source-troops.json"
+ },
+ "era-261": {
+  "date": "2026-11-30",
+  "file": "era-261-source-troops.json"
+ },
+ "era-262": {
+  "date": "2026-11-30",
+  "file": "era-262-source-troops.json"
+ },
+ "era-263": {
+  "date": "2026-11-30",
+  "file": "era-263-source-troops.json"
+ },
+ "era-264": {
+  "date": "2026-11-30",
+  "file": "era-264-source-troops.json"
+ },
+ "era-265": {
+  "date": "2026-11-30",
+  "file": "era-265-source-troops.json"
+ },
+ "era-266": {
+  "date": "2026-11-30",
+  "file": "era-266-source-troops.json"
+ },
+ "era-267": {
+  "date": "2026-11-30",
+  "file": "era-267-source-troops.json"
+ },
+ "era-268": {
+  "date": "2026-11-30",
+  "file": "era-268-source-troops.json"
+ },
+ "era-269": {
+  "date": "2026-11-30",
+  "file": "era-269-source-troops.json"
+ },
+ "era-270": {
+  "date": "2026-11-30",
+  "file": "era-270-source-troops.json"
+ },
+ "era-271": {
+  "date": "2026-11-30",
+  "file": "era-271-source-troops.json"
+ },
+ "era-272": {
+  "date": "2026-11-30",
+  "file": "era-272-source-troops.json"
+ },
+ "era-273": {
+  "date": "2026-11-30",
+  "file": "era-273-source-troops.json"
+ },
+ "era-274": {
+  "date": "2026-11-30",
+  "file": "era-274-source-troops.json"
+ },
+ "era-275": {
+  "date": "2026-11-30",
+  "file": "era-275-source-troops.json"
+ },
+ "era-276": {
+  "date": "2026-11-30",
+  "file": "era-276-source-troops.json"
+ },
+ "era-277": {
+  "date": "2026-11-30",
+  "file": "era-277-source-troops.json"
+ },
+ "era-278": {
+  "date": "2026-11-30",
+  "file": "era-278-source-troops.json"
+ },
+ "era-279": {
+  "date": "2026-11-30",
+  "file": "era-279-source-troops.json"
+ },
+ "era-280": {
+  "date": "2026-11-30",
+  "file": "era-280-source-troops.json"
+ },
+ "era-281": {
+  "date": "2026-11-30",
+  "file": "era-281-source-troops.json"
+ },
+ "era-282": {
+  "date": "2026-11-30",
+  "file": "era-282-source-troops.json"
+ },
+ "era-283": {
+  "date": "2026-11-30",
+  "file": "era-283-source-troops.json"
+ },
+ "era-284": {
+  "date": "2026-11-30",
+  "file": "era-284-source-troops.json"
+ },
+ "era-285": {
+  "date": "2026-11-30",
+  "file": "era-285-source-troops.json"
+ },
+ "era-286": {
+  "date": "2026-11-30",
+  "file": "era-286-source-troops.json"
+ },
+ "era-287": {
+  "date": "2026-11-30",
+  "file": "era-287-source-troops.json"
+ },
+ "era-288": {
+  "date": "2026-11-30",
+  "file": "era-288-source-troops.json"
+ },
+ "era-289": {
+  "date": "2026-11-30",
+  "file": "era-289-source-troops.json"
+ },
+ "era-290": {
+  "date": "2026-11-30",
+  "file": "era-290-source-troops.json"
+ },
+ "era-291": {
+  "date": "2026-11-30",
+  "file": "era-291-source-troops.json"
+ },
+ "era-292": {
+  "date": "2026-11-30",
+  "file": "era-292-source-troops.json"
+ },
+ "era-293": {
+  "date": "2026-11-30",
+  "file": "era-293-source-troops.json"
+ },
+ "era-294": {
+  "date": "2026-11-30",
+  "file": "era-294-source-troops.json"
+ },
+ "era-295": {
+  "date": "2026-11-30",
+  "file": "era-295-source-troops.json"
+ },
+ "era-296": {
+  "date": "2026-11-30",
+  "file": "era-296-source-troops.json"
+ },
+ "era-297": {
+  "date": "2026-11-30",
+  "file": "era-297-source-troops.json"
+ },
+ "era-298": {
+  "date": "2026-11-30",
+  "file": "era-298-source-troops.json"
+ },
+ "era-299": {
+  "date": "2026-11-30",
+  "file": "era-299-source-troops.json"
+ },
+ "era-300": {
+  "date": "2026-11-30",
+  "file": "era-300-source-troops.json"
+ },
+ "era-301": {
+  "date": "2026-11-30",
+  "file": "era-301-source-troops.json"
+ },
+ "era-302": {
+  "date": "2026-11-30",
+  "file": "era-302-source-troops.json"
+ },
+ "era-303": {
+  "date": "2026-11-30",
+  "file": "era-303-source-troops.json"
+ },
+ "era-304": {
+  "date": "2026-11-30",
+  "file": "era-304-source-troops.json"
+ },
+ "era-305": {
+  "date": "2026-11-30",
+  "file": "era-305-source-troops.json"
+ },
+ "era-306": {
+  "date": "2026-11-30",
+  "file": "era-306-source-troops.json"
+ },
+ "era-307": {
+  "date": "2026-11-30",
+  "file": "era-307-source-troops.json"
+ },
+ "era-308": {
+  "date": "2026-11-30",
+  "file": "era-308-source-troops.json"
+ },
+ "era-309": {
+  "date": "2026-11-30",
+  "file": "era-309-source-troops.json"
+ },
+ "era-310": {
+  "date": "2026-11-30",
+  "file": "era-310-source-troops.json"
+ },
+ "era-311": {
+  "date": "2026-11-30",
+  "file": "era-311-source-troops.json"
+ },
+ "era-312": {
+  "date": "2026-11-30",
+  "file": "era-312-source-troops.json"
+ },
+ "era-313": {
+  "date": "2026-11-30",
+  "file": "era-313-source-troops.json"
+ },
+ "era-314": {
+  "date": "2026-11-30",
+  "file": "era-314-source-troops.json"
+ },
+ "era-315": {
+  "date": "2026-11-30",
+  "file": "era-315-source-troops.json"
+ },
+ "era-316": {
+  "date": "2026-11-30",
+  "file": "era-316-source-troops.json"
+ },
+ "era-317": {
+  "date": "2026-11-30",
+  "file": "era-317-source-troops.json"
+ },
+ "era-318": {
+  "date": "2026-11-30",
+  "file": "era-318-source-troops.json"
+ },
+ "era-319": {
+  "date": "2026-11-30",
+  "file": "era-319-source-troops.json"
+ },
+ "era-320": {
+  "date": "2026-11-30",
+  "file": "era-320-source-troops.json"
+ },
+ "era-321": {
+  "date": "2026-11-30",
+  "file": "era-321-source-troops.json"
+ },
+ "era-322": {
+  "date": "2026-11-30",
+  "file": "era-322-source-troops.json"
+ },
+ "era-323": {
+  "date": "2026-11-30",
+  "file": "era-323-source-troops.json"
+ },
+ "era-324": {
+  "date": "2026-11-30",
+  "file": "era-324-source-troops.json"
+ },
+ "era-325": {
+  "date": "2026-11-30",
+  "file": "era-325-source-troops.json"
+ },
+ "era-326": {
+  "date": "2026-11-30",
+  "file": "era-326-source-troops.json"
+ },
+ "era-327": {
+  "date": "2026-11-30",
+  "file": "era-327-source-troops.json"
+ },
+ "era-328": {
+  "date": "2026-11-30",
+  "file": "era-328-source-troops.json"
  }
 }

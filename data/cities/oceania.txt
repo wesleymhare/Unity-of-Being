@@ -1,0 +1,209 @@
+# Format and sources: see west-asia.txt.
+
+# Australia
+Sydney -33.87 151.21 1788 *1850:
+Newcastle -32.93 151.78 1804
+Wollongong -34.42 150.89 1816
+Canberra -35.28 149.13 1913
+Goulburn -34.75 149.72 1833
+Bathurst -33.42 149.58 1815
+Orange -33.28 149.10 1846
+Dubbo -32.25 148.60 1849
+Tamworth -31.09 150.93 1850
+Armidale -30.51 151.67 1839
+Port Macquarie -31.43 152.91 1821
+Coffs Harbour -30.30 153.11 1861
+Lismore -28.81 153.28 1856
+Wagga Wagga -35.12 147.37 1847
+Albury -36.08 146.92 1839
+Griffith -34.29 146.05 1916
+Broken Hill -31.96 141.47 1883
+Bourke -30.09 145.94 1862
+Moree -29.46 149.84 1862
+Hay -34.51 144.84 1859
+Cobar -31.50 145.84 1871
+Bega -36.67 149.84 1851
+Melbourne -37.81 144.96 1835 *1860:
+Geelong -38.15 144.36 1838
+Ballarat -37.56 143.86 1851
+Bendigo -36.76 144.28 1851
+Shepparton -36.38 145.40 1855
+Mildura -34.19 142.16 1887
+Warrnambool -38.38 142.48 1847
+Horsham -36.71 142.20 1849
+Traralgon -38.20 146.54 1858
+Bairnsdale -37.82 147.61 1860
+Swan Hill -35.34 143.56 1846
+Brisbane -27.47 153.03 1825
+Gold Coast -28.00 153.43 1885
+Sunshine Coast -26.65 153.07 1900
+Toowoomba -27.56 151.95 1852
+Warwick -28.21 152.03 1847
+Bundaberg -24.87 152.35 1870
+Maryborough -25.54 152.70 1847
+Gladstone -23.84 151.26 1854
+Rockhampton -23.38 150.51 1856
+Mackay -21.14 149.19 1862
+Townsville -19.26 146.82 1865
+Cairns -16.92 145.77 1876
+Mount Isa -20.73 139.49 1923
+Cloncurry -20.71 140.51 1867
+Longreach -23.44 144.25 1887
+Charleville -26.40 146.24 1868
+Roma -26.57 148.79 1867
+Emerald -23.53 148.16 1879
+Charters Towers -20.08 146.26 1872
+Cooktown -15.47 145.25 1873
+Weipa -12.63 141.88 1960
+Normanton -17.67 141.08 1868
+Birdsville -25.90 139.35 1880
+Thursday Island -10.58 142.22 1877
+Cunnamulla -28.07 145.68 1868
+Winton -22.39 143.04 1875
+Adelaide -34.93 138.60 1836
+Mount Gambier -37.83 140.78 1854
+Whyalla -33.03 137.56 1920
+Port Augusta -32.49 137.77 1854
+Port Pirie -33.19 138.02 1845
+Port Lincoln -34.73 135.86 1839
+Murray Bridge -35.12 139.27 1883
+Renmark -34.17 140.75 1887
+Coober Pedy -29.01 134.75 1915
+Ceduna -32.13 133.68 1896
+Roxby Downs -30.56 136.90 1987
+Oodnadatta -27.55 135.45 1890
+Perth -31.95 115.86 1829
+Fremantle -32.06 115.74 1829
+Bunbury -33.33 115.64 1836
+Albany Australia -35.02 117.88 1826
+Geraldton -28.78 114.61 1850
+Kalgoorlie -30.75 121.47 1893
+Esperance -33.86 121.89 1863
+Carnarvon -24.88 113.66 1883
+Karratha -20.74 116.85 1968
+Port Hedland -20.31 118.58 1896
+Broome -17.96 122.24 1883
+Derby -17.30 123.63 1883
+Kununurra -15.77 128.74 1961
+Meekatharra -26.59 118.49 1894
+Newman -23.36 119.73 1966
+Leonora -28.89 121.33 1896
+Merredin -31.48 118.28 1891
+Exmouth -21.93 114.13 1967
+Halls Creek -18.23 127.67 1887
+Eucla -31.68 128.89 1877
+Darwin -12.46 130.84 1869
+Alice Springs -23.70 133.88 1872
+Katherine -14.47 132.26 1872
+Tennant Creek -19.65 134.19 1934
+Nhulunbuy -12.18 136.78 1970
+Borroloola -16.07 136.31 1885
+Hobart -42.88 147.33 1804
+Launceston -41.44 147.14 1806
+Devonport -41.18 146.35 1850
+Burnie -41.05 145.91 1840
+Queenstown Tasmania -42.08 145.56 1897
+
+# New Zealand
+Auckland -36.85 174.76 1840
+Wellington -41.29 174.78 1840
+Christchurch -43.53 172.64 1850
+Dunedin -45.87 170.50 1848
+Hamilton -37.79 175.28 1864
+Tauranga -37.69 176.17 1838
+Rotorua -38.14 176.25 1880
+Napier -39.49 176.91 1855
+Gisborne -38.66 178.02 1870
+New Plymouth -39.06 174.08 1841
+Palmerston North -40.36 175.61 1866
+Whanganui -39.93 175.05 1840
+Whangarei -35.73 174.32 1855
+Kororareka -35.26 174.12 1820
+Taupo -38.69 176.07 1869
+Masterton -40.95 175.66 1854
+Nelson New Zealand -41.27 173.28 1842
+Blenheim -41.51 173.96 1850
+Greymouth -42.45 171.21 1863
+Westport -41.75 171.60 1861
+Hokitika -42.72 170.97 1864
+Timaru -44.40 171.25 1859
+Ashburton -43.90 171.75 1863
+Oamaru -45.10 170.97 1853
+Queenstown -45.03 168.66 1862
+Invercargill -46.41 168.35 1856
+Alexandra -45.25 169.39 1862
+Kaikoura -42.40 173.68 1842
+
+# New Guinea and Melanesia
+Kuk -5.78 144.33 -7000:1900
+Port Moresby -9.48 147.15 1873
+Lae -6.72 147.00 1927
+Madang -5.22 145.79 1884
+Wewak -3.55 143.63 1900
+Vanimo -2.69 141.30 1918
+Mount Hagen -5.86 144.23 1934
+Goroka -6.08 145.39 1939
+Wabag -5.49 143.72 1938
+Mendi -6.15 143.66 1950
+Tari -5.85 142.95 1950
+Daru -9.08 143.21 1884
+Kerema -7.96 145.77 1900
+Alotau -10.31 150.46 1968
+Samarai -10.61 150.66 1878
+Popondetta -8.77 148.23 1950
+Kiunga -6.12 141.30 1950
+Rabaul -4.20 152.17 1910
+Kokopo -4.35 152.26 1884
+Kimbe -5.55 150.14 1960
+Kavieng -2.57 150.80 1900
+Lorengau -2.02 147.27 1912
+Buka -5.43 154.67 1900
+Arawa -6.23 155.56 1970
+Honiara -9.43 159.95 1942
+Gizo -8.10 156.84 1899
+Auki -8.77 160.70 1909
+Kirakira -10.46 161.92 1910
+Lata -10.73 165.80 1970
+Port Vila -17.73 168.32 1889
+Luganville -15.51 167.17 1940
+Noumea -22.27 166.46 1854
+Kone -21.06 164.86 1860
+Poindimie -20.94 165.33 1900
+Suva -18.14 178.44 1870
+Levuka -17.68 178.83 1820
+Bau -17.97 178.62 1700:1900
+Nadi -17.80 177.42 1850
+Lautoka -17.61 177.45 1870
+Labasa -16.43 179.38 1880
+Sigatoka -18.14 177.51 1880
+
+# Micronesia and Polynesia
+Hagatna 13.48 144.75 1000
+Saipan 15.18 145.75 1000
+Koror 7.34 134.48 1000
+Yap Colonia 9.51 138.12 1000
+Weno 7.45 151.85 1000
+Nan Madol 6.84 158.34 1100:1628 *1200:1600
+Palikir 6.92 158.16 1989
+Kolonia 6.96 158.21 1887
+Lelu 5.33 163.03 1300:1850
+Majuro 7.09 171.38 1000
+Ebeye 8.78 167.74 1950
+Yaren -0.55 166.92 1000
+Tarawa 1.33 172.98 1000
+Funafuti -8.52 179.20 1300
+Nukualofa -21.14 -175.20 1000
+Mu'a Tonga -21.18 -175.12 950:1800 *1200:1500
+Neiafu -18.65 -173.98 1200
+Apia -13.83 -171.77 1830
+Pago Pago -14.28 -170.70 1000
+Mata-Utu -13.28 -176.18 1000
+Alofi -19.06 -169.92 1000
+Avarua -21.21 -159.78 1000
+Papeete -17.54 -149.57 1818
+Taputapuatea -16.84 -151.36 1000:1800
+Uturoa -16.73 -151.44 1820
+Taiohae -8.91 -140.10 800
+Rikitea -23.12 -134.97 1200
+Kiritimati 1.99 -157.47 1900
+Adamstown -25.07 -130.10 1790

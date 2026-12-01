@@ -179,25 +179,43 @@ const C = await import(pathToFileURL(`${repo}/src/hex/cities.ts`).href);
 check(meta.cities.every((c) => Array.isArray(c.polities)), 'all cities carry polygon membership for historical ownership checks');
 const audit = JSON.parse(readFileSync(`${repo}/data/research/city-ownership-audit.json`, 'utf8'));
 check(Object.entries(audit.sha256).every(([p, hash]) => createHash('sha256').update(readFileSync(`${repo}/${p}`)).digest('hex') === hash), 'city ownership metadata matches the current polygon sources');
-let separated = true, correctlyOwned = true;
-const years = [...new Set([...meta.popYears, -500, 150, 751, 1200, 1750, 1914, 1946, 2011, 2016, 2020, 2022, 2025, 2026])];
-for (const year of years) {
-  const own = board.ownersAt(year, props), shown = C.spacedCities(C.placedCities(board, year, props), year);
-  for (let i = 0; i < shown.length; i++) {
-    const c = shown[i];
-    let point = -1;
-    for (const k of c.polities) if (props[k].s <= year && props[k].e >= year) point = k;
-    const o = own[board.slot[c.h]];
-    if (!(point < 0 ? meta.cities.includes(c) : o === point || props[point].q && props[point].q === props[o]?.q)) correctlyOwned = false;
-    for (let j = 0; j < i; j++) if (G.hexDistance(c.h, shown[j].h) < 4) separated = false;
+const tiles = JSON.parse(readFileSync(`${repo}/public/data/hex/city-tiles.json`, 'utf8'));
+const { HISTORY_ERAS } = await import(pathToFileURL(`${repo}/src/history-eras.ts`).href).catch(() => ({ HISTORY_ERAS: JSON.parse(readFileSync(`${repo}/src/data/history-eras.json`, 'utf8')).eras }));
+check(JSON.stringify(tiles.eras.map((e) => e.id)) === JSON.stringify(HISTORY_ERAS.map((e) => e.id)), 'every history era has its own city tile set');
+let onLand = true, oneEach = true, spaced = true;
+for (const era of tiles.eras) {
+  const used = new Map();
+  for (const [i, great] of era.tiles) {
+    const h = tiles.cities[i][1], s = board.slot[h];
+    if (s < 0 || !board.isLand(s)) onLand = false;
+    if (used.has(h)) oneEach = false;
+    used.set(h, great);
+  }
+  for (const [h, great] of used) G.neighbours(h, (j) => { if (used.has(j) && !(great && used.get(j))) spaced = false; });
+}
+check(onLand && oneEach, 'every city tile is land and holds one city');
+check(spaced, 'city tiles are never side by side unless both are great cities');
+const at = (y) => C.citiesAt(tiles, y).map((c) => c.name);
+check(['Rome', 'Cairo', 'London', 'Delhi', 'Beijing'].every((n) => at(1500).includes(n)), 'well-known cities are city tiles in 1500');
+check(['New York', 'Tokyo', 'Sydney', 'Lagos', 'Lima'].every((n) => at(2026).includes(n)), 'well-known cities are city tiles now');
+check(JSON.stringify(at(1350)) === JSON.stringify(at(1572)), 'the city set is the same all through an era');
+check(at(2026).length > 2000 && at(1500).length > 900 && at(-200000).length === 0, 'far more city tiles than before, none before there were towns');
+let owned = true, coastal = 0;
+for (const year of [-2000, 100, 750, 1500, 1800, 1950, 2020]) {
+  const before = board.ownersAt(year, props), after = C.applyCityOwners(tiles, board, year, props, Int32Array.from(before));
+  for (const c of C.citiesAt(tiles, year)) {
+    const i = tiles.cities.findIndex((x) => x[1] === c.h && x[0] === c.name), s = board.slot[c.h];
+    const active = tiles.cities[i][5].filter((k) => props[k].s <= year && props[k].e >= year).sort((a, b) => props[a].sz - props[b].sz || b - a);
+    if (active.length && after[s] !== active[0]) owned = false;
+    if (!active.length && before[s] < 0 && after[s] >= 0) coastal++;
   }
 }
-check(separated, `displayed cities are at least four hex steps apart in ${years.length} historical/modern sample years`);
-check(correctlyOwned, 'displayed city tiles agree with the polity at their actual source point; ports outside every polygon keep their own tile');
-const placedNow = new Set(C.placedCities(board, 2026, props).map((c) => c.n));
-check(['New York', 'Lisbon', 'Venice', 'Salvador'].every((n) => placedNow.has(n)), 'coastal cities just outside the simplified coast are not withheld');
-const cairo = C.spacedCities(C.placedCities(board, 1500, props), 1500).some((c) => c.n === 'Cairo');
-check(cairo && !meta.cities.some((c) => c.n === 'Memphis' && c.c === 'Egypt' && D.cityPopulation(c, 1500)), 'the mis-filed 1975 Memphis figure no longer hides Cairo');
+check(owned, 'every city inside a border belongs to the polity at its own position');
+const now = C.applyCityOwners(tiles, board, 2020, props, board.ownersAt(2020, props));
+const ownerOf = (n) => props[now[board.slot[C.citiesAt(tiles, 2020).find((c) => c.name === n).h]]]?.n;
+check(['Algiers', 'Valencia', 'San Francisco', 'Buenos Aires', 'Alexandria'].every((n) => ownerOf(n)) && coastal > 100, `coast cities are no longer unowned (${coastal} given the polity beside them)`);
+const { build } = await import(pathToFileURL(`${repo}/data/build-city-tiles.mjs`).href);
+check(JSON.stringify(build().data) === JSON.stringify(tiles), 'city-tiles.json matches its inputs');
 const city = (n) => meta.cities.find((c) => c.n === n);
 check(!D.cityPopulation(city('Ao'), 1500) && D.cityPopulation(city('Ao'), -1200)?.held && D.cityPopulation(city('Ao'), 1975)?.value > 1e6, 'no city is invented between an ancient figure and a modern one');
 check(D.cityPopulation(city('London'), 800)?.value > 0, 'a gap that ends before 1800 is still bridged');
@@ -205,20 +223,7 @@ const added = meta.cities.filter((c) => c.src?.startsWith('Wikidata '));
 const sourceAudit = JSON.parse(readFileSync(`${repo}/data/research/bulk-source-audit.json`, 'utf8'));
 const expectedAdditions = 4 + sourceAudit.reduce((n, a) => n + a.cities.length, 0);
 check(added.length === expectedAdditions && added.every((c) => !D.cityPopulation(c, c.p[0] - 1) && !D.cityPopulation(c, 2027)), 'all added cities appear only within their source date bounds');
-let addedOwners = true;
-for (const c of added) for (let y = c.p[0]; y <= c.until; y++) {
-  const placed = C.placedCities(board, y, props).find((p) => p.q === c.q);
-  if (!placed || props[board.ownersAt(y, props)[board.slot[placed.h]]]?.q !== c.owner) addedOwners = false;
-}
-const shownNow = C.spacedCities(C.placedCities(board, 2026, props), 2026);
-check(addedOwners && added.filter((c) => shownNow.some((p) => p.q === c.q)).length >= 50, 'the larger city batch is visible and each addition has the right polity throughout its supported years');
-const testCity = (n, h, p) => ({ n, h, p: [2000, p], lng: 0, lat: 0 });
-const origin = G.hexAt(179.9, 0), wrappedNeighbour = G.hexAt(-179.9, 0);
-check(C.spacedCities([testCity('A', origin, 10), testCity('B', wrappedNeighbour, 1)], 2026).length === 1, 'city exclusion wraps across the date line');
-const radial = Array.from({ length: G.CELLS }, (_, h) => h).filter((h) => G.hexDistance(origin, h) === 3 || G.hexDistance(origin, h) === 4);
-const at3 = radial.find((h) => G.hexDistance(origin, h) === 3), at4 = radial.find((h) => G.hexDistance(origin, h) === 4);
-check(C.spacedCities([testCity('A', origin, 10), testCity('B', at3, 1)], 2026).length === 1 && C.spacedCities([testCity('A', origin, 10), testCity('B', at4, 1)], 2026).length === 2, 'three steps is excluded and four steps is allowed');
-
+check(C.cityTiles([{ name: 'A', h: G.hexAt(179.9, 0), great: false, pop: 2, near: 0, founded: 0 }, { name: 'B', h: G.hexAt(-179.9, 0), great: false, pop: 1, near: 0, founded: 0 }]).length === 1, 'city spacing wraps across the date line');
 const modernBaked = JSON.parse(B.bake());
 const modern = R.tileEconomy(board, 2022, props, mad, food, gridFor(2022), modernBaked);
 let wealthConserves = true, wealthCoverage = 0, unplacedWealth = 0;

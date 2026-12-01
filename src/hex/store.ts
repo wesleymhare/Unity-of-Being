@@ -5,6 +5,7 @@
 import { Board, blendPopulation, bracket, decodePopulation, landYields, type MaddisonCountry, type Meta } from './board-data.ts';
 import type { Research } from './research.ts';
 import { indexHappiness, type HappinessIndex } from './happiness.ts';
+import { applyCityOwners, type CityTiles } from './cities.ts';
 
 export interface HexData {
   board: Board;
@@ -19,6 +20,8 @@ export interface HexData {
   happiness: HappinessIndex;
   /** Fixed geographical name per hex, shared by all eras. */
   names: Record<string, string>;
+  /** Which tiles are city tiles in each era (public/data/hex/city-tiles.json). */
+  cityTiles: CityTiles;
 }
 
 let loading: Promise<HexData> | null = null;
@@ -31,18 +34,23 @@ export function loadHex(siteBase: string, maddison: () => Promise<Record<string,
       if (!r.ok) throw new Error(`${file}: HTTP ${r.status}`);
       return r;
     };
-    const [b, o, m, mad, eco, research, happiness, names] = await Promise.all([
+    const [b, o, m, mad, eco, research, happiness, names, cityTiles] = await Promise.all([
       get('hex/board.bin').then((r) => r.arrayBuffer()), get('hex/owners.bin').then((r) => r.arrayBuffer()),
       get('hex/meta.json').then((r) => r.json() as Promise<Meta>), maddison(),
       get('ecoregions.json').then((r) => r.json()).catch(() => null),
       get('hex/research.json').then((r) => r.json() as Promise<Research>).catch(() => null),
       get('hex/happiness.json').then((r) => r.json()).catch(() => []),
       get('hex/names.json').then((r) => r.json()).then((v) => v.names as Record<string, string>).catch(() => ({})),
+      get('hex/city-tiles.json').then((r) => r.json() as Promise<CityTiles>),
     ]);
     const board = new Board(b, o, m);
+    // Biome of each tile, for the terrain types (src/hex/board-data.ts, terrainOf).
+    board.biome = new Uint8Array(board.size);
+    if (eco) for (let s = 0; s < board.size; s++) { const e = eco.eco[board.eco[s] - 1]; if (e) board.biome[s] = e[1] + 1; }
+    board.cityOwners = (year, records, out) => applyCityOwners(cityTiles, board, year, records, out);
     const food = new Uint8Array(board.size), production = new Uint8Array(board.size);
     for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }
-    return { board, maddison: mad, eco, food, production, research, happiness: indexHappiness(happiness), names };
+    return { board, maddison: mad, eco, food, production, research, happiness: indexHappiness(happiness), names, cityTiles };
   })();
   loading.catch(() => { loading = null; });
   return loading;

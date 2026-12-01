@@ -3,6 +3,7 @@
  * rivers, elevation (data/build-painted.py), climate and the historical city list.
  */
 import { cityPopulation, type Meta } from '../hex/board-data.ts';
+import { citiesAt, type CityTiles } from '../hex/cities.ts';
 import type { Geography, Line, Town } from './render.ts';
 
 export const mercX = (lng: number): number => (lng + 180) / 360;
@@ -92,7 +93,7 @@ export interface Atlas {
 /** `base` is the app's base address, absolute when called from a worker. */
 export async function loadAtlas(base: string): Promise<Atlas> {
   const json = async <T>(path: string): Promise<T> => (await fetchOk(base + path)).json() as Promise<T>;
-  const meta = await json<Meta>('data/hex/meta.json');
+  const [meta, cityTiles] = await Promise.all([json<Meta>('data/hex/meta.json'), json<CityTiles>('data/hex/city-tiles.json')]);
   const [land, lakes, rivers, height, climateAt, polities] = await Promise.all([
     json<Collection>('data/land.geojson'), json<Collection>('data/lakes.geojson'), json<Collection>('data/rivers.geojson'),
     elevation(`${base}data/painted/height.png`), climate(`${base}data/koppen.bin`, meta.koppen),
@@ -107,9 +108,12 @@ export async function loadAtlas(base: string): Promise<Atlas> {
   const water = lakes.features.map((f) => ({ drained: f.properties?.e, lines: rings(f.geometry).map(toLine) }));
   return {
     at: (year) => ({ ...common, lakes: water.filter((l) => l.drained === undefined || l.drained >= year).flatMap((l) => l.lines) }),
-    towns: (year) => meta.cities.flatMap((c) => {
-      const pop = cityPopulation(c, year);
-      return pop ? [{ name: c.n, x: mercX(c.lng), y: mercY(c.lat), pop: pop.value }] : [];
+    // The same city tiles as the Tiles view, drawn at their own positions. A place with no recorded figure gets a
+    // nominal drawing size (never shown as a number): larger when it was a great city of the era.
+    towns: (year) => citiesAt(cityTiles, year).map((c) => {
+      const record = c.record === undefined ? undefined : meta.cities[c.record];
+      const pop = record ? cityPopulation(record, year)?.value : undefined;
+      return { name: c.name, x: mercX(c.lng), y: mercY(c.lat), pop: Math.max(pop ?? 15000, c.great ? 130000 : 0) };
     }),
     realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
       // The same cut as src/labels.ts: a shape under 26 pixels gets no name.

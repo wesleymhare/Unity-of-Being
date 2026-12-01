@@ -80,6 +80,8 @@ export class Board {
     }
   }
 
+  /** RESOLVE biome of each listed hex, 1-based (0 = none); filled by src/hex/store.ts from ecoregions.json. */
+  biome = new Uint8Array(0);
   get size(): number { return this.hexes.length; }
   /** Base land type the era's climate gives a hex when it differs from today's (0 = none). */
   baseOverride = new Uint8Array(0);
@@ -104,37 +106,85 @@ export class Board {
     return decoded;
   }
 
+  /** Set once the city tiles are loaded (src/hex/store.ts): gives each city tile its proper owner. */
+  cityOwners?: (year: number, records: PolityRecord[], out: Int32Array) => Int32Array;
+
   /** Owner (polity record k, or -1) of every listed hex at a year. Smaller shapes are painted last,
    *  the same order Conquest uses, so a vassal or enclave shows over the realm around it. */
   ownersAt(year: number, records: PolityRecord[], out: Int32Array = new Int32Array(this.size)): Int32Array {
     out.fill(-1);
     const active = records.filter((p) => !p.g && p.s <= year && year <= p.e).sort((a, b) => b.sz - a.sz);
     for (const p of active) for (const h of this.hexesOf(p.k)) { const s = this.slot[h]; if (s >= 0 && this.isLand(s)) out[s] = p.k; }
-    return out;
+    return this.cityOwners?.(year, records, out) ?? out;
   }
 }
 
-// ---- Yields ---------------------------------------------------------------------------------------
-export interface Yields { food: number; production: number; why: string[] }
+// ---- Terrain types (owner, 30 Nov 2026: "more diverse terrain types", a grid of climate x form) ----------
+/** Climate rows and form columns; every land tile is one of each (docs/TILES.md, "Terrain types"). */
+export const CLIMATE = ['Grass', 'Plains', 'Tropical', 'Desert', 'Tundra', 'Snow'] as const;
+export const FORM = ['Flat', 'Vegetated', 'Wet', 'Rough', 'Mountain'] as const;
+/** Our names for the 30 types, [climate][form]. */
+export const TERRAIN_NAME: string[][] = [
+  ['Grassland', 'Woodland', 'Marsh', 'Grassy hills', 'Green mountains'],
+  ['Plains', 'Bushland', 'Water meadow', 'Dry hills', 'Highland mountains'],
+  ['Tropical grassland', 'Rainforest', 'Mangrove swamp', 'Jungle hills', 'Jungle mountains'],
+  ['Desert', 'Desert scrub', 'Oasis', 'Badlands', 'Desert mountains'],
+  ['Tundra', 'Boreal forest', 'Bog', 'Rocky tundra', 'Tundra mountains'],
+  ['Ice field', 'Snowy forest', 'Frozen marsh', 'Snowy rocks', 'Snow peaks'],
+];
+export interface Terrain { climate: number; form: number; /** trees or brush grow here (also on rough ground) */ trees: boolean; name: string }
 
-/** Food and production of a hex from its land (docs/TILES.md, "Yields"). Modern climate and terrain. */
+/** RESOLVE biome numbers (1-based, as Board.biome). */
+const BIOME = { tropicalMoist: 1, tropicalDry: 2, savanna: 3, flooded: 5, montaneGrass: 6, mediterranean: 7, mangrove: 9, rockIce: 15 };
+
+/**
+ * A land tile's type, from data the board already has: base land (Köppen class, shifted by the era's climate),
+ * vegetation, relief, rivers and the RESOLVE biome. Tropical = today's Köppen Af/Am, or Aw/As under tropical
+ * moist forest or mangrove; never where the era's climate has changed the tile.
+ */
+export function terrainOf(b: Board, i: number): Terrain {
+  const base = b.base(i), feature = b.feature(i), relief = b.relief[i], biome = b.biome[i] ?? 0;
+  const code = b.meta.koppen?.[b.koppen[i]] ?? '';
+  const tropical = !b.baseOverride[i] && (base === 1 || base === 2)
+    && (code === 'Af' || code === 'Am' || (code.startsWith('A') && (biome === BIOME.tropicalMoist || biome === BIOME.mangrove || feature === 3)));
+  const climate = base === 5 ? 5 : base === 4 ? 4 : base === 3 ? 3 : tropical ? 2 : base === 2 ? 1 : 0;
+  const brush = feature === 0 && (biome === BIOME.mediterranean || biome === BIOME.tropicalDry || (climate === 3 && biome === BIOME.savanna));
+  const trees = (feature >= 1 && feature <= 3) || brush;
+  const wet = feature === 4 || biome === BIOME.flooded || biome === BIOME.mangrove || (climate === 3 && b.river(i));
+  const rough = relief === 1 || biome === BIOME.montaneGrass || (biome === BIOME.rockIce && climate >= 4);
+  const form = relief === 2 ? 4 : wet ? 2 : rough ? 3 : trees ? 1 : 0;
+  const name = climate === 3 && form === 2 && b.river(i) ? 'River floodplain' : TERRAIN_NAME[climate][form];
+  return { climate, form, trees, name };
+}
+
+// ---- Yields ---------------------------------------------------------------------------------------
+export interface Yields { food: number; production: number; /** wealth from the land itself (desert scrub) */ wealth: number; why: string[] }
+
+/** Food and production of a climate on flat open ground. */
+const CLIMATE_YIELD: [number, number][] = [[2, 0], [1, 1], [2, 0], [0, 1], [1, 0], [0, 0]];
+
+/** Food, production and land wealth of a hex from its terrain type (docs/TILES.md, "Terrain types"). */
 export function landYields(b: Board, i: number): Yields {
-  const base = b.base(i), feature = b.feature(i), relief = b.relief[i], why: string[] = [];
-  if (base === LAKE) return { food: 2, production: 0, why: ['Lake: 2 food (fish)'] };
-  let food = [0, 2, 1, 0, 1, 0][base], production = base === 2 ? 1 : 0;
-  why.push(`${BASE[base]}: ${food} food${production ? `, ${production} production` : ''}`);
-  if (b.river(i)) {
-    const plus = base === 3 ? 3 : 1;
-    food += plus;
-    why.push(base === 3 ? 'River through desert (floodplain): +3 food' : 'River: +1 food');
+  if (b.base(i) === LAKE) return { food: 2, production: 0, wealth: 0, why: ['Lake: 2 food (fish)'] };
+  const t = terrainOf(b, i), why: string[] = [];
+  let [food, production] = CLIMATE_YIELD[t.climate], wealth = 0;
+  why.push(`${CLIMATE[t.climate]}: ${food} food, ${production} production`);
+  if (t.form === 4) { food = 0; production = 2; why.push('Mountains: no food, 2 production'); }
+  else {
+    if (t.form === 2) {
+      if (t.climate === 3) { food = 3; production = 0; why.push(`${t.name}: 3 food`); }
+      else { food += 1; production = 0; why.push(`${t.name}: +1 food, no production`); }
+    }
+    if (t.form === 3) { production += 1; why.push(`${t.name}: +1 production`); }
+    if (t.trees && t.form !== 2) {
+      if (t.climate === 3) { production = Math.max(0, production - 1); wealth += 1; why.push('Desert scrub: +1 wealth instead of production'); }
+      else if (t.climate === 2) { production += 1; food = Math.max(0, food - 1); why.push('Rainforest: +1 production, −1 food'); }
+      else { production += 1; why.push(`${t.climate === 1 ? 'Brush' : 'Forest'}: +1 production`); }
+    }
+    if (b.river(i) && !(t.climate === 3 && t.form === 2)) { food += 1; why.push('River: +1 food'); }
   }
-  if (b.coastal[i]) { food += 1; why.push('Coast or lake shore: +1 food'); }
-  if (feature === 1 || feature === 2) { production += 1; why.push(`${FEATURE[feature]}: +1 production`); }
-  if (feature === 3) { production += 1; food = Math.max(0, food - 1); why.push('Rainforest: +1 production, −1 food'); }
-  if (feature === 4) { food += 1; production = 0; why.push('Marsh: +1 food, no production'); }
-  if (relief === 1) { production += 1; why.push('Hills: +1 production'); }
-  if (relief === 2) { food = 0; production = Math.max(production, 2); why.push('Mountains: no food, 2 production'); }
-  return { food, production, why };
+  if (b.coastal[i] && t.form !== 4) { food += 1; why.push('Coast or lake shore: +1 food'); }
+  return { food, production, wealth, why };
 }
 
 // ---- Population and GDP (gold) ----------------------------------------------------------------------

@@ -79,3 +79,5 @@ a throwaway `--user-data-dir`).
 `makeStamps` in `stamps.ts` is the only place that makes stamps; each is an image plus the point that sits on
 the ground. Transparent PNGs of our own can replace them (art brief in [HANDOFF.md](HANDOFF.md); no loader
 yet).
+
+**Cities (30 Nov 2026, supersedes earlier notes):** Painted draws the same per-era city tiles as the Tiles view, at each place's own position ([TILES.md](TILES.md), "City tiles").

@@ -1,0 +1,632 @@
+# Format and sources: see west-asia.txt.
+
+# Mexico
+San Lorenzo 17.75 -94.76 -1200:-900 *
+La Venta 18.10 -94.04 -900:-400 *
+Tres Zapotes 18.47 -95.44 -900:900
+Monte Alban 17.04 -96.77 -500:800 *-100:700
+Cuicuilco 19.30 -99.18 -700:150
+Teotihuacan 19.69 -98.84 -100:750 *100:600
+Cholula 19.06 -98.31 -500 *600:900
+Tula 20.06 -99.34 700:1170 *900:1150
+Xochicalco 18.80 -99.30 650:900
+El Tajin 20.45 -97.38 100:1200 *800:1100
+Cacaxtla 19.24 -98.34 600:900
+Cantona 19.57 -97.49 100:900
+Tenochtitlan 19.43 -99.13 1325:1521 *1400:1521
+Mexico City 19.43 -99.13 1521 *1521:
+Texcoco 19.51 -98.88 1115
+Tlaxcala 19.32 -98.24 1300
+Puebla 19.04 -98.21 1531
+Toluca 19.29 -99.66 1300
+Cuernavaca 18.92 -99.23 1200
+Taxco 18.56 -99.61 1522
+Pachuca 20.12 -98.73 1450
+Queretaro 20.59 -100.39 1446
+Guanajuato 21.02 -101.26 1548
+Leon Mexico 21.12 -101.68 1576
+Irapuato 20.68 -101.35 1547
+Celaya 20.52 -100.81 1571
+San Miguel de Allende 20.91 -100.74 1542
+Morelia 19.71 -101.19 1541
+Tzintzuntzan 19.63 -101.58 1325:1600
+Uruapan 19.42 -102.06 1533
+Guadalajara 20.67 -103.35 1542
+Colima 19.24 -103.72 1523
+Tepic 21.50 -104.89 1531
+Aguascalientes 21.88 -102.29 1575
+Zacatecas 22.77 -102.58 1546
+Durango 24.02 -104.65 1563
+San Luis Potosi 22.15 -100.98 1592
+Saltillo 25.42 -101.00 1577
+Monterrey 25.69 -100.32 1596
+Monclova 26.91 -101.42 1689
+Torreon 25.54 -103.41 1893
+Piedras Negras 28.70 -100.52 1849
+Nuevo Laredo 27.48 -99.52 1848
+Reynosa 26.09 -98.28 1749
+Matamoros 25.87 -97.50 1774
+Ciudad Victoria 23.74 -99.15 1750
+Tampico 22.25 -97.86 1554
+Chihuahua 28.63 -106.08 1709
+Ciudad Juarez 31.74 -106.49 1659
+Parral 26.93 -105.67 1631
+Delicias 28.19 -105.47 1933
+Hermosillo 29.07 -110.96 1700
+Guaymas 27.92 -110.90 1769
+Ciudad Obregon 27.49 -109.94 1906
+Nogales 31.31 -110.95 1884
+Alamos 27.02 -108.93 1685
+Culiacan 24.81 -107.39 1531
+Mazatlan 23.25 -106.41 1531
+Los Mochis 25.79 -108.99 1893
+Mexicali 32.62 -115.45 1903
+Tijuana 32.51 -117.04 1889
+Ensenada 31.87 -116.60 1882
+Loreto 26.01 -111.35 1697
+La Paz Mexico 24.14 -110.31 1720
+Santa Rosalia 27.34 -112.27 1885
+Veracruz 19.17 -96.13 1519
+Xalapa 19.54 -96.91 1313
+Orizaba 18.85 -97.10 1457
+Coatzacoalcos 18.13 -94.46 1522
+Poza Rica 20.53 -97.45 1930
+Tuxpan 20.96 -97.40 1200
+Oaxaca 17.07 -96.72 1486
+Mitla 16.93 -96.36 200:1521
+Tehuantepec 16.32 -95.24 1100
+Salina Cruz 16.17 -95.20 1860
+Puerto Escondido 15.86 -97.07 1928
+Acapulco 16.86 -99.88 1550
+Chilpancingo 17.55 -99.50 1591
+Zihuatanejo 17.64 -101.55 1500
+Villahermosa 17.99 -92.93 1564
+Tuxtla Gutierrez 16.75 -93.12 1560
+San Cristobal de las Casas 16.74 -92.64 1528
+Tapachula 14.91 -92.26 1486
+Comitan 16.25 -92.13 1556
+Palenque 17.48 -92.05 -100:900 *600:800
+Yaxchilan 16.90 -90.96 350:810
+Tonina 16.90 -92.01 500:900
+Campeche 19.85 -90.53 1540
+Ciudad del Carmen 18.65 -91.83 1720
+Merida 20.97 -89.62 1542
+Dzibilchaltun 21.09 -89.60 -500:1500
+Uxmal 20.36 -89.77 600:1100 *850:950
+Chichen Itza 20.68 -88.57 600:1250 *900:1200
+Mayapan 20.63 -89.46 1220:1450 *1250:1440
+Valladolid Mexico 20.69 -88.20 1543
+Coba 20.49 -87.74 300:1500 *600:900
+Tulum 20.21 -87.43 1200:1550
+Cancun 21.16 -86.85 1970
+Chetumal 18.50 -88.30 1898
+Calakmul 18.11 -89.81 -300:900 *500:750
+Edzna 19.60 -90.23 -400:1450
+Becan 18.52 -89.47 -300:1200
+
+# Central America
+El Mirador 17.76 -89.92 -600:150 *-300:100
+Nakbe 17.67 -89.84 -900:100
+Tikal 17.22 -89.62 -400:900 *200:900
+Uaxactun 17.39 -89.63 -600:900
+Naranjo 17.13 -89.26 500:900
+Caracol 16.76 -89.12 -300:900 *500:700
+Lamanai 17.76 -88.65 -500:1700
+Xunantunich 17.09 -89.14 600:900
+Altun Ha 17.76 -88.35 -200:900
+Belize City 17.50 -88.20 1638
+Belmopan 17.25 -88.77 1970
+Flores 16.93 -89.89 1200
+Ceibal 16.51 -90.06 -900:900
+Dos Pilas 16.44 -90.30 629:830
+Cancuen 16.01 -90.04 600:800
+Kaminaljuyu 14.63 -90.55 -800:900 *-200:200
+Takalik Abaj 14.64 -91.74 -800:900
+Iximche 14.74 -90.99 1470:1524
+Utatlan 15.02 -91.17 1400:1524
+Zaculeu 15.33 -91.49 250:1525
+Antigua Guatemala 14.56 -90.73 1527 *1543:1773
+Guatemala City 14.63 -90.51 1776
+Quetzaltenango 14.84 -91.52 1524
+Coban 15.47 -90.37 1538
+Escuintla 14.30 -90.79 1520
+Puerto Barrios 15.73 -88.59 1895
+Quirigua 15.27 -89.04 200:900
+Copan 14.84 -89.14 -200:900 *600:800
+Joya de Ceren 13.83 -89.36 600:900
+Tazumal 13.98 -89.67 100:1200
+San Salvador 13.69 -89.22 1525
+Santa Ana El Salvador 13.99 -89.56 1569
+San Miguel 13.48 -88.18 1530
+Tegucigalpa 14.07 -87.19 1578
+Comayagua 14.45 -87.64 1537
+San Pedro Sula 15.50 -88.03 1536
+Trujillo Honduras 15.92 -85.95 1525
+La Ceiba 15.78 -86.79 1877
+Choluteca 13.30 -87.19 1535
+Juticalpa 14.66 -86.22 1620
+Puerto Lempira 15.27 -83.77 1900
+Leon Nicaragua 12.44 -86.88 1524
+Managua 12.14 -86.25 1819
+Granada Nicaragua 11.93 -85.96 1524
+Matagalpa 12.93 -85.92 1700
+Bluefields 12.01 -83.76 1700
+Puerto Cabezas 14.03 -83.39 1900
+Rivas 11.44 -85.83 1736
+San Jose Costa Rica 9.93 -84.08 1737
+Cartago 9.86 -83.92 1563
+Liberia Costa Rica 10.63 -85.44 1769
+Limon 9.99 -83.03 1854
+Puntarenas 9.98 -84.83 1800
+Guayabo 9.97 -83.69 -1000:1400
+Golfito 8.64 -83.17 1938
+Panama City 8.98 -79.52 1519
+Colon Panama 9.36 -79.90 1850
+Portobelo 9.55 -79.65 1597
+David 8.43 -82.43 1602
+Santiago Panama 8.10 -80.98 1636
+Chitre 7.96 -80.43 1848
+Sitio Conte 8.43 -80.35 450:900
+Santa Maria la Antigua 8.25 -77.00 1510:1524
+La Palma Panama 8.41 -78.15 1700
+
+# Caribbean
+Havana 23.11 -82.37 1519 *1600:
+Santiago de Cuba 20.02 -75.82 1515
+Camaguey 21.38 -77.92 1514
+Santa Clara Cuba 22.41 -79.96 1689
+Trinidad Cuba 21.80 -79.98 1514
+Holguin 20.89 -76.26 1545
+Bayamo 20.38 -76.64 1513
+Guantanamo 20.14 -75.21 1819
+Matanzas 23.05 -81.58 1693
+Cienfuegos 22.15 -80.45 1819
+Pinar del Rio 22.42 -83.70 1669
+Ciego de Avila 21.84 -78.76 1840
+Baracoa 20.35 -74.50 1511
+Kingston Jamaica 17.97 -76.79 1692
+Spanish Town 17.99 -76.96 1534
+Montego Bay 18.47 -77.92 1655
+Port-au-Prince 18.54 -72.34 1749
+Cap-Haitien 19.76 -72.20 1670
+Les Cayes 18.19 -73.75 1720
+Gonaives 19.45 -72.69 1738
+Santo Domingo 18.47 -69.90 1496 *1500:1600
+La Isabela 19.89 -71.08 1493:1498
+Santiago de los Caballeros 19.45 -70.69 1495
+La Vega 19.22 -70.53 1495
+Puerto Plata 19.79 -70.69 1502
+Barahona 18.21 -71.10 1802
+San Juan Puerto Rico 18.47 -66.11 1521
+Ponce 18.01 -66.61 1692
+Mayaguez 18.20 -67.14 1760
+Nassau 25.06 -77.35 1670
+Freeport Bahamas 26.53 -78.70 1955
+Matthew Town 20.95 -73.67 1800
+Cockburn Town 21.46 -71.14 1681
+George Town Cayman 19.29 -81.38 1735
+Hamilton Bermuda 32.29 -64.78 1790
+Charlotte Amalie 18.34 -64.93 1666
+Basseterre 17.30 -62.72 1627
+St. John's Antigua 17.12 -61.85 1632
+Basse-Terre Guadeloupe 16.00 -61.73 1643
+Pointe-a-Pitre 16.24 -61.53 1759
+Roseau 15.30 -61.39 1690
+Fort-de-France 14.60 -61.07 1638
+Castries 14.01 -60.99 1650
+Kingstown 13.16 -61.22 1722
+Bridgetown 13.10 -59.62 1628
+St. George's Grenada 12.05 -61.75 1650
+Port of Spain 10.65 -61.51 1560
+San Fernando Trinidad 10.28 -61.46 1786
+Willemstad 12.11 -68.93 1634
+Oranjestad 12.52 -70.04 1796
+
+# Colombia, Venezuela, Guianas
+Ciudad Perdida 11.04 -73.93 800:1600
+San Agustin 1.88 -76.28 -100:900
+Bogota 4.71 -74.07 1538 *1900:
+Bacata 4.66 -74.09 800:1538
+Tunja 5.54 -73.36 1000
+Sogamoso 5.71 -72.93 800
+Medellin 6.25 -75.57 1616
+Santa Fe de Antioquia 6.56 -75.83 1541
+Cali 3.45 -76.53 1536
+Popayan 2.44 -76.61 1537
+Pasto 1.21 -77.28 1537
+Cartagena 10.40 -75.51 1533 *1550:1800
+Santa Marta 11.24 -74.20 1525
+Barranquilla 10.97 -74.80 1800
+Riohacha 11.54 -72.91 1535
+Valledupar 10.46 -73.25 1550
+Mompox 9.24 -74.43 1537
+Monteria 8.75 -75.88 1777
+Sincelejo 9.30 -75.40 1700
+Turbo 8.09 -76.73 1840
+Cucuta 7.89 -72.50 1733
+Bucaramanga 7.12 -73.12 1622
+Barrancabermeja 7.07 -73.85 1900
+Manizales 5.07 -75.52 1849
+Pereira 4.81 -75.69 1863
+Armenia Colombia 4.53 -75.68 1889
+Ibague 4.44 -75.24 1550
+Neiva 2.93 -75.28 1612
+Villavicencio 4.14 -73.63 1840
+Yopal 5.34 -72.40 1915
+Florencia 1.61 -75.61 1902
+Mocoa 1.15 -76.65 1563
+Leticia -4.22 -69.94 1867
+Quibdo 5.69 -76.66 1648
+Buenaventura 3.88 -77.03 1540
+Tumaco 1.81 -78.76 1610
+Arauca 7.08 -70.76 1780
+Puerto Carreno 6.19 -67.49 1922
+San Jose del Guaviare 2.57 -72.64 1960
+Mitu 1.25 -70.23 1936
+Inirida 3.87 -67.92 1963
+Cumana 10.46 -64.17 1515
+Coro 11.40 -69.68 1527
+Caracas 10.49 -66.88 1567
+Valencia Venezuela 10.16 -68.00 1555
+Maracay 10.25 -67.60 1701
+Barquisimeto 10.07 -69.32 1552
+Maracaibo 10.65 -71.64 1574
+Merida Venezuela 8.60 -71.15 1558
+San Cristobal Venezuela 7.77 -72.23 1561
+Trujillo Venezuela 9.37 -70.43 1557
+Barinas 8.62 -70.21 1577
+Guanare 9.04 -69.75 1591
+San Fernando de Apure 7.89 -67.47 1788
+Puerto Ayacucho 5.66 -67.62 1924
+Barcelona Venezuela 10.13 -64.69 1671
+Maturin 9.75 -63.18 1760
+Ciudad Bolivar 8.12 -63.55 1764
+Ciudad Guayana 8.35 -62.65 1952
+Upata 8.01 -62.40 1762
+Santa Elena de Uairen 4.60 -61.11 1923
+Tucupita 9.06 -62.05 1848
+Porlamar 10.96 -63.85 1536
+Georgetown 6.80 -58.16 1781
+New Amsterdam Guyana 6.25 -57.52 1740
+Linden 6.01 -58.31 1920
+Lethem 3.38 -59.80 1920
+Paramaribo 5.87 -55.17 1613
+Nieuw Nickerie 5.94 -56.99 1879
+Cayenne 4.94 -52.33 1643
+Saint-Laurent-du-Maroni 5.50 -54.03 1858
+
+# Ecuador, Peru, Bolivia
+Quito -0.18 -78.47 500 *1500:1534
+Ingapirca -2.54 -78.87 1000:1600
+Cuenca Ecuador -2.90 -79.00 1557
+Guayaquil -2.19 -79.89 1538
+Manta -0.95 -80.72 500
+Esmeraldas 0.96 -79.65 1526
+Portoviejo -1.05 -80.45 1535
+Machala -3.26 -79.96 1750
+Loja -3.99 -79.20 1548
+Ibarra 0.35 -78.12 1606
+Latacunga -0.93 -78.62 1534
+Ambato -1.25 -78.62 1535
+Riobamba -1.67 -78.65 1534
+Tena -0.99 -77.81 1560
+Macas -2.31 -78.12 1575
+Puyo -1.49 -78.00 1899
+Puerto Francisco de Orellana -0.47 -76.99 1950
+Nueva Loja 0.09 -76.89 1971
+Puerto Ayora -0.74 -90.31 1926
+Caral -10.89 -77.52 -3000:-1800 *-2600:-2000
+Sechin Alto -9.47 -78.27 -1800:-900
+Chavin de Huantar -9.59 -77.18 -900:-200 *-900:-300
+Cahuachi -14.82 -75.12 100:500
+Moche -8.13 -78.99 100:800 *200:700
+Pampa Grande -6.76 -79.47 550:750
+Sipan -6.80 -79.60 100:700
+Tucume -6.51 -79.85 1000:1532
+Batan Grande -6.47 -79.80 750:1375
+Chan Chan -8.11 -79.07 850:1470 *1100:1470
+Huari -13.06 -74.20 500:1100 *600:900
+Pikillacta -13.62 -71.71 550:900
+Pachacamac -12.26 -76.90 200:1533
+Cusco -13.53 -71.97 1100 *1400:1572
+Machu Picchu -13.16 -72.55 1450:1572
+Ollantaytambo -13.26 -72.26 1440
+Vilcashuaman -13.65 -73.95 1450
+Huanuco Pampa -9.88 -76.81 1460:1572
+Cajamarca -7.16 -78.51 -200
+Kuelap -6.42 -77.92 600:1570
+Chachapoyas -6.23 -77.87 1538
+Lima -12.05 -77.04 1535 *1550:
+Callao -12.06 -77.15 1537
+Trujillo Peru -8.11 -79.03 1534
+Chiclayo -6.77 -79.84 1560
+Piura -5.19 -80.63 1532
+Tumbes -3.57 -80.45 1100
+Chimbote -9.08 -78.59 1835
+Huaraz -9.53 -77.53 1574
+Huanuco -9.93 -76.24 1539
+Cerro de Pasco -10.68 -76.26 1578
+Huancayo -12.07 -75.20 1572
+Jauja -11.78 -75.50 1534
+Huancavelica -12.79 -74.97 1571
+Ayacucho -13.16 -74.22 1540
+Abancay -13.64 -72.88 1574
+Ica -14.07 -75.73 1563
+Pisco -13.71 -76.20 1640
+Nazca -14.83 -74.94 1591
+Arequipa -16.41 -71.54 1540
+Camana -16.62 -72.71 1539
+Moquegua -17.19 -70.93 1541
+Tacna -18.01 -70.25 1535
+Ilo -17.64 -71.34 1600
+Puno -15.84 -70.02 1668
+Juliaca -15.50 -70.13 1600
+Pucara -15.04 -70.37 -500:300
+Puerto Maldonado -12.59 -69.19 1902
+Pucallpa -8.38 -74.55 1883
+Tarapoto -6.49 -76.36 1782
+Moyobamba -6.03 -76.97 1540
+Iquitos -3.75 -73.25 1757
+Yurimaguas -5.90 -76.12 1709
+Nauta -4.51 -73.58 1830
+Tiwanaku -16.55 -68.67 -200:1100 *500:1000
+La Paz -16.50 -68.13 1548
+Oruro -17.97 -67.11 1606
+Potosi -19.58 -65.75 1545 *1570:1700
+Sucre -19.03 -65.26 1538
+Cochabamba -17.39 -66.16 1571
+Santa Cruz de la Sierra -17.78 -63.18 1561
+Tarija -21.53 -64.73 1574
+Trinidad Bolivia -14.83 -64.90 1686
+Cobija -11.03 -68.77 1906
+Riberalta -11.01 -66.06 1880
+Guayaramerin -10.83 -65.36 1892
+Uyuni -20.46 -66.83 1889
+Tupiza -21.44 -65.72 1574
+Villazon -22.09 -65.59 1910
+Camiri -20.04 -63.52 1930
+San Ignacio de Velasco -16.37 -60.96 1748
+Puerto Suarez -18.96 -57.80 1875
+
+# Brazil
+Salvador -12.97 -38.50 1549 *1600:1800
+Rio de Janeiro -22.91 -43.17 1565 *1763:
+Sao Paulo -23.55 -46.63 1554 *1900:
+Santos -23.96 -46.33 1546
+Sao Vicente -23.96 -46.39 1532
+Campinas -22.91 -47.06 1774
+Sorocaba -23.50 -47.46 1654
+Ribeirao Preto -21.18 -47.81 1856
+Sao Jose do Rio Preto -20.81 -49.38 1852
+Bauru -22.31 -49.06 1896
+Presidente Prudente -22.13 -51.39 1917
+Aracatuba -21.21 -50.43 1908
+Sao Jose dos Campos -23.18 -45.89 1767
+Taubate -23.03 -45.56 1645
+Paraty -23.22 -44.71 1667
+Niteroi -22.88 -43.10 1573
+Petropolis -22.51 -43.18 1843
+Campos dos Goytacazes -21.76 -41.32 1677
+Cabo Frio -22.88 -42.02 1615
+Vitoria -20.32 -40.34 1551
+Linhares -19.39 -40.07 1800
+Belo Horizonte -19.92 -43.94 1897
+Ouro Preto -20.39 -43.50 1698 *1720:1800
+Mariana -20.38 -43.42 1696
+Sao Joao del Rei -21.14 -44.26 1704
+Diamantina -18.25 -43.60 1713
+Juiz de Fora -21.76 -43.35 1850
+Uberlandia -18.92 -48.28 1888
+Uberaba -19.75 -47.93 1820
+Montes Claros -16.73 -43.86 1769
+Governador Valadares -18.85 -41.95 1884
+Teofilo Otoni -17.86 -41.51 1853
+Paracatu -17.22 -46.87 1744
+Pouso Alegre -22.23 -45.94 1750
+Varginha -21.55 -45.43 1800
+Curitiba -25.43 -49.27 1693
+Paranagua -25.52 -48.51 1648
+Ponta Grossa -25.09 -50.16 1823
+Londrina -23.31 -51.16 1929
+Maringa -23.42 -51.93 1947
+Cascavel -24.96 -53.46 1928
+Foz do Iguacu -25.52 -54.59 1889
+Guarapuava -25.40 -51.46 1819
+Florianopolis -27.60 -48.55 1673
+Joinville -26.30 -48.85 1851
+Blumenau -26.92 -49.07 1850
+Lages -27.82 -50.33 1766
+Chapeco -27.10 -52.62 1917
+Criciuma -28.68 -49.37 1880
+Porto Alegre -30.03 -51.23 1742
+Rio Grande -32.04 -52.10 1737
+Pelotas -31.77 -52.34 1780
+Santa Maria -29.68 -53.81 1797
+Caxias do Sul -29.17 -51.18 1875
+Passo Fundo -28.26 -52.41 1827
+Uruguaiana -29.75 -57.09 1843
+Bage -31.33 -54.11 1811
+Santo Angelo -28.30 -54.26 1706
+Brasilia -15.79 -47.88 1956 *1960:
+Goiania -16.69 -49.26 1933
+Anapolis -16.33 -48.95 1870
+Goias -15.93 -50.14 1727
+Rio Verde -17.80 -50.93 1846
+Cuiaba -15.60 -56.10 1719
+Caceres -16.07 -57.68 1778
+Rondonopolis -16.47 -54.64 1915
+Sinop -11.86 -55.50 1974
+Barra do Garcas -15.89 -52.26 1924
+Vila Bela -15.01 -59.95 1752
+Campo Grande -20.46 -54.62 1872
+Corumba -19.01 -57.65 1778
+Dourados -22.22 -54.81 1914
+Tres Lagoas -20.75 -51.68 1915
+Palmas -10.18 -48.33 1989
+Araguaina -7.19 -48.21 1925
+Porto Nacional -10.71 -48.42 1738
+Gurupi -11.73 -49.07 1958
+Recife -8.05 -34.90 1537 *1630:1700
+Olinda -8.01 -34.86 1535
+Caruaru -8.28 -35.98 1789
+Petrolina -9.39 -40.50 1840
+Maceio -9.67 -35.74 1706
+Penedo -10.29 -36.59 1560
+Aracaju -10.91 -37.07 1855
+Sao Cristovao -11.01 -37.21 1590
+Feira de Santana -12.27 -38.97 1730
+Ilheus -14.79 -39.05 1536
+Porto Seguro -16.45 -39.06 1535
+Vitoria da Conquista -14.86 -40.84 1783
+Juazeiro -9.43 -40.50 1706
+Jequie -13.86 -40.08 1880
+Barreiras -12.15 -44.99 1891
+Bom Jesus da Lapa -13.26 -43.42 1691
+Joao Pessoa -7.12 -34.86 1585
+Campina Grande -7.23 -35.88 1697
+Natal -5.79 -35.21 1599
+Mossoro -5.19 -37.34 1772
+Fortaleza -3.73 -38.53 1612
+Sobral -3.69 -40.35 1756
+Juazeiro do Norte -7.21 -39.32 1827
+Iguatu -6.36 -39.30 1830
+Teresina -5.09 -42.80 1852
+Parnaiba -2.90 -41.78 1711
+Picos -7.08 -41.47 1850
+Floriano -6.77 -43.02 1897
+Sao Luis -2.53 -44.31 1612
+Imperatriz -5.53 -47.48 1852
+Caxias Maranhao -4.86 -43.36 1735
+Balsas -7.53 -46.04 1880
+Belem -1.46 -48.50 1616
+Santarem Brazil -2.44 -54.71 1661
+Maraba -5.37 -49.12 1898
+Altamira -3.20 -52.21 1880
+Itaituba -4.28 -55.98 1856
+Redencao -8.03 -50.03 1970
+Obidos -1.92 -55.52 1697
+Marajo 0.00 -49.50 400:1600
+Macapa 0.03 -51.07 1758
+Oiapoque 3.84 -51.83 1900
+Manaus -3.12 -60.02 1669 *1890:1915
+Parintins -2.63 -56.74 1796
+Itacoatiara -3.14 -58.44 1759
+Tefe -3.37 -64.72 1718
+Coari -4.09 -63.14 1759
+Manicore -5.81 -61.30 1800
+Humaita -7.51 -63.02 1869
+Barcelos -0.97 -62.93 1728
+Sao Gabriel da Cachoeira -0.13 -67.09 1761
+Tabatinga -4.25 -69.94 1766
+Eirunepe -6.66 -69.87 1890
+Labrea -7.26 -64.80 1871
+Boa Vista 2.82 -60.67 1890
+Porto Velho -8.76 -63.90 1907
+Ji-Parana -10.88 -61.95 1915
+Vilhena -12.74 -60.15 1960
+Guajara-Mirim -10.78 -65.34 1880
+Rio Branco -9.97 -67.81 1882
+Cruzeiro do Sul -7.63 -72.67 1904
+
+# Chile, Argentina, Uruguay, Paraguay
+Santiago -33.45 -70.67 1541 *1850:
+Valparaiso -33.05 -71.62 1536
+Arica -18.48 -70.31 1541
+Iquique -20.21 -70.15 1700
+Antofagasta -23.65 -70.40 1868
+Calama -22.46 -68.93 1700
+San Pedro de Atacama -22.91 -68.20 -500
+Copiapo -27.37 -70.33 1744
+La Serena -29.90 -71.25 1544
+Ovalle -30.60 -71.20 1831
+Rancagua -34.17 -70.74 1743
+Talca -35.43 -71.66 1742
+Chillan -36.61 -72.10 1580
+Concepcion -36.83 -73.05 1550
+Los Angeles Chile -37.47 -72.35 1739
+Temuco -38.74 -72.60 1881
+Valdivia -39.81 -73.25 1552
+Osorno -40.57 -73.13 1558
+Puerto Montt -41.47 -72.94 1853
+Castro -42.48 -73.76 1567
+Coyhaique -45.57 -72.07 1929
+Punta Arenas -53.16 -70.91 1848
+Puerto Natales -51.73 -72.49 1911
+Hanga Roa -27.15 -109.43 1200
+Buenos Aires -34.60 -58.38 1580 *1850:
+La Plata -34.92 -57.95 1882
+Mar del Plata -38.00 -57.56 1874
+Bahia Blanca -38.72 -62.27 1828
+Rosario -32.95 -60.65 1793
+Santa Fe Argentina -31.63 -60.70 1573
+Parana -31.73 -60.52 1730
+Concordia -31.39 -58.02 1832
+Cordoba Argentina -31.42 -64.18 1573
+Rio Cuarto -33.12 -64.35 1786
+Villa Maria -32.41 -63.24 1867
+San Luis -33.30 -66.34 1594
+Mendoza -32.89 -68.84 1561
+San Rafael -34.61 -68.33 1805
+San Juan -31.54 -68.53 1562
+La Rioja -29.41 -66.86 1591
+Catamarca -28.47 -65.78 1683
+Tucuman -26.83 -65.20 1565
+Quilmes Ruins -26.47 -66.04 850:1667
+Santiago del Estero -27.78 -64.26 1553
+Salta -24.79 -65.41 1582
+Jujuy -24.19 -65.30 1593
+Oran Argentina -23.13 -64.32 1794
+Tartagal -22.52 -63.80 1924
+Resistencia -27.45 -58.99 1878
+Saenz Pena -26.79 -60.44 1912
+Corrientes -27.47 -58.83 1588
+Goya -29.14 -59.26 1807
+Paso de los Libres -29.71 -57.09 1843
+Posadas -27.37 -55.90 1615
+Formosa -26.18 -58.17 1879
+Santa Rosa -36.62 -64.29 1892
+General Pico -35.66 -63.76 1905
+Tandil -37.32 -59.14 1823
+Olavarria -36.89 -60.32 1867
+Pergamino -33.89 -60.57 1749
+Junin -34.59 -60.95 1827
+Neuquen -38.95 -68.06 1904
+San Martin de los Andes -40.16 -71.35 1898
+Zapala -38.90 -70.07 1913
+Viedma -40.81 -63.00 1779
+Bariloche -41.13 -71.31 1895
+General Roca -39.03 -67.58 1879
+San Antonio Oeste -40.73 -64.95 1905
+Trelew -43.25 -65.31 1886
+Puerto Madryn -42.77 -65.04 1865
+Comodoro Rivadavia -45.86 -67.48 1901
+Esquel -42.91 -71.32 1906
+Puerto Deseado -47.75 -65.90 1884
+San Julian -49.31 -67.73 1901
+Perito Moreno -46.59 -70.93 1920
+Rio Gallegos -51.62 -69.22 1885
+El Calafate -50.34 -72.26 1927
+Ushuaia -54.80 -68.30 1884
+Rio Grande Argentina -53.79 -67.71 1921
+Stanley -51.70 -57.85 1843
+Montevideo -34.90 -56.19 1724
+Colonia del Sacramento -34.46 -57.84 1680
+Salto Uruguay -31.38 -57.96 1756
+Paysandu -32.32 -58.08 1756
+Rivera -30.91 -55.55 1862
+Tacuarembo -31.71 -55.98 1832
+Melo -32.37 -54.17 1795
+Treinta y Tres -33.23 -54.38 1853
+Maldonado -34.90 -54.95 1757
+Mercedes Uruguay -33.25 -58.03 1788
+Durazno -33.38 -56.52 1821
+Asuncion -25.29 -57.64 1537
+Encarnacion -27.33 -55.87 1615
+Villarrica -25.75 -56.44 1570
+Concepcion Paraguay -23.41 -57.43 1773
+Ciudad del Este -25.51 -54.61 1957
+Pedro Juan Caballero -22.55 -55.73 1899
+Pilar Paraguay -26.86 -58.30 1779
+Filadelfia -22.35 -60.03 1930
+Mariscal Estigarribia -22.03 -60.61 1932
+Fuerte Olimpo -21.04 -57.87 1792

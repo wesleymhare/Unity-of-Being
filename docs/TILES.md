@@ -40,13 +40,46 @@ GitHub Desktop's Electron, see `docs/THEMATIC-LENSES.md`). Rerun the build after
 ### Fixed geographical tile names (owner, 29 Nov 2026)
 Latest owner rule: **no two tile titles may be the same**. Names stay fixed across eras and never change terrain. `python data/name-tiles.py` uses the authoritative JS grid through `data/tile-name-grid.mjs`. It writes `public/data/hex/names.json` and `data/research/tile-names-audit.json`.
 
-Current output: **84,551 unique titles**, checked after Unicode normalisation and uppercase display. **24,676 tiles have exact-tile settlement names**: 5,987 from Natural Earth and 18,689 more from GeoNames cities500. Same modern country where known. 2,771 settlement tiles need administrative region/country or coordinate disambiguation. The remaining 59,875 use explicit `Tile · latitude, longitude` locators. Those are honest identifiers, **not researched toponyms**. No Near guesses or broad physical labels remain. A settlement label does not imply it existed in every era or filled the whole tile.
+**30 Nov update (supersedes the counts below):** a third source now names tiles that have no town: any GeoNames
+place or natural feature whose point is inside the hex (`data/raw/geonames-all/allCountries.zip`, downloaded with
+the owner's yes; CC BY 4.0). 67,742 tiles are named and 16,809, mostly far north, keep coordinate locators.
+`name-tiles.py` finds Node itself (GitHub Desktop's Electron) and checks its hex maths against `grid.ts`.
+
+29 Nov output: **84,551 unique titles**, checked after Unicode normalisation and uppercase display. **24,676 tiles have exact-tile settlement names**: 5,987 from Natural Earth and 18,689 more from GeoNames cities500. Same modern country where known. 2,771 settlement tiles need administrative region/country or coordinate disambiguation. The remaining 59,875 use explicit `Tile · latitude, longitude` locators. Those are honest identifiers, **not researched toponyms**. No Near guesses or broad physical labels remain. A settlement label does not imply it existed in every era or filled the whole tile.
 
 Inputs: `data/raw/low-hanging-fruit/natural-earth-populated-places.geojson` (7,342 points), Natural Earth public domain; `data/raw/geonames/cities500.zip`, countryInfo.txt and admin1CodesASCII.txt from https://download.geonames.org/export/dump/ (CC BY 4.0, commercial use with credit). GeoNames live settlements/administrative seats only: PPL/PPLC/PPLG/PPLA*, not suburb, abandoned or historical-only feature codes. Both point sources must fall inside the exact authoritative JS hex. Natural Earth remains preferred where supported. Undated populations rank names only, never fill numerical population. GeoNames modification dates are not observation dates. Names/source credits and licence links appear in Help and every tile card. Reviewed Wikidata CC0 English labels correct selected aliases, including Nur-Sultan to Astana, via tracked current-city-labels.json. The raw label snapshot hash/revisions are retained; a label does not establish city existence in earlier eras. Source and board/owner SHA256s are in the audit. Generate names alone after a board change; do not rebuild terrain just to rename tiles. The earlier physical/nearest naming method is superseded.
 
 **Owner Channel correction:** `data/hex-sea-overrides.json` marks hex 74562 (1.40625 E, 51.11569 N) sea. The coarse city-forced-land step had included Dover/Folkestone's shared hex in the Channel crossing. `data/remove-channel-bridge.mjs` removes only this board record and its matching population codes, and removes it from compressed owner lists; Dover and Folkestone remain on nearest remaining coastal land hex 74561 with original population series. All other terrain bytes and population codes are preserved. `data/build-hexes.mjs` applies the same explicit overrides after city land placement, so future full builds cannot restore the bridge. Tests assert that exact tile is sea and England cannot reach Paris by land hex adjacency. This is the only authorised terrain correction; do not change other terrain to supply names.
 
 **Global value vetting:** food, production and unsupported wealth are TBD in cards, full banners, yield plates and numeric lens legends. Auto-inferred market/farm districts are withheld. Nonpopulation legacy AI stats are archived; see FILL-VALUES.md. Internal gameplay estimates remain simulation inputs, not researched values. Population, terrain facts and sourced capital flags stay available. No style/layout redesign.
+
+### City tiles (owner, 30 Nov 2026; supersedes the spacing and ownership rules below)
+Owner: "demarcate what tiles are city tiles per era", "same cities per era", "2-4 tiles apart ideally unless its
+like a major major close to soemthing else", then "we need to place more cities first".
+
+- **One fixed set per history era** (`src/data/history-eras.json`), baked to `public/data/hex/city-tiles.json` by
+  `data/build-city-tiles.mjs`. Tiles and Painted read the same file; the regular map draws no cities.
+- **Sources:** hand-written lists in `data/cities/*.txt` (about 5,900 places: name, position, years lived, `*`
+  great-city years; **approximate, from general knowledge, not cited research**) plus the recorded cities in
+  `meta.json`, which keep their population figures.
+- **In an era** if lived at the era's middle year, or great at any time during it. A city founded late in a long era
+  therefore shows from the era's start (Baghdad in 336 BCE to 842 CE), and one founded just after the middle waits
+  for the next era.
+- **Spacing:** ordinary city tiles never touch (two steps or more); great cities may sit side by side. A recorded
+  figure of a million or more also counts as great. One city per tile. Order: great, great in some era, recorded
+  population, population grid on and round the tile, age.
+- A coast city on a sea tile moves to the nearest land tile within two steps; 63 small-island places have no
+  board tile and are left out (terrain unchanged).
+- **Population shown:** the recorded city figure where one covers the year, otherwise the tile's grid estimate
+  marked "≈". Painted uses a nominal drawing size for unrecorded places and shows no number.
+- **Owner:** a city tile belongs to the polity holding the city's own position (not the tile's centre), smallest
+  shape first. A port outside every border takes the polity within 0.25° if its tile would be unowned; with none
+  that close it stays unowned. Applied inside `Board.ownersAt` once the tiles load (`applyCityOwners`), so Tiles,
+  Conquest and edit agree; edit-painted tiles still win. This is consistency with our approximate borders, not
+  verified sovereignty. `data/build-city-ownership.py` and its metadata in meta.json are no longer used.
+
+Rebuild after editing a list: run `data/build-city-tiles.mjs` with Node. `data/test-tiles.mjs` fails if the file is
+stale, a city is off land, two ordinary cities touch or the sample cities go missing.
 
 ### City additions, ownership and spacing (29 Nov 2026)
 **30 Nov correction:** a city whose source point lies in no polygon (ports on the simplified coast, such as New

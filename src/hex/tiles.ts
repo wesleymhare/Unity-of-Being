@@ -11,7 +11,7 @@ import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
 import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
-import { placedCities, spacedCities } from './cities.ts';
+import { citiesAt, type CityTiles } from './cities.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
@@ -86,7 +86,8 @@ function groundPattern(b: Board, s: number): string {
   return ['', 'pat:grass', 'pat:plains', 'pat:desert', 'pat:tundra', 'pat:snow'][base];
 }
 
-interface CityState { city: City; pop: number; held: boolean; slot: number; growth?: number; rank: number }
+/** `pop` is the recorded city figure where there is one, else the tile's estimated people (`estimate`). */
+interface CityState { city: City; pop: number; held: boolean; estimate: boolean; great: boolean; slot: number; growth?: number; rank: number }
 interface District { h: number; kind: string; title: string; label: string; detail: string }
 
 export function initTiles(host: TilesHost) {
@@ -115,6 +116,7 @@ export function initTiles(host: TilesHost) {
   let economy: ResearchedEconomy | null = null, economyYear = NaN, economyGrid = false;
   let research: Research | null = null;
   let geographicNames: Record<string, string> = {};
+  let cityTiles: CityTiles | null = null;
   let filledMoods: HappinessIndex = new Map();
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
   let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
@@ -286,6 +288,7 @@ export function initTiles(host: TilesHost) {
     ecoNames = data.eco;
     research = data.research;
     geographicNames = data.names;
+    cityTiles = data.cityTiles;
     filledMoods = data.happiness;
     const eco = data.eco;
     // The Biomes lens's climate model, so tile terrain follows the history era (see applyClimate).
@@ -556,7 +559,7 @@ export function initTiles(host: TilesHost) {
     if (!world.override && owners && owners[c.slot] >= 0 && isCapital(c.city.h, owners[c.slot], host.polities())) return 'CAPITAL';
     const near = new Set([c.city.h]); neighbours(c.city.h, (j) => near.add(j));
     if (b.meta.wonders.some((w) => near.has(w.h) && w.k !== 'n' && wonderStands(w, year))) return 'WONDER CITY';
-    if (c.rank <= 5) return 'GREAT CITY';
+    if (c.great || (!c.estimate && c.rank <= 5)) return 'GREAT CITY';
     if (b.coastal[c.slot]) return 'PORT CITY';
     if (b.river(c.slot)) return 'RIVER CITY';
     return undefined;
@@ -565,14 +568,19 @@ export function initTiles(host: TilesHost) {
   function drawCities(b: Board, records: PolityRecord[], year: number): void {
     const era = year < 1500 ? 0 : year < 1870 ? 1 : 2;
     const list: CityState[] = [];
-    for (const city of spacedCities(placedCities(b, year, records), year)) {
-      const pop = cityPopulation(city, year), s = b.slot[city.h];
-      if (!pop || s < 0) continue;
+    // The era's fixed city tiles (docs/TILES.md, "City tiles"); a recorded figure shows where one exists.
+    for (const place of cityTiles ? citiesAt(cityTiles, year) : []) {
+      const s = b.slot[place.h];
+      if (s < 0) continue;
+      const record = place.record === undefined ? undefined : b.meta.cities[place.record];
+      const city: City = { ...(record ?? { p: [] }), n: place.name, h: place.h, lng: place.lng, lat: place.lat };
+      const pop = cityPopulation(city, year);
       const before = cityPopulation(city, year - 50);
-      const growth = before && !pop.held && !before.held && before.value > 0 ? (pop.value / before.value) ** (1 / 50) - 1 : undefined;
-      list.push({ city, pop: pop.value, held: pop.held, slot: s, growth, rank: 0 });
+      const growth = pop && before && !pop.held && !before.held && before.value > 0 ? (pop.value / before.value) ** (1 / 50) - 1 : undefined;
+      list.push({ city, pop: pop?.value ?? economy?.people[s] ?? 0, held: pop?.held ?? false, estimate: !pop, great: place.great, slot: s, growth, rank: 0 });
     }
-    list.sort((a, c) => c.pop - a.pop);
+    // Great cities first, then recorded figures, then the busiest tiles.
+    list.sort((a, c) => Number(c.great) - Number(a.great) || Number(a.estimate) - Number(c.estimate) || c.pop - a.pop);
     list.forEach((c, k) => { c.rank = k + 1; });
     cityCount = list.length;
     worldUrban = b.meta.cities.reduce((a, c) => a + (cityPopulation(c, year)?.value ?? 0), 0);
@@ -584,7 +592,7 @@ export function initTiles(host: TilesHost) {
     for (const [h, here] of cities) {
       const top = here[0], s = top.slot, owner = owners ? owners[s] : -1;
       const colour = owned(owner) ? colourOf(owner, records) : '#4b5a78';
-      const popText = fmtPeople(top.pop);
+      const popText = top.estimate ? `≈ ${fmtPeople(top.pop)}` : fmtPeople(top.pop);
       const growth = top.growth === undefined ? undefined : `${top.growth < 0 ? '−' : '+'}${Math.abs(top.growth * 100).toFixed(1)}%`;
       const tag = tagFor(b, top, year);
       const wealth = economy?.research?.wealthSet[s] ? `${fmtGold(economy.gold[s])} wealth` : 'TBD wealth';
@@ -767,16 +775,16 @@ export function initTiles(host: TilesHost) {
       html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
         <div class="tp-sec">CITIZENS</div>
-        <div class="tp-pop"><b>${fmtPeople(city.pop)}</b><span>${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}</span></div>
+        <div class="tp-pop"><b>${city.estimate ? fmtPeople(people) : fmtPeople(city.pop)}</b><span>${city.estimate ? `people on the tile (estimate) · ${esc(city.city.n)} has no recorded figure for this year` : `${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}`}</span></div>
         ${city.city.src ? `<p class="tp-muted">${esc(city.city.scope ?? 'Recorded city population')} · ${esc(city.city.src)}</p>` : ''}
-        ${citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
+        ${city.estimate ? '' : citizens(`${city.city.n} tile`, Math.min(1, city.pop / Math.max(city.pop, people)), '#f0c75a')}
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
         ${mood}
         ${strip}
         <div class="tp-sec">DISTRICTS</div>
         ${ds.length ? ds.map((d) => `<div class="tp-dist"><span class="tp-medal ${d.kind}"></span><div><b>${esc(d.title)}</b><span>${esc(d.detail)}</span></div></div>`).join('') : '<p class="tp-muted">No district rule met this year.</p>'}
-        ${sparkline(city.city, year)}`;
-      if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => `${esc(c.city.n)} (${fmtPeople(c.pop)})`).join(', ')}</p>`;
+        ${city.city.p.length ? sparkline(city.city, year) : ''}`;
+      if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => esc(c.city.n)).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}

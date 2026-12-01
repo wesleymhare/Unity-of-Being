@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Somalia",
+ "qid": "Q1045",
+ "slots": [
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

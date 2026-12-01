@@ -378,7 +378,7 @@ def era_packets(store, alive, folder=ERA_DIR):
     """One packet per great power, for the eras that do not have one yet. Largest polities first."""
     # Source-only capital imports fill one place flag, not the polity's whole era research.
     source_only = set()
-    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json', 'troop-source-audit.json'):
+    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json', 'troop-source-audit.json', 'troop-history-source-audit.json', 'wealth-history-source-audit.json'):
         audit_path = os.path.join(HERE, audit_name)
         if os.path.exists(audit_path):
             with open(audit_path, encoding='utf-8') as f:
@@ -585,7 +585,10 @@ def take_era(reply, manifest, store, known=None):
                 if field == 'troops':
                     old.update({k: saved[k] for k in ('troops_year', 'troops_src', 'troops_method', 'troops_scope', 'troops_conf')})
                 if field == 'wealth_total_2011usd':
-                    old.update(wealth_from=wealth_from, wealth_to=wealth_to)
+                    old.update(wealth_from=wealth_from, wealth_to=wealth_to, wealth_src=saved['src'])
+                    for key_name in ('source_refs', 'methods'):
+                        if 'wealth' in saved[key_name]:
+                            old.setdefault(key_name, {})['wealth'] = saved[key_name]['wealth']
                 added += 1
             accepted += added
         else:

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Senegal",
+ "qid": "Q1041",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1985
+  }
+ ],
+ "version": 5
+}

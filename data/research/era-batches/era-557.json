@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Egypt",
+ "qid": "Q79",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1985
+  }
+ ],
+ "version": 5
+}

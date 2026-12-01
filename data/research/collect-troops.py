@@ -4,18 +4,21 @@ Stage only; actual writes use receive.py. No city/terrain/view work. Run once pe
 """
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import tiles_research as t
 
 ROOT, HERE = Path(t.ROOT), Path(__file__).resolve().parent
-RAW = ROOT / 'data/raw/wdi-troops-2026-11-30'
+HISTORY = '--history' in sys.argv
+RAW = ROOT / ('data/raw/wdi-troops-history-2026-11-30' if HISTORY else 'data/raw/wdi-troops-2026-11-30')
 META_URL = 'https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1'
-API_URL = 'https://api.worldbank.org/v2/country/all/indicator/MS.MIL.TOTL.P1?format=json&date=2016:2025&per_page=20000'
+API_URL = ('https://api.worldbank.org/v2/country/all/indicator/MS.MIL.TOTL.P1?format=json&date='
+           + ('1985:2000' if HISTORY else '2016:2025') + '&per_page=20000')
 
 
 def main():
-    audit_path = HERE / 'troop-source-audit.json'
+    audit_path = HERE / ('troop-history-source-audit.json' if HISTORY else 'troop-source-audit.json')
     assert not audit_path.exists(), 'Preserve previous source audit and replies'
     values = json.loads((RAW / 'values.json').read_text(encoding='utf8'))
     assert values[0]['pages'] == 1
@@ -55,7 +58,9 @@ def main():
         if store.get('polities', {}).get(qid, {}).get('slots', {}).get(era['id'], {}).get('troops') is not None:
             continue
         key = (qid, era['id'])
-        if key not in selected or year > selected[key]['year']:
+        midpoint = (era['start'] + era['end']) / 2
+        better = (abs(year - midpoint), -year) < (abs(selected.get(key, {}).get('year', year) - midpoint), -selected.get(key, {}).get('year', year)) if HISTORY else year > selected.get(key, {}).get('year', -9999)
+        if key not in selected or better:
             selected[key] = {'qid': qid, 'era': era['id'], 'year': year, 'troops': n,
                              'code': code, 'source_name': row['country']['value'], 'name': by_qid[qid][0]['n']}
     number = max(int(p.stem[4:]) for p in Path(t.ERA_DIR).glob('era-*.json'))
@@ -71,7 +76,8 @@ def main():
         note = ('Source total covers active armed forces and qualifying active paramilitary personnel; '
                 'non-active reservists are excluded. Some national values are estimates. '
                 'One source count retained without a force-type split or additional classification. '
-                'This is a dated era anchor, not a measured 2026 strength; tile allocations are estimates.')
+                'This is a dated era anchor, not an independently observed figure for every slider year; tile allocations are estimates. '
+                + ('The closest available observation to the era midpoint was selected, with newer year breaking ties.' if HISTORY else 'The latest non-null source observation was selected.'))
         number += 1
         packet = f'era-{number:03d}'
         manifest = {'kind': 'era', 'version': 5, 'qid': qid, 'name': record['name'], 'slots': [{'era': era_id, 'year': year}]}
@@ -84,13 +90,13 @@ def main():
                                 'gdp_per_person_2011usd': 'Existing income/wealth anchors preserved'}
         }], 'where': {'src': source}}
         assert t.write_packet(t.ERA_DIR, packet, f'# {packet}: automatic sourced troop total, not an owner paste task\n\n{source}\n\n{note}\n', manifest)
-        path = HERE / 'replies' / f'{packet}-source-troops.json'
+        path = HERE / 'replies' / f'{packet}-source-troops{"-history" if HISTORY else ""}.json'
         assert not path.exists()
         path.write_text(json.dumps(reply, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
         audit.append({**record, 'packet': packet, 'reply': path.relative_to(ROOT).as_posix(), 'source': source,
                       'coverage': note, 'licence': 'CC BY 4.0', 'licence_url': META_URL, 'api_url': API_URL, 'sha256': hashes})
     audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    (HERE / 'troop-source-held.json').write_text(json.dumps(held, indent=2) + '\n', encoding='utf8')
+    (HERE / ('troop-history-source-held.json' if HISTORY else 'troop-source-held.json')).write_text(json.dumps(held, indent=2) + '\n', encoding='utf8')
     print(json.dumps({'troop_totals': len(audit), 'source_years': sorted({a['year'] for a in audit}),
                       'zero_counts': sum(a['troops'] == 0 for a in audit),
                       'sample': [{k: a[k] for k in ('code', 'year', 'troops')} for a in audit[:8]]}))

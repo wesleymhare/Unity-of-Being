@@ -14,7 +14,7 @@ Research unit: polity × history era. Source years remain provenance, not annual
 - full_manual_packets_one_qid_max8: 1468
 - mixed_polity_max8_theoretical_lower_bound: 367
 - slots_with_legacy_leads: 98
-- slots_with_any_tile_store_fields: 141
+- slots_with_any_tile_store_fields: 459
 - non_group_map_records_without_qid: 4
 - maddison_country_series: 169
 - city_points: 1763

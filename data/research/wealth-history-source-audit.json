@@ -1,0 +1,4352 @@
+[
+  {
+    "packet": "era-647",
+    "qid": "Q916",
+    "code": "AGO",
+    "row": 1516,
+    "gdppc": 1242.0,
+    "population_thousands": 7584.709,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "People's Republic of Angola",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 1516, AGO, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 1516, AGO, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 9420208578.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-647",
+    "qid": "Q916",
+    "code": "AGO",
+    "row": 1529,
+    "gdppc": 1811.1681411006946,
+    "population_thousands": 10990.17,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "People's Republic of Angola",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 1529, AGO, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 1529, AGO, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19905045769.28062,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-648",
+    "qid": "Q878",
+    "code": "ARE",
+    "row": 3068,
+    "gdppc": 29562.0,
+    "population_thousands": 1363.482,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "United Arab Emirates",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3068, ARE, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3068, ARE, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 40307254883.99999,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-648",
+    "qid": "Q878",
+    "code": "ARE",
+    "row": 3081,
+    "gdppc": 39667.794786420614,
+    "population_thousands": 2923.33,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "United Arab Emirates",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3081, ARE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3081, ARE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 115962054532.98697,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-649",
+    "qid": "Q414",
+    "code": "ARG",
+    "row": 3796,
+    "gdppc": 6575.0,
+    "population_thousands": 13490.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Argentina",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3796, ARG, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3796, ARG, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 88696750000.0,
+    "wealth_from": 1936,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-649",
+    "qid": "Q414",
+    "code": "ARG",
+    "row": 3844,
+    "gdppc": 10895.0,
+    "population_thousands": 30672.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Argentina",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3844, ARG, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3844, ARG, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 334171440000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-649",
+    "qid": "Q414",
+    "code": "ARG",
+    "row": 3857,
+    "gdppc": 15185.958688486142,
+    "population_thousands": 36518.41,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Argentina",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3857, ARG, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 3857, ARG, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 554567065629.1992,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-650",
+    "qid": "Q31",
+    "code": "BEL",
+    "row": 8500,
+    "gdppc": 23873.0,
+    "population_thousands": 9858.2,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Belgium",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 8500, BEL, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 8500, BEL, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 235344808600.00003,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-650",
+    "qid": "Q31",
+    "code": "BEL",
+    "row": 8513,
+    "gdppc": 31480.74344858214,
+    "population_thousands": 10204.34,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Belgium",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 8513, BEL, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 8513, BEL, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 321240209602.1047,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-651",
+    "qid": "Q962",
+    "code": "BEN",
+    "row": 9276,
+    "gdppc": 1886.0,
+    "population_thousands": 4107.519,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Benin",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 9276, BEN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 9276, BEN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 7746780834.000001,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-651",
+    "qid": "Q962",
+    "code": "BEN",
+    "row": 9289,
+    "gdppc": 1862.755734870101,
+    "population_thousands": 6252.794,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Benin",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 9289, BEN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 9289, BEN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 11647427882.461357,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-652",
+    "qid": "Q965",
+    "code": "BFA",
+    "row": 10052,
+    "gdppc": 1243.0,
+    "population_thousands": 7170.932,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Burkina Faso",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10052, BFA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10052, BFA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 8913468476.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-652",
+    "qid": "Q965",
+    "code": "BFA",
+    "row": 10065,
+    "gdppc": 1293.5734035475664,
+    "population_thousands": 10759.32,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Burkina Faso",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10065, BFA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10065, BFA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 13917970192.257402,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-653",
+    "qid": "Q902",
+    "code": "BGD",
+    "row": 10828,
+    "gdppc": 925.0,
+    "population_thousands": 99154.171,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "People's Republic of Bangladesh",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10828, BGD, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10828, BGD, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 91717608175.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-653",
+    "qid": "Q902",
+    "code": "BGD",
+    "row": 10841,
+    "gdppc": 1348.1499270396002,
+    "population_thousands": 130475.57,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "People's Republic of Bangladesh",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10841, BGD, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 10841, BGD, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 175900630175.95026,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-654",
+    "qid": "Q225",
+    "code": "BIH",
+    "row": 13169,
+    "gdppc": 6589.637196947814,
+    "population_thousands": 3713.47,
+    "map_overlap": 0.996451,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Bosnia and Herzegovina",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13169, BIH, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13169, BIH, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 24470420041.749798,
+    "wealth_from": 1996,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-655",
+    "qid": "Q184",
+    "code": "BLR",
+    "row": 13939,
+    "gdppc": 9960.843147824904,
+    "population_thousands": 10228.13,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Republic of Belarus",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13939, BLR, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13939, BLR, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 101880798625.56233,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-655",
+    "qid": "Q184",
+    "code": "BLR",
+    "row": 13945,
+    "gdppc": 8481.967108913179,
+    "population_thousands": 10092.29,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Belarus",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13945, BLR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 13945, BLR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 85602471833.6134,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-656",
+    "qid": "Q750",
+    "code": "BOL",
+    "row": 14708,
+    "gdppc": 3476.0,
+    "population_thousands": 5934.935,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Bolivia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 14708, BOL, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 14708, BOL, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 20629834060.000004,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-656",
+    "qid": "Q750",
+    "code": "BOL",
+    "row": 14721,
+    "gdppc": 4205.694130849294,
+    "population_thousands": 7840.31,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Bolivia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 14721, BOL, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 14721, BOL, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 32973945751.039032,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-657",
+    "qid": "Q155",
+    "code": "BRA",
+    "row": 15404,
+    "gdppc": 925.0,
+    "population_thousands": 20003.0,
+    "map_overlap": 0.999713,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-42",
+    "year": 1905,
+    "identity_status": "valid",
+    "scope": "Republic of Brazil",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15404, BRA, 1905. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15404, BRA, 1905. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18502775000.0,
+    "wealth_from": 1905,
+    "wealth_to": 1910
+  },
+  {
+    "packet": "era-657",
+    "qid": "Q155",
+    "code": "BRA",
+    "row": 15422,
+    "gdppc": 1347.0,
+    "population_thousands": 29126.0,
+    "map_overlap": 0.999713,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Republic of Brazil",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15422, BRA, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15422, BRA, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 39232722000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1927
+  },
+  {
+    "packet": "era-657",
+    "qid": "Q155",
+    "code": "BRA",
+    "row": 15436,
+    "gdppc": 1610.0,
+    "population_thousands": 38687.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Republic of Brazil",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15436, BRA, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15436, BRA, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 62286070000.0,
+    "wealth_from": 1936,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-657",
+    "qid": "Q155",
+    "code": "BRA",
+    "row": 15484,
+    "gdppc": 7862.0,
+    "population_thousands": 137382.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Brazil",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15484, BRA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15484, BRA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1080097284000.0,
+    "wealth_from": 1983,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-657",
+    "qid": "Q155",
+    "code": "BRA",
+    "row": 15497,
+    "gdppc": 9419.107907290403,
+    "population_thousands": 171744.07,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Brazil",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15497, BRA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15497, BRA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1617675927767.2366,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-658",
+    "qid": "Q963",
+    "code": "BWA",
+    "row": 17036,
+    "gdppc": 3301.0,
+    "population_thousands": 1079.692,
+    "map_overlap": 0.99873,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Botswana",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17036, BWA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17036, BWA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3564063292.0,
+    "wealth_from": 1980,
+    "wealth_to": 1989
+  },
+  {
+    "packet": "era-658",
+    "qid": "Q963",
+    "code": "BWA",
+    "row": 17049,
+    "gdppc": 7185.2722538997405,
+    "population_thousands": 1593.9,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Botswana",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17049, BWA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17049, BWA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 11452605445.490797,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-659",
+    "qid": "Q929",
+    "code": "CAF",
+    "row": 17812,
+    "gdppc": 1148.0,
+    "population_thousands": 2714.0,
+    "map_overlap": 0.99941,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Central African Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17812, CAF, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17812, CAF, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3115672000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-659",
+    "qid": "Q929",
+    "code": "CAF",
+    "row": 17825,
+    "gdppc": 936.2382621382116,
+    "population_thousands": 3798.0,
+    "map_overlap": 0.99941,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Central African Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17825, CAF, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 17825, CAF, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3555832919.6009274,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-660",
+    "qid": "Q16",
+    "code": "CAN",
+    "row": 18588,
+    "gdppc": 28025.0,
+    "population_thousands": 25941.6,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Canada",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 18588, CAN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 18588, CAN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 727013340000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-660",
+    "qid": "Q16",
+    "code": "CAN",
+    "row": 18601,
+    "gdppc": 33785.74631608327,
+    "population_thousands": 30263.49,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Canada",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 18601, CAN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 18601, CAN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1022474595779.323,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-661",
+    "qid": "Q39",
+    "code": "CHE",
+    "row": 19302,
+    "gdppc": 7670.237689497306,
+    "population_thousands": 3883.0,
+    "map_overlap": 0.991145,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Switzerland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19302, CHE, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19302, CHE, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 29783532948.31804,
+    "wealth_from": 1919,
+    "wealth_to": 1928
+  },
+  {
+    "packet": "era-661",
+    "qid": "Q39",
+    "code": "CHE",
+    "row": 19316,
+    "gdppc": 10039.29223203191,
+    "population_thousands": 4180.0,
+    "map_overlap": 0.991145,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Switzerland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19316, CHE, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19316, CHE, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 41964241529.89339,
+    "wealth_from": 1932,
+    "wealth_to": 1937
+  },
+  {
+    "packet": "era-661",
+    "qid": "Q39",
+    "code": "CHE",
+    "row": 19364,
+    "gdppc": 29416.752244610027,
+    "population_thousands": 6563.77,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Switzerland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19364, CHE, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19364, CHE, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 193084795880.60397,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-661",
+    "qid": "Q39",
+    "code": "CHE",
+    "row": 19377,
+    "gdppc": 39890.53757516586,
+    "population_thousands": 7219.39,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Switzerland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19377, CHE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 19377, CHE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 287985348064.7767,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-662",
+    "qid": "Q1008",
+    "code": "CIV",
+    "row": 21696,
+    "gdppc": 2343.0,
+    "population_thousands": 11930.647,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1989,
+    "identity_status": "valid",
+    "scope": "Republic of Côte d'Ivoire",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 21696, CIV, 1989. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 21696, CIV, 1989. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 27953505921.000004,
+    "wealth_from": 1984,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-662",
+    "qid": "Q1008",
+    "code": "CIV",
+    "row": 21705,
+    "gdppc": 2393.498952102205,
+    "population_thousands": 16676.55,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Côte d'Ivoire",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 21705, CIV, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 21705, CIV, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 39915304949.68002,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-663",
+    "qid": "Q1009",
+    "code": "CMR",
+    "row": 22468,
+    "gdppc": 2585.0,
+    "population_thousands": 10191.372,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Cameroon",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 22468, CMR, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 22468, CMR, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 26344696619.999996,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-663",
+    "qid": "Q1009",
+    "code": "CMR",
+    "row": 22481,
+    "gdppc": 1847.2189118450954,
+    "population_thousands": 15059.74,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Cameroon",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 22481, CMR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 22481, CMR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 27818636535.47006,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-664",
+    "qid": "Q739",
+    "code": "COL",
+    "row": 24716,
+    "gdppc": 1062.0,
+    "population_thousands": 4422.0,
+    "map_overlap": 0.991652,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-42",
+    "year": 1905,
+    "identity_status": "valid",
+    "scope": "Republic of Colombia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24716, COL, 1905. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24716, COL, 1905. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 4696164000.0,
+    "wealth_from": 1905,
+    "wealth_to": 1910
+  },
+  {
+    "packet": "era-664",
+    "qid": "Q739",
+    "code": "COL",
+    "row": 24734,
+    "gdppc": 1930.0,
+    "population_thousands": 6709.0,
+    "map_overlap": 0.991652,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Republic of Colombia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24734, COL, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24734, COL, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 12948370000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1927
+  },
+  {
+    "packet": "era-664",
+    "qid": "Q739",
+    "code": "COL",
+    "row": 24748,
+    "gdppc": 2791.0,
+    "population_thousands": 8599.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Republic of Colombia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24748, COL, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24748, COL, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 23999809000.0,
+    "wealth_from": 1932,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-664",
+    "qid": "Q739",
+    "code": "COL",
+    "row": 24796,
+    "gdppc": 6809.0,
+    "population_thousands": 29748.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Colombia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24796, COL, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24796, COL, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 202554132000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-664",
+    "qid": "Q739",
+    "code": "COL",
+    "row": 24809,
+    "gdppc": 8863.261374059754,
+    "population_thousands": 37837.72,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Colombia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24809, COL, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24809, COL, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 335365602158.4882,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-665",
+    "qid": "Q800",
+    "code": "CRI",
+    "row": 27062,
+    "gdppc": 2434.0,
+    "population_thousands": 440.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Republic of Costa Rica",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27062, CRI, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27062, CRI, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1070960000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1928
+  },
+  {
+    "packet": "era-665",
+    "qid": "Q800",
+    "code": "CRI",
+    "row": 27076,
+    "gdppc": 2872.0,
+    "population_thousands": 580.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Republic of Costa Rica",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27076, CRI, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27076, CRI, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1665760000.0,
+    "wealth_from": 1932,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-665",
+    "qid": "Q800",
+    "code": "CRI",
+    "row": 27124,
+    "gdppc": 6918.0,
+    "population_thousands": 2643.808,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Costa Rica",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27124, CRI, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27124, CRI, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18289863744.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-665",
+    "qid": "Q800",
+    "code": "CRI",
+    "row": 27137,
+    "gdppc": 9053.851624503342,
+    "population_thousands": 3694.98,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Costa Rica",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27137, CRI, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27137, CRI, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 33453800675.50736,
+    "wealth_from": 1995,
+    "wealth_to": 1999
+  },
+  {
+    "packet": "era-666",
+    "qid": "Q213",
+    "code": "CZE",
+    "row": 30236,
+    "gdppc": 12974.197268474312,
+    "population_thousands": 10277.55,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1993,
+    "identity_status": "valid",
+    "scope": "Czech Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 30236, CZE, 1993. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 30236, CZE, 1993. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 133342961136.60815,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-666",
+    "qid": "Q213",
+    "code": "CZE",
+    "row": 30241,
+    "gdppc": 15657.425612746994,
+    "population_thousands": 10242.06,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Czech Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 30241, CZE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 30241, CZE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 160364292571.29147,
+    "wealth_from": 1996,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-667",
+    "qid": "Q786",
+    "code": "DOM",
+    "row": 34108,
+    "gdppc": 3653.0,
+    "population_thousands": 6379.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Dominican Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34108, DOM, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34108, DOM, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 23302487000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-667",
+    "qid": "Q786",
+    "code": "DOM",
+    "row": 34121,
+    "gdppc": 6012.692550266255,
+    "population_thousands": 8051.31,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Dominican Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34121, DOM, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34121, DOM, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 48410051656.88421,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-668",
+    "qid": "Q262",
+    "code": "DZA",
+    "row": 34884,
+    "gdppc": 5469.0,
+    "population_thousands": 22008.45,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "People's Democratic Republic of Algeria",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34884, DZA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34884, DZA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 120364213050.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-668",
+    "qid": "Q262",
+    "code": "DZA",
+    "row": 34897,
+    "gdppc": 6069.777316724308,
+    "population_thousands": 29649.01,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "People's Democratic Republic of Algeria",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34897, DZA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 34897, DZA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 179962888361.33215,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-669",
+    "qid": "Q736",
+    "code": "ECU",
+    "row": 35660,
+    "gdppc": 6433.0,
+    "population_thousands": 9061.664,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Ecuador",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 35660, ECU, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 35660, ECU, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 58293684512.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-669",
+    "qid": "Q736",
+    "code": "ECU",
+    "row": 35673,
+    "gdppc": 7307.1694453508735,
+    "population_thousands": 12050.63,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Ecuador",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 35673, ECU, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 35673, ECU, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 88055995333.22859,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-670",
+    "qid": "Q79",
+    "code": "EGY",
+    "row": 36436,
+    "gdppc": 3939.0,
+    "population_thousands": 50052.381,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Arab Republic of Egypt",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 36436, EGY, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 36436, EGY, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 197156328759.0,
+    "wealth_from": 1983,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-670",
+    "qid": "Q79",
+    "code": "EGY",
+    "row": 36449,
+    "gdppc": 5884.8017830892995,
+    "population_thousands": 64666.82,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Arab Republic of Egypt",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 36449, EGY, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 36449, EGY, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 380551417642.7148,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-671",
+    "qid": "Q29",
+    "code": "ESP",
+    "row": 37212,
+    "gdppc": 14696.9656773837,
+    "population_thousands": 38534.853,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Spain",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37212, ESP, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37212, ESP, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 566345411924.0264,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-671",
+    "qid": "Q29",
+    "code": "ESP",
+    "row": 37225,
+    "gdppc": 24284.861317461928,
+    "population_thousands": 40222.83,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Spain",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37225, ESP, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37225, ESP, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 976805848345.8473,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-672",
+    "qid": "Q191",
+    "code": "EST",
+    "row": 37995,
+    "gdppc": 13214.387635358005,
+    "population_thousands": 1528.72,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Republic of Estonia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37995, EST, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 37995, EST, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 20201098665.924488,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-672",
+    "qid": "Q191",
+    "code": "EST",
+    "row": 38001,
+    "gdppc": 15593.0050531936,
+    "population_thousands": 1391.57,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Estonia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 38001, EST, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 38001, EST, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 21698758041.872616,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-673",
+    "qid": "Q1000",
+    "code": "GAB",
+    "row": 41092,
+    "gdppc": 8131.0,
+    "population_thousands": 833.036,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Gabon",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 41092, GAB, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 41092, GAB, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 6773415715.999999,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-673",
+    "qid": "Q1000",
+    "code": "GAB",
+    "row": 41105,
+    "gdppc": 11758.160121036553,
+    "population_thousands": 1110.9,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Gabon",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 41105, GAB, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 41105, GAB, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 13062140078.459509,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-674",
+    "qid": "Q117",
+    "code": "GHA",
+    "row": 43420,
+    "gdppc": 1559.0,
+    "population_thousands": 13228.425,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Ghana",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 43420, GHA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 43420, GHA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 20623114575.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-674",
+    "qid": "Q117",
+    "code": "GHA",
+    "row": 43433,
+    "gdppc": 2017.989552947675,
+    "population_thousands": 18872.79,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Ghana",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 43433, GHA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 43433, GHA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 38085093054.97535,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-675",
+    "qid": "Q774",
+    "code": "GTM",
+    "row": 48076,
+    "gdppc": 5292.0,
+    "population_thousands": 7581.0,
+    "map_overlap": 0.995638,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Guatemala",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 48076, GTM, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 48076, GTM, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 40118652000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-675",
+    "qid": "Q774",
+    "code": "GTM",
+    "row": 48089,
+    "gdppc": 5730.645753626605,
+    "population_thousands": 11192.91,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Guatemala",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 48089, GTM, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 48089, GTM, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 64142602162.22476,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-676",
+    "qid": "Q783",
+    "code": "HND",
+    "row": 49628,
+    "gdppc": 2982.0,
+    "population_thousands": 4079.44,
+    "map_overlap": 0.999478,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Honduras",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 49628, HND, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 49628, HND, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 12164890080.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-676",
+    "qid": "Q783",
+    "code": "HND",
+    "row": 49641,
+    "gdppc": 3332.9067162957103,
+    "population_thousands": 6045.973,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Honduras",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 49641, HND, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 49641, HND, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 20150664018.242523,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-677",
+    "qid": "Q794",
+    "code": "IRN",
+    "row": 55060,
+    "gdppc": 6853.0,
+    "population_thousands": 48209.267,
+    "map_overlap": 0.998712,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Islamic Republic of Iran",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55060, IRN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55060, IRN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 330378106751.0,
+    "wealth_from": 1983,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-677",
+    "qid": "Q794",
+    "code": "IRN",
+    "row": 55073,
+    "gdppc": 8458.386358180955,
+    "population_thousands": 63971.98,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Islamic Republic of Iran",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55073, IRN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55073, IRN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 541099722937.8248,
+    "wealth_from": 1996,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-678",
+    "qid": "Q796",
+    "code": "IRQ",
+    "row": 55849,
+    "gdppc": 2794.7864918705027,
+    "population_thousands": 21421.74,
+    "map_overlap": 0.998202,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Iraqi Republic",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55849, IRQ, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 55849, IRQ, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 59869189584.36203,
+    "wealth_from": 1995,
+    "wealth_to": 1999
+  },
+  {
+    "packet": "era-679",
+    "qid": "Q38",
+    "code": "ITA",
+    "row": 58164,
+    "gdppc": 22469.0,
+    "population_thousands": 56731.215,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Italy",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 58164, ITA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 58164, ITA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1274693669835.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-679",
+    "qid": "Q38",
+    "code": "ITA",
+    "row": 58177,
+    "gdppc": 30649.629116416458,
+    "population_thousands": 56930.46,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Italy",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 58177, ITA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 58177, ITA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1744897484426.9824,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-680",
+    "qid": "Q810",
+    "code": "JOR",
+    "row": 59716,
+    "gdppc": 7578.0,
+    "population_thousands": 2627.75,
+    "map_overlap": 0.993595,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Kingdom of Jordan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 59716, JOR, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 59716, JOR, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19913089500.0,
+    "wealth_from": 1983,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-680",
+    "qid": "Q810",
+    "code": "JOR",
+    "row": 59729,
+    "gdppc": 7120.493691528883,
+    "population_thousands": 4484.22,
+    "map_overlap": 0.997834,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kingdom of Jordan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 59729, JOR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 59729, JOR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 31929860221.42765,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-681",
+    "qid": "Q232",
+    "code": "KAZ",
+    "row": 61276,
+    "gdppc": 9173.637280947605,
+    "population_thousands": 16522.64,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1993,
+    "identity_status": "valid",
+    "scope": "Kazakhstan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 61276, KAZ, 1993. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 61276, KAZ, 1993. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 151572706283.67615,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-681",
+    "qid": "Q232",
+    "code": "KAZ",
+    "row": 61281,
+    "gdppc": 8088.648031706908,
+    "population_thousands": 15484.89,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kazakhstan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 61281, KAZ, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 61281, KAZ, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 125251825019.69798,
+    "wealth_from": 1996,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-682",
+    "qid": "Q114",
+    "code": "KEN",
+    "row": 62044,
+    "gdppc": 1604.0,
+    "population_thousands": 19761.488,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Kenya",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62044, KEN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62044, KEN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 31697426752.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-682",
+    "qid": "Q114",
+    "code": "KEN",
+    "row": 62057,
+    "gdppc": 1889.9731036684593,
+    "population_thousands": 29375.16,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kenya",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62057, KEN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62057, KEN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 55518262315.95757,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-683",
+    "qid": "Q813",
+    "code": "KGZ",
+    "row": 62827,
+    "gdppc": 4362.11265416902,
+    "population_thousands": 4488.85,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Kyrgyzstan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62827, KGZ, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62827, KGZ, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19580869387.66661,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-683",
+    "qid": "Q813",
+    "code": "KGZ",
+    "row": 62833,
+    "gdppc": 3105.961049913123,
+    "population_thousands": 4708.41,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kyrgyzstan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62833, KGZ, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 62833, KGZ, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 14624138067.021448,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-684",
+    "qid": "Q424",
+    "code": "KHM",
+    "row": 63577,
+    "gdppc": 1116.0,
+    "population_thousands": 6780.293,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1966,
+    "identity_status": "valid",
+    "scope": "Kingdom of Cambodia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 63577, KHM, 1966. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 63577, KHM, 1966. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 7566806988.0,
+    "wealth_from": 1961,
+    "wealth_to": 1966
+  },
+  {
+    "packet": "era-684",
+    "qid": "Q424",
+    "code": "KHM",
+    "row": 63609,
+    "gdppc": 1476.2960083316154,
+    "population_thousands": 11912.66,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kingdom of Cambodia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 63609, KHM, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 63609, KHM, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 17586612406.611702,
+    "wealth_from": 1996,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-685",
+    "qid": "Q819",
+    "code": "LAO",
+    "row": 65924,
+    "gdppc": 1382.0,
+    "population_thousands": 3657.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Communist Laos",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 65924, LAO, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 65924, LAO, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 5053974000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-685",
+    "qid": "Q819",
+    "code": "LAO",
+    "row": 65937,
+    "gdppc": 2050.8838106292883,
+    "population_thousands": 5168.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Communist Laos",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 65937, LAO, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 65937, LAO, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 10598967533.33216,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-686",
+    "qid": "Q1014",
+    "code": "LBR",
+    "row": 67476,
+    "gdppc": 3269.0,
+    "population_thousands": 2163.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Liberia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 67476, LBR, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 67476, LBR, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 7070847000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-686",
+    "qid": "Q1014",
+    "code": "LBR",
+    "row": 67489,
+    "gdppc": 772.6764682845994,
+    "population_thousands": 2584.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Liberia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 67489, LBR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 67489, LBR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 1996595994.047405,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-687",
+    "qid": "Q854",
+    "code": "LKA",
+    "row": 69804,
+    "gdppc": 3484.0,
+    "population_thousands": 16188.11,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Sri Lanka",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 69804, LKA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 69804, LKA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 56399375240.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-687",
+    "qid": "Q854",
+    "code": "LKA",
+    "row": 69817,
+    "gdppc": 5440.2210189103525,
+    "population_thousands": 19124.2,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Sri Lanka",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 69817, LKA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 69817, LKA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 104039874809.84537,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-688",
+    "qid": "Q37",
+    "code": "LTU",
+    "row": 71363,
+    "gdppc": 10240.939230175538,
+    "population_thousands": 3628.51,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Lithuania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 71363, LTU, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 71363, LTU, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 37159350406.08424,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-688",
+    "qid": "Q37",
+    "code": "LTU",
+    "row": 71369,
+    "gdppc": 10382.117408001002,
+    "population_thousands": 3442.88,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Lithuania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 71369, LTU, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 71369, LTU, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 35744384381.65849,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-689",
+    "qid": "Q211",
+    "code": "LVA",
+    "row": 72915,
+    "gdppc": 9411.194969327687,
+    "population_thousands": 2613.31,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Republic of Latvia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 72915, LVA, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 72915, LVA, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 24594369925.29374,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-689",
+    "qid": "Q211",
+    "code": "LVA",
+    "row": 72921,
+    "gdppc": 10429.766635807433,
+    "population_thousands": 2405.54,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Latvia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 72921, LVA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 72921, LVA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 25089220833.100212,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-690",
+    "qid": "Q1019",
+    "code": "MDG",
+    "row": 75236,
+    "gdppc": 1296.0,
+    "population_thousands": 10028.632,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Madagascar",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 75236, MDG, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 75236, MDG, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 12997107071.999998,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-690",
+    "qid": "Q1019",
+    "code": "MDG",
+    "row": 75249,
+    "gdppc": 1174.2272274808554,
+    "population_thousands": 14813.09,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Madagascar",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 75249, MDG, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 75249, MDG, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 17393933601.124382,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-691",
+    "qid": "Q836",
+    "code": "MMR",
+    "row": 79116,
+    "gdppc": 1506.0,
+    "population_thousands": 36345.622,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Union of Myanmar",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 79116, MMR, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 79116, MMR, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 54736506732.00001,
+    "wealth_from": 1980,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-691",
+    "qid": "Q836",
+    "code": "MMR",
+    "row": 79129,
+    "gdppc": 1547.0283397327264,
+    "population_thousands": 44407.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Union of Myanmar",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 79129, MMR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 79129, MMR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 68698887482.51118,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-692",
+    "qid": "Q711",
+    "code": "MNG",
+    "row": 80675,
+    "gdppc": 1841.01246368828,
+    "population_thousands": 2210.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Mongolia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 80675, MNG, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 80675, MNG, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 4068637544.7510986,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-692",
+    "qid": "Q711",
+    "code": "MNG",
+    "row": 80681,
+    "gdppc": 2620.4890571996657,
+    "population_thousands": 2403.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Mongolia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 80681, MNG, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 80681, MNG, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 6297035204.450796,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-693",
+    "qid": "Q1029",
+    "code": "MOZ",
+    "row": 81444,
+    "gdppc": 1466.0,
+    "population_thousands": 13062.6,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Mozambique",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 81444, MOZ, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 81444, MOZ, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19149771600.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-693",
+    "qid": "Q1029",
+    "code": "MOZ",
+    "row": 81457,
+    "gdppc": 1335.6607344147017,
+    "population_thousands": 16200.16,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Mozambique",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 81457, MOZ, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 81457, MOZ, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 21637917603.235672,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-694",
+    "qid": "Q1025",
+    "code": "MRT",
+    "row": 82220,
+    "gdppc": 1502.0,
+    "population_thousands": 1723.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Mauritania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 82220, MRT, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 82220, MRT, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 2587946000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-694",
+    "qid": "Q1025",
+    "code": "MRT",
+    "row": 82233,
+    "gdppc": 1841.207484819557,
+    "population_thousands": 2374.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Mauritania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 82233, MRT, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 82233, MRT, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 4371026568.961629,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-695",
+    "qid": "Q833",
+    "code": "MYS",
+    "row": 84548,
+    "gdppc": 6626.0,
+    "population_thousands": 15545.309,
+    "map_overlap": 0.998581,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Malaysia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 84548, MYS, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 84548, MYS, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 103003217434.0,
+    "wealth_from": 1980,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-695",
+    "qid": "Q833",
+    "code": "MYS",
+    "row": 84561,
+    "gdppc": 12129.63578542647,
+    "population_thousands": 21582.19,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Malaysia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 84561, MYS, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 84561, MYS, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 261784104151.8733,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-696",
+    "qid": "Q1030",
+    "code": "NAM",
+    "row": 85330,
+    "gdppc": 5239.034116635993,
+    "population_thousands": 1511.62,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1991,
+    "identity_status": "valid",
+    "scope": "Namibia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 85330, NAM, 1991. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 85330, NAM, 1991. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 7919428751.389299,
+    "wealth_from": 1990,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-696",
+    "qid": "Q1030",
+    "code": "NAM",
+    "row": 85337,
+    "gdppc": 5859.883448695939,
+    "population_thousands": 1798.52,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Namibia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 85337, NAM, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 85337, NAM, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 10539117580.148619,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-697",
+    "qid": "Q1032",
+    "code": "NER",
+    "row": 86100,
+    "gdppc": 950.0,
+    "population_thousands": 6869.209,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of the Niger",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86100, NER, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86100, NER, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 6525748550.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-697",
+    "qid": "Q1032",
+    "code": "NER",
+    "row": 86113,
+    "gdppc": 755.247969163888,
+    "population_thousands": 10078.64,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of the Niger",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86113, NER, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86113, NER, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 7611872391.933928,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-698",
+    "qid": "Q1033",
+    "code": "NGA",
+    "row": 86876,
+    "gdppc": 1621.0,
+    "population_thousands": 84889.378,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Federal Republic of Nigeria",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86876, NGA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86876, NGA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 137605681738.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-698",
+    "qid": "Q1033",
+    "code": "NGA",
+    "row": 86889,
+    "gdppc": 2025.8649217896864,
+    "population_thousands": 118391.17,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Federal Republic of Nigeria",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86889, NGA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 86889, NGA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 239844518352.63947,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-699",
+    "qid": "Q811",
+    "code": "NIC",
+    "row": 87652,
+    "gdppc": 3107.0,
+    "population_thousands": 3180.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Nicaragua",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 87652, NIC, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 87652, NIC, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 9880260000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-699",
+    "qid": "Q811",
+    "code": "NIC",
+    "row": 87665,
+    "gdppc": 2569.828330482171,
+    "population_thousands": 4689.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Nicaragua",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 87665, NIC, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 87665, NIC, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 12049925041.630901,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-700",
+    "qid": "Q837",
+    "code": "NPL",
+    "row": 89980,
+    "gdppc": 1194.0,
+    "population_thousands": 16439.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Nepal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 89980, NPL, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 89980, NPL, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19628166000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-700",
+    "qid": "Q837",
+    "code": "NPL",
+    "row": 89993,
+    "gdppc": 1570.6634930142088,
+    "population_thousands": 22672.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Nepal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 89993, NPL, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 89993, NPL, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 35610082713.61814,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-701",
+    "qid": "Q842",
+    "code": "OMN",
+    "row": 91532,
+    "gdppc": 10433.0,
+    "population_thousands": 1481.587,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Sultanate of Oman",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 91532, OMN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 91532, OMN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 15457397171.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-701",
+    "qid": "Q842",
+    "code": "OMN",
+    "row": 91545,
+    "gdppc": 20213.02037793395,
+    "population_thousands": 2290.9,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Sultanate of Oman",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 91545, OMN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 91545, OMN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 46306008383.80889,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-702",
+    "qid": "Q419",
+    "code": "PER",
+    "row": 93860,
+    "gdppc": 5844.0,
+    "population_thousands": 19432.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Peru",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 93860, PER, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 93860, PER, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 113560608000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-702",
+    "qid": "Q419",
+    "code": "PER",
+    "row": 93873,
+    "gdppc": 5926.7329222811695,
+    "population_thousands": 20638.13,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Peru",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 93873, PER, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 93873, PER, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 122316684525.31868,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-703",
+    "qid": "Q36",
+    "code": "POL",
+    "row": 95412,
+    "gdppc": 9022.0,
+    "population_thousands": 37225.792,
+    "map_overlap": 0.993682,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Poland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 95412, POL, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 95412, POL, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 335851095424.0,
+    "wealth_from": 1980,
+    "wealth_to": 1989
+  },
+  {
+    "packet": "era-703",
+    "qid": "Q36",
+    "code": "POL",
+    "row": 95425,
+    "gdppc": 11413.25589938339,
+    "population_thousands": 38372.49,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Poland",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 95425, POL, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 95425, POL, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 437955047866.5301,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-704",
+    "qid": "Q45",
+    "code": "PRT",
+    "row": 97740,
+    "gdppc": 13240.0,
+    "population_thousands": 9897.192,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Portugal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 97740, PRT, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 97740, PRT, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 131038822079.99998,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-704",
+    "qid": "Q45",
+    "code": "PRT",
+    "row": 97753,
+    "gdppc": 21782.118696572663,
+    "population_thousands": 10086.71,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Portugal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 97753, PRT, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 97753, PRT, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 219709914477.90643,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-705",
+    "qid": "Q733",
+    "code": "PRY",
+    "row": 98516,
+    "gdppc": 4994.0,
+    "population_thousands": 3673.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Paraguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 98516, PRY, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 98516, PRY, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18342962000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-705",
+    "qid": "Q733",
+    "code": "PRY",
+    "row": 98529,
+    "gdppc": 5321.919255014399,
+    "population_thousands": 5253.41,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Paraguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 98529, PRY, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 98529, PRY, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 27958223833.485195,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-706",
+    "qid": "Q851",
+    "code": "SAU",
+    "row": 103172,
+    "gdppc": 14422.0,
+    "population_thousands": 13330.067,
+    "map_overlap": 0.997203,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Kingdom of Saudi Arabia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 103172, SAU, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 103172, SAU, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 192246226274.0,
+    "wealth_from": 1980,
+    "wealth_to": 1989
+  },
+  {
+    "packet": "era-706",
+    "qid": "Q851",
+    "code": "SAU",
+    "row": 103185,
+    "gdppc": 22310.917817841906,
+    "population_thousands": 19558.46,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kingdom of Saudi Arabia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 103185, SAU, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 103185, SAU, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 436367193703.5482,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-707",
+    "qid": "Q1041",
+    "code": "SEN",
+    "row": 104724,
+    "gdppc": 2000.0,
+    "population_thousands": 6785.11,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Senegal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 104724, SEN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 104724, SEN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 13570220000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-707",
+    "qid": "Q1041",
+    "code": "SEN",
+    "row": 104737,
+    "gdppc": 1915.4296579046227,
+    "population_thousands": 9836.75,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Senegal",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 104737, SEN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 104737, SEN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18841602687.393295,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-708",
+    "qid": "Q1044",
+    "code": "SLE",
+    "row": 106276,
+    "gdppc": 1610.0,
+    "population_thousands": 3703.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Sierra Leone",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 106276, SLE, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 106276, SLE, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 5961830000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-708",
+    "qid": "Q1044",
+    "code": "SLE",
+    "row": 106289,
+    "gdppc": 882.7293411817113,
+    "population_thousands": 3746.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Sierra Leone",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 106289, SLE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 106289, SLE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3306704112.066691,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-709",
+    "qid": "Q792",
+    "code": "SLV",
+    "row": 107059,
+    "gdppc": 3750.517218149534,
+    "population_thousands": 5286.006,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Republic of El Salvador",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 107059, SLV, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 107059, SLV, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 19825256518.24175,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-709",
+    "qid": "Q792",
+    "code": "SLV",
+    "row": 107065,
+    "gdppc": 5077.892057876197,
+    "population_thousands": 5692.741,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of El Salvador",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 107065, SLV, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 107065, SLV, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 28907124311.4462,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-710",
+    "qid": "Q215",
+    "code": "SVN",
+    "row": 110939,
+    "gdppc": 15462.710161800309,
+    "population_thousands": 1999.21,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Slovenia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 110939, SVN, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 110939, SVN, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 30913204782.572796,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-710",
+    "qid": "Q215",
+    "code": "SVN",
+    "row": 110945,
+    "gdppc": 19851.0571234378,
+    "population_thousands": 1996.44,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Slovenia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 110945, SVN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 110945, SVN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 39631444483.51617,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-711",
+    "qid": "Q34",
+    "code": "SWE",
+    "row": 111646,
+    "gdppc": 5023.0,
+    "population_thousands": 5997.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Kingdom of Sweden",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111646, SWE, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111646, SWE, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 30122931000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1928
+  },
+  {
+    "packet": "era-711",
+    "qid": "Q34",
+    "code": "SWE",
+    "row": 111660,
+    "gdppc": 7579.0,
+    "population_thousands": 6276.0,
+    "map_overlap": 0.999098,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Kingdom of Sweden",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111660, SWE, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111660, SWE, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 47565804000.0,
+    "wealth_from": 1936,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-711",
+    "qid": "Q34",
+    "code": "SWE",
+    "row": 111708,
+    "gdppc": 25805.0,
+    "population_thousands": 8350.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Kingdom of Sweden",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111708, SWE, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111708, SWE, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 215471750000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-711",
+    "qid": "Q34",
+    "code": "SWE",
+    "row": 111721,
+    "gdppc": 31187.16462765559,
+    "population_thousands": 8851.1,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kingdom of Sweden",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111721, SWE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 111721, SWE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 276040712835.8424,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-712",
+    "qid": "Q657",
+    "code": "TCD",
+    "row": 114812,
+    "gdppc": 642.0,
+    "population_thousands": 5066.042,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Chad",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 114812, TCD, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 114812, TCD, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3252398964.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-712",
+    "qid": "Q657",
+    "code": "TCD",
+    "row": 114825,
+    "gdppc": 753.8607994162044,
+    "population_thousands": 7309.66,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Chad",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 114825, TCD, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 114825, TCD, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 5510466131.060653,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-713",
+    "qid": "Q945",
+    "code": "TGO",
+    "row": 115588,
+    "gdppc": 1240.0,
+    "population_thousands": 3129.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Togo",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 115588, TGO, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 115588, TGO, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 3879960000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-713",
+    "qid": "Q945",
+    "code": "TGO",
+    "row": 115601,
+    "gdppc": 1174.8527369830267,
+    "population_thousands": 4715.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Togo",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 115601, TGO, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 115601, TGO, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 5539430654.874971,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-714",
+    "qid": "Q869",
+    "code": "THA",
+    "row": 116364,
+    "gdppc": 4862.0,
+    "population_thousands": 51341.809,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Kingdom of Thailand",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 116364, THA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 116364, THA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 249623875358.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-714",
+    "qid": "Q869",
+    "code": "THA",
+    "row": 116377,
+    "gdppc": 9077.747796774502,
+    "population_thousands": 59410.62,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Kingdom of Thailand",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 116377, THA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 116377, THA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 539314624810.0072,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-715",
+    "qid": "Q863",
+    "code": "TJK",
+    "row": 117147,
+    "gdppc": 2832.7034244352703,
+    "population_thousands": 5499.68,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Tajikistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117147, TJK, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117147, TJK, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 15578962369.298168,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-715",
+    "qid": "Q863",
+    "code": "TJK",
+    "row": 117153,
+    "gdppc": 1589.3315551169549,
+    "population_thousands": 5983.12,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Tajikistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117153, TJK, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117153, TJK, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 9509161414.051353,
+    "wealth_from": 1995,
+    "wealth_to": 1999
+  },
+  {
+    "packet": "era-716",
+    "qid": "Q874",
+    "code": "TKM",
+    "row": 117923,
+    "gdppc": 4587.7636554110795,
+    "population_thousands": 3829.75,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Turkmenistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117923, TKM, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117923, TKM, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 17569987859.31058,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-716",
+    "qid": "Q874",
+    "code": "TKM",
+    "row": 117929,
+    "gdppc": 3037.7043313486065,
+    "population_thousands": 4261.7,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Turkmenistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117929, TKM, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 117929, TKM, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 12945784548.908356,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-717",
+    "qid": "Q948",
+    "code": "TUN",
+    "row": 119468,
+    "gdppc": 5039.0,
+    "population_thousands": 7363.698,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Tunisia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 119468, TUN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 119468, TUN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 37105674222.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-717",
+    "qid": "Q948",
+    "code": "TUN",
+    "row": 119481,
+    "gdppc": 6944.660890067283,
+    "population_thousands": 9316.58,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Tunisia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 119481, TUN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 119481, TUN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 64700488755.183044,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-718",
+    "qid": "Q43",
+    "code": "TUR",
+    "row": 120244,
+    "gdppc": 6958.0,
+    "population_thousands": 50997.013,
+    "map_overlap": 0.998534,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Turkey",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 120244, TUR, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 120244, TUR, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 354837216454.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-718",
+    "qid": "Q43",
+    "code": "TUR",
+    "row": 120257,
+    "gdppc": 11772.830051334433,
+    "population_thousands": 64096.63,
+    "map_overlap": 0.998534,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Turkey",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 120257, TUR, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 120257, TUR, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 754598731853.264,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-719",
+    "qid": "Q924",
+    "code": "TZA",
+    "row": 121796,
+    "gdppc": 843.0,
+    "population_thousands": 21618.434,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Tanzania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 121796, TZA, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 121796, TZA, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18224339862.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-719",
+    "qid": "Q924",
+    "code": "TZA",
+    "row": 121809,
+    "gdppc": 1052.0750167956455,
+    "population_thousands": 31951.02,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Tanzania",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 121809, TZA, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 121809, TZA, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 33614869903.138004,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-720",
+    "qid": "Q77",
+    "code": "URY",
+    "row": 124022,
+    "gdppc": 3967.0,
+    "population_thousands": 522.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-42",
+    "year": 1883,
+    "identity_status": "valid",
+    "scope": "Oriental Republic of Uruguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124022, URY, 1883. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124022, URY, 1883. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 2070774000.0,
+    "wealth_from": 1878,
+    "wealth_to": 1888
+  },
+  {
+    "packet": "era-720",
+    "qid": "Q77",
+    "code": "URY",
+    "row": 124062,
+    "gdppc": 4112.0,
+    "population_thousands": 1465.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Oriental Republic of Uruguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124062, URY, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124062, URY, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 6024080000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1928
+  },
+  {
+    "packet": "era-720",
+    "qid": "Q77",
+    "code": "URY",
+    "row": 124076,
+    "gdppc": 4935.0,
+    "population_thousands": 1921.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Oriental Republic of Uruguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124076, URY, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124076, URY, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 9480135000.0,
+    "wealth_from": 1932,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-720",
+    "qid": "Q77",
+    "code": "URY",
+    "row": 124124,
+    "gdppc": 8901.0,
+    "population_thousands": 3012.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Oriental Republic of Uruguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124124, URY, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124124, URY, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 26809812000.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-720",
+    "qid": "Q77",
+    "code": "URY",
+    "row": 124137,
+    "gdppc": 13744.321148516316,
+    "population_thousands": 3221.7,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Oriental Republic of Uruguay",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124137, URY, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124137, URY, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 44280079444.17501,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-721",
+    "qid": "Q265",
+    "code": "UZB",
+    "row": 125683,
+    "gdppc": 5530.478591343006,
+    "population_thousands": 21609.49,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1992,
+    "identity_status": "valid",
+    "scope": "Uzbekistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 125683, UZB, 1992. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 125683, UZB, 1992. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 119510821814.84077,
+    "wealth_from": 1992,
+    "wealth_to": 1994
+  },
+  {
+    "packet": "era-721",
+    "qid": "Q265",
+    "code": "UZB",
+    "row": 125689,
+    "gdppc": 4575.986800198938,
+    "population_thousands": 24342.16,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Uzbekistan",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 125689, UZB, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 125689, UZB, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 111389402848.33058,
+    "wealth_from": 1996,
+    "wealth_to": 1999
+  },
+  {
+    "packet": "era-722",
+    "qid": "Q717",
+    "code": "VEN",
+    "row": 126350,
+    "gdppc": 2211.0,
+    "population_thousands": 2052.0,
+    "map_overlap": 0.996618,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-42",
+    "year": 1883,
+    "identity_status": "valid",
+    "scope": "Venezuela",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126350, VEN, 1883. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126350, VEN, 1883. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 4536972000.0,
+    "wealth_from": 1878,
+    "wealth_to": 1888
+  },
+  {
+    "packet": "era-722",
+    "qid": "Q717",
+    "code": "VEN",
+    "row": 126390,
+    "gdppc": 2096.0,
+    "population_thousands": 3049.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1918",
+    "year": 1923,
+    "identity_status": "valid",
+    "scope": "Venezuela",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126390, VEN, 1923. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126390, VEN, 1923. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 6390704000.0,
+    "wealth_from": 1918,
+    "wealth_to": 1928
+  },
+  {
+    "packet": "era-722",
+    "qid": "Q717",
+    "code": "VEN",
+    "row": 126404,
+    "gdppc": 3885.0,
+    "population_thousands": 3565.0,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-43",
+    "year": 1937,
+    "identity_status": "valid",
+    "scope": "Venezuela",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126404, VEN, 1937. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126404, VEN, 1937. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 13850025000.0,
+    "wealth_from": 1932,
+    "wealth_to": 1942
+  },
+  {
+    "packet": "era-722",
+    "qid": "Q717",
+    "code": "VEN",
+    "row": 126452,
+    "gdppc": 13270.0,
+    "population_thousands": 16997.509,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Venezuela",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126452, VEN, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126452, VEN, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 225556944429.99997,
+    "wealth_from": 1980,
+    "wealth_to": 1986
+  },
+  {
+    "packet": "era-722",
+    "qid": "Q717",
+    "code": "VEN",
+    "row": 126465,
+    "gdppc": 14739.05065821806,
+    "population_thousands": 22771.61,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Venezuela",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126465, VEN, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 126465, VEN, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 335631913359.185,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-723",
+    "qid": "Q258",
+    "code": "ZAF",
+    "row": 129569,
+    "gdppc": 7024.295510532468,
+    "population_thousands": 45577.49,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "South Africa",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 129569, ZAF, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 129569, ZAF, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 320149758388.33844,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-724",
+    "qid": "Q953",
+    "code": "ZMB",
+    "row": 130332,
+    "gdppc": 1250.0,
+    "population_thousands": 6784.665,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Zambia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 130332, ZMB, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 130332, ZMB, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 8480831250.0,
+    "wealth_from": 1980,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-724",
+    "qid": "Q953",
+    "code": "ZMB",
+    "row": 130345,
+    "gdppc": 1308.951469385193,
+    "population_thousands": 10031.67,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Zambia",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 130345, ZMB, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 130345, ZMB, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 13130969186.88736,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  },
+  {
+    "packet": "era-725",
+    "qid": "Q954",
+    "code": "ZWE",
+    "row": 131108,
+    "gdppc": 2128.0,
+    "population_thousands": 8560.488,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "history-44",
+    "year": 1985,
+    "identity_status": "valid",
+    "scope": "Republic of Zimbabwe",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 131108, ZWE, 1985. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 131108, ZWE, 1985. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 18216718463.999996,
+    "wealth_from": 1983,
+    "wealth_to": 1990
+  },
+  {
+    "packet": "era-725",
+    "qid": "Q954",
+    "code": "ZWE",
+    "row": 131121,
+    "gdppc": 2369.019123916858,
+    "population_thousands": 11812.61,
+    "map_overlap": 1.0,
+    "workbook_sha256": "ecc5916ca12789b983fc4be437f8a354bbf4291323605324ac3e0aea4c57cbb6",
+    "era": "owner-1995",
+    "year": 1998,
+    "identity_status": "valid",
+    "scope": "Republic of Zimbabwe",
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 131121, ZWE, 1998. https://doi.org/10.34894/INZBF2",
+    "conf": "medium",
+    "source_refs": {
+      "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 131121, ZWE, 1998. https://doi.org/10.34894/INZBF2"
+    },
+    "methods": {
+      "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+    },
+    "wealth_total_2011usd": 27984298993.371517,
+    "wealth_from": 1995,
+    "wealth_to": 2000
+  }
+]

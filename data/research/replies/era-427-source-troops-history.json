@@ -1,0 +1,33 @@
+{
+  "qid": "Q114",
+  "name": "Kenya",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Kenya: national armed-force personnel covered by WDI MS.MIL.TOTL.P1",
+      "population": null,
+      "troops": 13700,
+      "troops_note": "Source total covers active armed forces and qualifying active paramilitary personnel; non-active reservists are excluded. Some national values are estimates. One source count retained without a force-type split or additional classification. This is a dated era anchor, not an independently observed figure for every slider year; tile allocations are estimates. The closest available observation to the era midpoint was selected, with newer year breaking ties.",
+      "tech": null,
+      "gdp_per_person_2011usd": null,
+      "src": "World Bank World Development Indicators, MS.MIL.TOTL.P1, KEN, 1985: 13700 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/KEN/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 5936b966346237e09d129b2b0abd1c85232eb54ba8844a8adbfbb6a1e80528fa.",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "World Bank World Development Indicators, MS.MIL.TOTL.P1, KEN, 1985: 13700 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/KEN/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 5936b966346237e09d129b2b0abd1c85232eb54ba8844a8adbfbb6a1e80528fa."
+      },
+      "methods": {
+        "troops": "Source total covers active armed forces and qualifying active paramilitary personnel; non-active reservists are excluded. Some national values are estimates. One source count retained without a force-type split or additional classification. This is a dated era anchor, not an independently observed figure for every slider year; tile allocations are estimates. The closest available observation to the era midpoint was selected, with newer year breaking ties."
+      },
+      "missing_reasons": {
+        "population": "Existing population data preserved",
+        "tech": "Not researched in this source extraction",
+        "gdp_per_person_2011usd": "Existing income/wealth anchors preserved"
+      }
+    }
+  ],
+  "where": {
+    "src": "World Bank World Development Indicators, MS.MIL.TOTL.P1, KEN, 1985: 13700 personnel; original source International Institute for Strategic Studies, The Military Balance. WDI indicator licence CC BY 4.0: https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 ; https://api.worldbank.org/v2/country/KEN/indicator/MS.MIL.TOTL.P1?format=json . Retrieved 2026-11-30; values snapshot SHA256 5936b966346237e09d129b2b0abd1c85232eb54ba8844a8adbfbb6a1e80528fa."
+  }
+}

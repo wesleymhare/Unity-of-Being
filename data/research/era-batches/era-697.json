@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Republic of the Niger",
+ "qid": "Q1032",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1985
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

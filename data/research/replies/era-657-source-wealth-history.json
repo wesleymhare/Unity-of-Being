@@ -1,0 +1,93 @@
+{
+  "qid": "Q155",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1905,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15404, BRA, 1905. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15404, BRA, 1905. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 18502775000.0,
+      "wealth_from": 1905,
+      "wealth_to": 1910
+    },
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15422, BRA, 1923. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15422, BRA, 1923. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 39232722000.0,
+      "wealth_from": 1918,
+      "wealth_to": 1927
+    },
+    {
+      "era": "history-43",
+      "year": 1937,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15436, BRA, 1937. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15436, BRA, 1937. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 62286070000.0,
+      "wealth_from": 1936,
+      "wealth_to": 1942
+    },
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15484, BRA, 1985. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15484, BRA, 1985. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 1080097284000.0,
+      "wealth_from": 1983,
+      "wealth_to": 1986
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Republic of Brazil",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15497, BRA, 1998. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15497, BRA, 1998. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 1617675927767.2366,
+      "wealth_from": 1995,
+      "wealth_to": 2000
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 15404, BRA, 1905. https://doi.org/10.34894/INZBF2"
+  }
+}

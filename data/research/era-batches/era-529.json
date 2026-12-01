@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Fiji",
+ "qid": "Q712",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1985
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,93 @@
+{
+  "qid": "Q739",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1905,
+      "identity_status": "valid",
+      "scope": "Republic of Colombia",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24716, COL, 1905. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24716, COL, 1905. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 4696164000.0,
+      "wealth_from": 1905,
+      "wealth_to": 1910
+    },
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "identity_status": "valid",
+      "scope": "Republic of Colombia",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24734, COL, 1923. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24734, COL, 1923. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 12948370000.0,
+      "wealth_from": 1918,
+      "wealth_to": 1927
+    },
+    {
+      "era": "history-43",
+      "year": 1937,
+      "identity_status": "valid",
+      "scope": "Republic of Colombia",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24748, COL, 1937. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24748, COL, 1937. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 23999809000.0,
+      "wealth_from": 1932,
+      "wealth_to": 1942
+    },
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Republic of Colombia",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24796, COL, 1985. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24796, COL, 1985. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 202554132000.0,
+      "wealth_from": 1980,
+      "wealth_to": 1990
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Republic of Colombia",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24809, COL, 1998. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24809, COL, 1998. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 335365602158.4882,
+      "wealth_from": 1995,
+      "wealth_to": 2000
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 24716, COL, 1905. https://doi.org/10.34894/INZBF2"
+  }
+}

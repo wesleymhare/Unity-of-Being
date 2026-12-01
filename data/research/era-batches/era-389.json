@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Côte d'Ivoire",
+ "qid": "Q1008",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1989
+  }
+ ],
+ "version": 5
+}

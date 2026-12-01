@@ -1,0 +1,93 @@
+{
+  "qid": "Q77",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1883,
+      "identity_status": "valid",
+      "scope": "Oriental Republic of Uruguay",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124022, URY, 1883. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124022, URY, 1883. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 2070774000.0,
+      "wealth_from": 1878,
+      "wealth_to": 1888
+    },
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "identity_status": "valid",
+      "scope": "Oriental Republic of Uruguay",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124062, URY, 1923. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124062, URY, 1923. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 6024080000.0,
+      "wealth_from": 1918,
+      "wealth_to": 1928
+    },
+    {
+      "era": "history-43",
+      "year": 1937,
+      "identity_status": "valid",
+      "scope": "Oriental Republic of Uruguay",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124076, URY, 1937. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124076, URY, 1937. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 9480135000.0,
+      "wealth_from": 1932,
+      "wealth_to": 1942
+    },
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Oriental Republic of Uruguay",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124124, URY, 1985. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124124, URY, 1985. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 26809812000.0,
+      "wealth_from": 1980,
+      "wealth_to": 1990
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Oriental Republic of Uruguay",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124137, URY, 1998. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124137, URY, 1998. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 44280079444.17501,
+      "wealth_from": 1995,
+      "wealth_to": 2000
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 124022, URY, 1883. https://doi.org/10.34894/INZBF2"
+  }
+}

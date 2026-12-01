@@ -1,0 +1,76 @@
+{
+  "qid": "Q800",
+  "slots": [
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "identity_status": "valid",
+      "scope": "Republic of Costa Rica",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27062, CRI, 1923. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27062, CRI, 1923. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 1070960000.0,
+      "wealth_from": 1918,
+      "wealth_to": 1928
+    },
+    {
+      "era": "history-43",
+      "year": 1937,
+      "identity_status": "valid",
+      "scope": "Republic of Costa Rica",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27076, CRI, 1937. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27076, CRI, 1937. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 1665760000.0,
+      "wealth_from": 1932,
+      "wealth_to": 1942
+    },
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Republic of Costa Rica",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27124, CRI, 1985. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27124, CRI, 1985. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 18289863744.0,
+      "wealth_from": 1980,
+      "wealth_to": 1990
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Republic of Costa Rica",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27137, CRI, 1998. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27137, CRI, 1998. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 33453800675.50736,
+      "wealth_from": 1995,
+      "wealth_to": 1999
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 27062, CRI, 1923. https://doi.org/10.34894/INZBF2"
+  }
+}

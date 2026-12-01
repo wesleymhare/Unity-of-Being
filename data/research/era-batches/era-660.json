@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Canada",
+ "qid": "Q16",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1985
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

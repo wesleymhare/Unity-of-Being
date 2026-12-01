@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "The Gambia",
+ "qid": "Q1005",
+ "slots": [
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

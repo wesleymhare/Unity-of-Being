@@ -32,7 +32,7 @@ export interface Store {
     slots?: Record<string, { year: number; scope?: string; conf?: string; src?: string; population?: number; tech?: string;
       troops?: number | Partial<Record<Arm, number>>; troops_year?: number; troops_src?: string;
       gdp_per_person_2011usd?: number;
-      wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number }>;
+      wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number; wealth_src?: string }>;
     where?: Record<string, { items: Place[]; src?: string }>;
   }>;
 }
@@ -214,6 +214,7 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
       // Output per person in 2011 dollars, the estimate's unit, so one gold price converts both.
       if (finite(raw.gdp_per_person_2011usd)) slot.goldPerPerson = raw.gdp_per_person_2011usd / USD_PER_GOLD;
       if (finite(raw.wealth_total_2011usd)) {
+        if (raw.wealth_src) slot.src = [raw.wealth_src, raw.src].filter(Boolean).join(' · ');
         slot.goldTotal = raw.wealth_total_2011usd / USD_PER_GOLD;
         slot.wealthFrom = raw.wealth_from; slot.wealthTo = raw.wealth_to;
       }

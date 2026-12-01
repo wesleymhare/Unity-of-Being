@@ -1,0 +1,28 @@
+{
+ "kind": "era",
+ "name": "Republic of Colombia",
+ "qid": "Q739",
+ "slots": [
+  {
+   "era": "history-42",
+   "year": 1905
+  },
+  {
+   "era": "owner-1918",
+   "year": 1923
+  },
+  {
+   "era": "history-43",
+   "year": 1937
+  },
+  {
+   "era": "history-44",
+   "year": 1985
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

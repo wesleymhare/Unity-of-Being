@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Argentina",
+ "qid": "Q414",
+ "slots": [
+  {
+   "era": "history-43",
+   "year": 1937
+  },
+  {
+   "era": "history-44",
+   "year": 1985
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

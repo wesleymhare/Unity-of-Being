@@ -101,5 +101,17 @@ reviewedInput[2].rows[0] = { label: 'Wealth', value: 'reviewed custom reading', 
 const reviewedRows = fillPolityRows(reviewedInput, annual, 'Q142', 2022);
 check(flat(reviewedRows).get('Wealth').value === 'reviewed custom reading' && polityStats(reviewedRows, annual, 'Q142', 2022).find((s) => s.label === 'Wealth').value === 'reviewed custom reading', 'a reviewed existing wealth value stays protected and agrees with its strip');
 
+// Population from the tiles (src/polity-population.ts): fills an empty row, never replaces a recorded one.
+const { polityPeopleAt } = await import('../src/polity-population.ts');
+const popData = JSON.parse(read('public/data/hex/polity-pop.json'));
+const fromTiles = polityPeopleAt(popData, 'Q142', 2025);
+const tileRows = fillPolityRows(sheet(), null, 'Q142', 2025, fromTiles), tileRow = flat(tileRows).get('Population');
+check(fromTiles > 5e7 && fromTiles < 9e7 && tileRow.value.startsWith('≈') && tileRow.number === fromTiles && !tileRow.tbd, `an empty population row takes the tile sum (France 2025: ${Math.round(fromTiles / 1e6)}M)`);
+check(polityStats(tileRows, null, 'Q142', 2025).find((s) => s.label === 'People').value === shortNumber(fromTiles), 'the strip shows the same tile sum');
+const recorded = sheet();
+recorded[1].rows[0] = { label: 'Population', value: '16,000,000', number: 16e6 };
+check(flat(fillPolityRows(recorded, null, 'Q142', 2025, fromTiles)).get('Population').value === '16,000,000', 'a recorded population is kept');
+check(polityPeopleAt(popData, 'Q30', 1960) > 0 && polityPeopleAt(popData, 'Qnone', 1500) === undefined, 'tile sums blend between grid years');
+
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');
 process.exit(failed ? 1 : 0);

@@ -41,7 +41,7 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 
 | Key | Shown as | Where it shows | Where it is written | How to fill |
 | --- | --- | --- | --- | --- |
-| `population` | Population | polity panel | `public/data/polity-stats.json` or the era packet's `population` | figure packets; era packets |
+| `population` | Population | **filled by the app, 30 Nov: no research needed.** Polity panel: a recorded figure, else the tile population grid summed over the polity's tiles ("≈", `src/polity-population.ts`, `public/data/hex/polity-pop.json`), else TBD | `public/data/polity-stats.json` or the era packet's `population` | figure packets; era packets |
 | `gdp_per_person` | GDP per person (2011 dollars) | polity panel | `tile-research.json`: slot or tier rate | era packets; rate packets (paused) |
 | `wealth` | Wealth | polity panel, tile, banners/lenses | era slot `wealth_total_2011usd` with explicit bounds; legacy polity-stats gold entries retained separately | received source output anchor; convert once and allocate by people, no inferred stock wealth |
 | `standing_troops` | Standing troops | polity panel | `polity-stats.json` or the era packet's `troops` | figure packets; era packets |

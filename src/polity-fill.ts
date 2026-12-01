@@ -15,7 +15,8 @@ export type FillRow = ProfileRow & { tbd?: FillKey };
 
 const number = (v: number): string => Math.round(v).toLocaleString('en-US');
 
-export function fillPolityRows(groups: ProfileGroup[], research: Research | null, qid: string | null, year: number): ProfileGroup[] {
+/** `tilePeople`: the polity's people summed over its tiles (src/polity-population.ts), used when nothing better is on record. */
+export function fillPolityRows(groups: ProfileGroup[], research: Research | null, qid: string | null, year: number, tilePeople?: number): ProfileGroup[] {
   const era = eraAt(year);
   const entry = qid ? research?.polities[qid] : undefined;
   const slot = era ? entry?.slots[era.id] : undefined;
@@ -53,6 +54,10 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
       if (!known) return row;
       const reviewed = !!row.source && (row.unverified === false || row.label === 'Standing troops' && row.troopTotal === true);
       const keep = row.label === 'Population' ? row.value !== '—' : reviewed;
+      if (!keep && row.label === 'Population' && slot?.population === undefined && tilePeople) {
+        return { label: 'Population', value: `≈ ${number(tilePeople)}`, number: tilePeople, note: 'estimate: the population grid summed over its tiles',
+          source: 'HYDE 3.x population grid (via Stadestér), summed over the tiles held' };
+      }
       const result = keep ? row : filled(row.label, known[0], known[1], row.label === 'Wealth' && wealth !== undefined
         ? `${slot?.year} output anchor, allocated estimate · ${slot?.src}`
         : row.label === 'Standing troops' && troops !== undefined ? `${slot?.troopsYear ?? slot?.year} troop total · ${slot?.troopsSrc ?? slot?.src} · unverified`

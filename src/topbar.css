@@ -23,7 +23,7 @@ header#topbar { z-index: 45; gap: 12px; }
 #topbar .top-btn { height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #1d2832; color: var(--text);
   font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 #topbar .top-btn:hover, #topbar .top-btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass-lt); }
-#topbar #conquest-btn { margin-left: auto; }
+#topbar #learn-btn { margin-left: auto; }
 #topbar #edit-btn.on-branch { color: #ffd98a; border-color: #d99a2b; }
 
 #view-switch { position: fixed; right: 16px; top: calc(66px + var(--edit-h, 0px)); z-index: 13; display: flex; gap: 2px; padding: 2px;

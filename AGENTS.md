@@ -8,6 +8,10 @@ populations, which cities show, spacing, placement, city names and their code an
 city collectors and candidate files). **ChatGPT and DeepSeek fill TBD values only** (docs/FILL-VALUES.md) and
 change nothing else; they report a city problem in PROGRESS.md instead of fixing it.
 
+## Modes (owner, 30 Nov 2026)
+
+Learn (default: historical map, Map and Painted), Play (conquest, Map and Tiles) and Edit (all views): [docs/MODES.md](docs/MODES.md). Population stays visible in Learn; game yields belong to Play only.
+
 ## Cross-thread methods and handoff
 
 Owner testing preference (29 Nov 2026): do not control desktop browsers or apps. Use local code/build/data checks or read-only GitHub Pages inspection; owner performs visual inspection. The TBD checklist display was removed on 29 Nov at the owner's request (Tiles and Painted views restored); do not put it back unasked. Its field list stays in docs/POLITY-STATS.md, "Era research TBD review". Later the same day the owner asked for values to fill to read TBD: this is done inline, in [docs/FILL-VALUES.md](docs/FILL-VALUES.md); keep recorded figures visible and add no checklist or folded sections. Happiness shows per tile only (owner, 30 Nov): no polity bar or average, in any panel or in Play.

@@ -10,6 +10,8 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
+import { initModes } from './modes.ts';
+import { polityPeopleAt, type PolityPopulation } from './polity-population.ts';
 import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
 import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
@@ -1259,7 +1261,7 @@ function renderSheet(): void {
       realm: panelProfile.realm,
       infobox: panelInfobox ?? undefined,
       leaders: panelProfile.leaders,
-    }), panelResearch, panelProfile.qid, year);
+    }), panelResearch, panelProfile.qid, year, polityPeopleAt(panelPopulation, panelProfile.qid, year));
     drawSheet(groups, POLITY_FINE);
     pStats.innerHTML = statStripHtml(polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
     return;
@@ -1273,6 +1275,13 @@ function renderSheet(): void {
     infobox: panelInfobox ?? undefined,
   }), GENERIC_FINE);
 }
+
+/** People per polity from its tiles (public/data/hex/polity-pop.json); null until loaded. */
+let panelPopulation: PolityPopulation | null = null;
+void fetch(`${BASE}data/hex/polity-pop.json`).then((r) => (r.ok ? r.json() : null)).then((p: PolityPopulation | null) => {
+  panelPopulation = p;
+  if (profileActive && panelProfile) renderSheet();
+}).catch(() => undefined);
 
 /** Baked tile research, for the panel's values to fill; null until loaded or when it cannot be read. */
 let panelResearch: Research | null = null;
@@ -3157,6 +3166,7 @@ map.on('load', async () => {
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
+    initModes();
     if (params.get('tiles') === '1') void tiles.toggle(true);
     else if (params.get('painted') === '1' && activeLens === 'polities') painted.toggle(true);
     if (activeLens === 'biomes') renderBiomes(true);

@@ -1,0 +1,48 @@
+{
+  "qid": "Q2301908",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1572,
+      "scope": "Nguyễn lords",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Nguyễn lords",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Huế",
+        "lat": 16.469988,
+        "lng": 107.580038,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2301908-cc06f001-4e69-0b97-63fa-ec4d2d1b9690. Point: Natural Earth NE_ID 1159147549.",
+        "from": 1572,
+        "to": 1572
+      },
+      {
+        "place": "Huế",
+        "lat": 16.469988,
+        "lng": 107.580038,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2301908-cc06f001-4e69-0b97-63fa-ec4d2d1b9690. Point: Natural Earth NE_ID 1159147549.",
+        "from": 1573,
+        "to": 1773
+      }
+    ]
+  }
+}

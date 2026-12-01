@@ -1,0 +1,29 @@
+{
+  "qid": "Q13590051",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 444,
+      "scope": "Burgundian Kingdom",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Lyon",
+        "lat": 45.771954,
+        "lng": 4.828085,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q13590051-e6777c51-4d1f-14bc-39c6-d3ce73293c97. Point: Natural Earth NE_ID 1159150845.",
+        "from": 444,
+        "to": 533
+      }
+    ]
+  }
+}

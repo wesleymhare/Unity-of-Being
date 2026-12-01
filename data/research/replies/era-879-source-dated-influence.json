@@ -1,0 +1,40 @@
+{
+  "qid": "Q75613",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1066,
+      "scope": "Almoravid Dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Marrakesh",
+        "lat": 31.631939,
+        "lng": -8.001933,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q75613-7ecf6f9e-4e32-1210-f833-75cac70ba1f2. Point: Natural Earth NE_ID 1159150675.",
+        "from": 1071,
+        "to": 1146
+      },
+      {
+        "place": "Aghmat",
+        "lat": 31.4225,
+        "lng": -7.8011111111111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q75613-b200a4d6-4436-e0b0-59be-a6763e15a908. Point: http://www.wikidata.org/entity/statement/q2826842-D378049E-E388-43D2-8648-CA1DD968A01C.",
+        "from": 1066,
+        "to": 1069
+      }
+    ]
+  }
+}

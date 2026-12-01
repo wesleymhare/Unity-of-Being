@@ -1,0 +1,29 @@
+{
+  "qid": "Q154667",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1122,
+      "scope": "Kingdom of Georgia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Tbilisi",
+        "lat": 41.726956,
+        "lng": 44.78885,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q154667-1d1e311e-4200-6425-24ef-a1d35e5173e6. Point: Natural Earth NE_ID 1159150961.",
+        "from": 1122,
+        "to": 1122
+      }
+    ]
+  }
+}

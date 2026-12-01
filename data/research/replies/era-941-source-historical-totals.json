@@ -1,0 +1,24 @@
+{
+  "qid": "Q179876",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1678,
+      "identity_status": "valid",
+      "scope": "Kingdom of England; United Kingdom",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1678, military1, row 2139. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Childs, English army strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1678, military1, row 2139. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 37000,
+      "troops_note": "Childs, English army strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1678, military1, row 2139. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

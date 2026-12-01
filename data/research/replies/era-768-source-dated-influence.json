@@ -1,0 +1,67 @@
+{
+  "qid": "Q1240096",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1764,
+      "scope": "Hyderabad State",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Hyderabad State",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Hyderabad State",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Hyderabad",
+        "lat": 17.401929,
+        "lng": 78.478008,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1240096-74a3fc6d-40b4-a85b-5519-9f8075624d3a. Point: Natural Earth NE_ID 1159151407.",
+        "from": 1764,
+        "to": 1775
+      },
+      {
+        "place": "Hyderabad",
+        "lat": 17.401929,
+        "lng": 78.478008,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1240096-74a3fc6d-40b4-a85b-5519-9f8075624d3a. Point: Natural Earth NE_ID 1159151407.",
+        "from": 1776,
+        "to": 1798
+      },
+      {
+        "place": "Hyderabad",
+        "lat": 17.401929,
+        "lng": 78.478008,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1240096-74a3fc6d-40b4-a85b-5519-9f8075624d3a. Point: Natural Earth NE_ID 1159151407.",
+        "from": 1947,
+        "to": 1947
+      }
+    ]
+  }
+}

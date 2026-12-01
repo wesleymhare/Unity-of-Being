@@ -1,0 +1,29 @@
+{
+  "qid": "Q205718",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1056,
+      "scope": "Zirid dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Kairouan",
+        "lat": 35.680392,
+        "lng": 10.099993,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q205718-5cb527c0-496b-c360-d392-a25ab5157f2d. Point: Natural Earth NE_ID 1159133887.",
+        "from": 1056,
+        "to": 1056
+      }
+    ]
+  }
+}

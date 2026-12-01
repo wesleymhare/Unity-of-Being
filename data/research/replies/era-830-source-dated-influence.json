@@ -1,0 +1,105 @@
+{
+  "qid": "Q29",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1562,
+      "scope": "Kingdom of Spain",
+      "identity_status": "valid",
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Kingdom of Spain",
+      "identity_status": "valid",
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Kingdom of Spain",
+      "identity_status": "valid",
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Kingdom of Spain",
+      "identity_status": "valid",
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Kingdom of Spain",
+      "identity_status": "valid",
+      "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q29, P36 capital Q2807 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151503 (public domain). https://www.wikidata.org/wiki/Q29#P36",
+    "influence": [
+      {
+        "place": "Madrid city",
+        "lat": 40.40841191,
+        "lng": -3.68760088,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q29-c733c8b8-45d9-36dc-6b69-6fd5ab887846. Point: http://www.wikidata.org/entity/statement/Q116170766-CD64E84E-EE78-4411-9EDF-F641954E8259.",
+        "from": 1562,
+        "to": 1572
+      },
+      {
+        "place": "Madrid city",
+        "lat": 40.40841191,
+        "lng": -3.68760088,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q29-c733c8b8-45d9-36dc-6b69-6fd5ab887846. Point: http://www.wikidata.org/entity/statement/Q116170766-CD64E84E-EE78-4411-9EDF-F641954E8259.",
+        "from": 1573,
+        "to": 1581
+      },
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Spain, Government / Capital, line 43025. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151503 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Spain, Government / Capital, line 66656. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151503 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Spain, Government / Capital, line 73767. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151503 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

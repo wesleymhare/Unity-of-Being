@@ -1,0 +1,67 @@
+{
+  "qid": "Q16",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Canada",
+      "identity_status": "valid",
+      "src": "Wikidata Q16, P36 capital Q1930 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151059 (public domain). https://www.wikidata.org/wiki/Q16#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Canada",
+      "identity_status": "valid",
+      "src": "Wikidata Q16, P36 capital Q1930 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151059 (public domain). https://www.wikidata.org/wiki/Q16#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Canada",
+      "identity_status": "valid",
+      "src": "Wikidata Q16, P36 capital Q1930 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151059 (public domain). https://www.wikidata.org/wiki/Q16#P36",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q16, P36 capital Q1930 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151059 (public domain). https://www.wikidata.org/wiki/Q16#P36",
+    "influence": [
+      {
+        "place": "Ottawa",
+        "lat": 45.418643,
+        "lng": -75.701961,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Canada, Government / Capital, line 8627. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151059 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Ottawa",
+        "lat": 45.418643,
+        "lng": -75.701961,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Canada, Government / Capital, line 13654. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151059 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Ottawa",
+        "lat": 45.418643,
+        "lng": -75.701961,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Canada, Government / Capital, line 13580. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151059 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

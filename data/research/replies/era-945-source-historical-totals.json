@@ -1,0 +1,25 @@
+{
+  "qid": "Q15180",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1970,
+      "identity_status": "valid",
+      "scope": "Union of Soviet Socialist Republics; Former USSR",
+      "conf": "medium",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Former USSR (SUN), 1970, Full data row 109365. https://doi.org/10.34894/INZBF2",
+      "methods": {
+        "wealth": "Annual output at 2011 international prices: original GDP/person times population in thousands times 1000."
+      },
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Former USSR (SUN), 1970, Full data row 109365. https://doi.org/10.34894/INZBF2"
+      },
+      "wealth_total_2011usd": 2154659508000.0,
+      "wealth_from": 1969,
+      "wealth_to": 1972
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Former USSR (SUN), 1970, Full data row 109365. https://doi.org/10.34894/INZBF2"
+  }
+}

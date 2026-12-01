@@ -2906,5 +2906,893 @@
  "era-725": {
   "date": "2026-11-30",
   "file": "era-725-source-wealth-history.json"
+ },
+ "era-726": {
+  "date": "2026-11-30",
+  "file": "era-726-source-wealth-reviewed.json"
+ },
+ "era-727": {
+  "date": "2026-11-30",
+  "file": "era-727-source-wealth-reviewed.json"
+ },
+ "era-728": {
+  "date": "2026-11-30",
+  "file": "era-728-source-wealth-reviewed.json"
+ },
+ "era-729": {
+  "date": "2026-11-30",
+  "file": "era-729-source-wealth-reviewed.json"
+ },
+ "era-730": {
+  "date": "2026-11-30",
+  "file": "era-730-source-wealth-reviewed.json"
+ },
+ "era-731": {
+  "date": "2026-11-30",
+  "file": "era-731-source-wealth-reviewed.json"
+ },
+ "era-732": {
+  "date": "2026-11-30",
+  "file": "era-732-source-wealth-reviewed.json"
+ },
+ "era-733": {
+  "date": "2026-11-30",
+  "file": "era-733-source-wealth-reviewed.json"
+ },
+ "era-734": {
+  "date": "2026-11-30",
+  "file": "era-734-source-wealth-reviewed.json"
+ },
+ "era-735": {
+  "date": "2026-11-30",
+  "file": "era-735-source-wealth-reviewed.json"
+ },
+ "era-736": {
+  "date": "2026-11-30",
+  "file": "era-736-source-wealth-reviewed.json"
+ },
+ "era-737": {
+  "date": "2026-11-30",
+  "file": "era-737-source-wealth-reviewed.json"
+ },
+ "era-738": {
+  "date": "2026-11-30",
+  "file": "era-738-source-wealth-reviewed.json"
+ },
+ "era-739": {
+  "date": "2026-11-30",
+  "file": "era-739-source-wealth-reviewed.json"
+ },
+ "era-740": {
+  "date": "2026-11-30",
+  "file": "era-740-source-wealth-reviewed.json"
+ },
+ "era-741": {
+  "date": "2026-11-30",
+  "file": "era-741-source-wealth-reviewed.json"
+ },
+ "era-742": {
+  "date": "2026-11-30",
+  "file": "era-742-source-wealth-reviewed.json"
+ },
+ "era-743": {
+  "date": "2026-11-30",
+  "file": "era-743-source-dated-influence.json"
+ },
+ "era-744": {
+  "date": "2026-11-30",
+  "file": "era-744-source-dated-influence.json"
+ },
+ "era-745": {
+  "date": "2026-11-30",
+  "file": "era-745-source-dated-influence.json"
+ },
+ "era-746": {
+  "date": "2026-11-30",
+  "file": "era-746-source-dated-influence.json"
+ },
+ "era-747": {
+  "date": "2026-11-30",
+  "file": "era-747-source-dated-influence.json"
+ },
+ "era-748": {
+  "date": "2026-11-30",
+  "file": "era-748-source-dated-influence.json"
+ },
+ "era-749": {
+  "date": "2026-11-30",
+  "file": "era-749-source-dated-influence.json"
+ },
+ "era-750": {
+  "date": "2026-11-30",
+  "file": "era-750-source-dated-influence.json"
+ },
+ "era-751": {
+  "date": "2026-11-30",
+  "file": "era-751-source-dated-influence.json"
+ },
+ "era-752": {
+  "date": "2026-11-30",
+  "file": "era-752-source-dated-influence.json"
+ },
+ "era-753": {
+  "date": "2026-11-30",
+  "file": "era-753-source-dated-influence.json"
+ },
+ "era-754": {
+  "date": "2026-11-30",
+  "file": "era-754-source-dated-influence.json"
+ },
+ "era-755": {
+  "date": "2026-11-30",
+  "file": "era-755-source-dated-influence.json"
+ },
+ "era-756": {
+  "date": "2026-11-30",
+  "file": "era-756-source-dated-influence.json"
+ },
+ "era-757": {
+  "date": "2026-11-30",
+  "file": "era-757-source-dated-influence.json"
+ },
+ "era-758": {
+  "date": "2026-11-30",
+  "file": "era-758-source-dated-influence.json"
+ },
+ "era-759": {
+  "date": "2026-11-30",
+  "file": "era-759-source-dated-influence.json"
+ },
+ "era-760": {
+  "date": "2026-11-30",
+  "file": "era-760-source-dated-influence.json"
+ },
+ "era-761": {
+  "date": "2026-11-30",
+  "file": "era-761-source-dated-influence.json"
+ },
+ "era-762": {
+  "date": "2026-11-30",
+  "file": "era-762-source-dated-influence.json"
+ },
+ "era-763": {
+  "date": "2026-11-30",
+  "file": "era-763-source-dated-influence.json"
+ },
+ "era-764": {
+  "date": "2026-11-30",
+  "file": "era-764-source-dated-influence.json"
+ },
+ "era-765": {
+  "date": "2026-11-30",
+  "file": "era-765-source-dated-influence.json"
+ },
+ "era-766": {
+  "date": "2026-11-30",
+  "file": "era-766-source-dated-influence.json"
+ },
+ "era-767": {
+  "date": "2026-11-30",
+  "file": "era-767-source-dated-influence.json"
+ },
+ "era-768": {
+  "date": "2026-11-30",
+  "file": "era-768-source-dated-influence.json"
+ },
+ "era-769": {
+  "date": "2026-11-30",
+  "file": "era-769-source-dated-influence.json"
+ },
+ "era-770": {
+  "date": "2026-11-30",
+  "file": "era-770-source-dated-influence.json"
+ },
+ "era-771": {
+  "date": "2026-11-30",
+  "file": "era-771-source-dated-influence.json"
+ },
+ "era-772": {
+  "date": "2026-11-30",
+  "file": "era-772-source-dated-influence.json"
+ },
+ "era-773": {
+  "date": "2026-11-30",
+  "file": "era-773-source-dated-influence.json"
+ },
+ "era-774": {
+  "date": "2026-11-30",
+  "file": "era-774-source-dated-influence.json"
+ },
+ "era-775": {
+  "date": "2026-11-30",
+  "file": "era-775-source-dated-influence.json"
+ },
+ "era-776": {
+  "date": "2026-11-30",
+  "file": "era-776-source-dated-influence.json"
+ },
+ "era-777": {
+  "date": "2026-11-30",
+  "file": "era-777-source-dated-influence.json"
+ },
+ "era-778": {
+  "date": "2026-11-30",
+  "file": "era-778-source-dated-influence.json"
+ },
+ "era-779": {
+  "date": "2026-11-30",
+  "file": "era-779-source-dated-influence.json"
+ },
+ "era-780": {
+  "date": "2026-11-30",
+  "file": "era-780-source-dated-influence.json"
+ },
+ "era-781": {
+  "date": "2026-11-30",
+  "file": "era-781-source-dated-influence.json"
+ },
+ "era-782": {
+  "date": "2026-11-30",
+  "file": "era-782-source-dated-influence.json"
+ },
+ "era-783": {
+  "date": "2026-11-30",
+  "file": "era-783-source-dated-influence.json"
+ },
+ "era-784": {
+  "date": "2026-11-30",
+  "file": "era-784-source-dated-influence.json"
+ },
+ "era-785": {
+  "date": "2026-11-30",
+  "file": "era-785-source-dated-influence.json"
+ },
+ "era-786": {
+  "date": "2026-11-30",
+  "file": "era-786-source-dated-influence.json"
+ },
+ "era-787": {
+  "date": "2026-11-30",
+  "file": "era-787-source-dated-influence.json"
+ },
+ "era-788": {
+  "date": "2026-11-30",
+  "file": "era-788-source-dated-influence.json"
+ },
+ "era-789": {
+  "date": "2026-11-30",
+  "file": "era-789-source-dated-influence.json"
+ },
+ "era-790": {
+  "date": "2026-11-30",
+  "file": "era-790-source-dated-influence.json"
+ },
+ "era-791": {
+  "date": "2026-11-30",
+  "file": "era-791-source-dated-influence.json"
+ },
+ "era-792": {
+  "date": "2026-11-30",
+  "file": "era-792-source-dated-influence.json"
+ },
+ "era-793": {
+  "date": "2026-11-30",
+  "file": "era-793-source-dated-influence.json"
+ },
+ "era-794": {
+  "date": "2026-11-30",
+  "file": "era-794-source-dated-influence.json"
+ },
+ "era-795": {
+  "date": "2026-11-30",
+  "file": "era-795-source-dated-influence.json"
+ },
+ "era-796": {
+  "date": "2026-11-30",
+  "file": "era-796-source-dated-influence.json"
+ },
+ "era-797": {
+  "date": "2026-11-30",
+  "file": "era-797-source-dated-influence.json"
+ },
+ "era-798": {
+  "date": "2026-11-30",
+  "file": "era-798-source-dated-influence.json"
+ },
+ "era-799": {
+  "date": "2026-11-30",
+  "file": "era-799-source-dated-influence.json"
+ },
+ "era-800": {
+  "date": "2026-11-30",
+  "file": "era-800-source-dated-influence.json"
+ },
+ "era-801": {
+  "date": "2026-11-30",
+  "file": "era-801-source-dated-influence.json"
+ },
+ "era-802": {
+  "date": "2026-11-30",
+  "file": "era-802-source-dated-influence.json"
+ },
+ "era-803": {
+  "date": "2026-11-30",
+  "file": "era-803-source-dated-influence.json"
+ },
+ "era-804": {
+  "date": "2026-11-30",
+  "file": "era-804-source-dated-influence.json"
+ },
+ "era-805": {
+  "date": "2026-11-30",
+  "file": "era-805-source-dated-influence.json"
+ },
+ "era-806": {
+  "date": "2026-11-30",
+  "file": "era-806-source-dated-influence.json"
+ },
+ "era-807": {
+  "date": "2026-11-30",
+  "file": "era-807-source-dated-influence.json"
+ },
+ "era-808": {
+  "date": "2026-11-30",
+  "file": "era-808-source-dated-influence.json"
+ },
+ "era-809": {
+  "date": "2026-11-30",
+  "file": "era-809-source-dated-influence.json"
+ },
+ "era-810": {
+  "date": "2026-11-30",
+  "file": "era-810-source-dated-influence.json"
+ },
+ "era-811": {
+  "date": "2026-11-30",
+  "file": "era-811-source-dated-influence.json"
+ },
+ "era-812": {
+  "date": "2026-11-30",
+  "file": "era-812-source-dated-influence.json"
+ },
+ "era-813": {
+  "date": "2026-11-30",
+  "file": "era-813-source-dated-influence.json"
+ },
+ "era-814": {
+  "date": "2026-11-30",
+  "file": "era-814-source-dated-influence.json"
+ },
+ "era-815": {
+  "date": "2026-11-30",
+  "file": "era-815-source-dated-influence.json"
+ },
+ "era-816": {
+  "date": "2026-11-30",
+  "file": "era-816-source-dated-influence.json"
+ },
+ "era-817": {
+  "date": "2026-11-30",
+  "file": "era-817-source-dated-influence.json"
+ },
+ "era-818": {
+  "date": "2026-11-30",
+  "file": "era-818-source-dated-influence.json"
+ },
+ "era-819": {
+  "date": "2026-11-30",
+  "file": "era-819-source-dated-influence.json"
+ },
+ "era-820": {
+  "date": "2026-11-30",
+  "file": "era-820-source-dated-influence.json"
+ },
+ "era-821": {
+  "date": "2026-11-30",
+  "file": "era-821-source-dated-influence.json"
+ },
+ "era-822": {
+  "date": "2026-11-30",
+  "file": "era-822-source-dated-influence.json"
+ },
+ "era-823": {
+  "date": "2026-11-30",
+  "file": "era-823-source-dated-influence.json"
+ },
+ "era-824": {
+  "date": "2026-11-30",
+  "file": "era-824-source-dated-influence.json"
+ },
+ "era-825": {
+  "date": "2026-11-30",
+  "file": "era-825-source-dated-influence.json"
+ },
+ "era-826": {
+  "date": "2026-11-30",
+  "file": "era-826-source-dated-influence.json"
+ },
+ "era-827": {
+  "date": "2026-11-30",
+  "file": "era-827-source-dated-influence.json"
+ },
+ "era-828": {
+  "date": "2026-11-30",
+  "file": "era-828-source-dated-influence.json"
+ },
+ "era-829": {
+  "date": "2026-11-30",
+  "file": "era-829-source-dated-influence.json"
+ },
+ "era-830": {
+  "date": "2026-11-30",
+  "file": "era-830-source-dated-influence.json"
+ },
+ "era-831": {
+  "date": "2026-11-30",
+  "file": "era-831-source-dated-influence.json"
+ },
+ "era-832": {
+  "date": "2026-11-30",
+  "file": "era-832-source-dated-influence.json"
+ },
+ "era-833": {
+  "date": "2026-11-30",
+  "file": "era-833-source-dated-influence.json"
+ },
+ "era-834": {
+  "date": "2026-11-30",
+  "file": "era-834-source-dated-influence.json"
+ },
+ "era-835": {
+  "date": "2026-11-30",
+  "file": "era-835-source-dated-influence.json"
+ },
+ "era-836": {
+  "date": "2026-11-30",
+  "file": "era-836-source-dated-influence.json"
+ },
+ "era-837": {
+  "date": "2026-11-30",
+  "file": "era-837-source-dated-influence.json"
+ },
+ "era-838": {
+  "date": "2026-11-30",
+  "file": "era-838-source-dated-influence.json"
+ },
+ "era-839": {
+  "date": "2026-11-30",
+  "file": "era-839-source-dated-influence.json"
+ },
+ "era-840": {
+  "date": "2026-11-30",
+  "file": "era-840-source-dated-influence.json"
+ },
+ "era-841": {
+  "date": "2026-11-30",
+  "file": "era-841-source-dated-influence.json"
+ },
+ "era-842": {
+  "date": "2026-11-30",
+  "file": "era-842-source-dated-influence.json"
+ },
+ "era-843": {
+  "date": "2026-11-30",
+  "file": "era-843-source-dated-influence.json"
+ },
+ "era-844": {
+  "date": "2026-11-30",
+  "file": "era-844-source-dated-influence.json"
+ },
+ "era-845": {
+  "date": "2026-11-30",
+  "file": "era-845-source-dated-influence.json"
+ },
+ "era-846": {
+  "date": "2026-11-30",
+  "file": "era-846-source-dated-influence.json"
+ },
+ "era-847": {
+  "date": "2026-11-30",
+  "file": "era-847-source-dated-influence.json"
+ },
+ "era-848": {
+  "date": "2026-11-30",
+  "file": "era-848-source-dated-influence.json"
+ },
+ "era-849": {
+  "date": "2026-11-30",
+  "file": "era-849-source-dated-influence.json"
+ },
+ "era-850": {
+  "date": "2026-11-30",
+  "file": "era-850-source-dated-influence.json"
+ },
+ "era-851": {
+  "date": "2026-11-30",
+  "file": "era-851-source-dated-influence.json"
+ },
+ "era-852": {
+  "date": "2026-11-30",
+  "file": "era-852-source-dated-influence.json"
+ },
+ "era-853": {
+  "date": "2026-11-30",
+  "file": "era-853-source-dated-influence.json"
+ },
+ "era-854": {
+  "date": "2026-11-30",
+  "file": "era-854-source-dated-influence.json"
+ },
+ "era-855": {
+  "date": "2026-11-30",
+  "file": "era-855-source-dated-influence.json"
+ },
+ "era-856": {
+  "date": "2026-11-30",
+  "file": "era-856-source-dated-influence.json"
+ },
+ "era-857": {
+  "date": "2026-11-30",
+  "file": "era-857-source-dated-influence.json"
+ },
+ "era-858": {
+  "date": "2026-11-30",
+  "file": "era-858-source-dated-influence.json"
+ },
+ "era-859": {
+  "date": "2026-11-30",
+  "file": "era-859-source-dated-influence.json"
+ },
+ "era-860": {
+  "date": "2026-11-30",
+  "file": "era-860-source-dated-influence.json"
+ },
+ "era-861": {
+  "date": "2026-11-30",
+  "file": "era-861-source-dated-influence.json"
+ },
+ "era-862": {
+  "date": "2026-11-30",
+  "file": "era-862-source-dated-influence.json"
+ },
+ "era-863": {
+  "date": "2026-11-30",
+  "file": "era-863-source-dated-influence.json"
+ },
+ "era-864": {
+  "date": "2026-11-30",
+  "file": "era-864-source-dated-influence.json"
+ },
+ "era-865": {
+  "date": "2026-11-30",
+  "file": "era-865-source-dated-influence.json"
+ },
+ "era-866": {
+  "date": "2026-11-30",
+  "file": "era-866-source-dated-influence.json"
+ },
+ "era-867": {
+  "date": "2026-11-30",
+  "file": "era-867-source-dated-influence.json"
+ },
+ "era-868": {
+  "date": "2026-11-30",
+  "file": "era-868-source-dated-influence.json"
+ },
+ "era-869": {
+  "date": "2026-11-30",
+  "file": "era-869-source-dated-influence.json"
+ },
+ "era-870": {
+  "date": "2026-11-30",
+  "file": "era-870-source-dated-influence.json"
+ },
+ "era-871": {
+  "date": "2026-11-30",
+  "file": "era-871-source-dated-influence.json"
+ },
+ "era-872": {
+  "date": "2026-11-30",
+  "file": "era-872-source-dated-influence.json"
+ },
+ "era-873": {
+  "date": "2026-11-30",
+  "file": "era-873-source-dated-influence.json"
+ },
+ "era-874": {
+  "date": "2026-11-30",
+  "file": "era-874-source-dated-influence.json"
+ },
+ "era-875": {
+  "date": "2026-11-30",
+  "file": "era-875-source-dated-influence.json"
+ },
+ "era-876": {
+  "date": "2026-11-30",
+  "file": "era-876-source-dated-influence.json"
+ },
+ "era-877": {
+  "date": "2026-11-30",
+  "file": "era-877-source-dated-influence.json"
+ },
+ "era-878": {
+  "date": "2026-11-30",
+  "file": "era-878-source-dated-influence.json"
+ },
+ "era-879": {
+  "date": "2026-11-30",
+  "file": "era-879-source-dated-influence.json"
+ },
+ "era-880": {
+  "date": "2026-11-30",
+  "file": "era-880-source-dated-influence.json"
+ },
+ "era-881": {
+  "date": "2026-11-30",
+  "file": "era-881-source-dated-influence.json"
+ },
+ "era-882": {
+  "date": "2026-11-30",
+  "file": "era-882-source-dated-influence.json"
+ },
+ "era-883": {
+  "date": "2026-11-30",
+  "file": "era-883-source-dated-influence.json"
+ },
+ "era-884": {
+  "date": "2026-11-30",
+  "file": "era-884-source-dated-influence.json"
+ },
+ "era-885": {
+  "date": "2026-11-30",
+  "file": "era-885-source-dated-influence.json"
+ },
+ "era-886": {
+  "date": "2026-11-30",
+  "file": "era-886-source-dated-influence.json"
+ },
+ "era-887": {
+  "date": "2026-11-30",
+  "file": "era-887-source-dated-influence.json"
+ },
+ "era-888": {
+  "date": "2026-11-30",
+  "file": "era-888-source-dated-influence.json"
+ },
+ "era-889": {
+  "date": "2026-11-30",
+  "file": "era-889-source-dated-influence.json"
+ },
+ "era-890": {
+  "date": "2026-11-30",
+  "file": "era-890-source-dated-influence.json"
+ },
+ "era-891": {
+  "date": "2026-11-30",
+  "file": "era-891-source-dated-influence.json"
+ },
+ "era-892": {
+  "date": "2026-11-30",
+  "file": "era-892-source-dated-influence.json"
+ },
+ "era-893": {
+  "date": "2026-11-30",
+  "file": "era-893-source-dated-influence.json"
+ },
+ "era-894": {
+  "date": "2026-11-30",
+  "file": "era-894-source-dated-influence.json"
+ },
+ "era-895": {
+  "date": "2026-11-30",
+  "file": "era-895-source-dated-influence.json"
+ },
+ "era-896": {
+  "date": "2026-11-30",
+  "file": "era-896-source-dated-influence.json"
+ },
+ "era-897": {
+  "date": "2026-11-30",
+  "file": "era-897-source-dated-influence.json"
+ },
+ "era-898": {
+  "date": "2026-11-30",
+  "file": "era-898-source-dated-influence.json"
+ },
+ "era-899": {
+  "date": "2026-11-30",
+  "file": "era-899-source-dated-influence.json"
+ },
+ "era-900": {
+  "date": "2026-11-30",
+  "file": "era-900-source-dated-influence.json"
+ },
+ "era-901": {
+  "date": "2026-11-30",
+  "file": "era-901-source-dated-influence.json"
+ },
+ "era-902": {
+  "date": "2026-11-30",
+  "file": "era-902-source-dated-influence.json"
+ },
+ "era-903": {
+  "date": "2026-11-30",
+  "file": "era-903-source-dated-influence.json"
+ },
+ "era-904": {
+  "date": "2026-11-30",
+  "file": "era-904-source-dated-influence.json"
+ },
+ "era-905": {
+  "date": "2026-11-30",
+  "file": "era-905-source-dated-influence.json"
+ },
+ "era-906": {
+  "date": "2026-11-30",
+  "file": "era-906-source-dated-influence.json"
+ },
+ "era-907": {
+  "date": "2026-11-30",
+  "file": "era-907-source-dated-influence.json"
+ },
+ "era-908": {
+  "date": "2026-11-30",
+  "file": "era-908-source-dated-influence.json"
+ },
+ "era-909": {
+  "date": "2026-11-30",
+  "file": "era-909-source-dated-influence.json"
+ },
+ "era-910": {
+  "date": "2026-11-30",
+  "file": "era-910-source-dated-influence.json"
+ },
+ "era-911": {
+  "date": "2026-11-30",
+  "file": "era-911-source-dated-influence.json"
+ },
+ "era-912": {
+  "date": "2026-11-30",
+  "file": "era-912-source-dated-influence.json"
+ },
+ "era-913": {
+  "date": "2026-11-30",
+  "file": "era-913-source-dated-influence.json"
+ },
+ "era-914": {
+  "date": "2026-11-30",
+  "file": "era-914-source-dated-influence.json"
+ },
+ "era-915": {
+  "date": "2026-11-30",
+  "file": "era-915-source-dated-influence.json"
+ },
+ "era-916": {
+  "date": "2026-11-30",
+  "file": "era-916-source-dated-influence.json"
+ },
+ "era-917": {
+  "date": "2026-11-30",
+  "file": "era-917-source-dated-influence.json"
+ },
+ "era-918": {
+  "date": "2026-11-30",
+  "file": "era-918-source-dated-influence.json"
+ },
+ "era-919": {
+  "date": "2026-11-30",
+  "file": "era-919-source-dated-influence.json"
+ },
+ "era-920": {
+  "date": "2026-11-30",
+  "file": "era-920-source-dated-influence.json"
+ },
+ "era-921": {
+  "date": "2026-11-30",
+  "file": "era-921-source-dated-influence.json"
+ },
+ "era-922": {
+  "date": "2026-11-30",
+  "file": "era-922-source-dated-influence.json"
+ },
+ "era-923": {
+  "date": "2026-11-30",
+  "file": "era-923-source-dated-influence.json"
+ },
+ "era-924": {
+  "date": "2026-11-30",
+  "file": "era-924-source-dated-influence.json"
+ },
+ "era-925": {
+  "date": "2026-11-30",
+  "file": "era-925-source-dated-influence.json"
+ },
+ "era-926": {
+  "date": "2026-11-30",
+  "file": "era-926-source-dated-influence.json"
+ },
+ "era-927": {
+  "date": "2026-11-30",
+  "file": "era-927-source-dated-influence.json"
+ },
+ "era-928": {
+  "date": "2026-11-30",
+  "file": "era-928-source-historical-totals.json"
+ },
+ "era-929": {
+  "date": "2026-11-30",
+  "file": "era-929-source-historical-totals.json"
+ },
+ "era-930": {
+  "date": "2026-11-30",
+  "file": "era-930-source-historical-totals.json"
+ },
+ "era-931": {
+  "date": "2026-11-30",
+  "file": "era-931-source-historical-totals.json"
+ },
+ "era-932": {
+  "date": "2026-11-30",
+  "file": "era-932-source-historical-totals.json"
+ },
+ "era-933": {
+  "date": "2026-11-30",
+  "file": "era-933-source-historical-totals.json"
+ },
+ "era-934": {
+  "date": "2026-11-30",
+  "file": "era-934-source-historical-totals.json"
+ },
+ "era-935": {
+  "date": "2026-11-30",
+  "file": "era-935-source-historical-totals.json"
+ },
+ "era-936": {
+  "date": "2026-11-30",
+  "file": "era-936-source-historical-totals.json"
+ },
+ "era-937": {
+  "date": "2026-11-30",
+  "file": "era-937-source-historical-totals.json"
+ },
+ "era-938": {
+  "date": "2026-11-30",
+  "file": "era-938-source-historical-totals.json"
+ },
+ "era-939": {
+  "date": "2026-11-30",
+  "file": "era-939-source-historical-totals.json"
+ },
+ "era-940": {
+  "date": "2026-11-30",
+  "file": "era-940-source-historical-totals.json"
+ },
+ "era-941": {
+  "date": "2026-11-30",
+  "file": "era-941-source-historical-totals.json"
+ },
+ "era-942": {
+  "date": "2026-11-30",
+  "file": "era-942-source-historical-totals.json"
+ },
+ "era-943": {
+  "date": "2026-11-30",
+  "file": "era-943-source-historical-totals.json"
+ },
+ "era-944": {
+  "date": "2026-11-30",
+  "file": "era-944-source-historical-totals.json"
+ },
+ "era-945": {
+  "date": "2026-11-30",
+  "file": "era-945-source-historical-totals.json"
+ },
+ "era-946": {
+  "date": "2026-11-30",
+  "file": "era-946-source-historical-totals.json"
+ },
+ "tags-015": {
+  "date": "2026-11-30",
+  "file": "tags-015-source-great-powers.json"
  }
 }

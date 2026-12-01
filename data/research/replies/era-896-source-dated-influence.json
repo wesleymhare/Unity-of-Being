@@ -1,0 +1,78 @@
+{
+  "qid": "Q836",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1949,
+      "scope": "Burma",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Burma",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2006,
+      "scope": "Burma",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Yangon",
+        "lat": 16.7853,
+        "lng": 96.164732,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q836-8ad536dc-4d69-d96a-908c-9160164d8ba5. Point: Natural Earth NE_ID 1159151477.",
+        "from": 1949,
+        "to": 1994
+      },
+      {
+        "place": "Yangon",
+        "lat": 16.7853,
+        "lng": 96.164732,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q836-8ad536dc-4d69-d96a-908c-9160164d8ba5. Point: Natural Earth NE_ID 1159151477.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Yangon",
+        "lat": 16.7853,
+        "lng": 96.164732,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q836-8ad536dc-4d69-d96a-908c-9160164d8ba5. Point: Natural Earth NE_ID 1159151477.",
+        "from": 2001,
+        "to": 2004
+      },
+      {
+        "place": "Naypyidaw",
+        "lat": 19.768503,
+        "lng": 96.116673,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q836-64BA2479-47A5-4379-999D-09E1716538D8. Point: Natural Earth NE_ID 1159151179.",
+        "from": 2006,
+        "to": 2025
+      }
+    ]
+  }
+}

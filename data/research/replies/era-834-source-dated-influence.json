@@ -1,0 +1,29 @@
+{
+  "qid": "Q303421",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1111,
+      "scope": "Kingdom of Galicia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Santiago de Compostela",
+        "lat": 42.882898,
+        "lng": -8.541091,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q303421-3A0E359D-8F42-434E-8288-52465D2B54EF. Point: Natural Earth NE_ID 1159134933.",
+        "from": 1111,
+        "to": 1111
+      }
+    ]
+  }
+}

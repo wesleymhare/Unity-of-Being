@@ -1,0 +1,29 @@
+{
+  "qid": "Q8575586",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 662,
+      "scope": "Umayyad Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Damascus",
+        "lat": 33.50198,
+        "lng": 36.29805,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q8575586-1ef61afb-492a-e731-7920-830f960dfce4. Point: Natural Earth NE_ID 1159151269.",
+        "from": 662,
+        "to": 743
+      }
+    ]
+  }
+}

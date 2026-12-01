@@ -1,0 +1,24 @@
+{
+  "qid": "Q131964",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1809,
+      "identity_status": "valid",
+      "scope": "Austrian Empire; AustriaHungary",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), AustriaHungary, 1809, military1, row 211. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Rothenberg, Napoleonic mobilization. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), AustriaHungary, 1809, military1, row 211. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 300000,
+      "troops_note": "Rothenberg, Napoleonic mobilization. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), AustriaHungary, 1809, military1, row 211. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "qid": "Q967",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Burundi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Burundi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Burundi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Gitega",
+        "lat": -3.426007,
+        "lng": 29.843594,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q967-f5631766-4600-3619-68e8-f71c406a8c95. Point: Natural Earth NE_ID 1159146001.",
+        "from": 2020,
+        "to": 2025
+      },
+      {
+        "place": "Bujumbura",
+        "lat": -3.376087,
+        "lng": 29.360006,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Burundi, Government / Capital, line 7944. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159150427 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Bujumbura",
+        "lat": -3.376087,
+        "lng": 29.360006,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Burundi, Government / Capital, line 12664. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159150427 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Bujumbura",
+        "lat": -3.376087,
+        "lng": 29.360006,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Burundi, Government / Capital, line 13205. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159150427 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

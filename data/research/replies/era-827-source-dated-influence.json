@@ -1,0 +1,29 @@
+{
+  "qid": "Q28208",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1233,
+      "scope": "Goryeo",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Ganghwa Island",
+        "lat": 37.71,
+        "lng": 126.44,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q28208-42ade059-4818-9d38-7e8a-f39030c4c8e2. Point: http://www.wikidata.org/entity/statement/q494786-FD141BDC-B8E4-4573-BF37-323598875282.",
+        "from": 1233,
+        "to": 1259
+      }
+    ]
+  }
+}

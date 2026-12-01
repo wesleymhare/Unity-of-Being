@@ -1,0 +1,32 @@
+{
+ "kind": "era",
+ "name": "Republic of Venice",
+ "qid": "Q4948",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 811
+  },
+  {
+   "era": "history-37",
+   "year": 843
+  },
+  {
+   "era": "history-38",
+   "year": 1024
+  },
+  {
+   "era": "history-39",
+   "year": 1350
+  },
+  {
+   "era": "history-40",
+   "year": 1573
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  }
+ ],
+ "version": 5
+}

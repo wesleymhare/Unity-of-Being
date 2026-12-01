@@ -1,0 +1,24 @@
+{
+ "kind": "era",
+ "name": "Principality of Moldavia",
+ "qid": "Q10957559",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1389
+  },
+  {
+   "era": "history-40",
+   "year": 1775
+  },
+  {
+   "era": "history-41",
+   "year": 1834
+  },
+  {
+   "era": "history-42",
+   "year": 1857
+  }
+ ],
+ "version": 5
+}

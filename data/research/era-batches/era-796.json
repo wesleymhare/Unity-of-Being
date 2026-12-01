@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Tsardom of Russia",
+ "qid": "Q186096",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1548
+  },
+  {
+   "era": "history-40",
+   "year": 1713
+  }
+ ],
+ "version": 5
+}

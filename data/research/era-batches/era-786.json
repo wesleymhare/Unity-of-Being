@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Fatimid Caliphate",
+ "qid": "Q160307",
+ "slots": [
+  {
+   "era": "history-37",
+   "year": 974
+  },
+  {
+   "era": "history-38",
+   "year": 1024
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,135 @@
+{
+  "qid": "Q408",
+  "slots": [
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-42",
+      "year": 1905,
+      "scope": "Commonwealth of Australia",
+      "identity_status": "valid",
+      "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q408, P36 capital Q3114 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151161 (public domain). https://www.wikidata.org/wiki/Q408#P36",
+    "influence": [
+      {
+        "place": "Canberra",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q408-0A27874B-64AE-4798-A26A-1CC6011516BF. Point: Natural Earth NE_ID 1159151161.",
+        "from": 1928,
+        "to": 1928
+      },
+      {
+        "place": "Canberra",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q408-0A27874B-64AE-4798-A26A-1CC6011516BF. Point: Natural Earth NE_ID 1159151161.",
+        "from": 1929,
+        "to": 1945
+      },
+      {
+        "place": "Canberra",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q408-0A27874B-64AE-4798-A26A-1CC6011516BF. Point: Natural Earth NE_ID 1159151161. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1947,
+        "to": 1994
+      },
+      {
+        "place": "Canberra",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q408-0A27874B-64AE-4798-A26A-1CC6011516BF. Point: Natural Earth NE_ID 1159151161. Also recorded in The World Factbook 1995, https://www.gutenberg.org/ebooks/571.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Canberra",
+        "lat": -35.283029,
+        "lng": 149.129026,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q408-0A27874B-64AE-4798-A26A-1CC6011516BF. Point: Natural Earth NE_ID 1159151161. Also recorded in The World Factbook 2002, https://www.gutenberg.org/ebooks/6344.",
+        "from": 2001,
+        "to": 2015
+      },
+      {
+        "place": "Melbourne",
+        "lat": -37.818086,
+        "lng": 144.97307,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q408-55c20d53-4fbc-4a10-2b2d-e7b7b9e16811. Point: Natural Earth NE_ID 1159151565.",
+        "from": 1905,
+        "to": 1917
+      },
+      {
+        "place": "Melbourne",
+        "lat": -37.818086,
+        "lng": 144.97307,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q408-55c20d53-4fbc-4a10-2b2d-e7b7b9e16811. Point: Natural Earth NE_ID 1159151565.",
+        "from": 1918,
+        "to": 1926
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "qid": "Q188712",
+  "slots": [
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Empire of Japan",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-42",
+      "year": 1890,
+      "scope": "Empire of Japan",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "Empire of Japan",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Tokyo",
+        "lat": 35.686963,
+        "lng": 139.749462,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188712-528628d9-4326-fe97-b553-1fcebc56bece. Point: Natural Earth NE_ID 1159151609.",
+        "from": 1943,
+        "to": 1943
+      },
+      {
+        "place": "Tokyo City",
+        "lat": 35.67666667,
+        "lng": 139.76472222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188712-52523259-F751-49D9-B27C-6223BE1E29C6. Point: http://www.wikidata.org/entity/statement/Q1207735-0C75A1ED-2D0A-4DFE-97DD-183AC6A34AD9.",
+        "from": 1890,
+        "to": 1917
+      },
+      {
+        "place": "Tokyo City",
+        "lat": 35.67666667,
+        "lng": 139.76472222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188712-52523259-F751-49D9-B27C-6223BE1E29C6. Point: http://www.wikidata.org/entity/statement/Q1207735-0C75A1ED-2D0A-4DFE-97DD-183AC6A34AD9.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "Tokyo City",
+        "lat": 35.67666667,
+        "lng": 139.76472222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188712-52523259-F751-49D9-B27C-6223BE1E29C6. Point: http://www.wikidata.org/entity/statement/Q1207735-0C75A1ED-2D0A-4DFE-97DD-183AC6A34AD9.",
+        "from": 1929,
+        "to": 1942
+      }
+    ]
+  }
+}

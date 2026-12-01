@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Hungary",
+ "qid": "Q171150",
+ "slots": [
+  {
+   "era": "history-37",
+   "year": 1001
+  },
+  {
+   "era": "history-38",
+   "year": 1323
+  },
+  {
+   "era": "history-39",
+   "year": 1459
+  }
+ ],
+ "version": 5
+}

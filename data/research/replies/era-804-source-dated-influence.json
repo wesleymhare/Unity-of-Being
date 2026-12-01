@@ -1,0 +1,29 @@
+{
+  "qid": "Q201705",
+  "slots": [
+    {
+      "era": "history-37",
+      "year": 923,
+      "scope": "Khmer Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Koh Ker",
+        "lat": 13.74992,
+        "lng": 104.54727,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q201705-93ec29b3-400b-0d5b-72df-469a3cb3ec7a. Point: http://www.wikidata.org/entity/statement/Q1778458-EC3C7B9D-5FCE-404C-945A-1B437A0AD36C.",
+        "from": 923,
+        "to": 943
+      }
+    ]
+  }
+}

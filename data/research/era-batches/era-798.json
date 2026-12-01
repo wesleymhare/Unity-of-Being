@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Sicily",
+ "qid": "Q188586",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1267
+  }
+ ],
+ "version": 5
+}

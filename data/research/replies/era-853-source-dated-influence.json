@@ -1,0 +1,40 @@
+{
+  "qid": "Q42834",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 403,
+      "scope": "Western Roman Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Mediolanum",
+        "lat": 45.462907,
+        "lng": 9.185321,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q42834-C4A2615E-7856-46E0-AF8B-6D2DCCCF40C0. Point: http://www.wikidata.org/entity/statement/Q729978-CD2CD81C-1F57-4512-8F76-520136A4CAF1.",
+        "from": 396,
+        "to": 401
+      },
+      {
+        "place": "Ravenna",
+        "lat": 44.416111111111,
+        "lng": 12.201666666667,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q42834-d4da2892-4954-b363-4f9c-0e621003b73f. Point: http://www.wikidata.org/entity/statement/Q115738657-206c1263-4f48-b958-0958-47ae35847394.",
+        "from": 403,
+        "to": 475
+      }
+    ]
+  }
+}

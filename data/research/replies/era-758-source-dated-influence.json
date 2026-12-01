@@ -1,0 +1,29 @@
+{
+  "qid": "Q1045322",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 779,
+      "scope": "Nanzhao",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Dali",
+        "lat": 25.593731,
+        "lng": 100.250319,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1045322-ece5f0ce-4d02-d898-a07b-0208fe8773a8. Point: Natural Earth NE_ID 1159147037.",
+        "from": 779,
+        "to": 779
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Spanish Empire",
+ "qid": "Q80702",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1675
+  }
+ ],
+ "version": 5
+}

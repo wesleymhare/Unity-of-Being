@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Confederate States of America",
+ "qid": "Q81931",
+ "slots": [
+  {
+   "era": "history-42",
+   "year": 1862
+  }
+ ],
+ "version": 5
+}

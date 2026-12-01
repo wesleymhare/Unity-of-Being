@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Nazi Germany",
+ "qid": "Q7318",
+ "slots": [
+  {
+   "era": "history-43",
+   "year": 1938
+  }
+ ],
+ "version": 5
+}

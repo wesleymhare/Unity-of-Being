@@ -1,0 +1,24 @@
+{
+  "qid": "Q330362",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1652,
+      "identity_status": "valid",
+      "scope": "Commonwealth of England; United Kingdom",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1652, military1, row 2113. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Firth, Commonwealth army strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1652, military1, row 2113. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 70000,
+      "troops_note": "Firth, Commonwealth army strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), United Kingdom, 1652, military1, row 2113. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

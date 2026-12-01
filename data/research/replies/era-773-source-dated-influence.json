@@ -1,0 +1,78 @@
+{
+  "qid": "Q129286",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1859,
+      "scope": "British Raj",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "British Raj",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "British Raj",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "New Delhi",
+        "lat": 28.600023,
+        "lng": 77.19998,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q129286-0af79d83-4f7d-eb21-51e0-bbefb594e125. Point: Natural Earth NE_ID 1159151541.",
+        "from": 1912,
+        "to": 1917
+      },
+      {
+        "place": "New Delhi",
+        "lat": 28.600023,
+        "lng": 77.19998,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q129286-0af79d83-4f7d-eb21-51e0-bbefb594e125. Point: Natural Earth NE_ID 1159151541.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "New Delhi",
+        "lat": 28.600023,
+        "lng": 77.19998,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q129286-0af79d83-4f7d-eb21-51e0-bbefb594e125. Point: Natural Earth NE_ID 1159151541.",
+        "from": 1929,
+        "to": 1945
+      },
+      {
+        "place": "Kolkata",
+        "lat": 22.569579,
+        "lng": 88.369126,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q129286-11601D9E-706E-4906-9591-8CF112C503C5. Point: Natural Earth NE_ID 1159151617.",
+        "from": 1859,
+        "to": 1910
+      }
+    ]
+  }
+}

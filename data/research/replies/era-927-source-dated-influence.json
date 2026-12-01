@@ -1,0 +1,29 @@
+{
+  "qid": "Q983",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2026,
+      "scope": "Equatorial Guinea",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Ciudad de la Paz",
+        "lat": 1.5916666666667,
+        "lng": 10.822222222222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q983-17a84117-4103-ad5c-e150-150b35cc3f60. Point: http://www.wikidata.org/entity/statement/q1140136-04537BBF-B377-4A1B-8E18-BE56DB07E48C.",
+        "from": 2026,
+        "to": 2026
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "qid": "Q33296",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1572,
+      "scope": "Mughal Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Mughal Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Agra",
+        "lat": 27.172366,
+        "lng": 78.013075,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q33296-81459206-4838-8466-36da-84087cc54838. Point: Natural Earth NE_ID 1159149175.",
+        "from": 1529,
+        "to": 1539
+      },
+      {
+        "place": "Old Delhi",
+        "lat": 28.66,
+        "lng": 77.23,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q33296-aaca60be-480f-4adc-c8f3-de0aaead129d. Point: http://www.wikidata.org/entity/statement/Q3242297-16FDC5A1-C176-4D95-9386-7C164FEF9761.",
+        "from": 1649,
+        "to": 1740
+      },
+      {
+        "place": "Old Delhi",
+        "lat": 28.66,
+        "lng": 77.23,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q33296-aaca60be-480f-4adc-c8f3-de0aaead129d. Point: http://www.wikidata.org/entity/statement/Q3242297-16FDC5A1-C176-4D95-9386-7C164FEF9761.",
+        "from": 1744,
+        "to": 1771
+      },
+      {
+        "place": "Fatehpur Sikri",
+        "lat": 27.091111111111,
+        "lng": 77.661111111111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q33296-e58a76c1-49cc-1676-f285-92cccfbd178d. Point: http://www.wikidata.org/entity/statement/q179046-4ED63458-F414-4D73-8D64-FB525E9E4CBA.",
+        "from": 1572,
+        "to": 1572
+      },
+      {
+        "place": "Fatehpur Sikri",
+        "lat": 27.091111111111,
+        "lng": 77.661111111111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q33296-e58a76c1-49cc-1676-f285-92cccfbd178d. Point: http://www.wikidata.org/entity/statement/q179046-4ED63458-F414-4D73-8D64-FB525E9E4CBA.",
+        "from": 1573,
+        "to": 1584
+      }
+    ]
+  }
+}

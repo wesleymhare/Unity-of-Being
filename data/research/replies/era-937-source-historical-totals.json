@@ -1,0 +1,40 @@
+{
+  "qid": "Q34266",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1734,
+      "identity_status": "valid",
+      "scope": "Russian Empire; Russia/Soviet Union",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Russia/Soviet Union, 1734, military1, row 1377. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Pintner, historical estimate. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Russia/Soviet Union, 1734, military1, row 1377. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 195000,
+      "troops_note": "Pintner, historical estimate. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    },
+    {
+      "era": "history-41",
+      "year": 1811,
+      "identity_status": "valid",
+      "scope": "Russian Empire; Russia/Soviet Union",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Russia/Soviet Union, 1811, military1, row 1454. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Russian State Military Archives via Beskrovny. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Russia/Soviet Union, 1811, military1, row 1454. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 477000,
+      "troops_note": "Russian State Military Archives via Beskrovny. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Russia/Soviet Union, 1734, military1, row 1377. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

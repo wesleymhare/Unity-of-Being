@@ -1,0 +1,29 @@
+{
+  "qid": "Q4958",
+  "slots": [
+    {
+      "era": "history-37",
+      "year": 919,
+      "scope": "Liao Dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Lindong Town",
+        "lat": 43.957361111111,
+        "lng": 119.35663888889,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q4958-8e1335e9-4038-19b2-ed5d-eea32336e900. Point: http://www.wikidata.org/entity/statement/Q11105411-f0f7b146-4d94-af85-03ce-a22523b188a0.",
+        "from": 919,
+        "to": 937
+      }
+    ]
+  }
+}

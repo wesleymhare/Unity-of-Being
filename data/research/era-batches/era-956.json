@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "First French Empire",
+ "qid": "Q71084",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1811
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Beylik of Isfendiyar",
+ "qid": "Q2096678",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1344
+  },
+  {
+   "era": "history-39",
+   "year": 1350
+  }
+ ],
+ "version": 5
+}

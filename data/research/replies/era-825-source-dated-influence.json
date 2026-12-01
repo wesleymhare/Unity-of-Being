@@ -1,0 +1,29 @@
+{
+  "qid": "Q2670751",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1385,
+      "scope": "Margraviate of Moravia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Olomouc",
+        "lat": 49.586661,
+        "lng": 17.256796,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2670751-5D72B89A-ECE5-45D8-A1FB-510F7327E6FC. Point: Natural Earth NE_ID 1159130087.",
+        "from": 1385,
+        "to": 1414
+      }
+    ]
+  }
+}

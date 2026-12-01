@@ -1,0 +1,67 @@
+{
+  "qid": "Q15180",
+  "slots": [
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "scope": "Union of Soviet Socialist Republics",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Union of Soviet Socialist Republics",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Union of Soviet Socialist Republics",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q15180-f361522a-42b2-82e7-4e98-ec1f5afd3ba3. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1923,
+        "to": 1928
+      },
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q15180-f361522a-42b2-82e7-4e98-ec1f5afd3ba3. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1929,
+        "to": 1945
+      },
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q15180-f361522a-42b2-82e7-4e98-ec1f5afd3ba3. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1947,
+        "to": 1990
+      }
+    ]
+  }
+}

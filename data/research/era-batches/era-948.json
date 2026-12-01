@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Russian Empire",
+ "qid": "Q34266",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1734
+  },
+  {
+   "era": "history-41",
+   "year": 1811
+  },
+  {
+   "era": "history-42",
+   "year": 1909
+  }
+ ],
+ "version": 5
+}

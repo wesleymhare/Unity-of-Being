@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Judah",
+ "qid": "Q48685",
+ "slots": [
+  {
+   "era": "history-34",
+   "year": -900
+  }
+ ],
+ "version": 5
+}

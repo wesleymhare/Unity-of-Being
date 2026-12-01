@@ -1,0 +1,51 @@
+{
+  "qid": "Q49683",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1280,
+      "scope": "Grand Duchy of Lithuania",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Vilnius",
+        "lat": 54.683366,
+        "lng": 25.316635,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q49683-d733d2b8-4380-7842-1fe1-0e0715025223. Point: Natural Earth NE_ID 1159150809.",
+        "from": 1323,
+        "to": 1323
+      },
+      {
+        "place": "Trakai",
+        "lat": 54.633333333333,
+        "lng": 24.933333333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q49683-1ef19a9f-4b33-1474-79d6-e3d1b60ac714. Point: http://www.wikidata.org/entity/statement/q191015-BF9585A4-3BAE-4428-8566-41F2A3DCADF8.",
+        "from": 1322,
+        "to": 1322
+      },
+      {
+        "place": "Kernavė",
+        "lat": 54.883333333333,
+        "lng": 24.85,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q49683-99247589-4559-5af1-9bb2-74d3d55f011c. Point: http://www.wikidata.org/entity/statement/q215315-47455F3C-3CD2-4EF5-A820-AD924D9AE6D9.",
+        "from": 1280,
+        "to": 1320
+      }
+    ]
+  }
+}

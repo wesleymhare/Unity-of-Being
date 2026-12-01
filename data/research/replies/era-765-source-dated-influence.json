@@ -1,0 +1,59 @@
+{
+  "qid": "Q1148042",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Golconda Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1521,
+      "scope": "Golconda Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Hyderabad",
+        "lat": 17.401929,
+        "lng": 78.478008,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1148042-7cb9d29b-4a92-ae8c-0b90-2f0cfd162889. Point: Natural Earth NE_ID 1159151407.",
+        "from": 1592,
+        "to": 1686
+      },
+      {
+        "place": "Golconda",
+        "lat": 17.383336111111,
+        "lng": 78.404169444444,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1148042-824EC1B1-7941-482D-9C75-FC085575D139. Point: http://www.wikidata.org/entity/statement/q4141623-3C6AFE16-EDAA-4A85-B714-EEEA944D1707.",
+        "from": 1521,
+        "to": 1572
+      },
+      {
+        "place": "Golconda",
+        "lat": 17.383336111111,
+        "lng": 78.404169444444,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1148042-824EC1B1-7941-482D-9C75-FC085575D139. Point: http://www.wikidata.org/entity/statement/q4141623-3C6AFE16-EDAA-4A85-B714-EEEA944D1707.",
+        "from": 1573,
+        "to": 1590
+      }
+    ]
+  }
+}

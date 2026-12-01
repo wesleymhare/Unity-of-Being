@@ -1,0 +1,29 @@
+{
+  "qid": "Q47261",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1505,
+      "scope": "Duchy of Bavaria",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Munich",
+        "lat": 48.131888,
+        "lng": 11.573048,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q47261-6f58d4b3-4386-49a2-d5e4-b76ad38076ce. Point: Natural Earth NE_ID 1159151357.",
+        "from": 1505,
+        "to": 1505
+      }
+    ]
+  }
+}

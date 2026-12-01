@@ -1,0 +1,29 @@
+{
+  "qid": "Q81931",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1862,
+      "scope": "Confederate States of America",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Richmond",
+        "lat": 37.551965,
+        "lng": -77.451932,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q81931-8d2503b1-435c-7c51-c65f-3d308853d6b4. Point: Natural Earth NE_ID 1159149295.",
+        "from": 1862,
+        "to": 1864
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "qid": "Q146246",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 732,
+      "scope": "Kingdom of the Franks",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Aachen",
+        "lat": 50.776207,
+        "lng": 6.083788,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q146246-33308589-4275-3e68-b2e6-8ab9b247ba7a. Point: http://www.wikidata.org/entity/statement/q1017-0A5EB4CD-5AC2-4A05-92E9-7D06C7420D3B.",
+        "from": 769,
+        "to": 842
+      },
+      {
+        "place": "Paris",
+        "lat": 48.858092,
+        "lng": 2.352992,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q146246-7a350f42-4442-2d76-494a-24d36fd487e7. Point: Natural Earth NE_ID 1159151613.",
+        "from": 510,
+        "to": 601
+      },
+      {
+        "place": "Paris",
+        "lat": 48.858092,
+        "lng": 2.352992,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q146246-7a350f42-4442-2d76-494a-24d36fd487e7. Point: Natural Earth NE_ID 1159151613.",
+        "from": 617,
+        "to": 643
+      },
+      {
+        "place": "Paris",
+        "lat": 48.858092,
+        "lng": 2.352992,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q146246-7a350f42-4442-2d76-494a-24d36fd487e7. Point: Natural Earth NE_ID 1159151613.",
+        "from": 674,
+        "to": 723
+      },
+      {
+        "place": "Paris",
+        "lat": 48.858092,
+        "lng": 2.352992,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q146246-7a350f42-4442-2d76-494a-24d36fd487e7. Point: Natural Earth NE_ID 1159151613.",
+        "from": 732,
+        "to": 767
+      }
+    ]
+  }
+}

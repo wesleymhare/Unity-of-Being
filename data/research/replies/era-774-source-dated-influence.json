@@ -1,0 +1,48 @@
+{
+  "qid": "Q13474305",
+  "slots": [
+    {
+      "era": "history-43",
+      "year": 1940,
+      "scope": "Francoist Spain",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Francoist Spain",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q13474305-b5a14332-4ce9-c69e-ea63-69c294f76975. Point: Natural Earth NE_ID 1159151503.",
+        "from": 1940,
+        "to": 1945
+      },
+      {
+        "place": "Madrid",
+        "lat": 40.401972,
+        "lng": -3.685297,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q13474305-b5a14332-4ce9-c69e-ea63-69c294f76975. Point: Natural Earth NE_ID 1159151503.",
+        "from": 1947,
+        "to": 1974
+      }
+    ]
+  }
+}

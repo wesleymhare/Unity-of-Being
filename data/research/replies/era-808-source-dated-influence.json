@@ -1,0 +1,48 @@
+{
+  "qid": "Q2096678",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1344,
+      "scope": "Beylik of Isfendiyar",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1350,
+      "scope": "Beylik of Isfendiyar",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Kastamonu",
+        "lat": 41.389002,
+        "lng": 33.783003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2096678-49e48db6-477f-504b-2379-4500310b8028. Point: Natural Earth NE_ID 1159113441.",
+        "from": 1344,
+        "to": 1349
+      },
+      {
+        "place": "Kastamonu",
+        "lat": 41.389002,
+        "lng": 33.783003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2096678-49e48db6-477f-504b-2379-4500310b8028. Point: Natural Earth NE_ID 1159113441.",
+        "from": 1350,
+        "to": 1397
+      }
+    ]
+  }
+}

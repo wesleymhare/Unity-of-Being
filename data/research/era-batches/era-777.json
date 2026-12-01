@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of the Franks",
+ "qid": "Q146246",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 732
+  }
+ ],
+ "version": 5
+}

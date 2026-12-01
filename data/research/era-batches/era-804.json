@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Khmer Empire",
+ "qid": "Q201705",
+ "slots": [
+  {
+   "era": "history-37",
+   "year": 923
+  }
+ ],
+ "version": 5
+}

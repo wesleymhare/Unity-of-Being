@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Grand Duchy of Lithuania",
+ "qid": "Q49683",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1280
+  }
+ ],
+ "version": 5
+}

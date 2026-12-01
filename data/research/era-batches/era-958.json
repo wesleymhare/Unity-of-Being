@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Austria-Hungary",
+ "qid": "Q28513",
+ "slots": [
+  {
+   "era": "history-42",
+   "year": 1909
+  }
+ ],
+ "version": 5
+}

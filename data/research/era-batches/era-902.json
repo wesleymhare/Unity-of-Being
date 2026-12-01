@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Lan Xang",
+ "qid": "Q853477",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1561
+  },
+  {
+   "era": "history-40",
+   "year": 1588
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Republic of Texas",
+ "qid": "Q170588",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1838
+  }
+ ],
+ "version": 5
+}

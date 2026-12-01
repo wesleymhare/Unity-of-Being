@@ -1,0 +1,78 @@
+{
+  "qid": "Q10791211",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1552,
+      "scope": "Kingdom of Mrauk U",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Kingdom of Mrauk U",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Kingdom of Mrauk U",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Mrauk U",
+        "lat": 20.59,
+        "lng": 93.1925,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10791211-60ab14c0-4935-76b2-cf9a-8770ab55b7b0. Point: http://www.wikidata.org/entity/statement/q1951490-C11D4F1F-7091-499C-9A69-7270CBA6FED8.",
+        "from": 1431,
+        "to": 1546
+      },
+      {
+        "place": "Mrauk U",
+        "lat": 20.59,
+        "lng": 93.1925,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10791211-60ab14c0-4935-76b2-cf9a-8770ab55b7b0. Point: http://www.wikidata.org/entity/statement/q1951490-C11D4F1F-7091-499C-9A69-7270CBA6FED8.",
+        "from": 1552,
+        "to": 1572
+      },
+      {
+        "place": "Mrauk U",
+        "lat": 20.59,
+        "lng": 93.1925,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10791211-60ab14c0-4935-76b2-cf9a-8770ab55b7b0. Point: http://www.wikidata.org/entity/statement/q1951490-C11D4F1F-7091-499C-9A69-7270CBA6FED8.",
+        "from": 1573,
+        "to": 1775
+      },
+      {
+        "place": "Mrauk U",
+        "lat": 20.59,
+        "lng": 93.1925,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10791211-60ab14c0-4935-76b2-cf9a-8770ab55b7b0. Point: http://www.wikidata.org/entity/statement/q1951490-C11D4F1F-7091-499C-9A69-7270CBA6FED8.",
+        "from": 1776,
+        "to": 1784
+      }
+    ]
+  }
+}

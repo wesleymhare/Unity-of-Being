@@ -1,0 +1,29 @@
+{
+  "qid": "Q200464",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1816,
+      "scope": "Portuguese Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Rio de Janeiro",
+        "lat": -22.907308,
+        "lng": -43.212117,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q200464-5ab35ae2-4646-f9cf-a8af-9e93440d29a7. Point: Natural Earth NE_ID 1159151619.",
+        "from": 1816,
+        "to": 1820
+      }
+    ]
+  }
+}

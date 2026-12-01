@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Dutch Republic",
+ "qid": "Q170072",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1672
+  }
+ ],
+ "version": 5
+}

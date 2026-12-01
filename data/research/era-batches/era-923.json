@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Tang Dynasty",
+ "qid": "Q9683",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 623
+  },
+  {
+   "era": "history-37",
+   "year": 843
+  }
+ ],
+ "version": 5
+}

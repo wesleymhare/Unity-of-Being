@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Emirate of Nekor",
+ "qid": "Q1709337",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 750
+  }
+ ],
+ "version": 5
+}

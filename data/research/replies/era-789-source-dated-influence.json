@@ -1,0 +1,29 @@
+{
+  "qid": "Q1709337",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 750,
+      "scope": "Emirate of Nekor",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Temsamane",
+        "lat": 35.1175252,
+        "lng": -3.6412968,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1709337-9A9746CE-9B9A-4B78-A05D-A2877EACE7F0. Point: http://www.wikidata.org/entity/statement/q2006438-332D33AD-1740-4222-BBAB-28DD0DBF0F9F.",
+        "from": 750,
+        "to": 759
+      }
+    ]
+  }
+}

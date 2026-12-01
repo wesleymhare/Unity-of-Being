@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Timurid Empire",
+ "qid": "Q484195",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1406
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Romania",
+ "qid": "Q203493",
+ "slots": [
+  {
+   "era": "owner-1918",
+   "year": 1919
+  },
+  {
+   "era": "history-43",
+   "year": 1929
+  }
+ ],
+ "version": 5
+}

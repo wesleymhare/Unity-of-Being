@@ -1,0 +1,97 @@
+{
+  "qid": "Q30",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1791,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q30, P36 capital Q61 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151573 (public domain). https://www.wikidata.org/wiki/Q30#P36",
+    "influence": [
+      {
+        "place": "New York City",
+        "lat": 40.721562,
+        "lng": -73.995718,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q30-6f15b1c2-48be-91e1-5b2c-5d0acf61bb46. Point: Natural Earth NE_ID 1159151575.",
+        "from": 1786,
+        "to": 1789
+      },
+      {
+        "place": "Philadelphia",
+        "lat": 39.945942,
+        "lng": -75.179841,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q30-e3cba869-48c1-dcd7-0f4d-47b7ee8b82d1. Point: Natural Earth NE_ID 1159151243.",
+        "from": 1791,
+        "to": 1799
+      },
+      {
+        "place": "Washington, DC",
+        "lat": 38.901495,
+        "lng": -77.011364,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, United States, Government / Capital, line 48137. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151573 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Washington, DC",
+        "lat": 38.901495,
+        "lng": -77.011364,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, United States, Government / Capital, line 75479. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151573 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Washington, DC",
+        "lat": 38.901495,
+        "lng": -77.011364,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, United States, Government / Capital, line 83803. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151573 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "qid": "Q4948",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 811,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-37",
+      "year": 843,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1024,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1350,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Republic of Venice",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 811,
+        "to": 842
+      },
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 843,
+        "to": 1023
+      },
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 1024,
+        "to": 1349
+      },
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 1350,
+        "to": 1572
+      },
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 1573,
+        "to": 1775
+      },
+      {
+        "place": "Venice",
+        "lat": 45.438659,
+        "lng": 12.334999,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q4948-61f7e5df-45fa-6bb1-fb74-1e87366d305e. Point: Natural Earth NE_ID 1159150277.",
+        "from": 1776,
+        "to": 1796
+      }
+    ]
+  }
+}

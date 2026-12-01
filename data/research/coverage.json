@@ -7,7 +7,7 @@
     "full_manual_packets_one_qid_max8": 1468,
     "mixed_polity_max8_theoretical_lower_bound": 367,
     "slots_with_legacy_leads": 98,
-    "slots_with_any_tile_store_fields": 459,
+    "slots_with_any_tile_store_fields": 481,
     "non_group_map_records_without_qid": 4,
     "maddison_country_series": 169,
     "city_points": 1763,
@@ -228,20 +228,20 @@
     {
       "path": "public/data/hex/research.json",
       "present": true,
-      "bytes": 692749,
-      "sha256": "4d69a1c8481ea4b1b88b33951b9dff70a4f22ecdf558f5321f4338adb76189b2"
+      "bytes": 857225,
+      "sha256": "8cca23502a0870819d2925d776a6b436e7bbe06ea4de1c7172eb63489b87132d"
     },
     {
       "path": "data/research/tile-research.json",
       "present": true,
-      "bytes": 1550070,
-      "sha256": "d9b16f6d3b4a1f915b8f09dc81e4addc66e8ec805d48b291a96fd222763fc1a7"
+      "bytes": 1810100,
+      "sha256": "2ddcd21ff59f12859b365622d34ba7706fe96012a239815b24588214ae15bd52"
     },
     {
       "path": "data/research/received.json",
       "present": true,
-      "bytes": 61239,
-      "sha256": "19dcb8c87b70369758e4aeaff3b22828d383bdcc96368de163870acb4f68690a"
+      "bytes": 81256,
+      "sha256": "2aba78db9139bfb922f9df1b25947658e33c3887401fd2eeb028f2addceee581"
     },
     {
       "path": "data/raw/maddison/mpd2023_web.xlsx",
@@ -67308,14 +67308,15 @@
         ]
       ],
       "size_proxy": 22.95,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1615
@@ -68932,10 +68933,11 @@
         ]
       ],
       "size_proxy": 8.69,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
@@ -69812,14 +69814,15 @@
         ]
       ],
       "size_proxy": 9.92,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1720
@@ -72274,14 +72277,15 @@
         ]
       ],
       "size_proxy": 11.32,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -72758,14 +72762,15 @@
         ]
       ],
       "size_proxy": 30.76,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1700
@@ -73314,14 +73319,15 @@
         ]
       ],
       "size_proxy": 5.75,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -74220,14 +74226,15 @@
         ]
       ],
       "size_proxy": 20.53,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1640,
@@ -75275,10 +75282,11 @@
         ]
       ],
       "size_proxy": 8.69,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
@@ -76127,14 +76135,15 @@
         ]
       ],
       "size_proxy": 6.83,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -76435,14 +76444,15 @@
         ]
       ],
       "size_proxy": 8.69,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -77117,14 +77127,15 @@
         ]
       ],
       "size_proxy": 78.51,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1750
@@ -80661,14 +80672,15 @@
         ]
       ],
       "size_proxy": 9.17,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -80991,14 +81003,15 @@
         ]
       ],
       "size_proxy": 8.72,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -81799,14 +81812,15 @@
         ]
       ],
       "size_proxy": 86.91,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1820
@@ -84959,10 +84973,11 @@
         ]
       ],
       "size_proxy": 10.4,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
@@ -85039,10 +85054,11 @@
         ]
       ],
       "size_proxy": 11.1,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
@@ -86041,14 +86057,15 @@
         ]
       ],
       "size_proxy": 14.4,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -86173,14 +86190,15 @@
         ]
       ],
       "size_proxy": 11.07,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "troops"
+      ],
       "tile_store_fields_missing": [
         "population",
-        "troops",
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -93774,7 +93792,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1900
@@ -94096,7 +94114,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1885
@@ -96938,7 +96956,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -97834,7 +97852,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -98197,7 +98215,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1905
@@ -98383,7 +98401,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -98503,7 +98521,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -100541,7 +100559,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -101205,7 +101223,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -101973,7 +101991,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -104075,7 +104093,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -104260,7 +104278,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -104564,7 +104582,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -105516,7 +105534,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -106338,7 +106356,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -107475,7 +107493,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -108505,14 +108523,15 @@
         ]
       ],
       "size_proxy": 89.38,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -108825,11 +108844,12 @@
         ]
       ],
       "size_proxy": 6.98,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -109241,11 +109261,11 @@
       ],
       "size_proxy": 3.26,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -109564,7 +109584,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [
           1990
@@ -109671,11 +109691,12 @@
         ]
       ],
       "size_proxy": 4.92,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -110724,11 +110745,11 @@
       ],
       "size_proxy": 1.47,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -111011,11 +111032,12 @@
         ]
       ],
       "size_proxy": 6.29,
-      "tile_store_fields_present": [],
+      "tile_store_fields_present": [
+        "wealth_total_2011usd"
+      ],
       "tile_store_fields_missing": [
         "population",
         "troops",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -112090,11 +112112,11 @@
       ],
       "size_proxy": 14.71,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113337,11 +113359,11 @@
       ],
       "size_proxy": 4.15,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113368,11 +113390,11 @@
       ],
       "size_proxy": 1.44,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113465,11 +113487,11 @@
       ],
       "size_proxy": 0.99,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113535,11 +113557,11 @@
       ],
       "size_proxy": 1.4,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113605,11 +113627,11 @@
       ],
       "size_proxy": 1.88,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113640,11 +113662,11 @@
       ],
       "size_proxy": 2.87,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -113939,11 +113961,11 @@
       ],
       "size_proxy": 1.36,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -114046,11 +114068,11 @@
       ],
       "size_proxy": 1.63,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -114280,11 +114302,11 @@
       ],
       "size_proxy": 1.1,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -114622,11 +114644,11 @@
       ],
       "size_proxy": 5.57,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -115121,11 +115143,11 @@
       ],
       "size_proxy": 8.61,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -115953,11 +115975,11 @@
       ],
       "size_proxy": 1.63,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116046,11 +116068,11 @@
       ],
       "size_proxy": 1.88,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116139,11 +116161,11 @@
       ],
       "size_proxy": 2.87,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116356,11 +116378,11 @@
       ],
       "size_proxy": 4.15,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116387,11 +116409,11 @@
       ],
       "size_proxy": 1.44,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116511,11 +116533,11 @@
       ],
       "size_proxy": 14.71,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116542,11 +116564,11 @@
       ],
       "size_proxy": 1.34,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116634,11 +116656,11 @@
       ],
       "size_proxy": 9.69,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -116956,11 +116978,11 @@
       ],
       "size_proxy": 8.61,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -117078,11 +117100,11 @@
       ],
       "size_proxy": 6.98,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -117207,7 +117229,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -117745,11 +117767,11 @@
       ],
       "size_proxy": 3.26,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -118102,7 +118124,7 @@
         "gdp_per_person_2011usd",
         "tech"
       ],
-      "tier": null,
+      "tier": "great",
       "legacy_sheet_years_for_review": {
         "population": [],
         "army": [],
@@ -119470,11 +119492,11 @@
       ],
       "size_proxy": 0.99,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -119687,11 +119709,11 @@
       ],
       "size_proxy": 1.47,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -120013,11 +120035,11 @@
       ],
       "size_proxy": 1.38,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -120264,11 +120286,11 @@
       ],
       "size_proxy": 1.1,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -120549,11 +120571,11 @@
       ],
       "size_proxy": 5.57,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121013,11 +121035,11 @@
       ],
       "size_proxy": 1.4,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,
@@ -121079,11 +121101,11 @@
       ],
       "size_proxy": 1.36,
       "tile_store_fields_present": [
-        "troops"
+        "troops",
+        "wealth_total_2011usd"
       ],
       "tile_store_fields_missing": [
         "population",
-        "gdp_per_person_2011usd",
         "tech"
       ],
       "tier": null,

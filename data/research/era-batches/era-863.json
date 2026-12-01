@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Great Jin",
+ "qid": "Q5066",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1154
+  }
+ ],
+ "version": 5
+}

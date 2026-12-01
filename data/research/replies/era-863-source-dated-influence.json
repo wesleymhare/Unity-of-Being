@@ -1,0 +1,40 @@
+{
+  "qid": "Q5066",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1154,
+      "scope": "Great Jin",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Huining",
+        "lat": 45.501,
+        "lng": 126.974,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q5066-2270bdfb-4061-dcaa-897e-7b5e0d5f1ec1. Point: http://www.wikidata.org/entity/statement/Q877229-37254ecd-e79c-4401-af06-18bed83b8229.",
+        "from": 1126,
+        "to": 1152
+      },
+      {
+        "place": "Zhongdu",
+        "lat": 39.866666666667,
+        "lng": 116.33333333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q5066-686453db-4747-6e38-c125-1b4996bc31ae. Point: http://www.wikidata.org/entity/statement/Q4515514-a97e8dc6-44ed-319f-a058-8ab1f854af30.",
+        "from": 1154,
+        "to": 1213
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "qid": "Q186096",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1548,
+      "scope": "Tsardom of Russia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1713,
+      "scope": "Tsardom of Russia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q186096-765792A8-027A-4575-A293-2FD3C45CFE88. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1548,
+        "to": 1572
+      },
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q186096-765792A8-027A-4575-A293-2FD3C45CFE88. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1573,
+        "to": 1611
+      },
+      {
+        "place": "Moscow",
+        "lat": 55.75411,
+        "lng": 37.613577,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q186096-765792A8-027A-4575-A293-2FD3C45CFE88. Point: Natural Earth NE_ID 1159151585.",
+        "from": 1619,
+        "to": 1711
+      },
+      {
+        "place": "Saint Petersburg",
+        "lat": 59.94096,
+        "lng": 30.314074,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q186096-84F0F6C5-7BB7-46B5-8121-F96C1892953C. Point: Natural Earth NE_ID 1159151291.",
+        "from": 1713,
+        "to": 1720
+      }
+    ]
+  }
+}

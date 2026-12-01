@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Majorca",
+ "qid": "Q836676",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1279
+  }
+ ],
+ "version": 5
+}

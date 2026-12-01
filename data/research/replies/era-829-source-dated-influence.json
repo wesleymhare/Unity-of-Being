@@ -1,0 +1,40 @@
+{
+  "qid": "Q28370",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 306,
+      "scope": "Goguryeo",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Gungnae",
+        "lat": 41.12083333,
+        "lng": 126.17861111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q28370-16a36715-44d0-6e89-a2b2-5ed945902cb2. Point: http://www.wikidata.org/entity/statement/Q711386-0D290B5B-86CA-4C95-933F-602A6975E186.",
+        "from": 23,
+        "to": 42
+      },
+      {
+        "place": "Gungnae",
+        "lat": 41.12083333,
+        "lng": 126.17861111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q28370-16a36715-44d0-6e89-a2b2-5ed945902cb2. Point: http://www.wikidata.org/entity/statement/Q711386-0D290B5B-86CA-4C95-933F-602A6975E186.",
+        "from": 306,
+        "to": 426
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "qid": "Q655621",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1602,
+      "scope": "Principality of Transylvania",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1572,
+      "scope": "Principality of Transylvania",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Sibiu",
+        "lat": 45.797113,
+        "lng": 24.137121,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q655621-bed2ad0c-4376-263d-71a2-ee308bf9f1f3. Point: Natural Earth NE_ID 1159127819.",
+        "from": 1693,
+        "to": 1695
+      },
+      {
+        "place": "Alba Iulia",
+        "lat": 46.077003,
+        "lng": 23.580001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q655621-d0732f17-4f0f-82e4-737e-27eb8e66ac8f. Point: Natural Earth NE_ID 1159114767.",
+        "from": 1572,
+        "to": 1572
+      },
+      {
+        "place": "Alba Iulia",
+        "lat": 46.077003,
+        "lng": 23.580001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q655621-d0732f17-4f0f-82e4-737e-27eb8e66ac8f. Point: Natural Earth NE_ID 1159114767.",
+        "from": 1573,
+        "to": 1599
+      },
+      {
+        "place": "Alba Iulia",
+        "lat": 46.077003,
+        "lng": 23.580001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q655621-d0732f17-4f0f-82e4-737e-27eb8e66ac8f. Point: Natural Earth NE_ID 1159114767.",
+        "from": 1602,
+        "to": 1691
+      }
+    ]
+  }
+}

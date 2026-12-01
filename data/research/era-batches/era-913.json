@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Tanzania",
+ "qid": "Q924",
+ "slots": [
+  {
+   "era": "owner-1995",
+   "year": 1997
+  },
+  {
+   "era": "history-45",
+   "year": 2001
+  }
+ ],
+ "version": 5
+}

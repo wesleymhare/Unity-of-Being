@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Mughal Empire",
+ "qid": "Q33296",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1572
+  },
+  {
+   "era": "history-40",
+   "year": 1573
+  }
+ ],
+ "version": 5
+}

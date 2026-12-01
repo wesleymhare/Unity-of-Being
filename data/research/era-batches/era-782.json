@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Electorate of Saxony",
+ "qid": "Q156199",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1487
+  },
+  {
+   "era": "history-40",
+   "year": 1763
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  }
+ ],
+ "version": 5
+}

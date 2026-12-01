@@ -1,0 +1,25 @@
+{
+  "qid": "Q977",
+  "slots": [
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Republic of Djibouti",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 31793, DJI, 1998. https://doi.org/10.34894/INZBF2",
+      "conf": "medium",
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 31793, DJI, 1998. https://doi.org/10.34894/INZBF2"
+      },
+      "methods": {
+        "wealth": "Annual 2011 international dollars from source GDP/person times population in thousands times 1000. Fixed dated estimate within the map interval."
+      },
+      "wealth_total_2011usd": 1226205285.0892048,
+      "wealth_from": 1995,
+      "wealth_to": 2000
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023 (CC BY 4.0), Full data row 31793, DJI, 1998. https://doi.org/10.34894/INZBF2"
+  }
+}

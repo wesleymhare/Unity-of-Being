@@ -1,0 +1,48 @@
+{
+  "qid": "Q1108445",
+  "slots": [
+    {
+      "era": "history-37",
+      "year": 883,
+      "scope": "Kievan Rus'",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1024,
+      "scope": "Kievan Rus'",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Kyiv",
+        "lat": 50.435313,
+        "lng": 30.514682,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1108445-5c9a0a07-4dce-eed7-1caa-8ff5a2e85238. Point: Natural Earth NE_ID 1159151495.",
+        "from": 883,
+        "to": 1023
+      },
+      {
+        "place": "Kyiv",
+        "lat": 50.435313,
+        "lng": 30.514682,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1108445-5c9a0a07-4dce-eed7-1caa-8ff5a2e85238. Point: Natural Earth NE_ID 1159151495.",
+        "from": 1024,
+        "to": 1055
+      }
+    ]
+  }
+}

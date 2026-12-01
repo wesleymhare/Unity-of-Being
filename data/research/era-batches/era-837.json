@@ -1,0 +1,28 @@
+{
+ "kind": "era",
+ "name": "Republic of Finland",
+ "qid": "Q33",
+ "slots": [
+  {
+   "era": "owner-1918",
+   "year": 1918
+  },
+  {
+   "era": "history-43",
+   "year": 1929
+  },
+  {
+   "era": "history-44",
+   "year": 1947
+  },
+  {
+   "era": "owner-1995",
+   "year": 1995
+  },
+  {
+   "era": "history-45",
+   "year": 2001
+  }
+ ],
+ "version": 5
+}

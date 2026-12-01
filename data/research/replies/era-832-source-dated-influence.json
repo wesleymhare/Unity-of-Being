@@ -1,0 +1,29 @@
+{
+  "qid": "Q2980623",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1461,
+      "scope": "Kingdom of Bosnia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Jajce",
+        "lat": 44.340252777778,
+        "lng": 17.257233333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q2980623-5c40f555-4e0f-dfd2-ee1e-2343b3135f0e. Point: http://www.wikidata.org/entity/statement/q258429-D7855922-B6E1-4784-BB13-833DAD885A7A.",
+        "from": 1461,
+        "to": 1462
+      }
+    ]
+  }
+}

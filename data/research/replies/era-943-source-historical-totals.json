@@ -1,0 +1,25 @@
+{
+  "qid": "Q33946",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1960,
+      "identity_status": "valid",
+      "scope": "Czechoslovakia; Czechoslovakia",
+      "conf": "medium",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Czechoslovakia (CSK), 1960, Full data row 27875. https://doi.org/10.34894/INZBF2",
+      "methods": {
+        "wealth": "Annual output at 2011 international prices: original GDP/person times population in thousands times 1000."
+      },
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Czechoslovakia (CSK), 1960, Full data row 27875. https://doi.org/10.34894/INZBF2"
+      },
+      "wealth_total_2011usd": 111170868000.0,
+      "wealth_from": 1955,
+      "wealth_to": 1965
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Czechoslovakia (CSK), 1960, Full data row 27875. https://doi.org/10.34894/INZBF2"
+  }
+}

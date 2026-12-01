@@ -1,0 +1,163 @@
+{
+  "qid": "Q10957559",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1389,
+      "scope": "Principality of Moldavia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1775,
+      "scope": "Principality of Moldavia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1834,
+      "scope": "Principality of Moldavia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-42",
+      "year": 1857,
+      "scope": "Principality of Moldavia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Siret",
+        "lat": 47.95,
+        "lng": 26.06,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-38407d72-4f6a-a211-ac67-40241c0ec9f9. Point: http://www.wikidata.org/entity/statement/q587746-E740AC94-443B-4C84-877F-8435F340F534.",
+        "from": 1363,
+        "to": 1387
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1565,
+        "to": 1572
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1573,
+        "to": 1768
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1775,
+        "to": 1775
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1776,
+        "to": 1790
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1792,
+        "to": 1806
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1814,
+        "to": 1827
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1834,
+        "to": 1847
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1848,
+        "to": 1848
+      },
+      {
+        "place": "Iași",
+        "lat": 47.168347,
+        "lng": 27.574947,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-5938D504-FAF7-40B5-B3D2-F12E18E3DA5F. Point: Natural Earth NE_ID 1159149403.",
+        "from": 1857,
+        "to": 1858
+      },
+      {
+        "place": "Suceava",
+        "lat": 47.637698,
+        "lng": 26.259317,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q10957559-ce923e27-492c-671c-2368-444d23d27c0b. Point: Natural Earth NE_ID 1159127833.",
+        "from": 1389,
+        "to": 1563
+      }
+    ]
+  }
+}

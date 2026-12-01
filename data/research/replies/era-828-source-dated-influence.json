@@ -1,0 +1,29 @@
+{
+  "qid": "Q28322",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 757,
+      "scope": "Balhae",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Shangjing Longquanfu",
+        "lat": 44.13055556,
+        "lng": 129.14166667,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q28322-532aec34-4df1-45a5-3b4a-ee17f721ea1f. Point: http://www.wikidata.org/entity/statement/Q709753-D9F79AC6-DEC9-4B6A-B88F-2632A7EDC8C3.",
+        "from": 757,
+        "to": 784
+      }
+    ]
+  }
+}

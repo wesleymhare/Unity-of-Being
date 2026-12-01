@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Nanzhao",
+ "qid": "Q1045322",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 779
+  }
+ ],
+ "version": 5
+}

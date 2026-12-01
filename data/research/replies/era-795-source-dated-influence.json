@@ -1,0 +1,67 @@
+{
+  "qid": "Q185682",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1903,
+      "scope": "French Indochina",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "French Indochina",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "French Indochina",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Hanoi",
+        "lat": 21.035273,
+        "lng": 105.848068,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q185682-c0319bac-474b-e5d9-3cfd-b91cf5969a89. Point: Natural Earth NE_ID 1159151251.",
+        "from": 1903,
+        "to": 1917
+      },
+      {
+        "place": "Hanoi",
+        "lat": 21.035273,
+        "lng": 105.848068,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q185682-c0319bac-474b-e5d9-3cfd-b91cf5969a89. Point: Natural Earth NE_ID 1159151251.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "Hanoi",
+        "lat": 21.035273,
+        "lng": 105.848068,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q185682-c0319bac-474b-e5d9-3cfd-b91cf5969a89. Point: Natural Earth NE_ID 1159151251.",
+        "from": 1929,
+        "to": 1940
+      }
+    ]
+  }
+}

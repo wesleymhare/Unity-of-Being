@@ -1,0 +1,29 @@
+{
+  "qid": "Q156418",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1797,
+      "scope": "Kingdom of Hawaï'i",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Hilo",
+        "lat": 19.705643,
+        "lng": -155.08154,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156418-d2604108-468f-870a-b5de-7e5bee647f53. Point: Natural Earth NE_ID 1159149209.",
+        "from": 1797,
+        "to": 1801
+      }
+    ]
+  }
+}

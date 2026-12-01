@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Great Britain",
+ "qid": "Q23666",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1774
+  },
+  {
+   "era": "history-41",
+   "year": 1798
+  }
+ ],
+ "version": 5
+}

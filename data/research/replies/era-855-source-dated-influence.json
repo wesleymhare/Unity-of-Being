@@ -1,0 +1,67 @@
+{
+  "qid": "Q45",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Portugal, Government / Capital, line 38024. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151273 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Portugal, Government / Capital, line 58485. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151273 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Portugal, Government / Capital, line 64916. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151273 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

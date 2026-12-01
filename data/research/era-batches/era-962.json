@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of France",
+ "qid": "Q207162",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1678
+  }
+ ],
+ "version": 5
+}

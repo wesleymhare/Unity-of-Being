@@ -1,0 +1,67 @@
+{
+  "qid": "Q77",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Oriental Republic of Uruguay",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Oriental Republic of Uruguay",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Oriental Republic of Uruguay",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Montevideo",
+        "lat": -34.905376,
+        "lng": -56.186823,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Uruguay, Government / Capital, line 48420. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159150469 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Montevideo",
+        "lat": -34.905376,
+        "lng": -56.186823,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Uruguay, Government / Capital, line 75853. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159150469 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Montevideo",
+        "lat": -34.905376,
+        "lng": -56.186823,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Uruguay, Government / Capital, line 84606. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159150469 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

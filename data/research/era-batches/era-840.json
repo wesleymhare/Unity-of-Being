@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Duchy of Athens",
+ "qid": "Q334714",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1206
+  }
+ ],
+ "version": 5
+}

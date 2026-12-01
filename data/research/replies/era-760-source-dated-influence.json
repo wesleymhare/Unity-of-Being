@@ -1,0 +1,29 @@
+{
+  "qid": "Q1062546",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1626,
+      "scope": "Later Jin Dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Shenyang",
+        "lat": 41.806925,
+        "lng": 123.448028,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1062546-6d8ce277-4cd7-59b4-e64d-dafb91896110. Point: Natural Earth NE_ID 1159151377.",
+        "from": 1626,
+        "to": 1643
+      }
+    ]
+  }
+}

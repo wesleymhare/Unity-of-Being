@@ -1,0 +1,29 @@
+{
+  "qid": "Q836676",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1279,
+      "scope": "Kingdom of Majorca",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Perpignan",
+        "lat": 42.699989,
+        "lng": 2.899967,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q836676-3ab7c05d-42a1-8709-73f1-93b9fe9ddda4. Point: Natural Earth NE_ID 1159130507.",
+        "from": 1279,
+        "to": 1343
+      }
+    ]
+  }
+}

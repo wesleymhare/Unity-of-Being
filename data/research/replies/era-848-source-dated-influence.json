@@ -1,0 +1,29 @@
+{
+  "qid": "Q402145",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1614,
+      "scope": "Mataram Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Kerto",
+        "lat": -7.8711388888889,
+        "lng": 110.40069444444,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q402145-d285f06a-488a-fbdc-ad93-19c344ffc953. Point: http://www.wikidata.org/entity/statement/Q12489692-f9be3ea0-45f5-93e8-8761-87538357eded.",
+        "from": 1614,
+        "to": 1644
+      }
+    ]
+  }
+}

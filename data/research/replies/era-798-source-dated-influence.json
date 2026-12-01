@@ -1,0 +1,40 @@
+{
+  "qid": "Q188586",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1267,
+      "scope": "Kingdom of Sicily",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Palermo",
+        "lat": 38.126969,
+        "lng": 13.348081,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188586-beb2f222-46c8-abb0-10e3-a2e919b359b7. Point: Natural Earth NE_ID 1159150805.",
+        "from": 1139,
+        "to": 1265
+      },
+      {
+        "place": "Naples",
+        "lat": 40.841971,
+        "lng": 14.243066,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q188586-cf09c50a-46b9-2aec-ed71-9ac8989d690d. Point: Natural Earth NE_ID 1159151313.",
+        "from": 1267,
+        "to": 1278
+      }
+    ]
+  }
+}

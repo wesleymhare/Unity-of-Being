@@ -1,0 +1,24 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Saudi Arabia",
+ "qid": "Q851",
+ "slots": [
+  {
+   "era": "history-43",
+   "year": 1936
+  },
+  {
+   "era": "history-44",
+   "year": 1947
+  },
+  {
+   "era": "owner-1995",
+   "year": 1995
+  },
+  {
+   "era": "history-45",
+   "year": 2001
+  }
+ ],
+ "version": 5
+}

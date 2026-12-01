@@ -1,0 +1,29 @@
+{
+  "qid": "Q528546",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1827,
+      "scope": "First Hellenic Republic",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Nafplio",
+        "lat": 37.565833333333,
+        "lng": 22.8,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q528546-d8f0e105-4270-aed9-117c-2f5c95297af3. Point: http://www.wikidata.org/entity/statement/q202337-4AF3D1B3-4034-4659-946D-F248547E61F9.",
+        "from": 1827,
+        "to": 1827
+      }
+    ]
+  }
+}

@@ -1,5 +1,8 @@
 # Handoff: ChatGPT, Gemini and DeepSeek do the research (28 Nov 2026)
 
+**DeepSeek next pass, 30 November 2026.** The owner can paste [the combined source-only request](../data/research/DEEPSEEK-NEXT.md) once and return the array in chat. It covers all 34 era slots of the 20 newly queued great-power packets, era-947 through era-966. Review each proposed result against the actual source, reported territory, date, definition, units and commercial license. Preserve nulls and existing records. Split the reviewed array by packet, adapt it to the existing v5 receiver shape, attach field-level references and select explicit justified bounds for any wealth estimate. Dry-run and import only reviewed entries. Use the refreshed coverage inventory for subsequent grouped requests. For the residual gaps after DeepSeek, keep future trend-based estimates labelled separately with their comparators, method and uncertainty. Production, luxuries and food units still await agreement. Happiness and control remain deferred.
+
+
 Owner, 29 Nov: "is it ready for the chatgpt and gemini heavy lifting?" Gemini web chat takes packets exactly as
 ChatGPT and DeepSeek do: one pasted packet per message, reply saved and received the same way.
 

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Union of Soviet Socialist Republics",
+ "qid": "Q15180",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1970
+  }
+ ],
+ "version": 5
+}

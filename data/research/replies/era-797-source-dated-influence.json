@@ -1,0 +1,40 @@
+{
+  "qid": "Q187684",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1385,
+      "scope": "Despotate of Epirus",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Vonitsa",
+        "lat": 38.915277777778,
+        "lng": 20.891111111111,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q187684-7583b557-4a20-1c38-aa46-c8150cc02b27. Point: http://www.wikidata.org/entity/statement/q1727945-7A05D2DD-2A53-4A7E-8C3A-9E915CA0A6DF.",
+        "from": 1461,
+        "to": 1462
+      },
+      {
+        "place": "Ioannina",
+        "lat": 39.6679,
+        "lng": 20.850861,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q187684-ff5707d6-4848-e8fe-5de7-ed7ecfc8e20e. Point: Natural Earth NE_ID 1159142205.",
+        "from": 1385,
+        "to": 1429
+      }
+    ]
+  }
+}

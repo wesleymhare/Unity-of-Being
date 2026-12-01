@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "French First Republic",
+ "qid": "Q58296",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1794
+  }
+ ],
+ "version": 5
+}

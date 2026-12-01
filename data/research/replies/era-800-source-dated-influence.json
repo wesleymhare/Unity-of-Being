@@ -1,0 +1,40 @@
+{
+  "qid": "Q190025",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1835,
+      "scope": "United Provinces of Central America",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Guatemala City",
+        "lat": 14.623081,
+        "lng": -90.528911,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q190025-65CD0849-EE2B-48FC-9DA1-563979B02926. Point: Natural Earth NE_ID 1159150909.",
+        "from": 1824,
+        "to": 1833
+      },
+      {
+        "place": "San Salvador",
+        "lat": 13.70328,
+        "lng": -89.215576,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q190025-91e6aac8-4766-07a6-e878-e365b0453d71. Point: Natural Earth NE_ID 1159150853.",
+        "from": 1835,
+        "to": 1837
+      }
+    ]
+  }
+}

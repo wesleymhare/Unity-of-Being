@@ -1,0 +1,24 @@
+{
+  "qid": "Q215443",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1697,
+      "identity_status": "valid",
+      "scope": "Swedish Empire; Sweden",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Sweden, 1697, military1, row 1933. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Nordmann, Swedish military estimate. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Sweden, 1697, military1, row 1933. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 60000,
+      "troops_note": "Nordmann, Swedish military estimate. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Sweden, 1697, military1, row 1933. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

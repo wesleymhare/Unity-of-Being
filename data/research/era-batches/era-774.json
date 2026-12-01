@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Francoist Spain",
+ "qid": "Q13474305",
+ "slots": [
+  {
+   "era": "history-43",
+   "year": 1940
+  },
+  {
+   "era": "history-44",
+   "year": 1947
+  }
+ ],
+ "version": 5
+}

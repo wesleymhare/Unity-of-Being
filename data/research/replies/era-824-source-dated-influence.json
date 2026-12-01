@@ -1,0 +1,78 @@
+{
+  "qid": "Q266923",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Kingdom of Mysore",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Kingdom of Mysore",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1572,
+      "scope": "Kingdom of Mysore",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Srirangapatna",
+        "lat": 12.418055555556,
+        "lng": 76.694722222222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q266923-AC27EF68-4721-4AAD-A3CC-F09316EF145D. Point: http://www.wikidata.org/entity/statement/q653988-3D5845B7-DCDA-4644-B112-5AD12444E5F6.",
+        "from": 1611,
+        "to": 1775
+      },
+      {
+        "place": "Srirangapatna",
+        "lat": 12.418055555556,
+        "lng": 76.694722222222,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q266923-AC27EF68-4721-4AAD-A3CC-F09316EF145D. Point: http://www.wikidata.org/entity/statement/q653988-3D5845B7-DCDA-4644-B112-5AD12444E5F6.",
+        "from": 1776,
+        "to": 1798
+      },
+      {
+        "place": "Mysore",
+        "lat": 12.31193,
+        "lng": 76.658067,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q266923-B63C5108-91A5-49BB-8438-9A2C40BE06E7. Point: Natural Earth NE_ID 1159150017.",
+        "from": 1572,
+        "to": 1572
+      },
+      {
+        "place": "Mysore",
+        "lat": 12.31193,
+        "lng": 76.658067,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q266923-B63C5108-91A5-49BB-8438-9A2C40BE06E7. Point: Natural Earth NE_ID 1159150017.",
+        "from": 1573,
+        "to": 1609
+      }
+    ]
+  }
+}

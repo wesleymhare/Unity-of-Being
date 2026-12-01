@@ -1,0 +1,24 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Portugal",
+ "qid": "Q45670",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1776
+  },
+  {
+   "era": "history-38",
+   "year": 1147
+  },
+  {
+   "era": "history-39",
+   "year": 1350
+  },
+  {
+   "era": "history-40",
+   "year": 1640
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,42 @@
+{
+  "qid": "Q1049",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1985,
+      "identity_status": "valid",
+      "scope": "Republic of Sudan; Sudan (Former)",
+      "conf": "medium",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Sudan (Former) (SDN), 1985, Full data row 103948. https://doi.org/10.34894/INZBF2",
+      "methods": {
+        "wealth": "Annual output at 2011 international prices: original GDP/person times population in thousands times 1000."
+      },
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Sudan (Former) (SDN), 1985, Full data row 103948. https://doi.org/10.34894/INZBF2"
+      },
+      "wealth_total_2011usd": 23257943829.680305,
+      "wealth_from": 1980,
+      "wealth_to": 1990
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "identity_status": "valid",
+      "scope": "Republic of Sudan; Sudan (Former)",
+      "conf": "medium",
+      "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Sudan (Former) (SDN), 1998, Full data row 103961. https://doi.org/10.34894/INZBF2",
+      "methods": {
+        "wealth": "Annual output at 2011 international prices: original GDP/person times population in thousands times 1000."
+      },
+      "source_refs": {
+        "wealth": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Sudan (Former) (SDN), 1998, Full data row 103961. https://doi.org/10.34894/INZBF2"
+      },
+      "wealth_total_2011usd": 45662204498.96886,
+      "wealth_from": 1995,
+      "wealth_to": 2000
+    }
+  ],
+  "where": {
+    "src": "Bolt and van Zanden, Maddison Project Database 2023, CC BY 4.0. Sudan (Former) (SDN), 1985, Full data row 103948. https://doi.org/10.34894/INZBF2"
+  }
+}

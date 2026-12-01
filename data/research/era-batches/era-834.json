@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Galicia",
+ "qid": "Q303421",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1111
+  }
+ ],
+ "version": 5
+}

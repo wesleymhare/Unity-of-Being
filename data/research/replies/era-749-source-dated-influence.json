@@ -1,0 +1,67 @@
+{
+  "qid": "Q1020",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1976,
+      "scope": "Malawi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Malawi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Malawi",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Lilongwe",
+        "lat": -13.983295,
+        "lng": 33.783302,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1020-BC881EBD-4B91-40C7-A881-761033A1B373. Point: Natural Earth NE_ID 1159150907. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1976,
+        "to": 1994
+      },
+      {
+        "place": "Lilongwe",
+        "lat": -13.983295,
+        "lng": 33.783302,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1020-BC881EBD-4B91-40C7-A881-761033A1B373. Point: Natural Earth NE_ID 1159150907. Also recorded in The World Factbook 1995, https://www.gutenberg.org/ebooks/571.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Lilongwe",
+        "lat": -13.983295,
+        "lng": 33.783302,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1020-BC881EBD-4B91-40C7-A881-761033A1B373. Point: Natural Earth NE_ID 1159150907. Also recorded in The World Factbook 2002, https://www.gutenberg.org/ebooks/6344.",
+        "from": 2001,
+        "to": 2025
+      }
+    ]
+  }
+}

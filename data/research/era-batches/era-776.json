@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Kazakh Khanate",
+ "qid": "Q1433867",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1482
+  },
+  {
+   "era": "history-40",
+   "year": 1600
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  }
+ ],
+ "version": 5
+}

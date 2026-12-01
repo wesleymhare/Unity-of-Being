@@ -1,0 +1,48 @@
+{
+  "qid": "Q9683",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 623,
+      "scope": "Tang Dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-37",
+      "year": 843,
+      "scope": "Tang Dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Chang'an, Tang Empire",
+        "lat": 34.266666666667,
+        "lng": 108.9,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q9683-D8C16E7E-D384-41D2-BC20-E890C0EEC77A. Point: http://www.wikidata.org/entity/statement/Q10923028-a6c41202-4ef2-116b-fb21-cef8aab9e662.",
+        "from": 623,
+        "to": 842
+      },
+      {
+        "place": "Chang'an, Tang Empire",
+        "lat": 34.266666666667,
+        "lng": 108.9,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q9683-D8C16E7E-D384-41D2-BC20-E890C0EEC77A. Point: http://www.wikidata.org/entity/statement/Q10923028-a6c41202-4ef2-116b-fb21-cef8aab9e662.",
+        "from": 843,
+        "to": 903
+      }
+    ]
+  }
+}

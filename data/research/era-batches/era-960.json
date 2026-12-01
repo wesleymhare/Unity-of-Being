@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Austrian Empire",
+ "qid": "Q131964",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1809
+  }
+ ],
+ "version": 5
+}

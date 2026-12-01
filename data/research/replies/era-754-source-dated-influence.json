@@ -1,0 +1,29 @@
+{
+  "qid": "Q1034173",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1790,
+      "scope": "Tây Sơn dynasty",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Huế",
+        "lat": 16.469988,
+        "lng": 107.580038,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1034173-0380601f-4009-3b40-8e9c-208272efffda. Point: Natural Earth NE_ID 1159147549.",
+        "from": 1790,
+        "to": 1801
+      }
+    ]
+  }
+}

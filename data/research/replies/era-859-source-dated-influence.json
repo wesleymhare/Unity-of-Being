@@ -1,0 +1,29 @@
+{
+  "qid": "Q48685",
+  "slots": [
+    {
+      "era": "history-34",
+      "year": -900,
+      "scope": "Kingdom of Judah",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Jerusalem",
+        "lat": 31.778408,
+        "lng": 35.206626,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q48685-A9F3CDD1-1D66-4ECD-B9F9-FF048E58E73E. Point: Natural Earth NE_ID 1159151203.",
+        "from": -900,
+        "to": -701
+      }
+    ]
+  }
+}

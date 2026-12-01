@@ -1,0 +1,67 @@
+{
+  "qid": "Q38",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Republic of Italy",
+      "identity_status": "valid",
+      "src": "Wikidata Q38, P36 capital Q220 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151593 (public domain). https://www.wikidata.org/wiki/Q38#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Republic of Italy",
+      "identity_status": "valid",
+      "src": "Wikidata Q38, P36 capital Q220 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151593 (public domain). https://www.wikidata.org/wiki/Q38#P36",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Republic of Italy",
+      "identity_status": "valid",
+      "src": "Wikidata Q38, P36 capital Q220 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151593 (public domain). https://www.wikidata.org/wiki/Q38#P36",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q38, P36 capital Q220 (CC0), retrieved 2026-11-29, snapshot SHA256 0523270f5eff2e48f3358fcf9555cce67ba0f0d01f4ab5029869fa1f8b238f04; Natural Earth populated places NE_ID 1159151593 (public domain). https://www.wikidata.org/wiki/Q38#P36",
+    "influence": [
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q38-D5EB0888-3275-4B9F-A371-ED66DA7CAAB2. Point: Natural Earth NE_ID 1159151593. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1947,
+        "to": 1994
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q38-D5EB0888-3275-4B9F-A371-ED66DA7CAAB2. Point: Natural Earth NE_ID 1159151593. Also recorded in The World Factbook 1995, https://www.gutenberg.org/ebooks/571.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q38-D5EB0888-3275-4B9F-A371-ED66DA7CAAB2. Point: Natural Earth NE_ID 1159151593. Also recorded in The World Factbook 2002, https://www.gutenberg.org/ebooks/6344.",
+        "from": 2001,
+        "to": 2015
+      }
+    ]
+  }
+}

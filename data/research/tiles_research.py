@@ -378,7 +378,7 @@ def era_packets(store, alive, folder=ERA_DIR):
     """One packet per great power, for the eras that do not have one yet. Largest polities first."""
     # Source-only capital imports fill one place flag, not the polity's whole era research.
     source_only = set()
-    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json', 'troop-source-audit.json', 'troop-history-source-audit.json', 'wealth-history-source-audit.json'):
+    for audit_name in ('capital-source-audit.json', 'city-expansion-source-audit.json', 'bulk-source-audit.json', 'troop-source-audit.json', 'troop-history-source-audit.json', 'wealth-history-source-audit.json', 'wealth-reviewed-source-audit.json', 'dated-influence-source-audit.json', 'historical-totals-source-audit.json'):
         audit_path = os.path.join(HERE, audit_name)
         if os.path.exists(audit_path):
             with open(audit_path, encoding='utf-8') as f:

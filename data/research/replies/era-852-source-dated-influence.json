@@ -1,0 +1,29 @@
+{
+  "qid": "Q424",
+  "slots": [
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Kingdom of Cambodia",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Phnom Penh",
+        "lat": 11.551976,
+        "lng": 104.914689,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Cambodia, Government / Capital, line 13992. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151127 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

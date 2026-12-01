@@ -1,0 +1,29 @@
+{
+  "qid": "Q3277580",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1713,
+      "scope": "Carnatic Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Arcot",
+        "lat": 12.9,
+        "lng": 79.33333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q3277580-24d133e9-44cc-53bd-4bfe-df920441aa7a. Point: http://www.wikidata.org/entity/statement/Q589185-6F2CD9C3-34AC-42F6-8DBB-8E2D7D156CD4.",
+        "from": 1713,
+        "to": 1767
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "People's Republic of Angola",
+ "qid": "Q916",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1990
+  },
+  {
+   "era": "owner-1995",
+   "year": 1995
+  },
+  {
+   "era": "history-45",
+   "year": 2002
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Cambodia",
+ "qid": "Q424",
+ "slots": [
+  {
+   "era": "history-45",
+   "year": 2002
+  }
+ ],
+ "version": 5
+}

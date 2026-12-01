@@ -1,0 +1,78 @@
+{
+  "qid": "Q1033",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1961,
+      "scope": "Federal Republic of Nigeria",
+      "identity_status": "valid",
+      "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Federal Republic of Nigeria",
+      "identity_status": "valid",
+      "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Federal Republic of Nigeria",
+      "identity_status": "valid",
+      "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Wikidata Q1033 P36 and Q3787 P1082/P585, CC0; retrieved 2026-11-29; snapshot SHA256 dff4f829495b5976fc3214a6587d13e45e94d2ee0385bd6955a2b398a6952adc. https://www.wikidata.org/wiki/Q3787 ; Natural Earth NE_ID 1159150799, public domain.",
+    "influence": [
+      {
+        "place": "Abuja",
+        "lat": 9.05462,
+        "lng": 7.489505,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1033-C13480D3-E125-4C8C-A9EC-56BC8078ABAA. Point: Natural Earth NE_ID 1159150799.",
+        "from": 1992,
+        "to": 1994
+      },
+      {
+        "place": "Abuja",
+        "lat": 9.05462,
+        "lng": 7.489505,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1033-C13480D3-E125-4C8C-A9EC-56BC8078ABAA. Point: Natural Earth NE_ID 1159150799.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Abuja",
+        "lat": 9.05462,
+        "lng": 7.489505,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q1033-C13480D3-E125-4C8C-A9EC-56BC8078ABAA. Point: Natural Earth NE_ID 1159150799.",
+        "from": 2001,
+        "to": 2025
+      },
+      {
+        "place": "Lagos",
+        "lat": 6.445208,
+        "lng": 3.389585,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1033-2216dea9-4510-c0f0-2b64-e5c5fec170ae. Point: Natural Earth NE_ID 1159151591. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1961,
+        "to": 1990
+      }
+    ]
+  }
+}

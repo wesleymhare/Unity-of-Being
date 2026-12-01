@@ -1,0 +1,59 @@
+{
+  "qid": "Q160307",
+  "slots": [
+    {
+      "era": "history-37",
+      "year": 974,
+      "scope": "Fatimid Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1024,
+      "scope": "Fatimid Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Al-Mansuriya",
+        "lat": 35.658055555556,
+        "lng": 10.113888888889,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160307-bcbc2b56-4614-549c-0139-4ab9298534bf. Point: http://www.wikidata.org/entity/statement/q289618-D8CC0334-2FBB-4BDA-97E7-8A9102919652.",
+        "from": 949,
+        "to": 972
+      },
+      {
+        "place": "Cairo",
+        "lat": 30.051906,
+        "lng": 31.248022,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160307-ee667c89-45be-2ac7-2428-0e4e2aeb87f5. Point: Natural Earth NE_ID 1159151603.",
+        "from": 974,
+        "to": 1023
+      },
+      {
+        "place": "Cairo",
+        "lat": 30.051906,
+        "lng": 31.248022,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160307-ee667c89-45be-2ac7-2428-0e4e2aeb87f5. Point: Natural Earth NE_ID 1159151603.",
+        "from": 1024,
+        "to": 1168
+      }
+    ]
+  }
+}

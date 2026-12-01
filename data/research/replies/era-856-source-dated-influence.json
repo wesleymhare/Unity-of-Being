@@ -1,0 +1,119 @@
+{
+  "qid": "Q45670",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Kingdom of Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1147,
+      "scope": "Kingdom of Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1350,
+      "scope": "Kingdom of Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1640,
+      "scope": "Kingdom of Portugal",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d6b40ac4-46ae-34dc-ec05-e8ab4f8e4bb5. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1822,
+        "to": 1822
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d86b699a-4097-9c80-c1c6-cb387907cf82. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1257,
+        "to": 1349
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d86b699a-4097-9c80-c1c6-cb387907cf82. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1350,
+        "to": 1572
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d86b699a-4097-9c80-c1c6-cb387907cf82. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1573,
+        "to": 1581
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d86b699a-4097-9c80-c1c6-cb387907cf82. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1640,
+        "to": 1775
+      },
+      {
+        "place": "Lisbon",
+        "lat": 38.724669,
+        "lng": -9.146812,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-d86b699a-4097-9c80-c1c6-cb387907cf82. Point: Natural Earth NE_ID 1159151273.",
+        "from": 1776,
+        "to": 1807
+      },
+      {
+        "place": "Coimbra",
+        "lat": 40.200374,
+        "lng": -8.41668,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q45670-ddc78887-4179-2a89-445a-47bbde7a0e0e. Point: Natural Earth NE_ID 1159136139.",
+        "from": 1147,
+        "to": 1255
+      }
+    ]
+  }
+}

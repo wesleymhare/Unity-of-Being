@@ -1,0 +1,29 @@
+{
+  "qid": "Q484195",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1406,
+      "scope": "Timurid Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Herat",
+        "lat": 34.330009,
+        "lng": 62.169993,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q484195-23271306-4eab-d30c-d26a-19abe9b6f78c. Point: Natural Earth NE_ID 1159150319.",
+        "from": 1406,
+        "to": 1506
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Polish-Lithuanian Commonwealth",
+ "qid": "Q172107",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1713
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  }
+ ],
+ "version": 5
+}

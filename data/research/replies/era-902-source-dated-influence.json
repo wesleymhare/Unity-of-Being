@@ -1,0 +1,59 @@
+{
+  "qid": "Q853477",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1561,
+      "scope": "Lan Xang",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1588,
+      "scope": "Lan Xang",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Luang Prabang",
+        "lat": 19.884534,
+        "lng": 102.14161,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q853477-523EC766-DA82-44E9-80AF-411773E2C819. Point: Natural Earth NE_ID 1159139147.",
+        "from": 1363,
+        "to": 1559
+      },
+      {
+        "place": "Vientiane",
+        "lat": 17.966693,
+        "lng": 102.59998,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q853477-f1c70598-4679-1d90-6a0d-71e3e7cf1c7a. Point: Natural Earth NE_ID 1159150991.",
+        "from": 1561,
+        "to": 1571
+      },
+      {
+        "place": "Vientiane",
+        "lat": 17.966693,
+        "lng": 102.59998,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q853477-f1c70598-4679-1d90-6a0d-71e3e7cf1c7a. Point: Natural Earth NE_ID 1159150991.",
+        "from": 1588,
+        "to": 1706
+      }
+    ]
+  }
+}

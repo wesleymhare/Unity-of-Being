@@ -1,0 +1,67 @@
+{
+  "qid": "Q160440",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1491,
+      "scope": "Crimean Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Crimean Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Crimean Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Bakhchysarai",
+        "lat": 44.752777777778,
+        "lng": 33.860833333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160440-F9B3B49E-4E27-4526-A0E4-53D70FBCC1E6. Point: http://www.wikidata.org/entity/statement/q158604-401C79F3-8564-4027-83E6-9D7DE98371F1.",
+        "from": 1491,
+        "to": 1572
+      },
+      {
+        "place": "Bakhchysarai",
+        "lat": 44.752777777778,
+        "lng": 33.860833333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160440-F9B3B49E-4E27-4526-A0E4-53D70FBCC1E6. Point: http://www.wikidata.org/entity/statement/q158604-401C79F3-8564-4027-83E6-9D7DE98371F1.",
+        "from": 1573,
+        "to": 1775
+      },
+      {
+        "place": "Bakhchysarai",
+        "lat": 44.752777777778,
+        "lng": 33.860833333333,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q160440-F9B3B49E-4E27-4526-A0E4-53D70FBCC1E6. Point: http://www.wikidata.org/entity/statement/q158604-401C79F3-8564-4027-83E6-9D7DE98371F1.",
+        "from": 1776,
+        "to": 1782
+      }
+    ]
+  }
+}

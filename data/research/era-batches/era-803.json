@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Portuguese Empire",
+ "qid": "Q200464",
+ "slots": [
+  {
+   "era": "history-41",
+   "year": 1816
+  }
+ ],
+ "version": 5
+}

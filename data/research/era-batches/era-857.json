@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Duchy of Bavaria",
+ "qid": "Q47261",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1505
+  }
+ ],
+ "version": 5
+}

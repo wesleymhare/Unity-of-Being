@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "Federated Republic of Germany",
+ "qid": "Q183",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1991
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

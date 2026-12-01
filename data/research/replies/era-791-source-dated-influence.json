@@ -1,0 +1,59 @@
+{
+  "qid": "Q172107",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1713,
+      "scope": "Polish-Lithuanian Commonwealth",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Polish-Lithuanian Commonwealth",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Warsaw",
+        "lat": 52.230872,
+        "lng": 21.005347,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q172107-ecc273fe-4c6a-d2ee-0c5a-2c79ef63b19f. Point: Natural Earth NE_ID 1159151299.",
+        "from": 1597,
+        "to": 1705
+      },
+      {
+        "place": "Warsaw",
+        "lat": 52.230872,
+        "lng": 21.005347,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q172107-ecc273fe-4c6a-d2ee-0c5a-2c79ef63b19f. Point: Natural Earth NE_ID 1159151299.",
+        "from": 1713,
+        "to": 1775
+      },
+      {
+        "place": "Warsaw",
+        "lat": 52.230872,
+        "lng": 21.005347,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q172107-ecc273fe-4c6a-d2ee-0c5a-2c79ef63b19f. Point: Natural Earth NE_ID 1159151299.",
+        "from": 1776,
+        "to": 1793
+      }
+    ]
+  }
+}

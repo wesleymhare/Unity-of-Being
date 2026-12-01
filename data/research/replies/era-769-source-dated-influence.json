@@ -1,0 +1,40 @@
+{
+  "qid": "Q12490507",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 633,
+      "scope": "Rashidun Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Kufa",
+        "lat": 32.03,
+        "lng": 44.4,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12490507-9a1007eb-4cdd-eff0-d309-a917de8fb47f. Point: http://www.wikidata.org/entity/statement/q186234-2738F47C-850B-4664-BE64-1A5884926838.",
+        "from": 657,
+        "to": 660
+      },
+      {
+        "place": "Medina",
+        "lat": 24.501935,
+        "lng": 39.578057,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12490507-C3136FEA-C07F-4AAA-8B87-091ED03EA7D4. Point: Natural Earth NE_ID 1159149443.",
+        "from": 633,
+        "to": 655
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "qid": "Q1014",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Republic of Liberia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Republic of Liberia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Republic of Liberia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Monrovia",
+        "lat": 6.314582,
+        "lng": -10.79966,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Liberia, Government / Capital, line 27013. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151311 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Monrovia",
+        "lat": 6.314582,
+        "lng": -10.79966,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Liberia, Government / Capital, line 41899. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151311 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Monrovia",
+        "lat": 6.314582,
+        "lng": -10.79966,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Liberia, Government / Capital, line 47546. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151311 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

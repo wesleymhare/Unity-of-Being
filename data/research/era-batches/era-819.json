@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Scotland",
+ "qid": "Q230791",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1452
+  }
+ ],
+ "version": 5
+}

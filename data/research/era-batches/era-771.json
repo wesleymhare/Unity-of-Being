@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Mongol Empire",
+ "qid": "Q12557",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1236
+  }
+ ],
+ "version": 5
+}

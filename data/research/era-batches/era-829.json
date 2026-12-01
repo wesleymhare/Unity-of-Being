@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Goguryeo",
+ "qid": "Q28370",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 306
+  }
+ ],
+ "version": 5
+}

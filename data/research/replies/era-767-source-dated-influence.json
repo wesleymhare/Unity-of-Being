@@ -1,0 +1,67 @@
+{
+  "qid": "Q123027565",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1344,
+      "scope": "Kashmiri Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1350,
+      "scope": "Kashmiri Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1573,
+      "scope": "Kashmiri Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Srinagar",
+        "lat": 34.069474,
+        "lng": 74.828309,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q123027565-149dc678-474e-2ece-9b43-be551fd16ff0. Point: Natural Earth NE_ID 1159150001.",
+        "from": 1344,
+        "to": 1349
+      },
+      {
+        "place": "Srinagar",
+        "lat": 34.069474,
+        "lng": 74.828309,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q123027565-149dc678-474e-2ece-9b43-be551fd16ff0. Point: Natural Earth NE_ID 1159150001.",
+        "from": 1350,
+        "to": 1572
+      },
+      {
+        "place": "Srinagar",
+        "lat": 34.069474,
+        "lng": 74.828309,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q123027565-149dc678-474e-2ece-9b43-be551fd16ff0. Point: Natural Earth NE_ID 1159150001.",
+        "from": 1573,
+        "to": 1585
+      }
+    ]
+  }
+}

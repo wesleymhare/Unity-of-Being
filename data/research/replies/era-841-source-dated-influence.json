@@ -1,0 +1,67 @@
+{
+  "qid": "Q34",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1990,
+      "scope": "Kingdom of Sweden",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Kingdom of Sweden",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2002,
+      "scope": "Kingdom of Sweden",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Stockholm",
+        "lat": 59.324127,
+        "lng": 18.0663,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1990, Sweden, Government / Capital, line 44396. https://www.gutenberg.org/ebooks/14. Natural Earth point 1159151507 (public domain).",
+        "from": 1990,
+        "to": 1990
+      },
+      {
+        "place": "Stockholm",
+        "lat": 59.324127,
+        "lng": 18.0663,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 1995, Sweden, Government / Capital, line 68676. https://www.gutenberg.org/ebooks/571. Natural Earth point 1159151507 (public domain).",
+        "from": 1995,
+        "to": 1995
+      },
+      {
+        "place": "Stockholm",
+        "lat": 59.324127,
+        "lng": 18.0663,
+        "flags": [
+          "capital"
+        ],
+        "note": "US Central Intelligence Agency, The World Factbook 2002, Sweden, Government / Capital, line 75166. https://www.gutenberg.org/ebooks/6344. Natural Earth point 1159151507 (public domain).",
+        "from": 2002,
+        "to": 2002
+      }
+    ]
+  }
+}

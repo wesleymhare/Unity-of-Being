@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Kashmiri Sultanate",
+ "qid": "Q123027565",
+ "slots": [
+  {
+   "era": "history-38",
+   "year": 1344
+  },
+  {
+   "era": "history-39",
+   "year": 1350
+  },
+  {
+   "era": "history-40",
+   "year": 1573
+  }
+ ],
+ "version": 5
+}

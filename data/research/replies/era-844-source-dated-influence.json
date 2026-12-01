@@ -1,0 +1,29 @@
+{
+  "qid": "Q374521",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1426,
+      "scope": "Bahmani Sultanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Bidar",
+        "lat": 17.922923,
+        "lng": 77.517532,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q374521-abcfd78a-4978-fe2d-15b5-15e33164b28d. Point: Natural Earth NE_ID 1159141841.",
+        "from": 1426,
+        "to": 1491
+      }
+    ]
+  }
+}

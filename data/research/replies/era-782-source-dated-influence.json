@@ -1,0 +1,122 @@
+{
+  "qid": "Q156199",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1487,
+      "scope": "Electorate of Saxony",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1763,
+      "scope": "Electorate of Saxony",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Electorate of Saxony",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1548,
+        "to": 1572
+      },
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1573,
+        "to": 1631
+      },
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1636,
+        "to": 1641
+      },
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1648,
+        "to": 1699
+      },
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1763,
+        "to": 1775
+      },
+      {
+        "place": "Dresden",
+        "lat": 51.049971,
+        "lng": 13.750003,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-3a103ce6-4b57-34fa-13b7-813405efef9b. Point: Natural Earth NE_ID 1159149871.",
+        "from": 1776,
+        "to": 1805
+      },
+      {
+        "place": "Lutherstadt Wittenberg",
+        "lat": 51.8671,
+        "lng": 12.6484,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-e9e0e779-435c-2a44-5b36-056e34fed9fa. Point: http://www.wikidata.org/entity/statement/q6837-B8AB4408-7631-41BB-A02A-ECAA8221ADE8.",
+        "from": 1363,
+        "to": 1428
+      },
+      {
+        "place": "Lutherstadt Wittenberg",
+        "lat": 51.8671,
+        "lng": 12.6484,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q156199-e9e0e779-435c-2a44-5b36-056e34fed9fa. Point: http://www.wikidata.org/entity/statement/q6837-B8AB4408-7631-41BB-A02A-ECAA8221ADE8.",
+        "from": 1487,
+        "to": 1546
+      }
+    ]
+  }
+}

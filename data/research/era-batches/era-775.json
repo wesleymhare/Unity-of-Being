@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Burgundian Kingdom",
+ "qid": "Q13590051",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 444
+  }
+ ],
+ "version": 5
+}

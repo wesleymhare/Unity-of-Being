@@ -1,0 +1,29 @@
+{
+  "qid": "Q975405",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1099,
+      "scope": "Sultanate of Rum",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Konya",
+        "lat": 37.876958,
+        "lng": 32.473064,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q975405-e2abe7a9-417d-f50b-465e-1f662f32263d. Point: Natural Earth NE_ID 1159149379.",
+        "from": 1099,
+        "to": 1259
+      }
+    ]
+  }
+}

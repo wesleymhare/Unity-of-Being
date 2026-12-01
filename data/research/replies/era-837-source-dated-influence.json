@@ -1,0 +1,105 @@
+{
+  "qid": "Q33",
+  "slots": [
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "Republic of Finland",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Republic of Finland",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-44",
+      "year": 1947,
+      "scope": "Republic of Finland",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Republic of Finland",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Republic of Finland",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Helsinki",
+        "lat": 60.163804,
+        "lng": 24.932457,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q33-D0472690-0F96-4CD5-9275-01DE9246835A. Point: Natural Earth NE_ID 1159151419.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "Helsinki",
+        "lat": 60.163804,
+        "lng": 24.932457,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q33-D0472690-0F96-4CD5-9275-01DE9246835A. Point: Natural Earth NE_ID 1159151419.",
+        "from": 1929,
+        "to": 1945
+      },
+      {
+        "place": "Helsinki",
+        "lat": 60.163804,
+        "lng": 24.932457,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q33-D0472690-0F96-4CD5-9275-01DE9246835A. Point: Natural Earth NE_ID 1159151419. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1947,
+        "to": 1994
+      },
+      {
+        "place": "Helsinki",
+        "lat": 60.163804,
+        "lng": 24.932457,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q33-D0472690-0F96-4CD5-9275-01DE9246835A. Point: Natural Earth NE_ID 1159151419. Also recorded in The World Factbook 1995, https://www.gutenberg.org/ebooks/571.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Helsinki",
+        "lat": 60.163804,
+        "lng": 24.932457,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q33-D0472690-0F96-4CD5-9275-01DE9246835A. Point: Natural Earth NE_ID 1159151419. Also recorded in The World Factbook 2002, https://www.gutenberg.org/ebooks/6344.",
+        "from": 2001,
+        "to": 2025
+      }
+    ]
+  }
+}

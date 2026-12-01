@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "German Empire",
+ "qid": "Q43287",
+ "slots": [
+  {
+   "era": "history-42",
+   "year": 1909
+  }
+ ],
+ "version": 5
+}

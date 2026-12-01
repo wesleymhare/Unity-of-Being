@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Western Roman Empire",
+ "qid": "Q42834",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 403
+  }
+ ],
+ "version": 5
+}

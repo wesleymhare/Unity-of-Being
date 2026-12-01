@@ -1,0 +1,29 @@
+{
+  "qid": "Q7380487",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": -281,
+      "scope": "Kingdom of Pontus",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Amasya",
+        "lat": 40.65368,
+        "lng": 35.833048,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q7380487-69a6ca1e-4f75-aaf8-eb73-f2d31ac0bfd2. Point: Natural Earth NE_ID 1159135197.",
+        "from": -281,
+        "to": -184
+      }
+    ]
+  }
+}

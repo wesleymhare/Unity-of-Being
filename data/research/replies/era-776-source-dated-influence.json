@@ -1,0 +1,100 @@
+{
+  "qid": "Q1433867",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1482,
+      "scope": "Kazakh Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-40",
+      "year": 1600,
+      "scope": "Kazakh Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-41",
+      "year": 1776,
+      "scope": "Kazakh Khanate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Sighnaq",
+        "lat": 44.156666666667,
+        "lng": 66.963888888889,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-469be1b2-4f86-72c5-1537-b311557cc77e. Point: http://www.wikidata.org/entity/statement/Q3826507-7C07F738-E3B8-4579-A7F6-54218B6D1FC7.",
+        "from": 1522,
+        "to": 1572
+      },
+      {
+        "place": "Sighnaq",
+        "lat": 44.156666666667,
+        "lng": 66.963888888889,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-469be1b2-4f86-72c5-1537-b311557cc77e. Point: http://www.wikidata.org/entity/statement/Q3826507-7C07F738-E3B8-4579-A7F6-54218B6D1FC7.",
+        "from": 1573,
+        "to": 1598
+      },
+      {
+        "place": "Tashkent",
+        "lat": 41.303828,
+        "lng": 69.268823,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-4b4a6515-4e7b-0824-fc4c-e95980ac1f8b. Point: Natural Earth NE_ID 1159151501.",
+        "from": 1730,
+        "to": 1775
+      },
+      {
+        "place": "Tashkent",
+        "lat": 41.303828,
+        "lng": 69.268823,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-4b4a6515-4e7b-0824-fc4c-e95980ac1f8b. Point: Natural Earth NE_ID 1159151501.",
+        "from": 1776,
+        "to": 1780
+      },
+      {
+        "place": "Turkistan",
+        "lat": 43.301555,
+        "lng": 68.254893,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-4bf1a648-412e-4dd7-5a3f-2d04c6b127e6. Point: Natural Earth NE_ID 1159147321.",
+        "from": 1600,
+        "to": 1728
+      },
+      {
+        "place": "Sighnaq",
+        "lat": 44.156666666667,
+        "lng": 66.963888888889,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q1433867-de93fe27-4f2e-5ae5-81b8-052951ba6642. Point: http://www.wikidata.org/entity/statement/Q3826507-7C07F738-E3B8-4579-A7F6-54218B6D1FC7.",
+        "from": 1482,
+        "to": 1510
+      }
+    ]
+  }
+}

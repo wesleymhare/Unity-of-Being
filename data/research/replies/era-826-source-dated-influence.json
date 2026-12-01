@@ -1,0 +1,29 @@
+{
+  "qid": "Q274488",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 230,
+      "scope": "Eastern Wu",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Nanjing",
+        "lat": 32.051965,
+        "lng": 118.778029,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q274488-23de6682-44d6-9644-e38d-decd63b249e3. Point: Natural Earth NE_ID 1159151385.",
+        "from": 230,
+        "to": 264
+      }
+    ]
+  }
+}

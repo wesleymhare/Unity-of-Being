@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Abbasid Caliphate",
+ "qid": "Q12536",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 764
+  },
+  {
+   "era": "history-37",
+   "year": 893
+  },
+  {
+   "era": "history-38",
+   "year": 1202
+  }
+ ],
+ "version": 5
+}

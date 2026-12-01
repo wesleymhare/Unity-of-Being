@@ -1,0 +1,89 @@
+{
+  "qid": "Q12536",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 764,
+      "scope": "Abbasid Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-37",
+      "year": 893,
+      "scope": "Abbasid Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1202,
+      "scope": "Abbasid Caliphate",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Samarra",
+        "lat": 34.193997,
+        "lng": 43.875001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q12536-4ab5c472-411c-f75c-3630-8fdcbf6eccfc. Point: Natural Earth NE_ID 1159122533.",
+        "from": 837,
+        "to": 842
+      },
+      {
+        "place": "Samarra",
+        "lat": 34.193997,
+        "lng": 43.875001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/q12536-4ab5c472-411c-f75c-3630-8fdcbf6eccfc. Point: Natural Earth NE_ID 1159122533.",
+        "from": 843,
+        "to": 891
+      },
+      {
+        "place": "Baghdad",
+        "lat": 33.340594,
+        "lng": 44.391923,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12536-EBF2D1C0-F69F-4736-96E9-E8A1F0B2771D. Point: Natural Earth NE_ID 1159151547.",
+        "from": 764,
+        "to": 835
+      },
+      {
+        "place": "Baghdad",
+        "lat": 33.340594,
+        "lng": 44.391923,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12536-F85A7661-954F-47D8-A010-93EE75274EBF. Point: Natural Earth NE_ID 1159151547.",
+        "from": 893,
+        "to": 969
+      },
+      {
+        "place": "Baghdad",
+        "lat": 33.340594,
+        "lng": 44.391923,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12536-F85A7661-954F-47D8-A010-93EE75274EBF. Point: Natural Earth NE_ID 1159151547.",
+        "from": 1202,
+        "to": 1257
+      }
+    ]
+  }
+}

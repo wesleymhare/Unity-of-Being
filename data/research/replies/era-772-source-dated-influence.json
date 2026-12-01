@@ -1,0 +1,40 @@
+{
+  "qid": "Q126936",
+  "slots": [
+    {
+      "era": "history-36",
+      "year": 543,
+      "scope": "Visigothic Kingdom",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Toulouse",
+        "lat": 43.621905,
+        "lng": 1.447981,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q126936-24E72387-1EBE-4260-90F4-8286B2E5341A. Point: Natural Earth NE_ID 1159147223.",
+        "from": 455,
+        "to": 506
+      },
+      {
+        "place": "Toledo",
+        "lat": 39.867036,
+        "lng": -4.016716,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q126936-8e2c652e-47ca-3e17-e165-bd785103bab4. Point: Natural Earth NE_ID 1159133795.",
+        "from": 543,
+        "to": 710
+      }
+    ]
+  }
+}

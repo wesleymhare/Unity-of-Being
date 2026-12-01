@@ -1,0 +1,89 @@
+{
+  "qid": "Q171150",
+  "slots": [
+    {
+      "era": "history-37",
+      "year": 1001,
+      "scope": "Kingdom of Hungary",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-38",
+      "year": 1323,
+      "scope": "Kingdom of Hungary",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-39",
+      "year": 1459,
+      "scope": "Kingdom of Hungary",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Székesfehérvár",
+        "lat": 47.194676,
+        "lng": 18.408065,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q171150-2e1a9d04-4831-a0ed-483f-63b7cedda8a3. Point: Natural Earth NE_ID 1159127731.",
+        "from": 1001,
+        "to": 1001
+      },
+      {
+        "place": "Székesfehérvár",
+        "lat": 47.194676,
+        "lng": 18.408065,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q171150-2e1a9d04-4831-a0ed-483f-63b7cedda8a3. Point: Natural Earth NE_ID 1159127731.",
+        "from": 1256,
+        "to": 1315
+      },
+      {
+        "place": "Székesfehérvár",
+        "lat": 47.194676,
+        "lng": 18.408065,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q171150-2e1a9d04-4831-a0ed-483f-63b7cedda8a3. Point: Natural Earth NE_ID 1159127731.",
+        "from": 1323,
+        "to": 1323
+      },
+      {
+        "place": "Székesfehérvár",
+        "lat": 47.194676,
+        "lng": 18.408065,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q171150-2e1a9d04-4831-a0ed-483f-63b7cedda8a3. Point: Natural Earth NE_ID 1159127731.",
+        "from": 1408,
+        "to": 1449
+      },
+      {
+        "place": "Székesfehérvár",
+        "lat": 47.194676,
+        "lng": 18.408065,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q171150-2e1a9d04-4831-a0ed-483f-63b7cedda8a3. Point: Natural Earth NE_ID 1159127731.",
+        "from": 1459,
+        "to": 1526
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Habsburg Monarchy",
+ "qid": "Q66504140",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1675
+  }
+ ],
+ "version": 5
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Crimean Khanate",
+ "qid": "Q160440",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1491
+  },
+  {
+   "era": "history-40",
+   "year": 1573
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  }
+ ],
+ "version": 5
+}

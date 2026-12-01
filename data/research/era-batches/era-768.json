@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Hyderabad State",
+ "qid": "Q1240096",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1764
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  },
+  {
+   "era": "history-44",
+   "year": 1947
+  }
+ ],
+ "version": 5
+}

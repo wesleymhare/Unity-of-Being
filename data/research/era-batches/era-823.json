@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Republic of Indonesia",
+ "qid": "Q252",
+ "slots": [
+  {
+   "era": "history-44",
+   "year": 1951
+  },
+  {
+   "era": "owner-1995",
+   "year": 1995
+  },
+  {
+   "era": "history-45",
+   "year": 2001
+  }
+ ],
+ "version": 5
+}

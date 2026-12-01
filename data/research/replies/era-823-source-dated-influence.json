@@ -1,0 +1,78 @@
+{
+  "qid": "Q252",
+  "slots": [
+    {
+      "era": "history-44",
+      "year": 1951,
+      "scope": "Republic of Indonesia",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1995,
+      "scope": "Republic of Indonesia",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-45",
+      "year": 2001,
+      "scope": "Republic of Indonesia",
+      "identity_status": "valid",
+      "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Reviewed source extraction, 2026-11-29: Wikidata P36/P1082/P585/P17 (CC0), https://www.wikidata.org/ ; Natural Earth coordinates (public domain), https://www.naturalearthdata.com/ ; Maddison Project Database 2023, Bolt and van Zanden (2024), CC BY 4.0, https://doi.org/10.34894/INZBF2 . Individual source claims/scope and hashes are preserved in the bulk source audit and reply.",
+    "influence": [
+      {
+        "place": "Yogyakarta City",
+        "lat": -7.779953,
+        "lng": 110.375009,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q252-ce62ddc5-4a74-41fc-3289-2ba2a8297f04. Point: Natural Earth NE_ID 1159148273.",
+        "from": 1947,
+        "to": 1947
+      },
+      {
+        "place": "Jakarta",
+        "lat": -6.172472,
+        "lng": 106.827492,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q252-60ac5a52-4f6b-c85f-3509-540ed6386705. Point: Natural Earth NE_ID 1159151599. Also recorded in The World Factbook 1990, https://www.gutenberg.org/ebooks/14.",
+        "from": 1951,
+        "to": 1994
+      },
+      {
+        "place": "Jakarta",
+        "lat": -6.172472,
+        "lng": 106.827492,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q252-60ac5a52-4f6b-c85f-3509-540ed6386705. Point: Natural Earth NE_ID 1159151599. Also recorded in The World Factbook 1995, https://www.gutenberg.org/ebooks/571.",
+        "from": 1995,
+        "to": 2000
+      },
+      {
+        "place": "Jakarta",
+        "lat": -6.172472,
+        "lng": 106.827492,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q252-60ac5a52-4f6b-c85f-3509-540ed6386705. Point: Natural Earth NE_ID 1159151599. Also recorded in The World Factbook 2002, https://www.gutenberg.org/ebooks/6344.",
+        "from": 2001,
+        "to": 2025
+      }
+    ]
+  }
+}

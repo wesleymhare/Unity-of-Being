@@ -1,0 +1,20 @@
+{
+ "kind": "era",
+ "name": "Kingdom of Mysore",
+ "qid": "Q266923",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1573
+  },
+  {
+   "era": "history-41",
+   "year": 1776
+  },
+  {
+   "era": "history-39",
+   "year": 1572
+  }
+ ],
+ "version": 5
+}

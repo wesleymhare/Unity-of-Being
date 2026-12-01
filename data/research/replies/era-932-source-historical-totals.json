@@ -1,0 +1,24 @@
+{
+  "qid": "Q219817",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1796,
+      "identity_status": "valid",
+      "scope": "French Directory; France",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), France, 1796, military1, row 569. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Bertaud, troop estimate reported to the Assembly. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), France, 1796, military1, row 569. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 396016,
+      "troops_note": "Bertaud, troop estimate reported to the Assembly. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), France, 1796, military1, row 569. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

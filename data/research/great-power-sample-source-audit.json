@@ -1,0 +1,342 @@
+[
+  {
+    "era": "history-40",
+    "qid": "Q66504140",
+    "year": 1675,
+    "series": "AustriaHungary",
+    "name": "Habsburg Monarchy",
+    "row": 77,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-41",
+    "qid": "Q131964",
+    "year": 1809,
+    "series": "AustriaHungary",
+    "name": "Austrian Empire",
+    "row": 211,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q28513",
+    "year": 1909,
+    "series": "AustriaHungary",
+    "name": "Austria-Hungary",
+    "row": 311,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q207162",
+    "year": 1678,
+    "series": "France",
+    "name": "Kingdom of France",
+    "row": 451,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-41",
+    "qid": "Q71084",
+    "year": 1811,
+    "series": "France",
+    "name": "First French Empire",
+    "row": 584,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q70802",
+    "year": 1909,
+    "series": "France",
+    "name": "French Third Republic",
+    "row": 682,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "owner-1918",
+    "qid": "Q70802",
+    "year": 1923,
+    "series": "France",
+    "name": "French Third Republic",
+    "row": 696,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q70802",
+    "year": 1938,
+    "series": "France",
+    "name": "French Third Republic",
+    "row": 711,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "owner-1995",
+    "qid": "Q200686",
+    "year": 1998,
+    "series": "France",
+    "name": "French Fifth Republic",
+    "row": 771,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q170072",
+    "year": 1672,
+    "series": "Netherlands",
+    "name": "Dutch Republic",
+    "row": 961,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q12560",
+    "year": 1670,
+    "series": "Ottoman",
+    "name": "Ottoman Empire",
+    "row": 1073,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q27306",
+    "year": 1740,
+    "series": "Prussia/Germany",
+    "name": "Kingdom of Prussia",
+    "row": 1103,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-41",
+    "qid": "Q27306",
+    "year": 1797,
+    "series": "Prussia/Germany",
+    "name": "Kingdom of Prussia",
+    "row": 1160,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q43287",
+    "year": 1909,
+    "series": "Prussia/Germany",
+    "name": "German Empire",
+    "row": 1272,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q7318",
+    "year": 1938,
+    "series": "Prussia/Germany",
+    "name": "Nazi Germany",
+    "row": 1301,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q34266",
+    "year": 1734,
+    "series": "Russia/Soviet Union",
+    "name": "Russian Empire",
+    "row": 1377,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-41",
+    "qid": "Q34266",
+    "year": 1811,
+    "series": "Russia/Soviet Union",
+    "name": "Russian Empire",
+    "row": 1454,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q34266",
+    "year": 1909,
+    "series": "Russia/Soviet Union",
+    "name": "Russian Empire",
+    "row": 1552,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q15180",
+    "year": 1938,
+    "series": "Russia/Soviet Union",
+    "name": "Union of Soviet Socialist Republics",
+    "row": 1581,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-44",
+    "qid": "Q15180",
+    "year": 1969,
+    "series": "Russia/Soviet Union",
+    "name": "Union of Soviet Socialist Republics",
+    "row": 1612,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q80702",
+    "year": 1675,
+    "series": "Spain",
+    "name": "Spanish Empire",
+    "row": 1719,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q215443",
+    "year": 1697,
+    "series": "Sweden",
+    "name": "Swedish Empire",
+    "row": 1933,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-40",
+    "qid": "Q23666",
+    "year": 1756,
+    "series": "United Kingdom",
+    "name": "Kingdom of Great Britain",
+    "row": 2217,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-41",
+    "qid": "Q23666",
+    "year": 1798,
+    "series": "United Kingdom",
+    "name": "Kingdom of Great Britain",
+    "row": 2259,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q172579",
+    "year": 1909,
+    "series": "Italy",
+    "name": "Kingdom of Italy",
+    "row": 822,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q172579",
+    "year": 1938,
+    "series": "Italy",
+    "name": "Kingdom of Italy",
+    "row": 851,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q188712",
+    "year": 1909,
+    "series": "Japan",
+    "name": "Empire of Japan",
+    "row": 861,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "owner-1918",
+    "qid": "Q188712",
+    "year": 1923,
+    "series": "Japan",
+    "name": "Empire of Japan",
+    "row": 875,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q188712",
+    "year": 1938,
+    "series": "Japan",
+    "name": "Empire of Japan",
+    "row": 890,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-42",
+    "qid": "Q30",
+    "year": 1909,
+    "series": "USA",
+    "name": "United States of America",
+    "row": 1969,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "owner-1918",
+    "qid": "Q30",
+    "year": 1923,
+    "series": "USA",
+    "name": "United States of America",
+    "row": 1983,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-43",
+    "qid": "Q30",
+    "year": 1938,
+    "series": "USA",
+    "name": "United States of America",
+    "row": 1998,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "history-44",
+    "qid": "Q30",
+    "year": 1969,
+    "series": "USA",
+    "name": "United States of America",
+    "row": 2029,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  },
+  {
+    "era": "owner-1995",
+    "qid": "Q30",
+    "year": 1998,
+    "series": "USA",
+    "name": "United States of America",
+    "row": 2058,
+    "tier": "great",
+    "source": "Onorato, Scheve and Stasavage (2014), great-power sample, CC0 replication archive https://doi.org/10.7910/DVN/25198 ; see Online Appendix, Data on Military Mobilization."
+  }
+]

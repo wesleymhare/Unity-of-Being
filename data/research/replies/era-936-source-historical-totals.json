@@ -1,0 +1,40 @@
+{
+  "qid": "Q27306",
+  "slots": [
+    {
+      "era": "history-40",
+      "year": 1740,
+      "identity_status": "valid",
+      "scope": "Kingdom of Prussia; Prussia/Germany",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Prussia/Germany, 1740, military1, row 1103. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Jany, actual or adjusted strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Prussia/Germany, 1740, military1, row 1103. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 76278,
+      "troops_note": "Jany, actual or adjusted strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    },
+    {
+      "era": "history-41",
+      "year": 1797,
+      "identity_status": "valid",
+      "scope": "Kingdom of Prussia; Prussia/Germany",
+      "conf": "medium",
+      "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Prussia/Germany, 1797, military1, row 1160. CC0: https://doi.org/10.7910/DVN/25198",
+      "methods": {
+        "troops": "Jany, actual or adjusted strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+      },
+      "source_refs": {
+        "troops": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Prussia/Germany, 1797, military1, row 1160. CC0: https://doi.org/10.7910/DVN/25198"
+      },
+      "troops": 231081,
+      "troops_note": "Jany, actual or adjusted strength. Source estimates of troops under national command for foreign defense; early reporting coverage varies. Source in thousands times 1000. See the country section of https://scheve-research.org/wp-content/uploads/2020/09/onorato-et-al-online-appendix-proof.pdf."
+    }
+  ],
+  "where": {
+    "src": "Onorato, Scheve and Stasavage, Technology and the Era of the Mass Army (2014), Prussia/Germany, 1740, military1, row 1103. CC0: https://doi.org/10.7910/DVN/25198"
+  }
+}

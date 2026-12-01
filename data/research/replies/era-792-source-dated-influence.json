@@ -1,0 +1,100 @@
+{
+  "qid": "Q172579",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1866,
+      "scope": "Kingdom of Italy",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "Kingdom of Italy",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1945,
+      "scope": "Kingdom of Italy",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Turin",
+        "lat": 45.072333,
+        "lng": 7.668015,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-008ee77a-46b8-d023-7c46-93eafa821c8e. Point: Natural Earth NE_ID 1159146875.",
+        "from": 1862,
+        "to": 1864
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-60e20660-4ca1-020b-47e0-1d251ab94505. Point: Natural Earth NE_ID 1159151593.",
+        "from": 1872,
+        "to": 1917
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-60e20660-4ca1-020b-47e0-1d251ab94505. Point: Natural Earth NE_ID 1159151593.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-60e20660-4ca1-020b-47e0-1d251ab94505. Point: Natural Earth NE_ID 1159151593.",
+        "from": 1929,
+        "to": 1943
+      },
+      {
+        "place": "Rome",
+        "lat": 41.897902,
+        "lng": 12.481313,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-60e20660-4ca1-020b-47e0-1d251ab94505. Point: Natural Earth NE_ID 1159151593.",
+        "from": 1945,
+        "to": 1945
+      },
+      {
+        "place": "Florence",
+        "lat": 43.780001,
+        "lng": 11.25,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q172579-bb92ee6f-4c5a-6d94-e8b2-67ad10618eaa. Point: Natural Earth NE_ID 1159149751.",
+        "from": 1866,
+        "to": 1870
+      }
+    ]
+  }
+}

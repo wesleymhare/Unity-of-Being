@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Visigothic Kingdom",
+ "qid": "Q126936",
+ "slots": [
+  {
+   "era": "history-36",
+   "year": 543
+  }
+ ],
+ "version": 5
+}

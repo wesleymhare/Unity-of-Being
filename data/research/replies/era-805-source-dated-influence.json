@@ -1,0 +1,48 @@
+{
+  "qid": "Q203493",
+  "slots": [
+    {
+      "era": "owner-1918",
+      "year": 1919,
+      "scope": "Kingdom of Romania",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Kingdom of Romania",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Bucharest",
+        "lat": 44.435318,
+        "lng": 26.098001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q203493-c8879d48-4058-1962-59da-8e5cd772f340. Point: Natural Earth NE_ID 1159151263.",
+        "from": 1919,
+        "to": 1928
+      },
+      {
+        "place": "Bucharest",
+        "lat": 44.435318,
+        "lng": 26.098001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q203493-c8879d48-4058-1962-59da-8e5cd772f340. Point: Natural Earth NE_ID 1159151263.",
+        "from": 1929,
+        "to": 1944
+      }
+    ]
+  }
+}

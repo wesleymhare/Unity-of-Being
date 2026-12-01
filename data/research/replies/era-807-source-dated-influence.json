@@ -1,0 +1,67 @@
+{
+  "qid": "Q207521",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1890,
+      "scope": "Ethiopian Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1918,
+      "scope": "Ethiopian Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    },
+    {
+      "era": "history-43",
+      "year": 1929,
+      "scope": "Ethiopian Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Addis Ababa",
+        "lat": 9.035256,
+        "lng": 38.698059,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q207521-b84ca309-4b16-28f1-b5a6-45a04937fc20. Point: Natural Earth NE_ID 1159151549.",
+        "from": 1890,
+        "to": 1917
+      },
+      {
+        "place": "Addis Ababa",
+        "lat": 9.035256,
+        "lng": 38.698059,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q207521-b84ca309-4b16-28f1-b5a6-45a04937fc20. Point: Natural Earth NE_ID 1159151549.",
+        "from": 1918,
+        "to": 1928
+      },
+      {
+        "place": "Addis Ababa",
+        "lat": 9.035256,
+        "lng": 38.698059,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q207521-b84ca309-4b16-28f1-b5a6-45a04937fc20. Point: Natural Earth NE_ID 1159151549.",
+        "from": 1929,
+        "to": 1935
+      }
+    ]
+  }
+}

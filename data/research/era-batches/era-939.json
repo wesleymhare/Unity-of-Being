@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Swedish Empire",
+ "qid": "Q215443",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1697
+  }
+ ],
+ "version": 5
+}

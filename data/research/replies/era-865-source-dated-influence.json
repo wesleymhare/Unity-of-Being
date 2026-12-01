@@ -1,0 +1,29 @@
+{
+  "qid": "Q625380",
+  "slots": [
+    {
+      "era": "history-39",
+      "year": 1543,
+      "scope": "Eastern Hungarian Kingdom",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Alba Iulia",
+        "lat": 46.077003,
+        "lng": 23.580001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q625380-f58b3ad9-414f-eea3-dc1d-53839565ec6f. Point: Natural Earth NE_ID 1159114767.",
+        "from": 1543,
+        "to": 1569
+      }
+    ]
+  }
+}

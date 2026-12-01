@@ -1,0 +1,29 @@
+{
+  "qid": "Q958291",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1862,
+      "scope": "United Principalities of Moldavia and Wallachia",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Bucharest",
+        "lat": 44.435318,
+        "lng": 26.098001,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q958291-ace14f5e-44ce-e6aa-b62b-88e6acf92568. Point: Natural Earth NE_ID 1159151263.",
+        "from": 1862,
+        "to": 1880
+      }
+    ]
+  }
+}

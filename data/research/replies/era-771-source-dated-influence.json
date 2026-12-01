@@ -1,0 +1,51 @@
+{
+  "qid": "Q12557",
+  "slots": [
+    {
+      "era": "history-38",
+      "year": 1236,
+      "scope": "Mongol Empire",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Avarga",
+        "lat": 47.094444444444,
+        "lng": 109.15277777778,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12557-352FC8E5-4E9E-4958-871A-35E8C9A2AA8A. Point: http://www.wikidata.org/entity/statement/Q4827751-47daba70-4471-5824-8b42-77da683da502.",
+        "from": 1207,
+        "to": 1234
+      },
+      {
+        "place": "Khanbaliq",
+        "lat": 39.933333333333,
+        "lng": 116.4,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12557-418950c7-4d65-42a2-f820-208367399dca. Point: http://www.wikidata.org/entity/statement/Q101186473-D3F20EB4-679F-478D-AABA-B68B9EDA8D61.",
+        "from": 1272,
+        "to": 1293
+      },
+      {
+        "place": "Karakorum",
+        "lat": 47.19753,
+        "lng": 102.82379,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q12557-b5d5f44a-4236-1299-2490-a903ee4b6243. Point: http://www.wikidata.org/entity/statement/Q62677-F77EA9CD-9CCB-4339-BE8A-D731092DF290.",
+        "from": 1236,
+        "to": 1259
+      }
+    ]
+  }
+}

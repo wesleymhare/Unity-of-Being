@@ -1,0 +1,12 @@
+{
+ "kind": "era",
+ "name": "Ottoman Empire",
+ "qid": "Q12560",
+ "slots": [
+  {
+   "era": "history-40",
+   "year": 1670
+  }
+ ],
+ "version": 5
+}

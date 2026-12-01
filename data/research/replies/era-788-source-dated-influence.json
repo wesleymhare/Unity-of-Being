@@ -1,0 +1,40 @@
+{
+  "qid": "Q170588",
+  "slots": [
+    {
+      "era": "history-41",
+      "year": 1838,
+      "scope": "Republic of Texas",
+      "identity_status": "valid",
+      "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+      "conf": "medium"
+    }
+  ],
+  "where": {
+    "src": "Dated capital evidence from Wikidata and the CIA World Factbook. See the individual place notes.",
+    "influence": [
+      {
+        "place": "Austin",
+        "lat": 30.268895,
+        "lng": -97.744724,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q170588-06f6aa0f-4ea1-1860-5f43-9a00983df49d. Point: Natural Earth NE_ID 1159149261.",
+        "from": 1840,
+        "to": 1845
+      },
+      {
+        "place": "Houston",
+        "lat": 29.741273,
+        "lng": -95.348436,
+        "flags": [
+          "capital"
+        ],
+        "note": "Wikidata P36 (CC0), http://www.wikidata.org/entity/statement/Q170588-a8e798ac-466e-5513-2dbb-33caa7a5d775. Point: Natural Earth NE_ID 1159151485.",
+        "from": 1838,
+        "to": 1838
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "era",
+ "name": "First Toungoo Empire",
+ "qid": "Q23039102",
+ "slots": [
+  {
+   "era": "history-39",
+   "year": 1540
+  },
+  {
+   "era": "history-40",
+   "year": 1573
+  }
+ ],
+ "version": 5
+}

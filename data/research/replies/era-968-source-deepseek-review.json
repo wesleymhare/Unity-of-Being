@@ -1,0 +1,95 @@
+{
+  "qid": "Q30",
+  "slots": [
+    {
+      "era": "history-42",
+      "year": 1909,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1909 row, PDF p. 46. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=46 US government work, public domain.",
+        "tech": "National Park Service, Steamtown National Historic Site park brochure, Railroading. https://home.nps.gov/stea/planyourvisit/park-brochure.htm"
+      },
+      "methods": {
+        "troops": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+        "tech": "Extensive steam-powered national rail service was established by 1900, supporting the industrial railway era at the reference date."
+      },
+      "troops": 142200,
+      "troops_note": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+      "tech": "The Long 19th Century",
+      "src": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1909 row, PDF p. 46. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=46 US government work, public domain. | National Park Service, Steamtown National Historic Site park brochure, Railroading. https://home.nps.gov/stea/planyourvisit/park-brochure.htm"
+    },
+    {
+      "era": "owner-1918",
+      "year": 1923,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1923 row, PDF p. 46. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=46 US government work, public domain.",
+        "tech": "US Supreme Court, National Broadcasting Co. v. United States, 319 U.S. 190 (1943), radio history and 1923 conferences. https://tile.loc.gov/storage-services/service/ll/usrep/usrep319/usrep319190/usrep319190.pdf#page=22"
+      },
+      "methods": {
+        "troops": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+        "tech": "Rapidly growing commercial broadcasting and nationwide frequency coordination were already in operation."
+      },
+      "troops": 247031,
+      "troops_note": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+      "tech": "Roaring 20s",
+      "src": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1923 row, PDF p. 46. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=46 US government work, public domain. | US Supreme Court, National Broadcasting Co. v. United States, 319 U.S. 190 (1943), radio history and 1923 conferences. https://tile.loc.gov/storage-services/service/ll/usrep/usrep319/usrep319190/usrep319190.pdf#page=22"
+    },
+    {
+      "era": "history-43",
+      "year": 1938,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1938 row, PDF p. 47. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=47 US government work, public domain.",
+        "tech": "US Department of Transportation, history of Civil Aeronautics Act of 1938. https://www.transportation.gov/sites/dot.gov/files/2020-02/UDP%20NPRM%20-%20final.pdf#page=7"
+      },
+      "methods": {
+        "troops": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+        "tech": "Established commercial air transport with national certification and route oversight supports the interwar aviation classification."
+      },
+      "troops": 322932,
+      "troops_note": "Published US Department of Defense personnel total for the year. Scope is the services covered by the DoD table.",
+      "tech": "Depression and World War II",
+      "src": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1938 row, PDF p. 47. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=47 US government work, public domain. | US Department of Transportation, history of Civil Aeronautics Act of 1938. https://www.transportation.gov/sites/dot.gov/files/2020-02/UDP%20NPRM%20-%20final.pdf#page=7"
+    },
+    {
+      "era": "history-44",
+      "year": 1985,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "tech": "NASA, Aeronautics and Space Report of the President, 1985, Appendix C. https://www.nasa.gov/wp-content/uploads/2023/04/1985.pdf#page=515"
+      },
+      "methods": {
+        "tech": "Repeated operational Space Shuttle flights support the postwar space-age category. The 1995 era is ineligible in 1985."
+      },
+      "tech": "Postwar era",
+      "src": "NASA, Aeronautics and Space Report of the President, 1985, Appendix C. https://www.nasa.gov/wp-content/uploads/2023/04/1985.pdf#page=515"
+    },
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "scope": "United States of America",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "tech": "National Science Foundation, Birth of the Commercial Internet. https://www.nsf.gov/impacts/internet"
+      },
+      "methods": {
+        "tech": "The transition to commercial internet infrastructure in 1995 and established national access support the early commercial internet category."
+      },
+      "tech": "Era of optimism",
+      "src": "National Science Foundation, Birth of the Commercial Internet. https://www.nsf.gov/impacts/internet"
+    }
+  ],
+  "where": {
+    "src": "US Department of Defense, Washington Headquarters Services, Manpower Statistics, table 2-11, total column, 1909 row, PDF p. 46. https://www.cia.gov/library/abbottabad-compound/60/60D7477D945081958213D3F8D73EAE57_DoD_Manpower_Statistics.pdf#page=46 US government work, public domain. | National Park Service, Steamtown National Historic Site park brochure, Railroading. https://home.nps.gov/stea/planyourvisit/park-brochure.htm"
+  }
+}

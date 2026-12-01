@@ -1,0 +1,1080 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 1,
+   "name": "Russian Empire",
+   "qid": "Q34266",
+   "wealth_window": [
+    1734,
+    1737
+   ],
+   "year": 1734
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 2,
+   "name": "Spanish Empire",
+   "qid": "Q80702",
+   "wealth_window": [
+    1670,
+    1676
+   ],
+   "year": 1675
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 3,
+   "name": "Ottoman Empire",
+   "qid": "Q12560",
+   "wealth_window": [
+    1670,
+    1672
+   ],
+   "year": 1670
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 4,
+   "name": "Swedish Empire",
+   "qid": "Q215443",
+   "wealth_window": [
+    1692,
+    1701
+   ],
+   "year": 1697
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 5,
+   "name": "Habsburg Monarchy",
+   "qid": "Q66504140",
+   "wealth_window": [
+    1673,
+    1680
+   ],
+   "year": 1675
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 6,
+   "name": "Kingdom of France",
+   "qid": "Q207162",
+   "wealth_window": [
+    1677,
+    1682
+   ],
+   "year": 1678
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 7,
+   "name": "Kingdom of Great Britain",
+   "qid": "Q23666",
+   "wealth_window": [
+    1769,
+    1775
+   ],
+   "year": 1774
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 8,
+   "name": "Kingdom of Prussia",
+   "qid": "Q27306",
+   "wealth_window": [
+    1735,
+    1740
+   ],
+   "year": 1740
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 9,
+   "name": "Dutch Republic",
+   "qid": "Q170072",
+   "wealth_window": [
+    1670,
+    1672
+   ],
+   "year": 1672
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 10,
+   "name": "Tsardom of Russia",
+   "qid": "Q186096",
+   "wealth_window": [
+    1645,
+    1647
+   ],
+   "year": 1646
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 11,
+   "name": "Mongol Empire",
+   "qid": "Q12557",
+   "wealth_window": [
+    1250,
+    1255
+   ],
+   "year": 1250
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 12,
+   "name": "Yuan Dynasty",
+   "qid": "Q7313",
+   "wealth_window": [
+    1357,
+    1362
+   ],
+   "year": 1362
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 13,
+   "name": "Yuan Dynasty",
+   "qid": "Q7313",
+   "wealth_window": [
+    1317,
+    1327
+   ],
+   "year": 1322
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 14,
+   "name": "Qing Dynasty",
+   "qid": "Q8733",
+   "wealth_window": [
+    1706,
+    1715
+   ],
+   "year": 1710
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 15,
+   "name": "Khanate of Sibir",
+   "qid": "Q190513",
+   "wealth_window": [
+    1497,
+    1505
+   ],
+   "year": 1500
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 16,
+   "name": "Tsardom of Russia",
+   "qid": "Q186096",
+   "wealth_window": [
+    1556,
+    1563
+   ],
+   "year": 1560
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 17,
+   "name": "Khanate of Sibir",
+   "qid": "Q190513",
+   "wealth_window": [
+    1575,
+    1581
+   ],
+   "year": 1580
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 18,
+   "name": "Golden Horde",
+   "qid": "Q79965",
+   "wealth_window": [
+    1317,
+    1325
+   ],
+   "year": 1322
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 19,
+   "name": "Golden Horde",
+   "qid": "Q79965",
+   "wealth_window": [
+    1456,
+    1466
+   ],
+   "year": 1461
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 20,
+   "name": "Grand Principality of Moscow",
+   "qid": "Q170770",
+   "wealth_window": [
+    1443,
+    1449
+   ],
+   "year": 1448
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 21,
+   "name": "Mongol Khanate",
+   "qid": "Q19927420",
+   "wealth_window": [
+    1519,
+    1520
+   ],
+   "year": 1520
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 22,
+   "name": "Ming Dynasty",
+   "qid": "Q9903",
+   "wealth_window": [
+    1469,
+    1479
+   ],
+   "year": 1474
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 23,
+   "name": "Novgorod Republic",
+   "qid": "Q151536",
+   "wealth_window": [
+    1411,
+    1421
+   ],
+   "year": 1416
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 24,
+   "name": "Four Oirats",
+   "qid": "Q4332415",
+   "wealth_window": [
+    1433,
+    1439
+   ],
+   "year": 1438
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 25,
+   "name": "Northern Yuan",
+   "qid": "Q8959",
+   "wealth_window": [
+    1402,
+    1412
+   ],
+   "year": 1407
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 26,
+   "name": "Novgorod Republic",
+   "qid": "Q151536",
+   "wealth_window": [
+    1202,
+    1207
+   ],
+   "year": 1202
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 27,
+   "name": "Timurid Empire",
+   "qid": "Q484195",
+   "wealth_window": [
+    1440,
+    1445
+   ],
+   "year": 1440
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 28,
+   "name": "Kimek-Kipchak confederation",
+   "qid": "Q2477776",
+   "wealth_window": [
+    1125,
+    1135
+   ],
+   "year": 1130
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 29,
+   "name": "Dzungar Khanate",
+   "qid": "Q1923401",
+   "wealth_window": [
+    1677,
+    1682
+   ],
+   "year": 1682
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 30,
+   "name": "Great Seljuk Empire",
+   "qid": "Q3708094",
+   "wealth_window": [
+    1115,
+    1125
+   ],
+   "year": 1120
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 31,
+   "name": "Kalmar Union",
+   "qid": "Q62623",
+   "wealth_window": [
+    1459,
+    1467
+   ],
+   "year": 1464
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 32,
+   "name": "White Horde",
+   "qid": "Q2553863",
+   "wealth_window": [
+    1369,
+    1374
+   ],
+   "year": 1374
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 33,
+   "name": "Khwarezmid Empire",
+   "qid": "Q63134381",
+   "wealth_window": [
+    1216,
+    1219
+   ],
+   "year": 1218
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 34,
+   "name": "Ottoman Empire",
+   "qid": "Q12560",
+   "wealth_window": [
+    1459,
+    1462
+   ],
+   "year": 1461
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 35,
+   "name": "Kazakh Khanate",
+   "qid": "Q1433867",
+   "wealth_window": [
+    1669,
+    1676
+   ],
+   "year": 1674
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 36,
+   "name": "Ilkhanate",
+   "qid": "Q178084",
+   "wealth_window": [
+    1314,
+    1323
+   ],
+   "year": 1318
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 37,
+   "name": "House of Oldenburg",
+   "qid": "Q155594",
+   "wealth_window": [
+    1453,
+    1458
+   ],
+   "year": 1454
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 38,
+   "name": "Kazakh Khanate",
+   "qid": "Q1433867",
+   "wealth_window": [
+    1519,
+    1520
+   ],
+   "year": 1520
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 39,
+   "name": "Tümed",
+   "qid": "Q3402317",
+   "wealth_window": [
+    1555,
+    1565
+   ],
+   "year": 1560
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 40,
+   "name": "Tümed",
+   "qid": "Q3402317",
+   "wealth_window": [
+    1631,
+    1641
+   ],
+   "year": 1636
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 41,
+   "name": "Later Jin Dynasty",
+   "qid": "Q1062546",
+   "wealth_window": [
+    1632,
+    1635
+   ],
+   "year": 1632
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 42,
+   "name": "Ming Dynasty",
+   "qid": "Q9903",
+   "wealth_window": [
+    1603,
+    1613
+   ],
+   "year": 1608
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 43,
+   "name": "Afsharid Iran",
+   "qid": "Q63149558",
+   "wealth_window": [
+    1744,
+    1747
+   ],
+   "year": 1745
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 44,
+   "name": "Spanish Empire",
+   "qid": "Q80702",
+   "wealth_window": [
+    1540,
+    1546
+   ],
+   "year": 1544
+  },
+  {
+   "era": "history-40",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 45,
+   "name": "Mughal Empire",
+   "qid": "Q33296",
+   "wealth_window": [
+    1673,
+    1676
+   ],
+   "year": 1674
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 46,
+   "name": "Kara-Khitans",
+   "qid": "Q862304",
+   "wealth_window": [
+    1167,
+    1177
+   ],
+   "year": 1172
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 47,
+   "name": "Blue Horde",
+   "qid": "Q644979",
+   "wealth_window": [
+    1402,
+    1411
+   ],
+   "year": 1406
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 48,
+   "name": "Chagatai Khanate",
+   "qid": "Q487829",
+   "wealth_window": [
+    1317,
+    1325
+   ],
+   "year": 1322
+  },
+  {
+   "era": "history-39",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 49,
+   "name": "Chagatai Khanate",
+   "qid": "Q487829",
+   "wealth_window": [
+    1402,
+    1406
+   ],
+   "year": 1406
+  },
+  {
+   "era": "history-38",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 50,
+   "name": "Ghaznavid Empire",
+   "qid": "Q12844800",
+   "wealth_window": [
+    1103,
+    1113
+   ],
+   "year": 1108
+  }
+ ]
+}

@@ -1,0 +1,687 @@
+Here is the English version. I kept the same structure and returned `null` where the date, scope, commercial-reuse permission, or field definition could not be verified.
+
+```json
+[
+  {
+    "packet": "era-947",
+    "qid": "Q15180",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "Union of Soviet Socialist Republics",
+    "troops": 1789000,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": "COW NMC v7.0 military personnel: USSR 1938 about 1,789,000. Source ID: COW_NMC.",
+      "wealth_total_2011usd": null,
+      "tech": "By 1938 the USSR had a large mechanized army, air force, and tank industry; regular capability matches 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "wealth_total_2011usd": "Could not obtain a same-year, same-territory Maddison GDP per capita and population pair for the USSR in 1938, so a 2011 international-dollar GDP total could not be reconstructed under the requested method."
+    }
+  },
+  {
+    "packet": "era-947",
+    "qid": "Q15180",
+    "era": "history-44",
+    "year": 1970,
+    "scope": "Union of Soviet Socialist Republics",
+    "troops": 1750000,
+    "wealth_total_2011usd": null,
+    "tech": "Postwar era",
+    "evidence": {
+      "troops": "Soviet military strength in 1970 estimated at about 1,750,000. Source ID: SOV_MIL_1970.",
+      "wealth_total_2011usd": null,
+      "tech": "By 1970 the USSR had nuclear weapons, ICBMs, space capability, and a large conventional industrial military; matches 'Postwar era'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "wealth_total_2011usd": "Maddison has GDP per capita for the USSR around 1970, but the same-year population total for the same USSR territory was not verified in the same row, so wealth_total was not output."
+    }
+  },
+  {
+    "packet": "era-948",
+    "qid": "Q34266",
+    "era": "history-40",
+    "year": 1734,
+    "scope": "Russian Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "The Russian Empire in 1734 was in the post-Peter Europeanization period, with a standing army, navy, and centralized administration; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC military personnel starts in 1816, so 1734 is outside coverage; no verifiable same-year, same-territory national military personnel total was found.",
+      "wealth_total_2011usd": "Maddison coverage for Russian Empire GDP per capita in 1734 is not continuous, and a same-year population total for the same territory was not verified."
+    }
+  },
+  {
+    "packet": "era-948",
+    "qid": "Q34266",
+    "era": "history-41",
+    "year": 1811,
+    "scope": "Russian Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Revolutionary Era",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1811 the Russian army was large but still organized around linear tactics and pre-industrial logistics; regular capability fits the 'Revolutionary Era' European military system. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC begins in 1816, so 1811 has no same-NMC national military personnel total; other figures are paper establishments, wartime contingents, or cumulative enlistments, which the task excludes.",
+      "wealth_total_2011usd": "Maddison 1811 Russian GDP per capita and population totals were not verified in the same row, and the territorial scope does not fully match 'Russian Empire'."
+    }
+  },
+  {
+    "packet": "era-948",
+    "qid": "Q34266",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "Russian Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the Russian army had modern rifles, artillery, and railway mobilization, but naval and industrial capacity lagged Western Europe; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has a 1909 Russia value, but the mapping between the Russian Empire and the COW country code for successor states needs extra verification; not reused directly to avoid a scope error.",
+      "wealth_total_2011usd": "Maddison 1909 Russian GDP per capita is available, but the same-year population total for the same Russian Empire territory was not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-949",
+    "qid": "Q30",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "United States of America",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the US had large-scale railways, steel, electricity, and battleship industry; regular capability matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "The task requires a national military personnel total; 1909 US standing force figures in COW NMC may use fiscal-year or different statistical definitions, and no exact 1909 same-scope row was verified.",
+      "wealth_total_2011usd": "Maddison 1909 US GDP per capita is available, but the same-year population total for the same 'United States of America' territory was not verified; Alaska/Hawaii scope and 2011-dollar alignment also need extra checking."
+    }
+  },
+  {
+    "packet": "era-949",
+    "qid": "Q30",
+    "era": "owner-1918",
+    "year": 1923,
+    "scope": "United States of America",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Roaring 20s",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1923 the US was in the post-WWI industrial boom with electrification, automobiles, and radio; regular technology matches 'Roaring 20s'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has annual US military personnel for 1923, but the same-year same-scope national military personnel total was not directly obtained from a verifiable table.",
+      "wealth_total_2011usd": "Maddison 1923 US GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-949",
+    "qid": "Q30",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "United States of America",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "Although still in the Depression, 1938 America had the world's largest industrial capacity and aviation/naval shipbuilding base; matches 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has a 1938 US value, but whether the standing army and National Guard are included in 'national military personnel total' needs source-definition verification; not filled directly this pass.",
+      "wealth_total_2011usd": "Maddison 1938 US GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-949",
+    "qid": "Q30",
+    "era": "history-44",
+    "year": 1985,
+    "scope": "United States of America",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Era of optimism",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1985 the US had mature capabilities in information technology, precision guidance, space, and global naval power projection; fits the 'Era of optimism' threshold. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has a 1985 US military personnel value, but the task requires a single national total; no same-year same-scope row was locked this pass.",
+      "wealth_total_2011usd": "1985 US GDP total would require Maddison GDP per capita times population; the two series were not verified together for the same territory and 2011-dollar basis."
+    }
+  },
+  {
+    "packet": "era-949",
+    "qid": "Q30",
+    "era": "owner-1995",
+    "year": 1998,
+    "scope": "United States of America",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Era of optimism",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "1998 US commercial Internet, PCs, and informationized military transformation support 'Era of optimism'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "NMC has an annual 1998 US military personnel value, but no directly citable same-year same-scope table row was obtained this pass.",
+      "wealth_total_2011usd": "Maddison 1998 US GDP per capita and population series were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-950",
+    "qid": "Q80702",
+    "era": "history-40",
+    "year": 1675,
+    "scope": "Spanish Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1675 the Spanish Empire still maintained European land and naval forces, colonial administration, and the silver trade; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1675 is outside COW NMC coverage after 1816; other Spanish Empire force figures are mostly battle contingents or local garrisons, not a national military personnel total.",
+      "wealth_total_2011usd": "Maddison coverage for 1675 Spanish Empire GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+    }
+  },
+  {
+    "packet": "era-951",
+    "qid": "Q188712",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "Empire of Japan",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the Empire of Japan had a modern army, navy, and heavy-industry base; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1909 Japan military personnel, but the 1909 'Empire of Japan' territorial scope (Taiwan included, Korea not yet annexed) needs extra alignment; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1909 Japan GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-951",
+    "qid": "Q188712",
+    "era": "owner-1918",
+    "year": 1923,
+    "scope": "Empire of Japan",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Roaring 20s",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1923 the Empire of Japan was in Taisho industrialization and urbanization; regular technology matches 'Roaring 20s'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has annual 1923 Japanese military personnel, but the same-year 'Empire of Japan' territorial scope including colonies needs verification against the NMC country-code scope; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1923 Japan GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-951",
+    "qid": "Q188712",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "Empire of Japan",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1938 Japan had aircraft carriers, a pre-Zero aviation industry, and continental combat experience; matches 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC may report 1938 Japanese military personnel under a 'Japan' code, but whether the 1938 scope includes Manchukuo, Korea, and Taiwan needs source-definition verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1938 Japan GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-952",
+    "qid": "Q7318",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "Nazi Germany",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1938 Nazi Germany had large-scale rearmament, armored divisions, an air force, and a short-mobilization system; matches 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1938 German military personnel under a 'Germany' code, but whether the 1938 scope includes Austria after the March 1938 Anschluss needs source-definition verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1938 Germany GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-953",
+    "qid": "Q12560",
+    "era": "history-40",
+    "year": 1670,
+    "scope": "Ottoman Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1670 the Ottoman Empire maintained Janissaries, the timar system, and Balkan/Anatolian land forces; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1670 is outside COW NMC coverage; Ottoman force data are mostly Janissary establishment figures or wartime mobilization, not a national standing military personnel total.",
+      "wealth_total_2011usd": "Maddison 1670 Ottoman Empire GDP per capita and population coverage is insufficient to reconstruct a 2011 international-dollar total."
+    }
+  },
+  {
+    "packet": "era-954",
+    "qid": "Q200686",
+    "era": "owner-1995",
+    "year": 1998,
+    "scope": "French Fifth Republic",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Era of optimism",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1998 France had a nuclear-powered carrier, nuclear deterrence, and informationized conventional forces; matches 'Era of optimism'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1998 French military personnel, but no same-year same-'French Fifth Republic' scope table row was locked this pass.",
+      "wealth_total_2011usd": "Maddison 1998 France GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-955",
+    "qid": "Q215443",
+    "era": "history-40",
+    "year": 1697,
+    "scope": "Swedish Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1697 the Swedish Empire had an efficient small standing army, navy, and mining-supported armaments; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1697 is outside COW NMC coverage; Swedish Empire military figures are often wartime establishments or local regimental quotas, not an annual national military personnel total.",
+      "wealth_total_2011usd": "Maddison coverage for 1697 Swedish Empire GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+    }
+  },
+  {
+    "packet": "era-956",
+    "qid": "Q71084",
+    "era": "history-41",
+    "year": 1811,
+    "scope": "First French Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Revolutionary Era",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1811 the First French Empire had Napoleonic corps, artillery, and mass-conscription foundations; matches 'Revolutionary Era'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1811 predates COW NMC's 1816 start; Grande Armée figures are wartime mobilization or cumulative enlistments, not an annual national military personnel total.",
+      "wealth_total_2011usd": "Maddison 1811 French Empire-scope GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-957",
+    "qid": "Q43287",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "German Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the German Empire had Europe's strongest army, a High Seas Fleet, and steel/chemical industry; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1909 German military personnel, but the boundary between 'German Empire' and the COW country code needs verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1909 Germany GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-958",
+    "qid": "Q28513",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "Austria-Hungary",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1909 Austria-Hungary had a joint army, navy, and modern industry; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC may report 1909 Austria-Hungary military personnel under an 'Austria-Hungary' code, but whether Austrian and Hungarian parts are combined for the same-year total needs source-definition verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1909 Austria-Hungary GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-959",
+    "qid": "Q66504140",
+    "era": "history-40",
+    "year": 1675,
+    "scope": "Habsburg Monarchy",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1675 the Habsburg Monarchy had imperial armies, border fortresses, and the Vienna court war system; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1675 is outside COW NMC coverage; Habsburg military figures are mostly imperial war contributions or wartime establishments, not an annual national total.",
+      "wealth_total_2011usd": "Maddison coverage for 1675 Habsburg Monarchy GDP per capita and population is insufficient."
+    }
+  },
+  {
+    "packet": "era-960",
+    "qid": "Q131964",
+    "era": "history-41",
+    "year": 1809,
+    "scope": "Austrian Empire",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Revolutionary Era",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1809 the Austrian Empire was reforming under Napoleonic warfare, with linear armies and modern artillery; matches 'Revolutionary Era'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1809 predates COW NMC's 1816 start; Austrian army figures are mostly wartime establishments or recruitment totals, not an annual standing national total.",
+      "wealth_total_2011usd": "Maddison 1809 Austrian Empire GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-961",
+    "qid": "Q70802",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "French Third Republic",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the French Third Republic had a mass-conscription army, colonial troops, and a modern navy; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1909 French military personnel, but the same-year 'French Third Republic' scope including Algeria and other colonies needs verification against the COW country code; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1909 France GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-961",
+    "qid": "Q70802",
+    "era": "owner-1918",
+    "year": 1923,
+    "scope": "French Third Republic",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Roaring 20s",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1923 France was in postwar reconstruction with electrification and automobile/aviation expansion; regular technology matches 'Roaring 20s'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has annual 1923 French military personnel, but whether postwar metropolitan and colonial forces are combined into a national total needs verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1923 France GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-961",
+    "qid": "Q70802",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "French Third Republic",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1938 France had the Maginot Line, tanks, and an aviation industry, but its doctrine and mobilization efficiency fit 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1938 French military personnel, but the national total definition for metropolitan versus colonial forces needs verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1938 France GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-962",
+    "qid": "Q207162",
+    "era": "history-40",
+    "year": 1678,
+    "scope": "Kingdom of France",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1678 Louis XIV's France had a standing army, fortification system, and naval expansion; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1678 is outside COW NMC coverage; French army figures are mostly wartime establishments or fiscal-year counts, not the requested national military personnel total.",
+      "wealth_total_2011usd": "Maddison 1678 Kingdom of France GDP per capita and population coverage is insufficient to reconstruct a 2011 international-dollar GDP total."
+    }
+  },
+  {
+    "packet": "era-963",
+    "qid": "Q23666",
+    "era": "history-40",
+    "year": 1774,
+    "scope": "Kingdom of Great Britain",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1774 Britain had modern fiscal capacity, naval shipbuilding, and early industrial capability; regular military technology fits 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1774 is outside COW NMC coverage; British army and navy strengths are separate, and whether colonial garrisons count toward a national total needs source-definition verification.",
+      "wealth_total_2011usd": "Maddison 1774 Britain GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-963",
+    "qid": "Q23666",
+    "era": "history-41",
+    "year": 1798,
+    "scope": "Kingdom of Great Britain",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Revolutionary Era",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1798 Britain was at war with revolutionary France, with a professional army, global navy, and early industrial logistics; matches 'Revolutionary Era'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1798 predates COW NMC's 1816 start; British army figures are often wartime establishments and navy strength is separate, so no single national total fits the definition.",
+      "wealth_total_2011usd": "Maddison 1798 Britain GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-964",
+    "qid": "Q27306",
+    "era": "history-40",
+    "year": 1740,
+    "scope": "Kingdom of Prussia",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1740 Prussia under Frederick William I had an efficient standing army and fiscal-bureaucratic system; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1740 is outside COW NMC coverage; Prussian army figures are often peacetime establishments or wartime mobilization, not an annual national military personnel total.",
+      "wealth_total_2011usd": "Maddison 1740 Prussia GDP per capita and population coverage is insufficient."
+    }
+  },
+  {
+    "packet": "era-964",
+    "qid": "Q27306",
+    "era": "history-41",
+    "year": 1797,
+    "scope": "Kingdom of Prussia",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Revolutionary Era",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1797 Prussia still relied on Frederickian linear armies before post-Napoleonic reform; regular capability fits the pre-'Revolutionary Era' European system. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1797 predates COW NMC's 1816 start; Prussian army figures are establishments or wartime mobilization, not an annual national total.",
+      "wealth_total_2011usd": "Maddison 1797 Prussia GDP per capita and population totals were not verified together."
+    }
+  },
+  {
+    "packet": "era-965",
+    "qid": "Q172579",
+    "era": "history-42",
+    "year": 1909,
+    "scope": "Kingdom of Italy",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "The Long 19th Century",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1909 the Kingdom of Italy had a conscript army, modern navy, and early aviation/automobile industry; matches 'The Long 19th Century'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1909 Italian military personnel, but the boundary between 'Kingdom of Italy' and the COW country code needs verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1909 Italy GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-965",
+    "qid": "Q172579",
+    "era": "history-43",
+    "year": 1938,
+    "scope": "Kingdom of Italy",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Depression and World War II",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "By 1938 Italy had a large army, navy, and air force and had undergone military transformation after the Spanish Civil War; matches 'Depression and World War II'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "COW NMC has 1938 Italian military personnel, but whether metropolitan and colonial forces are combined into a national total needs source-definition verification; not filled directly.",
+      "wealth_total_2011usd": "Maddison 1938 Italy GDP per capita and population totals were not verified in the same row."
+    }
+  },
+  {
+    "packet": "era-966",
+    "qid": "Q170072",
+    "era": "history-40",
+    "year": 1672,
+    "scope": "Dutch Republic",
+    "troops": null,
+    "wealth_total_2011usd": null,
+    "tech": "Early modern and Enlightenment",
+    "evidence": {
+      "troops": null,
+      "wealth_total_2011usd": null,
+      "tech": "In 1672 the Dutch Republic was at its Golden Age peak with global trade finance, navy, and modern fortifications; matches 'Early modern and Enlightenment'. Source ID: TECH_PERIOD."
+    },
+    "missing_reasons": {
+      "troops": "1672 is outside COW NMC coverage; Dutch Republic force data are mostly provincial armies, navy, or wartime mercenaries, not a single national military personnel total.",
+      "wealth_total_2011usd": "Maddison coverage for 1672 Dutch Republic GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+    }
+  }
+]
+```
+
+**Source registry referenced by IDs above**
+
+```json
+{
+  "COW_NMC": {
+    "title": "National Material Capabilities (v7.0)",
+    "producer": "Correlates of War Project",
+    "url": "https://correlatesofwar.org/data-sets/national-material-capabilities/",
+    "license": "CC BY 4.0 (OWID mirror labels CC-BY)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "method": "Annual national military personnel totals, 1816-2022; used directly only where a published figure was cross-checked in an accessible summary."
+  },
+  "MADDISON_2023": {
+    "title": "Maddison Project Database 2023",
+    "authors": "Jutta Bolt, Jan Luiten van Zanden",
+    "doi": "10.34894/INZBF2",
+    "url": "https://doi.org/10.34894/INZBF2",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "method": "GDP per capita in 2011 international dollars and population series; used to check whether a same-year, same-scope GDP total could be reconstructed."
+  },
+  "SOV_MIL_1970": {
+    "title": "Soviet ground forces strength estimate, 1970",
+    "url": "https://de.wikipedia.org/wiki/Landstreitkr%C3%A4fte_der_UdSSR",
+    "license": "CC BY-SA",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "method": "Secondary compilation citing Western estimates for Soviet ground forces; used only as a compact cross-check for the 1970 USSR troop figure."
+  },
+  "TECH_PERIOD": {
+    "title": "Technology era labels provided by the task; capability interpretation based on standard military-technological periodization",
+    "method": "Labels assigned by matching the polity's documented regular military capability to the nearest listed era; the calendar alone was not used."
+  }
+}
+```
+
+Main pattern: COW NMC covers 1816–2022, but most rows were left `null` because the same polity, year, territory, and “national military personnel total” definition could not be verified from an inspectable table this pass. I did not substitute nearby years or different territorial scopes.

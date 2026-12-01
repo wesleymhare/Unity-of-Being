@@ -9,6 +9,7 @@ import { firstOf, shortNumber, type Stat } from './stat-strip.ts';
 import { USD_PER_GOLD } from './hex/board-data.ts';
 import { eraAt } from './history-eras.ts';
 import { TBD, type FillKey } from './tbd.ts';
+import { resourceAt, resourceLabel, resourceTitle } from './resource-values.ts';
 
 export type FillRow = ProfileRow & { tbd?: FillKey };
 
@@ -20,12 +21,14 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
   const slot = era ? entry?.slots[era.id] : undefined;
   const tier = era && qid ? research?.tags[era.id]?.[qid] : undefined;
   const rate = era && tier ? research?.rates[era.id]?.[tier] : undefined;
+  const resources = resourceAt(research?.resources, qid, year);
 
   const filled = (label: string, key: FillKey, value: string | undefined, note = 'tile research, unverified'): FillRow =>
     value ? { label, value, note } : { label, value: TBD, tbd: key };
-  const places = (label: string, key: 'production' | 'luxuries'): FillRow => {
-    const now = (entry?.places[key] ?? []).filter((p) => (p.from ?? -Infinity) <= year && year <= (p.to ?? Infinity));
-    return filled(label, key, now.map((p) => `${p.what} (${p.size}): ${p.place}`).join('; ') || undefined);
+  const resourceRow = (label: string, key: 'production' | 'luxuries'): FillRow => {
+    const reading = resources?.[key];
+    return { ...filled(label, key, resourceLabel(reading) ?? undefined, reading ? String(reading.year) : undefined),
+      source: resourceTitle(reading, entry?.name ?? 'Polity') };
   };
 
   const gdp = slot?.goldPerPerson !== undefined ? slot.goldPerPerson * USD_PER_GOLD : undefined;
@@ -53,12 +56,13 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
       const result = keep ? row : filled(row.label, known[0], known[1], row.label === 'Wealth' && wealth !== undefined
         ? `${slot?.year} output anchor, allocated estimate · ${slot?.src}`
         : row.label === 'Standing troops' && troops !== undefined ? `${slot?.troopsYear ?? slot?.year} troop total · ${slot?.troopsSrc ?? slot?.src} · unverified`
-        : 'tile research, unverified');
+        : row.label === 'Tech era' && slot?.techSrc ? String(slot.year) : 'tile research, unverified');
       if (!keep && row.label === 'Wealth' && wealth !== undefined) return { ...result, number: wealth };
+      if (!keep && row.label === 'Tech era' && slot?.techSrc) return { ...result, source: slot.techSrc };
       return row.label === 'Standing troops' ? { ...result, label: 'Troops' } : result;
     });
     if (group.title === 'Government') rows.push(filled('Tier', 'tier', tier));
-    if (group.title === 'Land and economy') rows.splice(1, 0, filled('Production', 'production', undefined), filled('Luxuries', 'luxuries', undefined));
+    if (group.title === 'Land and economy') rows.splice(1, 0, resourceRow('Production', 'production'), resourceRow('Luxuries', 'luxuries'));
     return { ...group, rows };
   });
 }
@@ -93,11 +97,11 @@ export function polityStats(groups: ProfileGroup[], research: Research | null, q
   return [
     { icon: 'people', label: 'People', value: counted('Population', / people$/), fill: 'population' },
     { icon: 'wealth', label: 'Wealth', value: counted('Wealth', / kg gold-equivalent\/year$/), fill: 'wealth', title: val('Wealth') ?? undefined },
-    { icon: 'tech', label: 'Tech era', value: val('Tech era'), fill: 'tech_era' },
+    { icon: 'tech', label: 'Tech era', value: val('Tech era'), fill: 'tech_era', title: rows.get('Tech era')?.source },
     { icon: 'tier', label: 'Tier', value: val('Tier'), fill: 'tier' },
     { icon: 'influence', label: 'Influence', value: firstOf(now('influence')), fill: 'influence', title: now('influence').join(', ') || undefined },
-    { icon: 'production', label: 'Production', value: null, fill: 'production', title: now('production').join(', ') || undefined },
-    { icon: 'luxuries', label: 'Luxuries', value: null, fill: 'luxuries', title: now('luxuries').join(', ') || undefined },
+    { icon: 'production', label: 'Production', value: val('Production'), fill: 'production', title: rows.get('Production')?.source ?? (now('production').join(', ') || undefined) },
+    { icon: 'luxuries', label: 'Luxuries', value: val('Luxuries'), fill: 'luxuries', title: rows.get('Luxuries')?.source ?? (now('luxuries').join(', ') || undefined) },
     { icon: 'troops', label: 'Troops', value: counted('Troops', / personnel$/), fill: 'standing_troops' },
   ];
 }

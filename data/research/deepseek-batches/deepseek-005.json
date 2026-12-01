@@ -1,0 +1,1097 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 1,
+   "name": "Umayyad Caliphate",
+   "qid": "Q8575586",
+   "wealth_window": [
+    705,
+    709
+   ],
+   "year": 706
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 2,
+   "name": "Tang Dynasty",
+   "qid": "Q9683",
+   "wealth_window": [
+    727,
+    737
+   ],
+   "year": 732
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 3,
+   "name": "Göktürk Khaganate",
+   "qid": "Q15146034",
+   "wealth_window": [
+    565,
+    575
+   ],
+   "year": 570
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 4,
+   "name": "Xiongnu",
+   "qid": "Q188836",
+   "wealth_window": [
+    -33,
+    -23
+   ],
+   "year": -28
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 5,
+   "name": "Abbasid Caliphate",
+   "qid": "Q12536",
+   "wealth_window": [
+    791,
+    799
+   ],
+   "year": 796
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 6,
+   "name": "Xianbei",
+   "qid": "Q861054",
+   "wealth_window": [
+    143,
+    153
+   ],
+   "year": 148
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 7,
+   "name": "Abbasid Caliphate",
+   "qid": "Q12536",
+   "wealth_window": [
+    928,
+    935
+   ],
+   "year": 933
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 8,
+   "name": "Roman Empire",
+   "qid": "Q12544",
+   "wealth_window": [
+    299,
+    305
+   ],
+   "year": 300
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 9,
+   "name": "Rashidun Caliphate",
+   "qid": "Q12490507",
+   "wealth_window": [
+    647,
+    654
+   ],
+   "year": 649
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 10,
+   "name": "Uyghur Khaganate",
+   "qid": "Q831218",
+   "wealth_window": [
+    793,
+    801
+   ],
+   "year": 796
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 11,
+   "name": "Türgesh",
+   "qid": "Q1277895",
+   "wealth_window": [
+    715,
+    723
+   ],
+   "year": 720
+  },
+  {
+   "era": "history-35",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 12,
+   "name": "Achaemenid Empire",
+   "qid": "Q389688",
+   "wealth_window": [
+    -449,
+    -439
+   ],
+   "year": -444
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 13,
+   "name": "Rouran Khaganate",
+   "qid": "Q155361",
+   "wealth_window": [
+    476,
+    479
+   ],
+   "year": 478
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 14,
+   "name": "Achaemenid Empire",
+   "qid": "Q389688",
+   "wealth_window": [
+    -333,
+    -332
+   ],
+   "year": -332
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 15,
+   "name": "Sasanian Empire",
+   "qid": "Q1661685",
+   "wealth_window": [
+    424,
+    434
+   ],
+   "year": 429
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 16,
+   "name": "Ptolemaic Kingdom",
+   "qid": "Q2320005",
+   "wealth_window": [
+    -185,
+    -175
+   ],
+   "year": -180
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 17,
+   "name": "Macedonian Empire",
+   "qid": "Q83958",
+   "wealth_window": [
+    -315,
+    -309
+   ],
+   "year": -314
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 18,
+   "name": "Han Dynasty",
+   "qid": "Q1068371",
+   "wealth_window": [
+    30,
+    35
+   ],
+   "year": 30
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 19,
+   "name": "Xin Dynasty",
+   "qid": "Q504769",
+   "wealth_window": [
+    14,
+    22
+   ],
+   "year": 18
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 20,
+   "name": "Uyghur Khaganate",
+   "qid": "Q831218",
+   "wealth_window": [
+    843,
+    849
+   ],
+   "year": 846
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 21,
+   "name": "Western Jin",
+   "qid": "Q7352",
+   "wealth_window": [
+    340,
+    346
+   ],
+   "year": 345
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 22,
+   "name": "Tibetan Empire",
+   "qid": "Q2431480",
+   "wealth_window": [
+    732,
+    737
+   ],
+   "year": 732
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 23,
+   "name": "Tibetan Empire",
+   "qid": "Q2431480",
+   "wealth_window": [
+    843,
+    849
+   ],
+   "year": 846
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 24,
+   "name": "Sui Dynasty",
+   "qid": "Q7405",
+   "wealth_window": [
+    602,
+    611
+   ],
+   "year": 607
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 25,
+   "name": "White Huns",
+   "qid": "Q41761342",
+   "wealth_window": [
+    480,
+    489
+   ],
+   "year": 485
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 26,
+   "name": "Maurya Empire",
+   "qid": "Q62943",
+   "wealth_window": [
+    -247,
+    -239
+   ],
+   "year": -244
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 27,
+   "name": "Roman Republic",
+   "qid": "Q175881",
+   "wealth_window": [
+    -188,
+    -179
+   ],
+   "year": -184
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 28,
+   "name": "Samanid Empire",
+   "qid": "Q486181",
+   "wealth_window": [
+    937,
+    947
+   ],
+   "year": 942
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 29,
+   "name": "Huns",
+   "qid": "Q45813",
+   "wealth_window": [
+    282,
+    292
+   ],
+   "year": 287
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 30,
+   "name": "Tang Dynasty",
+   "qid": "Q9683",
+   "wealth_window": [
+    875,
+    877
+   ],
+   "year": 876
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 31,
+   "name": "Western Roman Empire",
+   "qid": "Q42834",
+   "wealth_window": [
+    430,
+    438
+   ],
+   "year": 435
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 32,
+   "name": "Parthian Empire",
+   "qid": "Q1986139",
+   "wealth_window": [
+    -6,
+    0
+   ],
+   "year": -1
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 33,
+   "name": "Seleucid Empire",
+   "qid": "Q705904",
+   "wealth_window": [
+    -196,
+    -189
+   ],
+   "year": -191
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 34,
+   "name": "Wei",
+   "qid": "Q320930",
+   "wealth_window": [
+    -206,
+    -204
+   ],
+   "year": -204
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 35,
+   "name": "Northern Song",
+   "qid": "Q7462",
+   "wealth_window": [
+    990,
+    997
+   ],
+   "year": 992
+  },
+  {
+   "era": "history-34",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 36,
+   "name": "Scythia",
+   "qid": "Q131802",
+   "wealth_window": [
+    -631,
+    -621
+   ],
+   "year": -626
+  },
+  {
+   "era": "history-35",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 37,
+   "name": "Scythia",
+   "qid": "Q131802",
+   "wealth_window": [
+    -473,
+    -463
+   ],
+   "year": -468
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 38,
+   "name": "Liao Dynasty",
+   "qid": "Q4958",
+   "wealth_window": [
+    962,
+    972
+   ],
+   "year": 967
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 39,
+   "name": "Liu Song Dynasty",
+   "qid": "Q49697",
+   "wealth_window": [
+    451,
+    457
+   ],
+   "year": 452
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 40,
+   "name": "Kievan Rus'",
+   "qid": "Q1108445",
+   "wealth_window": [
+    947,
+    957
+   ],
+   "year": 952
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 41,
+   "name": "Kimek-Kipchak confederation",
+   "qid": "Q2477776",
+   "wealth_window": [
+    928,
+    938
+   ],
+   "year": 933
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 42,
+   "name": "Saffarid Dynasty",
+   "qid": "Q45310",
+   "wealth_window": [
+    878,
+    883
+   ],
+   "year": 882
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 43,
+   "name": "Kimek-Kipchak confederation",
+   "qid": "Q2477776",
+   "wealth_window": [
+    793,
+    801
+   ],
+   "year": 796
+  },
+  {
+   "era": "history-37",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 44,
+   "name": "Ghaznavid Empire",
+   "qid": "Q12844800",
+   "wealth_window": [
+    987,
+    997
+   ],
+   "year": 992
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 45,
+   "name": "Byzantine Empire",
+   "qid": "Q112039853",
+   "wealth_window": [
+    733,
+    740
+   ],
+   "year": 738
+  },
+  {
+   "era": "history-35",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 46,
+   "name": "Median Kingdom",
+   "qid": "Q1183338",
+   "wealth_window": [
+    -581,
+    -571
+   ],
+   "year": -576
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 47,
+   "name": "Kushan Empire",
+   "qid": "Q25979",
+   "wealth_window": [
+    189,
+    199
+   ],
+   "year": 194
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 48,
+   "name": "Gupta Empire",
+   "qid": "Q11774",
+   "wealth_window": [
+    439,
+    440
+   ],
+   "year": 439
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 49,
+   "name": "Qin Dynasty",
+   "qid": "Q7183",
+   "wealth_window": [
+    -212,
+    -211
+   ],
+   "year": -211
+  },
+  {
+   "era": "history-36",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 50,
+   "name": "Southern Qi",
+   "qid": "Q62456",
+   "wealth_window": [
+    489,
+    499
+   ],
+   "year": 494
+  }
+ ]
+}

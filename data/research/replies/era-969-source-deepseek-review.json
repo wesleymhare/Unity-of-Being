@@ -1,0 +1,27 @@
+{
+  "qid": "Q200686",
+  "slots": [
+    {
+      "era": "owner-1995",
+      "year": 1998,
+      "scope": "French Fifth Republic",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "World Bank WDI, MS.MIL.TOTL.P1, FRA 1998, originally IISS The Military Balance. https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 CC BY 4.0.",
+        "tech": "French Telecommunications Regulatory Authority, Opinion 99-493, table 1 (1998 dial-up access market). https://www.arcep.fr/uploads/tx_gsavis/99-493_01.pdf#page=2"
+      },
+      "methods": {
+        "troops": "France national total including qualifying active paramilitary. The 1998 map record is the Fifth Republic. Source snapshot SHA256 5936b966346237e09d129b2b0abd1c85232eb54ba8844a8adbfbb6a1e80528fa",
+        "tech": "The regulator documents substantial and expanding retail internet access in 1998, supporting the early commercial internet category."
+      },
+      "troops": 452200,
+      "troops_note": "France national total including qualifying active paramilitary. The 1998 map record is the Fifth Republic. Source snapshot SHA256 5936b966346237e09d129b2b0abd1c85232eb54ba8844a8adbfbb6a1e80528fa",
+      "tech": "Era of optimism",
+      "src": "World Bank WDI, MS.MIL.TOTL.P1, FRA 1998, originally IISS The Military Balance. https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 CC BY 4.0. | French Telecommunications Regulatory Authority, Opinion 99-493, table 1 (1998 dial-up access market). https://www.arcep.fr/uploads/tx_gsavis/99-493_01.pdf#page=2"
+    }
+  ],
+  "where": {
+    "src": "World Bank WDI, MS.MIL.TOTL.P1, FRA 1998, originally IISS The Military Balance. https://databank.worldbank.org/metadataglossary/world-development-indicators/series/MS.MIL.TOTL.P1 CC BY 4.0. | French Telecommunications Regulatory Authority, Opinion 99-493, table 1 (1998 dial-up access market). https://www.arcep.fr/uploads/tx_gsavis/99-493_01.pdf#page=2"
+  }
+}

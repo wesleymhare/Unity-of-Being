@@ -1276,7 +1276,10 @@ function renderSheet(): void {
 
 /** Baked tile research, for the panel's values to fill; null until loaded or when it cannot be read. */
 let panelResearch: Research | null = null;
-void fetch(`${BASE}data/hex/research.json`).then((r) => (r.ok ? r.json() : null)).then((r: Research | null) => { panelResearch = r; }).catch(() => {});
+void fetch(`${BASE}data/hex/research.json`).then((r) => (r.ok ? r.json() : null)).then((r: Research | null) => {
+  panelResearch = r;
+  if (profileActive && panelProfile) renderSheet();
+}).catch(() => {});
 
 async function loadProfile(qid: string | null, realm: string | undefined, ticket: number, signal: AbortSignal): Promise<void> {
   profileActive = true;

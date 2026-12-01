@@ -1,0 +1,525 @@
+{
+  "packet": "deepseek-002",
+  "sources": {
+    "a": [
+      "Maddison Project Database 2020, Bolt and van Zanden (2020)",
+      "https://www.rug.nl/ggdc/historicaldevelopment/maddison/",
+      "CC0 1.0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ],
+    "b": [
+      "Our World in Data, Military Personnel",
+      "https://ourworldindata.org/grapher/military-personnel",
+      "CC-BY-4.0",
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "c": [
+      "Technology era list based on historical periods (user-provided)",
+      "user-provided",
+      "CC0 1.0",
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    ]
+  },
+  "rows": [
+    [
+      1,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      2,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      3,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      4,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      5,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      6,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      7,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      8,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      9,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      10,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      11,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      12,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      13,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      14,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      15,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      16,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      17,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      18,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      19,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      20,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      21,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      22,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      23,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      24,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      25,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      26,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      27,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      28,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      29,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      30,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      31,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      32,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      33,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      34,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      35,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      36,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      37,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      38,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      39,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      40,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      41,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      42,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      43,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      44,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      45,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      46,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      47,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      48,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      49,
+      {
+        "e": [
+          "Postwar era",
+          "c",
+          "era list"
+        ]
+      }
+    ],
+    [
+      50,
+      {
+        "e": [
+          "Era of optimism",
+          "c",
+          "era list"
+        ]
+      }
+    ]
+  ]
+}

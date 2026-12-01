@@ -1,0 +1,46 @@
+{
+  "qid": "Q15180",
+  "slots": [
+    {
+      "era": "history-43",
+      "year": 1938,
+      "scope": "Union of Soviet Socialist Republics",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 1-4. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union US government work, public domain.",
+        "tech": "Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 16-19. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union"
+      },
+      "methods": {
+        "troops": "Contemporaneous approximate totals for three distinct commands: 1,300,000 RKKA including its air arm, 50,000 navy and 200,000 militarized border and transport personnel. Sum excludes reserve manpower. Seasonal strength varied.",
+        "tech": "Contemporaneous report describes operational mechanized and aviation forces and established domestic mass production."
+      },
+      "troops": 1550000,
+      "troops_note": "Contemporaneous approximate totals for three distinct commands: 1,300,000 RKKA including its air arm, 50,000 navy and 200,000 militarized border and transport personnel. Sum excludes reserve manpower. Seasonal strength varied.",
+      "tech": "Depression and World War II",
+      "src": "Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 1-4. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union US government work, public domain. | Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 16-19. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union"
+    },
+    {
+      "era": "history-44",
+      "year": 1970,
+      "scope": "Union of Soviet Socialist Republics",
+      "identity_status": "valid",
+      "conf": "medium",
+      "source_refs": {
+        "troops": "CIA, Trends in Soviet Military Manpower, table Disposition of Military Manpower, 1968-1977 (midyear 1970 total), PDF p. 11. https://www.cia.gov/readingroom/docs/DOC_0000972921.pdf#page=11 US government work, public domain.",
+        "tech": "NASA, Aeronautics and Space Report of the President, 1985, Appendix C, 1970 Soyuz 9. https://www.nasa.gov/wp-content/uploads/2024/01/presrep1985.pdf#page=125"
+      },
+      "methods": {
+        "troops": "CIA retrospective national estimate of uniformed military personnel at midyear, including uniformed support and militarized security forces. Published total of 4,270 thousand multiplied by 1,000.",
+        "tech": "Repeated crewed orbital operations in the Soyuz program support the space-age classification."
+      },
+      "troops": 4270000,
+      "troops_note": "CIA retrospective national estimate of uniformed military personnel at midyear, including uniformed support and militarized security forces. Published total of 4,270 thousand multiplied by 1,000.",
+      "tech": "Postwar era",
+      "src": "CIA, Trends in Soviet Military Manpower, table Disposition of Military Manpower, 1968-1977 (midyear 1970 total), PDF p. 11. https://www.cia.gov/readingroom/docs/DOC_0000972921.pdf#page=11 US government work, public domain. | NASA, Aeronautics and Space Report of the President, 1985, Appendix C, 1970 Soyuz 9. https://www.nasa.gov/wp-content/uploads/2024/01/presrep1985.pdf#page=125"
+    }
+  ],
+  "where": {
+    "src": "Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 1-4. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union US government work, public domain. | Philip R. Faymonville, American Embassy Moscow, Military Strength of the Soviet Union, April 20, 1938, paragraphs 16-19. https://en.wikisource.org/wiki/Memorandum_regarding_Military_Strength_of_the_Soviet_Union"
+  }
+}

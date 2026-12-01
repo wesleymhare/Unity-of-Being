@@ -1,0 +1,1365 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 1,
+   "name": "Gabon",
+   "qid": "Q1000",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 2,
+   "name": "Cabo Verde",
+   "qid": "Q1011",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 3,
+   "name": "Libya",
+   "qid": "Q1016",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 4,
+   "name": "Mauritius",
+   "qid": "Q1027",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 5,
+   "name": "Morocco",
+   "qid": "Q1028",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 6,
+   "name": "Namibia",
+   "qid": "Q1030",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 7,
+   "name": "São Tomé and Principe",
+   "qid": "Q1039",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 8,
+   "name": "Senegal",
+   "qid": "Q1041",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 9,
+   "name": "Seychelles",
+   "qid": "Q1042",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 10,
+   "name": "Eswatini",
+   "qid": "Q1050",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 11,
+   "name": "Ghana",
+   "qid": "Q117",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 12,
+   "name": "France",
+   "qid": "Q142",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 13,
+   "name": "United Kingdom",
+   "qid": "Q145",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 14,
+   "name": "Macao",
+   "qid": "Q14773",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 15,
+   "name": "China",
+   "qid": "Q148",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 16,
+   "name": "Brazil",
+   "qid": "Q155",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 17,
+   "name": "Russia",
+   "qid": "Q159",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 18,
+   "name": "Canada",
+   "qid": "Q16",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 19,
+   "name": "Japan",
+   "qid": "Q17",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 20,
+   "name": "Germany",
+   "qid": "Q183",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 21,
+   "name": "Belarus",
+   "qid": "Q184",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 22,
+   "name": "Iceland",
+   "qid": "Q189",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 23,
+   "name": "Estonia",
+   "qid": "Q191",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 24,
+   "name": "Norway",
+   "qid": "Q20",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 25,
+   "name": "Latvia",
+   "qid": "Q211",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 26,
+   "name": "Ukraine",
+   "qid": "Q212",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 27,
+   "name": "Aruba",
+   "qid": "Q21203",
+   "year": 2017
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 28,
+   "name": "Czechia",
+   "qid": "Q213",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 29,
+   "name": "Slovakia",
+   "qid": "Q214",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 30,
+   "name": "Slovenia",
+   "qid": "Q215",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 31,
+   "name": "Moldova",
+   "qid": "Q217",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 32,
+   "name": "Romania",
+   "qid": "Q218",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 33,
+   "name": "Bulgaria",
+   "qid": "Q219",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 34,
+   "name": "North Macedonia",
+   "qid": "Q221",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 35,
+   "name": "Albania",
+   "qid": "Q222",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 36,
+   "name": "Greenland",
+   "qid": "Q223",
+   "year": 2017
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 37,
+   "name": "Croatia",
+   "qid": "Q224",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 38,
+   "name": "Bosnia and Herzegovina",
+   "qid": "Q225",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 39,
+   "name": "Azerbaijan",
+   "qid": "Q227",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 40,
+   "name": "Andorra",
+   "qid": "Q228",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 41,
+   "name": "Cyprus",
+   "qid": "Q229",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 42,
+   "name": "Georgia",
+   "qid": "Q230",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 43,
+   "name": "Malta",
+   "qid": "Q233",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 44,
+   "name": "Monaco",
+   "qid": "Q235",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 45,
+   "name": "Montenegro",
+   "qid": "Q236",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 46,
+   "name": "San Marino",
+   "qid": "Q238",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 47,
+   "name": "Belize",
+   "qid": "Q242",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 48,
+   "name": "Barbados",
+   "qid": "Q244",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 49,
+   "name": "Indonesia",
+   "qid": "Q252",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 50,
+   "name": "Curaçao",
+   "qid": "Q25279",
+   "year": 2017
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 51,
+   "name": "South Africa",
+   "qid": "Q258",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 52,
+   "name": "Algeria",
+   "qid": "Q262",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 53,
+   "name": "Uzbekistan",
+   "qid": "Q265",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 54,
+   "name": "Ireland",
+   "qid": "Q27",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 55,
+   "name": "Hungary",
+   "qid": "Q28",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 56,
+   "name": "Spain",
+   "qid": "Q29",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 57,
+   "name": "Chile",
+   "qid": "Q298",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 58,
+   "name": "United States",
+   "qid": "Q30",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 59,
+   "name": "Belgium",
+   "qid": "Q31",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 60,
+   "name": "Luxembourg",
+   "qid": "Q32",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 61,
+   "name": "Finland",
+   "qid": "Q33",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 62,
+   "name": "Singapore",
+   "qid": "Q334",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 63,
+   "name": "Sweden",
+   "qid": "Q34",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 64,
+   "name": "Liechtenstein",
+   "qid": "Q347",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 65,
+   "name": "Denmark",
+   "qid": "Q35",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 66,
+   "name": "Poland",
+   "qid": "Q36",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 67,
+   "name": "Lithuania",
+   "qid": "Q37",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 68,
+   "name": "Italy",
+   "qid": "Q38",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 69,
+   "name": "Switzerland",
+   "qid": "Q39",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 70,
+   "name": "Bahrain",
+   "qid": "Q398",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 71,
+   "name": "Armenia",
+   "qid": "Q399",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 72,
+   "name": "Austria",
+   "qid": "Q40",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 73,
+   "name": "Serbia",
+   "qid": "Q403",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 74,
+   "name": "Greece",
+   "qid": "Q41",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 75,
+   "name": "Argentina",
+   "qid": "Q414",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 76,
+   "name": "Peru",
+   "qid": "Q419",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 77,
+   "name": "Cambodia",
+   "qid": "Q424",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 78,
+   "name": "Türkiye",
+   "qid": "Q43",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 79,
+   "name": "Portugal",
+   "qid": "Q45",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 80,
+   "name": "Netherlands",
+   "qid": "Q55",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 81,
+   "name": "New Zealand",
+   "qid": "Q664",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 82,
+   "name": "Tonga",
+   "qid": "Q678",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 83,
+   "name": "Palau",
+   "qid": "Q695",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 84,
+   "name": "Nauru",
+   "qid": "Q697",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 85,
+   "name": "Marshall Islands",
+   "qid": "Q709",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 86,
+   "name": "Kiribati",
+   "qid": "Q710",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 87,
+   "name": "Mongolia",
+   "qid": "Q711",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 88,
+   "name": "Fiji",
+   "qid": "Q712",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 89,
+   "name": "Venezuela",
+   "qid": "Q717",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 90,
+   "name": "Paraguay",
+   "qid": "Q733",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 91,
+   "name": "Guyana",
+   "qid": "Q734",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 92,
+   "name": "Ecuador",
+   "qid": "Q736",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 93,
+   "name": "Colombia",
+   "qid": "Q739",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 94,
+   "name": "Bolivia",
+   "qid": "Q750",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 95,
+   "name": "Trinidad and Tobago",
+   "qid": "Q754",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 96,
+   "name": "Saint Vincent and the Grenadines",
+   "qid": "Q757",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 97,
+   "name": "Saint Lucia",
+   "qid": "Q760",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 98,
+   "name": "Saint Kitts and Nevis",
+   "qid": "Q763",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 99,
+   "name": "Jamaica",
+   "qid": "Q766",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 100,
+   "name": "Grenada",
+   "qid": "Q769",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 101,
+   "name": "Uruguay",
+   "qid": "Q77",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 102,
+   "name": "Guatemala",
+   "qid": "Q774",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 103,
+   "name": "Bahamas",
+   "qid": "Q778",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 104,
+   "name": "Antigua and Barbuda",
+   "qid": "Q781",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 105,
+   "name": "Honduras",
+   "qid": "Q783",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 106,
+   "name": "Dominica",
+   "qid": "Q784",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 107,
+   "name": "Dominican Republic",
+   "qid": "Q786",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 108,
+   "name": "Egypt",
+   "qid": "Q79",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 109,
+   "name": "El Salvador",
+   "qid": "Q792",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 110,
+   "name": "Iran",
+   "qid": "Q794",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 111,
+   "name": "Iraq",
+   "qid": "Q796",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 112,
+   "name": "Costa Rica",
+   "qid": "Q800",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 113,
+   "name": "Panama",
+   "qid": "Q804",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 114,
+   "name": "Jordan",
+   "qid": "Q810",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 115,
+   "name": "Nicaragua",
+   "qid": "Q811",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 116,
+   "name": "Kyrgyzstan",
+   "qid": "Q813",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 117,
+   "name": "Kuwait",
+   "qid": "Q817",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 118,
+   "name": "Laos",
+   "qid": "Q819",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 119,
+   "name": "Lebanon",
+   "qid": "Q822",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 120,
+   "name": "Maldives",
+   "qid": "Q826",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 121,
+   "name": "Malaysia",
+   "qid": "Q833",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 122,
+   "name": "Oman",
+   "qid": "Q842",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 123,
+   "name": "Qatar",
+   "qid": "Q846",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 124,
+   "name": "Saudi Arabia",
+   "qid": "Q851",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 125,
+   "name": "Hong Kong",
+   "qid": "Q8646",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 126,
+   "name": "Thailand",
+   "qid": "Q869",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 127,
+   "name": "United Arab Emirates",
+   "qid": "Q878",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 128,
+   "name": "Vietnam",
+   "qid": "Q881",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 129,
+   "name": "South Korea",
+   "qid": "Q884",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 130,
+   "name": "Bhutan",
+   "qid": "Q917",
+   "year": 2024
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 131,
+   "name": "Brunei",
+   "qid": "Q921",
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 132,
+   "name": "Philippines",
+   "qid": "Q928",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 133,
+   "name": "Mexico",
+   "qid": "Q96",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 134,
+   "name": "Botswana",
+   "qid": "Q963",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 135,
+   "name": "Djibouti",
+   "qid": "Q977",
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e"
+   ],
+   "id": 136,
+   "name": "Equatorial Guinea",
+   "qid": "Q983",
+   "year": 2022
+  }
+ ]
+}

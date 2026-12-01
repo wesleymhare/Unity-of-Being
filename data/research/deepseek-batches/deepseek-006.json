@@ -1,0 +1,61 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "owner-1995",
+   "fields": [
+    "t"
+   ],
+   "id": 1,
+   "name": "Denmark",
+   "qid": "Q350186",
+   "wealth_window": [
+    1995,
+    2000
+   ],
+   "year": 1998
+  },
+  {
+   "era": "owner-1995",
+   "fields": [
+    "t"
+   ],
+   "id": 2,
+   "name": "Commonwealth of Australia",
+   "qid": "Q408",
+   "wealth_window": [
+    1995,
+    2000
+   ],
+   "year": 1998
+  },
+  {
+   "era": "owner-1995",
+   "fields": [
+    "t"
+   ],
+   "id": 3,
+   "name": "Mexico",
+   "qid": "Q5062192",
+   "wealth_window": [
+    1995,
+    2000
+   ],
+   "year": 1998
+  },
+  {
+   "era": "owner-1995",
+   "fields": [
+    "t"
+   ],
+   "id": 4,
+   "name": "Zaire",
+   "qid": "Q6500954",
+   "wealth_window": [
+    1995,
+    1995
+   ],
+   "year": 1995
+  }
+ ]
+}

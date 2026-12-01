@@ -23,6 +23,7 @@ import { BASE_HAPPINESS, happinessBar, tileHappiness, type HappinessIndex } from
 import { tbdHtml } from '../tbd.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
 import { firstOf, statStripHtml, type Stat } from '../stat-strip.ts';
+import { resourceAt, resourceLabel, resourceTitle } from '../resource-values.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -731,6 +732,12 @@ export function initTiles(host: TilesHost) {
     // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
+    const resourceOwner = found ? historic : research?.resources ? records[b.ownersAt(year, records)[s]] : undefined;
+    const resources = resourceAt(research?.resources, resourceOwner?.q, year);
+    const nationalResource = (reading: Parameters<typeof resourceLabel>[0]) => {
+      const value = resourceLabel(reading);
+      return value === null ? null : `${value} · polity`;
+    };
     const soldiers = found?.troops[s] ?? 0;
     const lines = found?.byKind.get(s) ?? {};
     // Every tile stat has a cell; one research has not filled reads TBD (docs/FILL-VALUES.md).
@@ -740,13 +747,16 @@ export function initTiles(host: TilesHost) {
     const troopsKnown = !!totals && totals.troopsFrom !== 'none';
     const stats: Stat[] = base === LAKE ? [] : [
       { icon: 'people', label: 'People', value: fmtPeople(people), title: `${fmtPeople(people)} people on the tile (estimate)` },
-      { icon: 'food', label: 'Food', value: null, fill: 'food', title: (lines.food_notes ?? []).join('; ') || undefined },
-      { icon: 'production', label: 'Production', value: null, fill: 'production' },
+      { icon: 'food', label: 'Food', value: nationalResource(resources?.food), fill: 'food',
+        title: resourceTitle(resources?.food, resourceOwner?.n ?? '') ?? ((lines.food_notes ?? []).join('; ') || undefined) },
+      { icon: 'production', label: 'Production', value: nationalResource(resources?.production), fill: 'production',
+        title: resourceTitle(resources?.production, resourceOwner?.n ?? '') },
       { icon: 'wealth', label: 'Wealth', value: found?.wealthSet[s] ? fmtGold(gold) : null, fill: 'wealth' },
-      { icon: 'luxuries', label: 'Luxuries', value: null, fill: 'luxuries', title: (lines.luxuries ?? []).join('; ') || undefined },
+      { icon: 'luxuries', label: 'Luxuries', value: nationalResource(resources?.luxuries), fill: 'luxuries',
+        title: resourceTitle(resources?.luxuries, resourceOwner?.n ?? '') ?? ((lines.luxuries ?? []).join('; ') || undefined) },
       { icon: 'influence', label: 'Influence', value: placed('influence'), fill: 'influence', title: (lines.influence ?? []).join('; ') || undefined },
       { icon: 'control', label: 'Control', value: null, fill: 'control' },
-      { icon: 'tech', label: 'Tech era', value: totals?.tech ?? null, fill: 'tech_era' },
+      { icon: 'tech', label: 'Tech era', value: totals?.tech ?? null, fill: 'tech_era', title: totals?.slot?.techSrc },
       { icon: 'troops', label: 'Troops', value: troopsKnown ? fmtPeople(soldiers) : null, fill: 'tile_troops',
         title: (lines.garrisons ?? []).join('; ') || undefined },
     ];
@@ -787,7 +797,7 @@ export function initTiles(host: TilesHost) {
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>Population and pending values</summary><p>Population follows the existing population grid and recorded cities. Food, production and estimated wealth await calibration and source review; unvetted numbers remain TBD. Internal game estimates are not historical research figures.</p></details>` : ''}
+      ${base !== LAKE ? `<details class="tp-why"><summary>Population and source values</summary><p>Population follows the population grid and recorded cities. Food, production and luxuries marked polity show dated national observations. Wealth uses sourced annual output allocated by population.</p></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Names: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, selected/disambiguated) + Natural Earth · Wealth: <a href="${esc(host.base)}data/maddison-sources.html" target="_blank" rel="noopener noreferrer">Maddison 2023, 2022 anchor and original citations</a>, allocated gold-equivalent output · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
@@ -809,7 +819,8 @@ export function initTiles(host: TilesHost) {
       ${row('People', fmtPeople(totals.people), from[totals.peopleFrom])}
       ${row('Wealth', totals.goldFrom === 'research' ? fmtGold(totals.gold) : 'TBD', totals.goldFrom === 'research' ? from[totals.goldFrom] : 'awaiting review')}
       ${totals.troopsFrom !== 'none' ? row('Troops', fmtPeople(totals.troops), from[totals.troopsFrom]) : ''}
-      ${totals.tech ? row('Tech', esc(totals.tech), from[totals.techFrom!]) : ''}</dl>`;
+      ${totals.tech ? row('Tech', esc(totals.tech), from[totals.techFrom!]) : ''}
+      ${totals.tier ? row('Tier', esc(totals.tier), 'era classification') : ''}</dl>`;
     if (totals.slot) html += `<p class="tp-muted">Researched for ${fmtYear(totals.slot.year)} (${esc(totals.slot.conf)} confidence); other years of the era keep the same figures per person. Source given: ${esc(totals.slot.src)}</p>`;
     return html + totals.warnings.map((w) => `<p class="tp-warn">${esc(w)}</p>`).join('');
   }

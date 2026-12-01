@@ -21,14 +21,16 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import tiles_research as tiles  # noqa: E402
+import deepseek_batch as deepseek  # noqa: E402
 from ingest import load_reply  # noqa: E402
 
 REPLIES = os.path.join(HERE, 'replies')
 BATCHES = os.path.join(HERE, 'batches')
 RECEIVED = os.path.join(HERE, 'received.json')
 LOG = os.path.join(HERE, 'ingest-log.md')
-PACKET = re.compile(r'(batch|tags|powers|rates|era)-\d{3}')
-FOLDER = {'batch': BATCHES, 'tags': tiles.TILE_DIR, 'powers': tiles.TILE_DIR, 'rates': tiles.TILE_DIR, 'era': tiles.ERA_DIR}
+PACKET = re.compile(r'(batch|tags|powers|rates|era|deepseek)-\d{3}')
+FOLDER = {'batch': BATCHES, 'tags': tiles.TILE_DIR, 'powers': tiles.TILE_DIR, 'rates': tiles.TILE_DIR,
+          'era': tiles.ERA_DIR, 'deepseek': deepseek.FOLDER}
 # Queues the owner has paused (docs/HANDOFF.md): not offered as next, and their replies are held unread.
 # Remove an entry only when HANDOFF.md says the queue is open again.
 PAUSED = {'rates': 'paused 29 Nov: every rates-001 row was held after review (data/research/replies/rates-001-review.md)'}
@@ -51,7 +53,7 @@ def packet_ids(kind):
 def status():
     received = load_received()
     print('\nNext to paste (the .md file), then save the reply as data/research/replies/<same name>.json')
-    queues = [('rates', 'tier rates'), ('powers', 'great powers from 1776'), ('tags', 'tier tags before 1776'),
+    queues = [('deepseek', 'bulk DeepSeek'), ('rates', 'tier rates'), ('powers', 'great powers from 1776'), ('tags', 'tier tags before 1776'),
               ('era', 'great-power eras'), ('batch', 'polity figures')]
     for kind, label in [q for q in queues if q[0] not in PAUSED]:
         ids = packet_ids(kind)
@@ -89,8 +91,11 @@ def receive_tiles(packet, kind, path, dry):
         print(f'{packet}: cannot read the reply ({error}). Nothing written.')
         return False
     store = tiles.load_store()
+    complete = False
     alive = tiles.alive_by_era() if kind == 'powers' else None
-    if kind == 'tags':
+    if kind == 'deepseek':
+        accepted, problems, complete = deepseek.take_reply(packet, reply, manifest, store)
+    elif kind == 'tags':
         accepted, problems = tiles.take_tags(reply, manifest, store)
     elif kind == 'powers':
         accepted, problems = tiles.take_powers(reply, manifest, store, alive)
@@ -103,9 +108,10 @@ def receive_tiles(packet, kind, path, dry):
     if len(problems) > 40:
         print(f'  ... and {len(problems) - 40} more (all in ingest-log.md)')
     print(f'{packet}: accepted {accepted}, held or noted {len(problems)}' + (' (dry run, nothing written)' if dry else ''))
-    if dry or not accepted:
+    if dry or not (accepted or complete):
         return False
-    tiles.save_json(tiles.STORE, store)
+    if accepted:
+        tiles.save_json(tiles.STORE, store)
     if problems:
         with open(LOG, 'a', encoding='utf-8', newline='\n') as f:
             f.write(f'\n## {date.today().isoformat()}\n' + ''.join(f'- {os.path.basename(path)}: {p}\n' for p in problems))

@@ -1,0 +1,1020 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 1,
+   "name": "Russia",
+   "qid": "Q159",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 2,
+   "name": "Canada",
+   "qid": "Q16",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 3,
+   "name": "Denmark",
+   "qid": "Q350186",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 4,
+   "name": "Greenland",
+   "qid": "Q223",
+   "wealth_window": [
+    2016,
+    2026
+   ],
+   "year": 2021
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 5,
+   "name": "United States",
+   "qid": "Q30",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 6,
+   "name": "China",
+   "qid": "Q148",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 7,
+   "name": "Commonwealth of Australia",
+   "qid": "Q408",
+   "wealth_window": [
+    2009,
+    2015
+   ],
+   "year": 2014
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 8,
+   "name": "Brazil",
+   "qid": "Q155",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 9,
+   "name": "Kazakhstan",
+   "qid": "Q232",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 10,
+   "name": "French Fifth Republic",
+   "qid": "Q200686",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 11,
+   "name": "Argentina",
+   "qid": "Q414",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 12,
+   "name": "India",
+   "qid": "Q668",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 13,
+   "name": "Mongolia",
+   "qid": "Q711",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 14,
+   "name": "Algeria",
+   "qid": "Q262",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 15,
+   "name": "Sudan",
+   "qid": "Q1049",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 16,
+   "name": "Sweden",
+   "qid": "Q34",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 17,
+   "name": "Mexico",
+   "qid": "Q5062192",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 18,
+   "name": "Norway",
+   "qid": "Q20",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 19,
+   "name": "Mexico",
+   "qid": "Q96",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 20,
+   "name": "Democratic Republic of the Congo",
+   "qid": "Q974",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 21,
+   "name": "Saudi Arabia",
+   "qid": "Q851",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 22,
+   "name": "Iran",
+   "qid": "Q794",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 23,
+   "name": "Libya",
+   "qid": "Q1016",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 24,
+   "name": "Libyan Arab Republic",
+   "qid": "Q17435890",
+   "wealth_window": [
+    2006,
+    2012
+   ],
+   "year": 2007
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 25,
+   "name": "Indonesia",
+   "qid": "Q252",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 26,
+   "name": "Chile",
+   "qid": "Q298",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 27,
+   "name": "Finland",
+   "qid": "Q33",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 28,
+   "name": "South Africa",
+   "qid": "Q258",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 29,
+   "name": "Ukraine",
+   "qid": "Q212",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 30,
+   "name": "Mali",
+   "qid": "Q912",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 31,
+   "name": "Chad",
+   "qid": "Q657",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 32,
+   "name": "Mali Federation",
+   "qid": "Q216632",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 33,
+   "name": "Ukraine",
+   "qid": "Q598570",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 34,
+   "name": "Peru",
+   "qid": "Q419",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 35,
+   "name": "Angola",
+   "qid": "Q916",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 36,
+   "name": "Niger",
+   "qid": "Q1032",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 37,
+   "name": "Türkiye",
+   "qid": "Q43",
+   "wealth_window": [
+    2022,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 38,
+   "name": "France",
+   "qid": "Q142",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 39,
+   "name": "Egypt",
+   "qid": "Q79",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 40,
+   "name": "Mauritania",
+   "qid": "Q1025",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 41,
+   "name": "Bolivia",
+   "qid": "Q750",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 42,
+   "name": "Ethiopia",
+   "qid": "Q115",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 43,
+   "name": "Colombia",
+   "qid": "Q739",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 44,
+   "name": "Pakistan",
+   "qid": "Q843",
+   "wealth_window": [
+    2016,
+    2025
+   ],
+   "year": 2020
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 45,
+   "name": "Namibia",
+   "qid": "Q1030",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 46,
+   "name": "Tanzania",
+   "qid": "Q924",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 47,
+   "name": "Venezuela",
+   "qid": "Q717",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 48,
+   "name": "Nigeria",
+   "qid": "Q1033",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 49,
+   "name": "Kingdom of Great Britain",
+   "qid": "Q23666",
+   "wealth_window": [
+    2003,
+    2013
+   ],
+   "year": 2008
+  },
+  {
+   "era": "history-45",
+   "fields": [
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 50,
+   "name": "Afghanistan",
+   "qid": "Q889",
+   "wealth_window": [
+    2017,
+    2026
+   ],
+   "year": 2022
+  }
+ ]
+}

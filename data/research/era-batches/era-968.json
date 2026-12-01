@@ -1,0 +1,28 @@
+{
+ "kind": "era",
+ "name": "United States of America",
+ "qid": "Q30",
+ "slots": [
+  {
+   "era": "history-42",
+   "year": 1909
+  },
+  {
+   "era": "owner-1918",
+   "year": 1923
+  },
+  {
+   "era": "history-43",
+   "year": 1938
+  },
+  {
+   "era": "history-44",
+   "year": 1985
+  },
+  {
+   "era": "owner-1995",
+   "year": 1998
+  }
+ ],
+ "version": 5
+}

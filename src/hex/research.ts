@@ -6,6 +6,7 @@
 import { USD_PER_GOLD, cityPopulation, economyAt, interp, type Board, type Economy, type MaddisonCountry, type PolityRecord } from './board-data.ts';
 import { hexAt, neighbours } from './grid.ts';
 import { HISTORY_ERAS, eraAt, type HistoryEra } from '../history-eras.ts';
+import type { ResourceValues } from '../resource-values.ts';
 
 export const ARMS = ['land', 'cavalry', 'navy', 'air'] as const;
 export type Arm = typeof ARMS[number];
@@ -32,7 +33,8 @@ export interface Store {
     slots?: Record<string, { year: number; scope?: string; conf?: string; src?: string; population?: number; tech?: string;
       troops?: number | Partial<Record<Arm, number>>; troops_year?: number; troops_src?: string;
       gdp_per_person_2011usd?: number;
-      wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number; wealth_src?: string }>;
+      wealth_total_2011usd?: number; wealth_from?: number; wealth_to?: number; wealth_src?: string;
+      source_refs?: Record<string, string> }>;
     where?: Record<string, { items: Place[]; src?: string }>;
   }>;
 }
@@ -48,7 +50,7 @@ export interface Slot {
   troopsPerPerson?: Partial<Record<Arm, number>>;
   /** One sourced total; legacy branch rates above remain read-only compatibility. */
   troopsTotal?: number; totalTroopsPerPerson?: number; troopsYear?: number; troopsSrc?: string;
-  tech?: string;
+  tech?: string; techSrc?: string;
   warnings: string[];
 }
 /** public/data/hex/research.json: what the app loads. */
@@ -56,6 +58,7 @@ export interface Research {
   version: 1;
   tags: Record<string, Record<string, Tier>>;
   rates: Record<string, Record<string, Rate>>;
+  resources?: ResourceValues;
   polities: Record<string, { name: string; slots: Record<string, Slot>; places: Partial<Record<Kind, Place[]>> }>;
 }
 
@@ -193,10 +196,15 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
       const raw = entry.slots?.[era.id];
       if (!raw) continue;
       const slot: Slot = { year: raw.year, conf: raw.conf ?? 'low', src: raw.src ?? '', scope: raw.scope ?? '', warnings: [] };
-      if (raw.tech) slot.tech = raw.tech;
+      if (raw.tech) { slot.tech = raw.tech; slot.techSrc = raw.source_refs?.tech ?? raw.src; }
       if (finite(raw.troops)) {
         slot.troopsTotal = raw.troops; slot.troopsYear = raw.troops_year ?? raw.year;
         slot.troopsSrc = raw.troops_src ?? raw.src;
+      }
+      if (finite(raw.wealth_total_2011usd)) {
+        if (raw.wealth_src) slot.src = [raw.wealth_src, raw.src].filter(Boolean).join(' · ');
+        slot.goldTotal = raw.wealth_total_2011usd / USD_PER_GOLD;
+        slot.wealthFrom = raw.wealth_from; slot.wealthTo = raw.wealth_to;
       }
       slots[era.id] = slot;
       const { tiles, grid, urban } = at(raw.year);
@@ -213,11 +221,6 @@ export function bakeResearch(store: Store, b: Board, records: PolityRecord[], gr
       }
       // Output per person in 2011 dollars, the estimate's unit, so one gold price converts both.
       if (finite(raw.gdp_per_person_2011usd)) slot.goldPerPerson = raw.gdp_per_person_2011usd / USD_PER_GOLD;
-      if (finite(raw.wealth_total_2011usd)) {
-        if (raw.wealth_src) slot.src = [raw.wealth_src, raw.src].filter(Boolean).join(' · ');
-        slot.goldTotal = raw.wealth_total_2011usd / USD_PER_GOLD;
-        slot.wealthFrom = raw.wealth_from; slot.wealthTo = raw.wealth_to;
-      }
       if (finite(raw.troops)) {
         let troopPeople = people;
         if (slot.troopsYear !== raw.year) {

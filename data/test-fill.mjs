@@ -4,6 +4,7 @@ import { FILL_KEYS, TBD, tbdHtml } from '../src/tbd.ts';
 import { fillPolityRows, polityStats } from '../src/polity-fill.ts';
 import { statStripHtml, shortNumber } from '../src/stat-strip.ts';
 import { eraAt } from '../src/history-eras.ts';
+import { resourceAt } from '../src/resource-values.ts';
 
 let failed = 0;
 const check = (ok, name) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) failed++; };
@@ -31,6 +32,17 @@ const sheet = () => [
   { title: 'Military', rows: [row('Standing troops'), row('Tech era', 'Renaissance')] },
 ];
 const flat = (groups) => new Map(groups.flatMap((g) => g.rows).map((r) => [r.label, r]));
+
+const sourced = JSON.parse(read('public/data/hex/research.json'));
+const usResources = resourceAt(sourced.resources, 'Q30', 1938);
+check(usResources?.luxuries?.value === 161 && usResources.luxuries.year === 1938 && !usResources.production,
+  'historical gold output is available without borrowing today\'s production share');
+const canadaResources = resourceAt(sourced.resources, 'Q16', 2026);
+check(canadaResources?.food?.value > 0 && canadaResources.food.year === 2024 && canadaResources.food.unit === 't grain/yr',
+  'the tile card can read the dated national grain subtotal');
+const historicalRows = fillPolityRows(sheet(), sourced, 'Q30', 1938);
+check(polityStats(historicalRows, sourced, 'Q30', 1938).find((s) => s.label === 'Luxuries')?.value === '161 t gold/yr',
+  'historical national resource values reach the existing polity strip');
 
 const input = sheet(), empty = flat(fillPolityRows(input, null, 'Q142', 1500));
 const open = ['Population', 'Wealth', 'Troops', 'Tech era', 'Production', 'Luxuries', 'Tier'];

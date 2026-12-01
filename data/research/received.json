@@ -11,6 +11,22 @@
   "date": "2026-11-26",
   "file": "batch-003-reviewed.json"
  },
+ "deepseek-001": {
+  "date": "2026-11-30",
+  "file": "deepseek-001.json"
+ },
+ "deepseek-002": {
+  "date": "2026-11-30",
+  "file": "deepseek-002.json"
+ },
+ "deepseek-006": {
+  "date": "2026-11-30",
+  "file": "deepseek-006.json"
+ },
+ "deepseek-007": {
+  "date": "2026-11-30",
+  "file": "deepseek-007.json"
+ },
  "era-002": {
   "date": "2026-11-29",
   "file": "era-002-source-capital.json"
@@ -3790,6 +3806,18 @@
  "era-946": {
   "date": "2026-11-30",
   "file": "era-946-source-historical-totals.json"
+ },
+ "era-967": {
+  "date": "2026-11-30",
+  "file": "era-967-source-deepseek-review.json"
+ },
+ "era-968": {
+  "date": "2026-11-30",
+  "file": "era-968-source-deepseek-review.json"
+ },
+ "era-969": {
+  "date": "2026-11-30",
+  "file": "era-969-source-deepseek-review.json"
  },
  "tags-015": {
   "date": "2026-11-30",

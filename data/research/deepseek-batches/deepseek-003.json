@@ -1,0 +1,1059 @@
+{
+ "kind": "deepseek",
+ "rows": [
+  {
+   "era": "history-43",
+   "fields": [
+    "w",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 1,
+   "name": "Union of Soviet Socialist Republics",
+   "qid": "Q15180",
+   "wealth_window": [
+    1936,
+    1939
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 2,
+   "name": "Russian Empire",
+   "qid": "Q34266",
+   "wealth_window": [
+    1905,
+    1911
+   ],
+   "year": 1909
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 3,
+   "name": "Russian Empire",
+   "qid": "Q34266",
+   "wealth_window": [
+    1811,
+    1811
+   ],
+   "year": 1811
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "w",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 4,
+   "name": "United States of America",
+   "qid": "Q30",
+   "wealth_window": [
+    1936,
+    1940
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "w",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 5,
+   "name": "United States of America",
+   "qid": "Q30",
+   "wealth_window": [
+    1908,
+    1910
+   ],
+   "year": 1909
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "w",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 6,
+   "name": "United States of America",
+   "qid": "Q30",
+   "wealth_window": [
+    1920,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 7,
+   "name": "Empire of Japan",
+   "qid": "Q188712",
+   "wealth_window": [
+    1938,
+    1938
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 8,
+   "name": "Nazi Germany",
+   "qid": "Q7318",
+   "wealth_window": [
+    1938,
+    1938
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 9,
+   "name": "First French Empire",
+   "qid": "Q71084",
+   "wealth_window": [
+    1811,
+    1811
+   ],
+   "year": 1811
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 10,
+   "name": "German Empire",
+   "qid": "Q43287",
+   "wealth_window": [
+    1905,
+    1914
+   ],
+   "year": 1909
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 11,
+   "name": "Austria-Hungary",
+   "qid": "Q28513",
+   "wealth_window": [
+    1905,
+    1910
+   ],
+   "year": 1909
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 12,
+   "name": "Austrian Empire",
+   "qid": "Q131964",
+   "wealth_window": [
+    1809,
+    1810
+   ],
+   "year": 1809
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 13,
+   "name": "Empire of Japan",
+   "qid": "Q188712",
+   "wealth_window": [
+    1922,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 14,
+   "name": "French Third Republic",
+   "qid": "Q70802",
+   "wealth_window": [
+    1919,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 15,
+   "name": "French Third Republic",
+   "qid": "Q70802",
+   "wealth_window": [
+    1938,
+    1938
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 16,
+   "name": "French Third Republic",
+   "qid": "Q70802",
+   "wealth_window": [
+    1904,
+    1914
+   ],
+   "year": 1909
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 17,
+   "name": "Empire of Japan",
+   "qid": "Q188712",
+   "wealth_window": [
+    1905,
+    1910
+   ],
+   "year": 1909
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 18,
+   "name": "Kingdom of Great Britain",
+   "qid": "Q23666",
+   "wealth_window": [
+    1797,
+    1798
+   ],
+   "year": 1798
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "w",
+    "e",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 19,
+   "name": "Kingdom of Prussia",
+   "qid": "Q27306",
+   "wealth_window": [
+    1797,
+    1802
+   ],
+   "year": 1797
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 20,
+   "name": "Kingdom of Italy",
+   "qid": "Q172579",
+   "wealth_window": [
+    1938,
+    1938
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 21,
+   "name": "Kingdom of Italy",
+   "qid": "Q172579",
+   "wealth_window": [
+    1905,
+    1911
+   ],
+   "year": 1909
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 22,
+   "name": "Russian Republic",
+   "qid": "Q139319",
+   "wealth_window": [
+    1918,
+    1918
+   ],
+   "year": 1918
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 23,
+   "name": "Russian Republic",
+   "qid": "Q139319",
+   "wealth_window": [
+    1917,
+    1917
+   ],
+   "year": 1917
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 24,
+   "name": "Union of Soviet Socialist Republics",
+   "qid": "Q15180",
+   "wealth_window": [
+    1924,
+    1925
+   ],
+   "year": 1925
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 25,
+   "name": "Republics of the Soviet Union",
+   "qid": "Q236036",
+   "wealth_window": [
+    1920,
+    1921
+   ],
+   "year": 1920
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 26,
+   "name": "British Colonial Empire",
+   "qid": "Q8680",
+   "wealth_window": [
+    1922,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 27,
+   "name": "British Colonial Empire",
+   "qid": "Q8680",
+   "wealth_window": [
+    1880,
+    1884
+   ],
+   "year": 1882
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 28,
+   "name": "British Colonial Empire",
+   "qid": "Q8680",
+   "wealth_window": [
+    1932,
+    1941
+   ],
+   "year": 1937
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 29,
+   "name": "Canada",
+   "qid": "Q16",
+   "wealth_window": [
+    1933,
+    1943
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 30,
+   "name": "Greenland",
+   "qid": "Q223",
+   "wealth_window": [
+    1929,
+    1935
+   ],
+   "year": 1934
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 31,
+   "name": "Qing Dynasty",
+   "qid": "Q8733",
+   "wealth_window": [
+    1812,
+    1813
+   ],
+   "year": 1812
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 32,
+   "name": "Qing Dynasty",
+   "qid": "Q8733",
+   "wealth_window": [
+    1877,
+    1884
+   ],
+   "year": 1880
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 33,
+   "name": "French Africa",
+   "qid": "Q19951607",
+   "wealth_window": [
+    1936,
+    1939
+   ],
+   "year": 1937
+  },
+  {
+   "era": "history-41",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 34,
+   "name": "Spanish Empire",
+   "qid": "Q80702",
+   "wealth_window": [
+    1812,
+    1813
+   ],
+   "year": 1812
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 35,
+   "name": "Republic of China",
+   "qid": "Q148",
+   "wealth_window": [
+    1938,
+    1938
+   ],
+   "year": 1938
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 36,
+   "name": "French Africa",
+   "qid": "Q19951607",
+   "wealth_window": [
+    1880,
+    1884
+   ],
+   "year": 1882
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 37,
+   "name": "French Africa",
+   "qid": "Q19951607",
+   "wealth_window": [
+    1922,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 38,
+   "name": "British Africa",
+   "qid": "Q179848",
+   "wealth_window": [
+    1922,
+    1925
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 39,
+   "name": "Republic of China",
+   "qid": "Q148",
+   "wealth_window": [
+    1914,
+    1915
+   ],
+   "year": 1914
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 40,
+   "name": "Empire of China",
+   "qid": "Q175379",
+   "wealth_window": [
+    1916,
+    1916
+   ],
+   "year": 1916
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 41,
+   "name": "Kuomintang",
+   "qid": "Q31113",
+   "wealth_window": [
+    1929,
+    1929
+   ],
+   "year": 1929
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 42,
+   "name": "British Africa",
+   "qid": "Q179848",
+   "wealth_window": [
+    1900,
+    1904
+   ],
+   "year": 1901
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 43,
+   "name": "British Africa",
+   "qid": "Q179848",
+   "wealth_window": [
+    1936,
+    1939
+   ],
+   "year": 1937
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 44,
+   "name": "Kuomintang",
+   "qid": "Q31113",
+   "wealth_window": [
+    1922,
+    1923
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-43",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 45,
+   "name": "Commonwealth of Australia",
+   "qid": "Q408",
+   "wealth_window": [
+    1932,
+    1942
+   ],
+   "year": 1937
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 46,
+   "name": "Kuomintang",
+   "qid": "Q31113",
+   "wealth_window": [
+    1917,
+    1917
+   ],
+   "year": 1917
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 47,
+   "name": "Commonwealth of Australia",
+   "qid": "Q408",
+   "wealth_window": [
+    1906,
+    1916
+   ],
+   "year": 1911
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "w",
+    "e",
+    "r",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 48,
+   "name": "Commonwealth of Australia",
+   "qid": "Q408",
+   "wealth_window": [
+    1918,
+    1928
+   ],
+   "year": 1923
+  },
+  {
+   "era": "history-42",
+   "fields": [
+    "t",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 49,
+   "name": "Brazilian Republic",
+   "qid": "Q155",
+   "wealth_window": [
+    1905,
+    1910
+   ],
+   "year": 1905
+  },
+  {
+   "era": "owner-1918",
+   "fields": [
+    "t",
+    "e",
+    "r",
+    "i",
+    "f",
+    "p",
+    "l",
+    "y"
+   ],
+   "id": 50,
+   "name": "Brazilian Republic",
+   "qid": "Q155",
+   "wealth_window": [
+    1918,
+    1927
+   ],
+   "year": 1923
+  }
+ ]
+}

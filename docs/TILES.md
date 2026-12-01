@@ -110,6 +110,9 @@ Tracked audits: bulk-source-audit.json (inputs, joins, source quantities/rows/cl
   an inception date (shown from it to any dissolution date), and the top 40 natural ones (always shown).
 
 ## Research on tiles (28 Nov 2026, handoff task 4)
+
+**National resource observations, 30 November.** Source rows in data/research/resource-source-observations.json are baked into hex/research.json by data/build-research.mjs. resourceAt looks up the national reading for the historical holder and slider date. Each resource reading keeps its year, units and source. National readings appear in the existing resource cells and use a polity scope label on tiles. Resource placement and gameplay yields continue to use their own data.
+
 **30 Nov TBD-only troop contract:** numeric totals now use `troopsTotal`/`totalTroopsPerPerson`; no new arm classification is assigned. `troops_year` permits a troop-only reply to keep its own source date while preserving an existing output anchor. Existing typed inputs are read-only compatibility. Untyped located garrison totals remain floors; sums exceeding the national total are flagged. Cities, population records, terrain/borders and drawing/layout are outside this change. See RESEARCH-BATCHES.md, Total-only troop migration, for receipt/prompt rules. Production/luxury/food numerical units are proposed only (FILL-VALUES.md); wait for owner approval.
 
 **TBD display pass, owner 29 Nov (superseded the same day: removed at the owner's request, tile card restored):** shared 23-field era checklist in every tile card, implemented in `src/research-fields.ts`/CSS and `src/hex/tiles.ts`; see [POLITY-STATS.md](POLITY-STATS.md#era-research-tbd-review-owner-29-nov-2026) for the full list and review workflow. All review fields initially say TBD; earlier population/terrain/wealth estimates and controls are retained in a collapsed existing-figures section. Calculation/storage is unchanged. Wait for owner layout/scope review before filling.

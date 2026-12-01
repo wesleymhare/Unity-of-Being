@@ -1,0 +1,724 @@
+{
+  "sha256": "76de5046b3372933d3661c52f8287981f05557d182c9d9d8ceb2663272b678c1",
+  "rows": [
+    {
+      "packet": "era-947",
+      "qid": "Q15180",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "Union of Soviet Socialist Republics",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 1550000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Could not obtain a same-year, same-territory Maddison GDP per capita and population pair for the USSR in 1938, so a 2011 international-dollar GDP total could not be reconstructed under the requested method."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Depression and World War II"
+        }
+      }
+    },
+    {
+      "packet": "era-947",
+      "qid": "Q15180",
+      "era": "history-44",
+      "year": 1970,
+      "scope": "Union of Soviet Socialist Republics",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 4270000
+        },
+        "wealth_total_2011usd": {
+          "status": "existing",
+          "value": 2154659508000.0
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Postwar era"
+        }
+      }
+    },
+    {
+      "packet": "era-948",
+      "qid": "Q34266",
+      "era": "history-40",
+      "year": 1734,
+      "scope": "Russian Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 195000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison coverage for Russian Empire GDP per capita in 1734 is not continuous, and a same-year population total for the same territory was not verified."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-948",
+      "qid": "Q34266",
+      "era": "history-41",
+      "year": 1811,
+      "scope": "Russian Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 477000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1811 Russian GDP per capita and population totals were not verified in the same row, and the territorial scope does not fully match 'Russian Empire'."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-948",
+      "qid": "Q34266",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "Russian Empire",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has a 1909 Russia value, but the mapping between the Russian Empire and the COW country code for successor states needs extra verification; not reused directly to avoid a scope error."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 Russian GDP per capita is available, but the same-year population total for the same Russian Empire territory was not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-949",
+      "qid": "Q30",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "United States of America",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 142200
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 US GDP per capita is available, but the same-year population total for the same 'United States of America' territory was not verified; Alaska/Hawaii scope and 2011-dollar alignment also need extra checking."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "The Long 19th Century"
+        }
+      }
+    },
+    {
+      "packet": "era-949",
+      "qid": "Q30",
+      "era": "owner-1918",
+      "year": 1923,
+      "scope": "United States of America",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 247031
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1923 US GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Roaring 20s"
+        }
+      }
+    },
+    {
+      "packet": "era-949",
+      "qid": "Q30",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "United States of America",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 322932
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1938 US GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Depression and World War II"
+        }
+      }
+    },
+    {
+      "packet": "era-949",
+      "qid": "Q30",
+      "era": "history-44",
+      "year": 1985,
+      "scope": "United States of America",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 2151600
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "1985 US GDP total would require Maddison GDP per capita times population; the two series were not verified together for the same territory and 2011-dollar basis."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Postwar era"
+        }
+      }
+    },
+    {
+      "packet": "era-949",
+      "qid": "Q30",
+      "era": "owner-1995",
+      "year": 1998,
+      "scope": "United States of America",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 1594000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1998 US GDP per capita and population series were not verified in the same row."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Era of optimism"
+        }
+      }
+    },
+    {
+      "packet": "era-950",
+      "qid": "Q80702",
+      "era": "history-40",
+      "year": 1675,
+      "scope": "Spanish Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 70000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison coverage for 1675 Spanish Empire GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-951",
+      "qid": "Q188712",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "Empire of Japan",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1909 Japan military personnel, but the 1909 'Empire of Japan' territorial scope (Taiwan included, Korea not yet annexed) needs extra alignment; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 Japan GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-951",
+      "qid": "Q188712",
+      "era": "owner-1918",
+      "year": 1923,
+      "scope": "Empire of Japan",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has annual 1923 Japanese military personnel, but the same-year 'Empire of Japan' territorial scope including colonies needs verification against the NMC country-code scope; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1923 Japan GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-951",
+      "qid": "Q188712",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "Empire of Japan",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC may report 1938 Japanese military personnel under a 'Japan' code, but whether the 1938 scope includes Manchukuo, Korea, and Taiwan needs source-definition verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1938 Japan GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-952",
+      "qid": "Q7318",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "Nazi Germany",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1938 German military personnel under a 'Germany' code, but whether the 1938 scope includes Austria after the March 1938 Anschluss needs source-definition verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1938 Germany GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-953",
+      "qid": "Q12560",
+      "era": "history-40",
+      "year": 1670,
+      "scope": "Ottoman Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 145933
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1670 Ottoman Empire GDP per capita and population coverage is insufficient to reconstruct a 2011 international-dollar total."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-954",
+      "qid": "Q200686",
+      "era": "owner-1995",
+      "year": 1998,
+      "scope": "French Fifth Republic",
+      "outcome": {
+        "troops": {
+          "status": "independently_sourced",
+          "value": 452200
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1998 France GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "independently_supported_classification",
+          "value": "Era of optimism"
+        }
+      }
+    },
+    {
+      "packet": "era-955",
+      "qid": "Q215443",
+      "era": "history-40",
+      "year": 1697,
+      "scope": "Swedish Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 60000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison coverage for 1697 Swedish Empire GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-956",
+      "qid": "Q71084",
+      "era": "history-41",
+      "year": 1811,
+      "scope": "First French Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 770840
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1811 French Empire-scope GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-957",
+      "qid": "Q43287",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "German Empire",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1909 German military personnel, but the boundary between 'German Empire' and the COW country code needs verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 Germany GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-958",
+      "qid": "Q28513",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "Austria-Hungary",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC may report 1909 Austria-Hungary military personnel under an 'Austria-Hungary' code, but whether Austrian and Hungarian parts are combined for the same-year total needs source-definition verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 Austria-Hungary GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-959",
+      "qid": "Q66504140",
+      "era": "history-40",
+      "year": 1675,
+      "scope": "Habsburg Monarchy",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 60187
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison coverage for 1675 Habsburg Monarchy GDP per capita and population is insufficient."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-960",
+      "qid": "Q131964",
+      "era": "history-41",
+      "year": 1809,
+      "scope": "Austrian Empire",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 300000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1809 Austrian Empire GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-961",
+      "qid": "Q70802",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "French Third Republic",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1909 French military personnel, but the same-year 'French Third Republic' scope including Algeria and other colonies needs verification against the COW country code; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 France GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-961",
+      "qid": "Q70802",
+      "era": "owner-1918",
+      "year": 1923,
+      "scope": "French Third Republic",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has annual 1923 French military personnel, but whether postwar metropolitan and colonial forces are combined into a national total needs verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1923 France GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-961",
+      "qid": "Q70802",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "French Third Republic",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1938 French military personnel, but the national total definition for metropolitan versus colonial forces needs verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1938 France GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-962",
+      "qid": "Q207162",
+      "era": "history-40",
+      "year": 1678,
+      "scope": "Kingdom of France",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 253000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1678 Kingdom of France GDP per capita and population coverage is insufficient to reconstruct a 2011 international-dollar GDP total."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-963",
+      "qid": "Q23666",
+      "era": "history-40",
+      "year": 1774,
+      "scope": "Kingdom of Great Britain",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 40371
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1774 Britain GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-963",
+      "qid": "Q23666",
+      "era": "history-41",
+      "year": 1798,
+      "scope": "Kingdom of Great Britain",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 222155
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1798 Britain GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-964",
+      "qid": "Q27306",
+      "era": "history-40",
+      "year": 1740,
+      "scope": "Kingdom of Prussia",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 76278
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1740 Prussia GDP per capita and population coverage is insufficient."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-964",
+      "qid": "Q27306",
+      "era": "history-41",
+      "year": 1797,
+      "scope": "Kingdom of Prussia",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 231081
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1797 Prussia GDP per capita and population totals were not verified together."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-965",
+      "qid": "Q172579",
+      "era": "history-42",
+      "year": 1909,
+      "scope": "Kingdom of Italy",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1909 Italian military personnel, but the boundary between 'Kingdom of Italy' and the COW country code needs verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1909 Italy GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-965",
+      "qid": "Q172579",
+      "era": "history-43",
+      "year": 1938,
+      "scope": "Kingdom of Italy",
+      "outcome": {
+        "troops": {
+          "status": "gap",
+          "reason": "COW NMC has 1938 Italian military personnel, but whether metropolitan and colonial forces are combined into a national total needs source-definition verification; not filled directly."
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison 1938 Italy GDP per capita and population totals were not verified in the same row."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    },
+    {
+      "packet": "era-966",
+      "qid": "Q170072",
+      "era": "history-40",
+      "year": 1672,
+      "scope": "Dutch Republic",
+      "outcome": {
+        "troops": {
+          "status": "existing",
+          "value": 84000
+        },
+        "wealth_total_2011usd": {
+          "status": "gap",
+          "reason": "Maddison coverage for 1672 Dutch Republic GDP per capita and population is insufficient to reconstruct a 2011 international-dollar GDP total."
+        },
+        "tech": {
+          "status": "held",
+          "reason": "TECH_PERIOD gives no verifiable historical source for this classification."
+        }
+      }
+    }
+  ],
+  "findings": [
+    "COW provider restricts redistribution; OWID defers to third-party provider terms.",
+    "The Soviet 1970 proposal covers ground forces and cannot be used as a national total.",
+    "Matching Maddison rows are insufficient unless source territory matches the mapped historical polity."
+  ]
+}

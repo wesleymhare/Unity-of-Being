@@ -44,9 +44,6 @@ export function loadHex(siteBase: string, maddison: () => Promise<Record<string,
       get('hex/city-tiles.json').then((r) => r.json() as Promise<CityTiles>),
     ]);
     const board = new Board(b, o, m);
-    // Biome of each tile, for the terrain types (src/hex/board-data.ts, terrainOf).
-    board.biome = new Uint8Array(board.size);
-    if (eco) for (let s = 0; s < board.size; s++) { const e = eco.eco[board.eco[s] - 1]; if (e) board.biome[s] = e[1] + 1; }
     board.cityOwners = (year, records, out) => applyCityOwners(cityTiles, board, year, records, out);
     const food = new Uint8Array(board.size), production = new Uint8Array(board.size);
     for (let s = 0; s < board.size; s++) { const y = landYields(board, s); food[s] = y.food; production[s] = y.production; }

@@ -15,15 +15,19 @@ originaldata". This supersedes the Learn / Play / Edit sections below.
 
 Folding Edit into Worldbuild was Claude's suggestion, built on the owner's "prepare UoB for these new modes".
 
-## Learn's figures now (22 Dec 2026)
+## Learn and the lens menus (owner, 22 Dec 2026, later the same day)
 
-Learn shows what the named sources give (World Bank, Maddison, Wikidata, Wikipedia infobox, hand-curated), with
-the year in grey when it is the nearest one. It drops the game rows (Wealth, Tech era, Tier, Influence, Production,
-Luxuries, Happiness, Control, Food, GDP per person), tile-grid population sums and chat-model fills: those curated
-entries are skipped, so the row falls back to the original source (`historicalCurated` in `src/learn.ts`).
-This replaces the 16 Dec rule that a number needs a `historicalObservation` audit or reads Unknown, which blanked
-the original figures. Published reconstructions such as Maddison show again. Lenses other than Polities, Painted
-and provinces stay out of Learn, as before.
+Owner: "get rid of pop and troops in learn mode. also learn mode doesnt have societies biomes etc restore that. make
+all those like a subset or dropdown of learn only. turnbased should have its own subset moslty based on yields and
+stuff. worldbuild shouldnt have any rn." This supersedes the lens column in the table above.
+
+- Learn has no population or troops, no stat strip, and no game rows or AI fills (`src/learn.ts`).
+- Learn has every map lens again: Polities, Peoples, Societies, Ideologies, Worldviews, Biomes. Some are schematic
+  or unaudited (see the 16 Dec entry below); the owner asked for them back. Painted and provinces stay out of Learn.
+- The lens menu sits beside the active mode's button. Learn lists the map lenses, Turn-based the tile lenses
+  (Polities, Terrain, Population, Per person, Food, Production, Wealth), Worldbuild has none.
+- Not built: a shared world across modes. Today a saved Edit world also shows on the map in Learn and in
+  Turn-based tiles, and a Conquest is discarded when it ends.
 
 ## Earlier: Learn, Play and Edit (owner, 30 Nov 2026)
 

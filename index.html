@@ -13,7 +13,8 @@
 <body>
   <header id="topbar">
     <div class="brand">Unity of Being</div>
-    <div class="lens-menu">
+    <button id="learn-btn" class="top-btn" type="button" aria-pressed="true" aria-label="Learn: the historical map" title="Learn: the historical map"><span class="top-ico" aria-hidden="true">📖</span><span class="top-txt">Learn</span></button>
+    <div id="lens-menu" class="lens-menu">
       <button id="lens-toggle" class="lens-toggle" type="button" aria-expanded="false" aria-controls="lens-list" title="Choose what the map shows"><span id="lens-current">Polities</span><span aria-hidden="true">▾</span></button>
       <div id="lens-list" class="lens-list" hidden>
     <div class="lens-switch" role="group" aria-label="Map lens">
@@ -27,7 +28,6 @@
         <div id="tile-lenses" role="group" aria-label="Tile lens" hidden></div>
       </div>
     </div>
-    <button id="learn-btn" class="top-btn" type="button" aria-pressed="true" aria-label="Learn: the historical map" title="Learn: the historical map"><span class="top-ico" aria-hidden="true">📖</span><span class="top-txt">Learn</span></button>
     <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Turn-based: the year as a hex board, with conquest" title="Turn-based: the year as a hex board, with conquest"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Turn-based</span></button>
     <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Worldbuild: the painted world and your own alt-history" title="Worldbuild: the painted world and your own alt-history"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Worldbuild</span></button>
     <button id="street-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Street: not built yet" title="Street: not built yet"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>

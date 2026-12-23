@@ -3,10 +3,10 @@
  * turn-based... painted a mode called worldbuild, and learn will be the default mode"; docs/MODES.md).
  * Street and Text are named in the top bar and not built yet.
  *
- * Each mode brings its own view and tools:
- *   Learn       the map, Polities only (historical figures; see src/learn.ts)
- *   Turn-based  the tile board, with the Conquest button
- *   Worldbuild  opens painted; Map, Painted and Tiles, every lens, with the Edit button
+ * Each mode brings its own view, tools and lens menu, which sits beside the mode's button:
+ *   Learn       the map, every map lens (historical; see src/learn.ts)
+ *   Turn-based  the tile board and its tile lenses (yields), with the Conquest button
+ *   Worldbuild  opens painted; Map, Painted and Tiles, no lens menu, with the Edit button
  */
 export type Mode = 'learn' | 'turns' | 'world';
 
@@ -21,7 +21,7 @@ export function initModes(onChange: () => void = () => {}): { mode: () => Mode }
   const learn = byId('learn-btn'), turns = byId('turns-btn'), world = byId('world-btn');
   const conquest = byId('conquest-btn'), edit = byId('edit-btn');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn');
-  const viewSwitch = byId('view-switch');
+  const viewSwitch = byId('view-switch'), lensMenu = byId('lens-menu');
   const pressed = (b: HTMLElement): boolean => b.getAttribute('aria-pressed') === 'true';
   let chosen: Mode = 'learn';
   let mode: Mode = 'learn';
@@ -44,9 +44,9 @@ export function initModes(onChange: () => void = () => {}): { mode: () => Mode }
     tilesBtn.hidden = !allowed.tiles;
     // A view the mode does not offer goes back to the map.
     if ((!allowed.painted && pressed(paintedBtn)) || (!allowed.tiles && pressed(tilesBtn))) mapBtn.click();
-    for (const button of document.querySelectorAll<HTMLButtonElement>('.lens-btn')) {
-      button.hidden = mode !== 'world' && button.dataset.lens !== 'polities';
-    }
+    // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
+    lensMenu.hidden = mode === 'world';
+    if (mode !== 'world') (mode === 'learn' ? learn : turns).after(lensMenu);
     if (previous !== mode) onChange();
   };
 

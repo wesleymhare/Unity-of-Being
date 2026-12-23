@@ -11,7 +11,7 @@ import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { initModes } from './modes.ts';
-import { historicalCurated, learnRows, learnStats } from './learn.ts';
+import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
 import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
 import { statStripHtml } from './stat-strip.ts';
@@ -167,8 +167,9 @@ const num = (key: string, fallback: number): number => {
   return Number.isFinite(value) ? value : fallback;
 };
 let year = clamp(Math.round(num('year', 150)), MIN_YEAR, MAX_YEAR);
-// Historical-only Learn does not accept unaudited lens/view overrides from old links.
-let activeLens: Lens = 'polities'; // Learn starts with the sourced political map; unaudited lenses stay in Edit.
+// Old links used lens=civilizations; the lens is called Peoples since 13 Nov 2026.
+const requestedLens = (params.get('lens') === 'civilizations' ? 'peoples' : params.get('lens')) as Lens | null;
+let activeLens: Lens = requestedLens && LENSES.includes(requestedLens) ? requestedLens : 'polities';
 let selectedKey = -1;
 let selectedProps: Props | null = null;
 
@@ -1255,7 +1256,7 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
 const POLITY_FINE =
   'TBD marks a value still to be filled. Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say; rows in a dimmer label come straight from the Wikipedia infobox. Sources: curated figures, World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
 const LEARN_FINE =
-  'Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say. Sources: World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA). Game values and AI-filled figures are not shown in Learn.';
+  'Dashes mean nothing is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say. Sources: Wikidata (CC0), Wikipedia infobox (CC BY-SA). Population, troops and game values are not shown in Learn.';
 const GENERIC_FINE =
   'Only rows with data are listed. “Also reported” lists what other sources say; every Wikipedia infobox row is kept. Sources: this project’s curated data, Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
 
@@ -1268,7 +1269,7 @@ function renderSheet(): void {
       data: panelProfile.data,
       wb: panelProfile.wb,
       maddison: panelProfile.maddison,
-      curated: inLearn() ? historicalCurated(panelProfile.curated) : panelProfile.curated,
+      curated: panelProfile.curated,
       realm: panelProfile.realm,
       infobox: panelInfobox ?? undefined,
       leaders: panelProfile.leaders,
@@ -1276,7 +1277,7 @@ function renderSheet(): void {
     const learning = inLearn();
     const groups = learning ? learnRows(baseGroups) : fillPolityRows(baseGroups, panelResearch, panelProfile.qid, year, polityPeopleAt(panelPopulation, panelProfile.qid, year), polityTierAt(panelPopulation, panelProfile.qid, year));
     drawSheet(groups, POLITY_FINE);
-    pStats.innerHTML = statStripHtml(learning ? learnStats(groups) : polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
+    pStats.innerHTML = learning ? '' : statStripHtml(polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
     return;
   }
   if (!panelSheet) return;
@@ -2227,7 +2228,7 @@ function updateLensButtons(): void {
 }
 
 function setLens(next: Lens): void {
-  if (!editActive && document.body.dataset.mode !== 'world' && next !== 'polities') return;
+  if ((document.body.dataset.mode ?? 'learn') !== 'learn' && next !== 'polities') return;
   if (next === activeLens) return;
   // A running conquest shows polities only (owner, 27 Nov 2026).
   if (next !== 'polities' && conquest?.active()) return;
@@ -3180,7 +3181,7 @@ map.on('load', async () => {
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
-    initModes(() => { closePanel(); if (!editActive && !conquest?.active()) setLens('polities'); setLensVisibility(); relabel(); });
+    initModes(() => { closePanel(); setLens('polities'); setLensVisibility(); relabel(); });
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);

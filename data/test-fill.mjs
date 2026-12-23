@@ -5,7 +5,7 @@ import { fillPolityRows, polityStats } from '../src/polity-fill.ts';
 import { statStripHtml, shortNumber } from '../src/stat-strip.ts';
 import { eraAt } from '../src/history-eras.ts';
 import { resourceAt } from '../src/resource-values.ts';
-import { historicalCurated, learnRows, learnStats } from '../src/learn.ts';
+import { learnRows } from '../src/learn.ts';
 import { initModes } from '../src/modes.ts';
 
 let failed = 0;
@@ -129,16 +129,11 @@ const learnInput = [{ title: 'People', rows: [
 ] }];
 const historical = learnRows(learnInput);
 const historyRows = flat(historical);
-check(historyRows.get('Population').value === '100' && historyRows.get('Population').note === 'c. 1499 CE' && historyRows.get('Languages').value === 'Latin', 'Learn keeps the original sourced figures and their years');
-check(['Grid population', 'AI total'].every(label => historyRows.get(label).value === '—'), 'Learn blanks grid sums and AI fills');
-check(!historyRows.has('Wealth') && !historyRows.has('Influence tier') && !historyRows.has('Tech era'), 'Learn omits converted game wealth, influence tiers and tech classifications');
-check(historyRows.get('Population').alts.length === 1 && historyRows.get('Population').alts[0].text === '120', 'Learn keeps other sources and drops AI alternatives');
-check(learnStats(historical).map(stat => `${stat.label}=${stat.value}`).join() === 'Population=100,Troops=2,000', 'the Learn strip is Population and Troops only');
-check(learnInput[0].rows[0].alts.length === 2, 'Learn does not mutate data used by the other modes');
-const curatedFixture = { population: [{ y: 1500, v: 'about 5 million', by: 'ai' }, { y: 1400, v: '4 million' }] };
-check(historicalCurated(curatedFixture).population.length === 1 && curatedFixture.population.length === 2, 'Learn reads curated figures without the chat-model ones');
-const published = JSON.parse(read('public/data/polity-stats.json'));
-check(Object.values(published).every(entry => Object.values(historicalCurated(entry)).every(list => list.every(item => item.by !== 'ai'))), 'no published AI figure reaches Learn');
+check(historyRows.get('Languages').value === 'Latin', 'Learn keeps the sourced facts');
+check(['Population', 'Grid population', 'Standing troops'].every(label => !historyRows.has(label)), 'Learn shows no population or troops');
+check(historyRows.get('AI total').value === '—', 'Learn blanks AI fills');
+check(!historyRows.has('Wealth') && !historyRows.has('Influence tier') && !historyRows.has('Tech era') && historical.length === 1, 'Learn omits game values and the sections they leave empty');
+check(learnInput[0].rows.length === 5, 'Learn does not mutate data used by the other modes');
 
 // Exercise real mode transitions with a small DOM fixture; no desktop/browser control.
 const oldDocument = globalThis.document, oldObserver = globalThis.MutationObserver;
@@ -147,13 +142,12 @@ const buttons = new Map();
 const button = id => {
   const listeners = [];
   const attrs = new Map([['aria-pressed', id === 'map-btn' ? 'true' : 'false']]);
-  return { hidden: false, dataset: {}, getAttribute: name => attrs.get(name),
+  return { hidden: false, dataset: {}, after(node) { node.follows = id; }, getAttribute: name => attrs.get(name),
     setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
     click: () => { for (const listener of listeners) listener(); } };
 };
-for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch']) buttons.set(id, button(id));
-const lensFixture = ['polities', 'peoples', 'societies', 'ideologies', 'worldviews', 'biomes'].map(lens => ({ hidden: false, dataset: { lens } }));
-globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => lensFixture };
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu']) buttons.set(id, button(id));
+globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
 try {
   const el = id => buttons.get(id);
@@ -164,16 +158,16 @@ try {
   for (const name of ['map', 'painted', 'tiles']) el(`${name}-btn`).addEventListener('click', () => view(name));
   let invalidated = 0;
   const modes = initModes(() => invalidated++);
-  const onlyPolities = () => lensFixture.every(b => b.hidden === (b.dataset.lens !== 'polities'));
-  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && onlyPolities(), 'Learn starts on the map with no game or editing tools');
+  const lensBeside = id => !el('lens-menu').hidden && el('lens-menu').follows === id;
+  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && lensBeside('learn-btn'), 'Learn starts on the map with its lens menu and no game or editing tools');
   el('turns-btn').click();
-  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden, 'Turn-based opens the board and offers Conquest');
+  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-btn'), 'Turn-based opens the board with its own lens menu and Conquest');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
-  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && lensFixture.every(b => !b.hidden), 'Worldbuild ends a conquest, paints, and offers Edit and every lens');
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
-  check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && onlyPolities() && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
+  check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-btn') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
 } finally { globalThis.document = oldDocument; globalThis.MutationObserver = oldObserver; }
 
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');

@@ -3,7 +3,7 @@
  * turn-based... painted a mode called worldbuild, and learn will be the default mode"; docs/MODES.md).
  * Street and Text are named in the top bar and not built yet.
  *
- * Each mode brings its own view, tools and lens menu, which sits beside the mode's button:
+ * Each mode brings its own view, tools and lens list, which drops down under the mode's button:
  *   Learn       the map, every map lens (historical; see src/learn.ts)
  *   Turn-based  the tile board and its tile lenses (yields), with the Conquest button
  *   Worldbuild  opens painted; Map, Painted and Tiles, no lens menu, with the Edit button
@@ -22,6 +22,7 @@ export function initModes(onChange: () => void = () => {}): { mode: () => Mode }
   const conquest = byId('conquest-btn'), edit = byId('edit-btn');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn');
   const viewSwitch = byId('view-switch'), lensMenu = byId('lens-menu');
+  const learnSlot = byId('learn-slot'), turnsSlot = byId('turns-slot');
   const pressed = (b: HTMLElement): boolean => b.getAttribute('aria-pressed') === 'true';
   let chosen: Mode = 'learn';
   let mode: Mode = 'learn';
@@ -46,7 +47,7 @@ export function initModes(onChange: () => void = () => {}): { mode: () => Mode }
     if ((!allowed.painted && pressed(paintedBtn)) || (!allowed.tiles && pressed(tilesBtn))) mapBtn.click();
     // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
     lensMenu.hidden = mode === 'world';
-    if (mode !== 'world') (mode === 'learn' ? learn : turns).after(lensMenu);
+    if (mode !== 'world') (mode === 'learn' ? learnSlot : turnsSlot).append(lensMenu);
     if (previous !== mode) onChange();
   };
 

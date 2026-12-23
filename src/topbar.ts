@@ -19,15 +19,21 @@ export function initTopbar(): void {
     if (on?.textContent) current.textContent = on.textContent;
   };
 
-  toggle.addEventListener('click', () => setOpen(!!list.hidden));
+  // The mode button is what opens its list. A running conquest locks the lens (the toggle is disabled).
+  const modeButtons = ['learn-btn', 'turns-btn'].map((id) => document.getElementById(id) as HTMLButtonElement);
+  const active = (): HTMLElement => modeButtons.find((b) => b.getAttribute('aria-pressed') === 'true') ?? modeButtons[0];
+  for (const button of modeButtons) {
+    // Open it unless this button's list is already showing (this runs before src/modes.ts moves the menu).
+    button.addEventListener('click', () => setOpen(!toggle.disabled && (!!list.hidden || !button.parentElement!.contains(list))));
+  }
   list.addEventListener('click', (event) => {
-    if ((event.target as HTMLElement).closest('button')) { setOpen(false); toggle.focus(); }
+    if ((event.target as HTMLElement).closest('button')) { setOpen(false); active().focus(); }
   });
   document.addEventListener('pointerdown', (event) => {
-    if (!list.hidden && !(event.target as HTMLElement).closest('.lens-menu')) setOpen(false);
+    if (!list.hidden && !(event.target as HTMLElement).closest('.mode-slot')) setOpen(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !list.hidden) { setOpen(false); toggle.focus(); }
+    if (event.key === 'Escape' && !list.hidden) { setOpen(false); active().focus(); }
   });
   new MutationObserver(name).observe(list, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'aria-pressed', 'hidden'] });
   name();

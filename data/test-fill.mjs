@@ -142,11 +142,11 @@ const buttons = new Map();
 const button = id => {
   const listeners = [];
   const attrs = new Map([['aria-pressed', id === 'map-btn' ? 'true' : 'false']]);
-  return { hidden: false, dataset: {}, after(node) { node.follows = id; }, getAttribute: name => attrs.get(name),
+  return { hidden: false, dataset: {}, append(node) { node.follows = id; }, getAttribute: name => attrs.get(name),
     setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
     click: () => { for (const listener of listeners) listener(); } };
 };
-for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu']) buttons.set(id, button(id));
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
 globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
 try {
@@ -159,15 +159,15 @@ try {
   let invalidated = 0;
   const modes = initModes(() => invalidated++);
   const lensBeside = id => !el('lens-menu').hidden && el('lens-menu').follows === id;
-  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && lensBeside('learn-btn'), 'Learn starts on the map with its lens menu and no game or editing tools');
+  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && lensBeside('learn-slot'), 'Learn starts on the map with its lens menu and no game or editing tools');
   el('turns-btn').click();
-  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-btn'), 'Turn-based opens the board with its own lens menu and Conquest');
+  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Turn-based opens the board with its own lens menu and Conquest');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
   check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
-  check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-btn') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
+  check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-slot') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
 } finally { globalThis.document = oldDocument; globalThis.MutationObserver = oldObserver; }
 
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');

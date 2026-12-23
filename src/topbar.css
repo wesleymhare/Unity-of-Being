@@ -23,12 +23,14 @@ header#topbar { z-index: 45; gap: 12px; }
 #topbar .top-btn { height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #1d2832; color: var(--text);
   font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 #topbar .top-btn:hover, #topbar .top-btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass-lt); }
-#topbar #learn-btn { margin-left: auto; }
+#topbar #learn-slot { margin-left: auto; }
 #topbar #edit-btn.on-branch { color: #ffd98a; border-color: #d99a2b; }
-/* The lens menu is joined to the active mode's button (src/modes.ts moves it there). */
-#topbar .top-btn[aria-pressed="true"]:has(+ .lens-menu:not([hidden])) { border-radius: 8px 0 0 8px; }
-#topbar .top-btn[aria-pressed="true"] + .lens-menu { margin-left: -12px; }
-#topbar .top-btn[aria-pressed="true"] + .lens-menu .lens-toggle { border-color: var(--brass); border-left-color: var(--line); border-radius: 0 8px 8px 0; }
+/* A mode's lens list drops down under its button (src/modes.ts moves the menu into that button's slot). */
+.mode-slot { position: relative; }
+.mode-slot .lens-menu { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
+.mode-slot .lens-toggle { display: none; }
+.mode-slot .lens-list { position: static; }
+.top-caret { margin-left: 5px; font-size: 10px; opacity: .7; }
 /* Modes that are named but not built yet. Left off narrow screens, where the bar is full. */
 #topbar .top-btn.planned { opacity: .45; cursor: default; border-color: var(--line); color: var(--muted); }
 
@@ -40,7 +42,6 @@ header#topbar { z-index: 45; gap: 12px; }
 
 @media (max-width: 760px) {
   header#topbar { gap: 7px; padding: 0 8px; }
-  #topbar .top-btn[aria-pressed="true"] + .lens-menu { margin-left: -7px; }
   #topbar .top-btn { padding: 0 10px; }
   header#topbar .help-btn { margin-left: 0; }
   #topbar .top-btn.planned { display: none; }

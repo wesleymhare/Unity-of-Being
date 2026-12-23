@@ -24,7 +24,7 @@ stuff. worldbuild shouldnt have any rn." This supersedes the lens column in the 
 - Learn has no population or troops, no stat strip, and no game rows or AI fills (`src/learn.ts`).
 - Learn has every map lens again: Polities, Peoples, Societies, Ideologies, Worldviews, Biomes. Some are schematic
   or unaudited (see the 16 Dec entry below); the owner asked for them back. Painted and provinces stay out of Learn.
-- The lens menu sits beside the active mode's button. Learn lists the map lenses, Turn-based the tile lenses
+- The lens list drops down under the active mode's button (click it to open or close). Learn lists the map lenses, Turn-based the tile lenses
   (Polities, Terrain, Population, Per person, Food, Production, Wealth), Worldbuild has none.
 - Not built: a shared world across modes. Today a saved Edit world also shows on the map in Learn and in
   Turn-based tiles, and a Conquest is discarded when it ends.

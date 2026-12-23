@@ -10,6 +10,10 @@ change nothing else; they report a city problem in PROGRESS.md instead of fixing
 
 ## Modes (owner, 30 Nov 2026)
 
+**Owner, 22 Dec 2026: the modes are Learn (default), Turn-based and Worldbuild; Play is gone. Street and Text are planned.** Learn shows the sources' own figures again, without game values or AI fills. Read the top of [docs/MODES.md](docs/MODES.md); it supersedes the Play wording and the Unknown gate below. Era content for Text: [data/era-packs/README.md](data/era-packs/README.md).
+
+**Owner, 16 Dec 2026: Learn must be historical, with no guesstimates.** Supersedes the population/grid and all-lenses permissions below. Read docs/MODES.md, "Historical-only Learn" before changing Learn. Never fill its gaps from Play formulas, grid sums, interpolations, AI replies, economic conversions or heuristic classifications. Unaudited quantities read Unknown. Keep the display gate in src/learn.ts; do not mark a source observation reviewed without checking its source, date, scope and whether it is modeled/estimated.
+
 Learn (default: historical map, Map and Painted), Play (conquest, Map and Tiles) and Edit (all views): [docs/MODES.md](docs/MODES.md). Population stays visible in Learn; game yields belong to Play only.
 
 ## Cross-thread methods and handoff

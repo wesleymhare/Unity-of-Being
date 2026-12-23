@@ -10,13 +10,14 @@ import { USD_PER_GOLD } from './hex/board-data.ts';
 import { eraAt } from './history-eras.ts';
 import { TBD, type FillKey } from './tbd.ts';
 import { resourceAt, resourceLabel, resourceTitle } from './resource-values.ts';
+import type { PolityTier } from './polity-population.ts';
 
 export type FillRow = ProfileRow & { tbd?: FillKey };
 
 const number = (v: number): string => Math.round(v).toLocaleString('en-US');
 
 /** `tilePeople`: the polity's people summed over its tiles (src/polity-population.ts), used when nothing better is on record. */
-export function fillPolityRows(groups: ProfileGroup[], research: Research | null, qid: string | null, year: number, tilePeople?: number): ProfileGroup[] {
+export function fillPolityRows(groups: ProfileGroup[], research: Research | null, qid: string | null, year: number, tilePeople?: number, influenceTier?: PolityTier): ProfileGroup[] {
   const era = eraAt(year);
   const entry = qid ? research?.polities[qid] : undefined;
   const slot = era ? entry?.slots[era.id] : undefined;
@@ -66,7 +67,10 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
       if (!keep && row.label === 'Tech era' && slot?.techSrc) return { ...result, source: slot.techSrc };
       return row.label === 'Standing troops' ? { ...result, label: 'Troops' } : result;
     });
-    if (group.title === 'Government') rows.push(filled('Tier', 'tier', tier));
+    if (group.title === 'Government') {
+      rows.push(filled('Tier', 'tier', tier));
+      if (influenceTier) rows.push({ label: 'Influence tier', value: `${influenceTier.tier} · ${influenceTier.name}`, note: `game value: ${(influenceTier.share * 100).toFixed(1)}% of the world's people under polities; not a historical ranking` });
+    }
     if (group.title === 'Land and economy') rows.splice(1, 0, resourceRow('Production', 'production'), resourceRow('Luxuries', 'luxuries'));
     return { ...group, rows };
   });

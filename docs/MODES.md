@@ -1,4 +1,46 @@
-# Learn, Play and Edit (owner, 30 Nov 2026)
+# Modes: Learn, Turn-based, Worldbuild (owner, 22 Dec 2026)
+
+Owner: "maybe get rid of play mode and we'll just make tile mode a mode called turn-based we'll make painted a mode
+calleed worldbuild, and learn will be the deafult mode with historical data. other modes will have gusteimates for
+stuff." Also: "the learn mode stuff still has all the play mode values please remove all those and restore the
+originaldata". This supersedes the Learn / Play / Edit sections below.
+
+| Mode | Button | Views | Tools | Figures |
+| --- | --- | --- | --- | --- |
+| **Learn** (default) | `learn-btn` | Map, Polities only | none | the sources' own |
+| **Turn-based** | `turns-btn` | Tiles | Conquest | estimates and game values allowed |
+| **Worldbuild** | `world-btn` | opens Painted; Map, Painted, Tiles; every lens | Edit | invented |
+| **Street** (planned) | disabled | isometric sims and city builder | | invented streets |
+| **Text** (planned) | disabled | Invisible Hand, one pack per era (`data/era-packs/`) | | written per era |
+
+Folding Edit into Worldbuild was Claude's suggestion, built on the owner's "prepare UoB for these new modes".
+
+## Learn's figures now (22 Dec 2026)
+
+Learn shows what the named sources give (World Bank, Maddison, Wikidata, Wikipedia infobox, hand-curated), with
+the year in grey when it is the nearest one. It drops the game rows (Wealth, Tech era, Tier, Influence, Production,
+Luxuries, Happiness, Control, Food, GDP per person), tile-grid population sums and chat-model fills: those curated
+entries are skipped, so the row falls back to the original source (`historicalCurated` in `src/learn.ts`).
+This replaces the 16 Dec rule that a number needs a `historicalObservation` audit or reads Unknown, which blanked
+the original figures. Published reconstructions such as Maddison show again. Lenses other than Polities, Painted
+and provinces stay out of Learn, as before.
+
+## Earlier: Learn, Play and Edit (owner, 30 Nov 2026)
+
+## Historical-only Learn (owner, 16 Dec 2026)
+
+Owner: "learn we cant calculate stuff like that, gotta be historical. make sure theres no guesstimates in learn or anything like that". This supersedes the Learn population permission and all-lenses/Painted availability recorded below.
+
+- Learn now offers the source political Map only. Painted has invented fields/roads/ships and interpolated cities; Peoples has unaudited footprints/lineage tags; Societies, Ideologies and Worldviews use schematic networks or regional/era classification rules; Biomes uses a schematic climate model. Those views are withheld from Learn pending source audits, preserved in Edit. Direct old view/lens links cannot bypass Learn. Approximate generated provincial borders and inferred puppet labels are also withheld.
+- src/learn.ts filters the historical sheet independently of fillPolityRows. No tile-grid population sums, gold-equivalent game wealth, influence/tier scores, era-derived tech, control, happiness, research rates or unverified/AI fallbacks. The stat strip reads only this filtered sheet. Alternative figures are withheld rather than bypassing the filter.
+- A quantity needs an explicit `ProfileRow.historicalObservation` source audit and `figureYear` equal to the displayed year. Its source/date remain visible. A source name or `unverified: false` alone does not prove an observation. Current adapters do not set this new flag, so numerical rows remain Unknown until individually audited; no existing research is silently certified. National resource observations also need observed-versus-estimated provenance before Learn may use them.
+- **No Play resources in Learn (owner, 18 Dec 2026).** Food, Production, Luxuries, Wealth, Happiness, Tier, Influence, Control, Tech era and GDP per person are dropped from the Learn sheet entirely, not shown as Unknown, and the Learn stat strip is Population and Troops only. Play and Edit still read the unfiltered sheet and strip. Add a new game-only row label to `gameRows` in src/learn.ts.
+- Source-backed descriptive facts and the source political boundaries remain. This is not a historical certification of every Wikipedia sentence or boundary. Their original provenance/limitations remain; source audit is still needed before expanding Learn.
+- Next: audit existing source records for observed/estimated status, dates and territorial scope; extend the existing receiver/adapters to carry that evidence before enabling individual quantities or restoring a lens. Do not manufacture historical numbers to populate the UI.
+
+Checks: data/check.ps1 -Build; Learn regressions in data/test-fill.mjs cover audited observations, wrong years, models, grids, AI, game values, alternate readings and immutable inputs. Owner performs visual review.
+
+## Previous mode specification (superseded for Learn above)
 
 Owner: "we can keep pops outside of play too because they are historically accurate. play mode can just be for
 fun. maybe default mode is 'learn' mode? and then tile mode is only available in play. so polity, society, etc are

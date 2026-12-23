@@ -1,13 +1,123 @@
-// Which tiles are city tiles in each history era (docs/TILES.md, "City tiles").
+﻿// Which tiles are city tiles in each history era (docs/TILES.md, "City tiles").
 //   node data/build-city-tiles.mjs        -> public/data/hex/city-tiles.json
 // Inputs: data/cities/*.txt (hand-written, approximate), the recorded cities in hex/meta.json, the population
 // grids (to rank them) and src/data/history-eras.json. Writes nothing else.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Board, cityPopulation, decodePopulation } from '../src/hex/board-data.ts';
-import { hexAt, hexDistance, neighbours } from '../src/hex/grid.ts';
-import { cityTiles } from '../src/hex/cities.ts';
+import { CELLS, hexAt, hexDistance, neighbours, centerLngLat } from '../src/hex/grid.ts';
+import { BIG_FIGURE, cityTiles } from '../src/hex/cities.ts';
 
+/**
+ * Ordinary towns that serve almost nobody are dropped (owner, 18 Dec 2026: "an absurd amount of cities"). A town's
+ * catchment is the people on the tiles nearer to it than to any other city. From PRUNE_FROM on, an ordinary town
+ * (not great, not famed, no recorded figure of BIG_FIGURE) whose catchment holds under MIN_SHARE of the world's people is
+ * removed, lowest first, unless that would leave it more than FILL_KM from the nearest other city. Earlier eras keep
+ * every listed city: their lists are short, the places real, and their people grids too coarse to rank towns.
+ */
+const PRUNE_FROM = Number(process.env.PRUNE_FROM ?? 1573);
+const MIN_SHARE = Number(process.env.MIN_SHARE ?? 0.0001);
+const FILL_KM = 250, HEX_KM = 62.5;
+
+/**
+ * Gaps (owner, 18 Dec 2026: "big gaps"). From GAP_FILL_FROM on, people living more than FILL_KM from every city tile
+ * get one: the place of the pool (data/cities-pool, GeoNames) that serves most of the still-unserved people on and round
+ * its tile, repeatedly, until the best left would serve under GAP_MIN_SHARE of the era's people. Earlier eras are
+ * filled by hand (data/cities/gap-ancient.txt) because a modern town says nothing about 3000 BCE. A filled place is
+ * a density guess, like the gated Asian towns: where the grid puts people, the board shows somewhere for them to live.
+ */
+const GAP_FILL_FROM = Number(process.env.GAP_FILL_FROM ?? -336);
+const GAP_MIN_SHARE = Number(process.env.GAP_MIN_SHARE ?? 0.00003);
+
+function boardIndex(board) {
+  if (boardIndex.done) return boardIndex.done;
+  const hexOfSlot = new Int32Array(board.size), kmPerStep = new Float32Array(board.size);
+  for (let h = 0; h < board.slot.length; h++) if (board.slot[h] >= 0) { hexOfSlot[board.slot[h]] = h; kmPerStep[board.slot[h]] = HEX_KM * Math.cos((centerLngLat(h)[1] * Math.PI) / 180); }
+  return (boardIndex.done = { hexOfSlot, kmPerStep });
+}
+
+export function fillGaps(chosen, grid, board, pool, eraStart) {
+  const { hexOfSlot, kmPerStep } = boardIndex(board);
+  let total = 0;
+  for (let s = 0; s < board.size; s++) total += grid[s];
+  const dist = new Int32Array(CELLS).fill(-1), gap = new Uint8Array(board.size);
+  let edge = [];
+  for (const c of chosen) if (dist[c.h] < 0) { dist[c.h] = 0; edge.push(c.h); }
+  while (edge.length) {
+    const next = [];
+    for (const h of edge) neighbours(h, (j) => { if (j >= 0 && j < CELLS && dist[j] < 0) { dist[j] = dist[h] + 1; next.push(j); } });
+    edge = next;
+  }
+  for (let s = 0; s < board.size; s++) gap[s] = grid[s] && dist[hexOfSlot[s]] * kmPerStep[s] > FILL_KM ? 1 : 0;
+  const score = (p) => { let v = 0; for (const s of p.ring) if (gap[s]) v += grid[s]; return v; };
+  const open = pool.filter((p) => dist[p.h] * kmPerStep[board.slot[p.h]] > FILL_KM / 2)
+    .map((p) => ({ p, v: score(p) })).filter((x) => x.v > 0).sort((a, b) => b.v - a.v);
+  const added = [], floor = total * GAP_MIN_SHARE;
+  while (open.length) {
+    const top = open.shift();
+    top.v = score(top.p);
+    if (open.length && top.v < open[0].v) { // stale: put it back where its new score belongs
+      let lo = 0, hi = open.length;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (open[mid].v > top.v) lo = mid + 1; else hi = mid; }
+      open.splice(lo, 0, top);
+      continue;
+    }
+    if (top.v < floor) break;
+    const p = top.p;
+    if (dist[p.h] * kmPerStep[board.slot[p.h]] <= FILL_KM / 2) continue; // an earlier pick is now close
+    added.push({ name: p.name, lng: p.lng, lat: p.lat, h: p.h, great: false, famed: false, pop: 0, near: top.v, founded: eraStart, filled: true });
+    // The new city is a source: lower the distances it improves and clear the gaps that closes.
+    dist[p.h] = 0;
+    let wave = [p.h];
+    while (wave.length) {
+      const next = [];
+      for (const h of wave) neighbours(h, (j) => {
+        if (j < 0 || j >= CELLS || (dist[j] >= 0 && dist[j] <= dist[h] + 1)) return;
+        dist[j] = dist[h] + 1; next.push(j);
+        const s = board.slot[j];
+        if (s >= 0 && gap[s] && dist[j] * kmPerStep[s] <= FILL_KM) gap[s] = 0;
+      });
+      wave = next;
+    }
+  }
+  return added;
+}
+
+export function pruneByCatchment(chosen, grid, board) {
+  const hexOfSlot = pruneByCatchment.hexOfSlot ??= (() => { const a = new Int32Array(board.size); for (let h = 0; h < board.slot.length; h++) if (board.slot[h] >= 0) a[board.slot[h]] = h; return a; })();
+  let total = 0;
+  for (let s = 0; s < board.size; s++) total += grid[s];
+  const floor = total * MIN_SHARE;
+  let cities = chosen;
+  for (;;) {
+    const owner = new Int32Array(CELLS).fill(-1), seen = new Uint8Array(CELLS);
+    let edge = [];
+    cities.forEach((c, i) => { owner[c.h] = i; seen[c.h] = 1; edge.push(c.h); });
+    while (edge.length) {
+      const next = [];
+      for (const h of edge) neighbours(h, (j) => { if (j >= 0 && j < CELLS && !seen[j]) { seen[j] = 1; owner[j] = owner[h]; next.push(j); } });
+      edge = next;
+    }
+    const people = new Float64Array(cities.length);
+    for (let s = 0; s < board.size; s++) if (grid[s]) { const o = owner[hexOfSlot[s]]; if (o >= 0) people[o] += grid[s]; }
+    const weak = cities.map((c, i) => i).filter((i) => !cities[i].great && !cities[i].famed && cities[i].pop < BIG_FIGURE && people[i] < floor)
+      .sort((a, b) => people[a] - people[b]);
+    const drop = new Set(), dropped = [];
+    for (const i of weak) {
+      const c = cities[i], cos = Math.cos((centerLngLat(c.h)[1] * Math.PI) / 180);
+      // Not beside another town dropped this round (their catchments merge, so the figures are stale), and someone must be left to serve it.
+      if (dropped.some((d) => hexDistance(d.h, c.h) <= 8)) continue;
+      const near = cities.some((o, k) => k !== i && !drop.has(k) && hexDistance(o.h, c.h) * HEX_KM * cos <= FILL_KM);
+      if (!near) continue;
+      drop.add(i); dropped.push(c);
+    }
+    if (!drop.size) return cities;
+    cities = cities.filter((c, i) => !drop.has(i));
+  }
+}
+
+/** A generated place needs this many people on its tile and the six round it, in the era's grid, to be a city then. */
+const GATE_PEOPLE = Number(process.env.GATE_PEOPLE ?? 60000);
 /** A recorded figure this large makes a great city whatever the lists say. */
 const GREAT_FIGURE = 1e6;
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -82,7 +192,7 @@ export function build() {
   const eras = read('src/data/history-eras.json').eras;
   const borders = borderIndex(read('public/data/polities.geojson').features);
   const listed = readdirSync(`${root}/data/cities`).filter((f) => f.endsWith('.txt')).sort()
-    .flatMap((f) => parseCities(readFileSync(`${root}/data/cities/${f}`, 'utf8'), f));
+    .flatMap((f) => parseCities(readFileSync(`${root}/data/cities/${f}`, 'utf8'), f).map((c) => (f.startsWith('modern-') ? { ...c, gated: true } : c)));
   const grids = new Map();
   const gridNear = (year) => {
     const y = meta.popYears.reduce((a, b) => (Math.abs(b - year) < Math.abs(a - year) ? b : a));
@@ -105,6 +215,14 @@ export function build() {
     }
     return -1;
   };
+  // The gap pool (data/make-gap-pool.py): each place's own tile, and the tiles round it, as grid slots.
+  const pool = readFileSync(`${root}/data/cities-pool/geonames-pool.tsv`, 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).flatMap((l) => {
+    const [name, lat, lng] = l.split('\t'), h = onLand(Number(lng), Number(lat));
+    if (h < 0) return [];
+    const ring = [board.slot[h]];
+    neighbours(h, (j) => { if (board.slot[j] >= 0) ring.push(board.slot[j]); });
+    return [{ name, lat: Number(lat), lng: Number(lng), h, ring }];
+  });
   const key = (n) => n.normalize('NFKD').replace(/[^a-z]/gi, '').toLowerCase();
   const offBoard = new Set(), cities = [], index = new Map(), out = [], report = [];
   for (const era of eras) {
@@ -113,9 +231,11 @@ export function build() {
     for (const c of listed) {
       const great = c.great.some(([a, b]) => a <= era.end && b >= era.start);
       if (!great && !c.years.some(([a, b]) => a <= mid && b >= mid)) continue;
+      // Generated places (data/make-modern-cities.py) are towns today of unknown age: they appear in an era only where
+      // the population grid puts enough people on and round them (checked below, once the grid is read).
       const h = onLand(c.lng, c.lat);
       if (h < 0) { offBoard.add(c.name); continue; }
-      candidates.push({ name: c.name, lng: c.lng, lat: c.lat, h, great, famed: c.great.length > 0, pop: 0, founded: c.years[0][0] });
+      candidates.push({ name: c.name, lng: c.lng, lat: c.lat, h, great, famed: c.great.length > 0, pop: 0, founded: c.years[0][0], gated: !!c.gated && !great });
     }
     meta.cities.forEach((c, r) => {
       const pop = cityPopulation(c, mid);
@@ -130,7 +250,9 @@ export function build() {
       candidates.push({ name: c.n, lng: c.lng, lat: c.lat, h, great: pop.value >= GREAT_FIGURE, famed: false, pop: pop.value, founded: c.p[0], record: r });
     });
     for (const c of candidates) { const s = board.slot[c.h]; let near = grid[s]; neighbours(c.h, (j) => { const t = board.slot[j]; if (t >= 0) near += grid[t]; }); c.near = near; }
-    const chosen = cityTiles(candidates);
+    let chosen = cityTiles(candidates.filter((c) => !c.gated || c.near >= GATE_PEOPLE));
+    if (era.start >= PRUNE_FROM) chosen = pruneByCatchment(chosen, grid, board);
+    if (era.start >= GAP_FILL_FROM) chosen = [...chosen, ...fillGaps(chosen, grid, board, pool, mid)];
     out.push({
       id: era.id, from: era.start, to: era.end,
       tiles: chosen.map((c) => {
@@ -142,7 +264,7 @@ export function build() {
         return [index.get(id), c.great ? 1 : 0];
       }),
     });
-    report.push({ era: era.id, from: era.start, to: era.end, candidates: candidates.length, tiles: chosen.length, great: chosen.filter((c) => c.great).length });
+    report.push({ era: era.id, from: era.start, to: era.end, pool: candidates.map((c) => [c.lng, c.lat, c.gated && c.near < GATE_PEOPLE ? 0 : 1]), candidates: candidates.length, filled: chosen.filter((x) => x.filled).length, tiles: chosen.length, great: chosen.filter((c) => c.great).length });
   }
   // Keep only the records alive in an era where the city is a tile: the rest can never own it.
   const props = read('public/data/polities-props.json'), used = cities.map(() => []);
@@ -154,6 +276,8 @@ export function build() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1].replace(/\//g, process.platform === 'win32' ? '\\' : '/')) {
   const { data, report, listed, offBoard } = build();
   writeFileSync(`${root}/public/data/hex/city-tiles.json`, `${JSON.stringify(data)}\n`);
-  console.table(report);
+  console.table(report.map(({ pool, ...r }) => r));
   console.log(`${listed} hand-listed places, ${data.cities.length} distinct city tiles used; no land tile within two steps: ${offBoard.length} (${offBoard.slice(0, 25).join(', ')})`);
 }
+
+

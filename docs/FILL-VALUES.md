@@ -1,5 +1,7 @@
 # Values ChatGPT fills (29 Nov 2026)
 
+**16 Dec owner correction — Learn is historical only.** The older permissions below to show grid population, estimates, allocated output and resource fallbacks do not apply to Learn. Its independent display gate in src/learn.ts requires audited observations and their actual dates; unreviewed quantities remain Unknown. Game yields stay in Play. See docs/MODES.md, Historical-only Learn. Existing source data is preserved; a citation alone is not proof a number was observed rather than modeled.
+
 ## Latest owner definitions (29 Nov 2026)
 
 **30 November national resource readings.** The owner asked to show the gathered resource values. Existing polity and tile cards show dated source readings in published units. Production uses industry value added as a percentage of GDP. Food is the sum of matched wheat, corn and milled rice output in metric tonnes for one marketing year. Luxuries uses recorded gold mine output in metric tonnes. The tile strip marks these amounts as polity figures. The application uses the map identity at the source year and clips display to its map interval and era. Food and luxury coverage reflects the recorded commodity subtotal. The proposed conversion below applies to future game yields. Browse-time resource readings do not alter those yields.

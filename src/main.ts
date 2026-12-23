@@ -11,7 +11,8 @@ import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { initModes } from './modes.ts';
-import { polityPeopleAt, type PolityPopulation } from './polity-population.ts';
+import { historicalCurated, learnRows, learnStats } from './learn.ts';
+import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
 import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
 import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
@@ -166,9 +167,8 @@ const num = (key: string, fallback: number): number => {
   return Number.isFinite(value) ? value : fallback;
 };
 let year = clamp(Math.round(num('year', 150)), MIN_YEAR, MAX_YEAR);
-// Old links used lens=civilizations; the lens is called Peoples since 13 Nov 2026.
-const requestedLens = (params.get('lens') === 'civilizations' ? 'peoples' : params.get('lens')) as Lens | null;
-let activeLens: Lens = requestedLens && LENSES.includes(requestedLens) ? requestedLens : 'polities';
+// Historical-only Learn does not accept unaudited lens/view overrides from old links.
+let activeLens: Lens = 'polities'; // Learn starts with the sourced political map; unaudited lenses stay in Edit.
 let selectedKey = -1;
 let selectedProps: Props | null = null;
 
@@ -508,7 +508,7 @@ const polityLabels = new LabelLayer<Props>(map, (p, event) => {
     return;
   }
   // A polity with provinces lists them.
-  overlapSet = [p, ...subProps.filter((item) => item.p === p.n && activeAt(item))].slice(0, 60);
+  overlapSet = [p, ...subProps.filter((item) => document.body.dataset.mode !== 'learn' && item.p === p.n && activeAt(item))].slice(0, 60);
   openPanel(p);
 });
 const activeAt = (item: Props): boolean => item.s <= year && item.e >= year;
@@ -519,7 +519,7 @@ const subLabels = new LabelLayer<Props>(map, (p, event) => {
   openPanel(p);
 }, 1);
 subLabels.minZoom = SUB_ZOOM;
-subLabels.suppress = (f) => mergedNames.includes(f.p as string);
+subLabels.suppress = (f) => document.body.dataset.mode === 'learn' || mergedNames.includes(f.p as string);
 const classLabels = (): boolean => activeLens === 'ideologies' || activeLens === 'worldviews';
 polityLabels.suppress = (f) => {
   if (classLabels()) {
@@ -528,7 +528,7 @@ polityLabels.suppress = (f) => {
     return !!f.g || themeVerdicts.get(f.k)?.theme.id === 'unclassified';
   }
   if (activeLens === 'polities' && mergedGone.has(f.k)) return true;
-  return map.getZoom() >= SUB_ZOOM && subParents.has(f.n);
+  return document.body.dataset.mode !== 'learn' && map.getZoom() >= SUB_ZOOM && subParents.has(f.n);
 };
 // Ideologies and Worldviews write the ideology or worldview on the map (hover shows the polity).
 polityLabels.text = (f) => (classLabels() ? themeVerdicts.get(f.k)?.theme.name ?? null : null);
@@ -1194,7 +1194,16 @@ function altsBlock(alts: NonNullable<ProfileRow['alts']>): HTMLElement {
   return details;
 }
 
+/** Learn is the default, also before the mode switch is wired; an open editor is never Learn. */
+function inLearn(): boolean {
+  return !editActive && (document.body.dataset.mode ?? 'learn') === 'learn';
+}
+
 function drawSheet(groups: ProfileGroup[], fineText: string): void {
+  if (inLearn()) {
+    groups = learnRows(groups);
+    if (fineText === POLITY_FINE) fineText = LEARN_FINE;
+  }
   pProfile.replaceChildren();
   for (const group of groups) {
     const section = document.createElement('section');
@@ -1245,6 +1254,8 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
 
 const POLITY_FINE =
   'TBD marks a value still to be filled. Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say; rows in a dimmer label come straight from the Wikipedia infobox. Sources: curated figures, World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
+const LEARN_FINE =
+  'Dashes mean no figure is on record. Years in grey are the nearest year with data. “Also reported” lists what other sources say. Sources: World Bank (CC BY 4.0, modern states), Maddison Project (CC BY 4.0, from 1 CE), Wikidata (CC0), Wikipedia infobox (CC BY-SA). Game values and AI-filled figures are not shown in Learn.';
 const GENERIC_FINE =
   'Only rows with data are listed. “Also reported” lists what other sources say; every Wikipedia infobox row is kept. Sources: this project’s curated data, Wikidata (CC0), Wikipedia infobox (CC BY-SA).';
 
@@ -1252,18 +1263,20 @@ const GENERIC_FINE =
 function renderSheet(): void {
   if (profileActive) {
     if (!panelProfile) return; // the dash skeleton stays up until the data arrives
-    const groups = fillPolityRows(buildSheet({
+    const baseGroups = buildSheet({
       year,
       data: panelProfile.data,
       wb: panelProfile.wb,
       maddison: panelProfile.maddison,
-      curated: panelProfile.curated,
+      curated: inLearn() ? historicalCurated(panelProfile.curated) : panelProfile.curated,
       realm: panelProfile.realm,
       infobox: panelInfobox ?? undefined,
       leaders: panelProfile.leaders,
-    }), panelResearch, panelProfile.qid, year, polityPeopleAt(panelPopulation, panelProfile.qid, year));
+    });
+    const learning = inLearn();
+    const groups = learning ? learnRows(baseGroups) : fillPolityRows(baseGroups, panelResearch, panelProfile.qid, year, polityPeopleAt(panelPopulation, panelProfile.qid, year), polityTierAt(panelPopulation, panelProfile.qid, year));
     drawSheet(groups, POLITY_FINE);
-    pStats.innerHTML = statStripHtml(polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
+    pStats.innerHTML = statStripHtml(learning ? learnStats(groups) : polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
     return;
   }
   if (!panelSheet) return;
@@ -2029,7 +2042,7 @@ function openPanel(p: Props): void {
   pName.textContent = name;
   pName.title = name;
   // Puppets (src/hex/puppets.ts): a realm member names its overlord in the slider year.
-  const headId = activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
+  const headId = document.body.dataset.mode !== 'learn' && activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
   const head = headId === undefined ? undefined : basePolityProps.find((x) => !x.g && x.s <= year && year <= x.e && (x.q || x.n) === headId);
   pYears.textContent = province ? `Part of ${p.p} · ${p.era}` : head ? `Puppet of ${head.n} · ${fmtRange(p.s, p.e)}` : fmtRange(p.s, p.e);
   pKind.textContent = province ? 'Province' : civilizations ? 'People' : societies ? 'Society' : p.g ? 'Realm' : 'Polity';
@@ -2195,7 +2208,7 @@ function setLensVisibility(): void {
   for (const lens of LENSES) {
     const visibility = lens === activeLens ? 'visible' : 'none';
     for (const id of LENS_LAYERS[lens]) {
-      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visibility);
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', document.body.dataset.mode === 'learn' && id.startsWith('sub-') ? 'none' : visibility);
     }
   }
 }
@@ -2214,8 +2227,9 @@ function updateLensButtons(): void {
 }
 
 function setLens(next: Lens): void {
+  if (!editActive && document.body.dataset.mode !== 'world' && next !== 'polities') return;
   if (next === activeLens) return;
-  // Play shows polities only (owner, 27 Nov 2026).
+  // A running conquest shows polities only (owner, 27 Nov 2026).
   if (next !== 'polities' && conquest?.active()) return;
   if (!dataReady) {
     // Still loading: a click used to be dropped silently, so the lens looked broken. Remember the
@@ -3166,9 +3180,8 @@ map.on('load', async () => {
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
-    initModes();
-    if (params.get('tiles') === '1') void tiles.toggle(true);
-    else if (params.get('painted') === '1' && activeLens === 'polities') painted.toggle(true);
+    initModes(() => { closePanel(); if (!editActive && !conquest?.active()) setLens('polities'); setLensVisibility(); relabel(); });
+    setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);
     relabel();

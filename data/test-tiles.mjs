@@ -189,17 +189,46 @@ for (const era of tiles.eras) {
     const h = tiles.cities[i][1], s = board.slot[h];
     if (s < 0 || !board.isLand(s)) onLand = false;
     if (used.has(h)) oneEach = false;
-    used.set(h, great);
+    // Great cities, and cities with a recorded figure of C.BIG_FIGURE or more, may stand beside another city.
+    const mid = Math.round((era.from + era.to) / 2), rec = tiles.cities[i][4];
+    used.set(h, great === 1 || (rec >= 0 && (D.cityPopulation(meta.cities[rec], Math.max(-5000, mid))?.value ?? 0) >= C.BIG_FIGURE));
   }
-  for (const [h, great] of used) G.neighbours(h, (j) => { if (used.has(j) && !(great && used.get(j))) spaced = false; });
+  for (const [h, free] of used) G.neighbours(h, (j) => { if (used.has(j) && !free && !used.get(j)) spaced = false; });
 }
 check(onLand && oneEach, 'every city tile is land and holds one city');
-check(spaced, 'city tiles are never side by side unless both are great cities');
+check(spaced, 'city tiles are never side by side unless one is a great or very large city');
+check(C.minDistanceAt(G.hexAt(0, 0)) === 2 && C.minDistanceAt(G.hexAt(10, 50)) === 3 && C.minDistanceAt(G.hexAt(10, 62)) === 4, 'ordinary cities keep about the same distance in km at every latitude');
 const at = (y) => C.citiesAt(tiles, y).map((c) => c.name);
 check(['Rome', 'Cairo', 'London', 'Delhi', 'Beijing'].every((n) => at(1500).includes(n)), 'well-known cities are city tiles in 1500');
 check(['New York', 'Tokyo', 'Sydney', 'Lagos', 'Lima'].every((n) => at(2026).includes(n)), 'well-known cities are city tiles now');
 check(JSON.stringify(at(1350)) === JSON.stringify(at(1572)), 'the city set is the same all through an era');
 check(at(2026).length > 2000 && at(1500).length > 900 && at(-200000).length === 0, 'far more city tiles than before, none before there were towns');
+// Gaps and crowding (docs/TILES.md, "City gaps and crowding"): measured on the era's own population grid.
+{
+  const { measure, GAP_KM } = await import(pathToFileURL(`${repo}/data/audit-cities-gaps.mjs`).href);
+  const hexOfSlot = new Int32Array(board.size);
+  for (let h = 0; h < board.slot.length; h++) if (board.slot[h] >= 0) hexOfSlot[board.slot[h]] = h;
+  const stats = (id) => {
+    const era = tiles.eras.find((e) => e.id === id), mid = Math.round((era.from + era.to) / 2);
+    const y = meta.popYears.reduce((a, b) => (Math.abs(b - mid) < Math.abs(a - mid) ? b : a));
+    const grid = D.decodePopulation(buf(`hex/pop/${y}.bin`), board.size);
+    const { dist, owner } = measure(board, grid, era.tiles.map(([i]) => tiles.cities[i][1]), era.tiles.map(([i]) => i));
+    let total = 0, far = 0;
+    const served = new Map();
+    for (let s = 0; s < board.size; s++) {
+      const p = grid[s]; if (!p) continue;
+      const h = hexOfSlot[s], km = dist[h] * 62.5 * Math.cos((G.centerLngLat(h)[1] * Math.PI) / 180);
+      total += p; if (km > GAP_KM) far += p;
+      served.set(owner[h], (served.get(owner[h]) ?? 0) + p);
+    }
+    const redundant = era.tiles.filter(([i, great]) => !great && (served.get(i) ?? 0) < (total / era.tiles.length) * 0.15).length;
+    return { far: far / total, redundant: redundant / era.tiles.length };
+  };
+  const [e2026, e1500, e1000, ePre] = ['history-45', 'history-39', 'history-37', 'history-35'].map(stats);
+  check(e2026.far < 0.01 && e1500.far < 0.03 && e1000.far < 0.04, 'from 843 CE under 4% of the people live more than 250 km from a city tile');
+  check(ePre.far < 0.25, 'in 600-337 BCE under a quarter of the people live more than 250 km from a city tile (hand-listed sites only)');
+  check(e2026.redundant < 0.15, 'in 2026 under 15% of ordinary towns serve almost nobody');
+}
 let owned = true, coastal = 0;
 for (const year of [-2000, 100, 750, 1500, 1800, 1950, 2020]) {
   const before = board.ownersAt(year, props), after = C.applyCityOwners(tiles, board, year, props, Int32Array.from(before));

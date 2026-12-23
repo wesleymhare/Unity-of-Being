@@ -150,7 +150,7 @@ Jamestown New York 42.10 -79.24 1810
 Newark 40.74 -74.17 1666
 Trenton 40.22 -74.76 1679
 Atlantic City 39.36 -74.42 1854
-Philadelphia 39.95 -75.17 1682 *1750:1830
+Philadelphia 39.95 -75.17 1682 *1750:1830,1850:
 Pittsburgh 40.44 -80.00 1758
 Harrisburg 40.27 -76.88 1785
 Lancaster 40.04 -76.31 1730

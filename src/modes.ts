@@ -1,47 +1,72 @@
 /**
- * Learn, Play and Edit (owner, 30 Nov 2026: "default mode is 'learn' mode... tile mode is only available in
- * play... painted can be in edit and learn, but not play"; agreed split in docs/MODES.md).
+ * Learn, Turn-based and Worldbuild (owner, 22 Dec 2026: "get rid of play mode... make tile mode a mode called
+ * turn-based... painted a mode called worldbuild, and learn will be the default mode"; docs/MODES.md).
+ * Street and Text are named in the top bar and not built yet.
  *
- * The mode follows the existing Play (conquest) and Edit buttons: Edit when the edit panel is open, Play while a
- * conquest runs, otherwise Learn. Each mode offers only its views:
- *   Learn  Map and Painted, every lens            (Tiles hidden)
- *   Play   Map and Tiles, polities lens (main.ts)  (Painted hidden)
- *   Edit   Map, Painted and Tiles
+ * Each mode brings its own view and tools:
+ *   Learn       the map, Polities only (historical figures; see src/learn.ts)
+ *   Turn-based  the tile board, with the Conquest button
+ *   Worldbuild  opens painted; Map, Painted and Tiles, every lens, with the Edit button
  */
-export type Mode = 'learn' | 'play' | 'edit';
+export type Mode = 'learn' | 'turns' | 'world';
 
 const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
-  learn: { painted: true, tiles: false },
-  play: { painted: false, tiles: true },
-  edit: { painted: true, tiles: true },
+  learn: { painted: false, tiles: false },
+  turns: { painted: false, tiles: true },
+  world: { painted: true, tiles: true },
 };
 
-export function initModes(): { mode: () => Mode } {
+export function initModes(onChange: () => void = () => {}): { mode: () => Mode } {
   const byId = (id: string) => document.getElementById(id) as HTMLButtonElement;
-  const learn = byId('learn-btn'), play = byId('conquest-btn'), edit = byId('edit-btn');
+  const learn = byId('learn-btn'), turns = byId('turns-btn'), world = byId('world-btn');
+  const conquest = byId('conquest-btn'), edit = byId('edit-btn');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn');
+  const viewSwitch = byId('view-switch');
   const pressed = (b: HTMLElement): boolean => b.getAttribute('aria-pressed') === 'true';
+  let chosen: Mode = 'learn';
   let mode: Mode = 'learn';
 
   const sync = (): void => {
-    mode = pressed(edit) ? 'edit' : pressed(play) ? 'play' : 'learn';
-    learn.setAttribute('aria-pressed', String(mode === 'learn'));
+    const previous = mode;
+    // An open editor or a running conquest says which mode this is, however it was started.
+    if (pressed(edit)) chosen = 'world';
+    else if (pressed(conquest)) chosen = 'turns';
+    mode = chosen;
+    for (const [button, its] of [[learn, 'learn'], [turns, 'turns'], [world, 'world']] as const) {
+      button.setAttribute('aria-pressed', String(mode === its));
+    }
     document.body.dataset.mode = mode;
+    conquest.hidden = mode !== 'turns';
+    edit.hidden = mode !== 'world';
+    viewSwitch.hidden = mode !== 'world';
     const allowed = VIEWS[mode];
     paintedBtn.hidden = !allowed.painted;
     tilesBtn.hidden = !allowed.tiles;
     // A view the mode does not offer goes back to the map.
     if ((!allowed.painted && pressed(paintedBtn)) || (!allowed.tiles && pressed(tilesBtn))) mapBtn.click();
+    for (const button of document.querySelectorAll<HTMLButtonElement>('.lens-btn')) {
+      button.hidden = mode !== 'world' && button.dataset.lens !== 'polities';
+    }
+    if (previous !== mode) onChange();
   };
-  learn.addEventListener('click', () => {
-    if (pressed(edit)) edit.click();
-    if (pressed(play)) play.click();
+
+  const enter = (next: Mode): void => {
+    const changed = next !== mode;
+    if (next !== 'world' && pressed(edit)) edit.click();
+    if (next !== 'turns' && pressed(conquest)) conquest.click();
+    chosen = next;
     sync();
-  });
-  // Play from Edit: close the editor first, so the two never run together.
-  play.addEventListener('click', () => { if (pressed(edit) && !pressed(play)) edit.click(); }, { capture: true });
+    // Turn-based reopens the board each time, so a failed load can be retried.
+    if (next === 'learn') mapBtn.click();
+    else if (next === 'turns') tilesBtn.click();
+    else if (changed) paintedBtn.click();
+  };
+  learn.addEventListener('click', () => enter('learn'));
+  turns.addEventListener('click', () => enter('turns'));
+  world.addEventListener('click', () => enter('world'));
+
   const watch = new MutationObserver(sync);
-  for (const b of [play, edit, paintedBtn, tilesBtn]) watch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
+  for (const b of [conquest, edit, paintedBtn, tilesBtn]) watch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
   sync();
   return { mode: () => mode };
 }

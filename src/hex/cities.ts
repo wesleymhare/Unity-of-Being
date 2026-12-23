@@ -4,9 +4,21 @@
  * era, baked by data/build-city-tiles.mjs; Tiles and Painted read the same file. No DOM.
  */
 
-/** Steps between two ordinary city tiles, and between a great city and anything else on the board. */
+import { centerLngLat, hexDistance, neighbours } from './grid.ts';
+
+/** Steps between two ordinary city tiles on the equator, and between a great city and anything else on the board. */
 export const CITY_MIN_DISTANCE = 2;
-import { hexDistance, neighbours } from './grid.ts';
+/** A recorded figure this large may sit next to another city, as a great one does (Jeddah beside Mecca, Liege beside Cologne). */
+export const BIG_FIGURE = 250_000;
+/**
+ * The board is a Mercator grid, so a tile is narrower in km the nearer a pole (a tile at 50 degrees is about two
+ * thirds as wide as at the equator). Ordinary cities keep about the same distance in km everywhere (owner, 30 Nov:
+ * "not too many nor too little"): 2 steps in the tropics, 3 from about 37 degrees, 4 from about 54.
+ */
+export function minDistanceAt(h: number): number {
+  const lat = Math.abs(centerLngLat(h)[1]);
+  return Math.max(CITY_MIN_DISTANCE, Math.round(CITY_MIN_DISTANCE / Math.cos((Math.min(lat, 70) * Math.PI) / 180)));
+}
 import type { Board, PolityRecord } from './board-data.ts';
 
 export interface Candidate { name: string; h: number; great: boolean; famed?: boolean; pop: number; near: number; founded: number }
@@ -21,12 +33,13 @@ export function cityTiles<T extends Candidate>(candidates: T[]): T[] {
     || a.founded - b.founded || (a.name < b.name ? -1 : a.name > b.name ? 1 : a.h - b.h));
   const taken = new Set<number>(), closed = new Set<number>(), chosen: T[] = [];
   for (const c of ranked) {
-    if (taken.has(c.h) || (!c.great && closed.has(c.h))) continue;
+    if (taken.has(c.h) || (!c.great && c.pop < BIG_FIGURE && closed.has(c.h))) continue;
     chosen.push(c);
     taken.add(c.h);
     let edge = [c.h];
     closed.add(c.h);
-    for (let step = 1; step < CITY_MIN_DISTANCE; step++) {
+    const keep = minDistanceAt(c.h);
+    for (let step = 1; step < keep; step++) {
       const next: number[] = [];
       for (const h of edge) neighbours(h, (j) => { if (hexDistance(c.h, j) === step) { next.push(j); closed.add(j); } });
       edge = next;

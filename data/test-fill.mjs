@@ -5,6 +5,8 @@ import { fillPolityRows, polityStats } from '../src/polity-fill.ts';
 import { statStripHtml, shortNumber } from '../src/stat-strip.ts';
 import { eraAt } from '../src/history-eras.ts';
 import { resourceAt } from '../src/resource-values.ts';
+import { historicalCurated, learnRows, learnStats } from '../src/learn.ts';
+import { initModes } from '../src/modes.ts';
 
 let failed = 0;
 const check = (ok, name) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}`); if (!ok) failed++; };
@@ -102,7 +104,7 @@ const reviewedRows = fillPolityRows(reviewedInput, annual, 'Q142', 2022);
 check(flat(reviewedRows).get('Wealth').value === 'reviewed custom reading' && polityStats(reviewedRows, annual, 'Q142', 2022).find((s) => s.label === 'Wealth').value === 'reviewed custom reading', 'a reviewed existing wealth value stays protected and agrees with its strip');
 
 // Population from the tiles (src/polity-population.ts): fills an empty row, never replaces a recorded one.
-const { polityPeopleAt } = await import('../src/polity-population.ts');
+const { polityPeopleAt, polityTierAt } = await import('../src/polity-population.ts');
 const popData = JSON.parse(read('public/data/hex/polity-pop.json'));
 const fromTiles = polityPeopleAt(popData, 'Q142', 2025);
 const tileRows = fillPolityRows(sheet(), null, 'Q142', 2025, fromTiles), tileRow = flat(tileRows).get('Population');
@@ -112,6 +114,67 @@ const recorded = sheet();
 recorded[1].rows[0] = { label: 'Population', value: '16,000,000', number: 16e6 };
 check(flat(fillPolityRows(recorded, null, 'Q142', 2025, fromTiles)).get('Population').value === '16,000,000', 'a recorded population is kept');
 check(polityPeopleAt(popData, 'Q30', 1960) > 0 && polityPeopleAt(popData, 'Qnone', 1500) === undefined, 'tile sums blend between grid years');
+
+const learnInput = [{ title: 'People', rows: [
+  { label: 'Population', value: '100', number: 100, source: 'Maddison Project', figureYear: 1499, note: 'c. 1499 CE',
+    alts: [{ text: '900', source: 'AI-filled' }, { text: '120', source: 'Wikidata' }] },
+  { label: 'Languages', value: 'Latin', source: 'Wikidata / Wikipedia infobox' },
+  { label: 'Grid population', value: '≈ 300', number: 300, source: 'HYDE 3.x population grid' },
+  { label: 'AI total', value: '400', number: 400, source: 'Link (AI-filled, unverified)', unverified: true },
+  { label: 'Standing troops', value: '2,000 personnel', number: 2000, source: 'World Bank', figureYear: 1499 },
+] }, { title: 'Land and economy', rows: [
+  { label: 'Wealth', value: '100 gold-equivalent', source: 'GDP conversion' },
+  { label: 'Influence tier', value: 'Hegemon' },
+  { label: 'Tech era', value: 'Renaissance' },
+] }];
+const historical = learnRows(learnInput);
+const historyRows = flat(historical);
+check(historyRows.get('Population').value === '100' && historyRows.get('Population').note === 'c. 1499 CE' && historyRows.get('Languages').value === 'Latin', 'Learn keeps the original sourced figures and their years');
+check(['Grid population', 'AI total'].every(label => historyRows.get(label).value === '—'), 'Learn blanks grid sums and AI fills');
+check(!historyRows.has('Wealth') && !historyRows.has('Influence tier') && !historyRows.has('Tech era'), 'Learn omits converted game wealth, influence tiers and tech classifications');
+check(historyRows.get('Population').alts.length === 1 && historyRows.get('Population').alts[0].text === '120', 'Learn keeps other sources and drops AI alternatives');
+check(learnStats(historical).map(stat => `${stat.label}=${stat.value}`).join() === 'Population=100,Troops=2,000', 'the Learn strip is Population and Troops only');
+check(learnInput[0].rows[0].alts.length === 2, 'Learn does not mutate data used by the other modes');
+const curatedFixture = { population: [{ y: 1500, v: 'about 5 million', by: 'ai' }, { y: 1400, v: '4 million' }] };
+check(historicalCurated(curatedFixture).population.length === 1 && curatedFixture.population.length === 2, 'Learn reads curated figures without the chat-model ones');
+const published = JSON.parse(read('public/data/polity-stats.json'));
+check(Object.values(published).every(entry => Object.values(historicalCurated(entry)).every(list => list.every(item => item.by !== 'ai'))), 'no published AI figure reaches Learn');
+
+// Exercise real mode transitions with a small DOM fixture; no desktop/browser control.
+const oldDocument = globalThis.document, oldObserver = globalThis.MutationObserver;
+let syncModes;
+const buttons = new Map();
+const button = id => {
+  const listeners = [];
+  const attrs = new Map([['aria-pressed', id === 'map-btn' ? 'true' : 'false']]);
+  return { hidden: false, dataset: {}, getAttribute: name => attrs.get(name),
+    setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
+    click: () => { for (const listener of listeners) listener(); } };
+};
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch']) buttons.set(id, button(id));
+const lensFixture = ['polities', 'peoples', 'societies', 'ideologies', 'worldviews', 'biomes'].map(lens => ({ hidden: false, dataset: { lens } }));
+globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => lensFixture };
+globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
+try {
+  const el = id => buttons.get(id);
+  const pressed = (id, on) => el(id).setAttribute('aria-pressed', String(on));
+  const is = id => el(id).getAttribute('aria-pressed') === 'true';
+  const view = name => { pressed('map-btn', name === 'map'); pressed('painted-btn', name === 'painted'); pressed('tiles-btn', name === 'tiles'); };
+  for (const id of ['edit-btn', 'conquest-btn']) el(id).addEventListener('click', () => pressed(id, !is(id)));
+  for (const name of ['map', 'painted', 'tiles']) el(`${name}-btn`).addEventListener('click', () => view(name));
+  let invalidated = 0;
+  const modes = initModes(() => invalidated++);
+  const onlyPolities = () => lensFixture.every(b => b.hidden === (b.dataset.lens !== 'polities'));
+  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && onlyPolities(), 'Learn starts on the map with no game or editing tools');
+  el('turns-btn').click();
+  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden, 'Turn-based opens the board and offers Conquest');
+  pressed('conquest-btn', true); syncModes();
+  el('world-btn').click();
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && lensFixture.every(b => !b.hidden), 'Worldbuild ends a conquest, paints, and offers Edit and every lens');
+  pressed('edit-btn', true); syncModes();
+  el('learn-btn').click();
+  check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && onlyPolities() && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
+} finally { globalThis.document = oldDocument; globalThis.MutationObserver = oldObserver; }
 
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');
 process.exit(failed ? 1 : 0);

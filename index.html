@@ -27,13 +27,17 @@
         <div id="tile-lenses" role="group" aria-label="Tile lens" hidden></div>
       </div>
     </div>
-    <button id="learn-btn" class="top-btn" type="button" aria-pressed="true" aria-label="Learn: the historical map" title="Learn: the historical map, with every lens and the painted view"><span class="top-ico" aria-hidden="true">📖</span><span class="top-txt">Learn</span></button>
-    <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" aria-label="Play: conquest" title="Play: conquest, as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Play</span></button>
-    <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" aria-label="Edit mode: alt-history worlds" title="Edit mode: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
+    <button id="learn-btn" class="top-btn" type="button" aria-pressed="true" aria-label="Learn: the historical map" title="Learn: the historical map"><span class="top-ico" aria-hidden="true">📖</span><span class="top-txt">Learn</span></button>
+    <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Turn-based: the year as a hex board, with conquest" title="Turn-based: the year as a hex board, with conquest"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Turn-based</span></button>
+    <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Worldbuild: the painted world and your own alt-history" title="Worldbuild: the painted world and your own alt-history"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Worldbuild</span></button>
+    <button id="street-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Street: not built yet" title="Street: not built yet"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>
+    <button id="text-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Text: not built yet" title="Text: not built yet"><span class="top-ico" aria-hidden="true">¶</span><span class="top-txt">Text</span></button>
+    <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
+    <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
     <button id="help-btn" class="help-btn" type="button" aria-label="Help and sources" aria-expanded="false" aria-controls="help">?</button>
   </header>
 
-  <div id="view-switch" role="group" aria-label="Map, painted or tiles view">
+  <div id="view-switch" role="group" aria-label="Map, painted or tiles view" hidden>
     <button id="map-btn" type="button" aria-pressed="true" title="The regular map">Map</button>
     <button id="painted-btn" type="button" aria-pressed="false" title="Polities over a hand-painted world">Painted</button>
     <button id="tiles-btn" type="button" aria-pressed="false" title="The year as a hex board">⬡ Tiles</button>
@@ -226,7 +230,7 @@
         <li>Zoom in to see the provinces inside big polities and local identities inside peoples.</li>
         <li>In Societies, click a kind in the legend to hide or show it.</li>
         <li>In Peoples, a click lists every identity you stand inside; none sits above the others.</li>
-        <li><b>Edit</b> opens alt-history worlds: rename, recolour, change the years of, or remove a polity, and save the world in your browser. <b>Tiles</b> (top right of the map) shows the year as a hex board, and <b>Play</b> starts a conquest. Planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
+        <li><b>Learn</b> is the historical map. <b>Turn-based</b> shows the year as a hex board, where <b>Conquest</b> starts a game. <b>Worldbuild</b> paints the world, and its <b>Edit</b> button opens alt-history worlds: rename, recolour, change the years of, or remove a polity, and save the world in your browser. <b>Street</b> and <b>Text</b> are planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
       </ul>
       <h3>Sources</h3>
       <ul class="sources">

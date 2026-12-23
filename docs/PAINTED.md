@@ -1,5 +1,7 @@
 # Painted view
 
+**16 Dec 2026: withheld from Learn.** The owner requires historical material without guesstimates. This view contains invented roads/fields/ships and reconstructed city displays; it remains in Edit. See docs/MODES.md, Historical-only Learn. Do not restore it to Learn until its historical content is audited or its invented/reconstructed layers are removed there.
+
 Owner, 27 Nov 2026: the map should "look like the inkarnate", then "just like the tamriel thing
 stylistically" (reference: a painted Inkarnate-style map of Tamriel). Style only: all art is ours, drawn in
 code; nothing from Inkarnate or any game.

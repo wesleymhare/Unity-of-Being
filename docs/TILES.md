@@ -307,3 +307,52 @@ with a legend card; art is hidden.
 - Climate through time is the Biomes lens's rough regional model, not a reconstruction.
 - GDP per person follows present-day borders; cities after 2000 hold their 2000 figure.
 - Phone layout checked at 375 px wide on 27 Nov (panel and legend fit); not tested on a real device.
+
+## City list audit, 30 Nov 2026 (owner: "a decent amount of cities per era, not too many nor too little, none important missing")
+- **Spacing is by distance in km, not steps.** The board is Mercator, so a tile is narrower toward the poles. Ordinary
+  cities keep 2 steps in the tropics, 3 from about 37 degrees and 4 from about 54 (`minDistanceAt`, src/hex/cities.ts). Europe had
+  been getting about twice its share of city tiles; it now sits near its share of people.
+- **Large recorded cities** (250,000 or more at the era's middle year, `BIG_FIGURE`) may stand beside another city like a
+  great city (Jeddah beside Mecca, Liege beside Cologne).
+- **Generated places for Asia.** `data/make-modern-cities.py` writes `data/cities/modern-asia.txt` from GeoNames
+  cities500 (CC BY 4.0): towns of 40,000 to 100,000 or more in China, India, Pakistan, Bangladesh, Japan, Korea, Nepal,
+  Sri Lanka, Myanmar that no listed place covers within 0.3 degrees. A file named `modern-*.txt` is gated in the
+  build: an era shows such a place only where the population grid puts 60,000 or more people on and round it
+  (`GATE_PEOPLE`). Dates are therefore a density guess, not a founding date.
+- **Fixed:** Athens and Sidon in 1200-601 BCE, Seleucia and Ctesiphon (one tile, now "Seleucia-Ctesiphon"), Tianjin,
+  Philadelphia, Dalian, Shenzhen, Dongguan, Foshan, Suzhou in the modern eras.
+- **Audits** (rerun after any change to the lists): `python data/audit-cities.py` (named important cities per era),
+  `python data/audit-cities-big.py` (recorded cities of 100,000+ with no tile within 0.6 degrees),
+  `node data/audit-cities-regions.mjs` (people% / city% per region). Known and accepted: Hong Kong and Shenzhen share a
+  tile; places that appear inside an era's span after its middle year (Carthage, Rome, Meroe, Singapore) wait for
+  the next era; sub-Saharan Africa and the Americas are thin before 1500 because the lists are.
+- Result: 3,075 city tiles in 2026 (was 3,440), 1,310 in 1500 (was 1,494), 526 in 600-337 BCE (was 305).
+
+## City gaps and crowding, 18 Dec 2026 (owner: "an absurd amount of cities but also big gaps")
+Measured first, on the population grids, with `node data/audit-cities-gaps.mjs [era ...]` (env `CELL`, `TOP`, `GAP_KM`):
+the share of people living more than 250 km from any city tile, the biggest clumps of them, and the "redundant"
+ordinary towns whose catchment (the tiles nearer to them than to any other city) holds under 15% of an even share.
+Before: from 1918, 23-30% of city tiles were redundant (700-890 towns); 24% of the world's people in 600-337 BCE, 17%
+in 336 BCE-842, 12-15% in 843-1572 and 5% in 1573-1775 lived more than 250 km from a city (sub-Saharan Africa, the
+Americas, the Great Lakes, Siberia); 68% in 1200-601 BCE and 82% in 3300-1201 BCE (the Ganges plain, the Deccan,
+Bengal, central and western Europe, the Yellow and Yangtze basins).
+- **Pruning (`pruneByCatchment`, data/build-city-tiles.mjs), eras from 1573.** An ordinary town (not great, not famed,
+  no recorded figure of `BIG_FIGURE`) whose catchment holds under `MIN_SHARE` (0.0001 = 1/10,000) of the world's people
+  is dropped, lowest first, repeated until none is left, never leaving a place more than 250 km from another city.
+  Earlier eras keep every listed city: their lists are short, the places real, their grids too coarse to rank towns.
+  `MIN_SHARE` is the dial for "too many": 0.00005 keeps about 2,600 in 2026, 0.00012 about 2,200.
+- **Gap fill (`fillGaps`), eras from 336 BCE.** From the pool `data/cities-pool/geonames-pool.tsv`
+  (`python data/make-gap-pool.py`: 52,217 GeoNames places of 8,000 or more, CC BY 4.0) the build takes, one at a time,
+  the place serving most of the people still more than 250 km from a city, until the best left would serve under
+  `GAP_MIN_SHARE` (0.00003) of the era's people. A filled place is a density guess like the gated Asian towns: where
+  the grid puts people, the board shows somewhere for them to live; the date is not a founding date.
+- **Earlier eras (10,000-337 BCE):** `data/cities/gap-ancient.txt`, about 300 hand-listed archaeological sites and
+  centres (Neolithic villages, Harappan and later Gangetic and Deccan sites, Longshan, Liangzhu, Hallstatt and La Tene
+  centres, Greek and Etruscan colonies, Olmec to Hopewell). Written from general knowledge, positions good to a tile,
+  spans approximate, none cited. A modern town would say nothing about 3000 BCE, so these eras are not generated.
+- **Result:** 2,293 city tiles in 2026 (was 3,075), 1,570 in 1500 (was 1,310), 1,122 in 336 BCE-842 (was 824); redundant
+  towns 10% (was 23%); people more than 250 km from a city: 0.2% in 2026, 1.6% in 1500, 2.5% in 336 BCE-842.
+  Still open: 62% in 3300-1201 BCE (was 82%), 46% in 1200-601 BCE (was 68%), 19% in 600-337 BCE (was 24%), 89-95% before
+  3300 BCE. The rest is where the grid puts people but no settlement a map can name is known (north Bengal and Assam,
+  the Paris basin and the north European plain, the Guinea coast, the Russian forest zone); filling it would be
+  guessing. Rerun both audits after any change to the lists, the pool or either dial.

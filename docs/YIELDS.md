@@ -1,5 +1,7 @@
 # Play yields (decided by Claude at the owner's request, 30 Nov 2026; not built)
 
+**16 Dec owner correction:** none of these formulas, grid-derived totals, economic conversions or influence tiers may fill Learn. Historical-only Learn is gated separately by src/learn.ts; see docs/MODES.md. Missing observed evidence is Unknown, never a game fallback.
+
 Owner: "make yields in game mode only not tile mode. so tile reg painted will have yields, but only in play
 mode. how to calc? maybe era x influence", then "decide how ur gonna calc each yeild".
 
@@ -65,3 +67,20 @@ browse-mode yield cells, plates and numeric lenses; label the figures as game va
 | Troops | people × 1% × E, collected by control |
 
 E is the era strength; control C (Conquest's core share) scales what the holder collects. Game values, Play only.
+
+## Update, 30 Nov (owner: "make 5 polity tiers of influence now") — built
+`POLITY_TIERS` and `polityTierAt` in `src/polity-population.ts`. A polity's tier is its share of all the people the
+grid puts under polities that year (blended between grid years); the panel shows it as **Influence tier** under
+Government. Thresholds were tuned so every year from 1 CE has a Hegemon or Great power and a Minor tier, and no tier
+is empty for long (test-fill.mjs checks this):
+
+| Tier | Share of world people | Influence bonus |
+| --- | --- | --- |
+| 1 Minor | under 0.4% | +0 |
+| 2 Regional | 0.4–1.5% | +0.05 |
+| 3 Major | 1.5–4% | +0.1 |
+| 4 Great power | 4–12% | +0.15 |
+| 5 Hegemon | 12%+ | +0.2 |
+
+Typical counts: 1500 about 79 / 32 / 7 / 4 / 1, 2025 about 135 / 38 / 8 / 1 / 2. Game values, not a ranking; Play
+should say so (disclaimer to be added when yields are built). Not yet used by any yield formula.

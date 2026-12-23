@@ -1,0 +1,84 @@
+{
+  "era": "history-45",
+  "cities": "atlas",
+  "missions": {
+    "scavenge": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "steal-transport": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "pickpocket": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "shoplift": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "mug": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "scam": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "burglary": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "smuggle": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "extort": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    },
+    "courier": {
+      "name": "",
+      "success": "",
+      "nothingburger": "",
+      "failure": ""
+    }
+  },
+  "units": {
+    "militia": "",
+    "foot": "",
+    "mobile": "",
+    "ranged": "",
+    "vessel": ""
+  },
+  "buildings": {
+    "home": "",
+    "food": "",
+    "market": "",
+    "workshop": "",
+    "gathering": "",
+    "learning": "",
+    "watch": "",
+    "transport": ""
+  },
+  "prices": {}
+}

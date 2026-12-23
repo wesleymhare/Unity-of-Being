@@ -1,0 +1,116 @@
+{
+  "status": "draft slots, awaiting the owner",
+  "results": [
+    "success",
+    "nothingburger",
+    "failure"
+  ],
+  "missions": [
+    {
+      "slot": "scavenge",
+      "means": "Scavenge",
+      "invisibleHand": "petty-scavenge"
+    },
+    {
+      "slot": "steal-transport",
+      "means": "Steal transport",
+      "invisibleHand": "petty-steal-vehicle"
+    },
+    {
+      "slot": "pickpocket",
+      "means": "Pickpocket",
+      "invisibleHand": "petty-pickpocket"
+    },
+    {
+      "slot": "shoplift",
+      "means": "Steal from a trader",
+      "invisibleHand": "petty-shoplift"
+    },
+    {
+      "slot": "mug",
+      "means": "Mug",
+      "invisibleHand": "petty-mug"
+    },
+    {
+      "slot": "scam",
+      "means": "Scam",
+      "invisibleHand": "petty-scam"
+    },
+    {
+      "slot": "burglary",
+      "means": "Burglary",
+      "invisibleHand": "petty-burglary"
+    },
+    {
+      "slot": "smuggle",
+      "means": "Smuggle",
+      "invisibleHand": "organized-smuggling"
+    },
+    {
+      "slot": "extort",
+      "means": "Extort",
+      "invisibleHand": "organized-extortion"
+    },
+    {
+      "slot": "courier",
+      "means": "Run a message",
+      "invisibleHand": "organized-courier"
+    }
+  ],
+  "units": [
+    {
+      "slot": "militia",
+      "means": "Militia"
+    },
+    {
+      "slot": "foot",
+      "means": "Foot soldiers"
+    },
+    {
+      "slot": "mobile",
+      "means": "Mobile troops"
+    },
+    {
+      "slot": "ranged",
+      "means": "Ranged or artillery"
+    },
+    {
+      "slot": "vessel",
+      "means": "Vessel"
+    }
+  ],
+  "buildings": [
+    {
+      "slot": "home",
+      "means": "Home"
+    },
+    {
+      "slot": "food",
+      "means": "Food supply"
+    },
+    {
+      "slot": "market",
+      "means": "Market"
+    },
+    {
+      "slot": "workshop",
+      "means": "Workshop"
+    },
+    {
+      "slot": "gathering",
+      "means": "Gathering place"
+    },
+    {
+      "slot": "learning",
+      "means": "Worship or learning"
+    },
+    {
+      "slot": "watch",
+      "means": "Guard post"
+    },
+    {
+      "slot": "transport",
+      "means": "Harbour or station"
+    }
+  ]
+}

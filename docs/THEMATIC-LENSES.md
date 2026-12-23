@@ -1,5 +1,7 @@
 # Thematic lenses: Ideologies, Worldviews, and de facto control
 
+**16 Dec 2026: withheld from Learn.** Their rules include name/region/era inference, not observation-level historical provenance. The owner forbids guesstimates in Learn. These lenses remain in Edit pending source audits; see docs/MODES.md, Historical-only Learn.
+
 Added 13 November 2026 (owner request: "flesh out societies lens, it should be like the de facto
 control map basically; add a worldview lens (can be multiple Wikipedia articles stacked, i.e. deist
 skepticism, Catholic western intellectual tradition); add an ideology lens (the political governing

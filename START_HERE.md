@@ -10,6 +10,7 @@ This standalone project is distinct from similarly named material in The Path Fo
 Read the repository instructions, then the current status and task-specific documents. Search for the relevant topic before reading large directories. Source code, saved assets, builds, generated outputs and archives are not default context attachments.
 
 ## Fundamentals
+- [docs/MODES.md](docs/MODES.md), "Historical-only Learn": owner forbids guesstimates in Learn (16 Dec); observed-source gate, Unknown gaps and withheld unaudited views. Read before changing Learn, modes or stat adapters.
 - [docs/TILES.md](docs/TILES.md), "Fixed geographical tile names": one name per tile for all eras; public-domain/CC BY 4.0 sources, attribution and generator; read before changing names, never alter terrain to name tiles.
 - [docs/HISTORY-ERAS.md](docs/HISTORY-ERAS.md): owner history/tech era scheme, source import, slider carets and info cards; read before changing those.
 - [docs/THEMATIC-LENSES.md](docs/THEMATIC-LENSES.md): Ideologies, Worldviews and the de facto control fill under Societies; how the rules in `src/thematic.ts` are ordered, how to audit them, and how to build or preview without a Node install (GitHub Desktop's Electron as Node). Read before changing those lenses.
@@ -27,3 +28,8 @@ Gemini chat and DeepSeek web chat are quick pasted consultations for text and re
 Claude and ChatGPT/Codex retain the established local implementation role. Google AI Studio retains its existing consulting scope unless the owner explicitly assigns a different task. OpenRouter and Leonardo AI are possible future tools, not enabled integrations or permission to incur costs, send assets or change repository access. No new service or automation is configured by this note.
 
 Save accepted outcomes and the next step in the existing project records, then refresh the Obsidian reading copies when local access permits. Existing project instructions and asset permissions continue to apply.
+
+## Modes and era packs (22 Dec 2026)
+
+- [docs/MODES.md](docs/MODES.md): Learn, Turn-based, Worldbuild; Street and Text planned. Read before changing a mode or Learn.
+- [data/era-packs/README.md](data/era-packs/README.md): the per-era Invisible Hand frame.

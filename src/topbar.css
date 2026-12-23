@@ -47,7 +47,7 @@ header#topbar { z-index: 45; gap: 12px; }
   #topbar .top-btn.planned { display: none; }
   #view-switch { right: 8px; top: calc(60px + var(--edit-h, 0px)); }
   /* The alt-history tag moves to the bottom so it does not sit under the switch. */
-  div.alt-tag { top: auto; bottom: 144px; }
+  div.alt-tag { top: auto; bottom: calc(var(--tl-h) + 8px); }
 }
 @media (max-width: 420px) {
   .brand { display: none; }

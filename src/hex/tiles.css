@@ -6,7 +6,7 @@
 #tiles-legend .tg-bar { height:9px; border-radius:2px; margin:10px 0 4px; border:1px solid #0006 }
 #tiles-legend .tg-ends { display:flex; justify-content:space-between; color:#d8dde6; font-size:11px }
 
-#tiles-panel { position:fixed; right:16px; top:calc(112px + var(--edit-h, 0px)); z-index:12; width:min(360px,calc(100vw - 32px)); max-height:calc(100vh - 112px - 160px - var(--edit-h, 0px)); overflow:auto; overscroll-behavior:contain;
+#tiles-panel { position:fixed; right:16px; top:calc(112px + var(--edit-h, 0px)); z-index:12; width:min(360px,calc(100vw - 32px)); max-height:calc(100vh - 112px - var(--tl-h) - 4px - var(--edit-h, 0px)); overflow:auto; overscroll-behavior:contain;
   padding:16px 18px 14px; border:1px solid #c9a75a; border-radius:9px; background:#13203a; color:#eae2cf; box-shadow:0 10px 30px #000a; font:13px/1.4 system-ui,sans-serif }
 #tiles-panel .tp-x { position:absolute; right:8px; top:6px; border:0; background:none; color:#b9b09a; font-size:20px; cursor:pointer }
 #tiles-panel .tp-top { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-right:16px }

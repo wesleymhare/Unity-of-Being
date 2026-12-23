@@ -112,14 +112,6 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
       drawnKey = key;
       inner.replaceChildren();
       const w1 = w0 + width;
-      eras.forEach((e, i) => {
-        const s = Math.max(w0, e.start), t = Math.min(w1, e.end + 1);
-        if (t <= s) return;
-        const d = document.createElement('div');
-        d.className = 'tb-zband';
-        d.style.left = `${((s - w0) / width) * 100}%`; d.style.width = `${((t - s) / width) * 100}%`; d.style.background = bandColour(i);
-        inner.append(d);
-      });
       const tick = 10, label = 100;
       for (let y = Math.ceil(w0 / tick) * tick; y <= w1; y += tick) {
         const x = ((y - w0) / width) * 100, major = y % label === 0;

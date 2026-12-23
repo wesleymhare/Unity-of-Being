@@ -58,7 +58,7 @@ a { color: var(--brass); }
   white-space: nowrap;
 }
 
-#map { position: fixed; inset: 56px 0 156px 0; }
+#map { position: fixed; inset: 56px 0 var(--tl-h) 0; }
 
 /* First load: a full splash over the whole app. Later lens switches: the same element as a small toast. */
 #loading {
@@ -164,7 +164,7 @@ a { color: var(--brass); }
 
 #map-veil {
   position: fixed;
-  inset: 56px 0 156px;
+  inset: 56px 0 var(--tl-h);
   z-index: 11;
   display: grid;
   place-items: center;
@@ -206,7 +206,7 @@ a { color: var(--brass); }
   right: 16px;
   z-index: 9;
   width: min(360px, calc(100vw - 32px));
-  max-height: calc(100vh - 112px - 172px);
+  max-height: calc(100vh - 112px - var(--tl-h) - 16px);
   overflow: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
@@ -404,7 +404,7 @@ a { color: var(--brass); }
   left: 0;
   right: 0;
   bottom: 0;
-  height: 156px;
+  height: var(--tl-h);
   z-index: 10;
   padding: 10px 20px 8px;
   background: linear-gradient(180deg, rgba(22, 29, 36, 0.97), rgba(16, 22, 28, 0.99));
@@ -579,15 +579,15 @@ a { color: var(--brass); }
   #topbar { height: 52px; padding: 0 12px; gap: 10px; }
   .brand { font-size: 18px; letter-spacing: 1.7px; }
 
-  #map { inset: 52px 0 136px 0; }
-  #map-veil { inset: 52px 0 136px; }
+  #map { inset: 52px 0 var(--tl-h) 0; }
+  #map-veil { inset: 52px 0 var(--tl-h); }
   #loading.compact { top: 64px; }
 
   #panel {
     top: auto;
     left: 8px;
     right: 8px;
-    bottom: 144px;
+    bottom: calc(var(--tl-h) + 8px);
     width: auto;
     max-height: 52vh;
     padding: 14px 16px;
@@ -596,7 +596,7 @@ a { color: var(--brass); }
   #p-name { font-size: 24px; }
   #p-osm-frame { height: 132px; }
 
-  #timeline { height: 136px; padding: 8px 12px 6px; }
+  #timeline { padding: 8px 12px 6px; }
   .controls { gap: 10px; min-height: 40px; }
   #play { width: 38px; height: 38px; }
   #year-label { font-size: 26px; }
@@ -796,13 +796,13 @@ a { color: var(--brass); }
 }
 
 @media (max-width: 760px) {
-  #legend { left: 8px; bottom: 148px; width: min(260px, calc(100vw - 16px)); max-height: 40vh; }
+  #legend { left: 8px; bottom: calc(var(--tl-h) + 12px); width: min(260px, calc(100vw - 16px)); max-height: 40vh; }
 }
 
 .era-note {
   position: fixed;
   left: 16px;
-  bottom: 168px;
+  bottom: calc(var(--tl-h) + 32px);
   z-index: 8;
   max-width: min(330px, calc(100vw - 32px));
   padding: 7px 10px;
@@ -816,7 +816,7 @@ a { color: var(--brass); }
 }
 .poly-label.eco { font-size: inherit; font-weight: 600; }
 @media (max-width: 760px) {
-  .era-note { left: 8px; bottom: 144px; max-width: calc(100vw - 16px); }
+  .era-note { left: 8px; bottom: calc(var(--tl-h) + 8px); max-width: calc(100vw - 16px); }
 }
 
 .note {
@@ -1434,3 +1434,7 @@ body.editing #panel { display: none; }
 .ss-parts { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 4px; font-size: 11px; color: var(--muted); }
 .ss-parts i { font-style: normal; color: var(--faint); }
 .ss-parts .tbd { font-size: 10px; }
+
+/* Timeline height, shared by the map and everything that sits above the bar. */
+:root { --tl-h: 116px; }
+@media (max-width: 700px) { :root { --tl-h: 108px; } }

@@ -7,6 +7,10 @@
  * All of it is decoration, like the woods and roads: the building styles are picked by place and year from the
  * rough rules in `cityStyle`, not from any record of a town (docs/PAINTED.md).
  */
+import { block, dark, dome, eaves, flat, from, hut, INK, lowRoof, minaret, onion, pagoda, poly, skyscraper, smoke, spire, steps, temple, type Style } from './brush.ts';
+import { CULTURES, type CultureName } from './cultures.ts';
+import { GROUNDS } from './grounds.ts';
+import { WILD } from './wild.ts';
 import { hash, noise, seeded, type Rand } from './noise.ts';
 import { conifer, crown, gradientFill, house, makeStamps, many, palm, relief, shade, sprite, tower, SUPER, type G, type Skin, type Stamp, type Stamps } from './stamps.ts';
 
@@ -18,11 +22,6 @@ const lazy = <T extends Record<string, () => Stamp[]>>(makers: T): { [K in keyof
   }
   return out;
 };
-const INK = 'rgba(30,20,12,.7)';
-const poly = (g: G, fill: string | CanvasGradient, ...p: number[]): void => { g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fillStyle = fill; g.fill(); g.strokeStyle = INK; g.lineWidth = 0.45; g.stroke(); };
-const block = (g: G, x: number, y: number, w: number, h: number, light: string, dark: string): void => poly(g, gradientFill(g, x - w / 2, x + w / 2, light, dark), x - w / 2, y, x - w / 2, y - h, x + w / 2, y - h, x + w / 2, y);
-const dome = (g: G, x: number, y: number, r: number, light: string, dark: string, tall = 1): void => { g.beginPath(); g.ellipse(x, y, r, r * tall, 0, Math.PI, Math.PI * 2); g.closePath(); g.fillStyle = gradientFill(g, x - r, x + r, light, dark); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.45; g.stroke(); };
-const dark = (g: G, x: number, y: number, w: number, h: number): void => { g.fillStyle = '#33241a'; g.fillRect(x, y, w, h); };
 
 // ---- Mountains and hills in more colours ----------------------------------------------------------------
 const PEAKS: Record<string, Skin> = {
@@ -184,24 +183,6 @@ function paddies(seed: number): Stamp {
 }
 
 // ---- Buildings, by culture ------------------------------------------------------------------------------
-type Build = (g: G, x: number, y: number, w: number, r: Rand) => void;
-/** `home` is the ordinary house, `mark` the taller buildings between them, `grand` the one a city is known by. */
-interface Style { home: Build; mark: Build; grand: Build; wall?: [string, string]; ground: string }
-const from = <T>(list: readonly T[], r: Rand): T => list[Math.floor(r() * list.length)];
-
-const lowRoof = (walls: [string, string], roofs: [string, string][], pitch = 0.3): Build => (g, x, y, w, r) => { const h = w * (0.42 + r() * 0.16), [a, b] = from(roofs, r); block(g, x, y, w, h, ...walls); poly(g, gradientFill(g, x - w / 2, x + w / 2, a, b), x - w * 0.58, y - h, x - w * 0.3, y - h - w * pitch, x + w * 0.34, y - h - w * pitch, x + w * 0.58, y - h); dark(g, x - w * 0.2, y - h * 0.55, w * 0.13, h * 0.55); };
-const flat = (tones: [string, string][], domed = 0, domeTones: [string, string] = ['#e8dcc0', '#8f8064']): Build => (g, x, y, w, r) => { const h = w * (0.45 + r() * 0.4), t = from(tones, r); if (r() < domed) dome(g, x, y - h, w * 0.34, ...domeTones); block(g, x, y, w * 0.92, h, ...t); g.fillStyle = 'rgba(255,246,214,.55)'; g.fillRect(x - w * 0.46, y - h, w * 0.92, 0.5); dark(g, x - w * 0.24, y - h * 0.5, w * 0.13, h * 0.5); };
-const hut = (walls: [string, string], roof: [string, string], tall = 0.7): Build => (g, x, y, w) => { block(g, x, y, w * 0.72, w * 0.34, ...walls); poly(g, gradientFill(g, x - w / 2, x + w / 2, ...roof), x - w * 0.52, y - w * 0.28, x, y - w * (0.28 + tall), x + w * 0.52, y - w * 0.28); dark(g, x - w * 0.12, y - w * 0.26, w * 0.16, w * 0.26); };
-const steps = (tones: [string, string], shrine: Build | null, levels = 4): Build => (g, x, y, w) => { const lh = (w * 0.62) / levels; for (let i = 0; i < levels; i++) block(g, x, y - i * lh, w * (1.25 - (i * 0.9) / levels), lh, ...tones); g.fillStyle = 'rgba(250,240,206,.75)'; g.beginPath(); g.moveTo(x - w * 0.13, y); g.lineTo(x - w * 0.06, y - lh * levels); g.lineTo(x + w * 0.04, y - lh * levels); g.lineTo(x + w * 0.09, y); g.fill(); shrine?.(g, x, y - lh * levels, w * 0.34, () => 0.4); };
-/** Eaves that curve up at the corners. */
-const eaves = (g: G, x: number, y: number, w: number, h: number, a: string, b: string): void => { g.beginPath(); g.moveTo(x - w / 2 - 1, y - 0.9); g.quadraticCurveTo(x - w * 0.3, y - h * 0.3, x - w * 0.2, y - h); g.lineTo(x + w * 0.2, y - h); g.quadraticCurveTo(x + w * 0.3, y - h * 0.3, x + w / 2 + 1, y - 0.9); g.quadraticCurveTo(x, y + 0.7, x - w / 2 - 1, y - 0.9); g.closePath(); g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, a, b); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.45; g.stroke(); };
-const spire = (g: G, x: number, y: number, w: number, h: number, a: string, b: string, bulge = 0.5): void => { g.beginPath(); g.moveTo(x - w / 2, y); g.bezierCurveTo(x - w * bulge * 1.15, y - h * 0.55, x - w * 0.16, y - h * 0.85, x, y - h); g.bezierCurveTo(x + w * 0.16, y - h * 0.85, x + w * bulge * 1.15, y - h * 0.55, x + w / 2, y); g.closePath(); g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, a, b); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.45; g.stroke(); };
-const minaret = (g: G, x: number, y: number, h: number, cap: [string, string]): void => { block(g, x, y, 1.9, h, '#efe5cb', '#94866a'); block(g, x, y - h * 0.68, 2.9, 0.9, '#efe5cb', '#94866a'); spire(g, x, y - h, 2.2, 3.4, ...cap, 0.62); };
-const onion = (g: G, x: number, y: number, w: number, a: string, b: string): void => { g.beginPath(); g.moveTo(x - w * 0.3, y); g.bezierCurveTo(x - w * 0.95, y - w * 0.55, x - w * 0.2, y - w * 0.95, x, y - w * 1.5); g.bezierCurveTo(x + w * 0.2, y - w * 0.95, x + w * 0.95, y - w * 0.55, x + w * 0.3, y); g.closePath(); g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, a, b); g.fill(); g.strokeStyle = INK; g.lineWidth = 0.45; g.stroke(); };
-const temple: Build = (g, x, y, w) => { const h = w * 0.42; block(g, x, y, w * 1.3, w * 0.1, '#efe8d4', '#a79c82'); g.fillStyle = '#6d604a'; g.fillRect(x - w * 0.55, y - w * 0.1 - h, w * 1.1, h); for (let i = 0; i < 6; i++) block(g, x - w * 0.5 + i * w * 0.2, y - w * 0.1, w * 0.09, h, '#fbf5e4', '#b9ae94'); poly(g, gradientFill(g, x - w * 0.6, x + w * 0.6, '#c2704a', '#74382a'), x - w * 0.64, y - w * 0.1 - h, x, y - w * 0.42 - h, x + w * 0.64, y - w * 0.1 - h); poly(g, '#f3ebd6', x - w * 0.46, y - w * 0.13 - h, x, y - w * 0.34 - h, x + w * 0.46, y - w * 0.13 - h); };
-const pagoda = (levels: number): Build => (g, x, y, w) => { for (let i = 0; i < levels; i++) { const k = 1 - (i / levels) * 0.5, by = y - i * w * 0.42; block(g, x, by, w * 0.56 * k, w * 0.34, '#b8503a', '#6a2a22'); eaves(g, x, by - w * 0.28, w * 1.05 * k, w * 0.24, '#6f8a78', '#34483f'); } g.strokeStyle = '#d9b95e'; g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, y - levels * w * 0.42 - w * 0.06); g.lineTo(x, y - levels * w * 0.42 - w * 0.4); g.stroke(); };
-const smoke = (g: G, x: number, y: number, r: Rand): void => { for (let i = 0; i < 4; i++) { g.fillStyle = `rgba(120,112,106,${0.42 - i * 0.09})`; g.beginPath(); g.arc(x + i * 2.4 + r(), y - 1 - i * 1.7, 1.2 + i * 0.7, 0, 7); g.fill(); } };
-const skyscraper = (g: G, x: number, y: number, w: number, h: number, a: string, b: string, top: number): void => { block(g, x, y, w, h, a, b); g.fillStyle = 'rgba(240,248,250,.5)'; for (let k = 1.4; k < h - 0.8; k += 1.5) g.fillRect(x - w * 0.4, y - k, w * 0.42, 0.55); if (top < 0.35) { block(g, x, y - h, w * 0.6, w * 0.5, a, b); g.strokeStyle = '#5b5a5c'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(x, y - h - w * 0.5); g.lineTo(x, y - h - w * 1.5); g.stroke(); } else if (top < 0.55) poly(g, gradientFill(g, x - w / 2, x + w / 2, a, b), x - w / 2, y - h, x - w * 0.1, y - h - w * 0.9, x + w / 2, y - h); };
 
 export const STYLES = {
   west: { home: house, mark: (g, x, y, w, r) => tower(g, x, y, w * 0.62, w * (1.5 + r() * 0.8), Math.floor(r() * 5)), grand: (g, x, y, w) => { tower(g, x - w * 0.55, y, w * 0.42, w * 1.6, 2); tower(g, x + w * 0.55, y, w * 0.42, w * 1.6, 2); block(g, x, y, w * 0.8, w * 0.95, '#dccfae', '#8a7c5e'); poly(g, gradientFill(g, x - w / 2, x + w / 2, '#5d6472', '#343a46'), x - w * 0.46, y - w * 0.95, x, y - w * 1.55, x + w * 0.46, y - w * 0.95); g.fillStyle = '#4e4666'; g.beginPath(); g.arc(x, y - w * 0.66, w * 0.14, 0, 7); g.fill(); }, wall: ['#a89a7c', '#ddd2b4'], ground: 'rgba(150,128,88,.9)' },
@@ -224,43 +205,85 @@ export const STYLES = {
   industrial: { home: lowRoof(['#a85c44', '#5e3228'], [['#5a5c64', '#33353c'], ['#6e5248', '#3e2e28']], 0.4), mark: (g, x, y, w, r) => { block(g, x, y, w * 1.05, w * 0.5, '#9c5440', '#562e24'); for (let i = 0; i < 3; i++) poly(g, gradientFill(g, x - w / 2, x + w / 2, '#6a6c74', '#3a3c44'), x - w * 0.52 + i * w * 0.35, y - w * 0.5, x - w * 0.52 + i * w * 0.35, y - w * 0.74, x - w * 0.17 + i * w * 0.35, y - w * 0.5); block(g, x + w * 0.4, y, w * 0.16, w * 1.7, '#b06a50', '#5e3228'); smoke(g, x + w * 0.4, y - w * 1.75, r); }, grand: (g, x, y, w) => { block(g, x, y, w * 1.7, w * 0.6, '#d9c49a', '#80704e'); poly(g, gradientFill(g, x - w, x + w, '#5e6a72', '#343c42'), x - w * 0.88, y - w * 0.6, x - w * 0.7, y - w * 0.85, x + w * 0.7, y - w * 0.85, x + w * 0.88, y - w * 0.6); block(g, x + w * 0.5, y, w * 0.34, w * 1.6, '#e2cea4', '#86764f'); g.fillStyle = '#fbf6e6'; g.beginPath(); g.arc(x + w * 0.48, y - w * 1.36, w * 0.13, 0, 7); g.fill(); poly(g, gradientFill(g, x + w * 0.3, x + w * 0.7, '#5e6a72', '#343c42'), x + w * 0.3, y - w * 1.6, x + w * 0.5, y - w * 2.15, x + w * 0.7, y - w * 1.6); }, ground: 'rgba(134,120,100,.9)' },
   modern: { home: (g, x, y, w, r) => { const t = from([['#d8d2c4', '#84807a'], ['#c08a6a', '#6e4a3a'], ['#a8bcc4', '#5a6e7a'], ['#e6dcc4', '#94886e']] as const, r); skyscraper(g, x, y, w * 0.72, w * (0.6 + r() * 0.7), t[0], t[1], 1); }, mark: (g, x, y, w, r) => { const t = from([['#a9ccd8', '#4c7486'], ['#d8d6d0', '#7c7e82'], ['#8fb0c4', '#40607a'], ['#c8a88a', '#735a48']] as const, r); skyscraper(g, x, y, w * (0.62 + r() * 0.2), w * (1.7 + r() * 1.5), t[0], t[1], r()); }, grand: (g, x, y, w) => { skyscraper(g, x - w * 0.5, y + 0.6, w * 0.55, w * 2.5, '#c4d4da', '#64808e', 0.8); skyscraper(g, x + w * 0.52, y + 0.4, w * 0.6, w * 2.1, '#dcd4c4', '#86806e', 0.5); skyscraper(g, x, y, w * 0.66, w * 3.3, '#a4d0de', '#44708a', 0.1); }, ground: 'rgba(146,142,130,.9)' },
 } satisfies Record<string, Style> as Record<string, Style> & { steppe: Style; nordic: Style; pacific: Style };
-export type StyleName = 'west' | 'classical' | 'islamic' | 'eastasia' | 'southasia' | 'seasia' | 'meso' | 'andes' | 'african' | 'steppe' | 'mud' | 'nile' | 'nordic' | 'rus' | 'roundhouse' | 'pacific' | 'colonial' | 'industrial' | 'modern';
+/** The first nineteen looks, and those of cultures.ts. */
+export type StyleName = CultureName | 'west' | 'classical' | 'islamic' | 'eastasia' | 'southasia' | 'seasia' | 'meso' | 'andes' | 'african' | 'steppe' | 'mud' | 'nile' | 'nordic' | 'rus' | 'roundhouse' | 'pacific' | 'colonial' | 'industrial' | 'modern';
 
-/** Settlement sizes: the first four are the old ones; the last three are new. */
-export type SizeName = 'hamlet' | 'village' | 'town' | 'city' | 'burg' | 'great' | 'mega';
+export const LOOKS: Record<string, Style> = { ...STYLES, ...CULTURES };
+
+/** Settlement sizes, from a lone farmstead (`post`) to a city of tens of millions (`giga`). */
+export type SizeName = 'post' | 'giga' | 'hamlet' | 'village' | 'town' | 'city' | 'burg' | 'great' | 'mega';
+/** How a settlement is laid out: a ring, a planned square, a star fort, on a crag, or along a harbour. */
+export type ShapeName = 'round' | 'square' | 'star' | 'hill' | 'port';
 const PLAN: Record<SizeName, { rx: number; ry: number; home: number; marks: number; grand: number; wall: boolean; sky: number }> = {
+  post: { rx: 4, ry: 1.8, home: 4.8, marks: 0, grand: 0, wall: false, sky: 7 },
   hamlet: { rx: 7.5, ry: 3.6, home: 5.4, marks: 0, grand: 0, wall: false, sky: 8 }, village: { rx: 11, ry: 5.5, home: 6, marks: 1, grand: 0, wall: false, sky: 14 },
   town: { rx: 18, ry: 9, home: 6.4, marks: 3, grand: 0, wall: false, sky: 20 }, burg: { rx: 23, ry: 11, home: 6.4, marks: 4, grand: 1, wall: false, sky: 24 },
   city: { rx: 31, ry: 15, home: 6.4, marks: 5, grand: 1, wall: true, sky: 30 }, great: { rx: 36, ry: 17.5, home: 6.4, marks: 8, grand: 1.25, wall: true, sky: 36 },
   mega: { rx: 43, ry: 21, home: 6.2, marks: 14, grand: 1.55, wall: true, sky: 44 },
+  giga: { rx: 52, ry: 25, home: 6, marks: 22, grand: 1.8, wall: true, sky: 52 },
 };
-export function settlement(style: Style, size: SizeName, seed: number): Stamp {
-  const p = PLAN[size], w = p.rx * 2 + 22, h = p.ry * 2 + p.sky + 14, cx = w / 2, cy = h - p.ry - 8;
+export function settlement(style: Style, size: SizeName, seed: number, shape: ShapeName = 'round'): Stamp {
+  const p = PLAN[size], hill = shape === 'hill' ? p.rx * 0.42 : 0, sea = shape === 'port' ? 9 : 0, star = shape === 'star' ? 7 : 0;
+  const w = p.rx * 2 + 22 + star * 2, h = p.ry * 2 + p.sky + 14 + hill + sea + star, cx = w / 2, cy = h - p.ry - 8 - sea - star * 0.5;
+  /** 1 on the edge of the settlement; a square one has a squarer edge. */
+  const edge = (dx: number, dy: number, rx: number, ry: number): number => (shape === 'square' ? (Math.abs(dx / rx) ** 5 + Math.abs(dy / ry) ** 5) ** 0.4 : (dx / rx) ** 2 + (dy / ry) ** 2);
+  const rim = (t: number): [number, number] => { const c = Math.cos(t), s = Math.sin(t), q = shape === 'square' ? (Math.abs(c) ** 5 + Math.abs(s) ** 5) ** -0.2 : 1; return [cx + c * q * p.rx, cy + s * q * p.ry]; };
+  /** How far up the crag a point stands. */
+  const lift = (x: number, y: number): number => (hill ? hill * Math.max(0, 1 - ((x - cx) / p.rx) ** 2 * 0.95 - ((y - cy) / p.ry) ** 2 * 0.3) : 0);
   return sprite(w, h, cx, cy + p.ry * 0.25, (g) => {
-    const r = seeded(seed), wall = p.wall ? style.wall : undefined;
+    const r = seeded(seed), wall: [string, string] | undefined = star && p.rx > 17 ? style.wall ?? ['#8f8a7c', '#c8c0a8'] : p.wall ? style.wall : undefined;
     shade(g, cx + p.rx * 0.16, cy + p.ry * 0.4, p.rx * 1.34, p.ry * 1.35, 0.55);
-    if (p.rx > 20) { g.fillStyle = style.ground; g.beginPath(); g.ellipse(cx, cy, p.rx, p.ry, 0, 0, 7); g.fill(); }
+    if (hill) {
+      g.beginPath(); g.moveTo(cx - p.rx * 1.06, cy + p.ry * 0.5);
+      for (let i = 0; i <= 16; i++) { const x = cx - p.rx + (i / 16) * p.rx * 2; g.lineTo(x, cy - p.ry * 0.5 - lift(x, cy) + (r() - 0.5) * 1.6); }
+      g.lineTo(cx + p.rx * 1.06, cy + p.ry * 0.5); g.ellipse(cx, cy + p.ry * 0.5, p.rx * 1.06, p.ry * 0.62, 0, 0, Math.PI); g.closePath();
+      g.fillStyle = gradientFill(g, cx - p.rx, cx + p.rx, '#b3a47c', '#5a5038'); g.fill(); g.strokeStyle = 'rgba(40,32,20,.6)'; g.lineWidth = 0.6; g.stroke();
+      g.strokeStyle = 'rgba(70,58,36,.55)'; g.lineWidth = 0.5;
+      for (let i = 0; i < 14; i++) { const x = cx - p.rx * 0.9 + r() * p.rx * 1.8, y = cy + p.ry * (0.1 + r() * 0.7); g.beginPath(); g.moveTo(x, y); g.lineTo(x + r() * 2 - 1, y + 3 + r() * 3); g.stroke(); }
+    }
+    if (star && wall) {
+      const points = (k: number): void => { g.beginPath(); for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + Math.PI / 16, out = (i % 2 ? 0.98 : 1.27) * k; g.lineTo(cx + Math.cos(a) * p.rx * out, cy + Math.sin(a) * p.ry * out); } g.closePath(); };
+      points(1.07); g.fillStyle = '#7f9f9c'; g.fill(); g.strokeStyle = 'rgba(46,44,26,.7)'; g.lineWidth = 0.7; g.stroke();
+      points(1); g.fillStyle = '#9ba55e'; g.fill(); g.strokeStyle = wall[0]; g.lineWidth = 1.9; g.stroke(); g.strokeStyle = wall[1]; g.lineWidth = 0.6; g.stroke();
+    }
+    if (p.rx > 20 && !hill) { g.fillStyle = style.ground; g.beginPath(); if (shape === 'square') for (let i = 0; i < 40; i++) g.lineTo(...rim((i / 40) * Math.PI * 2)); else g.ellipse(cx, cy, p.rx, p.ry, 0, 0, 7); g.fill(); }
+    if (sea) {
+      const y = cy + p.ry * 0.86;
+      g.fillStyle = 'rgba(118,158,158,.95)'; g.beginPath(); g.ellipse(cx, y + 4, p.rx * 1.05, 7.5, 0, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(206,228,220,.7)'; g.lineWidth = 0.7; g.beginPath(); g.ellipse(cx, y + 5, p.rx * 0.95, 6, 0, 0.2, 2.9); g.stroke();
+    }
     const ring = (a: number, b: number): void => {
-      if (!wall) return;
-      for (const [lw, c] of [[4.4, '#2c2218'], [2.8, wall[0]], [0.8, wall[1]]] as const) { g.beginPath(); g.ellipse(cx, cy, p.rx, p.ry, 0, a, b); g.lineWidth = lw; g.strokeStyle = c; g.stroke(); }
-      for (let i = 0; i <= 4; i++) { const t = a + ((b - a) * (i + 0.5)) / 5; block(g, cx + Math.cos(t) * p.rx, cy + Math.sin(t) * p.ry + 2.6, 4, 6.4, wall[1], wall[0]); }
+      if (!wall || star || hill) return;
+      for (const [lw, c] of [[4.4, '#2c2218'], [2.8, wall[0]], [0.8, wall[1]]] as const) { g.beginPath(); if (shape === 'square') for (let i = 0; i <= 28; i++) g.lineTo(...rim(a + ((b - a) * i) / 28)); else g.ellipse(cx, cy, p.rx, p.ry, 0, a, b); g.lineWidth = lw; g.strokeStyle = c; g.stroke(); }
+      const n = shape === 'square' ? 6 : 4;
+      for (let i = 0; i <= n; i++) { const [x, y] = rim(a + ((b - a) * (i + 0.5)) / (n + 1)); block(g, x, y + 2.6, 4, 6.4, wall[1], wall[0]); }
     };
     ring(Math.PI, Math.PI * 2);
     const things: { x: number; y: number; draw: () => void }[] = [], keep: [number, number, number][] = [];
-    if (p.grand) { const gw = 8 * p.grand; keep.push([cx, cy + 1, gw * 1.15]); things.push({ x: cx, y: cy + 1, draw: () => style.grand(g, cx, cy + 1, gw, r) }); }
+    const up = (x: number, y: number): number => y - lift(x, y);
+    if (p.grand) { const gw = 8 * p.grand; keep.push([cx, cy + 1, gw * 1.15]); things.push({ x: cx, y: cy + 1, draw: () => style.grand(g, cx, up(cx, cy + 1), gw, r) }); }
     for (let i = 0; i < p.marks; i++) {
       const a = i * 2.4 + r() * 0.7 + 0.6, d = p.marks === 1 ? 0.1 : 0.42 + r() * 0.34, x = cx + Math.cos(a) * p.rx * d, y = cy + Math.sin(a) * p.ry * d + 1, mw = 6.2 + r() * 1.6;
       if (keep.some(([kx, ky, kr]) => Math.abs(kx - x) < kr && Math.abs(ky - y) < kr * 0.34)) continue;
-      keep.push([x, y, mw * 0.7]); things.push({ x, y, draw: () => style.mark(g, x, y, mw, r) });
+      keep.push([x, y, mw * 0.7]); things.push({ x, y, draw: () => style.mark(g, x, up(x, y), mw, r) });
     }
-    const inner = wall ? 4.5 : 0, rx = p.rx - inner, ry = p.ry - inner * 0.6;
-    for (let y = cy - ry; y <= cy + ry; y += p.home * 0.58) for (let x = cx - rx; x <= cx + rx; x += p.home * 1.02) {
-      const px = x + (r() - 0.5) * p.home * 0.5, py = y + (r() - 0.5) * p.home * 0.25, s = p.home * (0.78 + r() * 0.35);
-      if (((px - cx) / rx) ** 2 + ((py - cy) / ry) ** 2 >= 1.05 || keep.some(([kx, ky, kr]) => Math.abs(kx - px) < kr && py > ky - kr * 0.3 && py < ky + kr * 0.45)) continue;
-      things.push({ x: px, y: py + s * 0.3, draw: () => style.home(g, px, py + s * 0.3, s, r) });
+    const square = shape === 'square', inner = wall && !hill && !star ? 4.5 : 0, rx = p.rx - inner, ry = p.ry - inner * 0.6, loose = square ? 0.12 : 0.5;
+    for (let y = cy - ry; y <= cy + ry; y += p.home * (square ? 0.68 : 0.58)) for (let x = cx - rx; x <= cx + rx; x += p.home * 1.02) {
+      const px = x + (r() - 0.5) * p.home * loose, py = y + (r() - 0.5) * p.home * loose * 0.5, s = p.home * (0.78 + r() * 0.35);
+      if (edge(px - cx, py - cy, rx, ry) >= 1.05 || keep.some(([kx, ky, kr]) => Math.abs(kx - px) < kr && py > ky - kr * 0.3 && py < ky + kr * 0.45)) continue;
+      things.push({ x: px, y: py + s * 0.3, draw: () => style.home(g, px, up(px, py) + s * 0.3, s, r) });
     }
     things.sort((a, b) => a.y - b.y); for (const t of things) t.draw();
     ring(0, Math.PI);
+    if (sea) {
+      const y = cy + p.ry * 0.9 + 1.5, n = Math.max(2, Math.round(p.rx / 9));
+      for (let i = 0; i < n; i++) {
+        const x = cx - p.rx * 0.7 + ((i + 0.5) / n) * p.rx * 1.4, long = 4.5 + r() * 2.5, bx = x + 3.4, by = y + 2.4 + r() * 2;
+        poly(g, '#8a6a48', x - 0.8, y - 1, x + 0.8, y - 1, x + 1.6, y + long, x, y + long);
+        g.fillStyle = '#5e4028'; g.beginPath(); g.moveTo(bx - 2.2, by); g.quadraticCurveTo(bx, by + 2.4, bx + 2.4, by - 0.2); g.closePath(); g.fill();
+        g.strokeStyle = '#3a2a1c'; g.lineWidth = 0.4; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx, by - 4.6); g.stroke(); g.fillStyle = '#f0e8d2'; g.beginPath(); g.moveTo(bx + 0.2, by - 4.4); g.lineTo(bx + 2.2, by - 1.2); g.lineTo(bx + 0.2, by - 0.8); g.fill();
+      }
+    }
   });
 }
 
@@ -306,6 +329,8 @@ export function cityStyle(lng: number, lat: number, year: number, pop: number): 
 // ---- Everything together --------------------------------------------------------------------------------
 export function makeMore() {
   const towns = new Map<string, Stamp[]>();
+  /** Mountains and hills in the colours of a special ground (grounds.ts). */
+  const coats = new Map<string, Stamp[]>();
   return {
     peak: lazy({ red: () => peaks(PEAKS.red, 20011), jungle: () => peaks(PEAKS.jungle, 21001, true), basalt: () => peaks(PEAKS.basalt, 22003), gold: () => peaks(PEAKS.gold, 23003) }),
     down: lazy({ lush: () => downs(DOWNS.lush, 24007), moor: () => downs(DOWNS.moor, 25003), red: () => downs(DOWNS.red, 26003), gold: () => downs(DOWNS.gold, 27011) }),
@@ -322,6 +347,14 @@ export function makeMore() {
       steppeGrass: () => many(6, 38011, (s) => tuft(s, ['#b89a4c', '#dcc474', '#8f7a3a'])), savannaGrass: () => many(6, 38501, (s) => tuft(s, ['#a8903a', '#d0b858', '#76803a'])), sedge: () => many(5, 39019, (s) => tuft(s, ['#8a6e48', '#a89a5c', '#6a7048'])),
       reeds: () => many(5, 39503, reeds), flowers: () => many(10, 40009, flowers),
     }),
+    wild: lazy(WILD),
+    coat(code: string, kind: 'peak' | 'hill'): Stamp[] | null {
+      const skin = GROUNDS[code]?.[kind], key = `${code}/${kind}`;
+      if (!skin) return null;
+      let made = coats.get(key);
+      if (!made) { let seed = 71000; for (const c of key) seed = (seed * 31 + c.charCodeAt(0)) % 900001; coats.set(key, made = kind === 'peak' ? peaks(skin, seed) : downs(skin, seed)); }
+      return made;
+    },
     sea: lazy({ iceberg: () => many(6, 41011, iceberg), floes: () => many(5, 41507, floes), reef: () => many(5, 42013, reef), whale: () => [whale()], skerry: () => many(5, 42509, skerry) }),
     boat: lazy({ junk: () => many(3, 46011, (s) => boat(s, 'junk')), galley: () => many(3, 46307, (s) => boat(s, 'galley')), longship: () => many(3, 46601, (s) => boat(s, 'longship')), dhow: () => many(3, 47017, (s) => boat(s, 'dhow')), steamer: () => many(3, 47309, (s) => boat(s, 'steamer')), freighter: () => many(4, 47609, (s) => boat(s, 'freighter')) }),
     farm: lazy({
@@ -330,10 +363,10 @@ export function makeMore() {
       terrace: () => many(5, 45503, (s) => plot(s, ['#a8a052', '#b8a45c'], 'rgba(84,70,40,.5)')),
     }),
     /** Towns of one look and size; the four old sizes of `west` stay with the old stamps. */
-    town(style: StyleName, size: SizeName): Stamp[] {
-      const key = `${style}/${size}`;
+    town(style: StyleName, size: SizeName, shape: ShapeName = 'round'): Stamp[] {
+      const key = shape === 'round' ? `${style}/${size}` : `${style}/${size}/${shape}`;
       let made = towns.get(key);
-      if (!made) { let seed = 50000; for (const c of key) seed = (seed * 31 + c.charCodeAt(0)) % 900001; made = many(size === 'mega' || size === 'great' ? 3 : 4, seed, (s) => settlement(STYLES[style], size, s)); towns.set(key, made); }
+      if (!made) { let seed = 50000; for (const c of key) seed = (seed * 31 + c.charCodeAt(0)) % 900001; made = many(size === 'giga' || size === 'mega' || size === 'great' ? 3 : 4, seed, (s) => settlement(LOOKS[style], size, s, shape)); towns.set(key, made); }
       return made;
     },
   };

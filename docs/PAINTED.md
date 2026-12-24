@@ -56,6 +56,37 @@ exisitng ones spread properly. new culutres and sies for the city icons". `src/p
 Pictures without a browser: `node data/painted-picture.mjs <out.png> <west> <south> <east> <north> <year>`, or `towns` /
 `nature` for sheets of the art. Checked that neighbouring tiles join exactly at zooms 3 to 6. Not seen in the app.
 
+## More peoples, places and grounds, and painting by hand (owner, 24 Dec 2026)
+
+Owner: "flesh out street mode and wordlbuild mode". Nothing drawn before was replaced.
+
+- **Town looks** (`cultures.ts`): 28 more from history and 6 invented (Elven, Dwarven, Orcish, Shadow, Arcane, Ruins). The
+  invented ones are only set down by hand. `places.ts` shares the new looks among real towns by region, year and size.
+- **Sizes and layouts:** farmstead and giant city are new; towns can be round, a planned grid, a star fort, on a crag or a harbour.
+- **Special grounds** (`grounds.ts`, `wild.ts`): marsh, mangrove, salt, badlands, lava, heath, lavender, sand sea, autumn and
+  blossom woods, bamboo and others, placed in rough ovals where they are known for; four invented ones by hand only.
+- **Landmarks** (`landmarks.ts`): pictures by group, and `WONDERS`, real places with **approximate years**. After its last
+  year a wonder is a ruin, or gone.
+- **Wayside buildings** when close in: mills, shrines, castles and the like, by the look of the country.
+
+All of this is decoration. Town looks, wayside buildings and ground ovals make no claim about a place.
+
+### Painting by hand
+
+**🖌 Paint the world** in the Painted options opens the panel (`build.ts`). Brushes: country, raise land, dig sea, lake, peaks,
+mountains, hills, flatten, woods, clear. Lines: river, road, long wall. Pictures: towns (look, size, layout, name), landmarks,
+names. Also shift, remove, undo, redo, and "only from the year shown on". Keys: `[` `]` size, Space moves the map,
+Ctrl+Z, Ctrl+Y, Esc.
+
+- Each stroke is a **mark** (`marks.ts`) on the world chosen under Edit; the first stroke starts a world. The real map data is
+  never changed. Marks go along in a world's export and are checked on import. Limits: 3,000 marks, 300 points a stroke.
+- `view.ts` keeps recent tiles, so a stroke repaints only the ground near it. The panel sketches it until the tiles are ready.
+- Tiles mode and the flat map do not show marks yet. Painted land has no owner, tiles or yields.
+
+Pictures with marks: `MARKS=marks.json node data/painted-picture.mjs ...`. Checked by script: `data/test-painted.mjs`, and the
+panel's buttons, strokes, pinch, undo and export in a simulated page. **Not seen in a browser.** The time a stroke takes to
+appear in the app was not measured.
+
 ## Data and what is not historical
 
 | Layer | Source | Note |

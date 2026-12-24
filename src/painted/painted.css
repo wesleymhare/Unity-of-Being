@@ -19,6 +19,8 @@ body.painted .poly-label.selected { color: #fff; }
   border: 1px solid var(--line); border-radius: 8px; background: rgba(22, 29, 36, 0.94); color: var(--text); font: 12px/1.2 system-ui, sans-serif; }
 #painted-options[hidden], #painted-status[hidden] { display: none; }
 #painted-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+#painted-build { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.05); padding: 4px 9px; }
+#painted-build[aria-pressed='true'] { border-color: #d2ad64; background: rgba(210, 173, 100, 0.22); }
 #painted-status { color: var(--muted); }
 @media (max-width: 760px) { #painted-options { left: auto; right: 8px; top: calc(100px + var(--edit-h, 0px)); } }
 

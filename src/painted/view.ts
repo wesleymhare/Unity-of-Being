@@ -7,6 +7,9 @@ import * as maplibregl from 'maplibre-gl';
 import { createPool, type Pool } from './pool.ts';
 import type { Job } from './worker.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
+import type { Branch } from '../edit.ts';
+import type { Mark } from './marks.ts';
+import type { Builder } from './build.ts';
 import './painted.css';
 
 export interface PaintedHost {
@@ -19,6 +22,8 @@ export interface PaintedHost {
   /** Called before the view opens: leave Tiles and show the Polities lens. */
   prepare: () => void;
   onToggle: () => void;
+  /** The world being edited; `change` starts one when there is none, then saves and calls `setBranch`. */
+  edit: { branch: () => Branch | null; change: (change: (branch: Branch) => void) => Promise<void> };
 }
 
 /** Map layers the painting replaces. The plain land stays under it, so ground not yet painted still shows land. */
@@ -44,7 +49,7 @@ const restyles = (borders: boolean): [string, Record<string, unknown>][] => [
 const BORDERS_KEY = 'uob-painted-borders';
 const FIRST_POLITICAL = 'polity-fill';
 
-export function initPainted(host: PaintedHost): { active: () => boolean; toggle: (on: boolean) => void; setYear: () => void } {
+export function initPainted(host: PaintedHost): { active: () => boolean; toggle: (on: boolean) => void; setYear: () => void; setBranch: () => void } {
   const { map } = host;
   const button = document.getElementById('painted-btn') as HTMLButtonElement;
   const mapButton = document.getElementById('map-btn') as HTMLButtonElement;
@@ -61,9 +66,24 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   let registered = false;
   const saved: [string, string, unknown][] = [];
 
+  // ---- What people paint themselves (src/painted/marks.ts, build.ts)
+  const NONE: Mark[] = [];
+  let marks: Mark[] = NONE;
+  /** Goes up whenever the marks change, so the map asks for its tiles again. */
+  let version = 0;
+  const numbers = new WeakMap<Mark, number>();
+  let nextNumber = 1;
+  const numberOf = (m: Mark): number => { let n = numbers.get(m); if (!n) numbers.set(m, n = nextNumber++); return n; };
+  let touching: typeof import('./marks.ts').touching | null = null;
+  let builder: Builder | null = null;
+  /** Tiles already painted, so that one brush stroke repaints only the tiles under it. */
+  const done = new Map<string, ImageBitmap>();
+  const KEEP = phone ? 10 : 36;
+
   const say = (): void => {
     status.textContent = !active || !pool ? '' : pool.broken() ? 'Painting stopped: reload the page' : pool.busy() ? 'Painting…' : '';
     status.hidden = !status.textContent;
+    builder?.busy(!!pool?.busy());
   };
 
   const painters = (): Pool => (pool ??= createPool({
@@ -77,9 +97,19 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     if (registered) return;
     registered = true;
     maplibregl.addProtocol('painted', async (request, controller) => {
-      const [kind, year, z, x, y] = request.url.replace('painted://', '').split('/');
+      const [kind, year, , z, x, y] = request.url.replace('painted://', '').split('/');
       const job = { kind: kind as Job['kind'], year: Number(year), z: Number(z), x: Number(x), y: Number(y), density };
-      return { data: await painters().paint(job, controller.signal) };
+      const asked = version, n = 2 ** job.z;
+      // Ground scenery reaches about 120 design pixels past a tile, a sixth of its width.
+      const key = !touching ? '' : `${kind}/${year}/${z}/${x}/${y}/${(kind === 'ground' ? touching(marks, job.x / n, job.y / n, (job.x + 1) / n, (job.y + 1) / n, 0.25 / n) : marks.map((_, i) => i)).map((i) => numberOf(marks[i])).join('.')}`;
+      const before = key ? done.get(key) : undefined;
+      if (before) { done.delete(key); done.set(key, before); return { data: await createImageBitmap(before) }; }
+      const picture = await painters().paint(job, controller.signal);
+      if (key && asked === version) {
+        done.set(key, await createImageBitmap(picture));
+        while (done.size > KEEP) { const old = done.keys().next().value as string; done.get(old)?.close(); done.delete(old); }
+      }
+      return { data: picture };
     });
   }
 
@@ -87,14 +117,16 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   const lakeYear = (): number => Math.min(9999, ...host.drained.filter((d) => d >= host.year()));
   /** Towns are repainted by decade (by quarter century before the year 1000). */
   const townYear = (): number => { const y = host.year(), step = y >= 1000 ? 10 : 25; return Math.round(y / step) * step; };
-  const address = (kind: Job['kind'], year: number): string => `painted://${kind}/${year}/{z}/{x}/{y}`;
-  let shown = { ground: 0, places: 0 };
+  /** Marks that begin in some year change the ground from then on. */
+  const groundYear = (): number => { const dated = marks.some((m) => m.y !== undefined); return dated ? townYear() : lakeYear(); };
+  const address = (kind: Job['kind'], year: number): string => `painted://${kind}/${year}/${version}/{z}/{x}/{y}`;
+  let shown = { ground: '', places: '' };
 
   function addLayers(): void {
-    shown = { ground: lakeYear(), places: townYear() };
+    shown = { ground: address('ground', groundYear()), places: address('places', townYear()) };
     for (const kind of ['ground', 'places'] as const) {
       const id = `painted-${kind}`;
-      map.addSource(id, { type: 'raster', tiles: [address(kind, shown[kind])], tileSize: 512, maxzoom: 9 });
+      map.addSource(id, { type: 'raster', tiles: [shown[kind]], tileSize: 512, maxzoom: 9 });
       map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 150 } }, map.getLayer(FIRST_POLITICAL) ? FIRST_POLITICAL : undefined);
     }
   }
@@ -128,6 +160,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     mapButton.setAttribute('aria-pressed', String(!on));
     document.body.classList.toggle('painted', on);
     options.hidden = !on;
+    if (!on) builder?.close();
     if (on) {
       showCover(map, 'Painting the map…');
       register();
@@ -153,10 +186,10 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     if (!active) return;
     last = performance.now();
     for (const kind of ['ground', 'places'] as const) {
-      const year = kind === 'ground' ? lakeYear() : townYear();
-      if (year === shown[kind]) continue;
-      shown[kind] = year;
-      (map.getSource(`painted-${kind}`) as maplibregl.RasterTileSource | undefined)?.setTiles([address(kind, year)]);
+      const next = address(kind, kind === 'ground' ? groundYear() : townYear());
+      if (next === shown[kind]) continue;
+      shown[kind] = next;
+      (map.getSource(`painted-${kind}`) as maplibregl.RasterTileSource | undefined)?.setTiles([next]);
     }
   }
 
@@ -166,8 +199,29 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   });
   button.addEventListener('click', () => toggle(true));
   mapButton.addEventListener('click', () => toggle(false));
+  /** The world was changed or another was chosen. */
+  function setBranch(): void {
+    const next = host.edit.branch()?.marks ?? NONE;
+    if (next.length === marks.length && next.every((m, i) => m === marks[i])) { builder?.refresh(); return; }
+    // Marks already known keep their number, so tiles without a changed mark come from `done`.
+    const send = (): void => { marks = next.slice(); version++; painters().tell(marks); if (active) refresh(); builder?.refresh(); };
+    if (touching) send();
+    else void import('./marks.ts').then((m) => { touching = m.touching; if ((host.edit.branch()?.marks ?? NONE) === next) send(); });
+  }
+
+  const paintButton = document.getElementById('painted-build') as HTMLButtonElement;
+  paintButton.addEventListener('click', () => {
+    if (builder) { builder.toggle(); return; }
+    paintButton.disabled = true;
+    void import('./build.ts').then(({ initBuilder }) => {
+      builder = initBuilder({ map, button: paintButton, year: host.year, branch: host.edit.branch, change: host.edit.change });
+      builder.toggle();
+    }).catch((error: unknown) => { console.error('The painting tools did not open', error); paintButton.title = 'The painting tools did not open. Check the connection and try again.'; }).finally(() => { paintButton.disabled = false; });
+  });
+
   return {
     active: () => active,
+    setBranch,
     toggle,
     /** The year moved: repaint at most every 1.2 seconds, so a playing timeline does not repaint without end. */
     setYear: (): void => {

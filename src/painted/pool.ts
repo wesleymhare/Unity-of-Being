@@ -3,6 +3,7 @@
  * to load or died never answers again, which used to leave the map unpainted for good (30 Nov 2026). No DOM, so
  * data/test-painted.mjs can run it.
  */
+import type { Mark } from './marks.ts';
 import type { Job, Reply, Request } from './worker.ts';
 
 export interface Painter {
@@ -28,6 +29,8 @@ export interface PoolOptions {
 
 export interface Pool {
   paint: (job: Omit<Job, 'id'>, abort: AbortSignal) => Promise<ImageBitmap>;
+  /** Tells every painter, and any started later, what is painted on the world by hand. */
+  tell: (marks: Mark[]) => void;
   /** Tiles asked for and not yet painted. */
   busy: () => number;
   /** A painter failed repeatedly and nothing has been painted since. */
@@ -42,6 +45,7 @@ export function createPool({ count, create, base, changed, stallMs = STALL_MS }:
   const restarts: number[] = new Array<number>(count).fill(0);
   const stalls: ReturnType<typeof setTimeout>[] = [];
   let broken = false;
+  let marks: Mark[] | null = null;
   let nextId = 1;
 
   /** (Re)starts the clock on a worker that has work in hand. */
@@ -61,6 +65,7 @@ export function createPool({ count, create, base, changed, stallMs = STALL_MS }:
     };
     worker.onerror = (event) => restart(index, event.message || 'The painter could not start');
     worker.postMessage({ type: 'start', base });
+    if (marks) worker.postMessage({ type: 'marks', marks });
     workers[index] = worker;
     return worker;
   }
@@ -115,5 +120,7 @@ export function createPool({ count, create, base, changed, stallMs = STALL_MS }:
     });
   }
 
-  return { paint, busy: () => waiting.size, broken: () => broken };
+  const tell = (next: Mark[]): void => { marks = next; for (const worker of workers) worker?.postMessage({ type: 'marks', marks: next }); };
+
+  return { paint, tell, busy: () => waiting.size, broken: () => broken };
 }

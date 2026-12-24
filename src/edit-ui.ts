@@ -88,7 +88,7 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length : 0;
+    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + (current.marks?.length ?? 0) : 0;
     tag.hidden = !current || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('edit-btn').classList.toggle('on-branch', !!current);
@@ -261,7 +261,9 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
     if (!chosen) return;
     void chosen.text().then(async (text) => {
       try {
-        await addBranch(importBranch(text, baseVersion));
+        // The checker for painted marks knows every picture, so it is fetched only when a file has some.
+        const { cleanMarks } = text.includes('"marks"') ? await import('./painted/marks.ts') : { cleanMarks: undefined };
+        await addBranch(importBranch(text, baseVersion, cleanMarks));
       } catch (error) {
         say(error instanceof ImportError ? error.message : 'Could not read that file.');
       }
@@ -355,6 +357,7 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
       change(branch);
       if (branch.tiles && !Object.keys(branch.tiles).length) delete branch.tiles;
       if (branch.capitals && !Object.keys(branch.capitals).length) delete branch.capitals;
+      if (branch.marks && !branch.marks.length) delete branch.marks;
       if (branch.happiness && !Object.keys(branch.happiness).length) delete branch.happiness;
       await persist();
     },

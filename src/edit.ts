@@ -7,6 +7,7 @@
  */
 
 import type { Mood } from './hex/happiness.ts';
+import type { Mark } from './painted/marks.ts';
 
 /** Overrides for one real polity or province record. Absent fields mean "as in the real data". */
 export interface Override {
@@ -37,6 +38,8 @@ export interface Branch {
   capitals?: Record<string, number>;
   /** Tiles set to another happiness than the 50% everything starts at, keyed by hex index. */
   happiness?: Record<string, Mood>;
+  /** Painted by hand in Worldbuild: country, coasts, towns, landmarks and names, in the order they were made. */
+  marks?: Mark[];
 }
 
 export interface TileEdit { o: string; y: number }
@@ -107,6 +110,7 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ops: parent ? structuredClone(parent.ops) : {},
     ...(parent?.tiles ? { tiles: structuredClone(parent.tiles) } : {}),
     ...(parent?.capitals ? { capitals: structuredClone(parent.capitals) } : {}),
+    ...(parent?.marks ? { marks: structuredClone(parent.marks) } : {}),
     ...(parent?.happiness ? { happiness: structuredClone(parent.happiness) } : {}),
   };
 }
@@ -158,7 +162,7 @@ export function exportBranch(branch: Branch): string {
 export class ImportError extends Error {}
 
 /** Validate a file's text and return a new branch with a fresh id. Throws ImportError with a plain message. */
-export function importBranch(text: string, baseVersion: string): Branch {
+export function importBranch(text: string, baseVersion: string, cleanMarks: (input: unknown) => Mark[] = () => []): Branch {
   if (text.length > 5_000_000) throw new ImportError('That file is too large to be a branch.');
   let data: unknown;
   try {
@@ -171,7 +175,7 @@ export function importBranch(text: string, baseVersion: string): Branch {
   if (typeof file.version !== 'number' || file.version > FORMAT_VERSION) {
     throw new ImportError('That branch was saved by a newer version of the site.');
   }
-  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown } | null;
+  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown; marks?: unknown } | null;
   if (!src || typeof src !== 'object' || typeof src.ops !== 'object' || src.ops === null) {
     throw new ImportError('The branch in that file is damaged.');
   }
@@ -185,6 +189,8 @@ export function importBranch(text: string, baseVersion: string): Branch {
     if (clean) branch.ops[key] = clean;
   }
   Object.assign(branch, cleanTileEdits(src.tiles, src.capitals, src.happiness));
+  const marks = cleanMarks(src.marks);
+  if (marks.length) branch.marks = marks;
   return branch;
 }
 

@@ -5,7 +5,10 @@
 import { cityPopulation, type Meta } from '../hex/board-data.ts';
 import { citiesAt, type CityTiles } from '../hex/cities.ts';
 import type { Geography, Line, Town } from './render.ts';
-import { cityStyle } from './variety.ts';
+import { spotAt } from './grounds.ts';
+import { afterwards, WONDERS } from './landmarks.ts';
+import { townsWith, withMarks, type Mark } from './marks.ts';
+import { cityLook } from './places.ts';
 
 export const mercX = (lng: number): number => (lng + 180) / 360;
 export const mercY = (lat: number): number => (1 - Math.log(Math.tan(Math.PI / 4 + (Math.max(-85.05, Math.min(85.05, lat)) * Math.PI) / 360)) / Math.PI) / 2;
@@ -77,6 +80,8 @@ async function climate(url: string, codes: string[]): Promise<Geography['climate
     at += run;
   }
   return (x, y) => {
+    const spot = spotAt((x - Math.floor(x)) * 360 - 180, latitude(y));
+    if (spot) return spot;
     const col = Math.floor((x - Math.floor(x)) * width), row = Math.floor(((90 - latitude(y)) / 180) * height);
     for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [3, 0], [-3, 0]]) {
       const v = data[(row + dy) * width + col + dx];
@@ -88,9 +93,9 @@ async function climate(url: string, codes: string[]): Promise<Geography['climate
 
 export interface Atlas {
   /** The geography as it was in a year: only lakes that had not yet drained. */
-  at: (year: number) => Geography;
-  /** Cities with a population figure for the year. */
-  towns: (year: number) => Town[];
+  at: (year: number, marks?: Mark[]) => Geography;
+  /** Cities with a population figure for the year, then the wonders that stood in it. */
+  towns: (year: number, marks?: Mark[]) => Town[];
   /**
    * Where the app's polity names will roughly sit when the world is `screen` pixels wide (Mercator centre,
    * then half width and half height in screen pixels), so that painted town names can keep clear of them.
@@ -114,16 +119,25 @@ export async function loadAtlas(base: string): Promise<Atlas> {
     volcanoes: VOLCANOES.map(([lng, lat, size]) => ({ x: mercX(lng), y: mercY(lat), size } as Geography['volcanoes'][number])).concat(QUIET.map(([lng, lat, size, look]) => ({ x: mercX(lng), y: mercY(lat), size, look }))),
   };
   const water = lakes.features.map((f) => ({ drained: f.properties?.e, lines: rings(f.geometry).map(toLine) }));
+  /** The last few worlds asked for, so that a painted coast is worked out once and not for every tile. */
+  const kept: { marks: Mark[]; year: number; geo: Geography }[] = [];
+  const atYear = (year: number, marks: Mark[] = []): Geography => {
+    const real = (): Geography => ({ ...common, lakes: water.filter((l) => l.drained === undefined || l.drained >= year).flatMap((l) => l.lines) });
+    if (!marks.length) return real();
+    let found = kept.find((k) => k.marks === marks && k.year === year);
+    if (!found) { found = { marks, year, geo: withMarks(real(), marks, year) }; kept.unshift(found); kept.length = Math.min(kept.length, 3); }
+    return found.geo;
+  };
   return {
-    at: (year) => ({ ...common, lakes: water.filter((l) => l.drained === undefined || l.drained >= year).flatMap((l) => l.lines) }),
+    at: atYear,
     // The same city tiles as the Tiles view, drawn at their own positions. A place with no recorded figure gets a
     // nominal drawing size (never shown as a number): larger when it was a great city of the era.
-    towns: (year) => citiesAt(cityTiles, year).map((c) => {
+    towns: (year, marks = []) => townsWith([...citiesAt(cityTiles, year).map((c): Town => {
       const record = c.record === undefined ? undefined : meta.cities[c.record];
       const pop = record ? cityPopulation(record, year)?.value : undefined;
       const size = Math.max(pop ?? 15000, c.great ? 130000 : 0);
-      return { name: c.name, x: mercX(c.lng), y: mercY(c.lat), pop: size, style: cityStyle(c.lng, c.lat, year, size) };
-    }),
+      return { name: c.name, x: mercX(c.lng), y: mercY(c.lat), pop: size, style: cityLook(c.lng, c.lat, year, size) };
+    }), ...WONDERS.flatMap(([name, picture, lng, lat, from, until]): Town[] => { const now = from <= year ? afterwards(picture, year, until) : null; return now ? [{ name, x: mercX(lng), y: mercY(lat), pop: 0, picture: now }] : []; })], atYear(year, marks), marks, year),
     realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
       // The same cut as src/labels.ts: a shape under 26 pixels gets no name.
       if (p.s > year || p.e < year || !Number.isFinite(p.lx) || p.sz * (screen / 360) < 26) return [];

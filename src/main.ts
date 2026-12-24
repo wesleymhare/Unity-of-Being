@@ -3036,7 +3036,7 @@ map.on('load', async () => {
       apply: applyEdits,
       fmtYear,
       setActive: (on) => { editActive = on; closePanel(); tiles?.setBranch(); },
-      onBranch: () => tiles?.setBranch(),
+      onBranch: () => { tiles?.setBranch(); painted?.setBranch(); },
       isPolityLens: () => activeLens === 'polities',
       highlight: (k) => setHighlight(k === null ? null : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
     });
@@ -3183,7 +3183,8 @@ map.on('load', async () => {
     tiles.setBranch();
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
-      prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
+      prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
+      edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     initModes(() => { closePanel(); setLens('polities'); setLensVisibility(); relabel(); });
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);

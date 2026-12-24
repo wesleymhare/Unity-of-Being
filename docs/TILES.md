@@ -11,22 +11,12 @@ dropdown lists the tile lenses (Polities, Terrain, Population, Per person, Food,
 the yield-numbers box, and opening Tiles returns the map underneath to the Polities lens. The legend card
 sits top left; panels start below the switch. Code: `src/topbar.ts`, `topbar.css`.
 
-## The look of the land (owner, 24 Dec 2026: "make the tile mod look more Civvy - the tiles themselves, not the UI")
+## The Civ-style tiles are shelved (owner, 24 Dec 2026)
 
-Bright, painterly hexes seen at a slant, after Civilization VI's board (the reference; every shape is drawn by our own code,
-nothing is copied). The panels, banners, lenses and markers were left alone.
-
-- `src/hex/lands.ts` decides **what** each tile shows: 22 kinds of land (grassland, lush grassland, plains, savanna, steppe, dry scrub,
-  moor, high meadow, desert, dunes, stony desert, red desert, oasis, floodplain, tundra, snow, woods, taiga, rainforest, marsh, mangrove, lake), each flat, hilly
-  or mountainous; 45 real volcanoes; reefs, sea ice and kelp. From climate, plants, height, rivers and ecoregion. Oases, dunes, reefs and
-  farms are placed by rule for looks, not from records.
-- `src/hex/scenery.ts` **draws** them, plus beaches and four depths of sea. Pictures come in three sizes by zoom (`@s`, `@m`, `@l`).
-- **Cities**: seven ages (ancient, classical, medieval, early modern, industrial, modern, today), six ways of building (western, dry lands, Indian,
-  East Asian, African, American) and five sizes, measured against the towns of their own age.
-- **Sprawl**: a city covers up to about 14 tiles round it, more with people and in later ages, and one more where its influence is 75% or
-  over. It prefers flat ground, water and its own country's land, and never covers another city. A town with no recorded figure is sized from
-  a guessed share of its tile's people. Looks only: yields, people and owners do not change.
-- Pictures without a browser: `node data/tile-picture.mjs <out.png> <longitude> <latitude> <year> [tiles across]`, or `lands`, `cities`, `sprawl`.
+"I don't like the new civ tiles shelve those for now and stick w current". Tile mode uses its earlier tiles, unchanged.
+**Do not bring the new ones back unless the owner asks.** They had 22 kinds of land, volcanoes, cities in six styles and seven
+ages, and city sprawl. The code was taken out in commit `9430567`; `git revert 9430567` puts it back (then check it against
+newer changes in `src/hex/`). Pictures: `docs/mockups/tiles/`. What the owner disliked about them was not said: ask before redrawing.
 
 ## Files
 | File | What it is |

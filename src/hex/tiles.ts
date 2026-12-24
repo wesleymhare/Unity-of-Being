@@ -12,6 +12,10 @@ import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { citiesAt, type CityTiles } from './cities.ts';
+import { DEPOSITS, depositsAt, layDeposits, type Found } from './deposits.ts';
+import { depositImage } from './deposit-art.ts';
+import { CITY_TIERS, cityTier, fmtYield, tileYields, type HolderTotals, type TileYields } from './yields.ts';
+import { sheetFigures } from './armies.ts';
 import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
@@ -22,7 +26,7 @@ import { polityId, type Branch } from '../edit';
 import { BASE_HAPPINESS, happinessBar, tileHappiness, type HappinessIndex } from './happiness.ts';
 import { tbdHtml } from '../tbd.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
-import { firstOf, statStripHtml, type Stat } from '../stat-strip.ts';
+import { statStripHtml, type Stat } from '../stat-strip.ts';
 import { resourceAt, resourceLabel, resourceTitle } from '../resource-values.ts';
 import './tiles.css';
 
@@ -42,26 +46,32 @@ export interface TilesHost {
 }
 
 // ---- Lenses ---------------------------------------------------------------------------------------
-type LensKey = 'owners' | 'terrain' | 'population' | 'wealth' | 'food' | 'production' | 'gold';
+type LensKey = 'owners' | 'terrain' | 'population' | 'wealth' | 'food' | 'production' | 'gold' | 'resources' | 'luxuries' | 'influence' | 'troops';
 interface Lens { key: LensKey; label: string; title: string; sub: string; ramp?: string[]; lo?: string; hi?: string; glyph: string }
 const INFERNO = ['#1b0c41', '#4a0c6b', '#781c6d', '#a52c60', '#cf4446', '#ed6925', '#fb9b06', '#f7d13d', '#fcffa4'];
 const BLUES = ['#0b1f3a', '#12386b', '#1f5a9e', '#3f83c9', '#76aee0', '#b9d8f2', '#eef6fc'];
 const GREENS = ['#1a2410', '#2f4a17', '#4c7322', '#73a22f', '#a1cb4a', '#d2ec86', '#f4fbd2'];
 const AMBERS = ['#22140a', '#4a2a10', '#7a4415', '#b0611c', '#e08a3c', '#f5b979', '#fde3c4'];
+const VIOLETS = ['#170f26', '#33204f', '#573486', '#8250bd', '#ab7fe0', '#d3b7f5', '#f5ecff'];
+const REDS = ['#200c0c', '#4a1614', '#7d231d', '#b23a2c', '#dd6a4f', '#f3a58a', '#fde2d6'];
 const GOLDS = ['#1c1608', '#3f3110', '#6b5316', '#9c7a1c', '#cba43a', '#ead070', '#fff3bf'];
 const LENSES: Lens[] = [
   { key: 'owners', label: 'Polities', title: 'Polities', sub: 'Who held each tile this year', glyph: '♜' },
   { key: 'terrain', label: 'Terrain', title: 'Terrain', sub: 'Climate, vegetation and relief', glyph: '▲' },
   { key: 'population', label: 'Population', title: 'Population', sub: 'People per km² (estimate)', ramp: INFERNO, lo: '≤ 0.1 /km²', hi: '≥ 1,000 /km²', glyph: '☻' },
   { key: 'wealth', label: 'Per person', title: 'Wealth per person', sub: 'Wealth per person a year (grams of gold, estimate)', ramp: BLUES, lo: '≤ 10 g', hi: '≥ 1.2 kg', glyph: '◈' },
-  { key: 'food', label: 'Food', title: 'Food', sub: 'Food yield of each tile', ramp: GREENS, lo: '0', hi: '6', glyph: '❦' },
-  { key: 'production', label: 'Production', title: 'Production', sub: 'Production yield of each tile', ramp: AMBERS, lo: '0', hi: '4', glyph: '⚒' },
+  { key: 'food', label: 'Food', title: 'Food', sub: 'Land, rivers and resources, by era and nearby cities (game estimate)', ramp: GREENS, lo: '0', hi: '8+', glyph: '❦' },
+  { key: 'production', label: 'Production', title: 'Production', sub: 'Land and resources worked by the people there, by era and nearby cities (game estimate)', ramp: AMBERS, lo: '0', hi: '8+', glyph: '⚒' },
   { key: 'gold', label: 'Wealth', title: 'Wealth', sub: 'Wealth a year: the tile\'s output (1 = 1 kg of gold)', ramp: GOLDS, lo: '≤ 1', hi: '≥ 1M', glyph: '◉' },
+  { key: 'resources', label: 'Resources', title: 'Resources', sub: 'Green food, red strategic, violet luxury; each from the year it was worked (approximate)', glyph: '◆' },
+  { key: 'luxuries', label: 'Luxuries', title: 'Luxuries', sub: 'City trade and luxury resources (game estimate)', ramp: VIOLETS, lo: '0', hi: '4+', glyph: '✦' },
+  { key: 'influence', label: 'Influence', title: 'Influence', sub: 'How far each holder\'s cities reach over its land (game estimate)', ramp: BLUES, lo: '0%', hi: '100%', glyph: '★' },
+  { key: 'troops', label: 'Troops', title: 'Troops', sub: 'Soldiers stationed on each tile (known totals where recorded, else a game estimate)', ramp: REDS, lo: '≤ 1', hi: '≥ 50K', glyph: '⚔' },
 ];
 
 const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-city-ground', 'hex-art', 'hex-sel-glow',
-  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
-const ART_LAYERS = ['hex-art', 'hex-city-ground', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
+  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
+const ART_LAYERS = ['hex-resource', 'hex-art', 'hex-city-ground', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
 const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
 const hash = (n: number): number => { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
@@ -128,6 +138,11 @@ export function initTiles(host: TilesHost) {
   const images = new Map<string, () => Img | null>();
   let cities = new Map<number, CityState[]>();
   let districts = new Map<number, District[]>();
+  // ---- Yields (docs/YIELDS.md): worked out again when the year, the owners or the population grid change ----
+  let laid: ReturnType<typeof layDeposits> = [], deposits = new Map<number, Found>(), depositYear = NaN;
+  let yields: TileYields | null = null, yieldsKey = '', yieldsAt = 0, holderOf = new Map<string, number>(), holders: Int32Array | null = null;
+  /** Army sizes from the polity sheet's own sources, by polity id, for one year. */
+  let sheetTroops = new Map<string, number>(), sheetYear = NaN;
   let worldUrban = 0, worldPeople = 1, worldGdp = 0, cityCount = 0;
 
   for (const l of LENSES) {
@@ -302,6 +317,7 @@ export function initTiles(host: TilesHost) {
     food = data.food; production = data.production;
     valueState = new Float32Array(board.size).fill(-1);
     tintState = new Array(board.size).fill(null);
+    laid = layDeposits(board);
     addLayers(board);
   }
 
@@ -315,6 +331,7 @@ export function initTiles(host: TilesHost) {
       else if (id.startsWith('city:')) img = cityImage(id);
       else if (id.startsWith('w:')) img = wonderImage(id);
       else if (id.startsWith('d:')) img = districtImage(id);
+      else if (id.startsWith('r:')) img = depositImage(id);
       else if (id.startsWith('y:')) img = yieldImage(id);
       else if (id.startsWith('cb')) { const spec = banners.get(id); if (spec) img = bannerImage(spec, id.startsWith('cbf:')); }
       else img = images.get(id)?.() ?? null;
@@ -351,7 +368,7 @@ export function initTiles(host: TilesHost) {
     map.addSource('hex-board', { type: 'geojson', data: { type: 'FeatureCollection', features: terrain }, maxzoom: 9, tolerance: 0 });
     add('hex-coast', { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coast } });
     add('hex-art', { type: 'FeatureCollection', features: art });
-    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
+    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-resources', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
 
     map.addLayer({ id: 'hex-sea', type: 'fill', source: 'hex-sea', paint: { 'fill-color': '#173d5a' } });
     map.addLayer({ id: 'hex-ocean', type: 'fill', source: 'hex-ocean', paint: { 'fill-color': ['get', 'c'], 'fill-antialias': false } });
@@ -379,6 +396,9 @@ export function initTiles(host: TilesHost) {
       layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     map.addLayer({ id: 'hex-district', type: 'symbol', source: 'hex-districts', minzoom: 5.2,
       layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5.2, 0.7, 8, 1.15] } });
+    map.addLayer({ id: 'hex-resource', type: 'symbol', source: 'hex-resources', minzoom: 3,
+      layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': [-20, -14], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.22, 5, 0.5, 8, 1] },
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4.6, 0, 5.2, 1] } });
     map.addLayer({ id: 'hex-wonder', type: 'symbol', source: 'hex-wonders', minzoom: 3.5,
       layout: { 'icon-image': ['get', 'i'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3.5, 0.55, 7, 1], 'icon-allow-overlap': true, 'icon-offset': [14, 12], 'symbol-sort-key': ['-', 0, ['get', 'l']] } });
     map.addLayer({ id: 'hex-yield', type: 'symbol', source: 'hex-yields', minzoom: 5.6,
@@ -460,6 +480,7 @@ export function initTiles(host: TilesHost) {
       drawBorders(b, records);
     }
     ensureEconomy(year);
+    ensureYields(b, year, records);
     paintStates(b, records);
     drawCities(b, records, year);
     drawWonders(b, year);
@@ -483,26 +504,80 @@ export function initTiles(host: TilesHost) {
     worldGdp = economy.gdp.reduce((a, v) => a + v, 0);
   }
 
+  /** The era's city tiles with their people, for influence and luxuries. */
+  function cityPlaces(b: Board, year: number, records: PolityRecord[]): { s: number; people: number; great: boolean; capital: boolean }[] {
+    return (cityTiles ? citiesAt(cityTiles, year) : []).map((c) => {
+      const s = b.slot[c.h], record = c.record === undefined ? undefined : b.meta.cities[c.record];
+      const known = record ? cityPopulation(record, year)?.value : undefined;
+      return { s, people: known ?? economy?.people[s] ?? 0, great: c.great, capital: !world.override && !!owners && s >= 0 && owners[s] >= 0 && isCapital(c.h, owners[s], records) };
+    });
+  }
+  function ensureYields(b: Board, year: number, records: PolityRecord[]): void {
+    if (!economy || !owners) return;
+    const key = `${ownerKey}|${year}|${economyGrid}|${climateYear}`, ov = world.override;
+    if (key === yieldsKey) return;
+    // A campaign moves its borders several times a second; its figures follow every other second.
+    if (ov && yields && yieldsKey.startsWith('mode:') && performance.now() - yieldsAt < 2000) return;
+    yieldsKey = key; yieldsAt = performance.now();
+    if (depositYear !== year) {
+      depositYear = year; deposits = depositsAt(laid, year);
+      (map.getSource('hex-resources') as GeoJSONSource).setData({ type: 'FeatureCollection', features: [...deposits].filter(([s]) => b.isLand(s)).map(([s, f]) => ({
+        type: 'Feature', properties: { i: `r:${DEPOSITS[f.kind].id}` }, geometry: { type: 'Point', coordinates: centerLngLat(b.hexes[s]) } })) });
+    }
+    if (sheetYear !== year) {
+      sheetYear = year; sheetTroops = new Map();
+      void sheetFigures(host.base, year, records).then((found) => {
+        if (sheetYear !== year) return;
+        for (const [q, f] of found) if (f.troops !== undefined) sheetTroops.set(q, f.troops);
+        if (sheetTroops.size) { yieldsKey = ''; schedule(); }
+      }).catch((error) => console.error('Tiles: polity sheet figures unavailable', error));
+    }
+    const holder = new Int32Array(b.size), armies = new Map<number, number>(), kept = new Set<number>();
+    holderOf = new Map();
+    for (let s = 0; s < b.size; s++) {
+      if (!owned(owners[s])) continue;
+      if (ov) { holder[s] = owners[s]; if (ov.troops && !armies.has(owners[s])) armies.set(owners[s], ov.troops(owners[s])); continue; }
+      const id = polityId(records[owners[s]]);
+      let k = holderOf.get(id);
+      if (k === undefined) {
+        holderOf.set(id, (k = holderOf.size + 1));
+        const known = economy.research?.polities.get(id);
+        if (sheetTroops.has(id)) armies.set(k, sheetTroops.get(id)!);
+        else if (known && (known.troopsFrom === 'research' || known.troopsFrom === 'tier') && known.troops > 0) kept.add(k);
+      }
+      holder[s] = k;
+    }
+    holders = holder;
+    yields = tileYields(b, { year, strength: eraAt(year)?.strength ?? 1, people: economy.people, food, production, holder, cities: cityPlaces(b, year, records), deposits,
+      armies, placed: economy.research ? { holders: kept, troops: economy.research.troops } : undefined });
+  }
+
   /** 0..1 value of a lens on a listed hex, or -1 for none. */
   function lensValue(b: Board, s: number): number {
     if (!b.isLand(s)) return -1;
     switch (lens.key) {
       case 'population': { const d = (economy?.people[s] ?? 0) / rowKm2[Math.floor(b.hexes[s] / COLS)]; return Math.max(0, Math.min(1, (Math.log10(Math.max(0.1, d)) + 1) / 4)); }
       case 'wealth': {
-        if (!economy?.research?.wealthSet[s]) return -1;
+        if (!economy || !economy.people[s]) return -1;
         const grams = 1000 * economy.gold[s] / Math.max(1, economy.people[s]);
         return Math.max(0, Math.min(1, Math.log10(Math.max(10, grams) / 10) / Math.log10(120)));
       }
-      case 'gold': return economy?.research?.wealthSet[s] ? Math.max(0, Math.min(1, Math.log10(Math.max(1, economy.gold[s])) / 6)) : -1;
-      case 'food': case 'production': return -1;
+      case 'gold': return economy ? Math.max(0, Math.min(1, Math.log10(Math.max(1, economy.gold[s])) / 6)) : -1;
+      case 'food': return Math.min(1, (yields?.food[s] ?? 0) / 8);
+      case 'production': return Math.min(1, (yields?.production[s] ?? 0) / 8);
+      case 'luxuries': return Math.min(1, (yields?.luxuries[s] ?? 0) / 4);
+      case 'influence': return yields?.influence[s] ?? 0;
+      case 'troops': return Math.min(1, Math.log10(Math.max(1, yields?.troops[s] ?? 0)) / Math.log10(50e3));
       default: return -1;
     }
   }
 
   function paintStates(b: Board, records: PolityRecord[]): void {
-    const source = 'hex-board', tint = lens.key === 'owners';
+    const source = 'hex-board', tint = lens.key === 'owners' || lens.key === 'resources';
     for (let s = 0; s < b.size; s++) {
-      const want = tint && owners && owned(owners[s]) ? colourOf(owners[s], records) : null;
+      const found = lens.key === 'resources' ? deposits.get(s) : undefined;
+      const want = found ? { food: '#6fae4a', strategic: '#c2503c', luxury: '#9560cf' }[DEPOSITS[found.kind].kind]
+        : lens.key === 'owners' && owners && owned(owners[s]) ? colourOf(owners[s], records) : null;
       if (tintState[s] !== want) { map.setFeatureState({ source, id: s }, { o: want }); tintState[s] = want; }
     }
     if (lens.ramp) for (let s = 0; s < b.size; s++) {
@@ -512,9 +587,9 @@ export function initTiles(host: TilesHost) {
     if (stateLens === lens.key) return;
     stateLens = lens.key;
     const choropleth = !!lens.ramp;
-    if (lens.key === 'owners') {
+    if (tint) {
       map.setPaintProperty('hex-tint', 'fill-color', ['coalesce', ['feature-state', 'o'], '#000000']);
-      map.setPaintProperty('hex-tint', 'fill-opacity', ['case', ['to-boolean', ['feature-state', 'o']], 0.2, 0]);
+      map.setPaintProperty('hex-tint', 'fill-opacity', ['case', ['to-boolean', ['feature-state', 'o']], lens.key === 'resources' ? 0.62 : 0.2, 0]);
     } else if (choropleth) {
       const stops: unknown[] = ['interpolate', ['linear'], ['coalesce', ['feature-state', 'v'], -1], -1, '#1a222a', -0.01, '#1a222a'];
       lens.ramp!.forEach((c, k) => stops.push(k / (lens.ramp!.length - 1), c));
@@ -595,8 +670,7 @@ export function initTiles(host: TilesHost) {
       const popText = top.estimate ? `≈ ${fmtPeople(top.pop)}` : fmtPeople(top.pop);
       const growth = top.growth === undefined ? undefined : `${top.growth < 0 ? '−' : '+'}${Math.abs(top.growth * 100).toFixed(1)}%`;
       const tag = tagFor(b, top, year);
-      const wealth = economy?.research?.wealthSet[s] ? `${fmtGold(economy.gold[s])} wealth` : 'TBD wealth';
-      const stats: [string, string][] = [['gdp', wealth], ['food', 'TBD food'], ['prod', 'TBD prod.'], ['rank', `#${top.rank}`]];
+      const stats: [string, string][] = [['gdp', `${fmtGold(economy?.gold[s] ?? 0)} wealth`], ['food', `${fmtYield(yields?.food[s] ?? 0)} food`], ['prod', `${fmtYield(yields?.production[s] ?? 0)} prod.`], ['rank', `#${top.rank}`]];
       const key = `${top.city.n}|${popText}|${growth ?? ''}|${tag ?? ''}|${colour}`;
       if (!banners.has(`cb:${key}`)) {
         banners.set(`cb:${key}`, { name: top.city.n, pop: popText, colour, growth });
@@ -678,7 +752,7 @@ export function initTiles(host: TilesHost) {
     for (let row = top; row <= bottom && features.length < 4000; row++) for (let c = left; c <= right; c++) {
       const h = row * COLS + (((c % COLS) + COLS) % COLS), s = b.slot[h];
       if (s < 0 || !b.isLand(s)) continue;
-      features.push({ type: 'Feature', properties: { i: 'y:TBD:TBD:TBD' }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
+      features.push({ type: 'Feature', properties: { i: `y:${fmtYield(yields?.food[s] ?? 0)}:${fmtYield(yields?.production[s] ?? 0)}:${fmtYield(yields?.luxuries[s] ?? 0)}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } });
     }
     source.setData({ type: 'FeatureCollection', features });
   }
@@ -691,11 +765,8 @@ export function initTiles(host: TilesHost) {
   }
   function renderLegend(): void {
     legend.hidden = !active;
-    const hasWealth = !!economy?.research?.wealthSet.some((v) => v === 1);
-    const output = lens.key === 'wealth' || lens.key === 'gold';
-    const held = ['food', 'production'].includes(lens.key) || output && !hasWealth;
-    const bar = lens.ramp && !held ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
-    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${held ? 'TBD · numerical values awaiting review' : output ? 'Source output allocated by population · unfilled tiles TBD' : esc(lens.sub)}</div></div></div>${bar}`;
+    const bar = lens.ramp ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
+    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${esc(lens.sub)}</div></div></div>${bar}`;
   }
 
   const person = (on: boolean, tone: string): string =>
@@ -717,6 +788,7 @@ export function initTiles(host: TilesHost) {
     }
     const year = host.year(), records = host.polities();
     ensureEconomy(year);
+    ensureYields(b, year, records);
     const h = b.hexes[s], [lng, lat] = centerLngLat(h);
     const base = b.base(s), feature = b.feature(s), relief = b.relief[s];
     const ov = world.override, o = owners ? owners[s] : -1;
@@ -742,31 +814,21 @@ export function initTiles(host: TilesHost) {
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
     const resourceOwner = found ? historic : research?.resources ? records[b.ownersAt(year, records)[s]] : undefined;
     const resources = resourceAt(research?.resources, resourceOwner?.q, year);
-    const nationalResource = (reading: Parameters<typeof resourceLabel>[0]) => {
-      const value = resourceLabel(reading);
-      return value === null ? null : `${value} · polity`;
-    };
-    const soldiers = found?.troops[s] ?? 0;
+    const soldiers = yields?.troops[s] ?? 0, mine = holders ? yields?.holders.get(holders[s]) : undefined, deposit = deposits.get(s);
     const lines = found?.byKind.get(s) ?? {};
-    // Every tile stat has a cell; one research has not filled reads TBD (docs/FILL-VALUES.md).
-    const placed = (kind: 'production' | 'luxuries' | 'influence'): string | null =>
-      firstOf((lines[kind] ?? []).map((l) => l.replace(/^(Produces |Luxury: )/, '').replace(/ \((minor|major|dominant)\): .*$/, '').replace(/: .*$/, '')))
-      ?? (totals?.has.includes(kind) ? 'None' : null);
-    const troopsKnown = !!totals && totals.troopsFrom !== 'none';
-    const stats: Stat[] = base === LAKE ? [] : [
+    // Tile mode shows game estimates (owner, 24 Dec 2026); a dated national observation is named on hover.
+    const national = (reading: Parameters<typeof resourceTitle>[0]): string => (reading ? `\n${resourceTitle(reading, resourceOwner?.n ?? '')}: ${resourceLabel(reading)}` : '');
+    const stats: Stat[] = base === LAKE || !yields ? [] : [
       { icon: 'people', label: 'People', value: fmtPeople(people), title: `${fmtPeople(people)} people on the tile (estimate)` },
-      { icon: 'food', label: 'Food', value: nationalResource(resources?.food), fill: 'food',
-        title: resourceTitle(resources?.food, resourceOwner?.n ?? '') ?? ((lines.food_notes ?? []).join('; ') || undefined) },
-      { icon: 'production', label: 'Production', value: nationalResource(resources?.production), fill: 'production',
-        title: resourceTitle(resources?.production, resourceOwner?.n ?? '') },
-      { icon: 'wealth', label: 'Wealth', value: found?.wealthSet[s] ? fmtGold(gold) : null, fill: 'wealth' },
-      { icon: 'luxuries', label: 'Luxuries', value: nationalResource(resources?.luxuries), fill: 'luxuries',
-        title: resourceTitle(resources?.luxuries, resourceOwner?.n ?? '') ?? ((lines.luxuries ?? []).join('; ') || undefined) },
-      { icon: 'influence', label: 'Influence', value: placed('influence'), fill: 'influence', title: (lines.influence ?? []).join('; ') || undefined },
-      { icon: 'control', label: 'Control', value: null, fill: 'control' },
-      { icon: 'tech', label: 'Tech era', value: totals?.tech ?? null, fill: 'tech_era', title: totals?.slot?.techSrc },
-      { icon: 'troops', label: 'Troops', value: troopsKnown ? fmtPeople(soldiers) : null, fill: 'tile_troops',
-        title: (lines.garrisons ?? []).join('; ') || undefined },
+      { icon: 'food', label: 'Food', value: fmtYield(yields.food[s]), title: `Food, game estimate${national(resources?.food)}` },
+      { icon: 'production', label: 'Production', value: fmtYield(yields.production[s]), title: `Production, game estimate${national(resources?.production)}` },
+      { icon: 'wealth', label: 'Wealth', value: fmtGold(gold), title: `Wealth a year in kg of gold: ${found?.wealthSet[s] ? 'sourced output shared by people' : 'people × estimated output per person'}` },
+      { icon: 'luxuries', label: 'Luxuries', value: fmtYield(yields.luxuries[s]), title: `Luxuries, game estimate${national(resources?.luxuries)}` },
+      { icon: 'influence', label: 'Influence', value: `${Math.round(yields.influence[s] * 100)}%`, title: 'How strongly the holder\'s nearest city reaches here, game estimate' },
+      { icon: 'control', label: 'Control', value: owned(o) ? `${ov ? Math.round(ov.core[s] * 100) : 100}%` : '0%', title: 'Share of the tile\'s yields its holder collects' },
+      { icon: 'tech', label: 'Tech era', value: totals?.tech ?? eraAt(year)?.label ?? 'Between eras', title: totals?.slot?.techSrc ?? 'The era of the year' },
+      { icon: 'troops', label: 'Troops', value: fmtPeople(soldiers), title: (lines.garrisons ?? []).join('; ') || (mine?.estimated ? 'Game estimate' : 'A known army, stationed by people and borders') },
+      { icon: 'resources', label: 'Resource', value: deposit ? DEPOSITS[deposit.kind].name : 'None', title: deposit?.place ? `${deposit.place} (approximate place and dates)` : undefined },
     ];
     const strip = statStripHtml(stats, 'Tile stats');
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
@@ -791,6 +853,7 @@ export function initTiles(host: TilesHost) {
         ${mood}
         ${strip}`;
     }
+    if (mine && base !== LAKE) html += holderHtml(mine, ov ? ov.name(o) : records[o].n);
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;
     // The strip holds the amounts; the full researched lines are listed here only when there are some.
@@ -805,7 +868,7 @@ export function initTiles(host: TilesHost) {
       ${eco ? `<dt>Ecoregion</dt><dd>${esc(eco[0])}</dd>` : ''}
       <dt>Water</dt><dd>${[b.river(s) ? 'River' : '', b.coastal[s] ? 'Coast' : ''].filter(Boolean).join(' · ') || 'Inland'}</dd>
       <dt>Area</dt><dd>≈ ${Math.round(rowKm2[Math.floor(h / COLS)]).toLocaleString()} km² · ${lat.toFixed(1)}°, ${lng.toFixed(1)}°</dd></dl>
-      ${base !== LAKE ? `<details class="tp-why"><summary>Population and source values</summary><p>Population follows the population grid and recorded cities. Food, production and luxuries marked polity show dated national observations. Wealth uses sourced annual output allocated by population.</p></details>` : ''}
+      ${base !== LAKE ? `<details class="tp-why"><summary>Population and source values</summary><p>${esc(whyText(b, s, y, cityAtTile(h, year)))}</p><p>Population follows the population grid and recorded cities. Food, production, luxuries, influence, resources and most troops are this game\'s estimates, not history. Wealth is people × output per person, from a source where there is one.</p></details>` : ''}
       ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Names: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, selected/disambiguated) + Natural Earth · Wealth: <a href="${esc(host.base)}data/maddison-sources.html" target="_blank" rel="noopener noreferrer">Maddison 2023, 2022 anchor and original citations</a>, allocated gold-equivalent output · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
@@ -813,6 +876,29 @@ export function initTiles(host: TilesHost) {
     const area = [h, ...ds.map((d) => d.h)];
     (map.getSource('hex-sel') as GeoJSONSource).setData({ type: 'FeatureCollection', features: area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(j) } })) });
     (map.getSource('hex-selarea') as GeoJSONSource).setData({ type: 'FeatureCollection', features: city ? area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(j)] } })) : [] });
+  }
+
+  /** Everything the holder collects, and the resources in its land. */
+  function holderHtml(h: HolderTotals, name: string): string {
+    const list = [...h.resources].map(([k, n]) => ({ d: DEPOSITS[k], n })).sort((x, z) => x.d.kind.localeCompare(z.d.kind) * -1 || z.n - x.n);
+    const chips = (kind: string): string => list.filter((x) => x.d.kind === kind).map((x) => `<span class="tp-chip" style="--c:${x.d.colour}">${esc(x.d.name)}${x.n > 1 ? ` ${x.n}` : ''}</span>`).join('');
+    const row = (label: string, html: string): string => (html ? `<dt>${label}</dt><dd>${html}</dd>` : '');
+    return `<div class="tp-sec">ALL OF ${esc(name.toUpperCase())} · GAME ESTIMATES</div><dl>
+      ${row('Rank', `${h.tier.name} · ${(h.share * 100).toFixed(1)}% of people under any polity`)}
+      ${row('People', fmtPeople(h.people))}${row('Troops', `${fmtPeople(h.troops)}${h.estimated ? '' : ' <span class="tp-from">· known army</span>'}`)}
+      ${row('Yields', `${fmtYield(h.food)} food · ${fmtYield(h.production)} production · ${fmtYield(h.luxuries)} luxuries`)}
+      ${row('Strategic', chips('strategic'))}${row('Luxuries', chips('luxury'))}${row('Food', chips('food'))}</dl>`;
+  }
+  function cityAtTile(h: number, year: number): string {
+    const c = cities.get(h)?.[0];
+    if (!c) return '';
+    const t = cityTier(cityPopulation(c.city, year)?.value ?? c.pop, c.great);
+    return `${c.city.n} is a tier ${t.tier} of ${CITY_TIERS.length} (${t.name.toLowerCase()}).`;
+  }
+  function whyText(b: Board, s: number, land: { why: string[] }, city: string): string {
+    const found = deposits.get(s), d = found && DEPOSITS[found.kind];
+    const gives = d ? `${d.name}${found.place ? ` (${found.place})` : ''}: ${[d.food ? `+${d.food} food` : '', d.production ? `+${d.production} production` : '', d.kind === 'luxury' ? '+1 luxury' : ''].filter(Boolean).join(', ')}` : '';
+    return `${[...land.why, gives, city].filter(Boolean).join('. ').replace(/\.\./g, '.')} Then times the era, more near strong cities; production also follows the people working there.`;
   }
 
   /** What research says about the tile and its holder in history (docs/TILES.md, "Research on tiles"). */
@@ -889,6 +975,14 @@ export function initTiles(host: TilesHost) {
   return {
     active: (): boolean => active,
     toggle,
+    /** A polity's totals for the shown year (Tile mode's polity panel), or undefined before they are worked out. */
+    totalsOf: (id: string): (HolderTotals & { gold: number }) | undefined => {
+      const k = holderOf.get(id), h = k === undefined || world.override ? undefined : yields?.holders.get(k);
+      if (!h || !holders || !economy) return undefined;
+      let gold = 0;
+      for (let s = 0; s < holders.length; s++) if (holders[s] === k) gold += economy.gold[s];
+      return { ...h, gold };
+    },
     /** Play shows polities only. */
     ownersLens: (): void => setLens('owners'),
     setYear: (): void => { schedule(); if (host.edit?.branch()?.tiles) void updateEditPatches(); },

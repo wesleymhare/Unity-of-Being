@@ -51,7 +51,6 @@ Packets, the receive command and the queue order are in [HANDOFF.md](HANDOFF.md)
 | `tier` | Tier | polity panel | `tile-research.json`: `tags` | `tags-NNN` and `powers-001` packets |
 | `production` | Production resources | tile, polity panel | `tile-research.json`: `where.production` | era packets |
 | `luxuries` | Luxury resources | tile, polity panel | `tile-research.json`: `where.luxuries` | era packets |
-| `tile_troops` | Troops | tile | derived from slot or tier troops, plus `where.garrisons` | era packets; rate packets (paused) |
 | `influence` | Influence | tile, polity panel | `tile-research.json`: `where.influence` | era packets |
 | `food` | Food yield | tile | No vetted numerical yield yet; terrain formula is an uncalibrated game estimate | source/calibration review first |
 | `food_conditions` | Food conditions | tile | `tile-research.json`: `where.food_notes` | era packets |

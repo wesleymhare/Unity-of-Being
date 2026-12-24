@@ -65,3 +65,4 @@
 #tiles-panel .ss-parts, body.tiles #panel .ss-parts { color: #c9d1de; }
 #tiles-panel .ss-parts i, body.tiles #panel .ss-parts i { color: #9aa6b8; }
 #tiles-panel .stat-strip .tbd, body.tiles #panel .stat-strip .tbd { color: #f0b85a; }
+#tiles-panel .tp-chip { display:inline-block; margin:0 5px 4px 0; padding:1px 7px; border:1px solid var(--c); border-radius:9px; font-size:11.5px; white-space:nowrap }

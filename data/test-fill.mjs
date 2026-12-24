@@ -146,6 +146,9 @@ const button = id => {
     setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
     click: () => { for (const listener of listeners) listener(); } };
 };
+// Owner, 24 Dec 2026: "move biomes back into learn". It was a separate mode for a few hours on 23 Dec.
+const learnList = read('index.html').split('id="learn-slot"')[1].split('id="turns-slot"')[0];
+for (const lens of ['polities', 'peoples', 'societies', 'ideologies', 'worldviews', 'biomes']) check(new RegExp(`data-lens="${lens}"(?![^>]*hidden)`).test(learnList), `Learn lists ${lens}`);
 for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'street-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
 globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };

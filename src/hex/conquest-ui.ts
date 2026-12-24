@@ -7,12 +7,15 @@
  * Same interface as the old square-grid module, so src/main.ts only swaps the import.
  */
 import { Marker, type Map as MapLibre, type GeoJSONSource, type MapMouseEvent } from 'maplibre-gl';
-import { buildSheet, getCurated, getMaddison } from '../profile';
-import { fromRows } from '../game/starting-stats';
-import { eraLabel } from '../history-eras';
+import { getMaddison } from '../profile';
+import { eraAt, eraLabel } from '../history-eras';
 import { centerLngLat, hexAt, ring } from './grid.ts';
 import { type PolityRecord } from './board-data.ts';
 import { tileEconomy } from './research.ts';
+import { sheetFigures } from './armies.ts';
+import { citiesAt } from './cities.ts';
+import { DEPOSITS, depositsAt, layDeposits } from './deposits.ts';
+import { fmtYield, tileYields, type TileYields } from './yields.ts';
 import { loadHex, populationFor } from './store.ts';
 import { world } from './world.ts';
 import { overlords } from './puppets.ts';
@@ -54,7 +57,7 @@ export function initConquest(host: ConquestHost) {
   const commit = $<HTMLInputElement>('.cq-commit'), commitOut = $('.cq-commit-out'), startBtn = $<HTMLButtonElement>('.cq-start');
   const pauseBtn = $<HTMLButtonElement>('.cq-pause');
 
-  let phase: Phase = 'off', camp: Campaign | null = null, year = 0;
+  let phase: Phase = 'off', camp: Campaign | null = null, year = 0, yields: TileYields | null = null;
   let chosen = 0, selectedNation = 0, paused = false, infoOpen = false;
   let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
   // The regular map's occupied land: the polity record each tile started in, and finished shapes.
@@ -75,7 +78,7 @@ export function initConquest(host: ConquestHost) {
       const data = await loadHex(base, () => getMaddison(base));
       const board = data.board;
       records = host.polities();
-      const [grid, curated] = await Promise.all([populationFor(board, year).catch(() => null), getCurated(base)]);
+      const [grid, sheet] = await Promise.all([populationFor(board, year).catch(() => null), sheetFigures(base, year, records)]);
       if (phase !== 'loading') return;
       const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
       const owners = board.ownersAt(year, records);
@@ -100,13 +103,18 @@ export function initConquest(host: ConquestHost) {
       }
       // The regular sheet's figures (curated research) come before the tile research where it has them.
       for (const { seed } of groups.values()) {
-        const q = records[seed.records[0]].q;
-        if (!q || !curated[q]) continue;
-        const rows = buildSheet({ year, data: null, wb: null, curated: curated[q] }).flatMap((g) => g.rows);
-        const found = fromRows(seed.key, year, rows).stats[seed.key] ?? {};
-        if (found.army?.[0]?.n !== undefined) seed.troops = found.army[0].n;
-        if (found.tech?.[0]?.v) seed.tech = found.tech[0].v;
+        const found = sheet.get(seed.key);
+        if (found?.troops !== undefined) seed.troops = found.troops;
+        if (found?.tech) seed.tech = found.tech;
       }
+      // Everyone else starts with Tile mode's own estimate (docs/YIELDS.md), so the board and the game agree.
+      const ids = new Map([...groups.keys()].map((key, i) => [key, i + 1])), holder = new Int32Array(board.size), armies = new Map<number, number>();
+      for (let t = 0; t < board.size; t++) if (owners[t] >= 0) holder[t] = ids.get(records[owners[t]].q || records[owners[t]].n)!;
+      for (const [key, { seed }] of groups) if (seed.troops !== undefined) armies.set(ids.get(key)!, seed.troops);
+      yields = tileYields(board, { year, strength: eraAt(year)?.strength ?? 1, people: economy.people, food: data.food, production: data.production, holder, armies,
+        cities: citiesAt(data.cityTiles, year).map((c) => ({ s: board.slot[c.h], people: economy.people[board.slot[c.h]] ?? 0, great: c.great })),
+        deposits: depositsAt(layDeposits(board), year) });
+      for (const [key, { seed }] of groups) { const h = yields.holders.get(ids.get(key)!); if (h) seed.troops ??= h.troops; }
       // Puppets wear their overlord's colour.
       for (const [puppet, head] of overlords(year, records)) {
         const p = groups.get(puppet), h = groups.get(head);
@@ -116,7 +124,7 @@ export function initConquest(host: ConquestHost) {
       homes.clear();
       for (const n of camp.nations) homes.set(String(n.id), groups.get(n.key)!.seed.records);
       const c = camp;
-      world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, version: 0 });
+      world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, troops: (id) => c.nation(id)?.troops ?? 0, version: 0 });
       addPatchLayers();
       phase = 'choose';
       status.textContent = `${fmtYear(year)} · Click a nation on the map to play as it. Changes stay in this session.`;
@@ -247,7 +255,17 @@ export function initConquest(host: ConquestHost) {
       row('Tech', `${esc(n.tech)} · ×${n.mult}`) +
       row('People', short(c.effectivePeople(id))) +
       row('Wealth', `${short(c.income(id))} a year${id === chosen ? ` · treasury ${short(n.treasury)}` : ''}`) +
-      row('Tiles', String(c.tilesOf(id).length));
+      yieldRows(id) + row('Tiles', String(c.tilesOf(id).length));
+  }
+  /** What a nation's land yields it, by core, and the resources it holds at the start of the campaign. */
+  function yieldRows(id: number): string {
+    const c = camp!;
+    if (!yields) return '';
+    let food = 0, production = 0;
+    for (const t of c.tilesOf(id)) { food += yields.food[t] * c.core[t]; production += yields.production[t] * c.core[t]; }
+    const start = phase === 'choose' ? yields.holders.get(id) : undefined;
+    const names = start ? [...start.resources].filter(([k]) => DEPOSITS[k].kind !== 'food').sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => DEPOSITS[k].name) : [];
+    return row('Yields', `${fmtYield(food)} food · ${fmtYield(production)} production`) + (names.length ? row('Resources', names.join(', ')) : '');
   }
   /** The player's own fronts and those coming at them. */
   function fronts(): string {
@@ -260,7 +278,7 @@ export function initConquest(host: ConquestHost) {
     const c = camp;
     if (!c) return;
     if (phase === 'choose') {
-      me.innerHTML = chosen ? nationRows(chosen) + row('Sources', 'troops and tech from the polity sheet, else tile research; people and wealth from the tiles; otherwise game estimates') : '';
+      me.innerHTML = chosen ? nationRows(chosen) + row('Sources', 'troops and tech from the polity sheet, else tile research, else game estimates; people and wealth from the tiles; yields are game values') : '';
       startBtn.hidden = !chosen; startBtn.textContent = chosen ? `Play as ${c.nation(chosen).name}` : 'Play';
       target.innerHTML = shownTarget = '';
       return;

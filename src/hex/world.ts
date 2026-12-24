@@ -12,6 +12,8 @@ export interface OwnerOverride {
   name: (key: number) => string;
   /** The owner key a key is a puppet of (0 = none). */
   overlord?: (key: number) => number;
+  /** The army an owner key has now, where the mode keeps one. */
+  troops?: (key: number) => number;
   /** Bumped by the mode whenever owner or core changes. */
   version: number;
 }

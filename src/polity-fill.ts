@@ -76,6 +76,19 @@ export function fillPolityRows(groups: ProfileGroup[], research: Research | null
   });
 }
 
+/** Tile mode's own totals for a polity (src/hex/yields.ts), put where the sheet has nothing. Never used in Learn. */
+export interface TileTotals { people: number; troops: number; food: number; production: number; luxuries: number; gold: number; tier: { name: string }; estimated: boolean }
+export function estimatedStats(stats: Stat[], totals: TileTotals | undefined, era: string | undefined): Stat[] {
+  if (!totals) return stats;
+  const say = (v: number): string => (v >= 1e4 ? shortNumber(v) : String(Math.round(v)));
+  const own: Partial<Record<Stat['icon'], string>> = { people: say(totals.people), wealth: say(totals.gold), tier: totals.tier.name, production: say(totals.production),
+    luxuries: say(totals.luxuries), troops: say(totals.troops), influence: totals.tier.name, tech: era };
+  const out = stats.map((s) => (s.value === null && own[s.icon] !== undefined ? { ...s, value: `≈ ${own[s.icon]}`, title: `${s.label}: game estimate, summed over its tiles` } : s));
+  const at = out.findIndex((s) => s.icon === 'production');
+  out.splice(at < 0 ? out.length : at, 0, { icon: 'food', label: 'Food', value: `≈ ${say(totals.food)}`, title: 'Food: game estimate, summed over its tiles' });
+  return out;
+}
+
 /**
  * The polity panel's stat strip (src/stat-strip.ts), read from the filled sheet so both always agree. Every
  * stat has a cell; an unfilled one reads TBD. No happiness: that is per tile, and Play's average.

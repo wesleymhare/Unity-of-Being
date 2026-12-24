@@ -13,7 +13,8 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initModes } from './modes.ts';
 import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
-import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
+import { eraAt } from './history-eras.ts';
+import { estimatedStats, fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
 import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
@@ -1277,7 +1278,9 @@ function renderSheet(): void {
     const learning = inLearn();
     const groups = learning ? learnRows(baseGroups) : fillPolityRows(baseGroups, panelResearch, panelProfile.qid, year, polityPeopleAt(panelPopulation, panelProfile.qid, year), polityTierAt(panelPopulation, panelProfile.qid, year));
     drawSheet(groups, POLITY_FINE);
-    pStats.innerHTML = learning ? '' : statStripHtml(polityStats(groups, panelResearch, panelProfile.qid, year), 'Polity stats');
+    // Tile mode fills its empty cells with the board's own estimates; Learn never sees them.
+    const totals = !learning && document.body.dataset.mode === 'turns' && panelProfile.qid ? tiles?.totalsOf(panelProfile.qid) : undefined;
+    pStats.innerHTML = learning ? '' : statStripHtml(estimatedStats(polityStats(groups, panelResearch, panelProfile.qid, year), totals, eraAt(year)?.label), 'Polity stats');
     return;
   }
   if (!panelSheet) return;

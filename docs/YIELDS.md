@@ -1,4 +1,31 @@
-# Play yields (decided by Claude at the owner's request, 30 Nov 2026; not built)
+# Tile mode yields, resources and troops
+
+## Built, 24 Dec 2026 (this section wins over everything below it)
+Owner: "start calculating resource and pop and troop valjues for uoB tile mode". Code: `src/hex/yields.ts` (formulas),
+`src/hex/deposits.ts` (resources), `src/hex/deposit-art.ts` (their medals), `src/hex/armies.ts` (known armies). Test:
+`data/test-yields.mjs`. **All of it is game value or estimate. Learn never shows any of it.**
+
+| Value | How |
+| --- | --- |
+| Food | (land + resource) × era × (1 + 0.5 influence) |
+| Production | (land + resource) × era × (1 + influence) × workers, where workers = √(people ÷ 25K), 0.25 to 2 |
+| Luxuries | (half the city tier, + 1 for a luxury resource) × era |
+| Influence | nearest own city's strength fading over its reach, + the polity tier's bonus, at most 100% |
+| Troops | the known army where the polity sheet or tile research has one; else people × the era's rate × a strategic-resource bonus (5% each, at most 25%). Stationed by people, influence and borders |
+| Wealth | unchanged: the kg-of-gold estimate, now also shown where it has no source |
+| People | unchanged: the population grid plus recorded cities |
+
+- **Resources:** 48 kinds (food, strategic, luxury), about 800 places written from general knowledge. Places and dates
+  are **approximate and uncited**. Each appears from the year it was first worked and goes when it ran out or moved.
+  A few common ones (cattle, fish, timber) also fill in by land type; those tiles name no place.
+- **Troop rates** per 1,000 people are a table by year (`troopRate`), higher in the World Wars. They are tuned to give
+  sensible world totals, not taken from a source.
+- **Shown:** lenses for Resources, Luxuries, Influence and Troops beside the older ones, medals on the board, filled
+  city banners and yield plates, every cell of the tile card, a totals section for the holder, and the polity
+  panel's empty cells (marked ≈). Conquest starts nations with the same troops and lists their yields.
+- **Not done:** resources do not yet unlock or cost anything in Conquest, and trade between holders is not modelled.
+
+# Earlier decisions (30 Nov 2026)
 
 **16 Dec owner correction:** none of these formulas, grid-derived totals, economic conversions or influence tiers may fill Learn. Historical-only Learn is gated separately by src/learn.ts; see docs/MODES.md. Missing observed evidence is Unknown, never a game fallback.
 

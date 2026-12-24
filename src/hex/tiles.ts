@@ -16,9 +16,7 @@ import { DEPOSITS, depositsAt, layDeposits, type Found } from './deposits.ts';
 import { depositImage } from './deposit-art.ts';
 import { CITY_TIERS, cityTier, fmtYield, tileYields, type HolderTotals, type TileYields } from './yields.ts';
 import { sheetFigures } from './armies.ts';
-import { ART_PX, bannerImage, districtImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
-import { ageOf, beachKey, cityKey, groundKey, guessedTown, landArt, landOf, mannerAt, seaOf, sprawlKey, sprawlOf, sprawlTiles } from './lands.ts';
-import { tileImage } from './scenery.ts';
+import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
 import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEconomy } from './research.ts';
@@ -71,13 +69,9 @@ const LENSES: Lens[] = [
   { key: 'troops', label: 'Troops', title: 'Troops', sub: 'Soldiers stationed on each tile (known totals where recorded, else a game estimate)', ramp: REDS, lo: '≤ 1', hi: '≥ 50K', glyph: '⚔' },
 ];
 
-/** Tile pictures come in three sizes, each its own layer: [name end, from zoom, to zoom]. Ground and beaches start at the second. */
-const STEPS = [['s', 3.8, 5], ['m', 5, 7], ['l', 7, 24]] as const;
-const sized = (id: string, from = 0): string[] => STEPS.slice(from).map(([k]) => `${id}-${k}`);
-const GROUNDS = [...sized('hex-water', 1), ...sized('hex-ground', 1), ...sized('hex-float', 1), ...sized('hex-beach', 1)];
-const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', ...GROUNDS, 'hex-river-bank', 'hex-river', 'hex-tint', 'hex-grid', 'hex-coast', ...sized('hex-art'), 'hex-sel-glow',
-  'hex-puppet-line', 'hex-border-band', 'hex-border', ...sized('hex-town'), 'hex-district', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
-const ART_LAYERS = ['hex-resource', ...GROUNDS, 'hex-river-bank', 'hex-river', ...sized('hex-art'), ...sized('hex-town'), 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
+const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-city-ground', 'hex-art', 'hex-sel-glow',
+  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
+const ART_LAYERS = ['hex-resource', 'hex-art', 'hex-city-ground', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
 const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
 const hash = (n: number): number => { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
@@ -87,8 +81,20 @@ const fmtPeople = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1
 const fmtGold = (kg: number): string => (kg >= 1e6 ? `${(kg / 1e6).toFixed(kg >= 1e7 ? 0 : 1)}M` : kg >= 1e3 ? `${(kg / 1e3).toFixed(kg >= 1e4 ? 0 : 1)}K` : `${Math.round(kg)}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-/** The open sea behind everything, the colour the last sea step fades to. */
-const SEA = '#1d648a';
+/** Ground texture of a listed hex. */
+function groundPattern(b: Board, s: number): string {
+  const base = b.base(s), feature = b.feature(s), relief = b.relief[s];
+  if (base === LAKE) return 'pat:lake';
+  const k = CLASSES[b.koppen[s]]?.code ?? '';
+  if (relief === 2) return base === 5 ? 'pat:snow' : base === 3 || base === 4 ? 'pat:rock' : feature === 2 ? 'pat:taiga' : 'pat:grass';
+  if (feature === 1) return 'pat:woods';
+  if (feature === 2) return 'pat:taiga';
+  if (feature === 3) return 'pat:jungle';
+  if (feature === 4) return 'pat:marsh';
+  if (base === 1) return k.startsWith('A') || k === 'Cfa' || k === 'Cwa' ? 'pat:lush' : 'pat:grass';
+  if (base === 2) return k.startsWith('BS') ? 'pat:steppe' : 'pat:plains';
+  return ['', 'pat:grass', 'pat:plains', 'pat:desert', 'pat:tundra', 'pat:snow'][base];
+}
 
 /** `pop` is the recorded city figure where there is one, else the tile's estimated people (`estimate`). */
 interface CityState { city: City; pop: number; held: boolean; estimate: boolean; great: boolean; slot: number; growth?: number; rank: number }
@@ -123,7 +129,7 @@ export function initTiles(host: TilesHost) {
   let cityTiles: CityTiles | null = null;
   let filledMoods: HappinessIndex = new Map();
   let climate: BiomeModel | null = null, modernClass: Uint8Array | null = null, climateYear = NaN;
-  let terrainFeatures: Feature[] = [], landPoints: Feature[] = [];
+  let terrainFeatures: Feature[] = [], artBySlot: (Feature | null)[] = [];
   let selected = -1;
   let stateLens: LensKey | null = null;
   let tintState: (string | null)[] = [];
@@ -320,9 +326,10 @@ export function initTiles(host: TilesHost) {
     map.setMissingStyleImageResolver((id) => {
       if (map.hasImage(id)) return;
       let img: Img | null = null;
-      const tile = tileImage(id);
-      if (tile) { map.addImage(id, tile.image, { pixelRatio: tile.ratio }); return; }
-      if (id.startsWith('w:')) img = wonderImage(id);
+      if (id.startsWith('t:')) img = terrainImage(id);
+      else if (id.startsWith('pat:')) img = patternImage(id);
+      else if (id.startsWith('city:')) img = cityImage(id);
+      else if (id.startsWith('w:')) img = wonderImage(id);
       else if (id.startsWith('d:')) img = districtImage(id);
       else if (id.startsWith('r:')) img = depositImage(id);
       else if (id.startsWith('y:')) img = yieldImage(id);
@@ -331,16 +338,16 @@ export function initTiles(host: TilesHost) {
       map.addImage(id, img ?? { width: 1, height: 1, data: new Uint8Array(4) }, { pixelRatio: 2 });
     });
     const coast: number[][][] = [];
-    terrainFeatures = []; landPoints = [];
+    terrainFeatures = []; artBySlot = [];
     for (let s = 0; s < b.size; s++) {
       const h = b.hexes[s];
-      terrainFeatures.push({ type: 'Feature', id: s, properties: { p: `pat:${landOf(b, s, biomeOf(b, s))}` }, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
-      landPoints.push(landPoint(b, s));
+      terrainFeatures.push({ type: 'Feature', id: s, properties: { p: groundPattern(b, s) }, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
+      artBySlot.push(artFeature(b, s));
       if (b.base(s) === LAKE) continue;
       let d = 0;
       neighbours(h, (j) => { const t = b.slot[j]; if (t < 0 || !b.isLand(t)) coast.push(edge(h, dirOf(h, j, d))); d++; });
     }
-    const terrain = terrainFeatures;
+    const terrain = terrainFeatures, art = artBySlot.filter((f): f is Feature => !!f);
     // Offshore water in steps: shallow band, then darker rings out to four hexes.
     const ocean: Feature[] = [];
     const depth = new Map<number, number>();
@@ -351,44 +358,32 @@ export function initTiles(host: TilesHost) {
       for (const h of frontier) neighbours(h, (j) => { if (b.slot[j] < 0 && !depth.has(j)) { depth.set(j, d); next.push(j); } });
       frontier = next;
     }
-    const OCEAN = ['', '#46adc4', '#2f8db0', '#257a9f', '#1f6a90'], water: Feature[] = [];
+    const OCEAN = ['', '#3f8ba5', '#2c6c8d', '#245c7e', '#1f5273'];
     for (const [h, d] of depth) ocean.push({ type: 'Feature', properties: { c: OCEAN[d], d }, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
-    // Deep water first, so each lighter step fades over the one outside it.
-    for (const [h, d] of [...depth].reverse()) { const f = seaOf(h, d); water.push({ type: 'Feature', properties: { g: `g:sea${d}:${h % 2}`, ...(f ? { f: `s:${f}:${h % 3}` } : {}) }, geometry: { type: 'Point', coordinates: centerLngLat(h) } }); }
 
-    const size = ['interpolate', ['exponential', 2], ['zoom'], 3, (0.8 * 8) / ART_PX, 9, (0.8 * 512) / ART_PX] as unknown as number;
+    const size = ['interpolate', ['exponential', 2], ['zoom'], 3, (0.8 * 8 * 0.98) / ART_PX, 9, (0.8 * 512 * 0.98) / ART_PX] as unknown as number;
     const add = (id: string, data: FeatureCollection | Feature): void => { map.addSource(id, { type: 'geojson', data, maxzoom: 9 } as never); };
     add('hex-sea', { type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [[[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]]] } });
     add('hex-ocean', { type: 'FeatureCollection', features: ocean });
     map.addSource('hex-board', { type: 'geojson', data: { type: 'FeatureCollection', features: terrain }, maxzoom: 9, tolerance: 0 });
     add('hex-coast', { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coast } });
-    add('hex-art', { type: 'FeatureCollection', features: landPoints });
-    add('hex-water', { type: 'FeatureCollection', features: water });
-    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-towns', 'hex-districts', 'hex-resources', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
+    add('hex-art', { type: 'FeatureCollection', features: art });
+    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-resources', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
 
-    map.addLayer({ id: 'hex-sea', type: 'fill', source: 'hex-sea', paint: { 'fill-color': SEA } });
+    map.addLayer({ id: 'hex-sea', type: 'fill', source: 'hex-sea', paint: { 'fill-color': '#173d5a' } });
     map.addLayer({ id: 'hex-ocean', type: 'fill', source: 'hex-ocean', paint: { 'fill-color': ['get', 'c'], 'fill-antialias': false } });
-    map.addLayer({ id: 'hex-ocean-line', type: 'line', source: 'hex-ocean', minzoom: 3.5, maxzoom: 5, filter: ['>=', ['get', 'd'], 2],
-      paint: { 'line-color': '#1a5a7e', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 0.3, 7, 1.2], 'line-opacity': 0.7 } });
+    map.addLayer({ id: 'hex-ocean-line', type: 'line', source: 'hex-ocean', minzoom: 3.5, filter: ['>=', ['get', 'd'], 2],
+      paint: { 'line-color': '#163a55', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.5, 0.3, 7, 1.2], 'line-opacity': 0.7 } });
     map.addLayer({ id: 'hex-terrain', type: 'fill', source: 'hex-board', paint: { 'fill-pattern': ['get', 'p'], 'fill-antialias': false } });
-    // Tile pictures (src/hex/scenery.ts), drawn north to south so nearer things stand in front.
-    const pictures = (id: string, source: string, prop: string, from: number, hidden = false): void => {
-      for (const [k, low, high] of STEPS.slice(from)) map.addLayer({ id: `${id}-${k}`, type: 'symbol', source, minzoom: low, maxzoom: high, filter: ['has', prop],
-        layout: { 'icon-image': ['concat', ['get', prop], `@${k}`], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'symbol-z-order': 'source' },
-        paint: { 'icon-opacity': hidden ? ['case', ['boolean', ['feature-state', 'built'], false], 0, 1] : 1, 'icon-opacity-transition': { duration: 0 } } });
-    };
-    pictures('hex-water', 'hex-water', 'g', 1);
-    pictures('hex-ground', 'hex-art', 'g', 1);
-    pictures('hex-float', 'hex-water', 'f', 1);
-    pictures('hex-beach', 'hex-art', 'b', 1);
-    if (map.getSource('rivers')) for (const [id, colour, near, far] of [['hex-river-bank', 'rgba(112,142,66,.6)', 1.5, 24], ['hex-river', '#3a9cbc', 0.9, 15]] as const) map.addLayer({ id, type: 'line', source: 'rivers', minzoom: 3.6,
-      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': colour, 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 4, near, 9, far] } });
     map.addLayer({ id: 'hex-tint', type: 'fill', source: 'hex-board', paint: { 'fill-color': '#000', 'fill-opacity': 0, 'fill-antialias': false } });
     map.addLayer({ id: 'hex-grid', type: 'line', source: 'hex-board', minzoom: 3.6,
       paint: { 'line-color': 'rgba(30,40,22,.5)', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.6, 0.15, 6, 0.5, 9, 0.9], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.6, 0, 4.4, 0.35] } });
-    map.addLayer({ id: 'hex-coast', type: 'line', source: 'hex-coast', maxzoom: 5, layout: { 'line-cap': 'round', 'line-join': 'round' },
+    map.addLayer({ id: 'hex-coast', type: 'line', source: 'hex-coast', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#efe3b6', 'line-opacity': 0.8, 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 2, 0.5, 6, 1.6, 9, 4] } });
-    pictures('hex-art', 'hex-art', 'i', 0, true);
+    map.addLayer({ id: 'hex-city-ground', type: 'fill', source: 'hex-cityhex', paint: { 'fill-pattern': 'pat:city', 'fill-opacity': 0.9 } });
+    map.addLayer({ id: 'hex-art', type: 'symbol', source: 'hex-art', minzoom: 4,
+      layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 4.6, 1] } });
     map.addLayer({ id: 'hex-sel-glow', type: 'fill', source: 'hex-selarea', paint: { 'fill-color': '#b8ea6a', 'fill-opacity': 0.32 } });
     map.addLayer({ id: 'hex-puppet-line', type: 'line', source: 'hex-puppets',
       paint: { 'line-color': 'rgba(250,244,222,.85)', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.5, 6, 1.4, 9, 2.4], 'line-dasharray': [2, 1.6] } });
@@ -397,7 +392,8 @@ export function initTiles(host: TilesHost) {
         'line-offset': ['interpolate', ['exponential', 2], ['zoom'], 3, 1, 9, 9] } });
     map.addLayer({ id: 'hex-border', type: 'line', source: 'hex-borders', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1, 6, 2.8, 9, 4.5] } });
-    pictures('hex-town', 'hex-towns', 'i', 0);
+    map.addLayer({ id: 'hex-city-art', type: 'symbol', source: 'hex-cities', minzoom: 3.6,
+      layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
     map.addLayer({ id: 'hex-district', type: 'symbol', source: 'hex-districts', minzoom: 5.2,
       layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5.2, 0.7, 8, 1.15] } });
     map.addLayer({ id: 'hex-resource', type: 'symbol', source: 'hex-resources', minzoom: 3,
@@ -420,12 +416,16 @@ export function initTiles(host: TilesHost) {
     const wait = Math.max(0, 160 - (performance.now() - lastApply));
     timer = window.setTimeout(() => requestAnimationFrame(() => { timer = 0; lastApply = performance.now(); apply(); }), wait);
   }
-  /** The ecoregion's biome number, or -1. */
-  const biomeOf = (b: Board, s: number): number => (b.eco[s] ? ecoNames?.eco[b.eco[s] - 1]?.[1] ?? -1 : -1);
-  /** A tile's pictures: ground `g`, beach `b` and what stands on it `i` (docs/TILES.md, "The look of the land"). */
-  function landPoint(b: Board, s: number): Feature {
-    const h = b.hexes[s], biome = biomeOf(b, s), art = landArt(b, s, food[s], biome), beach = beachKey(b, s);
-    return { type: 'Feature', id: s, properties: { g: groundKey(b, s, biome), ...(beach ? { b: beach } : {}), ...(art ? { i: art } : {}) }, geometry: { type: 'Point', coordinates: centerLngLat(h) } };
+  /** Terrain mark of a land hex, or null for plain ground that gets none. */
+  function artFeature(b: Board, s: number): Feature | null {
+    if (b.base(s) === LAKE) return null;
+    const h = b.hexes[s], relief = b.relief[s], feature = b.feature(s), base = b.base(s);
+    const plain = !relief && !feature;
+    const farm = plain && (base === 1 || base === 2) && food[s] >= 2 && hash(h * 5) < 0.55;
+    if (plain && !farm && !(base === 3 || base === 4 || base === 5)) return null;
+    if (plain && !farm && hash(h * 3) < 0.5) return null;
+    const snow = base === 5 || b.elevation[s] > 3000 || (relief === 2 && Math.abs(centerLngLat(h)[1]) > 52) ? 1 : 0;
+    return { type: 'Feature', properties: { i: `t:${relief}:${feature}:${base}:${Math.floor(hash(h * 7) * 3)}:${snow}${farm ? ':farm' : ''}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } };
   }
 
   /** The year whose climate a slider year's terrain uses: the middle of its history era (owner request:
@@ -458,11 +458,11 @@ export function initTiles(host: TilesHost) {
     if (!changed.length) return;
     for (const s of changed) {
       const y = landYields(b, s); food[s] = y.food; production[s] = y.production;
-      terrainFeatures[s].properties = { p: `pat:${landOf(b, s, biomeOf(b, s))}` };
-      landPoints[s] = landPoint(b, s);
+      terrainFeatures[s].properties = { p: groundPattern(b, s) };
+      artBySlot[s] = artFeature(b, s);
     }
     (map.getSource('hex-board') as GeoJSONSource).setData({ type: 'FeatureCollection', features: terrainFeatures });
-    (map.getSource('hex-art') as GeoJSONSource).setData({ type: 'FeatureCollection', features: landPoints });
+    (map.getSource('hex-art') as GeoJSONSource).setData({ type: 'FeatureCollection', features: artBySlot.filter((f): f is Feature => !!f) });
     economyYear = NaN;
   }
 
@@ -597,7 +597,7 @@ export function initTiles(host: TilesHost) {
       map.setPaintProperty('hex-tint', 'fill-opacity', 1);
     } else map.setPaintProperty('hex-tint', 'fill-opacity', 0);
     for (const id of ART_LAYERS) map.setLayoutProperty(id, 'visibility', choropleth ? 'none' : 'visible');
-    map.setPaintProperty('hex-sea', 'fill-color', choropleth ? '#0f2233' : SEA);
+    map.setPaintProperty('hex-sea', 'fill-color', choropleth ? '#0f2233' : '#173d5a');
     map.setPaintProperty('hex-ocean', 'fill-opacity', choropleth ? 0.35 : 1);
     map.setPaintProperty('hex-border', 'line-opacity', choropleth ? 0.35 : 1);
     map.setPaintProperty('hex-border-band', 'line-opacity', choropleth ? 0 : 0.42);
@@ -641,7 +641,7 @@ export function initTiles(host: TilesHost) {
   }
 
   function drawCities(b: Board, records: PolityRecord[], year: number): void {
-    const age = ageOf(year);
+    const era = year < 1500 ? 0 : year < 1870 ? 1 : 2;
     const list: CityState[] = [];
     // The era's fixed city tiles (docs/TILES.md, "City tiles"); a recorded figure shows where one exists.
     for (const place of cityTiles ? citiesAt(cityTiles, year) : []) {
@@ -662,8 +662,8 @@ export function initTiles(host: TilesHost) {
     cities = new Map();
     for (const c of list) { const at = cities.get(c.city.h) ?? []; at.push(c); cities.set(c.city.h, at); }
     districts = new Map();
-    const features: Feature[] = [], marks: Feature[] = [], towns = new Map<number, string>();
-    const taken = new Set(cities.keys()), spread = new Set<number>();
+    const features: Feature[] = [], ground: Feature[] = [], marks: Feature[] = [];
+    const taken = new Set(cities.keys());
     for (const [h, here] of cities) {
       const top = here[0], s = top.slot, owner = owners ? owners[s] : -1;
       const colour = owned(owner) ? colourOf(owner, records) : '#4b5a78';
@@ -677,13 +677,10 @@ export function initTiles(host: TilesHost) {
       }
       const fullKey = `cbf:${key}|${stats.map((x) => x[1]).join(',')}`;
       if (!banners.has(fullKey)) banners.set(fullKey, { name: top.city.n, pop: popText, colour, growth, tag, stats });
-      const at = { h, lng: top.city.lng, lat: top.city.lat }, size = top.estimate ? guessedTown(top.pop, age) : top.pop;
-      towns.set(h, cityKey(at, size, year));
-      const manner = mannerAt(at.lng, at.lat, year);
-      // The biggest and most famous cities come first, so they take the shared ground between two.
-      for (const q of sprawlOf(b, h, sprawlTiles(size, age, yields?.influence[s] ?? 0), (j) => taken.has(j) || spread.has(j), (t) => !!owners && owners[t] === owner)) { spread.add(q.h); towns.set(q.h, sprawlKey({ ...q, manner }, age)); }
-      features.push({ type: 'Feature', properties: { b: `cb:${key}`, bf: `cbf:${key}|${stats.map((x) => x[1]).join(',')}`, rank: top.rank, h },
+      const tier = top.pop < 40e3 ? 0 : top.pop < 150e3 ? 1 : top.pop < 600e3 ? 2 : top.pop < 3e6 ? 3 : 4;
+      features.push({ type: 'Feature', properties: { i: `city:${tier}:${era}`, b: `cb:${key}`, bf: `cbf:${key}|${stats.map((x) => x[1]).join(',')}`, rank: top.rank, h },
         geometry: { type: 'Point', coordinates: centerLngLat(h) } });
+      ground.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
       if (top.rank <= 120 || top.pop >= 100e3) {
         const ds: District[] = []; // Model-generated markets/farms are not vetted historical figures.
         districts.set(h, ds);
@@ -691,21 +688,8 @@ export function initTiles(host: TilesHost) {
       }
     }
     (map.getSource('hex-cities') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
-    drawTowns(b, towns);
+    (map.getSource('hex-cityhex') as GeoJSONSource).setData({ type: 'FeatureCollection', features: ground });
     (map.getSource('hex-districts') as GeoJSONSource).setData({ type: 'FeatureCollection', features: marks });
-  }
-
-  /** City and sprawl pictures by hex; the land's own marks step aside under them. */
-  let townKey = '', built = new Set<number>();
-  function drawTowns(b: Board, towns: Map<number, string>): void {
-    const list = [...towns].sort((a, c) => a[0] - c[0]), key = list.join(';');
-    if (key === townKey) return;
-    townKey = key;
-    (map.getSource('hex-towns') as GeoJSONSource).setData({ type: 'FeatureCollection', features: list.map(([h, i]) => ({ type: 'Feature', properties: { i }, geometry: { type: 'Point', coordinates: centerLngLat(h) } })) });
-    const now = new Set(list.map(([h]) => b.slot[h]));
-    for (const s of built) if (!now.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: false });
-    for (const s of now) if (!built.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: true });
-    built = now;
   }
 
   /** Districts by data rule (docs/TILES.md): market where GDP per person beats the world average,

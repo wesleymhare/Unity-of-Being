@@ -4,7 +4,7 @@ Owner, 24 Dec 2026: "lets moetize UoB by putting things behind packs. like build
 and "i dont wanna stonewall good features behind a paywall but it needs to be like hey u wanna support the team heres some extra
 cool shit".
 
-**The rule:** a pack only adds looks. Tools, zones, services, peds, building by hand, time of day, Learn and saving stay free.
+**The rule:** a pack only adds looks. Tools, zones, services, ages, peds, building by hand, time of day, Learn and saving stay free.
 Towns that use a pack always open, even for someone who does not have it.
 
 ## First pack: Eastern Mediterranean (test)
@@ -24,4 +24,4 @@ historical data is under other people's terms, so keep packs to art.
 
 ## Not built
 
-Worldbuild packs (map tile styles). Eras for peds.
+Worldbuild packs (map tile styles).

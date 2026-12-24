@@ -1,4 +1,5 @@
 /** What can be built in Street mode: groups along the bottom bar, and the figures behind each thing. All invented. */
+import { AGES, ageOf, grown } from './ages.ts';
 export type Lot = 'lawn' | 'pave' | 'concrete' | 'none';
 export type Need = 'learning' | 'health' | 'safety' | 'fun';
 export interface Item {
@@ -11,7 +12,9 @@ export interface Item {
   homes?: number; jobs?: number; power?: number; water?: number; upkeep?: number;
   serves?: Need; reach?: number;
   /** Pack it comes with (packs.ts), and what a zone grows in that pack's style. */
-  pack?: string; styled?: Record<string, { models: string[]; big?: string[] }>;
+  pack?: string; styled?: Record<string, { models: string[]; big?: string[]; name?: string; note?: string }>;
+  /** The older age it belongs to (ages.ts), and the thing of today it stands in for. */
+  age?: string; of?: string;
 }
 export const GROUPS = ['Roads', 'Zones', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
 export type Group = (typeof GROUPS)[number];
@@ -31,7 +34,7 @@ export const ITEMS: Item[] = [
   zone(5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
   zone(6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
   thing('Services', 'townHall', 'Town hall', 4000, 'The heart of the town. Everyone nearby is a little happier.', ['townHall'], 2, 'pave', { jobs: 30, power: 6, water: 3, upkeep: 40, serves: 'fun', reach: 14 }),
-  thing('Services', 'school', 'School', 2600, 'Learning for homes nearby.', ['school'], 2, 'lawn', { jobs: 24, power: 5, water: 4, upkeep: 45, serves: 'learning', reach: 13 }),
+  thing('Services', 'school', 'College', 2600, 'Courses for homes nearby.', ['school'], 2, 'lawn', { jobs: 24, power: 5, water: 4, upkeep: 45, serves: 'learning', reach: 13 }),
   thing('Services', 'library', 'Library', 900, 'A smaller place to learn.', ['library'], 1, 'pave', { jobs: 6, power: 2, water: 1, upkeep: 14, serves: 'learning', reach: 8 }),
   thing('Services', 'clinic', 'Clinic', 3000, 'Health for homes nearby.', ['clinic'], 2, 'pave', { jobs: 36, power: 8, water: 6, upkeep: 55, serves: 'health', reach: 15 }),
   thing('Services', 'fireHouse', 'Fire house', 1500, 'Safety for homes nearby.', ['fireHouse'], 1, 'concrete', { jobs: 12, power: 3, water: 4, upkeep: 26, serves: 'safety', reach: 12 }),
@@ -45,14 +48,14 @@ export const ITEMS: Item[] = [
   thing('Utilities', 'waterTower', 'Water tower', 700, 'Water for about 80 houses.', ['waterTower'], 1, 'lawn', { water: -80, power: 1, upkeep: 6 }),
   thing('Utilities', 'recycling', 'Recycling yard', 900, 'Keeps the streets around it tidy.', ['recycling'], 1, 'concrete', { jobs: 6, power: 2, upkeep: 10, serves: 'health', reach: 9 }),
   thing('Parks', 'garden', 'Garden', 250, 'Flower beds and benches round a birdbath.', ['garden'], 1, 'lawn', { water: 1, upkeep: 3, serves: 'fun', reach: 6 }),
-  thing('Parks', 'playground', 'Playground', 300, 'Swings, a slide and a sandpit.', ['playground'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
+  thing('Parks', 'playground', 'Outdoor gym', 300, 'Bars, a rower and a bench press in the open air.', ['playground'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
   thing('Parks', 'court', 'Basketball court', 350, 'Two hoops and a bench.', ['court'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
   thing('Parks', 'ballpark', 'Ball field', 1200, 'A diamond with stands and floodlights.', ['ballpark'], 2, 'lawn', { water: 2, power: 2, upkeep: 10, serves: 'fun', reach: 12 }),
   thing('City art', 'plaza', 'Fountain square', 1600, 'A paved square round a tiered fountain.', ['plaza'], 2, 'pave', { water: 4, upkeep: 10, serves: 'fun', reach: 11 }),
   thing('City art', 'truck', 'Food truck', 280, 'Lunch, parasols and painted paving.', ['truck'], 1, 'pave', { jobs: 2, power: 1, upkeep: 2, serves: 'fun', reach: 6 }),
   thing('City art', 'statue', 'Statue', 450, 'A bronze founder among flowers.', ['statue'], 1, 'pave', { upkeep: 2, serves: 'fun', reach: 6 }),
   thing('City art', 'bed', 'Flower bed', 40, 'A strip of colour.', three('bed'), 1, 'lawn', { serves: 'fun', reach: 3 }),
-  thing('City art', 'lamp', 'Street lamp', 25, 'Streets also get their own lamps.', three('lamp'), 1, 'pave'),
+  thing('City art', 'lamp', 'Street lamp', 25, 'Streets also get their own lamps.', three('lamp'), 1, 'pave', { styled: Object.fromEntries(AGES.map((a) => [a.id, { models: [a.lamp], name: { torch0: 'Torch', lantern0: 'Lantern', gaslamp0: 'Gas lamp' }[a.lamp] }])) }),
   thing('City art', 'eastCourt', 'Orange court', 420, 'A star of tiles, a fountain and four orange trees.', ['eastCourt'], 1, 'pave', { pack: 'east', water: 1, upkeep: 3, serves: 'fun', reach: 7 }),
   thing('City art', 'sailMill', 'Sail windmill', 700, 'Canvas sails on a white tower.', ['sailMill'], 1, 'pave', { pack: 'east', jobs: 1, upkeep: 3, serves: 'fun', reach: 9 }),
   thing('City art', 'harbourLight', 'Harbour light', 900, 'Shows ships the way in, and lights up at night.', ['harbourLight'], 1, 'pave', { pack: 'east', jobs: 1, power: 2, upkeep: 4, serves: 'fun', reach: 10 }),
@@ -69,6 +72,19 @@ export const ITEMS: Item[] = [
   thing('Terrain', 'sand', 'Sand', 10, 'Beaches and dry ground.', [], 1, 'none'),
   thing('Bulldoze', 'bulldoze', 'Bulldoze', 2, 'Drag over anything to clear it.', [], 1, 'none'),
 ];
+// Each older age brings its own homes and shops to the zones, and its own landmarks, with today's figures.
+for (const age of AGES) {
+  for (const [id, z] of Object.entries(age.zones)) { const it = ITEMS.find((i) => i.id === id)!; (it.styled ??= {})[age.id] = { models: grown(age, id), big: z.big ? grown(age, id, true) : undefined, name: z.name, note: z.note }; }
+  for (const [of, t] of Object.entries(age.things)) { const it = ITEMS.find((i) => i.id === of)!; ITEMS.push({ ...it, id: t.id, name: t.name, note: t.note, models: [t.id], styled: undefined, age: age.id, of, group: (t.group as Group) ?? it.group }); }
+}
+/** Today's things that an older age has no use for and no match of. */
+const MODERN = new Set(['recycling']);
+/** How a thing looks and what it is called in a style: a pack's or an age's. */
+export const dressed = (it: Item, style: string): { models: string[]; big?: string[]; name: string; note: string } => { const s = it.styled?.[style]; return { models: s?.models ?? it.models, big: s ? s.big : it.big, name: s?.name ?? it.name, note: s?.note ?? it.note }; };
+/** Whether the bottom bar offers a thing in a style; `all` offers every age's. */
+export const offered = (it: Item, style: string, all = false): boolean => { const age = ageOf(style); return all || (it.age ? it.age === style : !age || !(it.id in age.things || MODERN.has(it.id))); };
+/** What a thing is for, whichever age it belongs to: today's name for it. */
+export const role = (it: Item): string => it.of ?? it.id;
 export const item = (id: string): Item => { const found = ITEMS.find((i) => i.id === id); if (!found) throw new Error(`No such thing: ${id}`); return found; };
 export const zoneItem = (n: number): Item => ITEMS.find((i) => i.zone === n)!;
 /** Where a town can stand: which trees grow wild there, and how green the ground is. */

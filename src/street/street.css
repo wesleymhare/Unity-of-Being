@@ -22,6 +22,12 @@
 #st-options:empty { display: none; }
 #st-options b { font-size: 11px; color: #5c7f98; }
 #st-options button { height: 25px; padding: 0 10px; border: 0; border-radius: 13px; background: #e8f4fc; font-size: 11.5px !important; text-align: left; }
+#st-options .st-ages { display: grid; grid-auto-flow: column; grid-template-rows: repeat(3, 24px); gap: 4px; }
+#st-options .st-ages button { height: 24px; white-space: nowrap; }
+#st-options .st-ages [data-retell] { background: #ffd23e; color: #4a3500; }
+#st-items .st-forget { align-self: flex-start; width: 20px; height: 20px; margin: 2px 4px 0 -24px; padding: 0; border: 0; border-radius: 50%; background: #e8f4fc; justify-content: center; z-index: 1; }
+#st-find { flex: 0 0 auto; width: 78px; height: 30px; margin-right: 3px; padding: 0 10px; box-sizing: border-box; border: 0; border-radius: 15px; background: rgba(255, 255, 255, .96); box-shadow: 0 4px 12px rgba(12, 52, 92, .3); color: inherit; font: 600 12px/1 system-ui, sans-serif; user-select: text; -webkit-user-select: text; }
+#st-find:focus { width: 120px; }
 #st-items { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #b5d8ee transparent; }
 #st-items button { position: relative; flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 92px; height: 92px; padding: 4px 3px 8px; border: 0; border-bottom: 5px solid var(--zone, transparent); border-radius: 12px; background: none; font-size: 11.5px !important; }
 #st-items button:hover { background: #dff1fc; }
@@ -105,6 +111,26 @@ button.st-stat:hover, .st-clock button:hover:not(:disabled) { background: rgba(2
 .st-face { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .st-face img { width: 66px; height: 66px; flex: 0 0 auto; border-radius: 50%; background: #d3ecfa; }
 .st-face p { margin: 0; }
+.st-needs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.st-needs li { font-size: 11.5px; }
+.st-needs i { display: block; height: 7px; margin-top: 2px; overflow: hidden; border-radius: 4px; background: #dbe9f2; }
+.st-needs b { display: block; height: 100%; border-radius: 4px; }
+.st-asks { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 8px; }
+.st-asks button { height: 28px !important; margin: 0 !important; padding: 0 9px !important; border: 1px solid #b5d8ee; border-radius: 9px; background: #f3faff; font-size: 12px !important; }
+.st-asks button:hover { border-color: #2b93d6; }
+
+/* The small map, with the coloured views under it. */
+#st-map { position: absolute; left: 10px; top: 10px; width: 176px; padding: 8px; box-sizing: border-box; }
+#st-map canvas { display: block; width: 160px; height: 160px; border-radius: 11px; image-rendering: pixelated; cursor: pointer; touch-action: none; }
+.st-chart { position: relative; }
+#st-here { position: absolute; width: 0; height: 0; pointer-events: none; }
+#st-here::after { content: ''; position: absolute; left: -7px; top: -10px; width: 14px; height: 14px; border: 3px solid #ffffff; border-width: 3px 3px 0 0; box-sizing: border-box; transform: rotate(-45deg); filter: drop-shadow(0 1px 2px rgba(8, 34, 60, .9)); }
+.st-views { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.st-views button { height: 23px; padding: 0 8px; border: 0; border-radius: 12px; background: #e8f4fc; font-size: 11px !important; }
+#street #st-key { display: flex; align-items: center; gap: 6px; margin: 8px 2px 1px; font-size: 11px; color: #4c7089; }
+#st-key i { flex: 1; height: 8px; border-radius: 4px; }
+.st-bare #st-bottom, .st-bare #st-eye, .st-bare #st-map, .st-bare #st-info, .st-bare #st-hints, .st-bare #st-advice { display: none !important; }
+#street #st-back { position: absolute; left: 50%; bottom: 12px; height: 34px; padding: 0 16px; transform: translateX(-50%); opacity: .75; }
 #st-eye { position: absolute; right: 10px; top: 46%; display: flex; flex-direction: column; gap: 5px; transform: translateY(-50%); }
 #st-eye button { width: 38px; height: 38px; border: 0; border-radius: 50%; box-shadow: 0 3px 12px rgba(12, 52, 92, .28); background: #ffffff; font-size: 18px; }
 #st-eye button:hover { background: #dff1fc; }
@@ -133,6 +159,7 @@ button.st-stat:hover, .st-clock button:hover:not(:disabled) { background: rgba(2
   #st-dock, #st-bar, #st-hand { width: 100%; box-sizing: border-box; }
   #street #st-bar button, #street #st-hand > button { width: 56px; }
   #st-hints { width: 224px; }
+  #st-options .st-ages { grid-template-rows: 25px; }
   #st-info { width: 210px; }
   #st-eye { top: 38%; }
 }

@@ -59,4 +59,4 @@ export class Made {
   save(): [string, string][] { return [...this.all]; }
 }
 /** Things wider than one square, across and deep. pieces.ts draws them to fit. */
-export const SPAN: Record<string, [number, number]> = { bed: [2, 2], sofa: [2, 1], table: [2, 1], bath: [2, 1], rug: [2, 2], car: [2, 3], tub: [2, 2], parasol: [2, 2], tree: [2, 2], olive: [2, 2], pergola: [3, 2], basin: [2, 2], grill: [1, 1] };
+export const SPAN: Record<string, [number, number]> = { bed: [2, 2], sofa: [2, 1], table: [2, 1], bath: [2, 1], rug: [2, 2], car: [2, 3], tub: [2, 2], parasol: [2, 2], tree: [2, 2], olive: [2, 2], pergola: [3, 2], basin: [2, 2], grill: [1, 1], couch: [2, 1], bench: [2, 1], strawbed: [2, 2], loom: [2, 1], fourposter: [2, 2], harpsichord: [2, 1], draw: [2, 2], barrow: [1, 2] };

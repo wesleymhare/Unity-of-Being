@@ -22,8 +22,11 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | --- | --- |
 | `surface.ts` | the 21 painted surfaces, made in code; no three.js |
 | `shape.ts` | solids, roofs, windows and leaf cards. A colour is `'#rrggbb'` or `'#rrggbb/surface'`; large walls and roofs pick a surface themselves; no three.js |
-| `models.ts`, `east.ts` | the 138 models; `east.ts` holds the Eastern Mediterranean pack's |
-| `made.ts`, `pieces.ts` | building by hand: what stands where, and the 72 pieces |
+| `models.ts`, `kit.ts`, `east.ts` | the models (398 with every age); `east.ts` holds the Eastern Mediterranean pack's |
+| `ages.ts`, `ancient.ts`, `medieval.ts`, `early.ts`, `industrial.ts` | the ages: names and matches, then each one's buildings |
+| `moving.ts`, `traffic.ts` | vehicles, animals and street lamps; how traffic drives, no drawing |
+| `rooms.ts` | ready-made rooms and houses, and copies of the player's own |
+| `made.ts`, `pieces.ts` | building by hand: what stands where, and the 103 pieces |
 | `peds.ts`, `crowd.ts` | the peds' bodies, and where they walk ([PEDS.md](PEDS.md)); no three.js |
 | `packs.ts` | supporter packs ([PACKS.md](PACKS.md)) |
 | `catalog.ts` | the toolbar groups, costs and figures, and the six sites |
@@ -45,6 +48,31 @@ slider".
 - The time slider runs the whole day: sun, sky, lamps and windows. It is separate from the town's days and money, and is not
   saved with the simulation. `look.ts` holds the curve (sunset about 18:20).
 
+## Ages
+
+Owner, 24 Dec 2026: "add maybe some peds and builds and props and stuff for different eras". Today, Classical, Medieval, Early
+modern and Industrial, all free. An age is chosen for a new town or under Zones. It sets what the zones grow, the landmarks on the
+bar, how streets are laid (asphalt, great flags, earth, cobbles, setts), the lamps, who walks about, and what they drive.
+**Rebuild all** turns every building into its match in the chosen age; undo brings the old town back. A landmark keeps the figures
+of today's thing it stands in for (`of` in `catalog.ts`, `role()`), so balance is the same in every age.
+
+The ages are a toy: rough dates, invented towns, a European mix. Nothing here is a historical claim, and none of it reaches Learn.
+Other parts of the world are the obvious next step, one file each like `medieval.ts`.
+
+## Life in the streets
+
+- **Traffic** (`traffic.ts`): keeps right, follows, gives way at junctions and to people, thins out at night. Cars, vans, a bus and
+  bicycles; carts, riders, coaches, cabs and an omnibus in the older ages. Pigeons on the squares.
+- **People** have four needs (rest, food, fun, company) and go where they are short. They sit on benches, chat, dance, garden, walk
+  dogs and use the furniture of hand-built houses, going in by a door. Their card shows the needs, and asks: go home, sit, dance, wave.
+
+## The rest of the interface
+
+- **Map and coloured views** (the folded-map button, or M): mood, the four services, smoke, and where zones can grow.
+- **Rooms** under By hand: 13 ready-made rooms, houses and gardens, and **Copy a room** for the player's own (kept in this browser).
+- **Find** searches everything to build. Keys: 1 to 9 pick a group, R turns, Page Up and Down change storey, H hides the buttons.
+- Menu: **Take a picture** saves a PNG.
+
 ## Rules (all figures invented)
 
 - 64 by 64 tiles. Zones grow within 2 tiles of a street, when people want them and there is power and water (the first 60
@@ -61,4 +89,4 @@ surfaces, drawn without a browser, so change the shader in `view.ts` and this sc
 ## Next
 
 - The owner looks at it in a browser. Claude has not.
-- Not built: moving cars, peds going inside, peds using furniture, stairs, slopes, links to the world's own cities.
+- Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, links to the world's own cities.

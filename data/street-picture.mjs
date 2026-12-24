@@ -13,7 +13,9 @@ import { SIZE, Town, standing } from '../src/street/town.ts';
 import { smooth } from '../src/painted/noise.ts';
 import { CUT, GLOW, GRAIN, GRIT, PANES, SIZES, TURF, surfaces } from '../src/street/surface.ts';
 import { LOOK as BASE, daylight } from '../src/street/look.ts';
-import { Crowd } from '../src/street/crowd.ts';
+import { Crowd, looksFor } from '../src/street/crowd.ts';
+import { Traffic } from '../src/street/traffic.ts';
+import { LAMPS } from '../src/street/moving.ts';
 import { ALL } from '../src/street/made.ts';
 import { Peds } from '../src/street/peds.ts';
 import { demo } from './street-demo.mjs';
@@ -30,6 +32,7 @@ function corner() {
   for (const [i, m, x, y] of [['shops', 'shop0', 24, 33], ['shops', 'shop1', 23, 33], ['rows', 'row0', 24, 32], ['rows', 'row1', 24, 31], ['shops', 'shop3', 26, 33], ['flats', 'flats0', 27, 33], ['shops', 'shop2', 28, 33], ['flats', 'flats1', 26, 32], ['rows', 'row2', 26, 31], ['houses', 'house0', 29, 33], ['houses', 'house4', 30, 33], ['houses', 'house2', 27, 32], ['houses', 'house3', 24, 30], ['houses', 'house6', 26, 30], ['houses', 'house1', 28, 32], ['houses', 'house7', 29, 32], ['flats', 'flats2', 23, 32], ['houses', 'house5', 24, 29], ['houses', 'house3', 26, 29], ['houses', 'house2', 30, 32], ['houses', 'house4', 23, 31]]) grow(i, m, x, y);
   return t;
 }
+const ROW = Number(process.env.ROW ?? 5), GAP = Number(process.env.GAP ?? 2.1);
 const only = site === 'models' ? rest : null, S = 2, W = 1280 * S, H = 720 * S;
 const [cx, cz, distance, turn] = only ? (process.env.AT?.split(",").map(Number) ?? [5, 3, 13, 0.6]) : site === 'corner' || site === 'hand' ? [Number(rest[0] ?? 26.1), Number(rest[1] ?? 34), Number(rest[2] ?? 10.6), Number(rest[3] ?? 0.62)] : [Number(rest[0] ?? 27), Number(rest[1] ?? 32), Number(rest[2] ?? 26), Number(rest[3] ?? 0.6)];
 const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), srgb = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - 0.055);
@@ -61,25 +64,28 @@ function fill(w, h, depth, a, b, c, each) {
   }
 }
 const town = only ? new Town() : site === 'corner' ? corner() : site === 'hand' ? demo(style) : Town.sample(site, 4, style);
-const things = only ? only.map((m, i) => ({ model: m, x: 1 + (i % 5) * 2.1, z: 1 + Math.floor(i / 5) * 2.2, turn: 0, scale: 1 })) : standing(town, process.env.CUT ? { storey: Number(process.env.CUT), low: true, roofs: false } : ALL);
-const near = things.filter((t) => { const p = project([t.x, 0, t.z]); return p[2] > 0 && p[0] > -1500 && p[0] < W + 1500 && p[1] > -1200 && p[1] < H + 2500; });
+const things = only ? only.map((m, i) => ({ model: m, x: 1 + (i % ROW) * GAP, z: 1 + Math.floor(i / ROW) * GAP * 1.05, turn: Number(process.env.FACE ?? 0), scale: 1 })) : standing(town, process.env.CUT ? { storey: Number(process.env.CUT), low: true, roofs: false } : ALL);
+const inView = (t) => { const p = project([t.x, 0, t.z]); return p[2] > 0 && p[0] > -1500 && p[0] < W + 1500 && p[1] > -1200 && p[1] < H + 2500; }, near = things.filter(inView);
 const tris = [];
-for (const t of near) {
+const stand = (t) => {
   const s = model(t.model), c = Math.cos(t.turn), q = Math.sin(t.turn), go = (a, i) => [a[i] * c + a[i + 2] * q, a[i + 1], a[i + 2] * c - a[i] * q];
   for (let i = 0; i < s.position.length; i += 9) {
     const p = [0, 3, 6].map((k) => { const v = go(s.position, i + k); return [v[0] * t.scale + t.x, v[1] * t.scale + (t.y ?? 0), v[2] * t.scale + t.z]; });
     tris.push({ p, n: [0, 3, 6].map((k) => go(s.normal, i + k)), v: [0, 3, 6].map((k) => [s.colour[i + k], s.colour[i + k + 1], s.colour[i + k + 2]].map(lin)), q: [0, 3, 6].map((k) => [s.tex[i + k], s.tex[i + k + 1]]), layer: Math.floor(s.tex[i + 2] + 0.5), chance: (s.tex[i + 2] - Math.floor(s.tex[i + 2] + 0.5)) * 2.5, leaf: s.tex[i + 2] >= CUT });
   }
-}
+};
+near.forEach(stand);
 // The peds, a while after the hour struck, each wearing a picture from the pack.
 let clothes = null;
 if (!only && process.env.PEDS !== '0') {
   const D = 'public/data/street/peds', b = readFileSync(`${D}.bin`), peds = new Peds(JSON.parse(readFileSync(`${D}.json`, 'utf8')), b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), crowd = new Crowd(town, peds.pack.peds, Number(process.env.PEDS ?? 90));
   if (process.env.LOOKS) crowd.size = () => Number(process.env.LOOKS);
-  for (let i = 0; i < 1500; i++) crowd.step(0.05, hour);
+  const traffic = new Traffic(town, looksFor(peds.pack.peds, town.style).filter((l) => !peds.pack.peds[l].rolls));
+  for (let i = 0; i < 1500; i++) { crowd.step(0.05, hour); traffic.step(0.05, hour, crowd.figures()); }
+  for (const m of [...traffic.movers(), ...crowd.dogs()].filter(inView)) stand({ ...m, scale: Math.max(0.01, m.scale) });
   const im = await loadImage(`${D}.webp`), c = createCanvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); clothes = { w: im.width, h: im.height, d: g.getImageData(0, 0, im.width, im.height).data };
-  for (const f of crowd.figures()) {
-    const s = peds.shape(f.look, f.pose), c = Math.cos(f.turn), q = Math.sin(f.turn), at = (i) => [s.position[i * 3] * c + s.position[i * 3 + 2] * q + f.x, s.position[i * 3 + 1] + 0.004, s.position[i * 3 + 2] * c - s.position[i * 3] * q + f.z], n = (i) => [s.normal[i * 3] * c + s.normal[i * 3 + 2] * q, s.normal[i * 3 + 1], s.normal[i * 3 + 2] * c - s.normal[i * 3] * q];
+  for (const f of [...crowd.figures(), ...traffic.figures()]) {
+    const s = peds.shape(f.look, f.pose), c = Math.cos(f.turn), q = Math.sin(f.turn), at = (i) => [s.position[i * 3] * c + s.position[i * 3 + 2] * q + f.x, s.position[i * 3 + 1] + 0.004 + f.y, s.position[i * 3 + 2] * c - s.position[i * 3] * q + f.z], n = (i) => [s.normal[i * 3] * c + s.normal[i * 3 + 2] * q, s.normal[i * 3 + 1], s.normal[i * 3 + 2] * c - s.normal[i * 3] * q];
     const seen = project(at(0)); if (seen[2] <= 0 || seen[0] < -100 || seen[0] > W + 100 || seen[1] < -100 || seen[1] > H + 200) continue;
     for (let i = 0; i < s.index.length; i += 3) { const k = [...s.index.subarray(i, i + 3)]; tris.push({ p: k.map(at), n: k.map(n), q: k.map((j) => [s.uv[j * 2], s.uv[j * 2 + 1]]), worn: true }); }
   }
@@ -103,7 +109,7 @@ const px = 64, chunks = new Map(), sample = (x, z) => {
   const d = chunks.get(key), i = (Math.floor((z - b * CHUNK) * px) * CHUNK * px + Math.floor((x - a * CHUNK) * px)) * 4;
   return [lin(d[i] / 255), lin(d[i + 1] / 255), lin(d[i + 2] / 255)];
 };
-const lampList = things.filter((t) => t.model.startsWith('lamp') || t.model === 'thing:lantern'), lampsAt = (p) => { let s = 0; for (const l of lampList) { const r = Math.hypot(l.x - p[0], l.z - p[2]) / 0.8; if (r < 1) s += r < 0.35 ? 1 - r * 1.086 : r < 0.7 ? 0.62 - (r - 0.35) * 1.257 : 0.18 - (r - 0.7) * 0.6; } return s; };
+const lampList = things.filter((t) => LAMPS.test(t.model)), lampsAt = (p) => { let s = 0; for (const l of lampList) { const r = Math.hypot(l.x - p[0], l.z - p[2]) / 0.8; if (r < 1) s += r < 0.35 ? 1 - r * 1.086 : r < 0.7 ? 0.62 - (r - 0.35) * 1.257 : 0.18 - (r - 0.7) * 0.6; } return s; };
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const a = (x + 0.5 - W / 2) / focal, b = -(y + 0.5 - H / 2) / focal, d = [0, 1, 2].map((i) => cam.f[i] + cam.r[i] * a + cam.u[i] * b);
   if (d[1] >= 0) continue;

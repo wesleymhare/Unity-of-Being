@@ -50,6 +50,7 @@ export class Shape {
   position: number[] = []; normal: number[] = []; colour: number[] = [];
   /** Where on its surface each corner lies, and which surface. */ tex: number[] = [];
   /** Middle and size of each thing standing on the ground; `soft` for shade from above. */ feet: { x: number; z: number; w: number; d: number; soft: boolean }[] = [];
+  /** Places to sit: the middle of each seat's top, and which way its sitter faces. */ seats: { x: number; y: number; z: number; turn: number }[] = [];
   /** Set it to light the next windows at night for sure; otherwise about half shine. */ lit = -1;
   readonly r: Rand;
   private x = 0; private y = 0; private z = 0; private cos = 1; private sin = 0;
@@ -63,6 +64,7 @@ export class Shape {
     draw();
     [this.x, this.y, this.z, this.cos, this.sin] = was;
   }
+  seat(x: number, y: number, z: number): void { const [px, py, pz] = this.place([x, y, z]); this.seats.push({ x: px, y: py, z: pz, turn: Math.atan2(this.sin, this.cos) }); }
   private turn([x, y, z]: Vec): Vec { return [x * this.cos + z * this.sin, y, z * this.cos - x * this.sin]; }
   private place(p: Vec): Vec { const [x, y, z] = this.turn(p); return [x + this.x, y + this.y, z + this.z]; }
 

@@ -4,7 +4,14 @@ import { readFileSync } from 'node:fs';
 import { ITEMS, SITES, item } from '../src/street/catalog.ts';
 import { MODELS, model } from '../src/street/models.ts';
 import { GRAIN, NAMES, surfaces } from '../src/street/surface.ts';
-import { Crowd } from '../src/street/crowd.ts';
+import { AGES, ageOf } from '../src/street/ages.ts';
+import { dressed, offered, role } from '../src/street/catalog.ts';
+import { Crowd, NEEDS, looksFor } from '../src/street/crowd.ts';
+import { LAMPS } from '../src/street/moving.ts';
+import { PLANS, copied, laid, turned } from '../src/street/rooms.ts';
+import { spanOf } from '../src/street/pieces.ts';
+import { parse, GRID } from '../src/street/made.ts';
+import { Traffic } from '../src/street/traffic.ts';
 import { daylight, LOOK } from '../src/street/look.ts';
 import { PACKS } from '../src/street/packs.ts';
 import { Peds } from '../src/street/peds.ts';
@@ -17,7 +24,8 @@ const blank = () => { const t = new Town('temperate', 3); t.free = true; return 
 const state = (t) => JSON.stringify({ ...JSON.parse(t.save()), next: 0 });
 
 // Every thing on the toolbar has its models, of the right size, with sound geometry.
-for (const it of ITEMS) for (const [list, size] of [[it.models, it.size], [it.big ?? [], 2], ...Object.values(it.styled ?? {}).flatMap((l) => [[l.models, 1], [l.big ?? [], 2]])]) for (const m of list) assert.equal(MODELS[m]?.size, size, `${it.id}: ${m}`);
+assert.equal(new Set(ITEMS.map((i) => i.id)).size, ITEMS.length, 'two things share a name');
+for (const it of ITEMS) for (const [list, size] of [[it.models, it.size], [it.big ?? [], 2], ...Object.values(it.styled ?? {}).flatMap((l) => [[l.models, it.size], [l.big ?? [], 2]])]) for (const m of list) assert.equal(MODELS[m]?.size, size, `${it.id}: ${m}`);
 for (const name of Object.keys(MODELS)) {
   const s = model(name), n = s.position.length;
   for (let i = 2; i < n; i += 3) assert.ok(s.tex[i] >= 0 && Math.floor(s.tex[i] + 0.5) < NAMES.length, `${name}: no such surface`);
@@ -88,6 +96,27 @@ for (const site of Object.keys(SITES)) {
   assert.ok(standing(t).every((s) => MODELS[s.model]));
   const covered = new Set(); for (const b of t.buildings.values()) for (let y = 0; y < b.size; y++) for (let x = 0; x < b.size; x++) { const k = `${b.x + x},${b.y + y}`; assert.ok(!covered.has(k), 'two buildings on one tile'); covered.add(k); }
 }
+// Every age has its own homes, shops and landmarks, with today's figures; its town works, and a whole town can move from age to age.
+for (const age of AGES) {
+  const t = Town.sample('temperate', 4, age.id), n = t.totals(), items = [...t.buildings.values()].map((b) => item(b.item));
+  assert.ok(n.people > 800 && n.approval >= 50 && n.income > 0 && t.name === age.town, `${age.id}: ${JSON.stringify(n)}`);
+  assert.ok(items.some((i) => i.age === age.id) && items.every((i) => !i.age || i.age === age.id) && standing(t).some((s) => s.model === age.lamp && LAMPS.test(s.model)));
+  assert.ok([...t.buildings.values()].every((b) => dressed(item(b.item), age.id).models.concat(dressed(item(b.item), age.id).big ?? []).includes(b.model)), `${age.id}: a building of another age`);
+  assert.deepEqual(standing(Town.load(t.save())), standing(t));
+  for (const [today, { id }] of Object.entries(age.things)) { const a = item(today), b = item(id); assert.ok(b.size === a.size && b.cost === a.cost && b.serves === a.serves && role(b) === today && offered(b, age.id) && !offered(a, age.id) && !offered(b, '') && offered(b, '', true), id); }
+  const m = Town.sample('temperate', 4), was = m.totals(); m.retell(age.id); assert.deepEqual(m.totals(), was); assert.ok([...m.buildings.values()].every((b) => MODELS[b.model].size === b.size && (item(b.item).zone || !(b.item in age.things)))); m.retell(''); assert.ok([...m.buildings.values()].every((b) => !item(b.item).age)); assert.deepEqual(m.totals(), was);
+}
+{
+  const t = Town.sample('temperate', 4);
+  for (const kind of ['mood', 'learning', 'health', 'safety', 'fun', 'smoke', 'streets']) { const s = t.survey(kind); assert.ok(s.length === SIZE * SIZE && s.every((v) => v === -1 || (v >= 0 && v <= 1.0001)) && s.some((v) => v > 0.3), kind); }
+}
+// Ready-made rooms: sound pieces that stay in their box, however they are turned, and copies that come back the same.
+for (const p of PLANS) for (let q = 0; q < 4; q++) {
+  const r = turned(p, q), t = blank(), taken = new Map();
+  for (const [key, value] of r.edits) { const k = parse(key), v = value.split('|'), [w, d] = k.kind === 'i' ? spanOf(v[0], Number(v[1])) : k.kind === 'r' ? [Number(v[1]), Number(v[2])] : [1, 1]; assert.ok(known(k.kind, value), `${p.id}: ${value}`); assert.ok(k.x >= 0 && k.y >= 0 && k.x + w <= r.w && k.y + d <= r.d, `${p.id} ${q}: ${key} ${value} leaves the box`); if (k.kind === 'i' && !['rug', 'pergola'].includes(v[0])) for (let y = 0; y < d; y++) for (let x = 0; x < w; x++) { const c = `${k.storey}:${k.x + x}:${k.y + y}`; assert.ok(!taken.has(c), `${p.id}: ${v[0]} stands in the ${taken.get(c)}`); taken.set(c, v[0]); } }
+  assert.ok(t.build(laid(r, 80, 80, 0, (s, x, y, side) => t.made.wall(`w:${s}:${x}:${y}:${side}`) ?? `w:${s}:${x}:${y}:${side}`)));
+  const back = copied(t.made.all, 80, 80, r.w, r.d, 0, 'mine'); assert.deepEqual(new Map(back.edits), new Map(r.edits)); assert.deepEqual(new Map(turned(p, 4).edits), new Map(p.edits));
+}
 // Hand-built things: every piece draws, saves, opens again and undoes; walls are found from both sides.
 for (const h of HAND) { const s = model(h.model); assert.ok(s.position.length && [...s.position, ...s.normal].every(Number.isFinite), h.id); if (h.pack) assert.ok(PACKS.some((p) => p.id === h.pack)); }
 for (const style of ['', 'east']) {
@@ -107,15 +136,24 @@ for (const style of ['', 'east']) {
 // The peds: each stands on the ground in every pose, and the crowd keeps to land, streets and lots.
 {
   const b = readFileSync('public/data/street/peds.bin'), peds = new Peds(JSON.parse(readFileSync('public/data/street/peds.json', 'utf8')), b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
-  assert.ok(peds.pack.peds.length >= 18 && peds.pack.poses.length === 10);
-  peds.pack.peds.forEach((p, look) => { for (const pose of peds.pack.poses) { const s = peds.shape(look, pose), ys = s.position.filter((_, i) => i % 3 === 1), low = Math.min(...ys), high = Math.max(...ys); assert.ok(Math.abs(low) < 0.004 && high > 0.08 && high < 0.2, `${p.names[0]} ${pose}: ${low} to ${high}`); assert.ok(s.index.every((i) => i < p.corners) && s.uv.every((v) => v >= 0 && v <= 1)); } });
+  assert.ok(peds.pack.peds.length >= 48 && peds.pack.poses.length === 18);
+  peds.pack.peds.forEach((p, look) => { for (const pose of peds.pack.poses) { const s = peds.shape(look, pose), ys = s.position.filter((_, i) => i % 3 === 1), low = Math.min(...ys), high = Math.max(...ys); assert.ok(low > -0.024 && low < 0.004 && high > (pose === 'l' ? 0.02 : 0.08) && high < 0.21, `${p.names[0]} ${pose}: ${low} to ${high}`); assert.ok(s.index.every((i) => i < p.corners) && s.uv.every((v) => v >= 0 && v <= 1)); } });
   const t = Town.sample('temperate', 4), c = new Crowd(t, peds.pack.peds, 90); let wet = 0, astray = 0, seen = 0, most = 0;
-  for (let i = 0; i < 6000; i++) { c.step(0.05, 14, false); if (i % 20 === 0) for (const f of c.figures()) { const x = Math.floor(f.x), y = Math.floor(f.z); seen++; if (t.ground[y * SIZE + x] === WATER) wet++; if (!t.isRoad(x, y) && !t.cover[y * SIZE + x]) astray++; } most = Math.max(most, c.figures().length); }
+  for (let i = 0; i < 6000; i++) { c.step(0.05, 14); if (i % 20 === 0) for (const f of c.figures()) { const x = Math.floor(f.x), y = Math.floor(f.z); seen++; if (t.ground[y * SIZE + x] === WATER) wet++; if (!t.isRoad(x, y) && !t.cover[y * SIZE + x]) astray++; } most = Math.max(most, c.figures().length); }
   assert.ok(most > 40 && most <= 90 && wet === 0 && astray / seen < 0.02, `${most} out, ${wet} wet, ${astray} astray of ${seen}`);
-  assert.ok(c.peds.every((p) => !peds.pack.peds[p.look].pack)); const one = c.peds[0]; assert.ok(c.send(one.id, 28.5, 32.5)); for (let i = 0; i < 9000 && one.path.length; i++) c.step(0.05, 14); assert.ok(Math.hypot(one.x - 28.5, one.z - 32.5) < 0.1);
+  assert.ok(c.peds.every((p) => !peds.pack.peds[p.look].pack && !peds.pack.peds[p.look].era)); const one = c.peds[0]; assert.ok(c.send(one.id, 28.5, 32.5)); for (let i = 0; i < 9000 && one.path.length; i++) c.step(0.05, 14); assert.ok(Math.hypot(one.x - 28.5, one.z - 32.5) < 0.1);
+  for (const age of ['', 'east', ...AGES.map((a) => a.id)]) assert.ok(looksFor(peds.pack.peds, age).length >= 5, age);
+  // They use the furniture of a house built by hand, going in by its door.
+  {
+    const h = Town.sample('temperate', 4), r = turned(PLANS.find((p) => p.id === 'cottage'), 0); let lot = null; for (let y = 1; y < SIZE - 3 && !lot; y++) for (let x = 1; x < SIZE - 3 && !lot; x++) if ([0, 1].every((j) => [0, 1].every((i) => h.open(x + i, y + j))) && h.nearRoad(x, y)) lot = [x, y];
+    assert.ok(h.build(laid(r, lot[0] * GRID + 2, lot[1] * GRID + 2, 0, (s, x, y, side) => `w:${s}:${x}:${y}:${side}`))); const d = new Crowd(h, peds.pack.peds, 60), did = new Set(); for (let i = 0; i < 24000; i++) { d.step(0.05, 14); if (i % 40 === 0) for (const p of d.peds) if (p.place.startsWith('i:') && p.there) did.add(p.act); }
+    assert.ok(did.size >= 2, `only ${[...did]} at home`); assert.ok(d.peds.every((p) => NEEDS.every((n) => p.needs[n] >= 0 && p.needs[n] <= 1)));
+  }
+  // Traffic keeps to the streets, never stands for long, and belongs to its age.
+  for (const age of ['', 'east', ...AGES.map((a) => a.id)]) { const m = Town.sample('temperate', 4, age), v = new Traffic(m, looksFor(peds.pack.peds, age)); let off = 0, n = 0; for (let i = 0; i < 6000; i++) { v.step(0.05, 14, []); if (i % 20 === 0) for (const r of v.rides) { n++; if (!m.isRoad(Math.floor(r.x), Math.floor(r.z))) off++; assert.ok(r.held < 30, `${r.model} is stuck`); } } assert.ok(n > 1000 && off === 0, `${age}: ${off} of ${n} off the road`); for (const mover of v.movers()) assert.ok(MODELS[mover.model], mover.model); m.use('bulldoze', line(0, 63, 32)); for (let i = 0; i < 200; i++) v.step(0.05, 14, []); assert.ok(v.rides.every((r) => m.isRoad(r.tx, r.ty) || r.leaving)); }
   assert.ok(c.size(3) < c.size(14) / 3); t.use('bulldoze', [...line(0, 63, 32), ...line(0, 63, 26)]); for (let i = 0; i < 500; i++) c.step(0.05, 14);
 }
 assert.equal(daylight(15).paper, LOOK.paper); assert.equal(daylight(15).lamps, 0); assert.equal(daylight(23).lamps, 1);
 for (const bad of ['', '{}', '{"v":1,"site":"moon"}', JSON.stringify({ ...JSON.parse(blank().save()), ground: 'x' })]) assert.throws(() => Town.load(bad));
 assert.equal(item('road').name, 'Street');
-console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites pass`);
+console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

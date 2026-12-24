@@ -3,12 +3,14 @@
  * shadows. It draws only when something changed, so a town left alone costs nothing.
  */
 import {
-  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
+  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DataTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
   MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { LOOK, NOON_LOOK, daylight } from './look.ts';
 import { ALL, CELL, type Show } from './made.ts';
+import { LAMPS } from './moving.ts';
 import type { Peds } from './peds.ts';
+import type { Mover } from './traffic.ts';
 import { model } from './models.ts';
 import { CHUNK, paintGround } from './ground.ts';
 import { CUT, CUT as LEAVES, GLOW, GRAIN, GRIT, NAMES, PANES, SIZES, TURF, surfaces } from './surface.ts';
@@ -30,12 +32,20 @@ export interface StreetView {
   pointAt: (clientX: number, clientY: number, height?: number) => { x: number; z: number } | null;
   /** Which storeys, walls and roofs of hand-built things to show. */
   cut: (show: Show) => void;
+  /** Greys the town and colours its tiles, four bytes each (the last: how strongly); null puts its own colours back. */
+  tint: (tiles: Uint8Array | null) => void;
+  /** What the eye is on, and which way it looks. */
+  eye: () => { x: number; z: number; angle: number };
+  /** The picture as it stands, as a file. */
+  photo: () => Promise<Blob | null>;
   /** Sets the light to an hour, 0 to 24. */
   light: (hour: number) => void;
   /** Hands over the peds; the picture is their clothes and faces. */
   cast: (peds: Peds, picture: TexImageSource) => void;
   /** Where the peds are now, and which one is picked. */
   people: (all: Figure[], picked: number | null) => void;
+  /** What drives, trots and flutters about. */
+  movers: (all: Mover[]) => void;
   /** The ped under a point of the screen. */
   pedAt: (clientX: number, clientY: number) => number | null;
   /** A small picture of a ped's face. */
@@ -54,7 +64,7 @@ export interface StreetView {
   dispose: () => void;
 }
 
-export interface Figure { id: number; look: number; pose: string; x: number; z: number; turn: number }
+export interface Figure { id: number; look: number; pose: string; x: number; y?: number; z: number; turn: number; scale?: number }
 
 const linear = (values: number[]): Float32Array => {
   const out = new Float32Array(values.length), c = new Color();
@@ -88,14 +98,18 @@ const f1 = (v: number): string => v.toFixed(4);
 const LIT = `float sort = floor(vTex.z + 0.5), chance = (vTex.z - sort) * 2.5;
 if (sort == ${f1(GLOW)}) totalEmissiveRadiance += vColor.rgb * night * 1.4;
 else if (${PANES.map((p) => `sort == ${f1(p)}`).join(' || ')}) totalEmissiveRadiance += paint.rgb * vec3(2.0, 1.32, 0.62) * night * (chance < 0.55 ? 0.35 + chance : 0.02);`;
+/** The coloured views: a pixel to a tile, and how far they are turned on. */
+interface Tint { map: { value: DataTexture }; power: { value: number } }
+const plain = (): Tint => { const t = new DataTexture(new Uint8Array(SIZE * SIZE * 4), SIZE, SIZE); t.colorSpace = SRGBColorSpace; t.magFilter = t.minFilter = LinearFilter; t.needsUpdate = true; return { map: { value: t }, power: { value: 0 } }; };
+const TINT = `if (tintPower > 0.0) { vec4 mark = texture(tintMap, vPlace / ${f1(SIZE)}); vec3 dull = vec3(0.12 + dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)) * 0.8); diffuseColor.rgb = mix(diffuseColor.rgb, mix(dull, mark.rgb * (0.35 + dull * 1.1), mark.a * 0.85), tintPower); }`;
 /** Lays the painted surfaces over a material whose geometry says which goes where (surface.ts explains the pixels). */
-function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = false, night = { value: 0 }): M {
+function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = false, night = { value: 0 }, tint = plain()): M {
   m.onBeforeCompile = (s: Shader) => {
-    s.uniforms.surface = { value: surface }; s.uniforms.night = night;
-    s.vertexShader = `attribute vec3 tex;\nvarying vec3 vTex;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTex = tex;');
+    s.uniforms.surface = { value: surface }; s.uniforms.night = night; s.uniforms.tintMap = tint.map; s.uniforms.tintPower = tint.power;
+    s.vertexShader = `attribute vec3 tex;\nvarying vec3 vTex;\nvarying vec2 vPlace;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTex = tex;\n#ifdef USE_INSTANCING\nvPlace = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xz;\n#else\nvPlace = (modelMatrix * vec4(transformed, 1.0)).xz;\n#endif');
     const pick = 'vec4 paint = texture(surface, vec3(vTex.xy, floor(vTex.z + 0.5)));', cut = `if (vTex.z > ${f1(CUT - 0.5)} && paint.a < 0.42) discard;`;
     const lay = `if (vTex.z > ${f1(CUT - 0.5)}) diffuseColor.rgb *= paint.rgb * 1.9922;\nelse diffuseColor.rgb = mix(paint.rgb * 1.9922, diffuseColor.rgb * paint.rgb * 1.9922, paint.a);`;
-    s.fragmentShader = `uniform mediump sampler2DArray surface;\nuniform float night;\nvarying vec3 vTex;\n${s.fragmentShader}`.replace(shadow ? '#include <map_fragment>' : '#include <color_fragment>', shadow ? `${pick}\n${cut}` : `#include <color_fragment>\n${pick}\n${cut}\n${lay}`);
+    s.fragmentShader = `uniform mediump sampler2DArray surface;\nuniform float night;\nuniform sampler2D tintMap;\nuniform float tintPower;\nvarying vec3 vTex;\nvarying vec2 vPlace;\n${s.fragmentShader}`.replace(shadow ? '#include <map_fragment>' : '#include <color_fragment>', shadow ? `${pick}\n${cut}` : `#include <color_fragment>\n${pick}\n${cut}\n${lay}\n${TINT}`);
     if (!shadow) s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${LIT}`);
   };
   if (shadow) { const inner = m.onBeforeCompile; m.onBeforeCompile = (s: Shader, r) => { inner(s, r); s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\nif (tex.z > ${f1(LEAVES - 0.5)} && tex.z < ${f1(LEAVES + 0.5)}) gl_Position.z += ${f1((LOOK.leafShade * 2) / SHADE_DEPTH)};`); }; }
@@ -103,14 +117,15 @@ function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = f
   return m;
 }
 /** The painted ground, with blades on its greens and grain on the rest. */
-function grounded(m: MeshLambertMaterial, surface: DataArrayTexture): MeshLambertMaterial {
+function grounded(m: MeshLambertMaterial, surface: DataArrayTexture, tint = plain()): MeshLambertMaterial {
   m.onBeforeCompile = (s: Shader) => {
-    s.uniforms.surface = { value: surface };
+    s.uniforms.surface = { value: surface }; s.uniforms.tintMap = tint.map; s.uniforms.tintPower = tint.power;
     s.vertexShader = `varying vec2 vLand;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLand = (modelMatrix * vec4(position, 1.0)).xz;');
-    s.fragmentShader = `uniform mediump sampler2DArray surface;\nvarying vec2 vLand;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
+    s.fragmentShader = `uniform mediump sampler2DArray surface;\nuniform sampler2D tintMap;\nuniform float tintPower;\nvarying vec2 vLand;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
       vec3 grass = texture(surface, vec3(vLand / ${f1(SIZES[TURF])}, ${f1(TURF)})).rgb, grit = texture(surface, vec3(vLand / ${f1(SIZES[GRIT])}, ${f1(GRIT)})).rgb;
       float green = smoothstep(0.0, 0.12, (diffuseColor.g - max(diffuseColor.r * 0.9, diffuseColor.b)) / max(diffuseColor.g, 0.01));
-      diffuseColor.rgb *= mix(grit, grass, green) * 1.9922;`);
+      diffuseColor.rgb *= mix(grit, grass, green) * 1.9922;
+      ${TINT.replace('vPlace', 'vLand')}`);
   };
   m.customProgramCacheKey = () => 'street-ground';
   return m;
@@ -131,14 +146,14 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
   const camera = new PerspectiveCamera(LOOK.fov, 1, 0.3, 400), target = new Vector3(SIZE * 0.42, 0, SIZE / 2);
   let distance = 26, angle = 0.6, town: Town | null = null, queued = 0, gone = false;
 
-  const { sun, air } = light(scene), night = { value: 0 };
+  const { sun, air } = light(scene), night = { value: 0 }, tint = plain();
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096); sun.shadow.normalBias = 0.035; sun.shadow.bias = -0.0006;
   sun.target.position.set(SIZE / 2, 0, SIZE / 2);
   const reach = SIZE * 0.72;
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 5 + SHADE_DEPTH });
 
-  const surface = stack(), paint = painted(new MeshLambertMaterial({ vertexColors: true, shadowSide: FrontSide }), surface, false, night), shade = painted(new MeshDepthMaterial(), surface, true);
+  const surface = stack(), paint = painted(new MeshLambertMaterial({ vertexColors: true, shadowSide: FrontSide }), surface, false, night, tint), shade = painted(new MeshDepthMaterial(), surface, true);
   const things = new Group(); scene.add(things);
 
   // ---- Ground: a slab of earth, painted square by square ----
@@ -147,7 +162,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
   for (let cy = 0; cy < CHUNKS; cy++) for (let cx = 0; cx < CHUNKS; cx++) {
     const c = blank(CHUNK * px), texture = new CanvasTexture(c);
     texture.colorSpace = SRGBColorSpace; texture.anisotropy = 8;
-    const mesh = new Mesh(new PlaneGeometry(CHUNK, CHUNK).rotateX(-Math.PI / 2), grounded(new MeshLambertMaterial({ map: texture }), surface));
+    const mesh = new Mesh(new PlaneGeometry(CHUNK, CHUNK).rotateX(-Math.PI / 2), grounded(new MeshLambertMaterial({ map: texture }), surface, tint));
     mesh.position.set((cx + 0.5) * CHUNK, 0, (cy + 0.5) * CHUNK); mesh.receiveShadow = true;
     scene.add(mesh); sheets.push({ mesh, g: c.getContext('2d')!, texture });
   }
@@ -201,7 +216,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       list.forEach((s, i) => body.setMatrixAt(i, place.compose(at.set(s.x, s.y ?? 0, s.z), spin.setFromAxisAngle(up, s.turn), size.setScalar(s.scale))));
       body.count = list.length; body.instanceMatrix.needsUpdate = true;
     }
-    const lamps = all.filter((s) => s.model.startsWith('lamp') || s.model === 'thing:lantern' || s.model === 'thing:standlamp');
+    const lamps = all.filter((s) => LAMPS.test(s.model));
     if (glows.instanceMatrix.count < lamps.length) { scene.remove(glows); glows.dispose(); glows = new InstancedMesh(disc, poolPaint, Math.ceil(lamps.length * 1.3)); glows.frustumCulled = false; glows.renderOrder = 1; scene.add(glows); }
     lamps.forEach((s, i) => glows.setMatrixAt(i, place.compose(at.set(s.x, (s.y ?? 0) + 0.014, s.z), spin.identity(), size.setScalar(s.model === 'thing:standlamp' ? 0.8 : 1.6)))); glows.count = lamps.length; glows.instanceMatrix.needsUpdate = true;
   }
@@ -232,7 +247,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
         body = new InstancedMesh(old?.geometry ?? posed(Number(look), pose), clothes, Math.max(4, list.length * 2)); body.frustumCulled = false; body.receiveShadow = true; scene.add(body); troupe.set(k, body);
         if (old) { scene.remove(old); old.dispose(); }
       }
-      list.forEach((f, i) => body.setMatrixAt(i, place.compose(at.set(f.x, 0.004, f.z), spin.setFromAxisAngle(up, f.turn), size.setScalar(1))));
+      list.forEach((f, i) => body.setMatrixAt(i, place.compose(at.set(f.x, 0.004 + (f.y ?? 0), f.z), spin.setFromAxisAngle(up, f.turn), size.setScalar(f.scale ?? 1))));
       body.count = list.length; body.visible = true; body.instanceMatrix.needsUpdate = true;
     }
     feet.count = Math.min(256, all.length);
@@ -240,6 +255,21 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     feet.instanceMatrix.needsUpdate = true;
     const one = all.find((f) => f.id === picked); ring.visible = !!one; if (one) ring.position.set(one.x, 0.016, one.z);
     draw();
+  }
+  // ---- Cars, carts, dogs and birds: an instanced mesh each, with a soft spot for a shadow ----
+  const fleet = new Map<string, InstancedMesh>(), under = new InstancedMesh(disc, shadePaint, 256), beams = new InstancedMesh(disc, poolPaint, 64);
+  for (const m of [under, beams]) { m.count = 0; m.frustumCulled = false; m.renderOrder = 2; scene.add(m); }
+  function movers(all: Mover[]): void {
+    const by = new Map<string, Mover[]>(); for (const m of all) { const l = by.get(m.model); if (l) l.push(m); else by.set(m.model, [m]); }
+    for (const [k, body] of fleet) if (!by.has(k)) body.count = 0;
+    for (const [k, l] of by) {
+      let body = fleet.get(k);
+      if (!body || body.instanceMatrix.count < l.length) { if (body) { scene.remove(body); body.dispose(); } body = new InstancedMesh(geometry(k), paint, Math.max(4, l.length * 2)); body.frustumCulled = false; body.receiveShadow = true; scene.add(body); fleet.set(k, body); }
+      l.forEach((m, i) => body.setMatrixAt(i, place.compose(at.set(m.x, m.y, m.z), spin.setFromAxisAngle(up, m.turn), size.setScalar(Math.max(0.001, m.scale))))); body.count = l.length; body.instanceMatrix.needsUpdate = true;
+    }
+    under.count = Math.min(256, all.length); let n = 0;
+    for (let i = 0; i < under.count; i++) { const m = all[i]; under.setMatrixAt(i, place.compose(at.set(m.x + 0.012, 0.012, m.z), spin.setFromAxisAngle(up, m.turn), size.set(m.wide * 1.7 * m.scale, 1, m.long * 1.35 * m.scale))); if (m.lit && n < 64 && night.value > 0.01) beams.setMatrixAt(n++, place.compose(at.set(m.x + Math.sin(m.turn) * 0.42, 0.015, m.z + Math.cos(m.turn) * 0.42), spin, size.set(0.4 * m.scale, 1, 0.7 * m.scale))); }
+    beams.count = n; under.instanceMatrix.needsUpdate = beams.instanceMatrix.needsUpdate = true; draw();
   }
   function setLight(hour: number): void {
     const l = daylight(hour);
@@ -307,11 +337,14 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     pointAt: (x, y, height = 0) => { const p = groundAt(x, y, height); return p && p.x >= 0 && p.z >= 0 && p.x < SIZE && p.z < SIZE ? { x: p.x, z: p.z } : null; },
     cut: (next) => { shown = next; if (town) { stand(standing(town, shown)); renderer.shadowMap.needsUpdate = true; draw(); } },
     light: setLight,
+    tint: (tiles) => { tint.power.value = tiles ? 1 : 0; if (tiles) { tint.map.value.image.data!.set(tiles); tint.map.value.needsUpdate = true; } draw(); },
+    eye: () => ({ x: target.x, z: target.z, angle }),
+    photo: () => { const were = [marks.visible, ring.visible]; marks.visible = ring.visible = false; render(); [marks.visible, ring.visible] = were; return new Promise((done) => canvas.toBlob(done, 'image/png')); },
     cast: (peds, picture) => { cast = peds; clothes = dress(picture); },
-    people,
+    people, movers,
     pedAt: (x, y) => {
       const box = canvas.getBoundingClientRect(); let best: number | null = null, least = coarse ? 30 : 20;
-      for (const f of figures) { at.set(f.x, 0.07, f.z).project(camera); const d = Math.hypot(((at.x + 1) / 2) * box.width + box.left - x, ((1 - at.y) / 2) * box.height + box.top - y); if (d < least) { least = d; best = f.id; } }
+      for (const f of figures) { if (f.id < 0) continue; at.set(f.x, 0.07 + (f.y ?? 0), f.z).project(camera); const d = Math.hypot(((at.x + 1) / 2) * box.width + box.left - x, ((1 - at.y) / 2) * box.height + box.top - y); if (d < least) { least = d; best = f.id; } }
       return best;
     },
     face: (look) => {
@@ -360,9 +393,9 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       gone = true; cancelAnimationFrame(queued);
       for (const s of sheets) { s.texture.dispose(); (s.mesh.material as Material).dispose(); s.mesh.geometry.dispose(); }
       for (const p of pools.values()) p.body.dispose();
-      for (const b of troupe.values()) { b.geometry.dispose(); b.dispose(); } clothes?.map?.dispose(); clothes?.dispose(); spotted.dispose();
+      for (const b of troupe.values()) { b.geometry.dispose(); b.dispose(); } for (const b of [...fleet.values(), under, beams]) b.dispose(); clothes?.map?.dispose(); clothes?.dispose(); spotted.dispose();
       for (const g of geometries.values()) g.dispose(); geometries.clear();
-      paint.dispose(); shade.dispose(); ghostMaterial.dispose(); surface.dispose();
+      paint.dispose(); shade.dispose(); ghostMaterial.dispose(); surface.dispose(); tint.map.value.dispose();
       renderer.dispose(); renderer.forceContextLoss();
     },
   };

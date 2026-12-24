@@ -2,6 +2,11 @@
  * Every model of Street mode (docs/STREET.md). Our own art, made in code: chunky shapes with painted surfaces,
  * pale trim, bold roofs and leafy trees. A name ending in 2x2 stands on four tiles.
  */
+import { ANCIENT } from './ancient.ts';
+import { INDUSTRIAL } from './industrial.ts';
+import { MEDIEVAL } from './medieval.ts';
+import { MOVING } from './moving.ts';
+import { EARLY } from './early.ts';
 import { EAST } from './east.ts';
 import { pieceModel } from './pieces.ts';
 import { Shape } from './shape.ts';
@@ -67,7 +72,7 @@ function lamp(s: Shape, x: number, z: number): void {
   s.box(x, 0.29, z, 0.036, 0.034, 0.036, '#f6e2a0/glow', DARK);
 }
 function bench(s: Shape, x: number, z: number, quarter: number): void {
-  s.at(x, 0, z, quarter, () => { s.box(0, 0.022, 0, 0.12, 0.012, 0.04, '#a87445'); s.box(0, 0.034, -0.018, 0.12, 0.035, 0.009, '#8f603a'); });
+  s.at(x, 0, z, quarter, () => { s.box(0, 0.022, 0, 0.12, 0.012, 0.04, '#a87445'); s.box(0, 0.034, -0.018, 0.12, 0.035, 0.009, '#8f603a'); s.seat(-0.03, 0.034, 0.004); s.seat(0.03, 0.034, 0.004); });
 }
 function fence(s: Shape, x: number, z: number, length: number, quarter: number, colour = '#f6eedb'): void {
   s.at(x, 0, z, quarter, () => {
@@ -307,7 +312,7 @@ function school(s: Shape): void {
   s.box(0.1, 0, -0.04, 0.26, 0.5, 0.16, CREAM); door(s, 0.1, 0, 0.04, '#3f6e69'); s.gableNS(0.1, 0.5, -0.04, 0.3, 0.12, 0.2, '#8c4a38', CREAM); s.patch('s', 0.1, 0.38, 0.04, 0.1, 0.1, '#5f9cb8/pane');
   s.box(-0.35, 0, 0.45, 0.8, 0.012, 0.6, '#b8a88c', '#c7b894'); s.patch('up', -0.35, 0.012, 0.45, 0.6, 0.012, '#f3ead6'); s.patch('up', -0.35, 0.012, 0.45, 0.012, 0.5, '#f3ead6');
   for (const [x, c] of [[-0.62, '#b5483a'], [-0.1, '#4f7184']] as const) { s.box(x, 0, 0.62, 0.015, 0.2, 0.015, c); s.box(x, 0.17, 0.6, 0.09, 0.06, 0.01, '#f3ead6'); }
-  s.at(0.5, 0, 0.6, 0, () => play(s)); for (const [x, z] of [[0.86, 0.45], [-0.88, 0.2], [0.86, 0.88], [-0.88, 0.85]]) leafTree(s, x, z, 0.8);
+  s.at(0.5, 0, 0.6, 0, () => gym(s)); for (const [x, z] of [[0.86, 0.45], [-0.88, 0.2], [0.86, 0.88], [-0.88, 0.85]]) leafTree(s, x, z, 0.8);
 }
 function clinic(s: Shape): void {
   s.box(0, 0, -0.2, 1.5, 0.3, 0.9, '#f0e8d6'); s.around(0, 0.03, -0.2, 1.5, 0.25, 0.9, 9, 1, { wide: 0.62 });
@@ -370,13 +375,16 @@ function recycling(s: Shape): void {
 }
 
 // ---- Parks and city art ----------------------------------------------------------------------------------
-function play(s: Shape): void {
-  s.box(0, 0, 0, 0.62, 0.012, 0.5, '#d8bd86', '#e6cf9d');
-  for (const [x, z] of [[-0.2, -0.12], [-0.06, -0.12], [-0.2, 0.02], [-0.06, 0.02]]) s.box(x, 0, z, 0.016, 0.24, 0.016, '#a87445');
-  s.box(-0.13, 0.13, -0.05, 0.16, 0.015, 0.16, '#d99a3e'); s.gable(-0.13, 0.24, -0.05, 0.2, 0.09, 0.2, '#5c8a5a'); s.solid([[-0.04, 0.14, -0.09], [-0.04, 0.14, -0.01], [0.17, 0.015, -0.09], [0.17, 0.015, -0.01], [-0.04, 0.12, -0.05]], [[0, 1, 3, 2], [0, 2, 4], [1, 4, 3], [0, 4, 1]], '#c9503c');
-  for (const x of [0.02, 0.26]) s.box(x, 0, 0.17, 0.014, 0.2, 0.014, '#4f7184'); s.box(0.14, 0.2, 0.17, 0.27, 0.014, 0.014, '#4f7184'); for (const x of [0.09, 0.19]) { s.box(x, 0.06, 0.17, 0.004, 0.14, 0.004, DARK); s.box(x, 0.05, 0.17, 0.05, 0.01, 0.025, '#c9503c'); }
+/** Bars, a rower and a bench press on a rubber floor. */
+function gym(s: Shape): void {
+  s.box(0, 0, 0, 0.7, 0.01, 0.56, '#c0654a', '#c97a58'); s.box(0, 0.001, 0, 0.62, 0.0105, 0.48, '#4f8a8f', '#5b9aa0'); const y = '#f3b72f', g = '#4a5560';
+  for (const [x, h] of [[-0.27, 0.2], [-0.17, 0.2], [-0.07, 0.16]]) s.limb([x, 0.01, -0.17], [x, h, -0.17], 0.007, 0.007, y, 7); s.limb([-0.27, 0.195, -0.17], [-0.17, 0.195, -0.17], 0.005, 0.005, g, 7); s.limb([-0.17, 0.155, -0.17], [-0.07, 0.155, -0.17], 0.005, 0.005, g, 7);
+  for (const x of [0.06, 0.12]) { for (const z of [-0.21, -0.11]) s.limb([x, 0.01, z], [x, 0.09, z], 0.006, 0.006, y, 7); s.limb([x, 0.09, -0.22], [x, 0.09, -0.1], 0.005, 0.005, g, 7); }
+  s.box(-0.17, 0.034, 0.08, 0.05, 0.012, 0.15, '#3a3f45'); for (const z of [0.03, 0.13]) s.box(-0.17, 0.01, z, 0.04, 0.026, 0.01, g); for (const q of [-1, 1]) { s.limb([-0.17 + q * 0.042, 0.01, 0.02], [-0.17 + q * 0.042, 0.085, 0.02], 0.005, 0.005, y, 6); s.limb([-0.17 + q * 0.085, 0.088, 0.02], [-0.17 + q * 0.097, 0.088, 0.02], 0.024, 0.024, '#2f3236', 10); } s.limb([-0.27, 0.088, 0.02], [-0.07, 0.088, 0.02], 0.0035, 0.0035, '#d3dade', 6);
+  s.box(0.1, 0.02, 0.08, 0.02, 0.01, 0.2, g); s.box(0.1, 0.03, 0.03, 0.036, 0.012, 0.036, '#d9583f'); s.limb([0.09, 0.05, 0.17], [0.11, 0.05, 0.17], 0.032, 0.032, y, 12); s.limb([0.25, 0.01, 0.02], [0.25, 0.1, 0.02], 0.006, 0.006, y, 7); s.limb([0.25, 0.01, 0.06], [0.25, 0.026, 0.06], 0.05, 0.05, g, 12); s.box(0.25, 0.09, 0.02, 0.05, 0.006, 0.006, g);
+  s.box(0.27, 0, -0.18, 0.05, 0.13, 0.012, '#5c8a5a'); s.box(0.27, 0.05, -0.172, 0.04, 0.06, 0.002, CREAM);
 }
-function playground(s: Shape): void { play(s); for (const [x, z] of [[-0.4, -0.38], [0.4, -0.36], [-0.41, 0.38]]) leafTree(s, x, z, 0.8); bench(s, 0.1, 0.4, 2); hedge(s, 0, -0.46, 0.5, 0.05); }
+function playground(s: Shape): void { gym(s); for (const [x, z] of [[-0.4, -0.38], [0.4, -0.36], [-0.41, 0.38]]) leafTree(s, x, z, 0.8); bench(s, 0.1, 0.4, 2); hedge(s, 0, -0.46, 0.5, 0.05); }
 function garden(s: Shape): void {
   s.patch('up', 0, 0, 0, 0.1, 0.96, PAVE); s.patch('up', 0, 0.001, 0, 0.96, 0.1, PAVE); s.drum(0, 0, 0, 0.13, 0.13, 0.015, PAVE, PAVE, 12); s.drum(0, 0.015, 0, 0.05, 0.07, 0.06, STONE, '#7fb0b8', 10);
   for (const [x, z] of [[-0.29, -0.29], [0.3, 0.3], [0.31, -0.3], [-0.3, 0.3]]) { flowers(s, x * 0.72, z * 0.72, 0.17, 0.17); leafTree(s, x * 1.25, z * 1.25, 0.85); } bench(s, 0.2, 0.07, 2); bench(s, -0.2, -0.07, 0);
@@ -449,7 +457,7 @@ add('playground', 1, playground); add('garden', 1, garden); add('court', 1, cour
 /** Trees come in three shapes each. */
 for (const [name, draw] of Object.entries(nature)) for (let n = 0; n < 3; n++) add(`${name}${n}`, 1, draw);
 
-for (const [name, m] of Object.entries(EAST)) MODELS[name] = m;
+for (const [name, m] of [EAST, ANCIENT, MEDIEVAL, EARLY, INDUSTRIAL, MOVING].flatMap((set) => Object.entries(set))) MODELS[name] = m;
 
 const made = new Map<string, Shape>();
 export function model(name: string): Shape {

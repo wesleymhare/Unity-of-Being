@@ -5,7 +5,8 @@
 import { fbm, hash } from '../painted/noise.ts';
 import { Made, STOREYS, ALL, parse, tileOf, type Edit, type Show } from './made.ts';
 import { known as knownPiece } from './pieces.ts';
-import { ITEMS, SITES, item, zoneItem, type Item, type Need, type Site } from './catalog.ts';
+import { ageOf } from './ages.ts';
+import { ITEMS, SITES, dressed, item, role, zoneItem, type Item, type Need, type Site } from './catalog.ts';
 
 export const SIZE = 64;
 /** How far from a street a zone still grows. */
@@ -18,6 +19,8 @@ export interface Totals { people: number; homes: number; jobs: number; power: [n
 interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number; style?: string; made?: [string, string][] }
 
 const at = (x: number, y: number): number => y * SIZE + x;
+/** What the coloured views can show. */
+export type Survey = 'mood' | 'learning' | 'health' | 'safety' | 'fun' | 'smoke' | 'streets';
 export const inside = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
 export const GRASS = 0, WATER = 1, SAND = 2, ROAD = 3, BRIDGE = 4;
 
@@ -25,7 +28,7 @@ export class Town {
   name = 'New town'; site: Site; seed: number; day = 0; money = START_MONEY;
   /** Endless money. */
   free = false;
-  /** Pack whose buildings the zones grow, '' for the home style. */
+  /** The age (ages.ts) or pack whose buildings the zones grow, '' for today. */
   style = '';
   /** Things built by hand. */
   made = new Made();
@@ -78,8 +81,8 @@ export class Town {
     for (const x of [12, 18, 25, 32, 39]) t.use('road', box(x, 21, x, 44));
     for (const y of [21, 26, 38, 44]) t.use('road', box(12, y, 39, y));
     t.use('road', box(9, row, 58, row));
-    const put = (id: string, x: number, y: number): void => { t.use(id, [{ x, y }]); };
-    put('townHall', 26, 30); put('plaza', 28, 30); put(style ? 'mosque' : 'church', 30, 30); put('library', 26, 33); put(style ? 'eastCourt' : 'statue', 27, 33); put('truck', 28, 33); put(style ? 'hammam' : 'garden', 29, 33);
+    const age = ageOf(style), east = style === 'east', put = (id: string, x: number, y: number): void => { t.use(age?.things[id]?.id ?? id, [{ x, y }]); };
+    put('townHall', 26, 30); put('plaza', 28, 30); put(east ? 'mosque' : 'church', 30, 30); put('library', 26, 33); put(east ? 'eastCourt' : 'statue', 27, 33); put('truck', 28, 33); put(east ? 'hammam' : 'garden', 29, 33);
     put('school', 19, 30); put('playground', 21, 31); put('court', 21, 30); put('clinic', 33, 33); put('fireHouse', 31, 33); put('police', 30, 33); put('ballpark', 13, 39); put('garden', 15, 39);
     for (const [x, y] of [[41, 23], [42, 25], [41, 27], [43, 28], [42, 21]]) put('windmill', x, y); put('waterTower', 40, 29); put('waterTower', 41, 30); put('waterTower', 11, 24); for (const y of [34, 38, 41]) put('powerHouse', 40, y); for (const [x, y] of [[40, 31], [42, 32], [11, 26], [10, 23], [11, 29], [41, 32], [10, 28], [40, 24], [8, 26], [8, 29], [43, 31]]) put('waterTower', x, y);
     t.use('shops', box(19, 33, 24, 34)); t.use('offices', box(26, 34, 31, 37)); t.use('flats', box(26, 27, 31, 29)); t.use('flats', box(33, 27, 38, 28)); t.use('shops', box(33, 30, 38, 31)); t.use('rows', box(19, 27, 24, 29)); t.use('rows', box(19, 35, 24, 37));
@@ -90,7 +93,7 @@ export class Town {
     for (let i = 0; i < SIZE * SIZE; i++) if (t.zone[i] && !t.cover[i]) t.zone[i] = 0;
     for (const [i, b] of t.buildings) if (b.left) t.buildings.set(i, { ...b, left: 0 });
     for (const { x, y } of box(9, 19, 41, 46)) { const i = at(x, y); if (!t.cover[i] && !t.zone[i] && t.ground[i] === GRASS && hash(x, y, seed + 51) < 0.42) t.trees.set(i, SITES[site].woods[Math.floor(hash(x, y, seed + 52) * 4)]); }
-    t.name = style ? 'Selene' : 'Marlow'; t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
+    t.name = age?.town ?? (east ? 'Selene' : 'Marlow'); t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
     return t;
   }
   touchAll(): void { for (let i = 0; i < SIZE * SIZE; i++) this.dirty.add(i); this.version++; }
@@ -128,7 +131,7 @@ export class Town {
       if (it.zone) { this.trees.delete(i); this.zone[i] = it.zone; this.touch(i); continue; }
       if (it.group === 'Terrain') { this.trees.delete(i); if (id === 'water') this.zone[i] = 0; this.set(i, { grass: GRASS, water: WATER, sand: SAND }[id]!); continue; }
       if (it.group === 'Nature') { this.zone[i] = 0; this.trees.set(i, id); this.touch(i); continue; }
-      this.place(it, it.models[Math.floor(hash(x, y, this.next) * it.models.length)], x, y, it.size, 0);
+      const { models } = dressed(it, this.style); this.place(it, models[Math.floor(hash(x, y, this.next) * models.length)], x, y, it.size, 0);
     }
     return { done, cost, why: done ? '' : why };
   }
@@ -222,7 +225,7 @@ export class Town {
       if (w < 0) water[1] -= w; else water[0] += w;
       if (it.serves) serving.push([b, it]);
       if (it.homes) living.push([b, it.homes * k]);
-      if (it.id === 'industry' || it.id === 'powerHouse') smoky.push(b);
+      if (it.id === 'industry' || role(it) === 'powerHouse') smoky.push(b);
     }
     // Happiness: 50, up to 12 for each need met nearby, less for smoke next door, shortages and no work.
     let sum = 0;
@@ -243,6 +246,24 @@ export class Town {
     return this.last;
   }
   /** One day: finish what is being built, collect taxes, and let a few zoned lots grow. `eager` ignores demand. */
+  /** Rebuilds the whole town in another age or style: every home, shop and landmark becomes its match there. */
+  retell(style: string): void {
+    this.style = style; const age = ageOf(style);
+    for (const b of this.buildings.values()) {
+      const was = item(b.item), today = role(was), it = item(age?.things[today]?.id ?? today), { models, big } = dressed(it, style), list = b.size === 2 && it.zone ? big ?? [] : models; if (!list.length) continue;
+      b.item = it.id; b.model = list[Math.floor(hash(b.x, b.y, this.seed + 41) * list.length)];
+    }
+    this.touchAll();
+  }
+  /** How each tile fares, 0 bad to 1 good (smoke: 1 thickest), and −1 where the question does not arise. For the coloured views. */
+  survey(kind: Survey): Float32Array {
+    const out = new Float32Array(SIZE * SIZE).fill(-1), all = [...this.buildings.values()].filter((b) => b.left <= 0), smoky = all.filter((b) => b.item === 'industry' || role(item(b.item)) === 'powerHouse'), serving = all.filter((b) => item(b.item).serves);
+    const near = (need: string, x: number, y: number): number => { let best = 0; for (const s of serving) { const it = item(s.item), far = Math.hypot(s.x - x, s.y - y); if (it.serves === need && far <= it.reach!) best = Math.max(best, 1 - (far / it.reach!) * 0.55); } return best; };
+    const smoke = (x: number, y: number): number => smoky.reduce((m, s) => Math.max(m, 1 - Math.hypot(s.x - x, s.y - y) / 4), 0);
+    if (kind === 'mood') { for (const b of all) if (item(b.item).homes) { const v = (50 + (['learning', 'health', 'safety', 'fun'].filter((n) => near(n, b.x, b.y) > 0).length) * 12 - (smoke(b.x, b.y) > 0 ? 18 : 0)) / 98; for (const i of this.tilesOf(b)) out[i] = v; } return out; }
+    for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) { if (this.isWater(x, y) && !this.isRoad(x, y)) continue; const i = at(x, y); if (kind === 'streets') out[i] = this.isRoad(x, y) ? -1 : this.nearRoad(x, y) ? 1 : 0; else if (kind === 'smoke') out[i] = smoke(x, y); else out[i] = near(kind, x, y); }
+    return out;
+  }
   step(eager = false): void {
     this.day++;
     for (const b of this.buildings.values()) if (b.left > 0 && --b.left === 0) for (const i of this.tilesOf(b)) this.touch(i);
@@ -259,20 +280,21 @@ export class Town {
       // The first few settlers manage without power and water.
       if (!eager && !spare && t.people + t.jobs > 60) continue;
       if (!eager && hash(this.day, n, this.seed + 32) > pull * 0.9) continue;
-      const roll = hash(x, y, this.seed + this.day), look = it.styled?.[this.style], models = look?.models ?? it.models, big = look ? look.big : it.big;
+      const roll = hash(x, y, this.seed + this.day), { models, big } = dressed(it, this.style);
       const roomy = big && [[0, 0], [-1, 0], [0, -1], [-1, -1]].map(([dx, dy]) => [x + dx, y + dy]).find(([bx, by]) => [[0, 0], [1, 0], [0, 1], [1, 1]].every(([dx, dy]) => inside(bx + dx, by + dy) && this.zone[at(bx + dx, by + dy)] === it.zone && !this.cover[at(bx + dx, by + dy)]));
       if (roomy && roll < 0.6) this.place(it, big![Math.floor(roll * 1.66 * big!.length) % big!.length], roomy[0], roomy[1], 2, 5);
       else this.place(it, models[Math.floor(hash(x, y, this.seed + 41) * models.length)], x, y, 1, 3);
     }
   }
+  private short(what: 'power' | 'water'): string { const age = ageOf(this.style), called = (id: string): string => { const it = age?.things[id] ?? item(id); return it.name.toLowerCase(); }; return what === 'power' ? `Not enough ${(age?.power ?? 'power').toLowerCase()}: build a ${called('windmill')} or a ${called('powerHouse')}` : `Not enough water: build a ${called('waterTower')}`; }
   /** What the town needs most, in words; '' when all is well. */
   advice(): string {
     const t = this.totals();
     let zoned = 0, far = 0;
     for (let i = 0; i < SIZE * SIZE; i++) if (this.zone[i] && !this.cover[i]) { zoned++; if (!this.nearRoad(i % SIZE, Math.floor(i / SIZE))) far++; }
     if (far > 3 && far > zoned / 2) return `Nothing grows there: keep zones within ${REACH} tiles of a street`;
-    if (t.power[0] >= t.power[1] && t.people + t.jobs > 30) return 'Not enough power: add a wind turbine or a power station';
-    if (t.water[0] >= t.water[1] && t.people + t.jobs > 30) return 'Not enough water: add a water tower';
+    if (t.power[0] >= t.power[1] && t.people + t.jobs > 30) return this.short('power');
+    if (t.water[0] >= t.water[1] && t.people + t.jobs > 30) return this.short('water');
     if (!this.free && this.money < 0) return 'The town is in debt: taxes come from homes and jobs';
     if (t.people > 60 && t.want.homes > 0.6 && zoned === 0) return 'People want to move in: zone more homes';
     if (t.people > 30 && t.jobs < t.people * 0.35) return 'People need work: zone shops, offices or industry';
@@ -317,7 +339,7 @@ export class Town {
 /** Every model standing in a town: which, where, how far turned (radians), and how large. */
 export interface Standing { model: string; x: number; z: number; turn: number; scale: number; /** Height above the ground, for upper storeys. */ y?: number }
 export function standing(t: Town, show: Show = ALL): Standing[] {
-  const out: Standing[] = t.made.standing(show);
+  const out: Standing[] = t.made.standing(show), light = ageOf(t.style)?.lamp ?? 'lamp0';
   for (const b of t.buildings.values()) out.push({ model: b.left > 0 ? `site${b.size}` : b.model, x: b.x + b.size / 2, z: b.y + b.size / 2, turn: (b.turn * Math.PI) / 2, scale: 1 });
   for (const [i, kind] of t.trees) {
     const x = i % SIZE, y = Math.floor(i / SIZE), r = (n: number): number => hash(x, y, 60 + n), low = kind === 'rock' || kind === 'bush' || kind === 'cactus';
@@ -335,7 +357,7 @@ export function standing(t: Town, show: Show = ALL): Standing[] {
     const ns = t.isRoad(x, y - 1) && t.isRoad(x, y + 1), ew = t.isRoad(x - 1, y) && t.isRoad(x + 1, y);
     if (ns === ew) continue;
     const side = (x + y) % 2 ? 0.07 : 0.93;
-    if ((x + y) % 3 === 0) out.push({ model: 'lamp0', x: x + (ns ? side : 0.5), z: y + (ns ? 0.5 : side), turn: 0, scale: 1 });
+    if ((x + y) % 3 === 0) out.push({ model: light, x: x + (ns ? side : 0.5), z: y + (ns ? 0.5 : side), turn: 0, scale: 1 });
   }
   return out;
 }

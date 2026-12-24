@@ -34,7 +34,7 @@
     <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Tile mode: the year as a hex board, with conquest" title="Tile mode: the year as a hex board, with conquest"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Tile mode</span><span class="top-caret" aria-hidden="true">▾</span></button>
     </div>
     <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Worldbuild: the painted world and your own alt-history" title="Worldbuild: the painted world and your own alt-history"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Worldbuild</span></button>
-    <button id="street-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Street: not built yet" title="Street: not built yet"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>
+    <button id="street-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Street" title="Street: build a small city"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>
     <button id="text-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Text: not built yet" title="Text: not built yet"><span class="top-ico" aria-hidden="true">¶</span><span class="top-txt">Text</span></button>
     <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
     <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
@@ -234,7 +234,7 @@
         <li>Zoom in to see the provinces inside big polities and local identities inside peoples.</li>
         <li>In Societies, click a kind in the legend to hide or show it.</li>
         <li>In Peoples, a click lists every identity you stand inside; none sits above the others.</li>
-        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board, where <b>Conquest</b> starts a real-time game: pick a nation, then click land to attack it. <b>Worldbuild</b> paints the world, and its <b>Edit</b> button opens alt-history worlds: rename, recolour, change the years of, or remove a polity, and save the world in your browser. <b>Street</b> and <b>Text</b> are planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
+        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board, where <b>Conquest</b> starts a real-time game: pick a nation, then click land to attack it. <b>Worldbuild</b> paints the world, and its <b>Edit</b> button opens alt-history worlds: rename, recolour, change the years of, or remove a polity, and save the world in your browser. <b>Street</b> is a small city builder: lay streets, zone land, add services and parks, and watch the town grow (everything in it is invented). <b>Text</b> is planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
       </ul>
       <h3>Sources</h3>
       <ul class="sources">
@@ -246,12 +246,13 @@
         <li><b>Climate:</b> <a href="https://doi.org/10.1127/metz/2016/0816" target="_blank" rel="noopener noreferrer">Köppen–Geiger, Rubel et al.</a>, shifted through time (schematic)</li>
         <li><b>Ecoregions:</b> <a href="https://doi.org/10.1093/biosci/bix014" target="_blank" rel="noopener noreferrer">RESOLVE 2017, Dinerstein et al.</a> (CC BY 4.0, after WWF)</li>
         <li><b>Coastlines, rivers &amp; lakes:</b> Natural Earth (public domain)</li>
-        <li><b>Painted view:</b> elevation from AWS Terrain Tiles (Mapzen; SRTM, GMTED2010, ETOPO1 and others), present-day climate; art drawn by this project. Woods, fields, roads and ships are decoration, not history. Font: IM Fell English (SIL OFL)</li>
+        <li><b>Painted view:</b> elevation from AWS Terrain Tiles (Mapzen; SRTM, GMTED2010, ETOPO1 and others), present-day climate; art drawn by this project. Woods, fields, roads, ships and the building styles of towns are decoration, not history. Font: IM Fell English (SIL OFL)</li>
         <li><b>Text, infoboxes &amp; images:</b> Wikipedia (CC BY-SA) and Wikimedia Commons (licence on each file page)</li>
         <li><b>Facts, flags &amp; rulers:</b> Wikidata (CC0)</li>
         <li><b>Population &amp; economic output, 1 CE on:</b> <a href="https://doi.org/10.34894/INZBF2" target="_blank" rel="noopener noreferrer">Maddison Project Database 2023</a>, Bolt &amp; van Zanden (2024, CC BY 4.0), present-day borders. <a href="data/maddison-sources.html" target="_blank" rel="noopener noreferrer">Original-paper citations and project conversions</a></li>
         <li><b>Tile place names:</b> <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) and Natural Earth (public domain). Exact-tile points selected and names disambiguated by this project.</li>
         <li><b>Modern map:</b> OpenStreetMap (ODbL)</li>
+        <li><b>Street:</b> models and rules by this project, drawn with three.js (MIT). Look inspired by The Sims 4, Civilization VI, Cities: Skylines and CityRT</li>
       </ul>
       <p class="help-fine">Borders, province and people areas and past climates are approximations and often disputed.</p>
     </div>

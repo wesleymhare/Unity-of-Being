@@ -4,7 +4,7 @@
  */
 import { loadAtlas, type Atlas } from './geography.ts';
 import { layoutTowns, paintGround, paintPlaces, type Layout } from './render.ts';
-import { makeStamps, type Stamps } from './stamps.ts';
+import { makeAllStamps, type AllStamps as Stamps } from './variety.ts';
 import { stretch, tileView, townIcon, townScale } from './tile.ts';
 
 /** `year` picks the drained lakes for a ground tile and the cities for a places tile. */
@@ -29,7 +29,7 @@ async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
     console.warn('Map font not loaded', error);
   }
   const atlas = await loadAtlas(base);
-  return { atlas, stamps: makeStamps() };
+  return { atlas, stamps: makeAllStamps() };
 }
 
 function paint(job: Job, atlas: Atlas, stamps: Stamps): ImageBitmap {

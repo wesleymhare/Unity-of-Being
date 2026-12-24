@@ -1,0 +1,101 @@
+/* Street mode: white and sky-blue cards, a deep blue bar of figures, over the town (src/street/ui.ts). Covers the map and timeline, under the top bar. */
+#street { position: fixed; inset: 56px 0 0; z-index: 44; overflow: hidden; background: #9fd8ee; color: #17405f; font: 13px/1.35 system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+#street[hidden], #street [hidden] { display: none !important; }
+#st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; outline: none; cursor: grab; }
+#st-canvas:active { cursor: grabbing; }
+#st-canvas.st-building { cursor: crosshair; }
+#street button { font: 600 12.5px/1 system-ui, sans-serif; color: inherit; cursor: pointer; }
+#street button:disabled { opacity: .35; cursor: default; }
+#street :focus-visible { outline: 2px solid #1f8fe0; outline-offset: 2px; }
+.st-card { border: 0; border-radius: 18px; background: rgba(255, 255, 255, .96); box-shadow: 0 6px 22px rgba(12, 52, 92, .28); }
+.st-card h3 { margin: 0 0 6px; font: 700 14px/1.2 system-ui, sans-serif; color: #17405f; }
+.st-card p { margin: 0 0 8px; }
+.st-close { float: right; width: 26px; height: 26px; margin: -4px -4px 0 6px; border: 0; border-radius: 8px; background: none; font-size: 18px !important; }
+.st-close:hover { background: #dff1fc; }
+
+#st-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; pointer-events: none; }
+#st-top > * { pointer-events: auto; }
+.st-stats, .st-clock { display: flex; align-items: center; gap: 6px; padding: 5px 8px; min-height: 40px; box-sizing: border-box; }
+#st-name { width: 116px; padding: 5px 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: inherit; font: 700 15px/1.1 system-ui, sans-serif; user-select: text; -webkit-user-select: text; }
+#st-name:hover, #st-name:focus { border-color: #b5d8ee; background: #f3faff; }
+.st-stat { display: flex; flex-direction: column; gap: 2px; min-width: 46px; padding: 3px 7px; border: 0; border-left: 1px solid #d5e8f4; background: none; text-align: left; }
+.st-stat i { font: 500 10.5px/1 system-ui, sans-serif; color: #5c7f98; }
+.st-stat b { font: 700 13.5px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-stat.st-low b { color: #ff8f7a; }
+button.st-stat:hover, .st-clock button:hover:not(:disabled) { background: #dff1fc; }
+.st-want { display: grid; grid-template-columns: repeat(3, 34px); justify-items: center; gap: 1px 0; padding-left: 6px; border-left: 1px solid #d5e8f4; }
+.st-want span { display: flex; align-items: flex-end; width: 13px; height: 20px; overflow: hidden; border-radius: 4px; background: rgba(255,255,255,.18); }
+.st-want i { width: 100%; background: #5fc84a; }
+.st-want span:nth-child(2) i { background: #4fb8f5; }
+.st-want span:nth-child(3) i { background: #ffc23a; }
+.st-want em { font: 500 10px/1 system-ui, sans-serif; color: #5c7f98; }
+.st-clock button { min-width: 30px; height: 28px; padding: 0 7px; border: 0; border-radius: 8px; background: none; }
+.st-clock [role="group"] { display: inline-flex; padding: 0 5px; border: solid #d5e8f4; border-width: 0 1px; }
+.st-clock [role="group"] button { font-size: 10px !important; letter-spacing: -1px; }
+#street button[aria-pressed="true"]:not(.st-stat), #st-menu[aria-expanded="true"] { background: #1f8fe0; color: #ffffff; }
+#st-undo, #st-redo { font-size: 17px !important; }
+#st-day { min-width: 52px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The figures sit on deep blue. */
+.st-stats, .st-clock { background: rgba(18, 56, 90, .93); color: #fff; border-radius: 22px; padding: 5px 12px; }
+.st-stat, .st-want, .st-clock [role="group"] { border-color: rgba(255, 255, 255, .16); }
+.st-stat i, .st-want em { color: #a9d0ea; }
+#st-name:hover, #st-name:focus { border-color: #4fa3da; background: rgba(255, 255, 255, .1); }
+button.st-stat:hover, .st-clock button:hover:not(:disabled) { background: rgba(255, 255, 255, .15); }
+
+#st-sheet { position: absolute; top: 62px; right: 10px; z-index: 3; width: min(330px, calc(100vw - 20px)); padding: 14px; box-sizing: border-box; }
+#st-sheet button { height: 32px; padding: 0 11px; border: 1px solid #b5d8ee; border-radius: 9px; background: #f3faff; }
+#st-sheet button:hover { border-color: #2b93d6; }
+#st-sheet h3:not(:first-child) { margin-top: 14px; }
+.st-sites { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+#street #st-sheet .st-main { background: #5fc84a; border-color: #2b93d6; color: #ffffff; }
+
+#st-hints { position: absolute; top: 62px; left: 10px; width: 262px; padding: 12px 14px 5px; box-sizing: border-box; }
+#st-hints ol { margin: 0 0 8px; padding-left: 19px; }
+#st-hints li { margin-bottom: 3px; }
+#st-hints p { color: #5c7f98; font-size: 12px; }
+#st-advice { position: absolute; top: 62px; left: 50%; max-width: min(440px, calc(100vw - 24px)); padding: 8px 14px; box-sizing: border-box; transform: translateX(-50%); border: 0 solid #fff; border-radius: 12px; background: #ffd23e; color: #3a2f00; font-weight: 600; text-align: center; pointer-events: none; }
+#st-info { position: absolute; right: 10px; bottom: 100px; z-index: 2; width: 224px; padding: 13px; box-sizing: border-box; }
+#st-info ul, #st-about ul { margin: 0; padding: 0; list-style: none; color: #4c7089; }
+#st-raze { margin-top: 9px; height: 30px; padding: 0 11px; border: 1px solid #f0a398; border-radius: 9px; background: none; color: #c93a2c !important; }
+#st-eye { position: absolute; right: 10px; top: 50%; display: flex; flex-direction: column; gap: 5px; transform: translateY(-50%); }
+#st-eye button { width: 38px; height: 38px; border: 0; border-radius: 50%; box-shadow: 0 3px 12px rgba(12, 52, 92, .28); background: #ffffff; font-size: 18px; }
+#st-eye button:hover { background: #f3faff; }
+
+#st-bottom { position: absolute; left: 0; right: 0; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 0 10px; pointer-events: none; }
+#st-bottom > * { max-width: 100%; box-sizing: border-box; pointer-events: auto; }
+#st-bar { display: flex; gap: 2px; padding: 5px; overflow-x: auto; scrollbar-width: none; }
+#st-bar button { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 70px; height: 62px; padding: 2px 6px 7px; border: 0; border-radius: 10px; background: none; font-size: 11.5px; }
+#st-bar button:hover, #st-items button:hover { background: #dff1fc; }
+.st-pic { flex: 1; display: grid; place-items: center; min-height: 0; }
+.st-pic img, .st-pic svg { width: 52px; height: 39px; object-fit: contain; }
+#st-tray { display: flex; align-items: stretch; max-width: min(1000px, 100%); }
+#st-items { display: flex; gap: 4px; padding: 6px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #b5d8ee transparent; }
+#st-items button { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 92px; height: 90px; padding: 4px 3px 8px; border: 0; border-bottom: 5px solid var(--zone, transparent); border-radius: 10px; background: none; font-size: 11.5px !important; }
+#st-items img, #st-items svg { width: 82px; height: 58px; object-fit: contain; }
+#st-about { flex: 0 0 214px; padding: 9px 12px; border-left: 1px solid #d5e8f4; font-size: 12px; }
+#st-about:empty { display: none; }
+#st-about b { display: block; font-size: 13.5px; }
+#st-about ul { display: flex; flex-wrap: wrap; gap: 1px 10px; margin-top: 3px; }
+
+@media (max-width: 980px) {
+  #st-hints { top: 106px; }
+  #st-advice { top: 106px; }
+  #st-top { flex-direction: column; gap: 5px; }
+  .st-stats { max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+  .st-stats > * { flex: 0 0 auto; }
+  #st-sheet { top: 104px; right: auto; left: 10px; }
+}
+@media (max-width: 760px) {
+  #street { top: 52px; }
+  #st-name { width: 88px; }
+  #st-tray { flex-direction: column; }
+  #st-about { order: -1; flex: none; padding: 6px 11px; border: 0; border-bottom: 1px solid #d5e8f4; }
+  #st-about span { display: none; }
+  #st-about b { display: inline; margin-right: 8px; }
+  #st-about ul { display: inline-flex; margin: 0; }
+  #st-items button { width: 78px; height: 76px; }
+  #st-items img, #st-items svg { width: 66px; height: 46px; }
+  #st-info { bottom: 215px; }
+  #st-hints { width: 224px; }
+}

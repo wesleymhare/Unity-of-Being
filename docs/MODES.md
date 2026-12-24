@@ -10,7 +10,7 @@ originaldata". This supersedes the Learn / Play / Edit sections below.
 | **Learn** (default) | `learn-btn` | Map, Polities only | none | the sources' own |
 | **Tile mode** | `turns-btn` | Tiles | Conquest | estimates and game values allowed |
 | **Worldbuild** | `world-btn` | opens Painted; Map, Painted, Tiles; every lens | Edit | invented |
-| **Street** (planned) | disabled | isometric sims and city builder | | invented streets |
+| **Street** (23 Dec) | `street-btn` | its own 3D page over the map | city builder ([STREET.md](STREET.md)) | invented streets |
 | **Text** (planned) | disabled | Invisible Hand, one pack per era (`data/era-packs/`) | | written per era |
 
 Folding Edit into Worldbuild was Claude's suggestion, built on the owner's "prepare UoB for these new modes".

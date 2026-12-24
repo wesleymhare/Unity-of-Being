@@ -1,0 +1,73 @@
+/** What can be built in Street mode: groups along the bottom bar, and the figures behind each thing. All invented. */
+export type Lot = 'lawn' | 'pave' | 'concrete' | 'none';
+export type Need = 'learning' | 'health' | 'safety' | 'fun';
+export interface Item {
+  id: string; name: string; group: Group; note: string; cost: number;
+  /** Models to choose from; `big` are the four-tile ones a zone can grow. */
+  models: string[]; big?: string[];
+  size: 1 | 2; lot: Lot;
+  /** Set for zones: painted land that builds itself. */
+  zone?: number; colour?: string;
+  homes?: number; jobs?: number; power?: number; water?: number; upkeep?: number;
+  serves?: Need; reach?: number;
+}
+export const GROUPS = ['Roads', 'Zones', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
+export type Group = (typeof GROUPS)[number];
+
+const zone = (n: number, id: string, name: string, colour: string, note: string, models: string[], rest: Partial<Item>): Item =>
+  ({ id, name, group: 'Zones', note, cost: 20, models, size: 1, lot: 'lawn', zone: n, colour, ...rest });
+const thing = (group: Group, id: string, name: string, cost: number, note: string, models: string[], size: 1 | 2, lot: Lot, rest: Partial<Item> = {}): Item =>
+  ({ id, name, group, note, cost, models, size, lot, ...rest });
+const three = (name: string): string[] => [0, 1, 2].map((n) => name + n);
+
+export const ITEMS: Item[] = [
+  thing('Roads', 'road', 'Street', 10, 'Drag to lay a street. Homes and shops only grow near one.', [], 1, 'none'),
+  zone(1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1 }),
+  zone(2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2 }),
+  zone(3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
+  zone(4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
+  zone(5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
+  zone(6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
+  thing('Services', 'townHall', 'Town hall', 4000, 'The heart of the town. Everyone nearby is a little happier.', ['townHall'], 2, 'pave', { jobs: 30, power: 6, water: 3, upkeep: 40, serves: 'fun', reach: 14 }),
+  thing('Services', 'school', 'School', 2600, 'Learning for homes nearby.', ['school'], 2, 'lawn', { jobs: 24, power: 5, water: 4, upkeep: 45, serves: 'learning', reach: 13 }),
+  thing('Services', 'library', 'Library', 900, 'A smaller place to learn.', ['library'], 1, 'pave', { jobs: 6, power: 2, water: 1, upkeep: 14, serves: 'learning', reach: 8 }),
+  thing('Services', 'clinic', 'Clinic', 3000, 'Health for homes nearby.', ['clinic'], 2, 'pave', { jobs: 36, power: 8, water: 6, upkeep: 55, serves: 'health', reach: 15 }),
+  thing('Services', 'fireHouse', 'Fire house', 1500, 'Safety for homes nearby.', ['fireHouse'], 1, 'concrete', { jobs: 12, power: 3, water: 4, upkeep: 26, serves: 'safety', reach: 12 }),
+  thing('Services', 'police', 'Police station', 1500, 'Safety for homes nearby.', ['police'], 1, 'concrete', { jobs: 14, power: 3, water: 1, upkeep: 28, serves: 'safety', reach: 12 }),
+  thing('Services', 'church', 'Church', 1800, 'A quiet landmark with a tall spire.', ['church'], 2, 'lawn', { jobs: 4, power: 2, water: 1, upkeep: 8, serves: 'fun', reach: 9 }),
+  thing('Utilities', 'windmill', 'Wind turbine', 800, 'Clean power for about 40 houses.', ['windmill'], 1, 'lawn', { power: -40, upkeep: 6 }),
+  thing('Utilities', 'powerHouse', 'Power station', 4200, 'A lot of power, but nobody wants to live next to it.', ['powerHouse'], 2, 'concrete', { power: -320, jobs: 20, water: 8, upkeep: 60 }),
+  thing('Utilities', 'waterTower', 'Water tower', 700, 'Water for about 80 houses.', ['waterTower'], 1, 'lawn', { water: -80, power: 1, upkeep: 6 }),
+  thing('Utilities', 'recycling', 'Recycling yard', 900, 'Keeps the streets around it tidy.', ['recycling'], 1, 'concrete', { jobs: 6, power: 2, upkeep: 10, serves: 'health', reach: 9 }),
+  thing('Parks', 'garden', 'Garden', 250, 'Flower beds and benches round a birdbath.', ['garden'], 1, 'lawn', { water: 1, upkeep: 3, serves: 'fun', reach: 6 }),
+  thing('Parks', 'playground', 'Playground', 300, 'Swings, a slide and a sandpit.', ['playground'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
+  thing('Parks', 'court', 'Basketball court', 350, 'Two hoops and a bench.', ['court'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
+  thing('Parks', 'ballpark', 'Ball field', 1200, 'A diamond with stands and floodlights.', ['ballpark'], 2, 'lawn', { water: 2, power: 2, upkeep: 10, serves: 'fun', reach: 12 }),
+  thing('City art', 'plaza', 'Fountain square', 1600, 'A paved square round a tiered fountain.', ['plaza'], 2, 'pave', { water: 4, upkeep: 10, serves: 'fun', reach: 11 }),
+  thing('City art', 'truck', 'Food truck', 280, 'Lunch, parasols and painted paving.', ['truck'], 1, 'pave', { jobs: 2, power: 1, upkeep: 2, serves: 'fun', reach: 6 }),
+  thing('City art', 'statue', 'Statue', 450, 'A bronze founder among flowers.', ['statue'], 1, 'pave', { upkeep: 2, serves: 'fun', reach: 6 }),
+  thing('City art', 'bed', 'Flower bed', 40, 'A strip of colour.', three('bed'), 1, 'lawn', { serves: 'fun', reach: 3 }),
+  thing('City art', 'lamp', 'Street lamp', 25, 'Streets also get their own lamps.', three('lamp'), 1, 'pave'),
+  thing('Farm', 'farm', 'Farmhouse', 1400, 'A barn, a silo and a kitchen garden.', ['farm'], 2, 'lawn', { homes: 5, jobs: 6, power: 2, water: 3 }),
+  thing('Farm', 'wheat', 'Wheat', 60, 'Drag to sow a field.', ['crops0'], 1, 'none', { jobs: 1 }),
+  thing('Farm', 'greens', 'Vegetables', 60, 'Drag to sow a field.', ['crops1'], 1, 'none', { jobs: 1, water: 1 }),
+  thing('Farm', 'vines', 'Vines', 60, 'Drag to plant a field.', ['crops2'], 1, 'none', { jobs: 1 }),
+  ...([['leaf', 'Shade tree'], ['birch', 'Birch'], ['pine', 'Pine'], ['cypress', 'Cypress'], ['palm', 'Palm'], ['blossom', 'Blossom'], ['autumn', 'Maple'], ['cactus', 'Cactus'], ['bush', 'Bushes'], ['rock', 'Rocks']] as const)
+    .map(([id, name]) => thing('Nature', id, name, 8, 'Drag to plant a wood.', three(id), 1, 'none')),
+  thing('Terrain', 'grass', 'Grass', 5, 'Turns water and sand back into meadow.', [], 1, 'none'),
+  thing('Terrain', 'water', 'Water', 30, 'Drag to dig a river or a lake.', [], 1, 'none'),
+  thing('Terrain', 'sand', 'Sand', 10, 'Beaches and dry ground.', [], 1, 'none'),
+  thing('Bulldoze', 'bulldoze', 'Bulldoze', 2, 'Drag over anything to clear it.', [], 1, 'none'),
+];
+export const item = (id: string): Item => { const found = ITEMS.find((i) => i.id === id); if (!found) throw new Error(`No such thing: ${id}`); return found; };
+export const zoneItem = (n: number): Item => ITEMS.find((i) => i.zone === n)!;
+/** Where a town can stand: which trees grow wild there, and how green the ground is. */
+export const SITES = {
+  temperate: { name: 'Temperate', woods: ['leaf', 'leaf', 'pine', 'birch'], cover: 0.5, water: 1 },
+  mediterranean: { name: 'Mediterranean', woods: ['cypress', 'leaf', 'bush', 'cypress'], cover: 0.35, water: 1 },
+  tropical: { name: 'Tropical', woods: ['palm', 'leaf', 'palm', 'bush'], cover: 0.55, water: 1 },
+  desert: { name: 'Desert', woods: ['cactus', 'rock', 'bush', 'palm'], cover: 0.16, water: 0.6 },
+  northern: { name: 'Northern', woods: ['snowPine', 'pine', 'snowPine', 'birch'], cover: 0.55, water: 1 },
+  autumn: { name: 'Autumn', woods: ['autumn', 'pine', 'autumn', 'birch'], cover: 0.5, water: 1 },
+} as const;
+export type Site = keyof typeof SITES;

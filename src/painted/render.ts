@@ -9,7 +9,8 @@
  * docs/PAINTED.md has the design.
  */
 import { clamp, fbm, hash, mix, noise, seeded, smooth, type RGB } from './noise.ts';
-import { SUPER, type Stamp, type Stamps } from './stamps.ts';
+import { SUPER, type Stamp } from './stamps.ts';
+import { boatLook, downLook, farmLook, growth, peakLook, redLand, steady, treeLook, type AllStamps as Stamps, type SizeName, type StyleName } from './variety.ts';
 
 /** A line or ring in Web Mercator, 0..1 across the world, as x, y pairs, with its bounds. */
 export interface Line { pts: Float64Array; x0: number; y0: number; x1: number; y1: number }
@@ -21,9 +22,10 @@ export interface Geography {
   climate: (x: number, y: number) => string;
   /** Degrees north of a Mercator y. */
   latitude: (y: number) => number;
-  volcanoes: { x: number; y: number; size: number }[];
+  /** `look` is the kind of cone: none for the smoking one, 0 snowy, 1 bare. */
+  volcanoes: { x: number; y: number; size: number; look?: number }[];
 }
-export interface Town { name: string; x: number; y: number; pop: number }
+export interface Town { name: string; x: number; y: number; pop: number; /** Its buildings (src/painted/variety.ts); western when missing. */ style?: StyleName }
 /** Design pixels: the world is `world` wide; the picture starts at (left, top); `unit` canvas px each. */
 export interface View { world: number; left: number; top: number; width: number; height: number; unit: number }
 
@@ -116,6 +118,18 @@ function earthTones(code: string): [RGB, RGB] {
   if (code === 'Aw' || code === 'As') return [[134, 138, 58], [190, 168, 82]];
   return [[104, 132, 48], [164, 174, 74]];
 }
+/** A third colour that comes and goes in broad patches over the two above, for more variety within one climate. */
+function patchTone(code: string, lng: number, lat: number): [RGB, number] {
+  if (code.startsWith('BW')) return redLand(lng, lat) ? [[204, 120, 72], 0.7] : [[226, 192, 128], 0.45];
+  if (code.startsWith('BS')) return redLand(lng, lat) ? [[194, 122, 74], 0.5] : [[214, 184, 96], 0.5];
+  if (code === 'Af' || code === 'Am') return [[44, 96, 52], 0.55];
+  if (code === 'Aw' || code === 'As') return [[204, 172, 78], 0.5];
+  if (code.startsWith('Cs')) return [[186, 136, 84], 0.4];
+  if (code === 'ET') return [[142, 104, 76], 0.45];
+  if (code === 'EF') return [[202, 220, 230], 0.6];
+  if (code.startsWith('D')) return code === 'Dfa' || code === 'Dfb' ? [[172, 158, 74], 0.4] : [[72, 100, 74], 0.5];
+  return [[124, 158, 66], 0.5];
+}
 const warmDry = (code: string): boolean => code.startsWith('Cs') || code.startsWith('BS') || code.startsWith('BW');
 /** Height above which mountains stand white: lower towards the poles. */
 const snowline = (lat: number): number => clamp(2850 - Math.max(0, Math.abs(lat) - 42) * 85 + Math.max(0, 32 - Math.abs(lat)) * 90, 500, 4600);
@@ -129,6 +143,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 
   const height = (x: number, y: number): number => geo.height(x / W, y / W);
   const climate = (x: number, y: number): string => geo.climate(x / W, y / W);
+  const lngAt = (x: number): number => { const t = x / W; return (t - Math.floor(t)) * 360 - 180; };
+  const more = stamps.more;
   const coast = trace(geo.land, view, box, 4.5, 2.8, true);
   const lakes = trace(geo.lakes, view, box, 4, 2, true);
   const rivers = trace(geo.rivers, view, box, 6, 6.5, false);
@@ -170,6 +186,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
       r += a[0] + (z[0] - a[0]) * mixNoise; gg += a[1] + (z[1] - a[1]) * mixNoise; b += a[2] + (z[2] - a[2]) * mixNoise;
     }
     let c: RGB = [r / 4, gg / 4, b / 4];
+    const [tone, most] = patchTone(code, lngAt(x) + (fbm(x / 80, y / 80, 443) - 0.5) * 16, geo.latitude(wy / W) + (fbm(x / 80, y / 80, 449) - 0.5) * 10);
+    c = mix(c, tone, smooth(0.5, 0.74, fbm(x / 118, y / 118, 431)) * most);
     const h = height(x, y) * (0.84 + 0.32 * fbm(x / 38, y / 38, 7));
     const dry = code.startsWith('BW');
     c = mix(c, [178, 146, 82], smooth(0.6, 0.8, fbm(x / 150, y / 150, 29)) * (dry ? 0.2 : 0.5));
@@ -227,7 +245,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
   for (const v of geo.volcanoes) {
     const x = v.x * W, y = v.y * W;
     if (x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h) continue;
-    puts.push({ s: stamps.volcano, x, y: y + 5, k: v.size, flip: false });
+    puts.push({ s: v.look === undefined ? stamps.volcano : more.form.quiet[v.look], x, y: y + 5, k: v.size, flip: false });
     block(x, y, 36 * v.size);
   }
   // Mountains: coloured by the country they stand in, white above the snow line, a few giants.
@@ -245,7 +263,10 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     const giant = r(4) < 0.12 && h > 1400;
     let k = (0.6 + smooth(700, 2900, h) * 0.55 + (r(0) - 0.5) * 0.3) * (giant ? 1.4 : 1);
     if (!dry(x - 26 * k, y) || !dry(x + 26 * k, y)) k *= 0.62;
-    puts.push({ s: pick(stamps.mountain[kind], r(2)), x, y: y + 3, k, flip: r(3) < 0.22 });
+    const lng = lngAt(x), lat = geo.latitude(y / W), look = peakLook(kind, code, lng, lat, x, y, r);
+    // Table mountains in red dry country, stone towers in the south of China.
+    const form = kind === 'brown' && redLand(lng, lat) && h < 2300 && r(12) < 0.42 ? more.form.mesa : h < 1500 && lng > 103 && lng < 113 && lat > 19 && lat < 27 && r(12) < 0.5 ? more.form.karst : null;
+    puts.push({ s: pick(form ?? (look ? more.peak[look] : stamps.mountain[kind]), r(2)), x, y: y + 3, k, flip: !form && r(3) < 0.22 });
     block(x, y, 18 * k);
   });
   scatter(inside(70), 19, 200, (x, y, r) => {
@@ -256,7 +277,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     if (rough < 120 && !(arid && r(4) < 0.06)) return;
     if (r(0) > smooth(90, 480, rough) * 0.85 && !arid) return;
     const kind = h > snowline(geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (r(5) < 0.55 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && r(5) < 0.65) ? 'brown' : 'green';
-    puts.push({ s: pick(stamps.hill[kind], r(1)), x, y, k: 0.7 + r(2) * 0.5, flip: r(3) < 0.3 });
+    const lng = lngAt(x), lat = geo.latitude(y / W), look = downLook(kind, code, lng, lat, x, y, r), mesa = kind === 'brown' && redLand(lng, lat) && r(12) < 0.14;
+    puts.push({ s: pick(mesa ? more.form.mesa : look ? more.down[look] : stamps.hill[kind], r(1)), x, y, k: (0.7 + r(2) * 0.5) * (mesa ? 0.7 : 1), flip: !mesa && r(3) < 0.3 });
     block(x, y, 7);
   });
   scatter(inside(24), 6.6, 300, (x, y, r) => {
@@ -267,11 +289,19 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     const code = climate(x, y), snow = snowline(geo.latitude(y / W));
     if (h > snow - 250 && r(8) < 0.9) return;
     if (code === 'EF') return;
+    const lng = lngAt(x), lat = geo.latitude(y / W);
+    // Green edges along water: reeds on low ground, date palms where a river crosses the desert.
+    if (h < 260 && !covered && r(14) < 0.3 && (!dry(x + 7, y) || !dry(x - 7, y) || !dry(x, y + 7) || !dry(x, y - 7)) && lat < 62) {
+      if (code.startsWith('BW')) { puts.push({ s: pick(more.plant.date, r(2)), x, y, k: 0.75 + r(3) * 0.3, flip: r(4) < 0.5 }); return; }
+      if (r(15) < 0.4) { puts.push({ s: pick(more.plant.reeds, r(2)), x, y, k: 0.7 + r(3) * 0.4, flip: r(4) < 0.5 }); return; }
+    }
     const wood = woodiness(x, y, h, code), arid = code.startsWith('BW'), dryish = warmDry(code);
     if (arid) {
       if (r(5) < 0.012) puts.push({ s: pick(stamps.dune, r(2)), x, y, k: 0.8 + r(3) * 0.7, flip: r(4) < 0.5 });
       else if (r(5) < 0.016) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.7 + r(3) * 0.5, flip: false });
       else if (r(5) < 0.0172) puts.push({ s: pick(stamps.palm, r(2)), x, y, k: 0.9, flip: false });
+      else if (r(5) < 0.0184) puts.push({ s: pick(more.form.oasis, r(2)), x, y, k: 0.8 + r(3) * 0.3, flip: r(4) < 0.5 });
+      else { const small = growth(code, lng, lat, r); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.7 + r(3) * 0.35, flip: r(4) < 0.5 }); }
       return;
     }
     const dense = wood > 0.635;
@@ -279,6 +309,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     const chance = dense ? 0.9 : code === 'ET' ? 0.02 : wood > 0.56 ? 0.34 : dryish ? 0.06 : 0.085;
     if (r(0) > chance) {
       if ((code === 'ET' || code.startsWith('BS')) && r(5) < 0.012) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.6 + r(3) * 0.4, flip: false });
+      else { const small = growth(code, lng, lat, r); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.75 + r(3) * 0.4, flip: r(4) < 0.5 }); }
       return;
     }
     const cold = code === 'ET' || code === 'Dfc' || code === 'Dsc' || code === 'Dwc';
@@ -288,7 +319,16 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     else if (dryish) list = stamps.scrub;
     else if (code.startsWith('A')) list = r(1) < 0.08 ? stamps.palm : stamps.leaf;
     else if (!cold && h < 800) list = noise(x / 120, y / 120, 91) + (r(1) - 0.5) * 0.35 > 0.5 ? stamps.leaf : stamps.pine;
-    puts.push({ s: pick(list, r(2)), x, y, k: (dense ? 0.95 : 0.8) + r(3) * 0.36, flip: r(4) < 0.5 });
+    const other = list === stamps.snowPine ? null : treeLook(code, lng, lat, h, x, y, r);
+    puts.push({ s: pick(other ? more.plant[other] : list, r(2)), x, y, k: (dense ? 0.95 : 0.8) + r(3) * 0.36, flip: r(4) < 0.5 });
+  });
+  // On the sea: ice near the poles, reefs in warm shallows, rocks and the odd whale.
+  scatter(inside(50), 44, 900, (x, y, r) => {
+    const deep = (d: number): boolean => ([[0, 0], [d, 0], [-d, 0], [0, d], [0, -d], [d * 0.7, d * 0.7], [-d * 0.7, -d * 0.7], [d * 0.7, -d * 0.7], [-d * 0.7, d * 0.7]] as const).every(([dx, dy]) => !dry(x + dx, y + dy) && height(x + dx, y + dy) <= 0);
+    const lat = geo.latitude(y / W), cold = lat > 70 || lat < -60, v = r(0);
+    if (Math.abs(lat) > 84 || !deep(18)) return;
+    const s = cold ? (v < 0.2 ? more.sea.iceberg : v < 0.42 ? more.sea.floes : null) : Math.abs(lat) < 26 && v < 0.3 && !deep(44) ? more.sea.reef : v > 0.995 && deep(44) ? more.sea.whale : v > 0.955 && !deep(44) ? more.sea.skerry : null;
+    if (s) puts.push({ s: pick(s, r(1)), x, y, k: 0.75 + r(2) * 0.45, flip: r(3) < 0.5 });
   });
   puts.sort((a, b) => a.y - b.y);
   for (const p of puts) put(g, p);
@@ -299,13 +339,13 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 }
 
 // ---- Places ---------------------------------------------------------------------------------------------
-interface Placed extends Town { dx: number; dy: number; stamp: 'hamlet' | 'village' | 'town' | 'city'; r: number; label: { x: number; y: number; size: number; w: number } | null }
+interface Placed extends Town { dx: number; dy: number; stamp: SizeName; r: number; label: { x: number; y: number; size: number; w: number } | null }
 /** `scale` is design pixels per screen pixel: above 1 when zoomed far out, so towns and names stay readable. */
 export interface Layout { world: number; scale: number; icon: number; font: string; placed: Placed[] }
 
 /** How much larger than painted a settlement is drawn. */
 const TOWN_SCALE = 1.18;
-const kindOf = (pop: number): [Placed['stamp'], number] => (pop >= 90000 ? ['city', 40] : pop >= 30000 ? ['town', 28] : pop >= 9000 ? ['village', 20] : ['hamlet', 12]);
+const kindOf = (pop: number): [SizeName, number] => (pop >= 5000000 ? ['mega', 52] : pop >= 1000000 ? ['great', 46] : pop >= 90000 ? ['city', 40] : pop >= 50000 ? ['burg', 32] : pop >= 30000 ? ['town', 28] : pop >= 9000 ? ['village', 20] : ['hamlet', 12]);
 /** The smallest town shown when the world is this many design pixels wide. */
 const smallest = (world: number): number => (world < 2500 ? 250000 : world < 5000 ? 120000 : world < 10000 ? 70000 : world < 20000 ? 35000 : world < 40000 ? 12000 : 0);
 
@@ -377,7 +417,7 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
     const rnd = seeded(Math.floor(hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 5) * 1e9));
     const count = Math.round(t.r / I / 4.5);
     for (let i = 0; i < count; i++) {
-      const a = rnd() * Math.PI * 2, d = t.r * (1.05 + rnd() * 0.9), x = t.dx + Math.cos(a) * d, y = t.dy + Math.sin(a) * d * 0.65, s = pick(stamps.field, rnd()), k = (0.6 + rnd() * 0.3) * I;
+      const a = rnd() * Math.PI * 2, d = t.r * (1.05 + rnd() * 0.9), x = t.dx + Math.cos(a) * d, y = t.dy + Math.sin(a) * d * 0.65, at = rnd(), look = farmLook(geo.climate(x / W, y / W), (x / W) * 360 - 180, steady(x / W, y / W, 17)), s = pick(look ? stamps.more.farm[look] : stamps.field, at), k = (0.6 + rnd() * 0.3) * I;
       if (!atSea(x, y) && geo.height(x / W, y / W) < 900) put(g, { s, x, y, k, flip: rnd() < 0.5 });
     }
   }
@@ -419,12 +459,14 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
     for (let i = 0; i < 12; i++) {
       const a = start + (i * Math.PI) / 6, x = t.dx + Math.cos(a) * (t.r + 30 * S), y = t.dy + Math.sin(a) * (t.r + 22 * S);
       if (![[0, 0], [14, 0], [-14, 0], [0, 12], [0, -14]].every(([dx, dy]) => { const px = x + dx * S, py = y + dy * S; return atSea(px, py) && !g.isPointInPath(coast, (px - view.left) * u, (py - view.top) * u, 'evenodd'); })) continue;
-      puts.push({ s: pick(stamps.ship, hash(i, Math.round(t.dx), 11)), x, y, k: 0.85 * I, flip: i % 2 === 0 });
+      const fleet = boatLook(t.style, steady(t.x, t.y, 19));
+      puts.push({ s: pick(fleet ? stamps.more.boat[fleet] : stamps.ship, hash(i, Math.round(t.dx), 11)), x, y, k: 0.85 * I, flip: i % 2 === 0 });
       break;
     }
   }
   for (const t of near) {
-    const list = stamps[t.stamp];
+    const style = t.style ?? 'west', size = t.stamp;
+    const list = style === 'west' && size !== 'burg' && size !== 'great' && size !== 'mega' ? stamps[size] : stamps.more.town(style, size);
     puts.push({ s: pick(list, hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 7)), x: t.dx, y: t.dy, k: I * TOWN_SCALE * (t.stamp === 'city' ? 0.86 + Math.min(0.3, t.pop / 700000) : 1), flip: false });
   }
   puts.sort((a, b) => a.y - b.y);

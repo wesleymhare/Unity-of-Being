@@ -146,7 +146,7 @@ const button = id => {
     setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
     click: () => { for (const listener of listeners) listener(); } };
 };
-for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'street-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
 globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
 try {

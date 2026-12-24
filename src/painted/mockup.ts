@@ -6,7 +6,7 @@ import { shapeLoader } from '../hex/occupation.ts';
 import type { PolityRecord } from '../hex/board-data.ts';
 import { loadAtlas, mercX, mercY, toLine } from './geography.ts';
 import { layoutTowns, paintGround, paintPlaces, writeName, type View } from './render.ts';
-import { makeStamps } from './stamps.ts';
+import { makeAllStamps } from './variety.ts';
 
 const BASE = import.meta.env.BASE_URL;
 const YEAR = 1500;
@@ -64,7 +64,7 @@ async function start(): Promise<void> {
   const view: View = { world, left, top, width: WIDTH, height, unit: 1 };
   const canvas = document.getElementById('map') as HTMLCanvasElement;
   canvas.width = WIDTH; canvas.height = height;
-  const stamps = makeStamps(), geo = atlas.at(YEAR);
+  const stamps = makeAllStamps(), geo = atlas.at(YEAR);
   const ground = paintGround(geo, stamps, view);
   const layout = layoutTowns(atlas.towns(YEAR), world, FONT);
   const boxes = ['labels', 'borders', 'roads'].map((id) => document.getElementById(id) as HTMLInputElement);

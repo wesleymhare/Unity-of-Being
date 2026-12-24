@@ -5,6 +5,7 @@
 import { cityPopulation, type Meta } from '../hex/board-data.ts';
 import { citiesAt, type CityTiles } from '../hex/cities.ts';
 import type { Geography, Line, Town } from './render.ts';
+import { cityStyle } from './variety.ts';
 
 export const mercX = (lng: number): number => (lng + 180) / 360;
 export const mercY = (lat: number): number => (1 - Math.log(Math.tan(Math.PI / 4 + (Math.max(-85.05, Math.min(85.05, lat)) * Math.PI) / 360)) / Math.PI) / 2;
@@ -14,6 +15,13 @@ const latitude = (y: number): number => (Math.atan(Math.sinh(Math.PI * (1 - 2 * 
 const VOLCANOES: [number, number, number][] = [
   [14.99, 37.75, 1], [14.43, 40.82, 0.7], [138.73, 35.36, 1], [37.35, -3.07, 1.05], [120.35, 15.13, 0.8], [105.42, -6.1, 0.75],
   [118.0, -8.25, 0.9], [-98.62, 19.02, 1], [-78.44, -0.68, 0.9], [-19.67, 63.98, 0.9], [44.3, 39.7, 1], [52.11, 35.95, 0.9],
+];
+
+/** More of them, typed in the same way, at rest: the last figure is 0 for a snowy cone and 1 for a bare one. */
+const QUIET: [number, number, number, number][] = [
+  [-121.76, 46.85, 0.95, 0], [-122.19, 41.41, 0.9, 0], [-97.3, 19.03, 0.95, 0], [-71.4, -16.29, 0.9, 1], [-72.5, -41.1, 0.8, 0], [-68.54, -27.11, 0.95, 0], [-78.0, 1.0, 0.7, 1],
+  [36.76, -3.25, 0.75, 1], [37.31, -0.15, 0.95, 0], [9.17, 4.2, 0.85, 1], [-16.64, 28.27, 0.8, 1], [42.44, 43.35, 1, 0], [160.64, 56.06, 1, 0], [128.06, 41.99, 0.8, 0], [175.57, -39.28, 0.85, 0],
+  [174.06, -39.3, 0.75, 0], [115.51, -8.34, 0.65, 1], [112.92, -8.11, 0.8, 1], [101.26, -1.7, 0.75, 1], [123.69, 13.26, 0.75, 1], [-155.47, 19.82, 0.9, 1], [-91.55, 14.76, 0.7, 1], [18.3, 20.98, 0.8, 1],
 ];
 
 type Geo = { type: string; coordinates?: unknown; geometries?: Geo[] } | null;
@@ -103,7 +111,7 @@ export async function loadAtlas(base: string): Promise<Atlas> {
     land: land.features.flatMap((f) => rings(f.geometry)).map(toLine),
     rivers: rivers.features.flatMap((f) => strands(f.geometry)).map(toLine),
     height, climate: climateAt, latitude,
-    volcanoes: VOLCANOES.map(([lng, lat, size]) => ({ x: mercX(lng), y: mercY(lat), size })),
+    volcanoes: VOLCANOES.map(([lng, lat, size]) => ({ x: mercX(lng), y: mercY(lat), size } as Geography['volcanoes'][number])).concat(QUIET.map(([lng, lat, size, look]) => ({ x: mercX(lng), y: mercY(lat), size, look }))),
   };
   const water = lakes.features.map((f) => ({ drained: f.properties?.e, lines: rings(f.geometry).map(toLine) }));
   return {
@@ -113,7 +121,8 @@ export async function loadAtlas(base: string): Promise<Atlas> {
     towns: (year) => citiesAt(cityTiles, year).map((c) => {
       const record = c.record === undefined ? undefined : meta.cities[c.record];
       const pop = record ? cityPopulation(record, year)?.value : undefined;
-      return { name: c.name, x: mercX(c.lng), y: mercY(c.lat), pop: Math.max(pop ?? 15000, c.great ? 130000 : 0) };
+      const size = Math.max(pop ?? 15000, c.great ? 130000 : 0);
+      return { name: c.name, x: mercX(c.lng), y: mercY(c.lat), pop: size, style: cityStyle(c.lng, c.lat, year, size) };
     }),
     realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
       // The same cut as src/labels.ts: a shape under 26 pixels gets no name.

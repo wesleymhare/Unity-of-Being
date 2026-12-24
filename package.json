@@ -36,9 +36,11 @@
   },
   "dependencies": {
     "maplibre-gl": "^6.16.0",
-    "polygon-clipping": "^0.15.7"
+    "polygon-clipping": "^0.15.7",
+    "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/three": "^0.188.0",
     "adm-zip": "^0.6.1",
     "geojson-vt": "^4.0.3",
     "mapshaper": "^0.7.101",

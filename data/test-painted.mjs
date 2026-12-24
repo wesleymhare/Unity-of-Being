@@ -65,5 +65,13 @@ for (const fault of ['die', 'silent']) {
   await wait(80);
   check(done.error?.name === 'AbortError' && !pool.busy() && made.length === 1, 'a cancelled tile is dropped and its worker left alone');
 }
+{
+  // Town looks (src/painted/variety.ts): a known look for every place and year, and the broad rules hold.
+  const { cityStyle, STYLES } = await import('../src/painted/variety.ts');
+  let all = true; const seen = new Set();
+  for (let lng = -180; lng < 180; lng += 3) for (let lat = -56; lat < 72; lat += 3) for (const year of [-3000, -500, 100, 700, 1200, 1500, 1750, 1900, 2020]) for (const pop of [5000, 60000, 2000000]) { const s = cityStyle(lng, lat, year, pop); seen.add(s); if (!STYLES[s]) all = false; }
+  check(all && seen.size === Object.keys(STYLES).length, 'every place and year has a town look, and every look is used');
+  for (const [place, lng, lat, year, want] of [['Rome', 12.5, 41.9, 100, 'classical'], ['Rome', 12.5, 41.9, 1500, 'west'], ['Baghdad', 44.4, 33.3, 900, 'islamic'], ['Ur', 46.1, 31, -2100, 'mud'], ['Memphis', 31.2, 29.8, -2500, 'nile'], ['Kaifeng', 114.3, 34.8, 1100, 'eastasia'], ['Kyoto', 135.7, 35, 1600, 'eastasia'], ['Delhi', 77.2, 28.6, 1400, 'southasia'], ['Angkor', 103.9, 13.4, 1200, 'seasia'], ['Tenochtitlan', -99.1, 19.4, 1500, 'meso'], ['Mexico City', -99.1, 19.4, 1700, 'colonial'], ['Cusco', -72, -13.5, 1450, 'andes'], ['Timbuktu', -3, 16.8, 1400, 'african'], ['Karakorum', 102.8, 47.2, 1240, 'steppe'], ['Birka', 17.5, 59.3, 900, 'nordic'], ['Novgorod', 31.3, 58.5, 1200, 'rus'], ['Paris', 2.35, 48.86, 1300, 'west'], ['London', -0.1, 51.5, 1880, 'industrial'], ['Tokyo', 139.7, 35.7, 2020, 'modern']]) check(cityStyle(lng, lat, year, 150000 * (year > 1800 ? 20 : 1)) === want, `${place} in ${year} looks ${cityStyle(lng, lat, year, 150000)}, not ${want}`);
+}
 console.log(failed ? `${failed} painted checks failed` : 'painted checks passed');
 process.exit(failed ? 1 : 0);

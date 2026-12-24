@@ -37,6 +37,25 @@ Status: **built into the app** (not committed on 28 Nov; the owner has not judge
 
 **30 Nov:** Painted shows every city with a figure for the year, at its source coordinates; its own label layout thins crowded areas. The rules in the rest of this paragraph now apply to Tiles only. City placement and spacing use `src/hex/cities.ts`. Markers use the selected hex centre; ownership follows source-point polygon membership, with at most one hex of coastal/border correction. Largest active city wins at distances below four steps; distance four is allowed. Unreconciled markers are withheld; source records/population series remain intact. Regeneration and limitations: [TILES.md](TILES.md#city-additions-ownership-and-spacing-29-nov-2026).
 
+## More looks (owner, 23 Dec 2026)
+
+Owner: "dont overrwirite any wordbuild stuff just make more granularity and styles... more looks and variations of the
+exisitng ones spread properly. new culutres and sies for the city icons". `src/painted/variety.ts` adds; every stamp in
+`stamps.ts` stays in use, and mountains, trees and towns keep their positions.
+
+- **Ground:** a third tone per climate that comes and goes in patches; red deserts.
+- **Mountains and hills:** 4 more coats each, table mountains, stone towers (south China), 23 more volcanoes, at rest.
+- **Trees and plants:** 14 more trees, cactus, grasses, flowers, reeds, date palms along desert rivers, oases.
+- **Sea:** icebergs, floes, reefs, rocks, whales; six more kinds of ship by the look of the port.
+- **Farms:** paddies, vines, orchards, terraces, green and gold fields, by climate.
+- **Towns:** 19 looks (`STYLES`) in 7 sizes; new sizes are burg (50,000), great (1 million) and mega (5 million).
+  `cityStyle(lng, lat, year, pop)` picks the look from broad rules by region and year. **Decoration, not a claim about any
+  town.** Correct a wrong region there and add the case to `data/test-painted.mjs`.
+- New art is made when first needed, so each painter only makes what its tiles show.
+
+Pictures without a browser: `node data/painted-picture.mjs <out.png> <west> <south> <east> <north> <year>`, or `towns` /
+`nature` for sheets of the art. Checked that neighbouring tiles join exactly at zooms 3 to 6. Not seen in the app.
+
 ## Data and what is not historical
 
 | Layer | Source | Note |

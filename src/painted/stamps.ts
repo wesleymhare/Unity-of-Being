@@ -20,8 +20,8 @@ export interface Stamps {
 /** Sprites are painted at twice their map size so they stay crisp when enlarged. */
 export const SUPER = 2;
 
-type G = OffscreenCanvasRenderingContext2D;
-function sprite(w: number, h: number, ax: number, ay: number, draw: (g: G) => void): Stamp {
+export type G = OffscreenCanvasRenderingContext2D;
+export function sprite(w: number, h: number, ax: number, ay: number, draw: (g: G) => void): Stamp {
   const img = new OffscreenCanvas(Math.ceil(w * SUPER), Math.ceil(h * SUPER));
   const g = img.getContext('2d')!;
   g.scale(SUPER, SUPER);
@@ -31,7 +31,7 @@ function sprite(w: number, h: number, ax: number, ay: number, draw: (g: G) => vo
   return { img, ax, ay };
 }
 
-function shade(g: G, x: number, y: number, rx: number, ry: number, alpha: number): void {
+export function shade(g: G, x: number, y: number, rx: number, ry: number, alpha: number): void {
   const grad = g.createRadialGradient(0, 0, 0, 0, 0, 1);
   grad.addColorStop(0, `rgba(24,22,12,${alpha})`);
   grad.addColorStop(0.55, `rgba(24,22,12,${alpha * 0.6})`);
@@ -40,7 +40,7 @@ function shade(g: G, x: number, y: number, rx: number, ry: number, alpha: number
 }
 
 // ---- Mountains and hills: lit 3D shapes -------------------------------------------------------------
-interface Skin {
+export interface Skin {
   lit: RGB; mid: RGB; dark: RGB; foot: RGB;
   /** Snow starts at this share of the height; above 1 there is none. */
   snow: number; snowLit?: RGB; snowDark?: RGB;
@@ -62,7 +62,7 @@ const HILLS: Record<HillKind, Skin> = {
  * Paints one summit (or several joined ones) as a height field seen from the front and above: nearer
  * ground is drawn first and each column only ever grows upward.
  */
-function relief(seed: number, skin: Skin, w: number, h: number, sharp: number, summits: number, rough: number): Stamp {
+export function relief(seed: number, skin: Skin, w: number, h: number, sharp: number, summits: number, rough: number): Stamp {
   const r = seeded(seed);
   const pw = Math.round(w * SUPER), depth = Math.round(w * 0.34 * SUPER), rise = h * SUPER;
   const ph = Math.round(rise + depth + 4);
@@ -170,7 +170,7 @@ function volcano(seed: number): Stamp {
 }
 
 // ---- Trees: small and many ---------------------------------------------------------------------------
-function conifer(seed: number, tones: [string, string, string], cap?: string): Stamp {
+export function conifer(seed: number, tones: [string, string, string], cap?: string): Stamp {
   return sprite(11, 15, 5.5, 12.5, (g) => {
     const r = seeded(seed), h = 8.5 + r() * 3.4, base = 12.4, half = 2.7 + r() * 0.8, top = base - h;
     shade(g, 7.4, base, 4.2, 1.7, 0.55);
@@ -189,7 +189,7 @@ function conifer(seed: number, tones: [string, string, string], cap?: string): S
   });
 }
 
-function crown(seed: number, tones: [string, string, string], size: number): Stamp {
+export function crown(seed: number, tones: [string, string, string], size: number): Stamp {
   return sprite(14, 14, 7, 11, (g) => {
     const r = seeded(seed), s = size * (0.85 + r() * 0.35);
     shade(g, 8.6, 10.8, s * 1.35, s * 0.55, 0.55);
@@ -217,7 +217,7 @@ function cypress(seed: number): Stamp {
   });
 }
 
-function palm(seed: number): Stamp {
+export function palm(seed: number): Stamp {
   return sprite(14, 16, 6, 13.5, (g) => {
     const r = seeded(seed), tx = 6.5 + (r() - 0.5) * 3;
     shade(g, 8, 13.4, 5, 1.6, 0.45);
@@ -271,12 +271,12 @@ function field(seed: number): Stamp {
 
 // ---- Settlements and ships ------------------------------------------------------------------------------
 const ROOFS: [string, string][] = [['#9c4630', '#5e2a1e'], ['#7a3b2a', '#46231a'], ['#5d6472', '#343a46'], ['#8a5a34', '#51341f'], ['#6d4a5c', '#402c37']];
-function gradientFill(g: G, x0: number, x1: number, light: string, dark: string): CanvasGradient {
+export function gradientFill(g: G, x0: number, x1: number, light: string, dark: string): CanvasGradient {
   const grad = g.createLinearGradient(x0, 0, x1, 0);
   grad.addColorStop(0, light); grad.addColorStop(0.55, light); grad.addColorStop(0.58, dark); grad.addColorStop(1, dark);
   return grad;
 }
-function house(g: G, x: number, y: number, w: number, r: Rand): void {
+export function house(g: G, x: number, y: number, w: number, r: Rand): void {
   const h = w * (0.45 + r() * 0.2), [light, dark] = ROOFS[Math.floor(r() * r() * ROOFS.length)];
   g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, '#d3c4a0', '#7d6e52'); g.fillRect(x - w / 2, y - h, w, h);
   g.strokeStyle = 'rgba(30,20,12,.7)'; g.lineWidth = 0.45; g.strokeRect(x - w / 2, y - h, w, h);
@@ -284,7 +284,7 @@ function house(g: G, x: number, y: number, w: number, r: Rand): void {
   g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, light, dark); g.fill(); g.stroke();
   g.fillStyle = '#33241a'; g.fillRect(x - w * 0.2, y - h * 0.55, w * 0.13, h * 0.55);
 }
-function tower(g: G, x: number, y: number, w: number, h: number, roof: number): void {
+export function tower(g: G, x: number, y: number, w: number, h: number, roof: number): void {
   const [light, dark] = ROOFS[roof];
   g.fillStyle = gradientFill(g, x - w / 2, x + w / 2, '#cfc3a6', '#736750'); g.fillRect(x - w / 2, y - h, w, h);
   g.strokeStyle = 'rgba(30,20,12,.75)'; g.lineWidth = 0.45; g.strokeRect(x - w / 2, y - h, w, h);
@@ -365,8 +365,8 @@ function ship(seed: number): Stamp {
   });
 }
 
+export const many = (n: number, from: number, make: (seed: number) => Stamp): Stamp[] => Array.from({ length: n }, (_, i) => make(from + i * 97));
 export function makeStamps(): Stamps {
-  const many = (n: number, from: number, make: (seed: number) => Stamp): Stamp[] => Array.from({ length: n }, (_, i) => make(from + i * 97));
   const mountains = (kind: MountainKind, from: number): Stamp[] => many(9, from, (s) => {
     const r = seeded(s), w = 62 + r() * 22;
     // Green mountains are broader and lower than bare rock, so they do not read as fir trees.

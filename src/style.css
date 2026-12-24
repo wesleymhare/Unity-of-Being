@@ -753,6 +753,11 @@ a { color: var(--brass); }
 .dna-mt .dna-chip { background: rgba(232, 112, 170, 0.16); border: 1px solid rgba(240, 150, 195, 0.55); color: #f8cfe3; }
 .dna-y .dna-chip:hover { background: rgba(74, 144, 226, 0.32); }
 .dna-mt .dna-chip:hover { background: rgba(232, 112, 170, 0.3); }
+.dna-kin .dna-kind { color: var(--brass-lt); }
+.dna-kin .dna-chip { background: rgba(200, 164, 92, 0.12); border: 1px solid rgba(200, 164, 92, 0.5); color: #ecd9a8; cursor: pointer; font: inherit; font-size: 11px; white-space: normal; text-align: left; }
+.dna-kin .dna-chip:hover { background: rgba(200, 164, 92, 0.26); }
+.dna-kin .dna-plain { cursor: default; border-style: dashed; color: var(--muted, #aab); }
+.dna-kin .dna-plain:hover { background: rgba(200, 164, 92, 0.12); }
 .dna-fine { margin: 4px 0 0; font-size: 10px; line-height: 1.45; color: var(--faint); }
 
 .legend-group { margin-bottom: 6px; }

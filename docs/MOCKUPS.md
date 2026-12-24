@@ -15,9 +15,28 @@ interface stays as it is ("UI is perfect"). Build only what the owner picks.
 
 Recommendation: **Command**, since it extends the Tile mode interface the owner already likes, with Dock's phone layout.
 
+### Mixes of Command and Dock (owner, 24 Dec 2026)
+
+Owner: "UI wise can u do some that are a mix of command and dock without editing the maps themselves ... keep command mode's
+topbar but make it the modes (learn, etc) instead up there and keep its bottom bar." All three keep Command's top bar (modes
+instead of lenses, the year in its medallion) and its bottom ages bar, and differ in where the lenses and the map styles go.
+`data/ui-mockups.mjs` draws them; the maps in them are not redrawn.
+
+| Name | File | Lenses and styles |
+| :-- | :-- | :-- |
+| A, column | `ui-mix-column.jpg` | Dock's round buttons down the left edge; style cards beside the panel |
+| B, shelf | `ui-mix-shelf.jpg` | A shelf of lens cards above the ages bar, a style chip on each |
+| C, drawer | `ui-mix-drawer.jpg` | One round button opens a drawer of lenses with their styles; the most map |
+
+Not built. The style chooser that is built (`src/skins.ts`) is a small bar under the top bar, which works with any of them.
+
 ## Learn's lenses (`docs/mockups/learn/`, side by side in `learn-1.jpg` and `learn-2.jpg`)
 
 Drawn from the site's own shapes and classes for 1250 CE. "Now" is a redrawing of today's look, not a screenshot.
+
+Owner's picks (24 Dec 2026, built as map styles: [MODES.md](MODES.md), "Grand strategy and map styles"): Polities, Command
+style map (B) with now and A as alternatives; Peoples B; Societies B with smoother curves and faint area paints; Ideologies as
+Worldviews A; Worldviews as Societies now. Renders of the new ones: `docs/mockups/learn/{ideologies,worldviews,societies}-c.jpg`.
 
 | Lens | A | B |
 | :-- | :-- | :-- |

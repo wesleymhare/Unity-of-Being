@@ -1,4 +1,36 @@
-# Modes: Learn, Tile mode, Painted, Street
+# Modes: Learn, Tile mode, Painted, Strategy, Street
+
+## Grand strategy and map styles (owner, 24 Dec 2026)
+
+Owner: "change tile mode attack to be more like civ moving troops, and then maybe we can do a grand strategy mode with a
+Hoi-style map and victoria 3 / openfront.io / territorial.io front-style attacking". Also "make room for different styles
+per lens u can choose" and "grandstrategy mode can use the command style map, not the Ui".
+
+- **Tile mode's Play is now moving armies, Civ-style, in turns** (`src/hex/march.ts`, `march-ui.ts`; how it plays:
+  [TILES.md](TILES.md), "moving troops"). The spreading-front game is not gone: it is what Strategy plays.
+- **Strategy** (`grand-btn`, mode id `grand`, `src/grand/`): the map is the painted world with colour over it (the
+  "Command style" map, mockup Polities B), not Command's interface. Play is the front game of `src/hex/conquest.ts` with
+  the land cut into provinces of about 14 tiles (`src/grand/grand.ts`): a front works through a province before it opens
+  the next, and once it holds two thirds the rest gives up at half price a tile. Over the map: thin province borders, a
+  heavy dashed line where nations at war face each other, an arrow for every front on the move and an army counter
+  (`src/grand/draw.ts`). Edit is the usual editor. These numbers are Claude's first tuning, not played by the owner.
+- **Map styles** (`src/skins.ts`, `src/skins.css`): a "Style" chooser under the top bar, per lens in Learn and for
+  Strategy, remembered per lens in `localStorage` (`uob-style-<lens>`). A style recolours the map's own layers, adds a
+  few of its own and gives every one of them back when another is chosen. Checked once, 24 Dec, with a throwaway page
+  test that put each style on a stand-in map and ran MapLibre's own style checker over it (needs jsdom, which the project
+  does not carry, so it is not kept); no one has looked at the styles on a real map yet.
+
+| Where | Styles (first = what opens) | Owner's pick |
+| --- | --- | --- |
+| Strategy | Painted, Classic, Atlas | "command style map"; "polities now and A as alternative map lenses" |
+| Polities | Classic, Atlas, Painted | the same three |
+| Peoples | Watercolour, Classic | "peoples B" |
+| Societies | Transit, Classic | "societies B with smoother curved lines and also faint area-paints like in societies current" |
+| Ideologies | Stained glass, Classic | "worldviews A for ideologies" |
+| Worldviews | Washes, Classic | "societies now for worldviews" (read: faint area washes over plain land, as Societies' areas are drawn today) |
+
+  Transit smooths each route with a curve through its stops (`curve`, centripetal Catmull-Rom). A new style = one entry
+  in `STYLES` and one function in `dress` in `src/skins.ts`.
 
 ## Play and Edit in every mode (owner, 24 Dec 2026)
 

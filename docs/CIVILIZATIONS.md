@@ -9,9 +9,20 @@
 > people name. 284 of 430 peoples are tagged. Each entry says whether it rests on ancient DNA (study
 > named) or present-day samples. They are a first pass from the broad consensus of population-genetic
 > surveys and well-known ancient-DNA papers, to be checked against the Allen Ancient DNA Resource
-> (AADR) and the cited studies before any figure is quoted. Now 323 of 479 peoples. Rule: only lineages a published study
-> reports as common for that people; never invent a tag for an untagged people; a haplogroup is one
-> line of descent, not an identity.
+> (AADR) and the cited studies before any figure is quoted. 323 of 479 peoples have tags from a study. Rule: only lineages a
+> published study reports as common for that people; a haplogroup is one line of descent, not an identity.
+>
+> **Every people has tags, descent and "led to" (24 Dec 2026).** Owner: "each peoples should also have haplogroups and
+> descent (what peoples did they stem from)". This sets aside "never tag an untagged people" for the 156 peoples with no
+> study of their own: they get `basis: 'inferred'` tags, the relatives' own tags blended (`INFERRED_TABLE`,
+> `src/haplogroups.ts`), shown as "inferred from relatives" with the relatives named. They are a guess from kinship and
+> neighbours, never a finding; a people's own samples could differ a good deal. Add a study's tags to `LINEAGES` and the
+> inference is dropped for that people. **Descent** (`src/descent.ts`): one line a people, `Name < Parent ; Parent`, a
+> parent being a people on the map (a chip that opens it) or a `~` population the map has no shape for (plain text);
+> "Led to" is the same table read backwards. Written from general knowledge of the standard accounts and **not
+> source-checked**; the panel says so. Contested origins (Dravidian, Etruscan, Tocharian, Brahui, Hittite) give one common
+> reading. `data/test-descent.mjs` checks every name, that no one is their own ancestor and that no parent begins after its
+> child ended.
 >
 > **Finer peoples (13 Nov 2026).** `data/civilizations_more_5.py` adds 49 level-3 regional peoples
 > inside the large ones. Inside Germans: Old Saxons → Lower Saxons and Westphalians (line `saxons`),

@@ -23,6 +23,7 @@ import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch 
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
 import { lineagesOf } from './haplogroups';
+import { descentOf, ledTo } from './descent';
 import { organiseInfobox, type OrganisedInfobox } from './infobox-map';
 import { effectiveYears, recordKey, subKey, type Override } from './edit';
 import { initEditUi } from './edit-ui';
@@ -1801,15 +1802,17 @@ function renderLineage(p: Props): void {
 function renderDna(p: Props): void {
   pDna.replaceChildren();
   const found = lineagesOf(p.n);
+  const stems = descentOf(p.n), leads = ledTo(p.n);
+  if (stems && (stems.from.length || stems.offmap.length)) renderDescent(stems.from, stems.offmap, leads);
   if (!found || (!found.y.length && !found.mt.length)) {
-    pDna.hidden = true;
+    pDna.hidden = !pDna.childElementCount;
     return;
   }
   const head = document.createElement('div');
   head.className = 'dna-head';
   head.textContent = 'Genetic lineages';
   const basis = document.createElement('span');
-  basis.textContent = found.basis === 'ancient' ? 'ancient DNA' : 'present-day samples';
+  basis.textContent = found.basis === 'ancient' ? 'ancient DNA' : found.basis === 'inferred' ? 'inferred from relatives' : 'present-day samples';
   head.append(basis);
   pDna.append(head);
   const row = (kind: 'y' | 'mt', label: string, title: string, list: string[]): void => {
@@ -1839,11 +1842,63 @@ function renderDna(p: Props): void {
   row('mt', 'mtDNA', 'Maternal line (mother to child)', found.mt);
   const fine = document.createElement('p');
   fine.className = 'dna-fine';
-  fine.textContent = `${found.note ? `${found.note} ` : ''}Commonest lineages reported, in rough order; individuals vary and a haplogroup is one line of descent, not an identity.${found.src ? ` Source: ${found.src}.` : ''} First pass, to be checked against the cited studies.`;
+  fine.textContent = found.basis === 'inferred'
+    ? `${found.src}. ${found.note} A haplogroup is one line of descent, not an identity.`
+    : `${found.note ? `${found.note} ` : ''}Commonest lineages reported, in rough order; individuals vary and a haplogroup is one line of descent, not an identity.${found.src ? ` Source: ${found.src}.` : ''} First pass, to be checked against the cited studies.`;
   pDna.append(fine);
   pDna.hidden = false;
 }
 
+/** Open another people from the panel: jump to the middle of its time and show it (as a lineage stage does). */
+function openPeopleNamed(name: string): void {
+  const stage = civilizationProps.filter((c) => c.n === name).sort((a, b) => a.s - b.s)[0];
+  if (!stage) return;
+  const mid = Math.round(clamp((Math.max(stage.s, MIN_YEAR) + Math.min(stage.e, MAX_YEAR)) / 2, MIN_YEAR, MAX_YEAR));
+  setYear(mid);
+  map.easeTo({ center: [stage.lx, stage.ly], duration: 700 });
+  overlapSet = [];
+  openPanel(stage);
+}
+
+/** "Descends from" and "Led to": chips for peoples on the map, plain text for populations it has no shape for. */
+function renderDescent(from: string[], offmap: string[], leads: string[]): void {
+  const head = document.createElement('div');
+  head.className = 'dna-head';
+  head.textContent = 'Descent';
+  const note = document.createElement('span');
+  note.textContent = 'not source-checked';
+  head.append(note);
+  pDna.append(head);
+  const row = (label: string, title: string, names: string[], plain: string[] = []): void => {
+    if (!names.length && !plain.length) return;
+    const line = document.createElement('div');
+    line.className = 'dna-row dna-kin';
+    const kind = document.createElement('span');
+    kind.className = 'dna-kind';
+    kind.textContent = label;
+    kind.title = title;
+    line.append(kind);
+    for (const name of names) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'dna-chip';
+      chip.textContent = name;
+      chip.title = `Open ${name}`;
+      chip.addEventListener('click', () => openPeopleNamed(name));
+      line.append(chip);
+    }
+    for (const name of plain) {
+      const chip = document.createElement('span');
+      chip.className = 'dna-chip dna-plain';
+      chip.textContent = name;
+      chip.title = 'An ancestral population the map has no shape for';
+      line.append(chip);
+    }
+    pDna.append(line);
+  };
+  row('From', 'Peoples this one stems from', from, offmap);
+  row('Led to', 'Peoples that stem, in part, from this one', leads);
+}
 // ---- Theme panel (Ideologies, Worldviews, de facto control) ----------------------------------
 /** The polity whose class the panel shows, while a thematic panel is open. */
 let themePanelFor: Props | null = null;

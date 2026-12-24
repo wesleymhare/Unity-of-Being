@@ -19,7 +19,8 @@
 export interface Lineages {
   y: string[];
   mt: string[];
-  basis: 'ancient' | 'modern';
+  /** 'inferred' = no study of this people; the tags are its relatives' (see INFERRED). */
+  basis: 'ancient' | 'modern' | 'inferred';
   /** Study or survey behind the tags, short form. */
   src?: string;
   note?: string;
@@ -403,6 +404,198 @@ export const LINEAGES: Record<string, Lineages> = {
   Chamorro: M(['O-M175', 'C-M38'], ['E', 'B4'], 'Surveys of Chamorro populations'),
 };
 
-export function lineagesOf(name: string): Lineages | undefined {
-  return LINEAGES[name];
+/**
+ * Peoples with no published study of their own (owner, 24 Dec 2026: every people should have haplogroups).
+ * Each takes the tags of the relatives named here, in that order, and says so. They are a guess from kinship and
+ * neighbours, not a finding: a people's own samples could differ a good deal. One line a people:
+ * `Name < Relative ; Relative`, relatives being keys of LINEAGES. data/test-descent.mjs checks all of it.
+ */
+const INFERRED_TABLE = `
+Saharan pastoralists < Cushitic peoples ; Nilotic peoples ; Berbers
+Proto-Afro-Asiatic speakers < Cushitic peoples ; Ancient Egyptians
+Californian peoples < Algonquian peoples ; Pueblo peoples
+Hmong–Mien peoples < Baiyue peoples ; Tai peoples
+Pacific Northwest peoples < Alaska Natives ; Dene (Athabaskan) peoples
+Anglo-Americans < English ; Germans ; Irish
+Spanish-speaking Americans < Spanish and Portuguese ; Nahua peoples ; Quechua and Aymara
+Brazilians < Galicians and Portuguese ; Tupi–Guarani peoples ; Bantu peoples
+Islamic Persianate civilization < Persians and Iranians ; Sogdians and Tajiks ; Arabs and the Arabic-speaking world
+Pre-Islamic Arabians < Medieval Bedouin ; Yemenis and Hadhramis
+Hellenistic and Parthian Iranians < Persians and Iranians ; Scythians
+Mexicans < Nahua peoples ; Spanish and Portuguese
+Classical Hindu civilization < Indo-Aryan peoples ; Dravidian peoples
+Early Slavs < East Slavs ; Balts ; South Slavs
+Proto-Dravidian speakers < Dravidian peoples ; Indus Valley peoples
+Australians < English ; Irish ; Scottish Highlanders and Gaels
+Vedic peoples < Indo-Aryan peoples ; Indus Valley peoples
+Californians < English ; Spanish and Portuguese ; Han Chinese ; Nahua peoples
+Byzantine Greeks of Anatolia < Greeks ; Anatolian Turks
+Mississippian peoples < Eastern Woodlands peoples ; Cherokee and Muskogean peoples
+Afrikaners < Dutch and Flemings ; Germans ; French
+Iron Age megalithic South India < Dravidian peoples ; Tamils
+Gangetic Buddhist-Hindu civilization < Indo-Aryan peoples ; Bengalis
+South Arabian kingdoms < Yemenis and Hadhramis
+Kushites (Napata and Meroë) < Nubians ; Nilotic peoples
+French Canadians < French ; Algonquian peoples
+Iberians < Basques ; Spanish and Portuguese
+Christian Nubians (Makuria and Alodia) < Nubians ; Egyptians
+Early Zagros highlanders (Kurdish ancestors) < Kurds ; Lurs and Bakhtiari
+Tiwanaku < Quechua and Aymara ; Aymara
+Ancient Greeks < Mycenaean Greeks ; Greeks
+Proto-Bantu peoples < Bantu peoples ; Yoruba
+Elamites < Lurs and Bakhtiari ; Persians and Iranians
+Pallava-Chola Tamils < Tamils
+Arameans < Assyrians ; Canaanites and Phoenicians
+Illyrians < Albanians ; South Slavs
+Phrygians and Lydians < Hittites and Luwians ; Armenians
+Taíno and Caribbean peoples < Amazonian peoples ; Tupi–Guarani peoples
+Sangam Tamils < Tamils
+Sumerians < Assyrians ; Kurds ; Persians and Iranians
+Thracians < Bulgarians ; Romanians ; Cucuteni and Danubian farmers
+Akkadians and Babylonians < Assyrians ; Arabs and the Arabic-speaking world
+Hurrians < Armenians ; Kurds
+Moche and Nazca < Quechua and Aymara
+Chavín < Quechua and Aymara ; Amazonian peoples
+Caral–Supe civilization < Quechua and Aymara
+Israelites < Canaanites and Phoenicians ; Ashkenazi Jews
+Teotihuacan < Nahua peoples ; Zapotecs and Mixtecs
+Sibiryaks (Russian Siberians) < Russians and East Slavs ; Yakuts
+Mizrahi and Sephardic Jews of the Islamic world < Ashkenazi Jews ; Arabs and the Arabic-speaking world
+Nomadic Arabs (Aʿrāb) < Medieval Bedouin
+New Spain: Mestizo and Indigenous Mexico < Spanish and Portuguese ; Nahua peoples ; Maya
+Anatolian Greeks and Armenians under Turkish rule < Greeks ; Armenians ; Anatolian Turks
+Rajputs and medieval Hindu kingdoms < Indo-Aryan peoples ; Punjabis
+Gauchos and Pampas < Spanish and Portuguese ; Guaraní ; Mapuche
+Métis < French ; Algonquian peoples
+Hispano-Romans and Visigoths < Spanish and Portuguese ; Germanic peoples
+Cossacks < Ukrainians ; Russians and East Slavs ; Turkic peoples
+Tehuelche and Patagonian peoples < Mapuche
+African Americans of the Deep South < Akan ; Yoruba ; Igbo ; English
+Chu culture < Han Chinese ; Baiyue peoples
+Midwestern German and Scandinavian Americans < Germans ; Scandinavians
+Romanised North Africans < Berbers ; Italians
+Comanche < Plains peoples ; Lakota and Dakota
+Franks and Gallo-Romans < French ; Germans
+Appalachian Scots-Irish < Irish ; Lowland Scots ; English
+Ovambo and Herero < Bantu peoples
+New Zealanders (Pākehā and Māori civilization) < English ; Māori ; Irish
+Dacians < Romanians ; Bulgarians
+Armenians of Anatolia < Armenians
+Bactrians < Sogdians and Tajiks ; Pashtuns
+Andalusis (Muslim Iberia) < Andalusians ; Berbers ; Arabs and the Arabic-speaking world
+Syriac Christians and Mesopotamian Arameans < Assyrians ; Arabs and the Arabic-speaking world
+Daco-Romans and Vlachs < Romanians ; Italians
+Wari < Quechua and Aymara
+Chileans < Spanish and Portuguese ; Mapuche
+Great Zimbabwe and early Shona < Shona ; Bantu peoples
+Sichuanese (Ba and Shu) < Han Chinese ; Yi peoples
+Medieval Occitans (the troubadour world) < French ; Provençals ; Gascons
+Occitans under the French crown < French ; Provençals ; Gascons
+Beja < Cushitic peoples ; Nubians
+Assamese < Bengalis ; Tai peoples ; Tibetans
+Gallo-Romans of the south < French ; Provençals ; Italians
+Hopewell culture < Eastern Woodlands peoples ; Algonquian peoples
+Naga, Mizo and hill peoples of the Northeast < Tibetans ; Karen peoples ; Munda peoples
+Odia and Bengal delta cultures < Bengalis ; Munda peoples
+Garamantes < Berbers ; Tuareg
+Romano-Britons < Welsh ; English ; Italians
+Anglo-Norman England < English ; French ; Scandinavians
+Early Kannadigas (Kadamba and Chalukya) < Kannadigas ; Telugus
+Baltic Germans < Germans ; Balts
+Koreans of Manchuria < Koreans ; Han Chinese
+Khwarazmians < Sogdians and Tajiks ; Uzbeks
+Angkorian Khmer < Khmer
+Latter-day Saints of Utah < English ; Scandinavians ; Germans
+Nubians of the Nile < Nubians
+Occitan speakers and the Midi today < French ; Provençals ; Gascons
+Cape Coloureds < Khoisan ; Dutch and Flemings ; Malays and Indonesians ; Bantu peoples
+Aksumites < Tigrayans ; Habesha (Ethiopian Semitic) peoples
+New England Yankees < English ; Irish
+Pyu < Burmans ; Mon
+Cubans < Spanish and Portuguese ; Akan ; Amazonian peoples
+Hispano New Mexicans < Spanish and Portuguese ; Pueblo peoples
+Greeks of Magna Graecia and Anatolia < Greeks ; Sicilians
+Acadians < French ; Algonquian peoples
+Afro-Brazilians of Bahia < Yoruba ; Kongo ; Galicians and Portuguese
+Nok culture < Yoruba ; Hausa ; Igbo
+Danube Swabians < Germans ; Alemanni and Swabians
+Chimú < Quechua and Aymara
+Louisiana Creoles and Cajuns < French ; Akan ; Yoruba ; Kongo
+Volga Germans < Germans
+Emishi < Ainu ; Japanese
+Carthaginians (Punic civilization) < Canaanites and Phoenicians ; Berbers
+Old Prussians < Balts
+East Prussians < Germans ; Balts ; Poles
+Pomeranians < Poles ; Germans ; Kashubians
+Sudeten Germans < Germans ; Czechs
+Brahui < Baloch ; Dravidian peoples
+Indian diaspora of the Indian Ocean < Gujaratis ; Tamils ; Hindi-Urdu belt of India and Pakistan
+Silesians (German Silesia) < Germans ; Poles
+Hohokam < Pueblo peoples ; Navajo and Apache
+Tongva, Chumash and Luiseño peoples < Pueblo peoples ; Algonquian peoples
+Muisca < Quechua and Aymara ; Amazonian peoples
+Pennsylvania Germans < Germans ; Palatines
+Gold Rush and citrus-belt Southern California < English ; Irish ; Nahua peoples ; Spanish and Portuguese
+Californios (Spanish and Mexican Alta California) < Spanish and Portuguese ; Nahua peoples ; Pueblo peoples
+Normans < Danes ; French ; Norwegians
+Pontic Greeks < Greeks ; Georgians
+Toltec < Nahua peoples ; Zapotecs and Mixtecs
+Ulster Scots and Ulster Irish < Irish ; Lowland Scots ; English
+Taiwanese Hokkien and Hakka < Hokkien and Min Chinese ; Hakka ; Taiwanese indigenous peoples
+Sicans, Sicels and Elymians < Sicilians ; Sardinians
+Greeks and Romans of Sicily < Sicilians ; Greeks ; Italians
+Siculo-Arabs < Sicilians ; Berbers ; Arabs and the Arabic-speaking world
+Norman-Arab-Byzantine Sicilians < Sicilians ; Berbers ; Greeks
+Transylvanian Saxons < Germans ; Romanians
+Modern Southern California < English ; Han Chinese ; Nahua peoples
+Nuragic Sardinians < Sardinians
+Afro-Caribbean peoples < Akan ; Yoruba ; Igbo ; Kongo
+Gullah Geechee < Akan ; Kongo ; Yoruba ; English
+Masurians < Poles ; Germans ; Balts
+Samaritans and Judeans < Ashkenazi Jews ; Canaanites and Phoenicians ; Arabs and the Arabic-speaking world
+Great Migration communities < Akan ; Yoruba ; Igbo ; English
+Italian-Americans < Italians ; Sicilians ; Neapolitans and southern Italians
+Garifuna < Amazonian peoples ; Akan ; Yoruba
+Arbëreshë of southern Italy and Sicily < Albanians ; Tosks ; Sicilians
+Vlachs and Aromanians < Romanians ; Albanians ; Greeks
+Alexandrian Greeks and Hellenised Egyptians < Greeks ; Egyptians
+Laz and Black Sea peoples < Georgians ; Anatolian Turks
+Overseas Chinese of Nanyang < Hokkien and Min Chinese ; Cantonese (Lingnan) ; Hakka
+Chicano and Mexican-American Southern California < Nahua peoples ; Spanish and Portuguese
+Chinese Americans of the Bay Area < Cantonese (Lingnan) ; Han Chinese
+Arvanites < Albanians ; Greeks
+Cuban Americans of Miami < Spanish and Portuguese ; Akan ; Amazonian peoples
+Vietnamese Americans of Little Saigon < Vietnamese
+Koreatown, Los Angeles < Koreans
+`;
+const INFERRED = new Map<string, string[]>();
+for (const line of INFERRED_TABLE.split('\n')) {
+  const cut = line.indexOf(' < ');
+  if (cut > 0) INFERRED.set(line.slice(0, cut).trim(), line.slice(cut + 3).split(' ; ').map((s) => s.trim()).filter(Boolean));
 }
+/** Each relative's tags in turn, first one first, without repeats. */
+const blend = (lists: string[][], most: number): string[] => {
+  const out: string[] = [];
+  for (let i = 0; out.length < most && lists.some((l) => i < l.length); i++) for (const l of lists) if (i < l.length && !out.includes(l[i]) && out.length < most) out.push(l[i]);
+  return out;
+};
+const made = new Map<string, Lineages>();
+export function lineagesOf(name: string): Lineages | undefined {
+  const own = LINEAGES[name];
+  if (own) return own;
+  const kin = INFERRED.get(name);
+  if (!kin) return undefined;
+  let got = made.get(name);
+  if (!got) {
+    const real = kin.map((k) => LINEAGES[k]).filter((l): l is Lineages => !!l);
+    got = {
+      y: blend(real.map((l) => l.y), 5), mt: blend(real.map((l) => l.mt), 5), basis: 'inferred',
+      src: `Inferred from ${kin.join(', ')}`,
+      note: 'No study of this people\'s own haplogroups: these are its relatives\' and neighbours\', a guess.',
+    };
+    made.set(name, got);
+  }
+  return got;
+}
+/** Names of the peoples whose tags are inferred, for the checks. */
+export function inferredNames(): Map<string, string[]> { return INFERRED; }

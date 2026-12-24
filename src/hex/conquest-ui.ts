@@ -15,6 +15,8 @@ import { world } from './world.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
 import { Campaign, techMult, type Fleet } from './conquest.ts';
 import { loadNations } from './nations.ts';
+import { Grand } from '../grand/grand.ts';
+import { createGrandDraw } from '../grand/draw.ts';
 import '../game/map-conquest.css';
 
 export interface ConquestHost {
@@ -51,6 +53,7 @@ export function initConquest(host: ConquestHost) {
   const commit = $<HTMLInputElement>('.cq-commit'), commitOut = $('.cq-commit-out'), startBtn = $<HTMLButtonElement>('.cq-start');
   const pauseBtn = $<HTMLButtonElement>('.cq-pause');
 
+  const overlay = createGrandDraw(map);
   let phase: Phase = 'off', camp: Campaign | null = null, year = 0, yields: TileYields | null = null;
   let chosen = 0, selectedNation = 0, paused = false, infoOpen = false;
   let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
@@ -74,12 +77,17 @@ export function initConquest(host: ConquestHost) {
       const { board, owners } = found;
       records = found.records; startRecord = owners; yields = found.yields;
       shapeCache.clear();
-      camp = new Campaign(board, owners, found.seeds, found.people, found.wealth, Math.round(Math.random() * 1e6));
+      // Grand strategy plays the same fronts over provinces, with its own map drawing (src/grand/).
+      const seed = Math.round(Math.random() * 1e6), grand = document.body.dataset.mode === 'grand';
+      camp = grand
+        ? new Grand(board, owners, found.seeds, found.people, found.wealth, found.cities.map((c) => ({ t: board.slot[c.h], name: c.name })).filter((c) => c.t >= 0), seed)
+        : new Campaign(board, owners, found.seeds, found.people, found.wealth, seed);
       homes.clear();
       for (const n of camp.nations) homes.set(String(n.id), found.recordsOf.get(n.key)!);
       const c = camp;
       world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, troops: (id) => c.nation(id)?.troops ?? 0, version: 0 });
       addPatchLayers();
+      if (camp instanceof Grand) overlay.show(camp);
       phase = 'choose';
       status.textContent = `${fmtYear(year)} · Click a nation on the map to play as it. Changes stay in this session.`;
     } catch (error) {
@@ -98,6 +106,7 @@ export function initConquest(host: ConquestHost) {
     for (const id of ['cq-patch', 'cq-trail']) if (map.getSource(id)) map.removeSource(id);
     for (const boat of boats.values()) boat.marker.remove();
     boats.clear();
+    overlay.remove();
     host.merged([], []);
     (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: [] });
     host.lock(false);
@@ -107,7 +116,7 @@ export function initConquest(host: ConquestHost) {
     if (!camp || !chosen) return;
     camp.player = chosen; camp.nation(chosen).ai = false;
     phase = 'play'; startBtn.hidden = true; controls.hidden = false; paused = false; pauseBtn.textContent = 'Pause';
-    status.textContent = `Playing ${camp.nation(chosen).name}. Click any land to attack it; click a far coast to send a fleet.`;
+    status.textContent = `Playing ${camp.nation(chosen).name}. ${camp instanceof Grand ? 'Click land to open a front; provinces fall one at a time' : 'Click any land to attack it'}; click a far coast to send a fleet.`;
     last = performance.now(); frame = requestAnimationFrame(loop);
     drawPanel();
   }
@@ -130,6 +139,7 @@ export function initConquest(host: ConquestHost) {
   /** Publish the campaign's owners to the shared record (Tiles view) and repaint the regular-map patches. */
   function shared(): void {
     lastShared = performance.now(); world.changed();
+    if (camp instanceof Grand) overlay.update(chosen);
     // The tile board draws itself; the regular map's shapes are only worth building when it is showing.
     if (document.getElementById('tiles-btn')?.getAttribute('aria-pressed') !== 'true') void updatePatches();
   }
@@ -259,7 +269,8 @@ export function initConquest(host: ConquestHost) {
     const committed = (A.troops * Number(commit.value)) / 100, who = id ? c.nation(id).name : 'open land';
     if (c.reaches(chosen, id, t)) {
       const result = c.attack(chosen, id, committed, t);
-      status.textContent = result.ok ? `Sent ${short(committed)} into ${who}.` : `${result.reason}.`;
+      const at = c instanceof Grand && c.provinceName(t) ? `, towards ${c.provinceName(t)}` : '';
+      status.textContent = result.ok ? `Sent ${short(committed)} into ${who}${at}.` : `${result.reason}.`;
     } else if (c.board.coastal[t] && c.hasCoast(chosen)) {
       const sent = c.sail(chosen, id, committed, t);
       status.textContent = sent.ok ? `Fleet sailing for ${who}.` : `${sent.reason}.`;

@@ -12,6 +12,7 @@ import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initModes } from './modes.ts';
+import { initSkins } from './skins.ts';
 import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
 import { eraAt } from './history-eras.ts';
@@ -417,6 +418,9 @@ const YEAR_FILTERS: Record<string, (value: number) => Filter> = {
   'ideo-fill': leafFilter,
   'ideo-line': leafFilter,
   'world-fill': leafFilter,
+  'skin-band': leafFilter,
+  'skin-glow': leafFilter,
+  'skin-lead': leafFilter,
   'world-line': leafFilter,
   'ctrl-fill': leafFilter,
   'ctrl-line': leafFilter,
@@ -610,8 +614,17 @@ function applyThemes(): void {
     const sig = `${colour}|${opacity}`;
     if (applied.get(p.k) === sig) continue;
     applied.set(p.k, sig);
-    map.setFeatureState({ source: 'polities', sourceLayer: 'polities', id: p.k }, { [state]: colour, [`${state}Op`]: opacity });
+    // The stained-glass style wants the same colour, stronger.
+    map.setFeatureState({ source: 'polities', sourceLayer: 'polities', id: p.k }, { [state]: colour, [`${state}Op`]: opacity, [`${state}Glass`]: glassTone(colour) });
   }
+}
+
+/** A theme's colour as a pane of coloured glass: the same hue, far more saturated. */
+function glassTone(hex: string): string {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+  const top = Math.max(r, g, b), low = Math.min(r, g, b), d = top - low, l = (top + low) / 2;
+  const h = !d ? 0 : top === r ? ((g - b) / d + 6) % 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return d < 0.05 ? hex : `hsl(${Math.round(h * 60)},${Math.round(Math.min(1, (d / (1 - Math.abs(2 * l - 1))) * 1.7 + 0.2) * 100)}%,${Math.round(Math.max(0.32, Math.min(0.56, l)) * 100)}%)`;
 }
 
 /** The themes present this year with how many polities each covers, most common first. */
@@ -1545,7 +1558,7 @@ async function applyEdits(ops: Map<number, Override>): Promise<number> {
 
 // ---- Annexed land (Conquest and edit mode, src/hex/occupation.ts) ------------------------------
 /** Layers that must not draw a record whose land is now part of a merged shape. */
-const MERGE_HIDES = ['polity-fill', 'polity-line', 'polity-realm-casing', 'polity-realm-line', 'edit-fill', 'edit-line'];
+const MERGE_HIDES = ['polity-fill', 'polity-line', 'polity-realm-casing', 'polity-realm-line', 'edit-fill', 'edit-line', 'skin-band', 'skin-glow', 'skin-lead'];
 const mergedBy = new Map<string, { hidden: number[]; gone: number[] }>();
 /** Polity and realm records not drawn, names not shown, and polities whose provinces go with them. */
 let mergedHidden: number[] = [], mergedGone = new Set<number>(), mergedNames: string[] = [];
@@ -2213,7 +2226,7 @@ function setLensVisibility(): void {
   for (const lens of LENSES) {
     const visibility = lens === activeLens ? 'visible' : 'none';
     for (const id of LENS_LAYERS[lens]) {
-      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', inLearn() && id.startsWith('sub-') ? 'none' : visibility);
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', (inLearn() || document.body.dataset.mode === 'grand') && id.startsWith('sub-') ? 'none' : visibility);
     }
   }
 }
@@ -2248,6 +2261,7 @@ function setLens(next: Lens): void {
   if (next === 'societies' && !societyProps.length) return;
   if (next === 'biomes' && !biomeModel) return;
   closePanel();
+  skins?.off();
   // The painted world carries the political map only.
   if (next !== 'polities') painted?.toggle(false);
   activeLens = next;
@@ -2257,6 +2271,7 @@ function setLens(next: Lens): void {
   if (next === 'biomes') renderBiomes(true);
   setYear(year);
   activeLabels()?.schedule();
+  skins?.sync();
   scheduleHash();
   // Veil only while the new lens really has nothing to show; otherwise make sure no old one lingers.
   const source = activeSourceId();
@@ -2293,6 +2308,7 @@ let playing = false;
 let lastTime = 0;
 let fractionalYear = 0;
 let conquest: ReturnType<typeof initPlay> | undefined;
+let skins: ReturnType<typeof initSkins> | undefined;
 /** The game Play starts: troops moving on tiles in Tile mode, spreading fronts everywhere else. */
 function initPlay(host: Parameters<typeof initConquest>[0]) {
   const front = initConquest(host), units = initMarch(host);
@@ -3205,7 +3221,11 @@ map.on('load', async () => {
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
       edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
-    initModes(() => { editUi?.refresh(); closePanel(); setLens('polities'); setLensVisibility(); relabel(); });
+    skins = initSkins({ map, mode: () => document.body.dataset.mode ?? 'learn', lens: () => activeLens, painted: (on) => painted?.toggle(on),
+      polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade });
+    // The style goes back on once the mode has finished moving the views about.
+    initModes(() => { editUi?.refresh(); closePanel(); setLens('polities'); setLensVisibility(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
+    skins.sync();
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);

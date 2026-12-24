@@ -258,7 +258,7 @@ export class Campaign {
     return (this.wild[att] + guard) * this.ground(t);
   }
 
-  private take(att: number, def: number, t: number): void {
+  protected take(att: number, def: number, t: number): void {
     if (def) this.nation(def).troops = Math.max(0, this.nation(def).troops - this.density(def));
     this.give(t, att, TAKEN_CORE);
     if (def && !this.countOf(def)) this.annex(att, def);
@@ -281,6 +281,11 @@ export class Campaign {
     }
   }
 
+  /** A mode's own leaning among the tiles of a front (src/grand/grand.ts). */
+  protected bias(_wave: Wave, _t: number): number { return 0; }
+  /** A mode's own rule once a front has taken a tile. */
+  protected after(_wave: Wave, _t: number): void {}
+
   /** Move one front on by dt seconds: a few tiles, the most surrounded and nearest the aim first. */
   private advance(wave: Wave, dt: number): void {
     const { att, def } = wave, board = this.board;
@@ -297,7 +302,7 @@ export class Campaign {
       for (const t of wave.front) {
         const near = this.owner[t] === def ? touches(t) : 0;
         if (!near) { wave.front.delete(t); continue; }
-        let value = near + this.random() * 1.5 - this.ground(t);
+        let value = near + this.random() * 1.5 - this.ground(t) + this.bias(wave, t);
         if (aim) {
           const [x, y] = centerLngLat(board.hexes[t]);
           value -= Math.min(6, Math.hypot(x - aim[0] - 360 * Math.round((x - aim[0]) / 360), y - aim[1]) * 0.4);
@@ -314,6 +319,8 @@ export class Campaign {
       wave.troops -= price; wave.budget -= 1; wave.taken++;
       wave.front.delete(best);
       this.take(att, def, best);
+      if (!this.waves.includes(wave)) return;
+      this.after(wave, best);
       if (!this.waves.includes(wave)) return;
       neighbours(board.hexes[best], (j) => { const u = board.slot[j]; if (u >= 0 && this.owner[u] === def && board.isLand(u)) wave.front.add(u); });
     }

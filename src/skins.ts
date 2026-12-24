@@ -1,0 +1,237 @@
+/**
+ * Map styles: each lens, and Grand strategy, can be drawn more than one way (owner, 24 Dec 2026: "make room for
+ * different styles per lens u can choose"; docs/MOCKUPS.md, "Styles"). A style only restyles the map's own layers,
+ * adds a few of its own, and takes all of it back when another is chosen. The choice is remembered per lens.
+ */
+import type { Map as MapLibre, GeoJSONSource, FilterSpecification } from 'maplibre-gl';
+import type { FeatureCollection, Position } from 'geojson';
+import './skins.css';
+
+export type SkinId = 'classic' | 'atlas' | 'painted' | 'watercolour' | 'transit' | 'glass' | 'washes';
+const S = (id: SkinId, name: string): { id: SkinId; name: string } => ({ id, name });
+/** What can be chosen where; the first is the one picked by the owner (24 Dec 2026). */
+export const STYLES: Record<string, { id: SkinId; name: string }[]> = {
+  grand: [S('painted', 'Painted'), S('classic', 'Classic'), S('atlas', 'Atlas')],
+  polities: [S('classic', 'Classic'), S('atlas', 'Atlas'), S('painted', 'Painted')],
+  peoples: [S('watercolour', 'Watercolour'), S('classic', 'Classic')],
+  societies: [S('transit', 'Transit'), S('classic', 'Classic')],
+  ideologies: [S('glass', 'Stained glass'), S('classic', 'Classic')],
+  worldviews: [S('washes', 'Washes'), S('classic', 'Classic')],
+};
+
+export interface SkinHost {
+  map: MapLibre;
+  /** 'learn', 'grand' or another mode, which has no styles. */
+  mode: () => string;
+  lens: () => string;
+  /** Turn the painted world on or off under the map (src/painted/view.ts). */
+  painted: (on: boolean) => void;
+  /** The year filter for polity layers, so added layers follow the slider like the others. */
+  polityFilter: () => FilterSpecification;
+  societies: () => FeatureCollection;
+  /** An opacity that keeps local identities hidden until zoomed in, as the plain style does. */
+  fade: (full: number) => unknown;
+}
+
+/** A small repeating picture for the map (lead lines for glass, speckled paper for watercolour). */
+function picture(size: number, draw: (g: CanvasRenderingContext2D) => void): ImageData {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d')!;
+  draw(g);
+  return g.getImageData(0, 0, size, size);
+}
+const lead = (): ImageData => picture(128, (g) => {
+  g.strokeStyle = 'rgba(8,8,16,.55)'; g.lineWidth = 2.6; g.lineJoin = 'round';
+  // An irregular mesh of panes that repeats: each corner of a 4 x 4 lattice is shifted the same way on every copy.
+  const shift = (i: number, j: number, k: number): number => ((((i % 4) * 31 + (j % 4) * 17 + k * 11) % 13) - 6) * 1.6;
+  const at = (i: number, j: number): [number, number] => [i * 32 + shift(i, j, 1), j * 32 + shift(i, j, 2)];
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (const [a, b] of [[at(i, j), at(i + 1, j)], [at(i, j), at(i, j + 1)]]) {
+    for (const dx of [-128, 0, 128]) for (const dy of [-128, 0, 128]) { g.beginPath(); g.moveTo(a[0] + dx, a[1] + dy); g.lineTo(b[0] + dx, b[1] + dy); g.stroke(); }
+  }
+});
+const paper = (): ImageData => picture(128, (g) => {
+  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128);
+  for (let i = 0; i < 900; i++) {
+    const x = (i * 71) % 128, y = (i * i * 13 + i * 29) % 128;
+    g.fillStyle = i % 3 ? 'rgba(120,108,90,.10)' : 'rgba(255,255,255,.9)';
+    g.fillRect(x, y, 1 + (i % 2), 1);
+  }
+});
+
+/** A smooth curve through every point of a line (centripetal Catmull-Rom), so stops stay on their routes. */
+export function curve(points: Position[], steps = 10): Position[] {
+  const line = points.filter((p, i) => !i || p[0] !== points[i - 1][0] || p[1] !== points[i - 1][1]);
+  if (line.length < 3) return line;
+  const out: Position[] = [line[0]];
+  for (let i = 0; i < line.length - 1; i++) {
+    const p1 = line[i], p2 = line[i + 1];
+    const p0 = line[i - 1] ?? [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]], p3 = line[i + 2] ?? [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]];
+    const knot = (a: Position, b: Position): number => Math.max(1e-4, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1])));
+    const t1 = knot(p0, p1), t2 = t1 + knot(p1, p2), t3 = t2 + knot(p2, p3);
+    const mix = (a: Position, b: Position, from: number, to: number, t: number): Position => [a[0] + ((b[0] - a[0]) * (t - from)) / (to - from), a[1] + ((b[1] - a[1]) * (t - from)) / (to - from)];
+    for (let s = 1; s <= steps; s++) {
+      const t = t1 + ((t2 - t1) * s) / steps;
+      const a1 = mix(p0, p1, 0, t1, t), a2 = mix(p1, p2, t1, t2, t), a3 = mix(p2, p3, t2, t3, t);
+      const b1 = mix(a1, a2, 0, t2, t), b2 = mix(a2, a3, t1, t3, t);
+      out.push(mix(b1, b2, t1, t2, t));
+    }
+  }
+  return out;
+}
+
+export function initSkins(host: SkinHost): { sync: () => void; off: () => void } {
+  const { map } = host;
+  const bar = document.createElement('div');
+  bar.id = 'style-switch'; bar.hidden = true; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Map style');
+  document.body.append(bar);
+
+  const before = new Map<string, unknown>();
+  let added: string[] = [], applied = '', target = '', curved = false;
+  const paint = (layer: string, name: string, value: unknown): void => {
+    if (!map.getLayer(layer)) return;
+    const key = `${layer}|${name}`;
+    if (!before.has(key)) before.set(key, map.getPaintProperty(layer, name as never));
+    map.setPaintProperty(layer, name as never, value as never);
+  };
+  const addLine = (id: string, under: string, paintProps: Record<string, unknown>): void => {
+    map.addLayer({ id, type: 'line', source: 'polities', 'source-layer': 'polities', filter: host.polityFilter(), layout: { 'line-join': 'round' }, paint: paintProps as never }, map.getLayer(under) ? under : undefined);
+    added.push(id);
+  };
+
+  function revert(): void {
+    for (const id of added) if (map.getLayer(id)) map.removeLayer(id);
+    added = [];
+    for (const [key, value] of before) {
+      const [layer, name] = key.split('|');
+      if (map.getLayer(layer)) map.setPaintProperty(layer, name as never, value as never);
+    }
+    before.clear();
+    if (map.getLayer('painted-places')) map.setLayoutProperty('painted-places', 'visibility', 'visible');
+    if (curved) { (map.getSource('societies') as GeoJSONSource).setData(host.societies()); curved = false; }
+    delete document.body.dataset.skin;
+  }
+
+  const dress: Record<SkinId, () => void> = {
+    classic: () => {},
+    // The Command-style map (mockup Polities B): colour over the painted land, a light band inside each border.
+    painted: () => {
+      host.painted(true);
+      if (map.getLayer('painted-places')) map.setLayoutProperty('painted-places', 'visibility', 'none');
+      paint('polity-fill', 'fill-opacity', 0.6);
+      paint('polity-line', 'line-color', '#141018'); paint('polity-line', 'line-opacity', 0.85); paint('polity-line', 'line-dasharray', [1, 0]);
+      paint('polity-line', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 1.4, 9, 2.6]);
+      paint('polity-realm-casing', 'line-opacity', 0); paint('polity-realm-line', 'line-dasharray', [1, 0]);
+      addLine('skin-band', 'polity-line', {
+        'line-color': '#fff6da', 'line-opacity': 0.42, 'line-blur': 3,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2, 4, 6, 9, 12], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1, 4, 3, 9, 6],
+      });
+    },
+    // The engraved atlas (mockup Polities A): parchment, pale sea, a band of each realm's colour inside its border.
+    atlas: () => {
+      paint('sea', 'background-color', '#dbe9ea'); paint('land-fill', 'fill-color', '#fbf8ef'); paint('land-fill', 'fill-opacity', 1);
+      paint('lake-fill', 'fill-color', '#dbe9ea'); paint('lake-line', 'line-color', '#4a8496'); paint('river-line', 'line-color', '#4a8496'); paint('river-line', 'line-opacity', 0.7);
+      paint('land-coast', 'line-color', '#2f4d58'); paint('land-coast', 'line-opacity', 1);
+      paint('polity-fill', 'fill-opacity', 0.2);
+      paint('polity-line', 'line-color', '#4b3b34'); paint('polity-line', 'line-opacity', 0.9); paint('polity-line', 'line-dasharray', [5, 2, 1, 2]);
+      paint('polity-realm-casing', 'line-opacity', 0); paint('polity-realm-line', 'line-color', '#2b2422');
+      addLine('skin-band', 'polity-line', {
+        'line-color': ['get', 'c'], 'line-opacity': 0.62,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 8, 9, 14], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 4, 4, 9, 7],
+      });
+    },
+    // Peoples B: soft washes that bleed at their edges, on white paper.
+    watercolour: () => {
+      if (!map.hasImage('skin-paper')) map.addImage('skin-paper', paper(), { pixelRatio: 2 });
+      paint('sea', 'background-color', '#e6eef1'); paint('land-fill', 'fill-pattern', 'skin-paper'); paint('land-fill', 'fill-opacity', 1);
+      paint('lake-fill', 'fill-color', '#e6eef1'); paint('river-line', 'line-opacity', 0.3); paint('land-coast', 'line-color', '#3c4854'); paint('land-coast', 'line-opacity', 0.55);
+      paint('civilization-fill', 'fill-opacity', host.fade(0.4));
+      paint('civilization-casing', 'line-color', ['get', 'c']); paint('civilization-casing', 'line-blur', 9); paint('civilization-casing', 'line-opacity', host.fade(0.55));
+      paint('civilization-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 7, 4, 16, 9, 30]);
+      paint('civilization-line', 'line-color', ['get', 'c']); paint('civilization-line', 'line-opacity', host.fade(0.7));
+    },
+    // Societies B: a transit map. Curved lines cased in white over the faint area paints.
+    transit: () => {
+      paint('sea', 'background-color', '#dcebf3'); paint('land-fill', 'fill-color', '#ffffff'); paint('land-fill', 'fill-opacity', 1);
+      paint('lake-fill', 'fill-color', '#dcebf3'); paint('lake-line', 'line-color', '#bcd2de'); paint('river-line', 'line-opacity', 0.25);
+      paint('land-coast', 'line-color', '#9fbccd');
+      paint('ctrl-fill', 'fill-opacity', ['*', 0.55, ['to-number', ['coalesce', ['feature-state', 'ctrlOp'], 0]]]);
+      paint('soc-zone-fill', 'fill-opacity', 0.2); paint('soc-zone-line', 'line-opacity', 0.35);
+      paint('soc-route-casing', 'line-color', '#ffffff'); paint('soc-route-casing', 'line-opacity', 1);
+      paint('soc-route-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 4.5, 5, 9, 9, 13]);
+      for (const id of ['soc-route', 'soc-route-sea']) paint(id, 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 2.4, 5, 5.2, 9, 8]);
+      paint('soc-node', 'circle-color', '#ffffff'); paint('soc-node', 'circle-stroke-color', '#15202b');
+      paint('soc-node', 'circle-stroke-width', ['interpolate', ['linear'], ['zoom'], 1, 1.4, 6, 3]);
+      const real = host.societies();
+      (map.getSource('societies') as GeoJSONSource | undefined)?.setData({
+        type: 'FeatureCollection',
+        features: real.features.map((f) => (f.geometry?.type === 'LineString' && f.properties?.t === 'r' ? { ...f, geometry: { type: 'LineString' as const, coordinates: curve(f.geometry.coordinates) } } : f)),
+      });
+      curved = true;
+    },
+    // Worldviews A, used for ideologies: saturated panes, heavy lead, a lit edge inside each pane.
+    glass: () => {
+      if (!map.hasImage('skin-lead')) map.addImage('skin-lead', lead(), { pixelRatio: 2 });
+      paint('sea', 'background-color', '#0e2444'); paint('land-fill', 'fill-color', '#2a2a3a'); paint('lake-fill', 'fill-color', '#0e2444');
+      paint('river-line', 'line-opacity', 0); paint('land-coast', 'line-color', '#080a12'); paint('land-coast', 'line-width', 4);
+      paint('ideo-fill', 'fill-color', ['to-color', ['coalesce', ['feature-state', 'ideoGlass'], '#4a4d63']]);
+      paint('ideo-fill', 'fill-opacity', ['case', ['>', ['to-number', ['coalesce', ['feature-state', 'ideoOp'], 0]], 0], 1, 0]);
+      addLine('skin-glow', 'ideo-line', {
+        'line-color': '#fff4d6', 'line-opacity': 0.35, 'line-blur': 7,
+        'line-width': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 10, 9, 22], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 4, 5, 9, 11],
+      });
+      map.addLayer({ id: 'skin-lead', type: 'fill', source: 'polities', 'source-layer': 'polities', filter: host.polityFilter(), paint: { 'fill-pattern': 'skin-lead' } }, map.getLayer('ideo-line') ? 'ideo-line' : undefined);
+      added.push('skin-lead');
+      paint('ideo-line', 'line-color', '#080a12'); paint('ideo-line', 'line-opacity', 1);
+      paint('ideo-line', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 1.4, 4, 3.6, 9, 6]);
+    },
+    // Worldviews in the manner of the present Societies lens: faint washes over the plain land.
+    washes: () => {
+      paint('world-fill', 'fill-opacity', ['*', 0.36, ['to-number', ['coalesce', ['feature-state', 'worldOp'], 0]]]);
+      paint('world-line', 'line-opacity', 0.28);
+    },
+  };
+
+  function choices(): { id: SkinId; name: string }[] { return STYLES[target] ?? []; }
+  function chosen(): SkinId {
+    let kept: string | null = null;
+    try { kept = localStorage.getItem(`uob-style-${target}`); } catch { /* private browsing */ }
+    return choices().find((c) => c.id === kept)?.id ?? choices()[0]?.id ?? 'classic';
+  }
+  function chooser(): void {
+    const list = choices();
+    bar.hidden = list.length < 2;
+    if (bar.hidden) return;
+    const current = chosen();
+    bar.innerHTML = `<span>Style</span>${list.map((c) => `<button type="button" data-skin="${c.id}" aria-pressed="${c.id === current}">${c.name}</button>`).join('')}`;
+  }
+  /** Take the style off, before something else restyles the map (a mode or lens change). */
+  function off(): void {
+    const wasPainted = applied.endsWith('|painted');
+    revert();
+    applied = '';
+    // Only take the painted world away if a style put it there.
+    if (wasPainted && host.mode() !== 'world') host.painted(false);
+  }
+  /** Draw the map as the mode and lens now ask. */
+  function sync(): void {
+    const mode = host.mode();
+    target = mode === 'grand' ? 'grand' : mode === 'learn' ? host.lens() : '';
+    const skin = choices().length ? chosen() : 'classic', wanted = `${target}|${skin}`;
+    chooser();
+    if (wanted === applied) return;
+    off();
+    applied = wanted;
+    if (skin === 'classic') return;
+    document.body.dataset.skin = skin;
+    dress[skin]();
+  }
+
+  bar.addEventListener('click', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-skin]');
+    if (!button) return;
+    try { localStorage.setItem(`uob-style-${target}`, button.dataset.skin!); } catch { /* not remembered */ }
+    sync();
+  });
+  return { sync, off };
+}

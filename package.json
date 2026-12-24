@@ -31,6 +31,7 @@
     "data:painted": "python3 data/build-painted.py",
     "test:conquest-hex": "node data/test-conquest.mjs",
     "test:march": "node data/test-march.mjs",
+    "test:grand": "node data/test-grand.mjs",
     "test:occupation": "node data/test-occupation.mjs",
     "data:history": "node data/import-history-eras.mjs",
     "test:history": "node data/test-history-eras.mjs"

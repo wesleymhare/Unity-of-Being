@@ -1,0 +1,19 @@
+/* The map style chooser (src/skins.ts), under the top bar. */
+#style-switch { position: fixed; left: 50%; transform: translateX(-50%); top: calc(66px + var(--edit-h, 0px)); z-index: 12; display: flex; align-items: center; gap: 2px; padding: 3px 4px 3px 10px;
+  border: 1px solid var(--line, #2c3845); border-radius: 10px; background: #161d24f0; box-shadow: 0 3px 14px #0005; font: 600 12.5px/1 system-ui, sans-serif; color: var(--text, #eee6d5); white-space: nowrap; }
+#style-switch[hidden] { display: none; }
+#style-switch > span { margin-right: 6px; opacity: .65; font-weight: 500; }
+#style-switch button { height: 28px; padding: 0 11px; border: 0; border-radius: 7px; background: none; color: inherit; font: inherit; cursor: pointer; }
+#style-switch button:hover { background: #26323c; }
+#style-switch button[aria-pressed="true"] { background: var(--brass, #c8a45c); color: #1a130a; }
+@media (max-width: 760px) { #style-switch { top: calc(60px + var(--edit-h, 0px)); max-width: calc(100vw - 16px); overflow-x: auto; } #style-switch > span { display: none; } }
+/* A style that brings the painted world in does not bring its painting tools. */
+body[data-mode="learn"] #painted-options, body[data-mode="grand"] #painted-options { display: none; }
+/* The atlas letters its names like an engraved map. */
+body[data-skin="atlas"] .poly-label { font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; font-variant: small-caps; letter-spacing: .08em; }
+/* The pale styles letter their names dark on a light halo. */
+body[data-skin="atlas"] .poly-label, body[data-skin="watercolour"] .poly-label, body[data-skin="transit"] .poly-label, body[data-skin="washes"] .poly-label {
+  color: #26242a; text-shadow: -1px -1px 0 #ffffffd0, 1px -1px 0 #ffffffd0, -1px 1px 0 #ffffffd0, 1px 1px 0 #ffffffd0, 0 0 5px #fff; }
+body[data-skin="watercolour"] .poly-label { font-style: italic; }
+body[data-skin="atlas"] .poly-label:hover, body[data-skin="atlas"] .poly-label.selected, body[data-skin="watercolour"] .poly-label:hover, body[data-skin="watercolour"] .poly-label.selected,
+body[data-skin="transit"] .poly-label:hover, body[data-skin="transit"] .poly-label.selected, body[data-skin="washes"] .poly-label:hover, body[data-skin="washes"] .poly-label.selected { color: #8a4b12; }

@@ -164,3 +164,6 @@ button.st-stat:hover, .st-clock button:hover:not(:disabled) { background: rgba(2
   #st-eye { top: 38%; }
 }
 @media (prefers-reduced-motion: reduce) { .st-pic { transition: none; } }
+
+/* Play (the top bar's switch): nothing that builds. */
+#street.st-play :is(#st-modes, #st-undo, #st-redo, #st-raze, #st-pack, #st-hints) { display: none !important; }

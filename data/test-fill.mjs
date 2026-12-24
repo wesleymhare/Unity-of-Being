@@ -149,7 +149,7 @@ const button = id => {
 // Owner, 24 Dec 2026: "move biomes back into learn". It was a separate mode for a few hours on 23 Dec.
 const learnList = read('index.html').split('id="learn-slot"')[1].split('id="turns-slot"')[0];
 for (const lens of ['polities', 'peoples', 'societies', 'ideologies', 'worldviews', 'biomes']) check(new RegExp(`data-lens="${lens}"(?![^>]*hidden)`).test(learnList), `Learn lists ${lens}`);
-for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'street-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'street-btn', 'conquest-btn', 'edit-btn', 'way-play', 'way-edit', 'way-note', 'painted-build', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
 globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
 try {
@@ -157,17 +157,25 @@ try {
   const pressed = (id, on) => el(id).setAttribute('aria-pressed', String(on));
   const is = id => el(id).getAttribute('aria-pressed') === 'true';
   const view = name => { pressed('map-btn', name === 'map'); pressed('painted-btn', name === 'painted'); pressed('tiles-btn', name === 'tiles'); };
-  for (const id of ['edit-btn', 'conquest-btn']) el(id).addEventListener('click', () => pressed(id, !is(id)));
+  for (const id of ['edit-btn', 'conquest-btn', 'painted-build']) el(id).addEventListener('click', () => pressed(id, !is(id)));
   for (const name of ['map', 'painted', 'tiles']) el(`${name}-btn`).addEventListener('click', () => view(name));
   let invalidated = 0;
   const modes = initModes(() => invalidated++);
   const lensBeside = id => !el('lens-menu').hidden && el('lens-menu').follows === id;
-  check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && lensBeside('learn-slot'), 'Learn starts on the map with its lens menu and no game or editing tools');
+  check(modes.mode() === 'learn' && el('view-switch').hidden && modes.way() === 'look' && el('way-note').hidden && lensBeside('learn-slot'), 'Learn starts on the map with its lens menu, neither played nor edited');
+  for (const [mode, id] of [['learn', 'learn-btn'], ['turns', 'turns-btn'], ['world', 'world-btn']]) {
+    el(id).click();
+    el('way-play').click(); check(modes.mode() === mode && modes.way() === 'play' && is('conquest-btn') && !is('edit-btn') && is('way-play'), `${mode}: Play starts a conquest without leaving the mode`);
+    check(el('way-note').hidden === (mode !== 'learn'), `${mode}: the what-if note shows in Learn only`);
+    el('way-edit').click(); check(modes.mode() === mode && modes.way() === 'edit' && !is('conquest-btn') && is('edit-btn') && is('painted-build') === (mode === 'world'), `${mode}: Edit ends the game and opens the editor`);
+    el('way-edit').click(); check(modes.way() === 'look' && !is('edit-btn') && !is('painted-build'), `${mode}: pressing Edit again stops editing`);
+  }
+  el('learn-btn').click(); invalidated = 0;
   el('turns-btn').click();
-  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu and Conquest');
+  check(modes.mode() === 'turns' && is('tiles-btn') && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
-  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('view-switch').hidden && el('lens-menu').hidden, 'Painted ends a conquest, paints and has no lens menu');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
   check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-slot') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');

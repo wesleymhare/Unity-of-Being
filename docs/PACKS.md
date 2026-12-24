@@ -24,4 +24,4 @@ historical data is under other people's terms, so keep packs to art.
 
 ## Not built
 
-Worldbuild packs (map tile styles).
+Painted packs (map tile styles).

@@ -1,4 +1,26 @@
-# Modes: Learn, Turn-based, Worldbuild (owner, 22 Dec 2026)
+# Modes: Learn, Tile mode, Painted, Street
+
+## Play and Edit in every mode (owner, 24 Dec 2026)
+
+Owner: "rename worldbuild to painted. make a play/edit toggle for every mode for worldbuilding and easy playing" and "make
+sure every UoB mode is editable and playable". This supersedes the Tools column and the separate Conquest and Edit
+buttons below. One Play / Edit switch sits in the top bar; pressing the lit side again stops it.
+
+| Mode | Play | Edit |
+| --- | --- | --- |
+| **Learn** | conquest on the map, from the shown year | alt-history of polities and provinces, on the map |
+| **Tile mode** | conquest on the board | give tiles away, move capitals, set happiness |
+| **Painted** (was Worldbuild; id still `world`) | conquest over the painted world | the same editor, plus the painting tools |
+| **Street** | building tools put away; pick people and send them places | the city builder (how it opens) |
+
+- **Learn stays historical.** It no longer draws a saved alt-history world unless its editor is open; closing the editor or
+  the game brings the real record back, and a note says "not history" meanwhile. Editing covers polities and provinces only:
+  Peoples, Societies, Ideologies, Worldviews and Biomes cannot be edited yet.
+- Changing mode ends a game (it is not saved) and shuts the editor. Pressing Edit during a game ends it too.
+- Code: `src/modes.ts`. `conquest-btn` and `edit-btn` stay in the page, hidden; the switch presses them. `body[data-way]` is
+  `look`, `play` or `edit`. Tests: `data/test-fill.mjs`.
+
+## The modes (owner, 22 Dec 2026)
 
 Owner: "maybe get rid of play mode and we'll just make tile mode a mode called turn-based we'll make painted a mode
 calleed worldbuild, and learn will be the deafult mode with historical data. other modes will have gusteimates for

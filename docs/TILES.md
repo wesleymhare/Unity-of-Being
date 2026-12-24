@@ -11,6 +11,23 @@ dropdown lists the tile lenses (Polities, Terrain, Population, Per person, Food,
 the yield-numbers box, and opening Tiles returns the map underneath to the Polities lens. The legend card
 sits top left; panels start below the switch. Code: `src/topbar.ts`, `topbar.css`.
 
+## The look of the land (owner, 24 Dec 2026: "make the tile mod look more Civvy - the tiles themselves, not the UI")
+
+Bright, painterly hexes seen at a slant, after Civilization VI's board (the reference; every shape is drawn by our own code,
+nothing is copied). The panels, banners, lenses and markers were left alone.
+
+- `src/hex/lands.ts` decides **what** each tile shows: 22 kinds of land (grassland, lush grassland, plains, savanna, steppe, dry scrub,
+  moor, high meadow, desert, dunes, stony desert, red desert, oasis, floodplain, tundra, snow, woods, taiga, rainforest, marsh, mangrove, lake), each flat, hilly
+  or mountainous; 47 real volcanoes; reefs, sea ice and kelp. From climate, plants, height, rivers and ecoregion. Oases, dunes, reefs and
+  farms are placed by rule for looks, not from records.
+- `src/hex/scenery.ts` **draws** them, plus beaches and four depths of sea. Pictures come in three sizes by zoom (`@s`, `@m`, `@l`).
+- **Cities**: seven ages (ancient, classical, medieval, early modern, industrial, modern, today), six ways of building (western, dry lands, Indian,
+  East Asian, African, American) and five sizes, measured against the towns of their own age.
+- **Sprawl**: a city covers up to about 14 tiles round it, more with people and in later ages, and one more where its influence is 75% or
+  over. It prefers flat ground, water and its own country's land, and never covers another city. A town with no recorded figure is sized from
+  a guessed share of its tile's people. Looks only: yields, people and owners do not change.
+- Pictures without a browser: `node data/tile-picture.mjs <out.png> <longitude> <latitude> <year> [tiles across]`, or `lands`, `cities`, `sprawl`.
+
 ## Files
 | File | What it is |
 |---|---|

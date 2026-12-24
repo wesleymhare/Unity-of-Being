@@ -1,4 +1,4 @@
-/* Top bar: lens dropdown, the mode buttons, and the Worldbuild view switch (src/topbar.ts, src/modes.ts). */
+/* Top bar: lens dropdown, the mode buttons, and Painted's view switch (src/topbar.ts, src/modes.ts). */
 /* header#topbar: outranks the base rule in style.css whatever the load order. */
 header#topbar { z-index: 45; gap: 12px; }
 
@@ -24,7 +24,15 @@ header#topbar { z-index: 45; gap: 12px; }
   font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 #topbar .top-btn:hover, #topbar .top-btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass-lt); }
 #topbar #learn-slot { margin-left: auto; }
-#topbar #edit-btn.on-branch { color: #ffd98a; border-color: #d99a2b; }
+/* Play or Edit, in every mode (src/modes.ts). */
+#way-switch { display: flex; gap: 2px; height: 34px; padding: 2px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 9px; background: #161d24; }
+#way-switch button { padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--text); font: 600 13px/1 system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+#way-switch button:hover { background: #26323c; }
+#way-switch button[aria-pressed="true"] { background: var(--brass); color: #1a130a; }
+#way-switch #way-edit.on-branch:not([aria-pressed="true"]) { color: #ffd98a; }
+/* The painting tools belong to Edit. */
+body:not([data-way="edit"]) #painted-build { display: none; }
+div#way-note { top: calc(64px + var(--edit-h, 0px)); }
 /* A mode's lens list drops down under its button (src/modes.ts moves the menu into that button's slot). */
 .mode-slot { position: relative; }
 .mode-slot .lens-menu { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); }
@@ -43,11 +51,13 @@ header#topbar { z-index: 45; gap: 12px; }
 @media (max-width: 760px) {
   header#topbar { gap: 7px; padding: 0 8px; }
   #topbar .top-btn { padding: 0 10px; }
+  #way-switch button { padding: 0 9px; }
+  .way-txt { display: none; }
   header#topbar .help-btn { margin-left: 0; }
   #topbar .top-btn.planned { display: none; }
   #view-switch { right: 8px; top: calc(60px + var(--edit-h, 0px)); }
   /* The alt-history tag moves to the bottom so it does not sit under the switch. */
-  div.alt-tag { top: auto; bottom: calc(var(--tl-h) + 8px); }
+  div.alt-tag, div#way-note { top: auto; bottom: calc(var(--tl-h) + 8px); }
 }
 @media (max-width: 420px) {
   .brand { display: none; }

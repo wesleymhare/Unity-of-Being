@@ -1,5 +1,5 @@
 /**
- * Worldbuild's painting tools (docs/PAINTED.md): brushes for country, coasts, heights and woods, lines for rivers,
+ * The Painted mode's painting tools (docs/PAINTED.md): brushes for country, coasts, heights and woods, lines for rivers,
  * roads and walls, and pictures and names to set down. Everything becomes a mark (src/painted/marks.ts) on the
  * world being edited; the painter draws it. This file owns the panel, the pointer and the outline drawn while a
  * stroke is waiting for its paint.

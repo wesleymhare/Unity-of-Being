@@ -33,9 +33,14 @@
     <div id="turns-slot" class="mode-slot">
     <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Tile mode: the year as a hex board, with conquest" title="Tile mode: the year as a hex board, with conquest"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Tile mode</span><span class="top-caret" aria-hidden="true">▾</span></button>
     </div>
-    <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Worldbuild: the painted world and your own alt-history" title="Worldbuild: the painted world and your own alt-history"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Worldbuild</span></button>
+    <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Painted: a hand-painted world to shape or conquer" title="Painted: a hand-painted world to shape or conquer"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Painted</span></button>
     <button id="street-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Street" title="Street: build a small city"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>
     <button id="text-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Text: not built yet" title="Text: not built yet"><span class="top-ico" aria-hidden="true">¶</span><span class="top-txt">Text</span></button>
+    <div id="way-switch" role="group" aria-label="Play or edit">
+      <button id="way-play" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> <span class="way-txt">Play</span></button>
+      <button id="way-edit" type="button" aria-pressed="false"><span aria-hidden="true">✎</span> <span class="way-txt">Edit</span></button>
+    </div>
+    <!-- Pressed by the Play and Edit switch (src/modes.ts); not shown. -->
     <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
     <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
     <button id="help-btn" class="help-btn" type="button" aria-label="Help and sources" aria-expanded="false" aria-controls="help">?</button>
@@ -168,6 +173,7 @@
   </aside>
 
   <div id="alt-tag" class="alt-tag" hidden></div>
+  <div id="way-note" class="alt-tag" role="status" hidden></div>
   <section id="edit" class="edit" aria-label="Edit mode" hidden>
     <div class="edit-bar">
       <span class="edit-badge">✎ Alt-history</span>
@@ -235,7 +241,7 @@
         <li>Zoom in to see the provinces inside big polities and local identities inside peoples.</li>
         <li>In Societies, click a kind in the legend to hide or show it.</li>
         <li>In Peoples, a click lists every identity you stand inside; none sits above the others.</li>
-        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board, where <b>Conquest</b> starts a real-time game: pick a nation, then click land to attack it. <b>Worldbuild</b> paints the world, and its <b>Edit</b> button opens alt-history worlds: rename, recolour, change the years of, or remove a polity, and save the world in your browser. <b>Street</b> is a small city builder: lay streets, zone land, add services and parks, and watch the town grow, or build a house by hand, wall by wall. Press a person to send them somewhere, and drag the time slider for dusk and night (everything in it is invented). <b>Text</b> is planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
+        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board. <b>Painted</b> shows it as a hand-painted world. <b>Play</b> starts a real-time conquest from the shown year in any of the three: pick a nation, then click land to attack it. <b>Edit</b> opens your own alt-history worlds, saved in your browser: rename, recolour, change the years of, split or remove a polity, give tiles away in Tile mode, and paint coasts, towns and landmarks in Painted. Learn always goes back to the real record when you stop. <b>Street</b> is a small city: <b>Play</b> to walk its people about, <b>Edit</b> to lay streets, zone land, add services and parks, and watch the town grow, or build a house by hand, wall by wall. Press a person to send them somewhere, and drag the time slider for dusk and night (everything in it is invented). <b>Text</b> is planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
       </ul>
       <h3>Sources</h3>
       <ul class="sources">

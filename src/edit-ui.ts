@@ -38,11 +38,13 @@ export interface EditHost {
   /** Called whenever the current branch is drawn (tile edits and capitals live on it). */
   onBranch?(branch: Branch | null): void;
   highlight(k: number | null): void;
+  /** Learn: the real record only, unless the editor is open. */
+  historyOnly(): boolean;
 }
 
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-export function initEditUi(host: EditHost): { toggle(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null; editTiles(change: (branch: Branch) => void): Promise<void> } {
+export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null; editTiles(change: (branch: Branch) => void): Promise<void> } {
   const panel = $('edit');
   const tag = $('alt-tag');
   const select = $<HTMLSelectElement>('edit-branch');
@@ -70,13 +72,15 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
   let selected: RealRecord | null = null;
   let open = false;
 
+  /** The world being shown: none in Learn while the editor is shut. */
+  const shown = (): Branch | null => (host.historyOnly() && !open ? null : current);
   const say = (text: string): void => { status.textContent = text; status.hidden = !text; };
 
   /** Overrides of the current branch as {record index: override}, dropping keys that no longer exist. */
   function opsByIndex(): Map<number, Override> {
-    const out = new Map<number, Override>();
-    if (!current) return out;
-    for (const [key, o] of Object.entries(current.ops)) {
+    const out = new Map<number, Override>(), world = shown();
+    if (!world) return out;
+    for (const [key, o] of Object.entries(world.ops)) {
       const k = keyToK.get(key);
       if (k !== undefined) out.set(k, o);
     }
@@ -84,14 +88,14 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
   }
 
   function redraw(): void {
-    host.onBranch?.(current);
+    host.onBranch?.(shown());
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
     const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + (current.marks?.length ?? 0) : 0;
-    tag.hidden = !current || open;
+    tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
-    $('edit-btn').classList.toggle('on-branch', !!current);
+    $('way-edit').classList.toggle('on-branch', !!shown());
   }
 
   function fillSelect(): void {
@@ -350,7 +354,9 @@ export function initEditUi(host: EditHost): { toggle(): void; select(k: number |
   const api = {
     /** Whether the edit panel is open (edit mode on). */
     isOpen: () => open,
-    branch: () => current,
+    branch: shown,
+    /** Another mode: show or put away the world. */
+    refresh: redraw,
     /** Change the current branch's tile edits (creating a branch if there is none), then save and redraw. */
     editTiles: async (change: (branch: Branch) => void): Promise<void> => {
       const branch = await ensureBranch();

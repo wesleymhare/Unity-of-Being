@@ -43,13 +43,16 @@ const channels = (c: string): number[] => [1, 3, 5].map((i) => parseInt(c.slice(
 const NEED_NAMES = { rest: 'Rest', food: 'Food', fun: 'Fun', company: 'Company' };
 const STYLES = [{ id: '', name: 'Today' }, ...AGES, ...PACKS];
 
-let show: ((on: boolean) => void) | null = null;
-export function showStreet(on: boolean): void {
+let show: ((on: boolean, way: Way) => void) | null = null;
+export function showStreet(on: boolean, way: Way = 'edit'): void {
   if (!show && !on) return;
-  (show ??= build())(on);
+  (show ??= build())(on, way);
 }
 
-function build(): (on: boolean) => void {
+/** Edit has every building tool; Play puts them away and leaves the people, the clock and the view. */
+export type Way = 'play' | 'edit';
+
+function build(): (on: boolean, way: Way) => void {
   const root = document.createElement('section');
   root.id = 'street'; root.hidden = true; root.setAttribute('aria-label', 'Street: city builder');
   const round = (kind: string, name: string, pic = ''): string => `<button type="button" data-${kind}="${name}" aria-pressed="false" style="--ring:${RING[name]}"><span class="st-pic">${pic}</span><em>${name}</em></button>`;
@@ -267,6 +270,15 @@ function build(): (on: boolean) => void {
     if (mode === 'hand') { paintPictures([...Object.values(TABS), 'thing:sofa', 'thing:tv']); $('[data-tab="Rooms"] .st-pic').innerHTML = ROOM_ICON; for (const [t, m] of Object.entries(TABS)) $(`[data-tab="${t}"] .st-pic`).innerHTML = image(m); chooseTab('Walls'); if (view.far() > 16) view.zoom(12 / view.far()); }
     if (mode === 'people') { tray.hidden = false; list(); }
     cut();
+  }
+  let way: Way = 'edit';
+  function setWay(next: Way): void {
+    if (next === way) return;
+    way = next; root.classList.toggle('st-play', way === 'play');
+    chosen = null; meet(null); info.hidden = true; toggleSheet(false); togglePacks(false);
+    if (way === 'play') $('#st-hints').hidden = true;
+    chooseMode(way === 'play' ? 'people' : 'town');
+    if (way === 'play' && !speed) pace(1);
   }
   $('#st-modes').addEventListener('click', (e) => { const m = (e.target as HTMLElement).dataset.mode as Mode | undefined; if (m && m !== mode) chooseMode(m); });
   $('#st-bar').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-group]'); if (b) choose(group === b.dataset.group ? null : (b.dataset.group as Group)); });
@@ -511,7 +523,7 @@ function build(): (on: boolean) => void {
     if (!active || (target !== document.body && !root.contains(target))) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) { if (e.key === 'Enter' || e.key === 'Escape') target.blur(); if (target !== timeBar || /^(Arrow|Home|End|Page)/.test(e.key)) return; }
     const key = e.key.toLowerCase(), step = 60;
-    if (e.ctrlKey || e.metaKey) { if (key === 'z' && !e.shiftKey) undo(); else if (key === 'y' || key === 'z') redo(); else return; }
+    if (e.ctrlKey || e.metaKey) { if (way === 'play') return; if (key === 'z' && !e.shiftKey) undo(); else if (key === 'y' || key === 'z') redo(); else return; }
     else if (key === 'escape') { if (!sheet.hidden) toggleSheet(false); else if (!packs.hidden) togglePacks(false); else if (tool) pick(null); else if (piece) pickPiece(null); else if (plan || copying) pickPlan(null); else if ($<HTMLInputElement>('#st-find').value) choose(null); else if (group) choose(null); else if (tab) chooseTab(null); else if (root.classList.contains('st-bare')) bare(false); else { chosen = null; meet(null); info.hidden = true; } }
     else if (key === ' ' && target.tagName !== 'BUTTON') pace(speed ? 0 : 1);
     else if (key === 'r' && mode === 'hand') spinPiece();
@@ -594,7 +606,7 @@ function build(): (on: boolean) => void {
   new ResizeObserver(() => { if (active) view.resize(); }).observe(canvas);
 
   let started = false, toured = false;
-  return (on) => {
+  return (on, next) => {
     active = on; root.hidden = !on;
     if (!on) { save(); keepHour(); run(); return; }
     view.resize();
@@ -606,6 +618,6 @@ function build(): (on: boolean) => void {
       invite().catch((error: unknown) => console.warn('Street: the peds did not load', error));
     }
     if ($('#st-hints').hidden && mapCard.hidden && innerWidth >= 1000 && !toured) showMap(true); toured = true;
-    pace(speed); stats();
+    pace(speed); stats(); setWay(next);
   };
 }

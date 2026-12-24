@@ -38,7 +38,7 @@ export interface Branch {
   capitals?: Record<string, number>;
   /** Tiles set to another happiness than the 50% everything starts at, keyed by hex index. */
   happiness?: Record<string, Mood>;
-  /** Painted by hand in Worldbuild: country, coasts, towns, landmarks and names, in the order they were made. */
+  /** Painted by hand in Painted: country, coasts, towns, landmarks and names, in the order they were made. */
   marks?: Mark[];
 }
 

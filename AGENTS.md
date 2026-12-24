@@ -10,7 +10,7 @@ change nothing else; they report a city problem in PROGRESS.md instead of fixing
 
 ## Modes (owner, 30 Nov 2026)
 
-**Owner, 22 Dec 2026: the modes are Learn (default), Turn-based (renamed Tile mode, 23 Dec 2026) and Worldbuild; Play is gone. Street is a city builder ([docs/STREET.md](docs/STREET.md)); Text is planned.** Learn shows the sources' own figures again, without game values or AI fills. Read the top of [docs/MODES.md](docs/MODES.md); it supersedes the Play wording and the Unknown gate below. Era content for Text: [data/era-packs/README.md](data/era-packs/README.md).
+**Owner, 24 Dec 2026: Worldbuild is renamed Painted, and every mode has Play and Edit ([docs/MODES.md](docs/MODES.md), top).** **Owner, 22 Dec 2026: the modes are Learn (default), Turn-based (renamed Tile mode, 23 Dec 2026) and Worldbuild; Play is gone. Street is a city builder ([docs/STREET.md](docs/STREET.md)); Text is planned.** Learn shows the sources' own figures again, without game values or AI fills. Read the top of [docs/MODES.md](docs/MODES.md); it supersedes the Play wording and the Unknown gate below. Era content for Text: [data/era-packs/README.md](data/era-packs/README.md).
 
 **Owner, 16 Dec 2026: Learn must be historical, with no guesstimates.** Supersedes the population/grid and all-lenses permissions below. Read docs/MODES.md, "Historical-only Learn" before changing Learn. Never fill its gaps from Play formulas, grid sums, interpolations, AI replies, economic conversions or heuristic classifications. Unaudited quantities read Unknown. Keep the display gate in src/learn.ts; do not mark a source observation reviewed without checking its source, date, scope and whether it is modeled/estimated.
 

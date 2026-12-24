@@ -31,5 +31,5 @@ Save accepted outcomes and the next step in the existing project records, then r
 
 ## Modes and era packs (22 Dec 2026)
 
-- [docs/MODES.md](docs/MODES.md): Learn, Tile mode, Worldbuild; Street and Text planned. Read before changing a mode or Learn.
+- [docs/MODES.md](docs/MODES.md): Learn, Tile mode, Painted and Street, each with Play and Edit; Text planned. Read before changing a mode or Learn.
 - [data/era-packs/README.md](data/era-packs/README.md): the per-era Invisible Hand frame.

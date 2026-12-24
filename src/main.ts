@@ -10,9 +10,7 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
-import { FIXED_YEAR, initModes } from './modes.ts';
-import { initEmbed } from './embed.ts';
-import { initTown, TOWN } from './town.ts';
+import { initModes } from './modes.ts';
 import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
 import { fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
@@ -163,16 +161,12 @@ const THEME_FILLS: [ThemeLens, string, string][] = [
   ['societies', 'ctrl-fill', 'ctrl'],
 ];
 
-/** Learn, Biomes, Street and Text show sourced history only: no game values, provinces or puppets. */
-function historicalMode(): boolean { return !['turns', 'world'].includes(document.body.dataset.mode ?? 'learn'); }
-
 const params = new URLSearchParams(location.hash.replace(/^#/, ''));
 const num = (key: string, fallback: number): number => {
   const value = Number.parseFloat(params.get(key) ?? '');
   return Number.isFinite(value) ? value : fallback;
 };
-// Layer test (owner, 23 Dec 2026): the site opens on Moorpark today unless the link says otherwise.
-let year = clamp(Math.round(num('year', 2026)), MIN_YEAR, MAX_YEAR);
+let year = clamp(Math.round(num('year', 150)), MIN_YEAR, MAX_YEAR);
 // Old links used lens=civilizations; the lens is called Peoples since 13 Nov 2026.
 const requestedLens = (params.get('lens') === 'civilizations' ? 'peoples' : params.get('lens')) as Lens | null;
 let activeLens: Lens = requestedLens && LENSES.includes(requestedLens) ? requestedLens : 'polities';
@@ -308,10 +302,10 @@ const map = new maplibregl.Map({
     sources: {},
     layers: [{ id: 'sea', type: 'background', paint: { 'background-color': '#2f4756' } }],
   },
-  center: [num('lng', TOWN[0]), num('lat', TOWN[1])],
-  zoom: num('z', 12.5),
+  center: [num('lng', 20), num('lat', 38)],
+  zoom: num('z', 3),
   minZoom: 1,
-  maxZoom: 15,
+  maxZoom: 9,
   dragRotate: false,
   attributionControl: false,
 });
@@ -515,7 +509,7 @@ const polityLabels = new LabelLayer<Props>(map, (p, event) => {
     return;
   }
   // A polity with provinces lists them.
-  overlapSet = [p, ...subProps.filter((item) => !historicalMode() && item.p === p.n && activeAt(item))].slice(0, 60);
+  overlapSet = [p, ...subProps.filter((item) => document.body.dataset.mode !== 'learn' && item.p === p.n && activeAt(item))].slice(0, 60);
   openPanel(p);
 });
 const activeAt = (item: Props): boolean => item.s <= year && item.e >= year;
@@ -526,7 +520,7 @@ const subLabels = new LabelLayer<Props>(map, (p, event) => {
   openPanel(p);
 }, 1);
 subLabels.minZoom = SUB_ZOOM;
-subLabels.suppress = (f) => historicalMode() || mergedNames.includes(f.p as string);
+subLabels.suppress = (f) => document.body.dataset.mode === 'learn' || mergedNames.includes(f.p as string);
 const classLabels = (): boolean => activeLens === 'ideologies' || activeLens === 'worldviews';
 polityLabels.suppress = (f) => {
   if (classLabels()) {
@@ -535,7 +529,7 @@ polityLabels.suppress = (f) => {
     return !!f.g || themeVerdicts.get(f.k)?.theme.id === 'unclassified';
   }
   if (activeLens === 'polities' && mergedGone.has(f.k)) return true;
-  return !historicalMode() && map.getZoom() >= SUB_ZOOM && subParents.has(f.n);
+  return document.body.dataset.mode !== 'learn' && map.getZoom() >= SUB_ZOOM && subParents.has(f.n);
 };
 // Ideologies and Worldviews write the ideology or worldview on the map (hover shows the polity).
 polityLabels.text = (f) => (classLabels() ? themeVerdicts.get(f.k)?.theme.name ?? null : null);
@@ -1203,7 +1197,7 @@ function altsBlock(alts: NonNullable<ProfileRow['alts']>): HTMLElement {
 
 /** Learn is the default, also before the mode switch is wired; an open editor is never Learn. */
 function inLearn(): boolean {
-  return !editActive && historicalMode();
+  return !editActive && (document.body.dataset.mode ?? 'learn') === 'learn';
 }
 
 function drawSheet(groups: ProfileGroup[], fineText: string): void {
@@ -2049,7 +2043,7 @@ function openPanel(p: Props): void {
   pName.textContent = name;
   pName.title = name;
   // Puppets (src/hex/puppets.ts): a realm member names its overlord in the slider year.
-  const headId = !historicalMode() && activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
+  const headId = document.body.dataset.mode !== 'learn' && activeLens === 'polities' && !province && !p.g ? overlords(year, basePolityProps).get(p.q || p.n) : undefined;
   const head = headId === undefined ? undefined : basePolityProps.find((x) => !x.g && x.s <= year && year <= x.e && (x.q || x.n) === headId);
   pYears.textContent = province ? `Part of ${p.p} · ${p.era}` : head ? `Puppet of ${head.n} · ${fmtRange(p.s, p.e)}` : fmtRange(p.s, p.e);
   pKind.textContent = province ? 'Province' : civilizations ? 'People' : societies ? 'Society' : p.g ? 'Realm' : 'Polity';
@@ -2215,7 +2209,7 @@ function setLensVisibility(): void {
   for (const lens of LENSES) {
     const visibility = lens === activeLens ? 'visible' : 'none';
     for (const id of LENS_LAYERS[lens]) {
-      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', historicalMode() && id.startsWith('sub-') ? 'none' : visibility);
+      if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', document.body.dataset.mode === 'learn' && id.startsWith('sub-') ? 'none' : visibility);
     }
   }
 }
@@ -2234,8 +2228,7 @@ function updateLensButtons(): void {
 }
 
 function setLens(next: Lens): void {
-  const mode = document.body.dataset.mode ?? 'learn';
-  if (mode !== 'learn' && next !== 'polities' && !(mode === 'biomes' && next === 'biomes')) return;
+  if ((document.body.dataset.mode ?? 'learn') !== 'learn' && next !== 'polities') return;
   if (next === activeLens) return;
   // A running conquest shows polities only (owner, 27 Nov 2026).
   if (next !== 'polities' && conquest?.active()) return;
@@ -3188,19 +3181,7 @@ map.on('load', async () => {
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash() });
-    initTown(map, BASE);
-    const embed = initEmbed();
-    // Street and Text cover one year; the timeline goes back to where it was on leaving them.
-    let beforeFixed: number | null = null;
-    initModes((mode) => {
-      closePanel(); setLens('polities'); setLensVisibility(); relabel();
-      const fixed = FIXED_YEAR[mode];
-      if (fixed !== undefined) { beforeFixed ??= year; setYear(fixed); }
-      else if (beforeFixed !== null) { setYear(beforeFixed); beforeFixed = null; }
-      embed.show(mode);
-    }, activeLens === 'biomes' ? 'biomes' : 'learn');
-    // Back to Moorpark from anywhere. The tile board is too coarse for a town, so Tile mode stays further out.
-    $('place-btn').addEventListener('click', () => { setYear(2026); map.jumpTo({ center: TOWN, zoom: document.body.dataset.mode === 'turns' ? 8 : 13 }); });
+    initModes(() => { closePanel(); setLens('polities'); setLensVisibility(); relabel(); });
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);
     setYear(year);

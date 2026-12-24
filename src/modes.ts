@@ -1,40 +1,32 @@
 /**
- * The modes (docs/MODES.md). Layer test, owner 23 Dec 2026: "one place in every mode", Biomes as its own full
- * mode, Learn confined to human history, Street and Text on 2026 only for now.
+ * Learn, Tile mode and Worldbuild (owner, 22 Dec 2026: "get rid of play mode... make tile mode a mode called
+ * turn-based... painted a mode called worldbuild, and learn will be the default mode"; docs/MODES.md).
+ * Owner, 23 Dec 2026: Turn-based is renamed Tile mode (its attacks are real time); the id stays `turns`.
+ * Street and Text are named in the top bar and not built yet.
  *
- *   Learn       the map and its historical lenses (see src/learn.ts)
- *   Biomes      the map with the biome lens
- *   Tile mode   the tile board and its tile lenses, with the Conquest button (id stays `turns`)
- *   Worldbuild  the painted world with the Edit button (its Map/Painted/Tiles switch removed, owner 23 Dec 2026)
- *   Street      Third Place (src/embed.ts)
- *   Text        Invisible Hand (src/embed.ts)
+ * Each mode brings its own view, tools and lens list, which drops down under the mode's button:
+ *   Learn       the map, every map lens (historical; see src/learn.ts)
+ *   Tile mode   the tile board and its tile lenses (yields), with the Conquest button
+ *   Worldbuild  opens painted; Map, Painted and Tiles, no lens menu, with the Edit button
  */
-export type Mode = 'learn' | 'biomes' | 'turns' | 'world' | 'street' | 'text';
+export type Mode = 'learn' | 'turns' | 'world';
 
 const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
   learn: { painted: false, tiles: false },
-  biomes: { painted: false, tiles: false },
   turns: { painted: false, tiles: true },
-  world: { painted: true, tiles: false },
-  street: { painted: false, tiles: false },
-  text: { painted: false, tiles: false },
+  world: { painted: true, tiles: true },
 };
 
-/** The only year a mode covers, for modes that are not on the timeline yet. */
-export const FIXED_YEAR: Partial<Record<Mode, number>> = { street: 2026, text: 2026 };
-
-export function initModes(onChange: (mode: Mode) => void = () => {}, initial: Mode = 'learn'): { mode: () => Mode } {
+export function initModes(onChange: () => void = () => {}): { mode: () => Mode } {
   const byId = (id: string) => document.getElementById(id) as HTMLButtonElement;
-  const buttons: [HTMLButtonElement, Mode][] = [[byId('learn-btn'), 'learn'], [byId('biomes-btn'), 'biomes'], [byId('turns-btn'), 'turns'],
-    [byId('world-btn'), 'world'], [byId('street-btn'), 'street'], [byId('text-btn'), 'text']];
+  const learn = byId('learn-btn'), turns = byId('turns-btn'), world = byId('world-btn');
   const conquest = byId('conquest-btn'), edit = byId('edit-btn');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn');
   const viewSwitch = byId('view-switch'), lensMenu = byId('lens-menu');
   const learnSlot = byId('learn-slot'), turnsSlot = byId('turns-slot');
-  const biomeLens = byId('lens-biomes'), polityLens = byId('lens-polities');
   const pressed = (b: HTMLElement): boolean => b.getAttribute('aria-pressed') === 'true';
-  let chosen: Mode = initial;
-  let mode: Mode = initial;
+  let chosen: Mode = 'learn';
+  let mode: Mode = 'learn';
 
   const sync = (): void => {
     const previous = mode;
@@ -42,20 +34,22 @@ export function initModes(onChange: (mode: Mode) => void = () => {}, initial: Mo
     if (pressed(edit)) chosen = 'world';
     else if (pressed(conquest)) chosen = 'turns';
     mode = chosen;
-    for (const [button, its] of buttons) button.setAttribute('aria-pressed', String(mode === its));
+    for (const [button, its] of [[learn, 'learn'], [turns, 'turns'], [world, 'world']] as const) {
+      button.setAttribute('aria-pressed', String(mode === its));
+    }
     document.body.dataset.mode = mode;
     conquest.hidden = mode !== 'turns';
     edit.hidden = mode !== 'world';
-    viewSwitch.hidden = true; // no mode offers a choice of views
+    viewSwitch.hidden = mode !== 'world';
     const allowed = VIEWS[mode];
     paintedBtn.hidden = !allowed.painted;
     tilesBtn.hidden = !allowed.tiles;
     // A view the mode does not offer goes back to the map.
     if ((!allowed.painted && pressed(paintedBtn)) || (!allowed.tiles && pressed(tilesBtn))) mapBtn.click();
     // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
-    lensMenu.hidden = mode !== 'learn' && mode !== 'turns';
-    if (!lensMenu.hidden) (mode === 'learn' ? learnSlot : turnsSlot).append(lensMenu);
-    if (previous !== mode) onChange(mode);
+    lensMenu.hidden = mode === 'world';
+    if (mode !== 'world') (mode === 'learn' ? learnSlot : turnsSlot).append(lensMenu);
+    if (previous !== mode) onChange();
   };
 
   const enter = (next: Mode): void => {
@@ -65,14 +59,13 @@ export function initModes(onChange: (mode: Mode) => void = () => {}, initial: Mo
     chosen = next;
     sync();
     // Tile mode reopens the board each time, so a failed load can be retried.
-    if (next === 'turns') tilesBtn.click();
-    else if (next === 'world') { if (changed) paintedBtn.click(); }
-    else mapBtn.click();
-    // The biome lens belongs to Biomes mode alone.
-    if (next === 'biomes') biomeLens.click();
-    else if (pressed(biomeLens)) polityLens.click();
+    if (next === 'learn') mapBtn.click();
+    else if (next === 'turns') tilesBtn.click();
+    else if (changed) paintedBtn.click();
   };
-  for (const [button, its] of buttons) button.addEventListener('click', () => enter(its));
+  learn.addEventListener('click', () => enter('learn'));
+  turns.addEventListener('click', () => enter('turns'));
+  world.addEventListener('click', () => enter('world'));
 
   const watch = new MutationObserver(sync);
   for (const b of [conquest, edit, paintedBtn, tilesBtn]) watch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });

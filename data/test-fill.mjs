@@ -146,7 +146,7 @@ const button = id => {
     setAttribute: (name, value) => attrs.set(name, value), addEventListener: (_, fn) => listeners.push(fn),
     click: () => { for (const listener of listeners) listener(); } };
 };
-for (const id of ['learn-btn', 'biomes-btn', 'turns-btn', 'world-btn', 'street-btn', 'text-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot', 'lens-biomes', 'lens-polities']) buttons.set(id, button(id));
+for (const id of ['learn-btn', 'turns-btn', 'world-btn', 'conquest-btn', 'edit-btn', 'map-btn', 'painted-btn', 'tiles-btn', 'view-switch', 'lens-menu', 'learn-slot', 'turns-slot']) buttons.set(id, button(id));
 globalThis.document = { body: { dataset: {} }, getElementById: id => buttons.get(id), querySelectorAll: () => [] };
 globalThis.MutationObserver = class { constructor(fn) { syncModes = fn; } observe() {} };
 try {
@@ -156,8 +156,6 @@ try {
   const view = name => { pressed('map-btn', name === 'map'); pressed('painted-btn', name === 'painted'); pressed('tiles-btn', name === 'tiles'); };
   for (const id of ['edit-btn', 'conquest-btn']) el(id).addEventListener('click', () => pressed(id, !is(id)));
   for (const name of ['map', 'painted', 'tiles']) el(`${name}-btn`).addEventListener('click', () => view(name));
-  el('lens-biomes').addEventListener('click', () => { pressed('lens-biomes', true); pressed('lens-polities', false); });
-  el('lens-polities').addEventListener('click', () => { pressed('lens-polities', true); pressed('lens-biomes', false); });
   let invalidated = 0;
   const modes = initModes(() => invalidated++);
   const lensBeside = id => !el('lens-menu').hidden && el('lens-menu').follows === id;
@@ -166,16 +164,10 @@ try {
   check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu and Conquest');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
-  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu or view switch');
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
   check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-slot') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');
-  el('biomes-btn').click();
-  check(modes.mode() === 'biomes' && is('lens-biomes') && is('map-btn') && el('lens-menu').hidden && el('conquest-btn').hidden && el('edit-btn').hidden, 'Biomes is its own mode: the map with the biome lens, no tools');
-  el('street-btn').click();
-  check(modes.mode() === 'street' && is('lens-polities') && !is('lens-biomes') && el('view-switch').hidden, 'leaving Biomes puts the biome lens away; Street has no map tools');
-  el('text-btn').click();
-  check(modes.mode() === 'text' && el('lens-menu').hidden, 'Text is a mode of its own');
 } finally { globalThis.document = oldDocument; globalThis.MutationObserver = oldObserver; }
 
 console.log(failed ? `\n${failed} failed` : '\nall fill checks passed');

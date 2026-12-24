@@ -119,7 +119,8 @@ export function paintGround(g: G, t: Town, cx: number, cy: number, px: number, m
     }
   });
   // ---- Soft shade where things stand ----
-  for (const s of standing(t)) {
+  for (const s of standing(t, { storey: 0, low: false, roofs: false })) {
+    if (s.y) continue;
     if (s.x < x0 - 2 || s.z < y0 - 2 || s.x > x0 + CHUNK + 2 || s.z > y0 + CHUNK + 2) continue;
     const c = Math.cos(s.turn), q = Math.sin(s.turn), square = Math.abs(c) < 0.1;
     for (const f of model(s.model).feet) {

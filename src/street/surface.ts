@@ -88,6 +88,8 @@ const SURFACES: Record<string, { size: number; paint: Paint }> = {
     if (v < tall && f > 0.14 && f < 0.86) { const k = 0.75 + 0.5 * f, h = Math.floor(hash(c, 1, 121) * 4); return [[0.75, 0.75, 0.2, 0.85][h] * k, [0.2, 0.5, 0.45, 0.72][h] * k, [0.12, 0.14, 0.4, 0.5][h] * k, 0]; }
     return own(0.62 + v * 0.66 + (Math.abs(fr(u * 1.2 + v * 0.6) - 0.5) < 0.08 ? 0.5 : 0));
   } },
+  /** Lamps: plain by day, alight at night. */
+  glow: { size: 0, paint: () => own(1) },
   /** Ground: grass strokes, and the grain of streets and sand. */
   turf: { size: 1.7, paint: (u, v) => own(0.8 + lumps(u, v, 90, 34, 131) * 0.24 + lumps(u, v, 40, 90, 132) * 0.12 + lumps(u, v, 9, 9, 133) * 0.1) },
   grit: { size: 1.3, paint: (u, v) => own(0.9 + hash(Math.floor(u * 128), Math.floor(v * 128), 141) * 0.1 + lumps(u, v, 7, 7, 142) * 0.1) },
@@ -108,6 +110,8 @@ export const layerOf = (name: string): number => { const i = NAMES.indexOf(name)
 export const SIZES = NAMES.map((n) => SURFACES[n].size);
 /** Surfaces from here on are cut to shape. */
 export const CUT = layerOf('leaves');
+/** Panes that light up at night, some of them; how bright each is hides in the fraction of its layer number (shape.ts). */
+export const PANES = ['glass', 'pane', 'display'].map(layerOf), GLOW = layerOf('glow');
 /** Ground pictures the page and the offline renderer lay over the painted ground. */
 export const TURF = layerOf('turf'), GRIT = layerOf('grit');
 

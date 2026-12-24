@@ -6,7 +6,7 @@
  * `feet` are the spots where a model meets the ground: ground.ts paints soft shade round them.
  */
 import { hash, seeded, smooth, type Rand } from '../painted/noise.ts';
-import { SIZES, layerOf } from './surface.ts';
+import { PANES, SIZES, layerOf } from './surface.ts';
 
 export type Vec = [number, number, number];
 export type Side = 's' | 'e' | 'n' | 'w' | 'up';
@@ -50,6 +50,7 @@ export class Shape {
   position: number[] = []; normal: number[] = []; colour: number[] = [];
   /** Where on its surface each corner lies, and which surface. */ tex: number[] = [];
   /** Middle and size of each thing standing on the ground; `soft` for shade from above. */ feet: { x: number; z: number; w: number; d: number; soft: boolean }[] = [];
+  /** Set it to light the next windows at night for sure; otherwise about half shine. */ lit = -1;
   readonly r: Rand;
   private x = 0; private y = 0; private z = 0; private cos = 1; private sin = 0;
   constructor(seed = 1) { this.r = seeded(seed * 7919 + 13); }
@@ -86,7 +87,7 @@ export class Shape {
       return unit(sum);
     });
     faces.forEach((f, i) => {
-      const { n, flip } = normals[i], said = typeof colour === 'string' ? colour : colour(i, n), c = parse(said), layer = layerOf(named(said) ?? 'plain'), size = SIZES[layer];
+      const { n, flip } = normals[i], said = typeof colour === 'string' ? colour : colour(i, n), c = parse(said), kind = layerOf(named(said) ?? 'plain'), size = SIZES[kind], layer = PANES.includes(kind) ? kind + (this.lit >= 0 ? this.lit : hash(this.position.length, 17, 5)) * 0.4 : kind;
       // The surface lies level on the face, with its top uphill.
       const t: Vec = Math.abs(n[1]) > 0.99 ? [1, 0, 0] : unit([n[2], 0, -n[0]]), b = cross(n, t);
       let at = f.map((k): [number, number] => { const p = points[k]; return [p[0] * t[0] + p[1] * t[1] + p[2] * t[2], p[0] * b[0] + p[1] * b[1] + p[2] * b[2]]; });
@@ -154,6 +155,27 @@ export class Shape {
     const faces = Array.from({ length: sides }, (_, i) => [i, (i + 1) % sides, ((i + 1) % sides) + sides, i + sides]);
     faces.push(Array.from({ length: sides }, (_, i) => i + sides));
     this.solid(pts, faces, (i) => (i === sides ? top : colour), true, (i) => sides > 6 && i !== sides);
+  }
+  /** A tapering rod between two points: arms, legs, rails. */
+  limb(a: Vec, b: Vec, r0: number, r1: number, colour: string, sides = 6): void {
+    const along = unit(sub(b, a)), side = unit(cross(Math.abs(along[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0], along)), up = cross(along, side), pts: Vec[] = [];
+    for (const [p, r] of [[a, r0], [b, r1]] as const) for (let i = 0; i < sides; i++) { const q = (i / sides) * Math.PI * 2, c = Math.cos(q) * r, s = Math.sin(q) * r; pts.push([p[0] + side[0] * c + up[0] * s, p[1] + side[1] * c + up[1] * s, p[2] + side[2] * c + up[2] * s]); }
+    const ring = Array.from({ length: sides }, (_, i) => i);
+    this.solid(pts, [...ring.map((i) => [i, (i + 1) % sides, ((i + 1) % sides) + sides, i + sides]), ring, ring.map((i) => i + sides)], colour, true, (i) => i < sides);
+  }
+  /** Half a ball on a flat bottom. `squash` above 1 makes it taller. */
+  dome(x: number, y: number, z: number, r: number, colour: string, squash = 1, sides = 16): void {
+    const pts: Vec[] = [], rings = 5, faces: number[][] = [];
+    for (let k = 0; k < rings; k++) for (let i = 0; i < sides; i++) { const v = (k / rings) * Math.PI / 2, a = (i / sides) * Math.PI * 2; pts.push([x + Math.cos(a) * Math.cos(v) * r, y + Math.sin(v) * r * squash, z + Math.sin(a) * Math.cos(v) * r]); }
+    pts.push([x, y + r * squash, z]);
+    for (let k = 0; k < rings; k++) for (let i = 0; i < sides; i++) { const j = (i + 1) % sides, a = k * sides; faces.push(k === rings - 1 ? [a + i, a + j, pts.length - 1] : [a + i, a + j, a + j + sides, a + i + sides]); }
+    this.solid(pts, faces, colour, true, () => true);
+  }
+  /** A round-headed opening on the south side of a wall. */
+  arch(x: number, y: number, z: number, w: number, h: number, colour: string, lift = 0.004, pointed = 0): void {
+    const a = w / 2, spring = Math.max(0, h - a * (1 + pointed)), pts: Vec[] = [[x - a, y, z + lift], [x + a, y, z + lift]];
+    for (let i = 0; i <= 8; i++) { const q = (i / 8) * Math.PI; pts.push([x + Math.cos(q) * a, y + spring + Math.sin(q) * a * (1 + pointed), z + lift]); }
+    this.solid(pts, [pts.map((_, i) => i)], colour, false);
   }
   /** A lumpy ball: boulders, heads. Lit faces take the second colour. */
   blob(x: number, y: number, z: number, r: number, dark: string, light = dark, squash = 0.92, lumps = 0.1): void {

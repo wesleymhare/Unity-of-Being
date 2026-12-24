@@ -1,18 +1,25 @@
 // A picture of Street mode without a browser: the app's own models, ground and town, drawn by a small software
 // renderer with the same camera, sun and painted surfaces as src/street/view.ts. For judging the look (docs/STREET.md).
 // Run: node data/street-picture.mjs <out.png> [site] [x] [y] [distance] [turn] | node data/street-picture.mjs <out.png> models <name...>
+// A site can also be `corner` (set by hand) or `hand` (a house built piece by piece). HOUR sets the time, STYLE=east the pack's look,
+// PEDS=0 leaves the peds out, CUT=0 cuts the hand-built roof and walls away.
 // Needs @napi-rs/canvas; set CANVAS_DIR to a node_modules folder that has it.
 import { createRequire } from 'node:module';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MODELS, model } from '../src/street/models.ts';
 import { CHUNK, paintGround } from '../src/street/ground.ts';
 import { SIZE, Town, standing } from '../src/street/town.ts';
 import { smooth } from '../src/painted/noise.ts';
-import { CUT, GRAIN, GRIT, SIZES, TURF, surfaces } from '../src/street/surface.ts';
-import { LOOK } from '../src/street/look.ts';
+import { CUT, GLOW, GRAIN, GRIT, PANES, SIZES, TURF, surfaces } from '../src/street/surface.ts';
+import { LOOK as BASE, daylight } from '../src/street/look.ts';
+import { Crowd } from '../src/street/crowd.ts';
+import { ALL } from '../src/street/made.ts';
+import { Peds } from '../src/street/peds.ts';
+import { demo } from './street-demo.mjs';
 
-const { createCanvas } = createRequire(join(process.env.CANVAS_DIR ?? 'node_modules', 'x.js'))('@napi-rs/canvas');
+const hour = Number(process.env.HOUR ?? 15), LOOK = { ...BASE, ...daylight(hour) }, style = process.env.STYLE ?? '';
+const { createCanvas, loadImage } = createRequire(join(process.env.CANVAS_DIR ?? 'node_modules', 'x.js'))('@napi-rs/canvas');
 const [out, site = 'temperate', ...rest] = process.argv.slice(2);
 /** A corner of a town, set by hand. */
 function corner() {
@@ -24,7 +31,7 @@ function corner() {
   return t;
 }
 const only = site === 'models' ? rest : null, S = 2, W = 1280 * S, H = 720 * S;
-const [cx, cz, distance, turn] = only ? (process.env.AT?.split(",").map(Number) ?? [5, 3, 13, 0.6]) : site === 'corner' ? [Number(rest[0] ?? 26.1), Number(rest[1] ?? 34), Number(rest[2] ?? 10.6), Number(rest[3] ?? 0.62)] : [Number(rest[0] ?? 27), Number(rest[1] ?? 32), Number(rest[2] ?? 26), Number(rest[3] ?? 0.6)];
+const [cx, cz, distance, turn] = only ? (process.env.AT?.split(",").map(Number) ?? [5, 3, 13, 0.6]) : site === 'corner' || site === 'hand' ? [Number(rest[0] ?? 26.1), Number(rest[1] ?? 34), Number(rest[2] ?? 10.6), Number(rest[3] ?? 0.62)] : [Number(rest[0] ?? 27), Number(rest[1] ?? 32), Number(rest[2] ?? 26), Number(rest[3] ?? 0.6)];
 const lin = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), srgb = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.min(1, v) ** (1 / 2.4) - 0.055);
 const hex = (c) => [1, 3, 5].map((i) => lin(parseInt(c.slice(i, i + 2), 16) / 255));
 const unit = (a) => { const l = Math.hypot(...a); return a.map((v) => v / l); }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -53,20 +60,33 @@ function fill(w, h, depth, a, b, c, each) {
     if (z > depth[at] && each?.(at, u, v, q, z) !== false) depth[at] = z;
   }
 }
-const town = only ? new Town() : site === 'corner' ? corner() : Town.sample(site, 4);
-const things = only ? only.map((m, i) => ({ model: m, x: 1 + (i % 5) * 2.1, z: 1 + Math.floor(i / 5) * 2.2, turn: 0, scale: 1 })) : standing(town);
-const near = things.filter((t) => { const p = project([t.x, 0, t.z]); return p[2] > 0 && p[0] > -300 && p[0] < W + 300 && p[1] > -200 && p[1] < H + 500; });
+const town = only ? new Town() : site === 'corner' ? corner() : site === 'hand' ? demo(style) : Town.sample(site, 4, style);
+const things = only ? only.map((m, i) => ({ model: m, x: 1 + (i % 5) * 2.1, z: 1 + Math.floor(i / 5) * 2.2, turn: 0, scale: 1 })) : standing(town, process.env.CUT ? { storey: Number(process.env.CUT), low: true, roofs: false } : ALL);
+const near = things.filter((t) => { const p = project([t.x, 0, t.z]); return p[2] > 0 && p[0] > -1500 && p[0] < W + 1500 && p[1] > -1200 && p[1] < H + 2500; });
 const tris = [];
 for (const t of near) {
   const s = model(t.model), c = Math.cos(t.turn), q = Math.sin(t.turn), go = (a, i) => [a[i] * c + a[i + 2] * q, a[i + 1], a[i + 2] * c - a[i] * q];
   for (let i = 0; i < s.position.length; i += 9) {
-    const p = [0, 3, 6].map((k) => { const v = go(s.position, i + k); return [v[0] * t.scale + t.x, v[1] * t.scale, v[2] * t.scale + t.z]; });
-    tris.push({ p, n: [0, 3, 6].map((k) => go(s.normal, i + k)), v: [0, 3, 6].map((k) => [s.colour[i + k], s.colour[i + k + 1], s.colour[i + k + 2]].map(lin)), q: [0, 3, 6].map((k) => [s.tex[i + k], s.tex[i + k + 1]]), layer: s.tex[i + 2], leaf: s.tex[i + 2] >= CUT });
+    const p = [0, 3, 6].map((k) => { const v = go(s.position, i + k); return [v[0] * t.scale + t.x, v[1] * t.scale + (t.y ?? 0), v[2] * t.scale + t.z]; });
+    tris.push({ p, n: [0, 3, 6].map((k) => go(s.normal, i + k)), v: [0, 3, 6].map((k) => [s.colour[i + k], s.colour[i + k + 1], s.colour[i + k + 2]].map(lin)), q: [0, 3, 6].map((k) => [s.tex[i + k], s.tex[i + k + 1]]), layer: Math.floor(s.tex[i + 2] + 0.5), chance: (s.tex[i + 2] - Math.floor(s.tex[i + 2] + 0.5)) * 2.5, leaf: s.tex[i + 2] >= CUT });
+  }
+}
+// The peds, a while after the hour struck, each wearing a picture from the pack.
+let clothes = null;
+if (!only && process.env.PEDS !== '0') {
+  const D = 'public/data/street/peds', b = readFileSync(`${D}.bin`), peds = new Peds(JSON.parse(readFileSync(`${D}.json`, 'utf8')), b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), crowd = new Crowd(town, peds.pack.peds, Number(process.env.PEDS ?? 90));
+  if (process.env.LOOKS) crowd.size = () => Number(process.env.LOOKS);
+  for (let i = 0; i < 1500; i++) crowd.step(0.05, hour);
+  const im = await loadImage(`${D}.webp`), c = createCanvas(im.width, im.height), g = c.getContext('2d'); g.drawImage(im, 0, 0); clothes = { w: im.width, h: im.height, d: g.getImageData(0, 0, im.width, im.height).data };
+  for (const f of crowd.figures()) {
+    const s = peds.shape(f.look, f.pose), c = Math.cos(f.turn), q = Math.sin(f.turn), at = (i) => [s.position[i * 3] * c + s.position[i * 3 + 2] * q + f.x, s.position[i * 3 + 1] + 0.004, s.position[i * 3 + 2] * c - s.position[i * 3] * q + f.z], n = (i) => [s.normal[i * 3] * c + s.normal[i * 3 + 2] * q, s.normal[i * 3 + 1], s.normal[i * 3 + 2] * c - s.normal[i * 3] * q];
+    const seen = project(at(0)); if (seen[2] <= 0 || seen[0] < -100 || seen[0] > W + 100 || seen[1] < -100 || seen[1] > H + 200) continue;
+    for (let i = 0; i < s.index.length; i += 3) { const k = [...s.index.subarray(i, i + 3)]; tris.push({ p: k.map(at), n: k.map(n), q: k.map((j) => [s.uv[j * 2], s.uv[j * 2 + 1]]), worn: true }); }
   }
 }
 const shadow = new Float32Array(SM * SM).fill(-Infinity);
 const on = (t, u, v, q) => [0, 1].map((i) => t.q[0][i] * u + t.q[1][i] * v + t.q[2][i] * q);
-for (const t of tris) fill(SM, SM, shadow, ...t.p.map((p) => { const l = lit(p); if (t.layer === CUT) l[2] -= LOOK.leafShade; return l; }), t.leaf ? (_, u, v, q) => paintAt(...on(t, u, v, q), t.layer, 2)[3] > 0.42 : undefined);
+for (const t of tris) if (!t.worn || distance < 12) fill(SM, SM, shadow, ...t.p.map((p) => { const l = lit(p); if (t.layer === CUT) l[2] -= LOOK.leafShade; return l; }), t.leaf ? (_, u, v, q) => paintAt(...on(t, u, v, q), t.layer, 2)[3] > 0.42 : undefined);
 const sky = hex(LOOK.sky), earth = hex(LOOK.earth), sunny = hex(LOOK.sunColour);
 const shadeAt = (n, p, colour) => {
   const l = lit([p[0] + n[0] * 0.02, p[1] + n[1] * 0.02, p[2] + n[2] * 0.02]); let open = 0;
@@ -83,23 +103,30 @@ const px = 64, chunks = new Map(), sample = (x, z) => {
   const d = chunks.get(key), i = (Math.floor((z - b * CHUNK) * px) * CHUNK * px + Math.floor((x - a * CHUNK) * px)) * 4;
   return [lin(d[i] / 255), lin(d[i + 1] / 255), lin(d[i + 2] / 255)];
 };
+const lampList = things.filter((t) => t.model.startsWith('lamp') || t.model === 'thing:lantern'), lampsAt = (p) => { let s = 0; for (const l of lampList) { const r = Math.hypot(l.x - p[0], l.z - p[2]) / 0.8; if (r < 1) s += r < 0.35 ? 1 - r * 1.086 : r < 0.7 ? 0.62 - (r - 0.35) * 1.257 : 0.18 - (r - 0.7) * 0.6; } return s; };
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const a = (x + 0.5 - W / 2) / focal, b = -(y + 0.5 - H / 2) / focal, d = [0, 1, 2].map((i) => cam.f[i] + cam.r[i] * a + cam.u[i] * b);
   if (d[1] >= 0) continue;
   const k = -eye[1] / d[1], p = [eye[0] + d[0] * k, 0, eye[2] + d[2] * k], c = sample(p[0], p[2]);
   if (!c) continue;
   { const lod = Math.log2(Math.max(1, (k * GRAIN) / focal / 1.5)), grass = paintAt(p[0] / SIZES[TURF], p[2] / SIZES[TURF], TURF, lod), grit = paintAt(p[0] / SIZES[GRIT], p[2] / SIZES[GRIT], GRIT, lod), green = smooth(0, 0.12, (c[1] - Math.max(c[0] * 0.9, c[2])) / Math.max(c[1], 0.01)); for (let i = 0; i < 3; i++) c[i] *= (grit[i] + (grass[i] - grit[i]) * green) * 1.9922; }
-  depth[y * W + x] = 1 / k; const s = shadeAt([0, 1, 0], p, c); for (let i = 0; i < 3; i++) rgb[(y * W + x) * 3 + i] = s[i];
+  depth[y * W + x] = 1 / k; const s = shadeAt([0, 1, 0], p, c), under = LOOK.lamps > 0.01 ? lampsAt(p) : 0; for (let i = 0; i < 3; i++) rgb[(y * W + x) * 3 + i] = s[i] + under * [1, 0.456, 0.107][i] * LOOK.lamps * 0.5;
 }
 for (const t of tris) {
   const s = t.p.map(project), flat = cross(t.p[1].map((v, k) => v - t.p[0][k]), t.p[2].map((v, k) => v - t.p[0][k])), facing = dot(flat, [eye[0] - t.p[0][0], eye[1] - t.p[0][1], eye[2] - t.p[0][2]]) > 0;
+  if (t.worn) {
+    fill(W, H, depth, ...s, (at, u, v, q) => {
+      const [x, y] = on(t, u, v, q), i = (Math.floor(y * clothes.h) * clothes.w + Math.floor(x * clothes.w)) * 4; if (clothes.d[i + 3] < 107) return false;
+      const p = [0, 1, 2].map((i) => t.p[0][i] * u + t.p[1][i] * v + t.p[2][i] * q), c = shadeAt(unit([0, 1, 2].map((i) => t.n[0][i] * u + t.n[1][i] * v + t.n[2][i] * q)), p, [0, 1, 2].map((j) => lin(clothes.d[i + j] / 255))); for (let j = 0; j < 3; j++) rgb[at * 3 + j] = c[j];
+    }); continue;
+  }
   if (!facing) continue;
   const area = (a) => Math.abs((a[1][0] - a[0][0]) * (a[2][1] - a[0][1]) - (a[1][1] - a[0][1]) * (a[2][0] - a[0][0])), lod = 0.5 * Math.log2(Math.max(1, (area(t.q) * GRAIN * GRAIN) / Math.max(0.01, area(s))));
   fill(W, H, depth, ...s, (at, u, v, q) => {
     const k = paintAt(...on(t, u, v, q), t.layer, t.leaf ? Math.min(lod, 4) : lod);
     if (t.leaf && k[3] < 0.42) return false;
     const p = [0, 1, 2].map((i) => t.p[0][i] * u + t.p[1][i] * v + t.p[2][i] * q), n = unit([0, 1, 2].map((i) => t.n[0][i] * u + t.n[1][i] * v + t.n[2][i] * q)), own = t.leaf ? 1 : k[3];
-    const c = shadeAt(n, p, [0, 1, 2].map((i) => k[i] * 1.9922 * (1 - own + (t.v[0][i] * u + t.v[1][i] * v + t.v[2][i] * q) * own))); for (let i = 0; i < 3; i++) rgb[at * 3 + i] = c[i];
+    const c = shadeAt(n, p, [0, 1, 2].map((i) => k[i] * 1.9922 * (1 - own + (t.v[0][i] * u + t.v[1][i] * v + t.v[2][i] * q) * own))); for (let i = 0; i < 3; i++) rgb[at * 3 + i] = c[i] + LOOK.lamps * (t.layer === GLOW ? t.v[0][i] * 1.4 : PANES.includes(t.layer) ? k[i] * [2, 1.32, 0.62][i] * (t.chance < 0.55 ? 0.35 + t.chance : 0.02) : 0);
   });
 }
 const w = W / S, h = H / S, canvas = createCanvas(w, h), g = canvas.getContext('2d'), img = g.createImageData(w, h);

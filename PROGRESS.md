@@ -1,6 +1,7 @@
 # PROGRESS
 
 ## Current
+- **24 Dec, Street gets a bottom bar, peds, building by hand, time of day and a first pack (committed, not pushed; not seen in a browser).** [STREET.md](docs/STREET.md), [PEDS.md](docs/PEDS.md), [PACKS.md](docs/PACKS.md). `data\check.ps1 -Build` passes except the older `test-history-eras`; page logic ran in a simulated page. **Next: the owner opens Street**, then picks a shop for the pack; Worldbuild tile packs are not made.
 - **24 Dec, Street has a new look (committed, not pushed; not seen in a browser).** Painted surfaces, leafy trees, deeper roofs and trim, warm light, after Civ VI up close, The Sims 4 and Cities: Skylines ([docs/STREET.md](docs/STREET.md), "The look"). **Next: the owner opens Street and judges it**, then people.
 - **23 Dec, Street mode and a wider Worldbuild (committed, not pushed; not seen in a browser).** Street is now a light 3D city builder, no people yet ([docs/STREET.md](docs/STREET.md)). Worldbuild's painted view gained 19 town looks in 7 sizes, and more ground, trees, mountains, sea life, ships and fields, all added beside the old art ([docs/PAINTED.md](docs/PAINTED.md), "More looks"). `data\check.ps1 -Build` passes except the older `test-history-eras`.
 - **23 Dec, the Street/Text merge and Moorpark test were dropped** (owner: "nah was worth a try tho. go back to premerge"). Code is back to `acb00ff`; the test is on the local branch `moorpark-test` (and `../Third-Place-moorpark`). The restore was pushed (`cdddf55`) and the live site is back.

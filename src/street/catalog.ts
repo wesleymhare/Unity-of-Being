@@ -10,6 +10,8 @@ export interface Item {
   zone?: number; colour?: string;
   homes?: number; jobs?: number; power?: number; water?: number; upkeep?: number;
   serves?: Need; reach?: number;
+  /** Pack it comes with (packs.ts), and what a zone grows in that pack's style. */
+  pack?: string; styled?: Record<string, { models: string[]; big?: string[] }>;
 }
 export const GROUPS = ['Roads', 'Zones', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
 export type Group = (typeof GROUPS)[number];
@@ -22,10 +24,10 @@ const three = (name: string): string[] => [0, 1, 2].map((n) => name + n);
 
 export const ITEMS: Item[] = [
   thing('Roads', 'road', 'Street', 10, 'Drag to lay a street. Homes and shops only grow near one.', [], 1, 'none'),
-  zone(1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1 }),
-  zone(2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2 }),
-  zone(3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
-  zone(4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
+  zone(1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1, styled: { east: { models: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `eastHouse${n}`) } } }),
+  zone(2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2, styled: { east: { models: [0, 1, 2, 3].map((n) => `eastRow${n}`) } } }),
+  zone(3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { styled: { east: { models: [0, 1, 2, 3].map((n) => `eastFlats${n}`) } }, big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
+  zone(4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { styled: { east: { models: [0, 1, 2, 3, 4].map((n) => `eastShop${n}`), big: ['bazaar'] } }, big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
   zone(5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
   zone(6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
   thing('Services', 'townHall', 'Town hall', 4000, 'The heart of the town. Everyone nearby is a little happier.', ['townHall'], 2, 'pave', { jobs: 30, power: 6, water: 3, upkeep: 40, serves: 'fun', reach: 14 }),
@@ -35,6 +37,9 @@ export const ITEMS: Item[] = [
   thing('Services', 'fireHouse', 'Fire house', 1500, 'Safety for homes nearby.', ['fireHouse'], 1, 'concrete', { jobs: 12, power: 3, water: 4, upkeep: 26, serves: 'safety', reach: 12 }),
   thing('Services', 'police', 'Police station', 1500, 'Safety for homes nearby.', ['police'], 1, 'concrete', { jobs: 14, power: 3, water: 1, upkeep: 28, serves: 'safety', reach: 12 }),
   thing('Services', 'church', 'Church', 1800, 'A quiet landmark with a tall spire.', ['church'], 2, 'lawn', { jobs: 4, power: 2, water: 1, upkeep: 8, serves: 'fun', reach: 9 }),
+  thing('Services', 'mosque', 'Mosque', 2200, 'A great dome, a minaret and a shady court.', ['mosque'], 2, 'pave', { pack: 'east', jobs: 6, power: 3, water: 3, upkeep: 12, serves: 'fun', reach: 12 }),
+  thing('Services', 'blueChurch', 'Island church', 1100, 'Whitewash, a blue dome and two bells.', ['blueChurch'], 1, 'pave', { pack: 'east', jobs: 2, power: 1, upkeep: 5, serves: 'fun', reach: 9 }),
+  thing('Services', 'hammam', 'Bathhouse', 1300, 'Steam under domes set with glass.', ['hammam'], 1, 'pave', { pack: 'east', jobs: 8, power: 3, water: 6, upkeep: 16, serves: 'health', reach: 11 }),
   thing('Utilities', 'windmill', 'Wind turbine', 800, 'Clean power for about 40 houses.', ['windmill'], 1, 'lawn', { power: -40, upkeep: 6 }),
   thing('Utilities', 'powerHouse', 'Power station', 4200, 'A lot of power, but nobody wants to live next to it.', ['powerHouse'], 2, 'concrete', { power: -320, jobs: 20, water: 8, upkeep: 60 }),
   thing('Utilities', 'waterTower', 'Water tower', 700, 'Water for about 80 houses.', ['waterTower'], 1, 'lawn', { water: -80, power: 1, upkeep: 6 }),
@@ -48,12 +53,17 @@ export const ITEMS: Item[] = [
   thing('City art', 'statue', 'Statue', 450, 'A bronze founder among flowers.', ['statue'], 1, 'pave', { upkeep: 2, serves: 'fun', reach: 6 }),
   thing('City art', 'bed', 'Flower bed', 40, 'A strip of colour.', three('bed'), 1, 'lawn', { serves: 'fun', reach: 3 }),
   thing('City art', 'lamp', 'Street lamp', 25, 'Streets also get their own lamps.', three('lamp'), 1, 'pave'),
+  thing('City art', 'eastCourt', 'Orange court', 420, 'A star of tiles, a fountain and four orange trees.', ['eastCourt'], 1, 'pave', { pack: 'east', water: 1, upkeep: 3, serves: 'fun', reach: 7 }),
+  thing('City art', 'sailMill', 'Sail windmill', 700, 'Canvas sails on a white tower.', ['sailMill'], 1, 'pave', { pack: 'east', jobs: 1, upkeep: 3, serves: 'fun', reach: 9 }),
+  thing('City art', 'harbourLight', 'Harbour light', 900, 'Shows ships the way in, and lights up at night.', ['harbourLight'], 1, 'pave', { pack: 'east', jobs: 1, power: 2, upkeep: 4, serves: 'fun', reach: 10 }),
+  thing('City art', 'ruins', 'Old temple', 1500, 'Columns that have stood here longer than the town.', ['ruins'], 2, 'pave', { pack: 'east', upkeep: 4, serves: 'fun', reach: 12 }),
   thing('Farm', 'farm', 'Farmhouse', 1400, 'A barn, a silo and a kitchen garden.', ['farm'], 2, 'lawn', { homes: 5, jobs: 6, power: 2, water: 3 }),
   thing('Farm', 'wheat', 'Wheat', 60, 'Drag to sow a field.', ['crops0'], 1, 'none', { jobs: 1 }),
   thing('Farm', 'greens', 'Vegetables', 60, 'Drag to sow a field.', ['crops1'], 1, 'none', { jobs: 1, water: 1 }),
   thing('Farm', 'vines', 'Vines', 60, 'Drag to plant a field.', ['crops2'], 1, 'none', { jobs: 1 }),
   ...([['leaf', 'Shade tree'], ['birch', 'Birch'], ['pine', 'Pine'], ['cypress', 'Cypress'], ['palm', 'Palm'], ['blossom', 'Blossom'], ['autumn', 'Maple'], ['cactus', 'Cactus'], ['bush', 'Bushes'], ['rock', 'Rocks']] as const)
     .map(([id, name]) => thing('Nature', id, name, 8, 'Drag to plant a wood.', three(id), 1, 'none')),
+  ...([['olive', 'Olive'], ['orange', 'Orange'], ['bougain', 'Bougainvillea']] as const).map(([id, name]) => thing('Nature', id, name, 8, 'Drag to plant a grove.', three(id), 1, 'none', { pack: 'east' })),
   thing('Terrain', 'grass', 'Grass', 5, 'Turns water and sand back into meadow.', [], 1, 'none'),
   thing('Terrain', 'water', 'Water', 30, 'Drag to dig a river or a lake.', [], 1, 'none'),
   thing('Terrain', 'sand', 'Sand', 10, 'Beaches and dry ground.', [], 1, 'none'),

@@ -3,6 +3,8 @@
  * data/test-street.mjs can run it. Every figure is invented (docs/STREET.md).
  */
 import { fbm, hash } from '../painted/noise.ts';
+import { Made, STOREYS, ALL, parse, tileOf, type Edit, type Show } from './made.ts';
+import { known as knownPiece } from './pieces.ts';
 import { ITEMS, SITES, item, zoneItem, type Item, type Need, type Site } from './catalog.ts';
 
 export const SIZE = 64;
@@ -11,9 +13,9 @@ export const REACH = 2;
 export const START_MONEY = 60000;
 export interface Building { id: number; item: string; model: string; x: number; y: number; size: 1 | 2; turn: number; /** Days until it is finished. */ left: number }
 export interface Tile { x: number; y: number }
-export interface Before { tiles: [number, number, number, string | undefined][]; buildings: Building[]; cost: number }
+export interface Before { tiles: [number, number, number, string | undefined][]; buildings: Building[]; cost: number; made: [string, string][] }
 export interface Totals { people: number; homes: number; jobs: number; power: [number, number]; water: [number, number]; approval: number; want: { homes: number; shops: number; work: number }; income: number }
-interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number }
+interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number; style?: string; made?: [string, string][] }
 
 const at = (x: number, y: number): number => y * SIZE + x;
 export const inside = (x: number, y: number): boolean => x >= 0 && y >= 0 && x < SIZE && y < SIZE;
@@ -23,6 +25,10 @@ export class Town {
   name = 'New town'; site: Site; seed: number; day = 0; money = START_MONEY;
   /** Endless money. */
   free = false;
+  /** Pack whose buildings the zones grow, '' for the home style. */
+  style = '';
+  /** Things built by hand. */
+  made = new Made();
   ground = new Uint8Array(SIZE * SIZE); zone = new Uint8Array(SIZE * SIZE);
   trees = new Map<number, string>();
   buildings = new Map<number, Building>();
@@ -63,8 +69,8 @@ export class Town {
     return t;
   }
   /** A small town to start from, grown by the same rules as any other. */
-  static sample(site: Site, seed: number): Town {
-    const t = Town.wild(site, seed);
+  static sample(site: Site, seed: number, style = ''): Town {
+    const t = Town.wild(site, seed); t.style = style;
     t.free = true;
     const row = Math.floor(SIZE / 2), box = (x0: number, y0: number, x1: number, y1: number): Tile[] => { const out: Tile[] = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push({ x, y }); return out; };
     const clear = (x0: number, y0: number, x1: number, y1: number): void => { for (const c of box(x0, y0, x1, y1)) t.trees.delete(at(c.x, c.y)); };
@@ -73,7 +79,7 @@ export class Town {
     for (const y of [21, 26, 38, 44]) t.use('road', box(12, y, 39, y));
     t.use('road', box(9, row, 58, row));
     const put = (id: string, x: number, y: number): void => { t.use(id, [{ x, y }]); };
-    put('townHall', 26, 30); put('plaza', 28, 30); put('church', 30, 30); put('library', 26, 33); put('statue', 27, 33); put('truck', 28, 33); put('garden', 29, 33);
+    put('townHall', 26, 30); put('plaza', 28, 30); put(style ? 'mosque' : 'church', 30, 30); put('library', 26, 33); put(style ? 'eastCourt' : 'statue', 27, 33); put('truck', 28, 33); put(style ? 'hammam' : 'garden', 29, 33);
     put('school', 19, 30); put('playground', 21, 31); put('court', 21, 30); put('clinic', 33, 33); put('fireHouse', 31, 33); put('police', 30, 33); put('ballpark', 13, 39); put('garden', 15, 39);
     for (const [x, y] of [[41, 23], [42, 25], [41, 27], [43, 28], [42, 21]]) put('windmill', x, y); put('waterTower', 40, 29); put('waterTower', 41, 30); put('waterTower', 11, 24); for (const y of [34, 38, 41]) put('powerHouse', 40, y); for (const [x, y] of [[40, 31], [42, 32], [11, 26], [10, 23], [11, 29], [41, 32], [10, 28], [40, 24], [8, 26], [8, 29], [43, 31]]) put('waterTower', x, y);
     t.use('shops', box(19, 33, 24, 34)); t.use('offices', box(26, 34, 31, 37)); t.use('flats', box(26, 27, 31, 29)); t.use('flats', box(33, 27, 38, 28)); t.use('shops', box(33, 30, 38, 31)); t.use('rows', box(19, 27, 24, 29)); t.use('rows', box(19, 35, 24, 37));
@@ -84,7 +90,7 @@ export class Town {
     for (let i = 0; i < SIZE * SIZE; i++) if (t.zone[i] && !t.cover[i]) t.zone[i] = 0;
     for (const [i, b] of t.buildings) if (b.left) t.buildings.set(i, { ...b, left: 0 });
     for (const { x, y } of box(9, 19, 41, 46)) { const i = at(x, y); if (!t.cover[i] && !t.zone[i] && t.ground[i] === GRASS && hash(x, y, seed + 51) < 0.42) t.trees.set(i, SITES[site].woods[Math.floor(hash(x, y, seed + 52) * 4)]); }
-    t.name = 'Marlow'; t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
+    t.name = style ? 'Selene' : 'Marlow'; t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
     return t;
   }
   touchAll(): void { for (let i = 0; i < SIZE * SIZE; i++) this.dirty.add(i); this.version++; }
@@ -98,6 +104,7 @@ export class Town {
       const i = at(x + dx, y + dy), g = this.ground[i];
       if (id === 'bulldoze') continue;
       if (this.cover[i]) return 'Something already stands there';
+      if (this.made.has(x + dx, y + dy)) return 'You built there by hand: bulldoze it first';
       if (id === 'road') continue;
       if (g >= ROAD) return 'A street runs there';
       if (g === WATER && it.group !== 'Terrain') return 'That is water';
@@ -130,7 +137,7 @@ export class Town {
     const size = item(id).size, area = new Set<number>(), standing = new Map<number, Building>();
     for (const { x, y } of tiles) for (let dy = 0; dy < size; dy++) for (let dx = 0; dx < size; dx++) if (inside(x + dx, y + dy)) area.add(at(x + dx, y + dy));
     for (const i of [...area]) { const b = this.buildings.get(this.cover[i]); if (b) { standing.set(b.id, { ...b }); for (const j of this.tilesOf(b)) area.add(j); } }
-    return { tiles: [...area].map((i) => [i, this.ground[i], this.zone[i], this.trees.get(i)]), buildings: [...standing.values()], cost: 0 };
+    return { tiles: [...area].map((i) => [i, this.ground[i], this.zone[i], this.trees.get(i)]), buildings: [...standing.values()], cost: 0, made: [...area].flatMap((i) => this.made.on(i % SIZE, Math.floor(i / SIZE))) };
   }
   /** Puts those tiles back; what has grown elsewhere since stays. */
   undo(was: Before): void {
@@ -139,13 +146,33 @@ export class Town {
       if (b) { this.buildings.delete(b.id); for (const j of this.tilesOf(b)) { this.cover[j] = 0; this.touch(j); } }
       this.ground[i] = ground; this.zone[i] = zone;
       if (tree) this.trees.set(i, tree); else this.trees.delete(i);
+      for (const [key] of this.made.on(i % SIZE, Math.floor(i / SIZE))) this.made.set(key, null);
       this.touch(i);
     }
+    for (const [key, value] of was.made) this.made.set(key, value);
     for (const b of was.buildings) { this.buildings.set(b.id, { ...b }); for (const j of this.tilesOf(b)) this.cover[j] = b.id; }
     if (!this.free) this.money += was.cost;
   }
-  private clearable(i: number): boolean { return !!this.cover[i] || !!this.zone[i] || this.trees.has(i) || this.ground[i] >= ROAD; }
+  private clearable(i: number): boolean { return !!this.cover[i] || this.made.has(i % SIZE, Math.floor(i / SIZE)) || !!this.zone[i] || this.trees.has(i) || this.ground[i] >= ROAD; }
+  // ---- By hand -------------------------------------------------------------------------------------------
+  /** Whether pieces can stand on a tile: open ground, clear of buildings, streets and water. */
+  open(x: number, y: number): boolean { return inside(x, y) && !this.cover[at(x, y)] && (this.ground[at(x, y)] === GRASS || this.ground[at(x, y)] === SAND); }
+  /** The key a wall takes there: its own square's, or the square over the line when only that one is open. '' when neither is. */
+  wallKey(storey: number, x: number, y: number, side: 0 | 1): string {
+    const key = `w:${storey}:${x}:${y}:${side}`, old = this.made.wall(key); if (old) return old;
+    if (this.open(...tileOf(key))) return key;
+    const other = side ? `w:${storey}:${x - 1}:${y}:3` : `w:${storey}:${x}:${y - 1}:2`; return this.open(...tileOf(other)) ? other : '';
+  }
+  /** Puts up and takes down pieces. Trees and zoning make way. Gives what undo needs, or null when nothing could be done. */
+  build(edits: Edit[]): Before | null {
+    const good = edits.filter(([key, value]) => key && this.open(...tileOf(key)) && (this.made.all.get(key) ?? null) !== value); if (!good.length) return null;
+    const was = this.before('bulldoze', [...new Set(good.map(([key]) => tileOf(key).join()))].map((t) => { const [x, y] = t.split(',').map(Number); return { x, y }; }));
+    for (const [key, value] of good) { const [x, y] = tileOf(key), i = at(x, y); if (value !== null) { this.trees.delete(i); this.zone[i] = 0; } this.made.set(key, value); this.touch(i); }
+    return was;
+  }
   private clear(i: number): void {
+    const pieces = this.made.on(i % SIZE, Math.floor(i / SIZE));
+    if (pieces.length) { for (const [key] of pieces) this.made.set(key, null); this.touch(i); return; }
     const b = this.buildings.get(this.cover[i]);
     if (b) {
       this.buildings.delete(b.id);
@@ -232,10 +259,10 @@ export class Town {
       // The first few settlers manage without power and water.
       if (!eager && !spare && t.people + t.jobs > 60) continue;
       if (!eager && hash(this.day, n, this.seed + 32) > pull * 0.9) continue;
-      const roll = hash(x, y, this.seed + this.day);
-      const roomy = it.big && [[0, 0], [-1, 0], [0, -1], [-1, -1]].map(([dx, dy]) => [x + dx, y + dy]).find(([bx, by]) => [[0, 0], [1, 0], [0, 1], [1, 1]].every(([dx, dy]) => inside(bx + dx, by + dy) && this.zone[at(bx + dx, by + dy)] === it.zone && !this.cover[at(bx + dx, by + dy)]));
-      if (roomy && roll < 0.6) this.place(it, it.big![Math.floor(roll * 1.66 * it.big!.length) % it.big!.length], roomy[0], roomy[1], 2, 5);
-      else this.place(it, it.models[Math.floor(hash(x, y, this.seed + 41) * it.models.length)], x, y, 1, 3);
+      const roll = hash(x, y, this.seed + this.day), look = it.styled?.[this.style], models = look?.models ?? it.models, big = look ? look.big : it.big;
+      const roomy = big && [[0, 0], [-1, 0], [0, -1], [-1, -1]].map(([dx, dy]) => [x + dx, y + dy]).find(([bx, by]) => [[0, 0], [1, 0], [0, 1], [1, 1]].every(([dx, dy]) => inside(bx + dx, by + dy) && this.zone[at(bx + dx, by + dy)] === it.zone && !this.cover[at(bx + dx, by + dy)]));
+      if (roomy && roll < 0.6) this.place(it, big![Math.floor(roll * 1.66 * big!.length) % big!.length], roomy[0], roomy[1], 2, 5);
+      else this.place(it, models[Math.floor(hash(x, y, this.seed + 41) * models.length)], x, y, 1, 3);
     }
   }
   /** What the town needs most, in words; '' when all is well. */
@@ -254,7 +281,7 @@ export class Town {
 
   // ---- Saving --------------------------------------------------------------------------------------------
   save(): string {
-    const saved: Saved = { v: 1, name: this.name, site: this.site, seed: this.seed, day: this.day, money: this.money, free: this.free, ground: Array.from(this.ground).join(''), zone: Array.from(this.zone).join(''), trees: [...this.trees], buildings: [...this.buildings.values()], next: this.next };
+    const saved: Saved = { v: 1, name: this.name, site: this.site, seed: this.seed, day: this.day, money: this.money, free: this.free, ground: Array.from(this.ground).join(''), zone: Array.from(this.zone).join(''), trees: [...this.trees], buildings: [...this.buildings.values()], next: this.next, style: this.style, made: this.made.save() };
     return JSON.stringify(saved);
   }
   /** Reads a saved town; throws when the text is not one. */
@@ -272,10 +299,15 @@ export class Town {
     for (const b of s.buildings) {
       if (!known.has(b.item) || !inside(b.x, b.y) || (b.size === 2 && !inside(b.x + 1, b.y + 1))) continue;
       const it = item(b.item);
-      if (![...it.models, ...(it.big ?? [])].includes(b.model)) continue;
+      if (![...it.models, ...(it.big ?? []), ...Object.values(it.styled ?? {}).flatMap((l) => [...l.models, ...(l.big ?? [])])].includes(b.model)) continue;
       const copy: Building = { id: t.next++, item: b.item, model: b.model, x: b.x, y: b.y, size: b.size === 2 ? 2 : 1, turn: b.turn & 3, left: Math.max(0, Number(b.left) || 0) };
       t.buildings.set(copy.id, copy);
       for (const i of t.tilesOf(copy)) t.cover[i] = copy.id;
+    }
+    if (ITEMS.some((i) => s.style && i.styled?.[s.style])) t.style = s.style!;
+    for (const [key, value] of Array.isArray(s.made) ? s.made : []) {
+      if (typeof key !== 'string' || typeof value !== 'string' || !/^[fi]:[0-2]:\d+:\d+$|^r:[1-3]:\d+:\d+$|^w:[0-2]:\d+:\d+:[0-3]$/.test(key)) continue;
+      const p = parse(key), [x, y] = tileOf(key); if (p.storey <= STOREYS && t.open(x, y) && knownPiece(p.kind, value)) t.made.set(key, value);
     }
     t.touchAll();
     return t;
@@ -283,9 +315,9 @@ export class Town {
 }
 
 /** Every model standing in a town: which, where, how far turned (radians), and how large. */
-export interface Standing { model: string; x: number; z: number; turn: number; scale: number }
-export function standing(t: Town): Standing[] {
-  const out: Standing[] = [];
+export interface Standing { model: string; x: number; z: number; turn: number; scale: number; /** Height above the ground, for upper storeys. */ y?: number }
+export function standing(t: Town, show: Show = ALL): Standing[] {
+  const out: Standing[] = t.made.standing(show);
   for (const b of t.buildings.values()) out.push({ model: b.left > 0 ? `site${b.size}` : b.model, x: b.x + b.size / 2, z: b.y + b.size / 2, turn: (b.turn * Math.PI) / 2, scale: 1 });
   for (const [i, kind] of t.trees) {
     const x = i % SIZE, y = Math.floor(i / SIZE), r = (n: number): number => hash(x, y, 60 + n), low = kind === 'rock' || kind === 'bush' || kind === 'cactus';
@@ -295,7 +327,7 @@ export function standing(t: Town): Standing[] {
   // Grass and small scrub on open land.
   if (t.site !== 'northern' && t.site !== 'desert') for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
     const i = at(x, y), r = hash(x, y, 77);
-    if (t.ground[i] === GRASS && !t.cover[i] && !t.zone[i] && !t.trees.has(i) && r < 0.4) out.push({ model: `grass${Math.floor(r * 7)}`, x: x + 0.3 + hash(x, y, 78) * 0.4, z: y + 0.3 + hash(x, y, 79) * 0.4, turn: r * 40, scale: 1 });
+    if (t.ground[i] === GRASS && !t.cover[i] && !t.zone[i] && !t.trees.has(i) && !t.made.has(x, y) && r < 0.4) out.push({ model: `grass${Math.floor(r * 7)}`, x: x + 0.3 + hash(x, y, 78) * 0.4, z: y + 0.3 + hash(x, y, 79) * 0.4, turn: r * 40, scale: 1 });
   }
   // Lamps along the streets, on alternating sides.
   for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {

@@ -22,12 +22,28 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | --- | --- |
 | `surface.ts` | the 21 painted surfaces, made in code; no three.js |
 | `shape.ts` | solids, roofs, windows and leaf cards. A colour is `'#rrggbb'` or `'#rrggbb/surface'`; large walls and roofs pick a surface themselves; no three.js |
-| `models.ts` | the 100 models |
+| `models.ts`, `east.ts` | the 138 models; `east.ts` holds the Eastern Mediterranean pack's |
+| `made.ts`, `pieces.ts` | building by hand: what stands where, and the 72 pieces |
+| `peds.ts`, `crowd.ts` | the peds' bodies, and where they walk ([PEDS.md](PEDS.md)); no three.js |
+| `packs.ts` | supporter packs ([PACKS.md](PACKS.md)) |
 | `catalog.ts` | the toolbar groups, costs and figures, and the six sites |
 | `town.ts` | land, building rules, growth, undo, saving; no drawing |
 | `ground.ts` | paints the ground, zones, streets and the soft shade round each thing's `feet` |
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
-| `ui.ts`, `street.css` | toolbar, cards, pointer, touch, keys, clock |
+| `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
+
+## The bar, building by hand, and the time of day
+
+Owner, 24 Dec 2026: "UI based on cityrt / cims build mode / city skylines buildmode? basically just a bunch of sleek cute
+stuff at the bottom. hell let them build shit wall by wall item by item like the sims if they want", and "a time of day
+slider".
+
+- Everything sits at the bottom: picture cards, then round buttons, then a strip with the town's figures and the clock.
+  Three modes: **Town** (zones, services, parks), **By hand**, **People** (press a face to find them).
+- By hand, a tile is 8 by 8 squares and there are three storeys. Drag a box for a room; doors and windows go into the wall
+  nearest the press. Walls up or down, roofs on or off, storey up or down. It is free, and it cannot stand on a street or a lot.
+- The time slider runs the whole day: sun, sky, lamps and windows. It is separate from the town's days and money, and is not
+  saved with the simulation. `look.ts` holds the curve (sunset about 18:20).
 
 ## Rules (all figures invented)
 
@@ -39,10 +55,10 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 
 ## Checks
 
-`node data/test-street.mjs` (in `data\check.ps1`). Pictures: `node data/street-picture.mjs <out.png> [site|corner|models]`: the same models, ground, light and
+`node data/test-street.mjs` (in `data\check.ps1`). Pictures: `node data/street-picture.mjs <out.png> [site|corner|hand|models]` (settings at the top of the script): the same models, ground, light and
 surfaces, drawn without a browser, so change the shader in `view.ts` and this script together.
 
 ## Next
 
-People: reuse Third Place's 3D models (`vicki3d/vicki.glb`; no rig or animation yet). Not built: moving cars, people,
-links to the world's own cities, slopes.
+- The owner looks at it in a browser. Claude has not.
+- Not built: moving cars, peds going inside, peds using furniture, stairs, slopes, links to the world's own cities.

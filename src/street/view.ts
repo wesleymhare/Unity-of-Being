@@ -3,18 +3,20 @@
  * shadows. It draws only when something changed, so a town left alone costs nothing.
  */
 import {
-  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DirectionalLight, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
-  MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
+  MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import { LOOK } from './look.ts';
+import { LOOK, NOON_LOOK, daylight } from './look.ts';
+import { ALL, CELL, type Show } from './made.ts';
+import type { Peds } from './peds.ts';
 import { model } from './models.ts';
 import { CHUNK, paintGround } from './ground.ts';
-import { CUT, CUT as LEAVES, GRAIN, GRIT, NAMES, SIZES, TURF, surfaces } from './surface.ts';
+import { CUT, CUT as LEAVES, GLOW, GRAIN, GRIT, NAMES, PANES, SIZES, TURF, surfaces } from './surface.ts';
 import { SIZE, standing, type Standing, type Tile, type Town } from './town.ts';
 import type { Item } from './catalog.ts';
 
 const CHUNKS = SIZE / CHUNK;
-const NEAR = 5, FAR = 62, SHADE_DEPTH = 135;
+const NEAR = 2.2, FAR = 62, SHADE_DEPTH = 135;
 
 export interface StreetView {
   show: (town: Town) => void;
@@ -22,6 +24,24 @@ export interface StreetView {
   refresh: () => void;
   /** Tiles to mark, green or red, and what would stand on them. */
   mark: (tiles: Tile[], good: boolean, item?: Item, turn?: number) => void;
+  /** Boxes drawn on the ground or a floor, for building by hand: middles, sizes and height, in tiles. */
+  trace: (boxes: { x: number; y: number; z: number; w: number; d: number }[], good: boolean, piece?: { model: string; x: number; y: number; z: number; turn: number }) => void;
+  /** The spot under a point of the screen, on the ground or on a floor above it. */
+  pointAt: (clientX: number, clientY: number, height?: number) => { x: number; z: number } | null;
+  /** Which storeys, walls and roofs of hand-built things to show. */
+  cut: (show: Show) => void;
+  /** Sets the light to an hour, 0 to 24. */
+  light: (hour: number) => void;
+  /** Hands over the peds; the picture is their clothes and faces. */
+  cast: (peds: Peds, picture: TexImageSource) => void;
+  /** Where the peds are now, and which one is picked. */
+  people: (all: Figure[], picked: number | null) => void;
+  /** The ped under a point of the screen. */
+  pedAt: (clientX: number, clientY: number) => number | null;
+  /** A small picture of a ped's face. */
+  face: (look: number) => string;
+  /** How far the eye is from the town. */
+  far: () => number;
   /** The tile under a point of the screen. */
   tileAt: (clientX: number, clientY: number) => Tile | null;
   pan: (dx: number, dy: number) => void;
@@ -33,6 +53,8 @@ export interface StreetView {
   portraits: (names: string[]) => Map<string, string>;
   dispose: () => void;
 }
+
+export interface Figure { id: number; look: number; pose: string; x: number; z: number; turn: number }
 
 const linear = (values: number[]): Float32Array => {
   const out = new Float32Array(values.length), c = new Color();
@@ -62,14 +84,19 @@ function stack(): DataArrayTexture {
 }
 type Shader = Parameters<Material['onBeforeCompile']>[0];
 const f1 = (v: number): string => v.toFixed(4);
+/** Lamps, and about half the windows, shine at night. */
+const LIT = `float sort = floor(vTex.z + 0.5), chance = (vTex.z - sort) * 2.5;
+if (sort == ${f1(GLOW)}) totalEmissiveRadiance += vColor.rgb * night * 1.4;
+else if (${PANES.map((p) => `sort == ${f1(p)}`).join(' || ')}) totalEmissiveRadiance += paint.rgb * vec3(2.0, 1.32, 0.62) * night * (chance < 0.55 ? 0.35 + chance : 0.02);`;
 /** Lays the painted surfaces over a material whose geometry says which goes where (surface.ts explains the pixels). */
-function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = false): M {
+function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = false, night = { value: 0 }): M {
   m.onBeforeCompile = (s: Shader) => {
-    s.uniforms.surface = { value: surface };
+    s.uniforms.surface = { value: surface }; s.uniforms.night = night;
     s.vertexShader = `attribute vec3 tex;\nvarying vec3 vTex;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTex = tex;');
     const pick = 'vec4 paint = texture(surface, vec3(vTex.xy, floor(vTex.z + 0.5)));', cut = `if (vTex.z > ${f1(CUT - 0.5)} && paint.a < 0.42) discard;`;
     const lay = `if (vTex.z > ${f1(CUT - 0.5)}) diffuseColor.rgb *= paint.rgb * 1.9922;\nelse diffuseColor.rgb = mix(paint.rgb * 1.9922, diffuseColor.rgb * paint.rgb * 1.9922, paint.a);`;
-    s.fragmentShader = `uniform mediump sampler2DArray surface;\nvarying vec3 vTex;\n${s.fragmentShader}`.replace(shadow ? '#include <map_fragment>' : '#include <color_fragment>', shadow ? `${pick}\n${cut}` : `#include <color_fragment>\n${pick}\n${cut}\n${lay}`);
+    s.fragmentShader = `uniform mediump sampler2DArray surface;\nuniform float night;\nvarying vec3 vTex;\n${s.fragmentShader}`.replace(shadow ? '#include <map_fragment>' : '#include <color_fragment>', shadow ? `${pick}\n${cut}` : `#include <color_fragment>\n${pick}\n${cut}\n${lay}`);
+    if (!shadow) s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${LIT}`);
   };
   if (shadow) { const inner = m.onBeforeCompile; m.onBeforeCompile = (s: Shader, r) => { inner(s, r); s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\nif (tex.z > ${f1(LEAVES - 0.5)} && tex.z < ${f1(LEAVES + 0.5)}) gl_Position.z += ${f1((LOOK.leafShade * 2) / SHADE_DEPTH)};`); }; }
   m.customProgramCacheKey = () => (shadow ? 'street-shadow' : 'street-painted');
@@ -88,11 +115,11 @@ function grounded(m: MeshLambertMaterial, surface: DataArrayTexture): MeshLamber
   m.customProgramCacheKey = () => 'street-ground';
   return m;
 }
-function light(scene: Scene): DirectionalLight {
-  scene.add(new HemisphereLight(LOOK.sky, LOOK.earth, LOOK.skyPower));
+function light(scene: Scene): { sun: DirectionalLight; air: HemisphereLight } {
+  const air = new HemisphereLight(LOOK.sky, LOOK.earth, LOOK.skyPower); scene.add(air);
   const sun = new DirectionalLight(LOOK.sunColour, LOOK.sunPower);
   scene.add(sun, sun.target);
-  return sun;
+  return { sun, air };
 }
 export function createView(canvas: HTMLCanvasElement): StreetView {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -101,18 +128,17 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   const scene = new Scene();
   scene.background = new Color(LOOK.paper);
-  const camera = new PerspectiveCamera(LOOK.fov, 1, 0.5, 400), target = new Vector3(SIZE * 0.42, 0, SIZE / 2);
+  const camera = new PerspectiveCamera(LOOK.fov, 1, 0.3, 400), target = new Vector3(SIZE * 0.42, 0, SIZE / 2);
   let distance = 26, angle = 0.6, town: Town | null = null, queued = 0, gone = false;
 
-  const sun = light(scene);
+  const { sun, air } = light(scene), night = { value: 0 };
   sun.castShadow = true;
   sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096); sun.shadow.normalBias = 0.035; sun.shadow.bias = -0.0006;
   sun.target.position.set(SIZE / 2, 0, SIZE / 2);
-  sun.position.copy(sun.target.position).addScaledVector(new Vector3(...LOOK.sun).normalize(), 70);
   const reach = SIZE * 0.72;
   Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 5 + SHADE_DEPTH });
 
-  const surface = stack(), paint = painted(new MeshLambertMaterial({ vertexColors: true, shadowSide: FrontSide }), surface), shade = painted(new MeshDepthMaterial(), surface, true);
+  const surface = stack(), paint = painted(new MeshLambertMaterial({ vertexColors: true, shadowSide: FrontSide }), surface, false, night), shade = painted(new MeshDepthMaterial(), surface, true);
   const things = new Group(); scene.add(things);
 
   // ---- Ground: a slab of earth, painted square by square ----
@@ -133,6 +159,15 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
   marks.count = 0; marks.renderOrder = 5; marks.frustumCulled = false; scene.add(marks);
   const ghostMaterial = painted(new MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.72 }), surface);
   let ghost: Mesh | null = null;
+
+  // Soft round spots: light under the lamps, shade under the peds.
+  const dot = blank(64), dg = dot.getContext('2d')!, fade = dg.createRadialGradient(32, 32, 0, 32, 32, 32);
+  for (const [k, a] of [[0, 1], [0.35, 0.62], [0.7, 0.18], [1, 0]]) fade.addColorStop(k, `rgba(255,255,255,${a})`); dg.fillStyle = fade; dg.fillRect(0, 0, 64, 64);
+  const spotted = new CanvasTexture(dot), disc = new PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
+  const poolPaint = new MeshBasicMaterial({ map: spotted, color: '#ffb45c', transparent: true, blending: AdditiveBlending, depthWrite: false, opacity: 0 }), shadePaint = new MeshBasicMaterial({ map: spotted, color: '#22301c', transparent: true, depthWrite: false, opacity: 0.5 });
+  let glows = new InstancedMesh(disc, poolPaint, 1); glows.count = 0; scene.add(glows);
+  const feet = new InstancedMesh(disc, shadePaint, 256); feet.count = 0; feet.frustumCulled = false; feet.renderOrder = 2; scene.add(feet);
+  const ring = new Mesh(new RingGeometry(0.052, 0.068, 28).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, depthWrite: false })); ring.visible = false; ring.renderOrder = 3; scene.add(ring);
 
   const draw = (): void => { if (!queued && !gone) queued = requestAnimationFrame(render); };
   function render(): void {
@@ -163,11 +198,59 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     for (const [name, p] of pools) if (!by.has(name)) p.body.count = 0;
     for (const [name, list] of by) {
       const body = pool(name, list.length);
-      list.forEach((s, i) => body.setMatrixAt(i, place.compose(at.set(s.x, 0, s.z), spin.setFromAxisAngle(up, s.turn), size.setScalar(s.scale))));
+      list.forEach((s, i) => body.setMatrixAt(i, place.compose(at.set(s.x, s.y ?? 0, s.z), spin.setFromAxisAngle(up, s.turn), size.setScalar(s.scale))));
       body.count = list.length; body.instanceMatrix.needsUpdate = true;
     }
+    const lamps = all.filter((s) => s.model.startsWith('lamp') || s.model === 'thing:lantern' || s.model === 'thing:standlamp');
+    if (glows.instanceMatrix.count < lamps.length) { scene.remove(glows); glows.dispose(); glows = new InstancedMesh(disc, poolPaint, Math.ceil(lamps.length * 1.3)); glows.frustumCulled = false; glows.renderOrder = 1; scene.add(glows); }
+    lamps.forEach((s, i) => glows.setMatrixAt(i, place.compose(at.set(s.x, (s.y ?? 0) + 0.014, s.z), spin.identity(), size.setScalar(s.model === 'thing:standlamp' ? 0.8 : 1.6)))); glows.count = lamps.length; glows.instanceMatrix.needsUpdate = true;
   }
 
+  // ---- Peds: one instanced mesh for each look in each pose, posed the first time it is needed ----
+  let cast: Peds | null = null, clothes: MeshLambertMaterial | null = null, figures: Figure[] = [];
+  const troupe = new Map<string, InstancedMesh>(), cloth = new Map<number, { uv: BufferAttribute; index: BufferAttribute }>();
+  function posed(look: number, pose: string): BufferGeometry {
+    const s = cast!.shape(look, pose), g = new BufferGeometry(); let c = cloth.get(look);
+    if (!c) cloth.set(look, c = { uv: new BufferAttribute(s.uv, 2), index: new BufferAttribute(s.index, 1) });
+    g.setAttribute('position', new BufferAttribute(s.position, 3)); g.setAttribute('normal', new BufferAttribute(s.normal, 3)); g.setAttribute('uv', c.uv); g.setIndex(c.index);
+    return g;
+  }
+  const dress = (picture: TexImageSource): MeshLambertMaterial => {
+    const map = new CanvasTexture(picture as HTMLImageElement); map.flipY = false; map.colorSpace = SRGBColorSpace; map.anisotropy = 4;
+    return new MeshLambertMaterial({ map, alphaTest: 0.42, side: DoubleSide });
+  };
+  function people(all: Figure[], picked: number | null): void {
+    if (!cast || !clothes) return;
+    figures = all;
+    const by = new Map<string, Figure[]>();
+    for (const f of all) { const k = `${f.look}|${f.pose}`, list = by.get(k); if (list) list.push(f); else by.set(k, [f]); }
+    for (const [k, body] of troupe) if (!by.has(k)) { body.count = 0; body.visible = false; }
+    for (const [k, list] of by) {
+      let body = troupe.get(k);
+      if (!body || body.instanceMatrix.count < list.length) {
+        const old = body, [look, pose] = k.split('|');
+        body = new InstancedMesh(old?.geometry ?? posed(Number(look), pose), clothes, Math.max(4, list.length * 2)); body.frustumCulled = false; body.receiveShadow = true; scene.add(body); troupe.set(k, body);
+        if (old) { scene.remove(old); old.dispose(); }
+      }
+      list.forEach((f, i) => body.setMatrixAt(i, place.compose(at.set(f.x, 0.004, f.z), spin.setFromAxisAngle(up, f.turn), size.setScalar(1))));
+      body.count = list.length; body.visible = true; body.instanceMatrix.needsUpdate = true;
+    }
+    feet.count = Math.min(256, all.length);
+    for (let i = 0; i < feet.count; i++) feet.setMatrixAt(i, place.compose(at.set(all[i].x + 0.008, 0.013, all[i].z), spin.identity(), size.set(0.12, 1, 0.12)));
+    feet.instanceMatrix.needsUpdate = true;
+    const one = all.find((f) => f.id === picked); ring.visible = !!one; if (one) ring.position.set(one.x, 0.016, one.z);
+    draw();
+  }
+  function setLight(hour: number): void {
+    const l = daylight(hour);
+    sun.position.copy(sun.target.position).addScaledVector(at.set(...l.sun).normalize(), 70); sun.color.set(l.sunColour); sun.intensity = l.sunPower;
+    air.color.set(l.sky); air.groundColor.set(l.earth); air.intensity = l.skyPower; (scene.background as Color).set(l.paper);
+    night.value = l.lamps; poolPaint.opacity = l.lamps * 0.5; glows.visible = l.lamps > 0.01; shadePaint.opacity = 0.5 - l.lamps * 0.2;
+    renderer.shadowMap.needsUpdate = true; draw();
+  }
+  setLight(NOON_LOOK);
+
+  let shown: Show = ALL;
   function refresh(): void {
     if (!town || !town.dirty.size) return;
     const stale = new Set<number>();
@@ -175,16 +258,17 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     for (const i of town.dirty) { const x = i % SIZE, y = Math.floor(i / SIZE); for (const [dx, dy] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) { const cx = Math.floor((x + dx) / CHUNK), cy = Math.floor((y + dy) / CHUNK); if (cx >= 0 && cy >= 0 && cx < CHUNKS && cy < CHUNKS) stale.add(cy * CHUNKS + cx); } }
     town.dirty.clear();
     for (const k of stale) { paintGround(sheets[k].g, town, k % CHUNKS, Math.floor(k / CHUNKS), px, blank); sheets[k].texture.needsUpdate = true; }
-    stand(standing(town));
+    stand(standing(town, shown));
     renderer.shadowMap.needsUpdate = true;
     draw();
   }
 
   const ray = new Raycaster(), floor = new Plane(new Vector3(0, 1, 0), 0), spot = new Vector2(), hit = new Vector3();
-  function groundAt(clientX: number, clientY: number): Vector3 | null {
+  function groundAt(clientX: number, clientY: number, height = 0): Vector3 | null {
     const box = canvas.getBoundingClientRect();
     spot.set(((clientX - box.left) / box.width) * 2 - 1, 1 - ((clientY - box.top) / box.height) * 2);
     ray.setFromCamera(spot, camera);
+    floor.constant = -height;
     return ray.ray.intersectPlane(floor, hit);
   }
   const hold = (): void => { target.x = Math.max(0, Math.min(SIZE, target.x)); target.z = Math.max(0, Math.min(SIZE, target.z)); };
@@ -212,6 +296,34 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       }
       draw();
     },
+    trace: (boxes, good, piece) => {
+      (marks.material as MeshBasicMaterial).color.set(good ? '#ffffff' : '#ff6a55'); marks.count = Math.min(4096, boxes.length);
+      for (let i = 0; i < marks.count; i++) { const b = boxes[i]; marks.setMatrixAt(i, place.compose(at.set(b.x, b.y + 0.016, b.z), spin.identity(), size.set(Math.max(0.03, b.w) / 0.94, 1, Math.max(0.03, b.d) / 0.94))); }
+      marks.instanceMatrix.needsUpdate = true;
+      if (ghost) { scene.remove(ghost); ghost = null; }
+      if (piece) { ghost = new Mesh(geometry(piece.model), ghostMaterial); ghost.position.set(piece.x * CELL, piece.y, piece.z * CELL); ghost.rotation.y = (piece.turn * Math.PI) / 2; scene.add(ghost); }
+      draw();
+    },
+    pointAt: (x, y, height = 0) => { const p = groundAt(x, y, height); return p && p.x >= 0 && p.z >= 0 && p.x < SIZE && p.z < SIZE ? { x: p.x, z: p.z } : null; },
+    cut: (next) => { shown = next; if (town) { stand(standing(town, shown)); renderer.shadowMap.needsUpdate = true; draw(); } },
+    light: setLight,
+    cast: (peds, picture) => { cast = peds; clothes = dress(picture); },
+    people,
+    pedAt: (x, y) => {
+      const box = canvas.getBoundingClientRect(); let best: number | null = null, least = coarse ? 30 : 20;
+      for (const f of figures) { at.set(f.x, 0.07, f.z).project(camera); const d = Math.hypot(((at.x + 1) / 2) * box.width + box.left - x, ((1 - at.y) / 2) * box.height + box.top - y); if (d < least) { least = d; best = f.id; } }
+      return best;
+    },
+    face: (look) => {
+      if (!cast || !clothes) return '';
+      const small = Object.assign(document.createElement('canvas'), { width: 160, height: 160 }), shot = new WebGLRenderer({ canvas: small, antialias: true, alpha: true, preserveDrawingBuffer: true }), stage = new Scene(), eye = new PerspectiveCamera(20, 1, 0.02, 4), g = posed(look, 's'), wear = dress(clothes.map!.image as HTMLImageElement);
+      shot.setSize(160, 160, false); stage.add(new HemisphereLight('#ffffff', '#c9b49c', 2.6)); const key = new DirectionalLight('#fff1dc', 1.9); key.position.set(-0.6, 0.8, 1); stage.add(key);
+      const body = new Mesh(g, wear); body.rotation.y = 0.28; stage.add(body); g.computeBoundingBox();
+      const top = g.boundingBox!.max.y - 0.016; eye.position.set(0, top + 0.006, 0.2); eye.lookAt(0, top, 0); shot.render(stage, eye);
+      const url = small.toDataURL('image/webp', 0.9); g.dispose(); wear.map!.dispose(); wear.dispose(); shot.dispose(); shot.forceContextLoss();
+      return url;
+    },
+    far: () => distance,
     tileAt: (x, y) => { const p = groundAt(x, y); return p && p.x >= 0 && p.z >= 0 && p.x < SIZE && p.z < SIZE ? { x: Math.floor(p.x), y: Math.floor(p.z) } : null; },
     pan: (dx, dy) => {
       const k = (distance * 2 * Math.tan((LOOK.fov * Math.PI) / 360)) / Math.max(1, canvas.clientHeight), sx = -dx * k, sy = (-dy * k) / Math.sin(LOOK.pitch);
@@ -232,7 +344,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       small.width = 192; small.height = 144;
       const shot = new WebGLRenderer({ canvas: small, antialias: true, alpha: true, preserveDrawingBuffer: true }), stage = new Scene(), eye = new PerspectiveCamera(LOOK.fov, 4 / 3, 0.1, 40), stamp = stack(), body0 = painted(new MeshLambertMaterial({ vertexColors: true }), stamp);
       shot.setSize(192, 144, false);
-      light(stage).position.set(...LOOK.sun);
+      light(stage).sun.position.set(...LOOK.sun);
       stage.add(new AmbientLight('#ffffff', 0.35));
       for (const name of names) {
         const g = geometry(name).clone(), body = new Mesh(g, body0);
@@ -248,6 +360,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       gone = true; cancelAnimationFrame(queued);
       for (const s of sheets) { s.texture.dispose(); (s.mesh.material as Material).dispose(); s.mesh.geometry.dispose(); }
       for (const p of pools.values()) p.body.dispose();
+      for (const b of troupe.values()) { b.geometry.dispose(); b.dispose(); } clothes?.map?.dispose(); clothes?.dispose(); spotted.dispose();
       for (const g of geometries.values()) g.dispose(); geometries.clear();
       paint.dispose(); shade.dispose(); ghostMaterial.dispose(); surface.dispose();
       renderer.dispose(); renderer.forceContextLoss();

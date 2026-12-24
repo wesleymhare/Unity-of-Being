@@ -2,6 +2,8 @@
  * Every model of Street mode (docs/STREET.md). Our own art, made in code: chunky shapes with painted surfaces,
  * pale trim, bold roofs and leafy trees. A name ending in 2x2 stands on four tiles.
  */
+import { EAST } from './east.ts';
+import { pieceModel } from './pieces.ts';
 import { Shape } from './shape.ts';
 
 const pick = <T>(list: readonly T[], s: Shape): T => list[Math.floor(s.r() * list.length)];
@@ -62,7 +64,7 @@ function car(s: Shape, x: number, z: number, quarter: number, colour = pick(['#b
 }
 function lamp(s: Shape, x: number, z: number): void {
   s.drum(x, 0, z, 0.011, 0.008, 0.29, DARK, DARK, 5);
-  s.box(x, 0.29, z, 0.036, 0.034, 0.036, '#f6e2a0', DARK);
+  s.box(x, 0.29, z, 0.036, 0.034, 0.036, '#f6e2a0/glow', DARK);
 }
 function bench(s: Shape, x: number, z: number, quarter: number): void {
   s.at(x, 0, z, quarter, () => { s.box(0, 0.022, 0, 0.12, 0.012, 0.04, '#a87445'); s.box(0, 0.034, -0.018, 0.12, 0.035, 0.009, '#8f603a'); });
@@ -399,7 +401,7 @@ function ballpark(s: Shape): void {
 }
 function truck(s: Shape): void {
   s.box(0, 0, 0, 0.94, 0.008, 0.94, '#c4b694', '#d2c4a2'); for (let i = 0; i < 26; i++) s.patch('up', (i % 13) * 0.07 - 0.42, 0.008, i < 13 ? 0.42 : 0.35, 0.04, 0.04, i % 3 ? '#e0a63c' : '#d9583f');
-  s.at(-0.05, 0.008, -0.2, 0, () => { for (const x of [-0.15, 0.17]) for (const z of [-0.09, 0.09]) s.box(x, 0, z, 0.06, 0.06, 0.02, '#2f2c2a'); s.box(-0.05, 0.035, 0, 0.42, 0.22, 0.2, '#d98f34', '#e8a94a'); s.box(0.21, 0.035, 0, 0.12, 0.15, 0.19, '#d98f34'); s.patch('e', 0.27, 0.13, 0, 0.15, 0.07, '#5f9cb8/pane'); s.patch('s', -0.06, 0.16, 0.1, 0.3, 0.1, '#5b4030'); s.box(-0.06, 0.1, 0.125, 0.3, 0.012, 0.05, CREAM); awning(s, -0.06, 0.24, 0.1, 0.32, '#b5483a'); });
+  s.at(-0.05, 0.008, -0.2, 0, () => { for (const x of [-0.15, 0.17]) for (const z of [-0.09, 0.09]) s.box(x, 0, z, 0.06, 0.06, 0.02, '#2f2c2a'); s.box(-0.05, 0.035, 0, 0.42, 0.22, 0.2, '#e8a03c/plain', '#f0b456/plain'); s.box(0.21, 0.035, 0, 0.12, 0.15, 0.19, '#e8a03c/plain'); s.patch('e', 0.27, 0.13, 0, 0.15, 0.07, '#5f9cb8/pane'); s.patch('s', -0.06, 0.16, 0.1, 0.3, 0.1, '#5b4030'); s.box(-0.06, 0.1, 0.125, 0.3, 0.012, 0.05, CREAM); awning(s, -0.06, 0.24, 0.1, 0.32, '#b5483a'); });
   table(s, -0.28, 0.2, '#5c8a5a'); table(s, 0.05, 0.22, '#d9583f'); table(s, 0.33, 0.14, '#e0a63c'); leafTree(s, -0.4, -0.4, 0.8); leafTree(s, 0.4, -0.38, 0.85); lamp(s, 0.44, 0.44);
 }
 function statue(s: Shape): void {
@@ -447,12 +449,14 @@ add('playground', 1, playground); add('garden', 1, garden); add('court', 1, cour
 /** Trees come in three shapes each. */
 for (const [name, draw] of Object.entries(nature)) for (let n = 0; n < 3; n++) add(`${name}${n}`, 1, draw);
 
+for (const [name, m] of Object.entries(EAST)) MODELS[name] = m;
+
 const made = new Map<string, Shape>();
 export function model(name: string): Shape {
   let shape = made.get(name);
   if (!shape) {
     let seed = 7; for (const c of name) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
-    shape = new Shape(seed % 100000); MODELS[name].draw(shape); made.set(name, shape);
+    shape = new Shape(seed % 100000); (MODELS[name]?.draw ?? pieceModel(name))!(shape); made.set(name, shape);
   }
   return shape;
 }

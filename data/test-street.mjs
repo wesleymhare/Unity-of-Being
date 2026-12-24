@@ -1,8 +1,15 @@
 // Checks Street mode's town rules and models (docs/STREET.md). Run: node data/test-street.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { ITEMS, SITES, item } from '../src/street/catalog.ts';
 import { MODELS, model } from '../src/street/models.ts';
 import { GRAIN, NAMES, surfaces } from '../src/street/surface.ts';
+import { Crowd } from '../src/street/crowd.ts';
+import { daylight, LOOK } from '../src/street/look.ts';
+import { PACKS } from '../src/street/packs.ts';
+import { Peds } from '../src/street/peds.ts';
+import { HAND, known } from '../src/street/pieces.ts';
+import { demo } from './street-demo.mjs';
 import { ROAD, SIZE, Town, WATER, BRIDGE, GRASS, standing } from '../src/street/town.ts';
 
 const line = (x0, x1, y) => Array.from({ length: x1 - x0 + 1 }, (_, i) => ({ x: x0 + i, y }));
@@ -10,10 +17,10 @@ const blank = () => { const t = new Town('temperate', 3); t.free = true; return 
 const state = (t) => JSON.stringify({ ...JSON.parse(t.save()), next: 0 });
 
 // Every thing on the toolbar has its models, of the right size, with sound geometry.
-for (const it of ITEMS) for (const [list, size] of [[it.models, it.size], [it.big ?? [], 2]]) for (const m of list) assert.equal(MODELS[m]?.size, size, `${it.id}: ${m}`);
+for (const it of ITEMS) for (const [list, size] of [[it.models, it.size], [it.big ?? [], 2], ...Object.values(it.styled ?? {}).flatMap((l) => [[l.models, 1], [l.big ?? [], 2]])]) for (const m of list) assert.equal(MODELS[m]?.size, size, `${it.id}: ${m}`);
 for (const name of Object.keys(MODELS)) {
   const s = model(name), n = s.position.length;
-  for (let i = 2; i < n; i += 3) assert.ok(s.tex[i] >= 0 && s.tex[i] < NAMES.length, `${name}: no such surface`);
+  for (let i = 2; i < n; i += 3) assert.ok(s.tex[i] >= 0 && Math.floor(s.tex[i] + 0.5) < NAMES.length, `${name}: no such surface`);
   assert.ok(n && n % 9 === 0 && s.normal.length === n && s.colour.length === n && s.tex.length === n, name);
   assert.ok([...s.position, ...s.normal, ...s.tex].every(Number.isFinite), `${name}: a broken corner`);
   assert.ok(s.colour.every((c) => c >= 0 && c <= 1), `${name}: a broken colour`);
@@ -81,6 +88,34 @@ for (const site of Object.keys(SITES)) {
   assert.ok(standing(t).every((s) => MODELS[s.model]));
   const covered = new Set(); for (const b of t.buildings.values()) for (let y = 0; y < b.size; y++) for (let x = 0; x < b.size; x++) { const k = `${b.x + x},${b.y + y}`; assert.ok(!covered.has(k), 'two buildings on one tile'); covered.add(k); }
 }
+// Hand-built things: every piece draws, saves, opens again and undoes; walls are found from both sides.
+for (const h of HAND) { const s = model(h.model); assert.ok(s.position.length && [...s.position, ...s.normal].every(Number.isFinite), h.id); if (h.pack) assert.ok(PACKS.some((p) => p.id === h.pack)); }
+for (const style of ['', 'east']) {
+  const t = demo(style), again = Town.load(t.save());
+  assert.ok(t.made.all.size > 300); assert.deepEqual(new Map(again.made.all), new Map(t.made.all)); assert.deepEqual(standing(again), standing(t));
+  for (const s of standing(t)) assert.ok(MODELS[s.model] || model(s.model).position.length, s.model);
+  assert.ok(standing(t, { storey: 0, low: true, roofs: false }).every((s) => !s.y && !s.model.startsWith('roof')));
+}
+{
+  const t = blank(), was = state(t), old = t.build([['w:0:80:80:0', 'brick|wall'], ['f:0:80:80', 'oak'], ['i:1:80:80', 'bed|1'], ['r:3:80:80', 'red|4|4']]);
+  assert.equal(t.made.wall('w:0:80:79:2'), 'w:0:80:80:0'); assert.equal(t.use('school', [{ x: 9, y: 9 }]).done, 0);
+  assert.equal(Town.load(t.save()).made.all.size, 4); t.undo(old); assert.deepEqual(sorted(state(t)), sorted(was));
+  t.use('road', line(8, 12, 10)); assert.equal(t.build([['f:0:80:80', 'oak']]), null); assert.equal(t.wallKey(0, 80, 88, 0), 'w:0:80:88:0'); assert.equal(t.wallKey(0, 80, 80, 0), 'w:0:80:79:2');
+  const bad = JSON.parse(t.save()); bad.made = [['w:9:1:1:1', 'brick|wall'], ['f:0:8:8', '<b>'], ['i:0:8:8', 'bed|9'], ['f:0:9999:8', 'oak'], [1, 2], ['r:1:8:8', 'red|900|2']]; assert.equal(Town.load(JSON.stringify(bad)).made.all.size, 0);
+  assert.ok(!known('i', 'constructor|1'));
+}
+// The peds: each stands on the ground in every pose, and the crowd keeps to land, streets and lots.
+{
+  const b = readFileSync('public/data/street/peds.bin'), peds = new Peds(JSON.parse(readFileSync('public/data/street/peds.json', 'utf8')), b.buffer.slice(b.byteOffset, b.byteOffset + b.length));
+  assert.ok(peds.pack.peds.length >= 18 && peds.pack.poses.length === 10);
+  peds.pack.peds.forEach((p, look) => { for (const pose of peds.pack.poses) { const s = peds.shape(look, pose), ys = s.position.filter((_, i) => i % 3 === 1), low = Math.min(...ys), high = Math.max(...ys); assert.ok(Math.abs(low) < 0.004 && high > 0.08 && high < 0.2, `${p.names[0]} ${pose}: ${low} to ${high}`); assert.ok(s.index.every((i) => i < p.corners) && s.uv.every((v) => v >= 0 && v <= 1)); } });
+  const t = Town.sample('temperate', 4), c = new Crowd(t, peds.pack.peds, 90); let wet = 0, astray = 0, seen = 0, most = 0;
+  for (let i = 0; i < 6000; i++) { c.step(0.05, 14, false); if (i % 20 === 0) for (const f of c.figures()) { const x = Math.floor(f.x), y = Math.floor(f.z); seen++; if (t.ground[y * SIZE + x] === WATER) wet++; if (!t.isRoad(x, y) && !t.cover[y * SIZE + x]) astray++; } most = Math.max(most, c.figures().length); }
+  assert.ok(most > 40 && most <= 90 && wet === 0 && astray / seen < 0.02, `${most} out, ${wet} wet, ${astray} astray of ${seen}`);
+  assert.ok(c.peds.every((p) => !peds.pack.peds[p.look].pack)); const one = c.peds[0]; assert.ok(c.send(one.id, 28.5, 32.5)); for (let i = 0; i < 9000 && one.path.length; i++) c.step(0.05, 14); assert.ok(Math.hypot(one.x - 28.5, one.z - 32.5) < 0.1);
+  assert.ok(c.size(3) < c.size(14) / 3); t.use('bulldoze', [...line(0, 63, 32), ...line(0, 63, 26)]); for (let i = 0; i < 500; i++) c.step(0.05, 14);
+}
+assert.equal(daylight(15).paper, LOOK.paper); assert.equal(daylight(15).lamps, 0); assert.equal(daylight(23).lamps, 1);
 for (const bad of ['', '{}', '{"v":1,"site":"moon"}', JSON.stringify({ ...JSON.parse(blank().save()), ground: 'x' })]) assert.throws(() => Town.load(bad));
 assert.equal(item('road').name, 'Street');
-console.log(`street: ${ITEMS.length} things, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites pass`);
+console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites pass`);

@@ -166,7 +166,7 @@ try {
   check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu and Conquest');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
-  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu or view switch');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
   check(modes.mode() === 'learn' && !is('edit-btn') && is('map-btn') && lensBeside('learn-slot') && invalidated === 3, 'returning to Learn closes the editor and the previous panel');

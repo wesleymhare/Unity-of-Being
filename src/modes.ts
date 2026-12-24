@@ -5,7 +5,7 @@
  *   Learn       the map and its historical lenses (see src/learn.ts)
  *   Biomes      the map with the biome lens
  *   Tile mode   the tile board and its tile lenses, with the Conquest button (id stays `turns`)
- *   Worldbuild  opens painted; Map, Painted and Tiles, with the Edit button
+ *   Worldbuild  the painted world with the Edit button (its Map/Painted/Tiles switch removed, owner 23 Dec 2026)
  *   Street      Third Place (src/embed.ts)
  *   Text        Invisible Hand (src/embed.ts)
  */
@@ -15,7 +15,7 @@ const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
   learn: { painted: false, tiles: false },
   biomes: { painted: false, tiles: false },
   turns: { painted: false, tiles: true },
-  world: { painted: true, tiles: true },
+  world: { painted: true, tiles: false },
   street: { painted: false, tiles: false },
   text: { painted: false, tiles: false },
 };
@@ -46,7 +46,7 @@ export function initModes(onChange: (mode: Mode) => void = () => {}, initial: Mo
     document.body.dataset.mode = mode;
     conquest.hidden = mode !== 'turns';
     edit.hidden = mode !== 'world';
-    viewSwitch.hidden = mode !== 'world';
+    viewSwitch.hidden = true; // no mode offers a choice of views
     const allowed = VIEWS[mode];
     paintedBtn.hidden = !allowed.painted;
     tilesBtn.hidden = !allowed.tiles;

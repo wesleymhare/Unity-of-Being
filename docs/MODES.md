@@ -33,11 +33,20 @@ moorpark, CA". This supersedes the table above where they differ.
 
 - Street as Third Place and Text as Invisible Hand is Claude's recommendation on "idk what to do", for the test only.
 - The timeline does not reach prehistory in any mode yet.
-- `src/embed.ts` frames the Third-Place server at `http://localhost:4228` (`node server.cjs` there), so Street and Text
-  work on the owner's PC only and say so elsewhere. No Third Place file is copied into this repository.
-- The Moorpark button jumps to 34.2856 N, 118.882 W in 2026. **Street and Text still show Ojai:** Third Place's map is
-  built from OpenStreetMap snapshots of Ojai (`import-osm.py`, `ojai-venues.js`). A Moorpark version needs two new
-  snapshots (owner's yes to the download) and should be made in a git worktree, not over the owner's Ojai files.
+**Moorpark across every layer** (owner: "moorpark as the street area, the text city, everything"; "get rid of the
+suboptions for worldbuild mode"):
+
+- The site opens on Moorpark in 2026 unless the link gives a place or year. The map zooms to 15 (was 9).
+- Map modes draw Moorpark's streets, parks and buildings when zoomed in, with a name marker (`src/town.ts`,
+  `public/data/moorpark.geojson` from `data/build-moorpark.mjs`, OpenStreetMap ODbL, credited on the map).
+  Tile mode's hexes are far larger than a town, so it shows the marker only.
+- Street and Text are one game in one frame: the `moorpark-test` branch of Third-Place, in the worktree
+  `../Third-Place-moorpark` (`start.ps1`, port 4238). Text is its Invisible Hand side, whose city is Moorpark.
+  Local only; the published site says so.
+- Worldbuild has no Map / Painted / Tiles switch; it is the painted world with Edit. Editing single tiles was only
+  reachable through that switch, so it is not available for now.
+- **Before the merge:** git tag `pre-moorpark-2026-12-23` in all three repositories, and runnable copies in
+  `Documents\Backups\pre-moorpark-2026-12-23` (its README.txt says how).
 
 **Renamed 23 Dec 2026** (owner: "rename it to tile mode maybe and we can make attacking work like terriotrial.io
 and openfront"): Turn-based is now **Tile mode**, with real-time attacks ([TILES.md](TILES.md), "Conquest").

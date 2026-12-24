@@ -3,13 +3,13 @@
  * shadows. It draws only when something changed, so a town left alone costs nothing.
  */
 import {
-  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DataTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
+  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DataTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedBufferAttribute, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
   MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { LOOK, NOON_LOOK, daylight } from './look.ts';
 import { ALL, CELL, type Show } from './made.ts';
 import { LAMPS } from './moving.ts';
-import type { Peds } from './peds.ts';
+import { swing, type Peds, type Spring } from './peds.ts';
 import type { Mover } from './traffic.ts';
 import { model } from './models.ts';
 import { CHUNK, paintGround } from './ground.ts';
@@ -223,20 +223,27 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
 
   // ---- Peds: one instanced mesh for each look in each pose, posed the first time it is needed ----
   let cast: Peds | null = null, clothes: MeshLambertMaterial | null = null, figures: Figure[] = [];
-  const troupe = new Map<string, InstancedMesh>(), cloth = new Map<number, { uv: BufferAttribute; index: BufferAttribute }>();
+  const troupe = new Map<string, InstancedMesh>(), cloth = new Map<number, { uv: BufferAttribute; index: BufferAttribute; loose: BufferAttribute }>();
+  let springs = new Map<number, Spring>(), swungAt = 0;
   function posed(look: number, pose: string): BufferGeometry {
     const s = cast!.shape(look, pose), g = new BufferGeometry(); let c = cloth.get(look);
-    if (!c) cloth.set(look, c = { uv: new BufferAttribute(s.uv, 2), index: new BufferAttribute(s.index, 1) });
-    g.setAttribute('position', new BufferAttribute(s.position, 3)); g.setAttribute('normal', new BufferAttribute(s.normal, 3)); g.setAttribute('uv', c.uv); g.setIndex(c.index);
+    if (!c) cloth.set(look, c = { uv: new BufferAttribute(s.uv, 2), index: new BufferAttribute(s.index, 1), loose: new BufferAttribute(s.loose, 1) });
+    g.setAttribute('position', new BufferAttribute(s.position, 3)); g.setAttribute('normal', new BufferAttribute(s.normal, 3)); g.setAttribute('uv', c.uv); g.setAttribute('loose', c.loose); g.setIndex(c.index);
     return g;
   }
   const dress = (picture: TexImageSource): MeshLambertMaterial => {
     const map = new CanvasTexture(picture as HTMLImageElement); map.flipY = false; map.colorSpace = SRGBColorSpace; map.anisotropy = 4;
-    return new MeshLambertMaterial({ map, alphaTest: 0.42, side: DoubleSide });
+    const m = new MeshLambertMaterial({ map, alphaTest: 0.42, side: DoubleSide });
+    // Hair, hems, cloaks and bags lag behind their owner (`swing` in peds.ts).
+    m.onBeforeCompile = (s: Shader) => { s.vertexShader = `#ifdef USE_INSTANCING\nattribute float loose;\nattribute vec2 sway;\n#endif\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.xz += sway * loose;\n#endif'); };
+    return m;
   };
   function people(all: Figure[], picked: number | null): void {
     if (!cast || !clothes) return;
     figures = all;
+    const now = performance.now(), time = Math.min(0.12, (now - swungAt) / 1000), kept = new Map<number, Spring>(); swungAt = now;
+    for (const f of all) kept.set(f.id, swing(springs.get(f.id), f.x, f.z, f.turn, time));
+    springs = kept;
     const by = new Map<string, Figure[]>();
     for (const f of all) { const k = `${f.look}|${f.pose}`, list = by.get(k); if (list) list.push(f); else by.set(k, [f]); }
     for (const [k, body] of troupe) if (!by.has(k)) { body.count = 0; body.visible = false; }
@@ -245,9 +252,12 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       if (!body || body.instanceMatrix.count < list.length) {
         const old = body, [look, pose] = k.split('|');
         body = new InstancedMesh(old?.geometry ?? posed(Number(look), pose), clothes, Math.max(4, list.length * 2)); body.frustumCulled = false; body.receiveShadow = true; scene.add(body); troupe.set(k, body);
+        body.geometry.setAttribute('sway', new InstancedBufferAttribute(new Float32Array(body.instanceMatrix.count * 2), 2));
         if (old) { scene.remove(old); old.dispose(); }
       }
       list.forEach((f, i) => body.setMatrixAt(i, place.compose(at.set(f.x, 0.004 + (f.y ?? 0), f.z), spin.setFromAxisAngle(up, f.turn), size.setScalar(f.scale ?? 1))));
+      const sway = body.geometry.getAttribute('sway') as InstancedBufferAttribute;
+      list.forEach((f, i) => { const s = springs.get(f.id)!, c = Math.cos(f.turn), q = Math.sin(f.turn); sway.setXY(i, s.ox * c - s.oz * q, s.ox * q + s.oz * c); }); sway.needsUpdate = true;
       body.count = list.length; body.visible = true; body.instanceMatrix.needsUpdate = true;
     }
     feet.count = Math.min(256, all.length);

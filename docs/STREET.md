@@ -73,6 +73,14 @@ Other parts of the world are the obvious next step, one file each like `medieval
 - **Find** searches everything to build. Keys: 1 to 9 pick a group, R turns, Page Up and Down change storey, H hides the buttons.
 - Menu: **Take a picture** saves a PNG.
 
+## Springy hair and clothes (24 Dec 2026)
+
+Owner: "jiggle physics for UoB and TP peds". Kept small and cartoony. Every point of a ped has a looseness (0 to 1, set in
+`Third-Place/peds3d/pack.py` and `extras.py`): long hair, hems, cloaks and bags most, a soft belly a little, never the chest.
+Two things move them, both in `src/street/peds.ts`: `bounce` is built into the walking poses (so Third Place's pictures have it
+too), and `swing` is a spring for each person that drags on setting off, swings on when they stop and goes out in turns.
+The shader in `view.ts` (`dress`) applies the spring. After changing looseness or `bounce`, run `pack.py`, then `sprites.mjs`.
+
 ## Rules (all figures invented)
 
 - 64 by 64 tiles. Zones grow within 2 tiles of a street, when people want them and there is power and water (the first 60

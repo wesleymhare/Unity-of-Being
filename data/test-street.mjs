@@ -14,7 +14,7 @@ import { parse, GRID } from '../src/street/made.ts';
 import { Traffic } from '../src/street/traffic.ts';
 import { daylight, LOOK } from '../src/street/look.ts';
 import { PACKS } from '../src/street/packs.ts';
-import { Peds } from '../src/street/peds.ts';
+import { bounce, Peds, swing, WALK } from '../src/street/peds.ts';
 import { HAND, known } from '../src/street/pieces.ts';
 import { demo } from './street-demo.mjs';
 import { ROAD, SIZE, Town, WATER, BRIDGE, GRASS, standing } from '../src/street/town.ts';
@@ -156,4 +156,14 @@ for (const style of ['', 'east']) {
 assert.equal(daylight(15).paper, LOOK.paper); assert.equal(daylight(15).lamps, 0); assert.equal(daylight(23).lamps, 1);
 for (const bad of ['', '{}', '{"v":1,"site":"moon"}', JSON.stringify({ ...JSON.parse(blank().save()), ground: 'x' })]) assert.throws(() => Town.load(bad));
 assert.equal(item('road').name, 'Street');
+// Springy hair and clothes: lag on setting off, stay small, settle after stopping, and never tear when someone steps out of a door.
+{
+  let s = swing(undefined, 1, 1, 0, 0), x = 1, most = 0; const dt = 1 / 30;
+  for (let i = 0; i < 4; i++) s = swing(s, (x += 0.12 * dt), 1, 0, dt); assert.ok(s.ox < -0.001, `hair leads: ${s.ox}`);
+  for (let i = 0; i < 90; i++) { s = swing(s, (x += 0.12 * dt), 1, i * 0.05, dt); most = Math.max(most, Math.hypot(s.ox, s.oz)); } assert.ok(most <= 0.0141);
+  s = swing(s, x, 1, s.turn, dt); s = swing(s, x, 1, s.turn, dt); assert.ok(s.ox > 0.001, `hair does not swing on: ${s.ox}`);
+  for (let i = 0; i < 90; i++) s = swing(s, x, 1, s.turn, dt); assert.ok(Math.hypot(s.ox, s.oz) < 0.0005, 'never settles');
+  assert.equal(swing(s, x + 3, 1, 0, dt).ox, 0); assert.ok(Number.isFinite(swing(s, x, 1, 0, 0).ox));
+  for (let i = 0; i < WALK; i++) assert.ok(Math.hypot(...bounce(i)) < 0.04);
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

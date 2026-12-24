@@ -202,33 +202,36 @@ Regular view, Tiles view, Conquest and Edit share one tile record (`src/hex/worl
 polity shapes of the slider year) with a mode's override on top. The board, cities and population grids
 load once (`src/hex/store.ts`) for every mode.
 
-### Conquest (owner design, 27 Nov 2026; replaces the square grid)
-Rules in `src/hex/conquest.ts` (headless checks: `npm run test:conquest-hex`), panel and drawing in
-`src/hex/conquest-ui.ts` (same interface as the old module; `src/main.ts` only imports it).
-- Any slider year; nations are the polities alive then (grouped by Wikidata id). Works in the regular view
-  (land that changes hands is painted as hex patches over the historical map) and the Tiles view (borders,
-  tint and city banners redrawn from the campaign).
-- Declare war first. An attack commits a share of your troops (slider) against the defender's TOTAL
-  troops; troops × the tech multiplier of each side's era: Copper 1, Bronze 1.35, Iron 1.8, High axial 2.5,
-  Cosmopolitan 3.3, Iron Century 4.5, High Middle Ages 6, Renaissance 8, Early modern 11, Revolutionary 15,
-  Long 19th Century 20, Roaring 20s 27, Depression/WWII 36, Postwar 50, Optimism 66, Digital 90.
-- Across a shared border, or by sea onto a selected coastal tile when both sides have a coast. A sea attack is a
-  **fleet** (as in OpenFront): troops leave at once, a small square crosses the water from the nearest coast
-  (0.25 game s per hex, 2 to 14 s) and the attack is resolved on landing. One fleet per attacker and enemy;
-  peace, annexation or the landing tile changing hands turns it back. The status line reports what happened on
-  arrival (`Fleet.report`).
-- On the Polities lens a click on a nation's name picks that nation, as its land does (with the tile under the
-  pointer if it is theirs, which a sea landing needs); realm and province names act as a click on the map.
-- R = committed strength / their strength. R ≤ 1: repulsed, you lose all committed troops, they lose the
-  strength you brought. R > 1: share = min(1, (R − 1) / 2) of their tiles (at least one, whole tiles only)
-  at 51% + 49% × share core, nearest the front first; R ≥ 3 annexes everything at 100% core. You lose
-  committed / R; they lose the same share of their army as of their land (at least 10%).
-- Core rises 1 point a second; a tile counts for people (troop ceiling) and wealth by its core. Troops
-  regrow towards a ceiling of 1.5 × the start ratio of troops to people; wealth accrues as a treasury (one
-  year a minute) and can hire troops.
-- Starting troops and tech from the polity sheet's curated research where present, else 1% of the people
-  and the era of the year. Computer nations attack enemies they can beat, sometimes declare war on much
-  weaker neighbours (on the player only after 90 seconds) and make peace when losing.
+### Conquest (owner design, 27 Nov 2026; attacking redone 23 Dec 2026)
+Owner, 23 Dec 2026: "we can make attacking work like terriotrial.io and openfront". Rules in `src/hex/conquest.ts`
+(headless checks: `npm run test:conquest-hex`), panel and drawing in `src/hex/conquest-ui.ts`. Our own code and
+numbers; nothing is copied from either game. This replaces the instant ratio attacks and declare-war button.
+- Any slider year; nations are the polities alive then (grouped by Wikidata id). Real time, in Tile mode.
+- **Click land to attack.** The Send slider (default 30%) sets the share of your troops. A front spreads tile by
+  tile from the shared border, leaning towards the clicked tile, and stops when its troops run out. No
+  declaration: attacking is war. Clicking a name only shows that nation.
+- **Tile price** = (your wild price + defender's troops per tile × 2 × their tech / your tech) × ground (hills
+  1.4, mountains 2, jungle or marsh 1.3, river 1.2, desert or ice 1.2). Wild price = 0.3 × your starting troops
+  per tile (at least 3). The defender loses one tile's share of troops with each tile.
+- **Speed:** tiles a second = front length × 0.08 × √(front strength / defender strength), the factor held
+  between 0.04 and 0.25, and at least 1.5 tiles a second.
+- **Open land** (no owner) is taken the same way at the wild price.
+- Opposing fronts cancel each other by strength. "Call back" returns 75% of a front's troops. Offering peace
+  returns all of them and turns fleets back.
+- **Fleets:** a click on a coast you cannot walk to sends a fleet (0.25 game s per hex, 2 to 14 s; three at
+  most). It takes the beach and a front spreads inland. A landing too weak for the beach is driven off.
+- A nation is annexed when its last tile falls, so islands and cut-off parts need fleets. Puppets then go free.
+- A taken tile starts at 51% core and gains 1 point a second; it counts for people and wealth by its core.
+- Troops regrow towards a ceiling (1.5 × the start ratio of troops to people), fastest at about half of it.
+  The treasury can still hire troops.
+- Computer nations (every 4 to 8 s): answer an enemy when over 55% of their ceiling and at least 1.1 times as
+  strong; spread into open land; after 30 s sometimes attack a much weaker neighbour (the player only after
+  90 s); offer peace when losing.
+- Tech multiplier by era: Copper 1, Bronze 1.35, Iron 1.8, High axial 2.5, Cosmopolitan 3.3, Iron Century 4.5,
+  High Middle Ages 6, Renaissance 8, Early modern 11, Revolutionary 15, Long 19th Century 20, Roaring 20s 27,
+  Depression/WWII 36, Postwar 50, Optimism 66, Digital 90. Starting troops and tech from the polity sheet's
+  curated research where present, else 1% of the people and the era of the year.
+- The numbers above are Claude's first tuning, checked only by headless simulation; the owner has not played it.
 - The old square-grid simulation (`src/game/sim.ts`, `scenario.ts`, `map-conquest.ts`, `public/data/game/`)
   is no longer used by the map; `starting-stats.ts` still supplies the sheet figures.
 

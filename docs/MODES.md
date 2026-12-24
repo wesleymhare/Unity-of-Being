@@ -8,12 +8,16 @@ originaldata". This supersedes the Learn / Play / Edit sections below.
 | Mode | Button | Views | Tools | Figures |
 | --- | --- | --- | --- | --- |
 | **Learn** (default) | `learn-btn` | Map, Polities only | none | the sources' own |
-| **Turn-based** | `turns-btn` | Tiles | Conquest | estimates and game values allowed |
+| **Tile mode** | `turns-btn` | Tiles | Conquest | estimates and game values allowed |
 | **Worldbuild** | `world-btn` | opens Painted; Map, Painted, Tiles; every lens | Edit | invented |
 | **Street** (planned) | disabled | isometric sims and city builder | | invented streets |
 | **Text** (planned) | disabled | Invisible Hand, one pack per era (`data/era-packs/`) | | written per era |
 
 Folding Edit into Worldbuild was Claude's suggestion, built on the owner's "prepare UoB for these new modes".
+
+**Renamed 23 Dec 2026** (owner: "rename it to tile mode maybe and we can make attacking work like terriotrial.io
+and openfront"): Turn-based is now **Tile mode**, with real-time attacks ([TILES.md](TILES.md), "Conquest").
+Older entries below say Turn-based; the button id is still `turns-btn`.
 
 ## Learn and the lens menus (owner, 22 Dec 2026, later the same day)
 

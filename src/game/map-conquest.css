@@ -9,3 +9,5 @@
 #conquest label { display:block }
 #conquest input { width:130px; vertical-align:middle }
 @media(max-width:600px) { #conquest { bottom:128px; max-height:42vh; width:min(290px,calc(100vw - 24px)) } }
+#conquest .cq-fronts { list-style: none; margin: 6px 0; padding: 0; }
+#conquest .cq-fronts li { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin: 2px 0; }

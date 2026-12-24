@@ -161,7 +161,7 @@ try {
   const lensBeside = id => !el('lens-menu').hidden && el('lens-menu').follows === id;
   check(modes.mode() === 'learn' && el('view-switch').hidden && el('conquest-btn').hidden && el('edit-btn').hidden && lensBeside('learn-slot'), 'Learn starts on the map with its lens menu and no game or editing tools');
   el('turns-btn').click();
-  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Turn-based opens the board with its own lens menu and Conquest');
+  check(modes.mode() === 'turns' && is('tiles-btn') && !el('conquest-btn').hidden && el('edit-btn').hidden && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu and Conquest');
   pressed('conquest-btn', true); syncModes();
   el('world-btn').click();
   check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('edit-btn').hidden && !el('view-switch').hidden && el('lens-menu').hidden, 'Worldbuild ends a conquest, paints, offers Edit and has no lens menu');

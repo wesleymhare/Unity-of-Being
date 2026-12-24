@@ -1,11 +1,12 @@
 /**
- * Learn, Turn-based and Worldbuild (owner, 22 Dec 2026: "get rid of play mode... make tile mode a mode called
+ * Learn, Tile mode and Worldbuild (owner, 22 Dec 2026: "get rid of play mode... make tile mode a mode called
  * turn-based... painted a mode called worldbuild, and learn will be the default mode"; docs/MODES.md).
+ * Owner, 23 Dec 2026: Turn-based is renamed Tile mode (its attacks are real time); the id stays `turns`.
  * Street and Text are named in the top bar and not built yet.
  *
  * Each mode brings its own view, tools and lens list, which drops down under the mode's button:
  *   Learn       the map, every map lens (historical; see src/learn.ts)
- *   Turn-based  the tile board and its tile lenses (yields), with the Conquest button
+ *   Tile mode   the tile board and its tile lenses (yields), with the Conquest button
  *   Worldbuild  opens painted; Map, Painted and Tiles, no lens menu, with the Edit button
  */
 export type Mode = 'learn' | 'turns' | 'world';
@@ -57,7 +58,7 @@ export function initModes(onChange: () => void = () => {}): { mode: () => Mode }
     if (next !== 'turns' && pressed(conquest)) conquest.click();
     chosen = next;
     sync();
-    // Turn-based reopens the board each time, so a failed load can be retried.
+    // Tile mode reopens the board each time, so a failed load can be retried.
     if (next === 'learn') mapBtn.click();
     else if (next === 'turns') tilesBtn.click();
     else if (changed) paintedBtn.click();

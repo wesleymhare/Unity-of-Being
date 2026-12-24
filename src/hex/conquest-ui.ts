@@ -17,7 +17,7 @@ import { loadHex, populationFor } from './store.ts';
 import { world } from './world.ts';
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
-import { ANNEX_RATIO, Campaign, techMult, type Fleet, type NationSeed } from './conquest.ts';
+import { Campaign, techMult, type Fleet, type NationSeed } from './conquest.ts';
 import '../game/map-conquest.css';
 
 export interface ConquestHost {
@@ -42,7 +42,7 @@ export function initConquest(host: ConquestHost) {
     <dl class="cq-me"></dl>
     <div class="cq-target"></div>
     <div class="cq-controls" hidden>
-      <label>Commit <input class="cq-commit" aria-label="Troops to commit" type="range" min="5" max="100" step="5" value="60"> <output class="cq-commit-out">60%</output></label>
+      <label>Send <input class="cq-commit" aria-label="Share of your troops each attack sends" type="range" min="5" max="100" step="5" value="30"> <output class="cq-commit-out">30%</output></label>
       <div><button class="cq-pause" type="button">Pause</button><button class="cq-hire" type="button">Hire troops</button></div>
     </div>
     <p class="cq-log"></p>
@@ -55,8 +55,8 @@ export function initConquest(host: ConquestHost) {
   const pauseBtn = $<HTMLButtonElement>('.cq-pause');
 
   let phase: Phase = 'off', camp: Campaign | null = null, year = 0;
-  let chosen = 0, selectedTile = -1, selectedNation = 0, paused = false, infoOpen = false;
-  let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0;
+  let chosen = 0, selectedNation = 0, paused = false, infoOpen = false;
+  let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
   // The regular map's occupied land: the polity record each tile started in, and finished shapes.
   const shapeOf = shapeLoader(base), shapeCache = new Map(), homes = new Map<string, number[]>();
   const boats = new Map<number, { marker: Marker; line: [number, number][] }>();
@@ -129,7 +129,7 @@ export function initConquest(host: ConquestHost) {
 
   function end(): void {
     cancelAnimationFrame(frame); frame = 0;
-    phase = 'off'; camp = null; chosen = 0; selectedNation = 0; selectedTile = -1; paused = false; watched = null;
+    phase = 'off'; camp = null; chosen = 0; selectedNation = 0; paused = false; watched = null;
     box.hidden = true; toggle.setAttribute('aria-pressed', 'false');
     world.setOverride(null);
     for (const id of PATCH_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
@@ -145,7 +145,7 @@ export function initConquest(host: ConquestHost) {
     if (!camp || !chosen) return;
     camp.player = chosen; camp.nation(chosen).ai = false;
     phase = 'play'; startBtn.hidden = true; controls.hidden = false; paused = false; pauseBtn.textContent = 'Pause';
-    status.textContent = `Playing ${camp.nation(chosen).name}. Click a neighbour to see it; declare war before attacking.`;
+    status.textContent = `Playing ${camp.nation(chosen).name}. Click any land to attack it; click a far coast to send a fleet.`;
     last = performance.now(); frame = requestAnimationFrame(loop);
     drawPanel();
   }
@@ -160,13 +160,17 @@ export function initConquest(host: ConquestHost) {
     while (owed >= 0.1) { c.tick(0.1); owed -= 0.1; }
     drawBoats(c.time + owed);
     if (watched && !c.fleets.includes(watched)) { status.textContent = `${watched.report ?? 'The fleet did not arrive'}.`; watched = null; }
-    if (c.log.length !== lastLog) { lastLog = c.log.length; shared(); }
-    else if (now - lastShared > 2000) shared();
+    // Redraw often while anything is moving, so fronts creep rather than jump.
+    if (now - lastShared > (c.waves.length ? 250 : 1500)) { lastLog = c.log.length; shared(); }
     if (now - lastPanel > 400) { lastPanel = now; drawPanel(); }
     if (!c.nation(chosen).alive) { paused = true; status.textContent = `${c.nation(chosen).name} has been annexed. Return to history to try again.`; drawPanel(); }
   }
   /** Publish the campaign's owners to the shared record (Tiles view) and repaint the regular-map patches. */
-  function shared(): void { lastShared = performance.now(); world.changed(); void updatePatches(); }
+  function shared(): void {
+    lastShared = performance.now(); world.changed();
+    // The tile board draws itself; the regular map's shapes are only worth building when it is showing.
+    if (document.getElementById('tiles-btn')?.getAttribute('aria-pressed') !== 'true') void updatePatches();
+  }
 
   // ---- Fleets ---------------------------------------------------------------------------------------
   /** The route as a smooth line; longitudes run on past the date line instead of jumping. */
@@ -245,14 +249,12 @@ export function initConquest(host: ConquestHost) {
       row('Wealth', `${short(c.income(id))} a year${id === chosen ? ` · treasury ${short(n.treasury)}` : ''}`) +
       row('Tiles', String(c.tilesOf(id).length));
   }
-  function outcome(id: number): string {
-    const c = camp!, A = c.nation(chosen), D = c.nation(id);
-    const committed = (A.troops * Number(commit.value)) / 100;
-    const ratio = D.troops * D.mult > 0 ? (committed * A.mult) / (D.troops * D.mult) : Infinity;
-    if (ratio <= 1) return `Committing ${short(committed)}: strength ratio ${ratio.toFixed(2)}, the attack would be repulsed.`;
-    const share = Math.min(1, (ratio - 1) / (ANNEX_RATIO - 1)), theirs = c.tilesOf(id).length;
-    const tiles = share >= 1 ? theirs : Math.max(1, Math.round(share * theirs));
-    return `Committing ${short(committed)}: ratio ${ratio.toFixed(2)} → ${share >= 1 ? 'annex all' : tiles} of ${theirs} tile${theirs === 1 ? '' : 's'} at ${Math.round((share >= 1 ? 1 : 0.51 + 0.49 * share) * 100)}% core.`;
+  /** The player's own fronts and those coming at them. */
+  function fronts(): string {
+    const c = camp!, named = (id: number): string => (id ? esc(c.nation(id).name) : 'open land');
+    const mine = c.waves.filter((w) => w.att === chosen).map((w) => `<li>Attacking ${named(w.def)}: ${short(w.troops)} <button type="button" data-act="retreat" data-def="${w.def}">Call back</button></li>`);
+    const theirs = c.waves.filter((w) => w.def === chosen).map((w) => `<li><b style="color:#f08a7a">${named(w.att)} is attacking: ${short(w.troops)}</b></li>`);
+    return mine.length || theirs.length ? `<ul class="cq-fronts">${[...theirs, ...mine].join('')}</ul>` : '';
   }
   function drawPanel(): void {
     const c = camp;
@@ -260,25 +262,38 @@ export function initConquest(host: ConquestHost) {
     if (phase === 'choose') {
       me.innerHTML = chosen ? nationRows(chosen) + row('Sources', 'troops and tech from the polity sheet, else tile research; people and wealth from the tiles; otherwise game estimates') : '';
       startBtn.hidden = !chosen; startBtn.textContent = chosen ? `Play as ${c.nation(chosen).name}` : 'Play';
-      target.innerHTML = '';
+      target.innerHTML = shownTarget = '';
       return;
     }
     if (phase !== 'play') return;
     me.innerHTML = nationRows(chosen);
     const id = selectedNation;
-    if (!id || c.headOf(id) === chosen || !c.nation(id)?.alive) { target.innerHTML = '<p>Click another nation\'s tile to select it.</p>'; }
+    let html = fronts();
+    if (!id || c.headOf(id) === chosen || !c.nation(id)?.alive) html += '<p>Click land to attack it. Each click sends the share above.</p>';
     else {
-      const atWar = c.nation(chosen).war.has(id), front = c.front(chosen, id).length > 0;
-      const sea = selectedTile >= 0 && c.owner[selectedTile] === id && c.board.coastal[selectedTile] === 1 && c.hasCoast(chosen);
-      target.innerHTML = `<dl>${nationRows(id)}${row('Relation', atWar ? '<b style="color:#f08a7a">At war</b>' : 'At peace')}</dl>
-        ${atWar ? `<p>${outcome(id)}</p>` : ''}
-        ${!atWar ? '<button type="button" data-act="declare">Declare war</button>' : ''}
-        ${atWar && front ? '<button type="button" data-act="attack">Attack across the border</button>' : ''}
-        ${atWar && sea ? '<button type="button" data-act="sea">Land by sea on this tile</button>' : ''}
-        ${atWar && !front && !sea ? '<p>No shared border. Select one of their coastal tiles for a sea landing (you need a coast too).</p>' : ''}
+      const atWar = c.nation(chosen).war.has(id);
+      html += `<dl>${nationRows(id)}${row('Relation', atWar ? '<b style="color:#f08a7a">At war</b>' : 'At peace')}</dl>
         ${atWar ? '<button type="button" data-act="peace">Offer peace</button>' : ''}`;
     }
-    log.textContent = c.log.slice(-3).reverse().join(' · ');
+    // Rewritten only on change, so a button is not swapped out from under the pointer.
+    if (html !== shownTarget) target.innerHTML = shownTarget = html;
+    log.textContent = c.log.filter((line) => line.includes(c.nation(chosen).name) || line.includes('annexed')).slice(-3).reverse().join(' · ');
+  }
+
+  /** A click on land in play: send troops there, over the border if it can be walked to, else by sea. */
+  function strike(id: number, t: number): void {
+    const c = camp!, A = c.nation(chosen);
+    if (!A.alive || (id && c.headOf(id) === c.headOf(chosen))) return;
+    const committed = (A.troops * Number(commit.value)) / 100, who = id ? c.nation(id).name : 'open land';
+    if (c.reaches(chosen, id, t)) {
+      const result = c.attack(chosen, id, committed, t);
+      status.textContent = result.ok ? `Sent ${short(committed)} into ${who}.` : `${result.reason}.`;
+    } else if (c.board.coastal[t] && c.hasCoast(chosen)) {
+      const sent = c.sail(chosen, id, committed, t);
+      status.textContent = sent.ok ? `Fleet sailing for ${who}.` : `${sent.reason}.`;
+      if (sent.ok) { watched = sent.fleet!; drawBoats(c.time); }
+    } else status.textContent = 'You cannot reach that by land. Click one of its coasts to send a fleet.';
+    shared();
   }
 
   // ---- Picking --------------------------------------------------------------------------------------
@@ -286,15 +301,15 @@ export function initConquest(host: ConquestHost) {
   function pick(id: number, h: number, t: number): void {
     const c = camp!;
     if (phase === 'choose') { chosen = c.headOf(id); status.textContent = `${c.nation(chosen).name} · review, then Play.`; drawPanel(); }
-    else if (phase === 'play') { selectedTile = t; selectedNation = id; drawPanel(); }
+    else if (phase === 'play') { selectedNation = id; drawPanel(); }
     (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData(h >= 0
       ? { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(h) } }
       : { type: 'FeatureCollection', features: [] });
   }
-  /** The owned land tile at a point, with its grid hex; null on sea or empty land. */
+  /** The land tile at a point, with its grid hex; null on sea. */
   function tileAt(at: { lng: number; lat: number }): { h: number; t: number } | null {
     const c = camp!, h = hexAt(at.lng, at.lat), t = h >= 0 ? c.board.slot[h] : -1;
-    return t < 0 || !c.board.isLand(t) || !c.owner[t] ? null : { h, t };
+    return t < 0 || !c.board.isLand(t) ? null : { h, t };
   }
 
   // ---- Controls -------------------------------------------------------------------------------------
@@ -305,27 +320,15 @@ export function initConquest(host: ConquestHost) {
   $('.cq-hire').addEventListener('click', () => { if (camp && phase === 'play') { const got = camp.hire(chosen); status.textContent = got > 0 ? `Hired ${short(got)} troops.` : 'Not enough wealth in the treasury to hire.'; drawPanel(); } });
   commit.addEventListener('input', () => { commitOut.textContent = `${commit.value}%`; drawPanel(); });
   target.addEventListener('click', (event) => {
-    const act = (event.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act, c = camp, id = selectedNation;
-    if (!act || !c || !id) return;
-    if (act === 'declare') c.declare(chosen, id);
-    if (act === 'peace') {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('[data-act]'), c = camp, id = selectedNation;
+    if (!button || !c) return;
+    if (button.dataset.act === 'retreat') c.retreat(chosen, Number(button.dataset.def));
+    if (button.dataset.act === 'peace' && id) {
       const head = c.headOf(id);
-      const accepts = c.strength(head) < c.strength(chosen) || c.tilesOf(head).length < c.tilesOf(chosen).length / 10;
+      const accepts = c.strength(head) < c.strength(chosen) || c.countOf(head) < c.countOf(chosen) / 10;
       if (accepts) c.peace(chosen, head); else status.textContent = `${c.nation(head).name} refuses peace.`;
     }
-    if (act === 'sea') {
-      const sent = c.sail(chosen, id, (c.nation(chosen).troops * Number(commit.value)) / 100, selectedTile);
-      status.textContent = sent.ok ? `Fleet sailing for ${c.nation(id).name}.` : `${sent.reason}.`;
-      if (sent.ok) { watched = sent.fleet!; drawBoats(c.time); }
-    }
-    if (act === 'attack') {
-      const committed = (c.nation(chosen).troops * Number(commit.value)) / 100;
-      const result = c.attack(chosen, id, committed);
-      status.textContent = result.ok
-        ? (result.annexed ? `Annexed ${c.nation(id).name}.` : `Took ${result.taken.length} tile${result.taken.length > 1 ? 's' : ''} at ${Math.round((result.core ?? 0) * 100)}% core.`)
-        : `${result.reason}. Lost ${short(result.lossA)} troops; they lost ${short(result.lossD)}.`;
-    }
-    lastLog = c.log.length; shared(); drawPanel();
+    shared(); drawPanel();
   });
 
   return {
@@ -335,7 +338,11 @@ export function initConquest(host: ConquestHost) {
     click(event: MapMouseEvent): boolean {
       if (phase === 'off') return false;
       const hit = camp && tileAt(event.lngLat);
-      if (hit) pick(camp!.owner[hit.t], hit.h, hit.t);
+      if (hit) {
+        const id = camp!.owner[hit.t];
+        if (phase === 'play') { pick(id, hit.h, hit.t); strike(id, hit.t); drawPanel(); }
+        else if (id) pick(id, hit.h, hit.t);
+      }
       return true;
     },
     /** Click on a name: that nation, keeping the tile under the pointer if it is theirs. A realm or
@@ -345,7 +352,7 @@ export function initConquest(host: ConquestHost) {
       const c = camp;
       if (!c) return true;
       const hit = tileAt(at);
-      if (!record || record.g) { if (hit) pick(c.owner[hit.t], hit.h, hit.t); return true; }
+      if (!record || record.g) { if (hit && c.owner[hit.t]) pick(c.owner[hit.t], hit.h, hit.t); return true; }
       const named = c.nations.find((n) => n.key === (record.q || record.n) && n.alive);
       if (!named) status.textContent = `${record.n} holds no tile of its own on this board.`;
       else if (hit && c.owner[hit.t] === named.id) pick(named.id, hit.h, hit.t);

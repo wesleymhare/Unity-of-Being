@@ -52,3 +52,9 @@ header#topbar { z-index: 45; gap: 12px; }
 @media (max-width: 420px) {
   .brand { display: none; }
 }
+
+/* Seven mode and tool buttons: icons only once the words no longer fit (each button keeps its label). */
+@media (max-width: 1240px) {
+  #topbar .top-txt { display: none; }
+  #topbar .top-btn { padding: 0 9px; }
+}

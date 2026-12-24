@@ -15,6 +15,30 @@ originaldata". This supersedes the Learn / Play / Edit sections below.
 
 Folding Edit into Worldbuild was Claude's suggestion, built on the owner's "prepare UoB for these new modes".
 
+## Layer test (owner, 23 Dec 2026)
+
+Owner: "can we do a layer test - one place in every mode? with third place / invis as its own mode ... JUST FOR NOW AS A
+TEST. and we can also limit the 'scope' of each mode... lets make biome mode its own full mode... learn will be confined
+to human history. street to just 2026 for now. maybe invisible hand could be a diff mode called text". Then: "do it on
+moorpark, CA". This supersedes the table above where they differ.
+
+| Mode | Shows | Years now | Later |
+| --- | --- | --- | --- |
+| Learn | historical map and lenses (Biomes no longer among them) | the timeline | human history only |
+| Biomes | the map with the biome lens | the timeline | prehistory could come here |
+| Tile mode | tiles, Conquest | the timeline | not prehistory |
+| Worldbuild | painted, map, tiles, Edit | the timeline | |
+| Street | Third Place | 2026 | |
+| Text | Invisible Hand | 2026 | era packs |
+
+- Street as Third Place and Text as Invisible Hand is Claude's recommendation on "idk what to do", for the test only.
+- The timeline does not reach prehistory in any mode yet.
+- `src/embed.ts` frames the Third-Place server at `http://localhost:4228` (`node server.cjs` there), so Street and Text
+  work on the owner's PC only and say so elsewhere. No Third Place file is copied into this repository.
+- The Moorpark button jumps to 34.2856 N, 118.882 W in 2026. **Street and Text still show Ojai:** Third Place's map is
+  built from OpenStreetMap snapshots of Ojai (`import-osm.py`, `ojai-venues.js`). A Moorpark version needs two new
+  snapshots (owner's yes to the download) and should be made in a git worktree, not over the owner's Ojai files.
+
 **Renamed 23 Dec 2026** (owner: "rename it to tile mode maybe and we can make attacking work like terriotrial.io
 and openfront"): Turn-based is now **Tile mode**, with real-time attacks ([TILES.md](TILES.md), "Conquest").
 Older entries below say Turn-based; the button id is still `turns-btn`.

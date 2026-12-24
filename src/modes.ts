@@ -24,7 +24,7 @@ const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
 };
 const CONQUER = 'Play: take a nation of this year and conquer', HELP: Record<Mode, { play: string; edit: string }> = {
   learn: { play: `${CONQUER}. A what-if; Learn keeps the real record`, edit: 'Edit: start your own alt-history from the real map' },
-  turns: { play: `${CONQUER} tile by tile`, edit: 'Edit: give tiles away, move capitals and set moods' },
+  turns: { play: 'Play: take a nation of this year and march its armies, turn by turn', edit: 'Edit: give tiles away, move capitals and set moods' },
   world: { play: `${CONQUER} the painted world`, edit: 'Edit: paint land, coasts, towns and landmarks, and change its countries' },
   street: { play: 'Play: follow and direct the people of your town', edit: 'Edit: build the town' },
 };

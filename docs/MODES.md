@@ -9,7 +9,7 @@ buttons below. One Play / Edit switch sits in the top bar; pressing the lit side
 | Mode | Play | Edit |
 | --- | --- | --- |
 | **Learn** | conquest on the map, from the shown year | alt-history of polities and provinces, on the map |
-| **Tile mode** | conquest on the board | give tiles away, move capitals, set happiness |
+| **Tile mode** | armies moved tile by tile, in turns ([TILES.md](TILES.md), "moving troops") | give tiles away, move capitals, set happiness |
 | **Painted** (was Worldbuild; id still `world`) | conquest over the painted world | the same editor, plus the painting tools |
 | **Street** | building tools put away; pick people and send them places | the city builder (how it opens) |
 

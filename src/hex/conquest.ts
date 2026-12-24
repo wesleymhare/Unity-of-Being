@@ -73,13 +73,13 @@ export class Campaign {
   fleets: Fleet[] = [];
   waves: Wave[] = [];
   private fleetId = 0;
-  private random: () => number;
+  protected random: () => number;
   /** Per-nation tiles and totals, kept up to date as tiles change hands (see give). */
-  private held: Set<number>[] = [];
-  private effPeople: Float64Array;
-  private effWealth: Float64Array;
+  protected held: Set<number>[] = [];
+  protected effPeople: Float64Array;
+  protected effWealth: Float64Array;
   /** Tiles whose core is still rising. */
-  private rising = new Set<number>();
+  protected rising = new Set<number>();
   /** Troops it takes each nation to walk into a tile nobody defends. */
   private wild: number[] = [0];
 
@@ -119,7 +119,7 @@ export class Campaign {
   }
 
   /** Hand tile `t` to nation `id` at a core share, keeping the totals right. */
-  private give(t: number, id: number, core: number): void {
+  protected give(t: number, id: number, core: number): void {
     const was = this.owner[t];
     if (was) { this.held[was].delete(t); this.effPeople[was] -= this.people[t] * this.core[t]; this.effWealth[was] -= this.wealth[t] * this.core[t]; }
     this.owner[t] = id; this.core[t] = id ? core : 0;
@@ -246,7 +246,7 @@ export class Campaign {
   }
 
   /** How much harder than open flat land a tile is to take. */
-  private ground(t: number): number {
+  protected ground(t: number): number {
     const b = this.board, relief = b.relief[t], feature = b.feature(t);
     return (relief === 2 ? 2 : relief === 1 ? 1.4 : 1) * (feature === 3 || feature === 4 ? 1.3 : 1) * (b.river(t) ? 1.2 : 1) * (b.base(t) === 3 || b.base(t) === 5 ? 1.2 : 1);
   }
@@ -264,7 +264,7 @@ export class Campaign {
     if (def && !this.countOf(def)) this.annex(att, def);
   }
 
-  private annex(att: number, def: number): void {
+  protected annex(att: number, def: number): void {
     const D = this.nation(def);
     this.log.push(`${this.nation(att).name} annexed ${D.name}`);
     D.alive = false; D.troops = 0; D.overlord = 0;

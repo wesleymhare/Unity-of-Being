@@ -209,6 +209,33 @@ Regular view, Tiles view, Conquest and Edit share one tile record (`src/hex/worl
 polity shapes of the slider year) with a mode's override on top. The board, cities and population grids
 load once (`src/hex/store.ts`) for every mode.
 
+### Tile mode: moving troops (owner, 24 Dec 2026)
+Owner: "can u change tile mode attack to be more like civ moving troops". **Play in Tile mode is now turn-based with
+armies on the board.** The spreading fronts below stay for Play in Learn and Painted, and Grand strategy.
+Rules `src/hex/march.ts`, screen `src/hex/march-ui.ts`, shared nation setup `src/hex/nations.ts`, checks
+`npm run test:march`. Our own rules and numbers.
+- **Armies.** A nation's troops take the field as 1 to 10 armies (square root of its tiles ÷ 2.5): one in each big town,
+  the rest spread along its frontier. The counter shows its soldier (spear, sword, musket, rifle or tank by tech) and men.
+- **Moving.** 4 moves a turn (6 from the Long 19th Century, 8 from the World Wars). Open ground 1, hills, woods or marsh 2,
+  mountains 3, a river +1; a fresh army can always take one step. One army a tile; marching onto your own joins them.
+  Next to an enemy army you stop. A click out of reach is a standing order that carries on each turn.
+- **Taking land.** A tile is yours when your army steps on it. **Taking a town takes the land round it** (each tile
+  belongs to the nearest town at the start). Lose the capital and it moves to the biggest town left; lose the last
+  town and the whole nation falls.
+- **War.** Walking into another nation's land, or attacking, is war; the screen asks for a second click first.
+- **Fighting.** Attack an army beside yours. Strength is men × tech; the defender gets the ground (hills 1.4, mountains 2,
+  and so on), +25% dug in and +50% in its own town. Attacker loses up to 45%, defender up to 70%; at 2 to 1 or better the
+  defenders break and you march in. One attack a turn.
+- **Sea.** From a coastal tile click a coast across the water: 8 grid hexes a turn; landing on an enemy is at half strength.
+- **Buttons.** Next army, End turn (Enter), Dig in, Split, Stand down, Join, Raise/Reinforce (from the reserve, at a town),
+  Hire troops (treasury to reserve), Offer peace.
+- **Economy.** A turn pays a quarter of a year's wealth; the reserve grows towards the ceiling; a resting army in its own
+  land refills from the reserve.
+- **Computer nations** raise armies, march at the nearest enemy army or town, attack at even odds or better, make peace
+  when far weaker, walk into empty land, and from turn 8 sometimes attack a much weaker neighbour (the player from 20).
+- The numbers are Claude's first tuning, checked headless (about 1,500 CE: 124 nations, 431 armies; 60 computer turns
+  take 2 s; 159 towns taken and 26 nations gone). The owner has not played it.
+
 ### Conquest (owner design, 27 Nov 2026; attacking redone 23 Dec 2026)
 Owner, 23 Dec 2026: "we can make attacking work like terriotrial.io and openfront". Rules in `src/hex/conquest.ts`
 (headless checks: `npm run test:conquest-hex`), panel and drawing in `src/hex/conquest-ui.ts`. Our own code and

@@ -7,20 +7,14 @@
  * Same interface as the old square-grid module, so src/main.ts only swaps the import.
  */
 import { Marker, type Map as MapLibre, type GeoJSONSource, type MapMouseEvent } from 'maplibre-gl';
-import { getMaddison } from '../profile';
-import { eraAt, eraLabel } from '../history-eras';
 import { centerLngLat, hexAt, ring } from './grid.ts';
 import { type PolityRecord } from './board-data.ts';
-import { tileEconomy } from './research.ts';
-import { sheetFigures } from './armies.ts';
-import { citiesAt } from './cities.ts';
-import { DEPOSITS, depositsAt, layDeposits } from './deposits.ts';
-import { fmtYield, tileYields, type TileYields } from './yields.ts';
-import { loadHex, populationFor } from './store.ts';
+import { DEPOSITS } from './deposits.ts';
+import { fmtYield, type TileYields } from './yields.ts';
 import { world } from './world.ts';
-import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
-import { Campaign, techMult, type Fleet, type NationSeed } from './conquest.ts';
+import { Campaign, techMult, type Fleet } from './conquest.ts';
+import { loadNations } from './nations.ts';
 import '../game/map-conquest.css';
 
 export interface ConquestHost {
@@ -75,54 +69,14 @@ export function initConquest(host: ConquestHost) {
     year = host.year();
     status.textContent = `Preparing ${fmtYear(year)} on the hex board…`;
     try {
-      const data = await loadHex(base, () => getMaddison(base));
-      const board = data.board;
-      records = host.polities();
-      const [grid, sheet] = await Promise.all([populationFor(board, year).catch(() => null), sheetFigures(base, year, records)]);
+      const found = await loadNations(base, year, host.polities());
       if (phase !== 'loading') return;
-      const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
-      const owners = board.ownersAt(year, records);
-      startRecord = owners;
+      const { board, owners } = found;
+      records = found.records; startRecord = owners; yields = found.yields;
       shapeCache.clear();
-      const groups = new Map<string, { seed: NationSeed; size: number }>();
-      for (let t = 0; t < board.size; t++) {
-        const k = owners[t];
-        if (k < 0) continue;
-        const p = records[k], key = p.q || p.n;
-        let g = groups.get(key);
-        if (!g) { g = { seed: { key, name: p.n, colour: p.c, tech: eraLabel(year), records: [] }, size: -1 }; groups.set(key, g); }
-        if (!g.seed.records.includes(k)) g.seed.records.push(k);
-        if (p.sz > g.size) { g.size = p.sz; g.seed.name = p.n; g.seed.colour = p.c; }
-      }
-      // Starting troops and tech from the tile research, where this era has any.
-      for (const { seed } of groups.values()) {
-        const found = economy.research?.polities.get(seed.key);
-        if (!found) continue;
-        if ((found.troopsFrom === 'research' || found.troopsFrom === 'tier') && found.troops > 0) seed.troops = found.troops;
-        if (found.tech) seed.tech = found.tech;
-      }
-      // The regular sheet's figures (curated research) come before the tile research where it has them.
-      for (const { seed } of groups.values()) {
-        const found = sheet.get(seed.key);
-        if (found?.troops !== undefined) seed.troops = found.troops;
-        if (found?.tech) seed.tech = found.tech;
-      }
-      // Everyone else starts with Tile mode's own estimate (docs/YIELDS.md), so the board and the game agree.
-      const ids = new Map([...groups.keys()].map((key, i) => [key, i + 1])), holder = new Int32Array(board.size), armies = new Map<number, number>();
-      for (let t = 0; t < board.size; t++) if (owners[t] >= 0) holder[t] = ids.get(records[owners[t]].q || records[owners[t]].n)!;
-      for (const [key, { seed }] of groups) if (seed.troops !== undefined) armies.set(ids.get(key)!, seed.troops);
-      yields = tileYields(board, { year, strength: eraAt(year)?.strength ?? 1, people: economy.people, food: data.food, production: data.production, holder, armies,
-        cities: citiesAt(data.cityTiles, year).map((c) => ({ s: board.slot[c.h], people: economy.people[board.slot[c.h]] ?? 0, great: c.great })),
-        deposits: depositsAt(layDeposits(board), year) });
-      for (const [key, { seed }] of groups) { const h = yields.holders.get(ids.get(key)!); if (h) seed.troops ??= h.troops; }
-      // Puppets wear their overlord's colour.
-      for (const [puppet, head] of overlords(year, records)) {
-        const p = groups.get(puppet), h = groups.get(head);
-        if (p && h) { p.seed.overlord = head; p.seed.colour = h.seed.colour; }
-      }
-      camp = new Campaign(board, owners, [...groups.values()].map((g) => g.seed), economy.people, economy.gold, Math.round(Math.random() * 1e6));
+      camp = new Campaign(board, owners, found.seeds, found.people, found.wealth, Math.round(Math.random() * 1e6));
       homes.clear();
-      for (const n of camp.nations) homes.set(String(n.id), groups.get(n.key)!.seed.records);
+      for (const n of camp.nations) homes.set(String(n.id), found.recordsOf.get(n.key)!);
       const c = camp;
       world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, troops: (id) => c.nation(id)?.troops ?? 0, version: 0 });
       addPatchLayers();
@@ -331,7 +285,6 @@ export function initConquest(host: ConquestHost) {
   }
 
   // ---- Controls -------------------------------------------------------------------------------------
-  toggle.addEventListener('click', () => { if (phase === 'off') void enter(); else end(); });
   $('.cq-end').addEventListener('click', end);
   startBtn.addEventListener('click', begin);
   pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; last = performance.now(); });
@@ -350,6 +303,7 @@ export function initConquest(host: ConquestHost) {
   });
 
   return {
+    start: (): void => { if (phase === 'off') void enter(); },
     active: (): boolean => phase !== 'off',
     end,
     /** Map click: choose a nation, or select a target tile. Returns true when Conquest handled it. */

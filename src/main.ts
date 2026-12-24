@@ -10,6 +10,7 @@ import { initEraTimeline } from './era-timeline';
 import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
+import { initMarch } from './hex/march-ui.ts';
 import { initModes } from './modes.ts';
 import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
@@ -2291,7 +2292,24 @@ slider.addEventListener('input', () => setYear(Number(slider.value)));
 let playing = false;
 let lastTime = 0;
 let fractionalYear = 0;
-let conquest: ReturnType<typeof initConquest> | undefined;
+let conquest: ReturnType<typeof initPlay> | undefined;
+/** The game Play starts: troops moving on tiles in Tile mode, spreading fronts everywhere else. */
+function initPlay(host: Parameters<typeof initConquest>[0]) {
+  const front = initConquest(host), units = initMarch(host);
+  const running = () => (units.active() ? units : front);
+  document.getElementById('conquest-btn')!.addEventListener('click', () => {
+    if (front.active() || units.active()) running().end();
+    else if (document.body.dataset.mode === 'turns') units.start();
+    else front.start();
+  });
+  return {
+    active: (): boolean => front.active() || units.active(),
+    end: (): void => running().end(),
+    click: (event: Parameters<typeof front.click>[0]): boolean => running().click(event),
+    clickName: (...args: Parameters<typeof front.clickName>): boolean => running().clickName(...args),
+    setInfoOpen: (open: boolean): void => running().setInfoOpen(open),
+  };
+}
 let tiles: ReturnType<typeof initTiles> | undefined;
 let painted: ReturnType<typeof initPainted> | undefined;
 
@@ -3169,7 +3187,7 @@ map.on('load', async () => {
     updateLensButtons();
     syncLabelLayers();
     setLensVisibility();
-    conquest = initConquest({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
+    conquest = initPlay({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
       lock: (on) => {

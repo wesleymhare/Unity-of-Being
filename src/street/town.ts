@@ -292,7 +292,12 @@ export function standing(t: Town): Standing[] {
     const n = low ? 1 + Math.floor(r(0) * 2) : 2 + Math.floor(r(0) * 1.9);
     for (let k = 0; k < n; k++) out.push({ model: `${kind}${Math.floor(r(k * 5 + 1) * 3)}`, x: x + (n === 1 ? 0.5 : (k + 0.5) / n + (r(k * 5 + 2) - 0.5) * 0.2), z: y + 0.18 + r(k * 5 + 3) * 0.64, turn: r(k * 5 + 4) * 6.28, scale: 0.9 + r(k * 5 + 5) * 0.55 });
   }
-  // Lamps and trees along the streets, on alternating sides.
+  // Grass and small scrub on open land.
+  if (t.site !== 'northern' && t.site !== 'desert') for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+    const i = at(x, y), r = hash(x, y, 77);
+    if (t.ground[i] === GRASS && !t.cover[i] && !t.zone[i] && !t.trees.has(i) && r < 0.4) out.push({ model: `grass${Math.floor(r * 7)}`, x: x + 0.3 + hash(x, y, 78) * 0.4, z: y + 0.3 + hash(x, y, 79) * 0.4, turn: r * 40, scale: 1 });
+  }
+  // Lamps along the streets, on alternating sides.
   for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
     if (t.ground[at(x, y)] !== ROAD) continue;
     const ns = t.isRoad(x, y - 1) && t.isRoad(x, y + 1), ew = t.isRoad(x - 1, y) && t.isRoad(x + 1, y);

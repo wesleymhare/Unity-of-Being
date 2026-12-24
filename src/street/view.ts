@@ -1,19 +1,20 @@
 /**
- * Draws a town with three.js: painted ground, one instanced mesh per model with its soft edge line, a sun with
+ * Draws a town with three.js: painted ground, one instanced mesh per model with its painted surfaces, a sun with
  * shadows. It draws only when something changed, so a town left alone costs nothing.
  */
 import {
-  AmbientLight, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DirectionalLight, Euler, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh,
-  MeshBasicMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Plane, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
+  AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DirectionalLight, Euler, FrontSide, Group, HemisphereLight, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
+  MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { LOOK } from './look.ts';
 import { model } from './models.ts';
 import { CHUNK, paintGround } from './ground.ts';
+import { CUT, CUT as LEAVES, GRAIN, GRIT, NAMES, SIZES, TURF, surfaces } from './surface.ts';
 import { SIZE, standing, type Standing, type Tile, type Town } from './town.ts';
 import type { Item } from './catalog.ts';
 
 const CHUNKS = SIZE / CHUNK;
-const NEAR = 7, FAR = 62;
+const NEAR = 5, FAR = 62, SHADE_DEPTH = 135;
 
 export interface StreetView {
   show: (town: Town) => void;
@@ -47,21 +48,44 @@ function geometry(name: string): BufferGeometry {
     g.setAttribute('position', new BufferAttribute(new Float32Array(s.position), 3));
     g.setAttribute('normal', new BufferAttribute(new Float32Array(s.normal), 3));
     g.setAttribute('color', new BufferAttribute(linear(s.colour), 3));
-    // `out` is a reserved word in shaders.
-    g.setAttribute('out0', new BufferAttribute(new Float32Array(s.out), 3));
+    g.setAttribute('tex', new BufferAttribute(new Float32Array(s.tex), 3));
     geometries.set(name, g);
   }
   return g;
 }
 
-/** The model again, inside out and a little larger: its soft edge line. `width` is in tiles. */
-function edgeMaterial(width: { value: number }): MeshBasicMaterial {
-  const m = new MeshBasicMaterial({ color: new Color().setScalar(LOOK.edge), vertexColors: true, side: BackSide });
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.edgeWidth = width;
-    shader.vertexShader = `attribute vec3 out0;\nuniform float edgeWidth;\n${shader.vertexShader}`
-      .replace('#include <begin_vertex>', 'vec3 transformed = position + out0 * edgeWidth;');
+/** Every painted surface, stacked in one texture. */
+function stack(): DataArrayTexture {
+  const t = new DataArrayTexture(surfaces(), GRAIN, GRAIN, NAMES.length);
+  t.wrapS = t.wrapT = RepeatWrapping; t.magFilter = LinearFilter; t.minFilter = LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  return t;
+}
+type Shader = Parameters<Material['onBeforeCompile']>[0];
+const f1 = (v: number): string => v.toFixed(4);
+/** Lays the painted surfaces over a material whose geometry says which goes where (surface.ts explains the pixels). */
+function painted<M extends Material>(m: M, surface: DataArrayTexture, shadow = false): M {
+  m.onBeforeCompile = (s: Shader) => {
+    s.uniforms.surface = { value: surface };
+    s.vertexShader = `attribute vec3 tex;\nvarying vec3 vTex;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTex = tex;');
+    const pick = 'vec4 paint = texture(surface, vec3(vTex.xy, floor(vTex.z + 0.5)));', cut = `if (vTex.z > ${f1(CUT - 0.5)} && paint.a < 0.42) discard;`;
+    const lay = `if (vTex.z > ${f1(CUT - 0.5)}) diffuseColor.rgb *= paint.rgb * 1.9922;\nelse diffuseColor.rgb = mix(paint.rgb * 1.9922, diffuseColor.rgb * paint.rgb * 1.9922, paint.a);`;
+    s.fragmentShader = `uniform mediump sampler2DArray surface;\nvarying vec3 vTex;\n${s.fragmentShader}`.replace(shadow ? '#include <map_fragment>' : '#include <color_fragment>', shadow ? `${pick}\n${cut}` : `#include <color_fragment>\n${pick}\n${cut}\n${lay}`);
   };
+  if (shadow) { const inner = m.onBeforeCompile; m.onBeforeCompile = (s: Shader, r) => { inner(s, r); s.vertexShader = s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\nif (tex.z > ${f1(LEAVES - 0.5)} && tex.z < ${f1(LEAVES + 0.5)}) gl_Position.z += ${f1((LOOK.leafShade * 2) / SHADE_DEPTH)};`); }; }
+  m.customProgramCacheKey = () => (shadow ? 'street-shadow' : 'street-painted');
+  return m;
+}
+/** The painted ground, with blades on its greens and grain on the rest. */
+function grounded(m: MeshLambertMaterial, surface: DataArrayTexture): MeshLambertMaterial {
+  m.onBeforeCompile = (s: Shader) => {
+    s.uniforms.surface = { value: surface };
+    s.vertexShader = `varying vec2 vLand;\n${s.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLand = (modelMatrix * vec4(position, 1.0)).xz;');
+    s.fragmentShader = `uniform mediump sampler2DArray surface;\nvarying vec2 vLand;\n${s.fragmentShader}`.replace('#include <map_fragment>', `#include <map_fragment>
+      vec3 grass = texture(surface, vec3(vLand / ${f1(SIZES[TURF])}, ${f1(TURF)})).rgb, grit = texture(surface, vec3(vLand / ${f1(SIZES[GRIT])}, ${f1(GRIT)})).rgb;
+      float green = smoothstep(0.0, 0.12, (diffuseColor.g - max(diffuseColor.r * 0.9, diffuseColor.b)) / max(diffuseColor.g, 0.01));
+      diffuseColor.rgb *= mix(grit, grass, green) * 1.9922;`);
+  };
+  m.customProgramCacheKey = () => 'street-ground';
   return m;
 }
 function light(scene: Scene): DirectionalLight {
@@ -82,32 +106,32 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
 
   const sun = light(scene);
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096); sun.shadow.normalBias = 0.02; sun.shadow.bias = -0.0004;
+  sun.shadow.mapSize.setScalar(coarse ? 2048 : 4096); sun.shadow.normalBias = 0.035; sun.shadow.bias = -0.0006;
   sun.target.position.set(SIZE / 2, 0, SIZE / 2);
   sun.position.copy(sun.target.position).addScaledVector(new Vector3(...LOOK.sun).normalize(), 70);
   const reach = SIZE * 0.72;
-  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 140 });
+  Object.assign(sun.shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 5, far: 5 + SHADE_DEPTH });
 
-  const lineWidth = { value: 0.01 }, paint = new MeshLambertMaterial({ vertexColors: true }), outline = edgeMaterial(lineWidth);
+  const surface = stack(), paint = painted(new MeshLambertMaterial({ vertexColors: true, shadowSide: FrontSide }), surface), shade = painted(new MeshDepthMaterial(), surface, true);
   const things = new Group(); scene.add(things);
 
   // ---- Ground: a slab of earth, painted square by square ----
-  const px = coarse ? 32 : 48, sheets: { mesh: Mesh; g: CanvasRenderingContext2D; texture: CanvasTexture }[] = [];
+  const px = coarse ? 40 : 64, sheets: { mesh: Mesh; g: CanvasRenderingContext2D; texture: CanvasTexture }[] = [];
   const blank = (size: number): HTMLCanvasElement => Object.assign(document.createElement('canvas'), { width: size, height: size });
   for (let cy = 0; cy < CHUNKS; cy++) for (let cx = 0; cx < CHUNKS; cx++) {
     const c = blank(CHUNK * px), texture = new CanvasTexture(c);
     texture.colorSpace = SRGBColorSpace; texture.anisotropy = 8;
-    const mesh = new Mesh(new PlaneGeometry(CHUNK, CHUNK).rotateX(-Math.PI / 2), new MeshLambertMaterial({ map: texture }));
+    const mesh = new Mesh(new PlaneGeometry(CHUNK, CHUNK).rotateX(-Math.PI / 2), grounded(new MeshLambertMaterial({ map: texture }), surface));
     mesh.position.set((cx + 0.5) * CHUNK, 0, (cy + 0.5) * CHUNK); mesh.receiveShadow = true;
     scene.add(mesh); sheets.push({ mesh, g: c.getContext('2d')!, texture });
   }
-  const slab = new Mesh(new BoxGeometry(SIZE, 1.6, SIZE), new MeshLambertMaterial({ color: '#c08a55' }));
+  const slab = new Mesh(new BoxGeometry(SIZE, 1.6, SIZE), new MeshLambertMaterial({ color: '#9a7048' }));
   slab.position.set(SIZE / 2, -0.81, SIZE / 2); scene.add(slab);
 
   // ---- Marks under the pointer ----
   const marks = new InstancedMesh(new PlaneGeometry(0.94, 0.94).rotateX(-Math.PI / 2), new MeshBasicMaterial({ transparent: true, opacity: 0.5, depthTest: false }), 4096);
   marks.count = 0; marks.renderOrder = 5; marks.frustumCulled = false; scene.add(marks);
-  const ghostMaterial = new MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.72 });
+  const ghostMaterial = painted(new MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.72 }), surface);
   let ghost: Mesh | null = null;
 
   const draw = (): void => { if (!queued && !gone) queued = requestAnimationFrame(render); };
@@ -116,33 +140,31 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     const flat = Math.cos(LOOK.pitch) * distance;
     camera.position.set(target.x + Math.sin(angle) * flat, Math.sin(LOOK.pitch) * distance, target.z + Math.cos(angle) * flat);
     camera.lookAt(target);
-    // The outline keeps its width on the screen.
-    lineWidth.value = (LOOK.edgeWidth * distance * 2 * Math.tan((LOOK.fov * Math.PI) / 360)) / Math.max(1, canvas.clientHeight);
     renderer.render(scene, camera);
   }
 
   const place = new Matrix4(), spin = new Quaternion(), up = new Vector3(0, 1, 0), at = new Vector3(), size = new Vector3();
-  const pools = new Map<string, { body: InstancedMesh; edge: InstancedMesh; room: number }>();
-  function pool(name: string, count: number): { body: InstancedMesh; edge: InstancedMesh } {
+  const pools = new Map<string, { body: InstancedMesh; room: number }>();
+  function pool(name: string, count: number): InstancedMesh {
     let p = pools.get(name);
     if (!p || p.room < count) {
-      if (p) { things.remove(p.body, p.edge); p.body.dispose(); }
-      const room = Math.max(8, Math.ceil(count * 1.4)), g = geometry(name), body = new InstancedMesh(g, paint, room), edge = new InstancedMesh(g, outline, room);
-      edge.instanceMatrix = body.instanceMatrix;
-      body.castShadow = body.receiveShadow = true; body.frustumCulled = edge.frustumCulled = false;
-      things.add(body, edge);
-      p = { body, edge, room }; pools.set(name, p);
+      if (p) { things.remove(p.body); p.body.dispose(); }
+      const room = Math.max(8, Math.ceil(count * 1.4)), g = geometry(name), body = new InstancedMesh(g, paint, room);
+      // Loose grass throws no shade worth drawing.
+      body.customDepthMaterial = shade; body.castShadow = !name.startsWith('grass'); body.receiveShadow = true; body.frustumCulled = false;
+      things.add(body);
+      p = { body, room }; pools.set(name, p);
     }
-    return p;
+    return p.body;
   }
   function stand(all: Standing[]): void {
     const by = new Map<string, Standing[]>();
     for (const s of all) { const list = by.get(s.model); if (list) list.push(s); else by.set(s.model, [s]); }
-    for (const [name, p] of pools) if (!by.has(name)) p.body.count = p.edge.count = 0;
+    for (const [name, p] of pools) if (!by.has(name)) p.body.count = 0;
     for (const [name, list] of by) {
-      const { body, edge } = pool(name, list.length);
+      const body = pool(name, list.length);
       list.forEach((s, i) => body.setMatrixAt(i, place.compose(at.set(s.x, 0, s.z), spin.setFromAxisAngle(up, s.turn), size.setScalar(s.scale))));
-      body.count = edge.count = list.length; body.instanceMatrix.needsUpdate = true;
+      body.count = list.length; body.instanceMatrix.needsUpdate = true;
     }
   }
 
@@ -208,19 +230,18 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     portraits: (names) => {
       const out = new Map<string, string>(), small = document.createElement('canvas');
       small.width = 192; small.height = 144;
-      const shot = new WebGLRenderer({ canvas: small, antialias: true, alpha: true, preserveDrawingBuffer: true }), stage = new Scene(), eye = new PerspectiveCamera(LOOK.fov, 4 / 3, 0.1, 40), line = { value: 0.008 }, edgePaint = edgeMaterial(line);
+      const shot = new WebGLRenderer({ canvas: small, antialias: true, alpha: true, preserveDrawingBuffer: true }), stage = new Scene(), eye = new PerspectiveCamera(LOOK.fov, 4 / 3, 0.1, 40), stamp = stack(), body0 = painted(new MeshLambertMaterial({ vertexColors: true }), stamp);
       shot.setSize(192, 144, false);
       light(stage).position.set(...LOOK.sun);
       stage.add(new AmbientLight('#ffffff', 0.35));
       for (const name of names) {
-        const g = geometry(name).clone(), body = new Mesh(g, paint);
+        const g = geometry(name).clone(), body = new Mesh(g, body0);
         g.computeBoundingSphere();
-        const { center, radius } = g.boundingSphere!, far = (radius * 0.94) / Math.sin((LOOK.fov * Math.PI) / 360), edge = new Mesh(g, edgePaint);
-        line.value = radius * 0.013;
+        const { center, radius } = g.boundingSphere!, far = (radius * 0.94) / Math.sin((LOOK.fov * Math.PI) / 360);
         eye.position.set(center.x + 0.5 * far * 0.82, center.y + 0.57 * far, center.z + 0.7 * far); eye.lookAt(center);
-        stage.add(body, edge); shot.render(stage, eye); out.set(name, small.toDataURL('image/webp', 0.9)); stage.remove(body, edge); g.dispose();
+        stage.add(body); shot.render(stage, eye); out.set(name, small.toDataURL('image/webp', 0.9)); stage.remove(body); g.dispose();
       }
-      edgePaint.dispose(); shot.dispose(); shot.forceContextLoss();
+      body0.dispose(); stamp.dispose(); shot.dispose(); shot.forceContextLoss();
       return out;
     },
     dispose: () => {
@@ -228,6 +249,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       for (const s of sheets) { s.texture.dispose(); (s.mesh.material as Material).dispose(); s.mesh.geometry.dispose(); }
       for (const p of pools.values()) p.body.dispose();
       for (const g of geometries.values()) g.dispose(); geometries.clear();
+      paint.dispose(); shade.dispose(); ghostMaterial.dispose(); surface.dispose();
       renderer.dispose(); renderer.forceContextLoss();
     },
   };

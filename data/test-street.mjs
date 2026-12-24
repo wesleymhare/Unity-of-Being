@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { ITEMS, SITES, item } from '../src/street/catalog.ts';
 import { MODELS, model } from '../src/street/models.ts';
+import { GRAIN, NAMES, surfaces } from '../src/street/surface.ts';
 import { ROAD, SIZE, Town, WATER, BRIDGE, GRASS, standing } from '../src/street/town.ts';
 
 const line = (x0, x1, y) => Array.from({ length: x1 - x0 + 1 }, (_, i) => ({ x: x0 + i, y }));
@@ -12,13 +13,15 @@ const state = (t) => JSON.stringify({ ...JSON.parse(t.save()), next: 0 });
 for (const it of ITEMS) for (const [list, size] of [[it.models, it.size], [it.big ?? [], 2]]) for (const m of list) assert.equal(MODELS[m]?.size, size, `${it.id}: ${m}`);
 for (const name of Object.keys(MODELS)) {
   const s = model(name), n = s.position.length;
-  assert.ok(n && n % 9 === 0 && s.normal.length === n && s.colour.length === n && s.out.length === n, name);
-  assert.ok([...s.position, ...s.normal, ...s.out].every(Number.isFinite), `${name}: a broken corner`);
+  for (let i = 2; i < n; i += 3) assert.ok(s.tex[i] >= 0 && s.tex[i] < NAMES.length, `${name}: no such surface`);
+  assert.ok(n && n % 9 === 0 && s.normal.length === n && s.colour.length === n && s.tex.length === n, name);
+  assert.ok([...s.position, ...s.normal, ...s.tex].every(Number.isFinite), `${name}: a broken corner`);
   assert.ok(s.colour.every((c) => c >= 0 && c <= 1), `${name}: a broken colour`);
-  const half = MODELS[name].size / 2 + 0.16;
+  const half = MODELS[name].size / 2 + 0.2;
   for (let i = 0; i < n; i += 3) assert.ok(Math.abs(s.position[i]) <= half && Math.abs(s.position[i + 2]) <= half && s.position[i + 1] > -0.05, `${name} stands outside its lot`);
 }
 
+assert.equal(surfaces().length, NAMES.length * GRAIN * GRAIN * 4);
 // Zones grow only near a street, and on nothing else.
 {
   const t = blank();

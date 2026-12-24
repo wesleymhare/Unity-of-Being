@@ -18,7 +18,7 @@ nothing is copied). The panels, banners, lenses and markers were left alone.
 
 - `src/hex/lands.ts` decides **what** each tile shows: 22 kinds of land (grassland, lush grassland, plains, savanna, steppe, dry scrub,
   moor, high meadow, desert, dunes, stony desert, red desert, oasis, floodplain, tundra, snow, woods, taiga, rainforest, marsh, mangrove, lake), each flat, hilly
-  or mountainous; 47 real volcanoes; reefs, sea ice and kelp. From climate, plants, height, rivers and ecoregion. Oases, dunes, reefs and
+  or mountainous; 45 real volcanoes; reefs, sea ice and kelp. From climate, plants, height, rivers and ecoregion. Oases, dunes, reefs and
   farms are placed by rule for looks, not from records.
 - `src/hex/scenery.ts` **draws** them, plus beaches and four depths of sea. Pictures come in three sizes by zoom (`@s`, `@m`, `@l`).
 - **Cities**: seven ages (ancient, classical, medieval, early modern, industrial, modern, today), six ways of building (western, dry lands, Indian,

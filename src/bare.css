@@ -64,6 +64,11 @@ body #style-switch button[aria-pressed="true"] { background: none; color: var(--
 body #legend { left: 24px; bottom: calc(var(--tl-h) + 40px); max-height: max(96px, calc(100vh - var(--tl-h) - var(--lens-h) - 270px)); border: 0; border-radius: 0; border-top: 1px solid rgba(245, 238, 219, .3); background: rgba(var(--bare-dark), .76); box-shadow: none; font-family: var(--bare-serif); }
 body[data-mode="turns"] #tiles-legend { left: 240px; }
 
+/* Short notes: clear of the lenses, the circle and the footer. */
+body .era-note { left: 50%; transform: translateX(-50%); bottom: calc(var(--tl-h) + 10px); white-space: nowrap; border: 0; background: rgba(var(--bare-dark), .82); color: var(--bare-ink); font: 400 13px/1.4 var(--bare-serif); }
+body div#way-note { top: calc(84px + var(--edit-h, 0px)); }
+body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 12px); }
+
 /* The place card: no box, only the map's right edge darkened. */
 body #panel { top: calc(var(--bare-top) + var(--edit-h, 0px)); right: 0; bottom: var(--tl-h); width: min(404px, 100vw); max-height: none; padding: 22px 26px 20px 48px; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none;
   background: linear-gradient(90deg, rgba(var(--bare-dark), 0), rgba(var(--bare-dark), .9) 46px, rgba(var(--bare-dark), .97)); font-family: var(--bare-serif); color: var(--bare-ink); }
@@ -98,6 +103,7 @@ body #panel .ss-cell { border: 0; border-top: 1px solid rgba(245, 238, 219, .25)
   body #street { top: 72px; }
   body #view-switch { top: calc(80px + var(--edit-h, 0px)); }
   body div#way-note { top: auto; }
+  body .era-note { white-space: normal; width: max-content; max-width: calc(100vw - 16px); bottom: calc(var(--tl-h) + 50px); }
   body .mode-slot .lens-menu { left: 0; right: 0; top: auto; bottom: var(--tl-h); }
   body .lens-list { min-width: 0; max-height: 34vh; overflow: auto; padding: 0 14px; background: rgba(var(--bare-dark), .93); }
   body .lens-switch, body #tile-lenses { flex-direction: row; gap: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }

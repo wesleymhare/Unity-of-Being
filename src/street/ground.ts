@@ -98,12 +98,19 @@ export function paintGround(g: G, t: Town, cx: number, cy: number, px: number, m
       g.beginPath(); g.moveTo(px0, py0); g.lineTo(px0 + 0.03, py0 - 0.08); g.moveTo(px0 + 0.05, py0); g.lineTo(px0 + 0.1, py0 - 0.06); g.stroke();
     }
   }
+  // Frost in winter and fallen leaves in autumn, on open ground.
+  const season = t.civic.season(t);
+  if ((season === 'Winter' && t.site !== 'northern') || season === 'Autumn') for (let y = cy * CHUNK; y < (cy + 1) * CHUNK; y++) for (let x = cx * CHUNK; x < (cx + 1) * CHUNK; x++) {
+    if (t.isWater(x, y)) continue;
+    if (season === 'Winter') { g.fillStyle = 'rgba(238,244,250,.8)'; g.fillRect(x, y, 1.001, 1.001); }
+    else { g.fillStyle = 'rgba(214,150,60,.16)'; g.fillRect(x, y, 1.001, 1.001); if (hash(x, y, 440) < 0.5) for (let k = 0; k < 6; k++) { g.fillStyle = ['#d9782f', '#e8a83a', '#b4492a'][k % 3]; g.beginPath(); g.ellipse(x + hash(x, y, 441 + k), y + hash(x, y, 451 + k), 0.03, 0.018, k, 0, 7); g.fill(); } }
+  }
   const x0 = cx * CHUNK, y0 = cy * CHUNK, each = (draw: (x: number, y: number) => void): void => { for (let y = Math.max(0, y0 - 1); y <= Math.min(SIZE - 1, y0 + CHUNK); y++) for (let x = Math.max(0, x0 - 1); x <= Math.min(SIZE - 1, x0 + CHUNK); x++) draw(x, y); };
   each((x, y) => {
     const b = t.buildingAt(x, y), z = t.zone[y * SIZE + x];
     if (b && b.x === x && b.y === y) {
       const lot = item(b.item).lot;
-      if (lot !== 'none') { g.fillStyle = t.site === 'northern' && lot === 'lawn' ? '#e6ecec' : t.site === 'desert' && lot === 'lawn' ? '#dcb67c' : LOTS[lot]; g.beginPath(); g.roundRect(x + 0.015, y + 0.015, b.size - 0.03, b.size - 0.03, 0.07); g.fill(); g.strokeStyle = 'rgba(66,54,36,.32)'; g.lineWidth = 0.022; g.stroke(); }
+      if (lot !== 'none') { g.fillStyle = (t.site === 'northern' || season === 'Winter') && lot === 'lawn' ? '#e6ecec' : t.site === 'desert' && lot === 'lawn' ? '#dcb67c' : LOTS[lot]; g.beginPath(); g.roundRect(x + 0.015, y + 0.015, b.size - 0.03, b.size - 0.03, 0.07); g.fill(); g.strokeStyle = 'rgba(66,54,36,.32)'; g.lineWidth = 0.022; g.stroke(); }
     } else if (b && b.size === 2 && (b.x === x - 1 || b.y === y - 1)) { /* Painted with the corner tile. */ }
     else if (z) { g.fillStyle = zoneItem(z).colour!; g.globalAlpha = 0.62; g.fillRect(x + 0.03, y + 0.03, 0.94, 0.94); g.globalAlpha = 1; g.setLineDash([0.12, 0.1]); g.strokeStyle = 'rgba(250,246,232,.85)'; g.lineWidth = 0.03; g.strokeRect(x + 0.07, y + 0.07, 0.86, 0.86); g.setLineDash([]); }
   });

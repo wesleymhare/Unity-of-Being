@@ -8,6 +8,8 @@ import { known as knownPiece } from './pieces.ts';
 import { ageOf } from './ages.ts';
 import { ITEMS, SITES, dressed, item, role, zoneItem, type Item, type Need, type Site } from './catalog.ts';
 
+import { Civic } from './civic.ts';
+
 export const SIZE = 64;
 /** How far from a street a zone still grows. */
 export const REACH = 2;
@@ -16,7 +18,7 @@ export interface Building { id: number; item: string; model: string; x: number; 
 export interface Tile { x: number; y: number }
 export interface Before { tiles: [number, number, number, string | undefined][]; buildings: Building[]; cost: number; made: [string, string][] }
 export interface Totals { people: number; homes: number; jobs: number; power: [number, number]; water: [number, number]; approval: number; want: { homes: number; shops: number; work: number }; income: number }
-interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number; style?: string; made?: [string, string][] }
+interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number; style?: string; made?: [string, string][]; civic?: ReturnType<Civic['save']>; place?: string }
 
 const at = (x: number, y: number): number => y * SIZE + x;
 /** What the coloured views can show. */
@@ -30,6 +32,10 @@ export class Town {
   free = false;
   /** The age (ages.ts) or pack whose buildings the zones grow, '' for today. */
   style = '';
+  /** Taxes, by-laws, requests, events and seasons (civic.ts). */
+  civic = new Civic();
+  /** The city on the world's map this town is set at, '' for none (places.ts). */
+  setAt = '';
   /** Things built by hand. */
   made = new Made();
   ground = new Uint8Array(SIZE * SIZE); zone = new Uint8Array(SIZE * SIZE);
@@ -40,7 +46,7 @@ export class Town {
   private next = 1;
   /** Goes up with every visible change; `dirty` lists the tiles since the view last looked. */
   version = 0; dirty = new Set<number>();
-  private counted = -1; private last!: Totals;
+  private counted = ''; private last!: Totals;
 
   constructor(site: Site = 'temperate', seed = 1) { this.site = site; this.seed = seed; }
 
@@ -212,8 +218,10 @@ export class Town {
 
   // ---- Living --------------------------------------------------------------------------------------------
   private scale(b: Building, it: Item): number { return b.size === 2 && it.zone ? 5 : 1; }
+  people(): number { return this.totals().people; }
   totals(): Totals {
-    if (this.counted === this.version) return this.last;
+    const now = `${this.version}|${this.civic.version}`, hall = this.civic;
+    if (this.counted === now) return this.last;
     let homes = 0, jobs = 0, shops = 0, work = 0, upkeep = 0;
     const power: [number, number] = [0, 0], water: [number, number] = [0, 0], serving: [Building, Item][] = [], living: [Building, number][] = [], smoky: Building[] = [];
     for (const b of this.buildings.values()) {
@@ -232,17 +240,18 @@ export class Town {
     for (const [b, people] of living) {
       let mood = 50;
       for (const need of ['learning', 'health', 'safety', 'fun'] as Need[]) if (serving.some(([s, it]) => it.serves === need && Math.hypot(s.x - b.x, s.y - b.y) <= it.reach!)) mood += 12;
-      if (smoky.some((s) => Math.hypot(s.x - b.x, s.y - b.y) < 4)) mood -= 18;
+      if (smoky.some((s) => Math.hypot(s.x - b.x, s.y - b.y) < 4)) mood -= hall.law('smoke') ? 9 : 18;
       sum += mood * people;
     }
+    if (hall.law('thrift')) { power[0] = Math.ceil(power[0] * 0.85); water[0] = Math.ceil(water[0] * 0.85); }
     // The first settlers put up with it.
     const short = homes + jobs > 60 ? (power[0] > power[1] ? 22 : 0) + (water[0] > water[1] ? 22 : 0) : 0, idle = homes > 40 ? Math.max(0, 1 - jobs / (homes * 0.55)) * 25 : 0;
-    const approval = homes ? Math.round(Math.max(3, Math.min(99, sum / homes - short - idle))) : 0;
+    const approval = homes ? Math.round(Math.max(3, Math.min(99, sum / homes - short - idle + hall.mood()))) : 0;
     const want = (v: number): number => Math.max(0, Math.min(1, v));
     // People follow work, shops follow people.
-    const pull = { homes: want(0.35 + (jobs - homes * 0.55) / (90 + homes * 0.25) + (approval - 55) / 160), shops: want(0.1 + (homes * 0.16 - shops) / (18 + homes * 0.05)), work: want(0.2 + (homes * 0.42 - work) / (45 + homes * 0.12)) };
-    this.last = { people: homes, homes, jobs, power, water, approval, want: pull, income: Math.round(homes * 1.1 + Math.min(jobs, homes * 0.6) * 1.6 - upkeep) };
-    this.counted = this.version;
+    const pull = { homes: want(0.35 + (hall.law('grants') ? 0.15 : 0) + (jobs - homes * 0.55) / (90 + homes * 0.25) + (approval - 55) / 160), shops: want(0.1 + (hall.law('market') ? 0.2 : 0) + (homes * 0.16 - shops) / (18 + homes * 0.05)), work: want(0.2 + (homes * 0.42 - work) / (45 + homes * 0.12)) };
+    this.last = { people: homes, homes, jobs, power, water, approval, want: pull, income: Math.round((homes * 1.1 + Math.min(jobs, homes * 0.6) * 1.6) * hall.takings() - upkeep - hall.cost(homes)) };
+    this.counted = now;
     return this.last;
   }
   /** One day: finish what is being built, collect taxes, and let a few zoned lots grow. `eager` ignores demand. */
@@ -267,6 +276,8 @@ export class Town {
   step(eager = false): void {
     this.day++;
     for (const b of this.buildings.values()) if (b.left > 0 && --b.left === 0) for (const i of this.tilesOf(b)) this.touch(i);
+    if (!eager && this.civic.step(this)) for (const i of this.trees.keys()) this.touch(i);
+    if (!eager && this.civic.hasSeasons(this) && this.day % 30 === 0) this.touchAll();
     const t = this.totals();
     if (!this.free) this.money += t.income;
     const spare = t.power[1] > t.power[0] && t.water[1] > t.water[0], lots: number[] = [];
@@ -303,7 +314,7 @@ export class Town {
 
   // ---- Saving --------------------------------------------------------------------------------------------
   save(): string {
-    const saved: Saved = { v: 1, name: this.name, site: this.site, seed: this.seed, day: this.day, money: this.money, free: this.free, ground: Array.from(this.ground).join(''), zone: Array.from(this.zone).join(''), trees: [...this.trees], buildings: [...this.buildings.values()], next: this.next, style: this.style, made: this.made.save() };
+    const saved: Saved = { v: 1, name: this.name, site: this.site, seed: this.seed, day: this.day, money: this.money, free: this.free, ground: Array.from(this.ground).join(''), zone: Array.from(this.zone).join(''), trees: [...this.trees], buildings: [...this.buildings.values()], next: this.next, style: this.style, made: this.made.save(), civic: this.civic.save(), place: this.setAt };
     return JSON.stringify(saved);
   }
   /** Reads a saved town; throws when the text is not one. */
@@ -314,7 +325,7 @@ export class Town {
     };
     if (s?.v !== 1 || !(s.site in SITES) || !Array.isArray(s.trees) || !Array.isArray(s.buildings)) throw new Error('This is not a saved town');
     const t = new Town(s.site, Number(s.seed) || 1), known = new Set(ITEMS.map((i) => i.id));
-    t.name = String(s.name).slice(0, 40); t.day = Number(s.day) || 0; t.money = Number(s.money) || 0; t.free = !!s.free;
+    t.name = String(s.name).slice(0, 40); t.day = Number(s.day) || 0; t.money = Number(s.money) || 0; t.free = !!s.free; t.civic = Civic.load(s.civic); t.setAt = typeof s.place === 'string' ? s.place.slice(0, 60) : '';
     t.ground = digits(s.ground, BRIDGE); t.zone = digits(s.zone, 6);
     const wild = new Set<string>([...ITEMS.filter((i) => i.group === 'Nature').map((i) => i.id), 'snowPine']);
     for (const [i, kind] of s.trees) if (Number.isInteger(i) && i >= 0 && i < SIZE * SIZE && wild.has(kind)) t.trees.set(i, kind);
@@ -338,16 +349,20 @@ export class Town {
 
 /** Every model standing in a town: which, where, how far turned (radians), and how large. */
 export interface Standing { model: string; x: number; z: number; turn: number; scale: number; /** Height above the ground, for upper storeys. */ y?: number }
+/** What a tree looks like at this time of year; it is saved as it was planted. */
+export const inSeason = (kind: string, season: string, i: number): string => (season === 'Autumn' && (kind === 'leaf' || kind === 'birch' || kind === 'blossom') ? 'autumn' : season === 'Spring' && kind === 'leaf' && hash(i, 3, 91) < 0.3 ? 'blossom' : season === 'Winter' && kind === 'pine' ? 'snowPine' : season === 'Winter' && ['leaf', 'birch', 'blossom', 'autumn'].includes(kind) ? 'frosted' : kind);
 export function standing(t: Town, show: Show = ALL): Standing[] {
   const out: Standing[] = t.made.standing(show), light = ageOf(t.style)?.lamp ?? 'lamp0';
   for (const b of t.buildings.values()) out.push({ model: b.left > 0 ? `site${b.size}` : b.model, x: b.x + b.size / 2, z: b.y + b.size / 2, turn: (b.turn * Math.PI) / 2, scale: 1 });
-  for (const [i, kind] of t.trees) {
+  const season = t.civic.season(t);
+  for (const [i, planted] of t.trees) {
+    const kind = inSeason(planted, season, i);
     const x = i % SIZE, y = Math.floor(i / SIZE), r = (n: number): number => hash(x, y, 60 + n), low = kind === 'rock' || kind === 'bush' || kind === 'cactus';
     const n = low ? 1 + Math.floor(r(0) * 2) : 2 + Math.floor(r(0) * 1.9);
     for (let k = 0; k < n; k++) out.push({ model: `${kind}${Math.floor(r(k * 5 + 1) * 3)}`, x: x + (n === 1 ? 0.5 : (k + 0.5) / n + (r(k * 5 + 2) - 0.5) * 0.2), z: y + 0.18 + r(k * 5 + 3) * 0.64, turn: r(k * 5 + 4) * 6.28, scale: 0.9 + r(k * 5 + 5) * 0.55 });
   }
   // Grass and small scrub on open land.
-  if (t.site !== 'northern' && t.site !== 'desert') for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
+  if (t.site !== 'northern' && t.site !== 'desert' && season !== 'Winter') for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) {
     const i = at(x, y), r = hash(x, y, 77);
     if (t.ground[i] === GRASS && !t.cover[i] && !t.zone[i] && !t.trees.has(i) && !t.made.has(x, y) && r < 0.4) out.push({ model: `grass${Math.floor(r * 7)}`, x: x + 0.3 + hash(x, y, 78) * 0.4, z: y + 0.3 + hash(x, y, 79) * 0.4, turn: r * 40, scale: 1 });
   }

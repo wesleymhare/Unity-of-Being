@@ -166,4 +166,25 @@ assert.equal(item('road').name, 'Street');
   assert.equal(swing(s, x + 3, 1, 0, dt).ox, 0); assert.ok(Number.isFinite(swing(s, x, 1, 0, 0).ox));
   for (let i = 0; i < WALK; i++) assert.ok(Math.hypot(...bounce(i)) < 0.04);
 }
+// ---- The town hall, the seasons and towns on the map (docs/STREET.md) ----
+{
+  const { Civic, EVENTS, LAWS, PLEA_KINDS, RANKS, pleaNow, pleaText, SEASON_DAYS } = await import('../src/street/civic.ts'), { inSeason } = await import('../src/street/town.ts');
+  assert.equal(new Set(EVENTS.map((e) => e.id)).size, EVENTS.length);
+  const t = Town.sample('temperate', 4); assert.equal(t.civic.rank, -1, 'a finished town has not met its hall yet');
+  t.step(); assert.ok(t.civic.rank > 0); assert.equal(t.civic.news.length, 0, 'no prize for a town that was already large');
+  let seen = 0, pleas = new Set(), asked = 0; for (let d = 0; d < 700; d++) { t.step(); for (const p of t.civic.pleas) { pleas.add(p.kind); assert.ok(pleaText(p).length > 10 && Number.isFinite(pleaNow(p, t))); asked++; } if (t.civic.event) { seen++; const e = t.civic.happening(); assert.ok(!e.ages || e.ages.includes('')); t.civic.choose(t, d % 2); assert.equal(t.civic.event, null); } }
+  assert.ok(seen >= 8, `only ${seen} events in 700 days`); assert.ok(pleas.size >= 2 && asked, [...pleas].join()); assert.ok(t.civic.pleas.length <= 3 && t.civic.diary.length <= 80);
+  const before = t.totals(), fair = before.income; t.civic.setTax(2); assert.ok(t.totals().income > fair && t.totals().approval <= before.approval); t.civic.setTax(1); t.civic.toggle('lessons'); assert.ok(t.totals().income < fair); t.civic.toggle('thrift'); assert.ok(t.totals().power[0] < before.power[0]);
+  const again = Town.load(t.save()); assert.deepEqual(again.civic.save(), t.civic.save()); assert.deepEqual(again.totals(), t.totals());
+  const odd = JSON.parse(t.save()); odd.civic = { rank: 'x', tax: 9, laws: ['nope'], pleas: [{ kind: 'nope' }], event: 'nope', moods: [3], diary: [[1, 5]] }; const safe = Town.load(JSON.stringify(odd)).civic; assert.ok(safe.tax === 2 && !safe.laws.size && !safe.pleas.length && !safe.event && !safe.diary.length);
+  delete odd.civic; assert.ok(Town.load(JSON.stringify(odd)).civic instanceof Civic, 'towns saved before the hall still open');
+  const wild = Town.wild('temperate', 5); wild.step(); const money = wild.money; assert.equal(wild.civic.name(), RANKS[0][1]); assert.ok(money > 0);
+  wild.day = SEASON_DAYS * 2; assert.equal(wild.civic.season(wild), 'Autumn'); assert.equal(inSeason('leaf', 'Autumn', 1), 'autumn'); assert.equal(inSeason('palm', 'Winter', 1), 'palm'); assert.equal(new Civic().season(Town.wild('tropical', 1)), 'Summer');
+  for (const s of ['Spring', 'Summer', 'Autumn', 'Winter']) for (const k of ['leaf', 'birch', 'pine', 'blossom', 'cypress']) assert.ok(MODELS[`${inSeason(k, s, 7)}0`], `${k} in ${s}`);
+  assert.ok(LAWS.length && PLEA_KINDS.length);
+  const { classes, siteFor, styleAt } = await import('../src/street/places.ts'), raw = readFileSync(new URL('../public/data/koppen.bin', import.meta.url)), land = classes(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length)), { CLASSES } = await import('../src/biomes.ts');
+  const siteAt = (lng, lat) => siteFor(CLASSES[land[Math.floor((90 - lat) * 12) * 4320 + Math.floor((lng + 180) * 12)]]?.code);
+  assert.equal(land.length, 4320 * 2160); assert.equal(siteAt(31.2, 29.9), 'desert', 'Cairo'); assert.equal(siteAt(12.6, 41.9), 'mediterranean', 'Rome'); assert.equal(siteAt(-0.2, 51.5), 'temperate', 'London'); assert.equal(siteAt(-60, -3), 'tropical', 'Manaus');
+  assert.deepEqual([-2000, 800, 1650, 1890, 2020].map(styleAt), ['ancient', 'medieval', 'early', 'industrial', '']);
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

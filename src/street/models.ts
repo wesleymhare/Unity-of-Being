@@ -435,6 +435,7 @@ function site(size: number): (s: Shape) => void {
 }
 const nature = {
   leaf: (s: Shape): void => leafTree(s, 0, 0, 1.05), birch: (s: Shape): void => { s.drum(0, 0, 0, 0.018, 0.013, 0.26, '#eee8d8', '#e8e2d2', 6); s.clump(0, 0.3, 0, 0.105, '#6c8a38', '#c2cc58', 11); s.clump(0.02, 0.42, 0.01, 0.085, '#6c8a38', '#cdd266', 9); },
+  frosted: (s: Shape): void => leafTree(s, 0, 0, 1, ['#7d929c', '#eef4f7']),
   autumn: (s: Shape): void => leafTree(s, 0, 0, 1.05, pick([['#8f4a22', '#e8a23a'], ['#7f2f24', '#d9603a']], s)), blossom: (s: Shape): void => leafTree(s, 0, 0, 0.95, ['#b05f7c', '#f6bfcb']),
   pine: (s: Shape): void => pineTree(s, 0, 0, 1.15), snowPine: (s: Shape): void => pineTree(s, 0, 0, 1.15, true), palm: (s: Shape): void => palmTree(s, 0, 0, 1.1),
   cypress: (s: Shape): void => { s.drum(0, 0, 0, 0.02, 0.02, 0.05, WOOD, WOOD, 5); for (let i = 0; i < 5; i++) s.clump(0, 0.09 + i * 0.09, 0, [0.062, 0.07, 0.064, 0.05, 0.032][i], '#2c5236', '#6d9444', 8, 1.15); },

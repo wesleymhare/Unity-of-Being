@@ -1,7 +1,7 @@
 // A picture of Street mode without a browser: the app's own models, ground and town, drawn by a small software
 // renderer with the same camera, sun and painted surfaces as src/street/view.ts. For judging the look (docs/STREET.md).
 // Run: node data/street-picture.mjs <out.png> [site] [x] [y] [distance] [turn] | node data/street-picture.mjs <out.png> models <name...>
-// A site can also be `corner` (set by hand) or `hand` (a house built piece by piece). HOUR sets the time, STYLE=east the pack's look,
+// A site can also be `corner` (set by hand) or `hand` (a house built piece by piece). HOUR sets the time, SEASON=Autumn the time of year, STYLE=east the pack's look,
 // PEDS=0 leaves the peds out, CUT=0 cuts the hand-built roof and walls away.
 // Needs @napi-rs/canvas; set CANVAS_DIR to a node_modules folder that has it.
 import { createRequire } from 'node:module';
@@ -20,7 +20,7 @@ import { ALL } from '../src/street/made.ts';
 import { Peds } from '../src/street/peds.ts';
 import { demo } from './street-demo.mjs';
 
-const hour = Number(process.env.HOUR ?? 15), LOOK = { ...BASE, ...daylight(hour) }, style = process.env.STYLE ?? '';
+const hour = Number(process.env.HOUR ?? 15), LOOK = { ...BASE, ...daylight(hour, process.env.SEASON) }, style = process.env.STYLE ?? '';
 const { createCanvas, loadImage } = createRequire(join(process.env.CANVAS_DIR ?? 'node_modules', 'x.js'))('@napi-rs/canvas');
 const [out, site = 'temperate', ...rest] = process.argv.slice(2);
 /** A corner of a town, set by hand. */
@@ -64,6 +64,7 @@ function fill(w, h, depth, a, b, c, each) {
   }
 }
 const town = only ? new Town() : site === 'corner' ? corner() : site === 'hand' ? demo(style) : Town.sample(site, 4, style);
+if (process.env.SEASON) town.day = ['Spring', 'Summer', 'Autumn', 'Winter'].indexOf(process.env.SEASON) * 30 + 2; else town.civic.seasons = false;
 const things = only ? only.map((m, i) => ({ model: m, x: 1 + (i % ROW) * GAP, z: 1 + Math.floor(i / ROW) * GAP * 1.05, turn: Number(process.env.FACE ?? 0), scale: 1 })) : standing(town, process.env.CUT ? { storey: Number(process.env.CUT), low: true, roofs: false } : ALL);
 const inView = (t) => { const p = project([t.x, 0, t.z]); return p[2] > 0 && p[0] > -1500 && p[0] < W + 1500 && p[1] > -1200 && p[1] < H + 2500; }, near = things.filter(inView);
 const tris = [];

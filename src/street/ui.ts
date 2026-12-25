@@ -9,16 +9,20 @@ import { PACKS, owns, packOf, redeem } from './packs.ts';
 import { Peds, type PedPack } from './peds.ts';
 import { HAND, HAND_TABS, handItem, spanOf, type HandItem, type HandTab } from './pieces.ts';
 import { PLANS, copied, keepPlans, laid, ownPlans, packsIn, turned as turnedPlan, type Plan } from './rooms.ts';
+import { LAWS, TAXES, pleaNow, pleaText } from './civic.ts';
+import { placeOf, placesAt } from './places.ts';
 import { SIZE, Town, type Before, type Building, type Survey, type Tile } from './town.ts';
 import { Traffic } from './traffic.ts';
 import { createView, type StreetView } from './view.ts';
 
+/** Towns put away, one key each: `uob-street@Rome`, and `uob-street@` for the one that is set nowhere. */
+const PUT = 'uob-street@', MOST = 12;
 const KEY = 'uob-street', HOUR = 'uob-street-hour';
 /** Milliseconds to a day at each speed. */
 const PACE = [0, 1500, 700, 300];
 /** Seconds the sun takes to go round while time passes, at normal speed. */
 const ROUND = 300;
-const HINTS = ['Pick Roads and drag to lay a street', 'Pick Zones and paint homes beside it', 'Add shops, offices or industry for jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time'];
+const HINTS = ['Pick Roads and drag to lay a street', 'Pick Zones and paint homes beside it', 'Add shops, offices or industry for jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time', 'Open the town hall for taxes, by-laws and what people ask for'];
 const ICONS: Partial<Record<Group, string>> = { Zones: 'house0', Services: 'school', Utilities: 'windmill', Parks: 'playground', 'City art': 'plaza', Farm: 'farm', Nature: 'leaf1' };
 const TABS: Record<HandTab, string> = { Walls: 'wall:brick:wall:4', Doors: 'wall:cream:door:1', Floors: 'floor:oak:3', Roofs: 'roof:red:6:5', Furniture: 'thing:sofa', Garden: 'thing:tree' };
 const RING: Record<string, string> = { Roads: '#8b95a1', Zones: '#5fc84a', Services: '#f08a4b', Utilities: '#ffc23a', Parks: '#38bfa0', 'City art': '#e86aa0', Farm: '#c9a23a', Nature: '#4fa64a', Terrain: '#4fb8f5', Bulldoze: '#ff7a5c', Walls: '#f08a4b', Doors: '#38bfa0', Floors: '#c9a23a', Roofs: '#e0604a', Furniture: '#8f7ae0', Garden: '#4fa64a', Remove: '#ff7a5c' };
@@ -70,10 +74,14 @@ function build(): (on: boolean, way: Way) => void {
       <div class="st-sites" role="group" aria-label="Age and style">${STYLES.map((p, i) => `<button type="button" data-look="${p.id}" aria-pressed="${!i}">${p.name}</button>`).join('')}</div>
       <p><button type="button" class="st-main" data-new="wild">Empty land</button> <button type="button" class="st-main" data-new="sample">Finished town</button></p>
       <p id="st-sure" hidden>This replaces <b></b>. <button type="button" data-sure="yes">Replace it</button> <button type="button" data-sure="no">Keep it</button></p>
+      <h3>A town on the world’s map</h3>
+      <form id="st-places"><input id="st-city" list="st-cities" autocomplete="off" aria-label="City"><datalist id="st-cities"></datalist> <button>Go there</button></form>
+      <p class="st-tip" id="st-when"></p><div class="st-sites" id="st-towns" role="group" aria-label="Your towns"></div>
       <h3>This town</h3>
       <p>Saved in this browser as you build.</p><p><button type="button" id="st-photo">Take a picture</button> <button type="button" id="st-hide">Hide the buttons</button></p><p><button type="button" id="st-export">Save a copy</button> <button type="button" id="st-import">Open a copy</button><input id="st-file" type="file" accept=".json,application/json" hidden></p>
     </div>
     <div class="st-card" id="st-packs" hidden></div>
+    <div class="st-card" id="st-hall" role="dialog" aria-label="Town hall" hidden></div>
     <div id="st-bottom">
       <div class="st-card" id="st-tray" hidden><div id="st-options"></div><div id="st-items"></div><div id="st-about"></div></div>
       <div id="st-dock">
@@ -98,6 +106,7 @@ function build(): (on: boolean, way: Way) => void {
           <span id="st-day"></span>
           <span role="group" aria-label="Speed"><button data-speed="0" type="button" aria-label="Pause" title="Pause (space)">❚❚</button><button data-speed="1" type="button" aria-label="Normal speed">▶</button><button data-speed="2" type="button" aria-label="Fast">▶▶</button><button data-speed="3" type="button" aria-label="Fastest">▶▶▶</button></span>
           <button id="st-undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button id="st-redo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
+          <button id="st-civic" type="button" aria-expanded="false" aria-controls="st-hall">Town hall</button>
           <button id="st-pack" type="button" aria-expanded="false" aria-controls="st-packs">Packs</button>
           <button id="st-menu" type="button" aria-expanded="false" aria-controls="st-sheet">Menu</button>
         </div>
@@ -133,7 +142,9 @@ function build(): (on: boolean, way: Way) => void {
     $('#st-fuel').textContent = ageOf(town.style)?.power ?? 'Power';
     for (const [id, v] of [['#st-power', t.power], ['#st-water', t.water]] as const) { $(id).textContent = pair(v); $(id).parentElement!.classList.toggle('st-low', v[0] > v[1]); }
     for (const [id, v] of [['#st-h', t.want.homes], ['#st-s', t.want.shops], ['#st-w', t.want.work]] as const) $(id).style.height = `${Math.round(8 + v * 92)}%`;
-    $('#st-day').textContent = `Day ${thousands(town.day + 1)}`;
+    $('#st-day').textContent = `${town.civic.hasSeasons(town) ? `${town.civic.season(town)}, day` : 'Day'} ${thousands(town.day + 1)}`;
+    const due = !!town.civic.event || town.civic.pleas.length > 0; $('#st-civic').textContent = town.civic.event ? 'Town hall !' : due ? `Town hall ${town.civic.pleas.length}` : 'Town hall'; hallCard();
+    if (town.civic.news.length) { said = town.civic.news.shift()!; saidUntil = performance.now() + 5200; }
     $<HTMLButtonElement>('#st-undo').disabled = !done.length; $<HTMLButtonElement>('#st-redo').disabled = !undone.length;
     const text = performance.now() < saidUntil ? said : town.advice();
     advice.hidden = !text; if (advice.textContent !== text) advice.textContent = text;
@@ -163,6 +174,62 @@ function build(): (on: boolean, way: Way) => void {
   mapCard.addEventListener('click', (e) => { const v = (e.target as HTMLElement).dataset.view; if (v !== undefined) colour(v as Survey | ''); });
   const fly = (e: PointerEvent): void => { const box = chartBox.getBoundingClientRect(); following = false; view.look(Math.max(0, Math.min(SIZE, ((e.clientX - box.left) / box.width) * SIZE)), Math.max(0, Math.min(SIZE, ((e.clientY - box.top) / box.height) * SIZE))); look(); };
   chartBox.addEventListener('pointerdown', (e) => { chartBox.setPointerCapture(e.pointerId); fly(e); }); chartBox.addEventListener('pointermove', (e) => { if (e.buttons) fly(e); });
+
+  // ---- The town hall (civic.ts) ----
+  const hall = $('#st-hall'); let hallShown = '';
+  function hallCard(): void {
+    if (hall.hidden) return;
+    const c = town.civic, e = c.happening(), t = town.totals(), play = way === 'play' ? ' disabled' : '';
+    const html = `<button type="button" class="st-close" aria-label="Close">×</button><h3>${escape(town.name)}, ${c.name().toLowerCase()}</h3><p class="st-tip">${t.income < 0 ? '−' : '+'}${thousands(Math.abs(t.income))} a day${c.mood() ? `, mood ${c.mood() > 0 ? '+' : '−'}${Math.abs(c.mood())}` : ''}</p>
+      ${e ? `<article class="st-event"><h3>${e.name}</h3><p>${e.text}</p><p>${e.choices.map((o, i) => `<button type="button" data-choose="${i}">${o.label}${o.money ? ` (${o.money > 0 ? '+' : '−'}${thousands(Math.abs(o.money))})` : ''}</button>`).join(' ')}</p></article>` : ''}
+      <h3>People ask</h3>${c.pleas.length ? `<ul class="st-pleas">${c.pleas.map((p) => { const now = pleaNow(p, town); return `<li><b>${p.who}</b><span>${pleaText(p)}</span><i><u style="width:${Math.round(Math.max(0, Math.min(1, (now - p.from) / Math.max(1, p.goal - p.from))) * 100)}%"></u></i><em>${thousands(p.reward)} if done in ${Math.max(0, p.due - town.day)} days</em></li>`; }).join('')}</ul>` : `<p class="st-tip">${t.people < 30 ? 'Nobody yet. People start asking once 30 live here.' : 'Nothing just now.'}</p>`}
+      <h3>Taxes</h3><div class="st-sites" role="group" aria-label="Taxes">${TAXES.map((x, i) => `<button type="button" data-tax="${i}" aria-pressed="${i === c.tax}"${play}>${x.name}</button>`).join('')}</div>
+      <h3>By-laws</h3><div class="st-laws">${LAWS.map((l) => `<label><input type="checkbox" data-law="${l.id}"${c.law(l.id) ? ' checked' : ''}${play}><span><b>${l.name}</b>${l.note}${l.cost ? `, ${thousands(l.cost * t.people)} a day` : ''}</span></label>`).join('')}<label><input type="checkbox" id="st-seasons"${c.seasons ? ' checked' : ''}><span><b>Seasons</b>${SITES[town.site].name} land${town.site === 'tropical' || town.site === 'desert' ? ' looks the same all year' : ' changes every 30 days'}</span></label></div>
+      <h3>Diary</h3><ol class="st-diary">${[...c.diary].reverse().slice(0, 14).map(([day, text]) => `<li><i>Day ${thousands(day + 1)}</i>${escape(text)}</li>`).join('') || '<li>Nothing written yet.</li>'}</ol>`;
+    if (html !== hallShown) { const at = hall.scrollTop, held = document.activeElement instanceof HTMLElement && hall.contains(document.activeElement) ? document.activeElement.dataset : null; hall.innerHTML = hallShown = html; hall.scrollTop = at; const again = held?.law ? `[data-law="${held.law}"]` : held?.tax ? `[data-tax="${held.tax}"]` : ''; if (again) hall.querySelector<HTMLElement>(again)?.focus(); }
+  }
+  function toggleHall(on: boolean): void { hall.hidden = !on; $('#st-civic').setAttribute('aria-expanded', String(on)); if (on) { toggleSheet(false); togglePacks(false); hallShown = ''; hallCard(); } }
+  $('#st-civic').addEventListener('click', () => toggleHall(!!hall.hidden));
+  hall.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement, d = el.dataset;
+    if (el.closest('.st-close')) { toggleHall(false); return; }
+    if (d.tax) town.civic.setTax(Number(d.tax)); else if (d.choose) { town.civic.choose(town, Number(d.choose) as 0 | 1); } else return;
+    town.version++; stats();
+  });
+  hall.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (el.dataset.law) town.civic.toggle(el.dataset.law); else if (el.id === 'st-seasons') { town.civic.seasons = el.checked; town.touchAll(); view.refresh(); view.light(hour, town.civic.season(town)); } else return;
+    town.version++; stats();
+  });
+
+  // ---- Towns on the world's map (places.ts) ----
+  const mapYear = (): number => Number(document.querySelector<HTMLInputElement>('#year')?.value) || 2026, yearText = (y: number): string => (y < 0 ? `${-y} BCE` : String(y));
+  let cities: Awaited<ReturnType<typeof placesAt>> = [], citiesOf = NaN;
+  const keptTowns = (): string[] => { const out: string[] = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith(PUT)) out.push(k.slice(PUT.length)); } } catch { /* none kept */ } return out.sort(); };
+  function listTowns(): void { $('#st-towns').innerHTML = keptTowns().filter((p) => p !== town.setAt).map((p) => `<button type="button" data-town="${escape(p)}">${escape(p || 'Your own town')}</button>`).join(''); }
+  async function listCities(): Promise<void> {
+    const year = mapYear(); listTowns(); if (year === citiesOf) return;
+    $('#st-when').textContent = 'Reading the map…';
+    try { cities = await placesAt(year); citiesOf = year; $('#st-cities').innerHTML = cities.map((c) => `<option value="${escape(c.name)}">`).join(''); $('#st-when').textContent = `${cities.length} cities on the map in ${yearText(year)}. The name, age and climate are the city’s; the town is invented.`; }
+    catch { $('#st-when').textContent = 'The map’s cities did not load. Close the menu and open it to try again.'; }
+  }
+  /** Keeps the town that is open under its own name. False when the browser has no room, and then nothing may replace it. */
+  function putAway(): boolean {
+    const kept = keptTowns(); if (!kept.includes(town.setAt) && kept.length >= MOST) { tell(`${MOST} towns are kept already. Save a copy of one first`); return false; }
+    try { localStorage.setItem(PUT + town.setAt, town.save()); return true; } catch { tell('No room to keep this town: use Menu, Save a copy'); return false; }
+  }
+  function goTo(place: string, make: () => Town): void {
+    if (place === town.setAt) { toggleSheet(false); return; }
+    let next: Town; try { const kept = localStorage.getItem(PUT + place); next = kept ? Town.load(kept) : make(); } catch { next = make(); }
+    if (!putAway()) return;
+    next.setAt = place; open(next); chooseMode(mode); view.light(hour, town.civic.season(town)); toggleSheet(false); tell(`Welcome to ${next.name}`);
+  }
+  $('#st-places').addEventListener('submit', async (e) => {
+    e.preventDefault(); const wanted = $<HTMLInputElement>('#st-city').value.trim().toLowerCase(), city = cities.find((c) => c.name.toLowerCase() === wanted) ?? (wanted ? cities.find((c) => c.name.toLowerCase().startsWith(wanted)) : undefined);
+    if (!city) { $('#st-when').textContent = wanted ? 'No city of that name on the map in this year.' : 'Type the name of a city.'; return; }
+    try { const p = await placeOf(city, citiesOf); goTo(`${p.name}, ${yearText(p.year)}`, () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); } catch (error) { console.error('Street: the town was not made', error); $('#st-when').textContent = 'That town could not be made. Check the connection and try again.'; }
+  });
+  $('#st-towns').addEventListener('click', (e) => { const p = (e.target as HTMLElement).dataset.town; if (p !== undefined) goTo(p, () => Town.sample('temperate', 4)); });
 
   function describe(): void {
     const b = chosen === null ? undefined : town.buildings.get(chosen);
@@ -194,7 +261,7 @@ function build(): (on: boolean, way: Way) => void {
     hour = next >= 24 && by === 'clock' ? next - 24 : Math.min(24, next);
     if (by === 'clock') timeBar.value = String(hour);
     const text = clock12(hour); if ($('#st-hour').textContent !== text) $('#st-hour').textContent = text;
-    if (by === 'hand' || Math.abs(hour - litAt) > 0.08) { litAt = hour; view.light(hour); }
+    if (by === 'hand' || Math.abs(hour - litAt) > 0.08) { litAt = hour; view.light(hour, town.civic.season(town)); }
   }
   const keepHour = (): void => { try { localStorage.setItem(HOUR, JSON.stringify({ hour, passing })); } catch { /* not kept */ } };
   timeBar.addEventListener('input', () => setHour(Number(timeBar.value), 'hand')); timeBar.addEventListener('change', keepHour);
@@ -524,7 +591,7 @@ function build(): (on: boolean, way: Way) => void {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) { if (e.key === 'Enter' || e.key === 'Escape') target.blur(); if (target !== timeBar || /^(Arrow|Home|End|Page)/.test(e.key)) return; }
     const key = e.key.toLowerCase(), step = 60;
     if (e.ctrlKey || e.metaKey) { if (way === 'play') return; if (key === 'z' && !e.shiftKey) undo(); else if (key === 'y' || key === 'z') redo(); else return; }
-    else if (key === 'escape') { if (!sheet.hidden) toggleSheet(false); else if (!packs.hidden) togglePacks(false); else if (tool) pick(null); else if (piece) pickPiece(null); else if (plan || copying) pickPlan(null); else if ($<HTMLInputElement>('#st-find').value) choose(null); else if (group) choose(null); else if (tab) chooseTab(null); else if (root.classList.contains('st-bare')) bare(false); else { chosen = null; meet(null); info.hidden = true; } }
+    else if (key === 'escape') { if (!sheet.hidden) toggleSheet(false); else if (!packs.hidden) togglePacks(false); else if (!hall.hidden) toggleHall(false); else if (tool) pick(null); else if (piece) pickPiece(null); else if (plan || copying) pickPlan(null); else if ($<HTMLInputElement>('#st-find').value) choose(null); else if (group) choose(null); else if (tab) chooseTab(null); else if (root.classList.contains('st-bare')) bare(false); else { chosen = null; meet(null); info.hidden = true; } }
     else if (key === ' ' && target.tagName !== 'BUTTON') pace(speed ? 0 : 1);
     else if (key === 'r' && mode === 'hand') spinPiece();
     else if (key === 'h') bare(!root.classList.contains('st-bare'));
@@ -540,7 +607,7 @@ function build(): (on: boolean, way: Way) => void {
   }, true);
 
   /** Hides everything but the town, for looking and for pictures. */
-  function bare(on: boolean): void { root.classList.toggle('st-bare', on); $('#st-back').hidden = !on; if (on) { toggleSheet(false); togglePacks(false); } }
+  function bare(on: boolean): void { root.classList.toggle('st-bare', on); $('#st-back').hidden = !on; if (on) { toggleSheet(false); togglePacks(false); toggleHall(false); } }
   $('#st-hide').addEventListener('click', () => bare(true)); $('#st-back').addEventListener('click', () => bare(false));
   $('#st-photo').addEventListener('click', async () => {
     const picture = await view.photo(); if (!picture) { tell('The picture did not come out. Try again'); return; }
@@ -550,7 +617,7 @@ function build(): (on: boolean, way: Way) => void {
   function pace(next: number): void { speed = next; press('[data-speed]', (b) => Number(b.dataset.speed) === speed); run(); }
   function run(): void {
     window.clearInterval(days); days = 0;
-    if (active && speed && !document.hidden) days = window.setInterval(() => { town.step(); view.refresh(); stats(); if (town.day % 12 === 0) save(); }, PACE[speed]);
+    if (active && speed && !document.hidden) days = window.setInterval(() => { const was = town.civic.season(town); town.step(); view.refresh(); if (town.civic.season(town) !== was) view.light(hour, town.civic.season(town)); stats(); if (town.day % 12 === 0) save(); }, PACE[speed]);
     if (active && !document.hidden && !beat) { lastBeat = performance.now(); beat = requestAnimationFrame(live); }
   }
   let beat = 0, lastBeat = 0, wasNear = false;
@@ -577,11 +644,11 @@ function build(): (on: boolean, way: Way) => void {
   nameBox.addEventListener('change', () => { town.name = nameBox.value.trim() || 'New town'; nameBox.value = town.name; town.version++; save(); });
   $('#st-hints .st-close').addEventListener('click', () => { $('#st-hints').hidden = true; });
   let site: Site = 'temperate', style = '', asked: 'wild' | 'sample' = 'wild';
-  function toggleSheet(on: boolean): void { sheet.hidden = !on; $('#st-sure').hidden = true; $('#st-menu').setAttribute('aria-expanded', String(on)); if (on) togglePacks(false); }
+  function toggleSheet(on: boolean): void { sheet.hidden = !on; $('#st-sure').hidden = true; $('#st-menu').setAttribute('aria-expanded', String(on)); if (on) { togglePacks(false); toggleHall(false); void listCities(); } }
   $('#st-menu').addEventListener('click', () => toggleSheet(!!sheet.hidden));
   function togglePacks(on: boolean): void {
     packs.hidden = !on; $('#st-pack').setAttribute('aria-expanded', String(on)); if (!on) return;
-    toggleSheet(false); paintPictures(PACKS.flatMap((p) => p.show));
+    toggleSheet(false); toggleHall(false); paintPictures(PACKS.flatMap((p) => p.show));
     packs.innerHTML = `<button type="button" class="st-close" aria-label="Close">×</button><h3>Supporter packs</h3><p>Building, zones, people, time of day and building by hand are free, and stay free. Packs are extra looks, for anyone who wants to back the project.</p>${PACKS.map((p) => `<article><div class="st-shots">${p.show.map(image).join('')}</div><h3>${p.name}</h3><p>${p.note}</p><ul>${p.inside.map((i) => `<li>${i}</li>`).join('')}</ul>${!p.shop ? '<p class="st-tip">Being tested, so it is open to everyone for now.</p>' : owns(p.id) ? '<p class="st-tip">It is yours. Thank you for the support!</p>' : `<p><a href="${escape(p.shop)}" target="_blank" rel="noopener">Support the team and get it</a></p><form data-pack="${p.id}"><input name="code" aria-label="Code from the shop" placeholder="Code from the shop" autocomplete="off"><button>Open it</button></form>`}</article>`).join('')}`;
   }
   $('#st-pack').addEventListener('click', () => togglePacks(!!packs.hidden));

@@ -31,6 +31,7 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | `packs.ts` | supporter packs ([PACKS.md](PACKS.md)) |
 | `catalog.ts` | the toolbar groups, costs and figures, and the six sites |
 | `town.ts` | land, building rules, growth, undo, saving; no drawing |
+| `civic.ts`, `places.ts` | the town hall and seasons; towns set at the map's cities |
 | `ground.ts` | paints the ground, zones, streets and the soft shade round each thing's `feet` |
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
 | `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
@@ -81,6 +82,20 @@ Two things move them, both in `src/street/peds.ts`: `bounce` is built into the w
 too), and `swing` is a spring for each person that drags on setting off, swings on when they stop and goes out in turns.
 The shader in `view.ts` (`dress`) applies the spring. After changing looseness or `bounce`, run `pack.py`, then `sprites.mjs`.
 
+## The town hall, seasons, and towns from the map (24 Dec 2026)
+
+Owner: "some more meat on the bones of street mode."
+
+- **Town hall** (`civic.ts`, button in the bottom strip): the town's rank from hamlet to great city, with a gift at each step; three
+  rates of tax; six by-laws; up to three requests from townspeople, with a reward and a time limit; events with two answers, some
+  only in certain ages or seasons; and a diary. A finished town that is opened for the first time gets no gifts for its size.
+- **Seasons** change every 30 days on all land but tropical and desert: blossom, red leaves, frost, and the light with them. A tree is
+  saved as it was planted and only drawn differently (`inSeason`). The garden trees built into house models stay green. Can be turned off.
+- **Towns from the map** (`places.ts`, under Menu): type a city that is on the map in the year it stands at. The town takes its name, its
+  age from the year (Bronze Age and older cities get the Classical buildings), and its land from today's climate there. **The town is
+  invented**, and the menu says so. Up to 12 towns are kept in the browser, one for each city and year; going to another puts this one away.
+- Picture: [street-seasons.jpg](mockups/street-seasons.jpg), from `SEASON=Winter node data/street-picture.mjs <out.png> corner`.
+
 ## Rules (all figures invented)
 
 - 64 by 64 tiles. Zones grow within 2 tiles of a street, when people want them and there is power and water (the first 60
@@ -97,4 +112,4 @@ surfaces, drawn without a browser, so change the shader in `view.ts` and this sc
 ## Next
 
 - The owner looks at it in a browser. Claude has not.
-- Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, links to the world's own cities.
+- Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, and a town that changes its city on the map.

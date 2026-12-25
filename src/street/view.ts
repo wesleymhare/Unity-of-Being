@@ -39,7 +39,7 @@ export interface StreetView {
   /** The picture as it stands, as a file. */
   photo: () => Promise<Blob | null>;
   /** Sets the light to an hour, 0 to 24. */
-  light: (hour: number) => void;
+  light: (hour: number, season?: string) => void;
   /** Hands over the peds; the picture is their clothes and faces. */
   cast: (peds: Peds, picture: TexImageSource) => void;
   /** Where the peds are now, and which one is picked. */
@@ -281,8 +281,8 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
     for (let i = 0; i < under.count; i++) { const m = all[i]; under.setMatrixAt(i, place.compose(at.set(m.x + 0.012, 0.012, m.z), spin.setFromAxisAngle(up, m.turn), size.set(m.wide * 1.7 * m.scale, 1, m.long * 1.35 * m.scale))); if (m.lit && n < 64 && night.value > 0.01) beams.setMatrixAt(n++, place.compose(at.set(m.x + Math.sin(m.turn) * 0.42, 0.015, m.z + Math.cos(m.turn) * 0.42), spin, size.set(0.4 * m.scale, 1, 0.7 * m.scale))); }
     beams.count = n; under.instanceMatrix.needsUpdate = beams.instanceMatrix.needsUpdate = true; draw();
   }
-  function setLight(hour: number): void {
-    const l = daylight(hour);
+  function setLight(hour: number, season?: string): void {
+    const l = daylight(hour, season);
     sun.position.copy(sun.target.position).addScaledVector(at.set(...l.sun).normalize(), 70); sun.color.set(l.sunColour); sun.intensity = l.sunPower;
     air.color.set(l.sky); air.groundColor.set(l.earth); air.intensity = l.skyPower; (scene.background as Color).set(l.paper);
     night.value = l.lamps; poolPaint.opacity = l.lamps * 0.5; glows.visible = l.lamps > 0.01; shadePaint.opacity = 0.5 - l.lamps * 0.2;

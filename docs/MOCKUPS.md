@@ -36,7 +36,7 @@ Drawn from the site's own shapes and classes for 1250 CE. "Now" is a redrawing o
 
 Owner's picks (24 Dec 2026, built as map styles: [MODES.md](MODES.md), "Grand strategy and map styles"): Polities, Command
 style map (B) with now and A as alternatives; Peoples B; Societies B with smoother curves and faint area paints; Ideologies as
-Worldviews A; Worldviews as Societies now. Renders of the new ones: `docs/mockups/learn/{ideologies,worldviews,societies}-c.jpg`.
+Worldviews A; Worldviews as Societies now, **then changed the same day to Ideologies A (printed marks)**, so `worldviews-c.jpg` (faint washes) is the dropped one. Renders of the new ones: `docs/mockups/learn/{ideologies,worldviews,societies}-c.jpg`.
 
 | Lens | A | B |
 | :-- | :-- | :-- |

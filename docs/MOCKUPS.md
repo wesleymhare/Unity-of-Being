@@ -158,3 +158,17 @@ Biomes B shows invented looks (hand-placed marks, autumn woods), so it breaks "L
 climate classes stay visible. Biomes A keeps them. The Holy Roman Empire is recoloured gold here; its own blue is too close to the sea.
 
 Made with `data/lens-mockups.mjs` (all six lenses take about a minute) and then `data/ui-mockups.mjs`.
+
+## Third round: grand strategy looks, and arts of their own (owner, 25 Dec 2026)
+
+Owner: "propose some mockups of new styles for each mode / lens. tiles i really want one more 3d like civ and less drawn like paint. learn
+mode ones use grand strategy games with borders for inspo ... idoelogies and worldviews i need ones that stysitcally represent those
+ideologies and worldviews. just mockups for now". All in `mockups/round3/` (`all.jpg` side by side, `tiles-3d-board.jpg` apart).
+**Not built; waiting for the owner's pick.** Names and effort: the ideas doc, https://claude.ai/artifact/UTJDQbmBVtnYcSDqQVT89y.
+
+Real borders, cities, heights and classes. Invented: the war and armies in `strategy-war-room.jpg`, buildings and fields on the 3D board,
+and Trade's arrows (drawing order, not known direction). Heraldry is only decorative except for a few well-known realms.
+
+Draw again: `ROUND3=1 VIEW=year,west,east,north node data/lens-mockups.mjs <folder> <lens> f` (`data/lens-mockups-3.mjs`; fonts from
+`FONT_DIR`: Cinzel, EB Garamond, UnifrakturCook, Oswald, Barlow Condensed). The 3D board is `data/tile-3d.html`, with three.js and
+`d.json` from `data/tile-3d-data.mjs` beside it.

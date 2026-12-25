@@ -48,7 +48,7 @@ export function initLand(host: LandHost): Land {
   const dock = document.createElement('div'); dock.className = 'deep-dock'; dock.hidden = true;
   dock.innerHTML = `<button type="button" class="deep-play" aria-label="Play deep time">▶</button><div class="deep-when"><b></b><span></span></div><button type="button" class="deep-back" title="Back to the years since 3400 BCE">3400 BCE ▸</button>`;
   const track = document.createElement('div'); track.className = 'deep-track'; track.hidden = true;
-  track.innerHTML = `<div class="deep-bands">${STAGES.map((s, i) => `<i style="flex-grow:${WIDTHS[i].toFixed(3)};background:hsl(${[14, 22, 128, 8, 24, 200, 196, 88, 118, 34, 104, 164, 66, 206, 74][i]} 30% ${i === 5 || i === 13 ? 62 : 34}%)" title="${s.name}: ${ageText(s.from)} to ${ageText(s.to)}"><span>${s.name}</span></i>`).join('')}</div><input type="range" min="0" max="10000" step="1" value="0" aria-label="Deep time, from the forming of the earth to 3400 BCE">`;
+  track.innerHTML = `<div class="deep-bands">${STAGES.map((s, i) => `<i style="flex-grow:${WIDTHS[i].toFixed(3)};background:hsl(${[14, 22, 128, 8, 24, 200, 196, 88, 118, 34, 104, 164, 66, 206, 74][i]} 26% ${i === 5 || i === 13 ? 52 : 33}%)" title="${s.name}: ${ageText(s.from)} to ${ageText(s.to)}"></i>`).join('')}</div><input type="range" min="0" max="10000" step="1" value="0" aria-label="Deep time, from the forming of the earth to 3400 BCE"><div class="tb-bracket"></div>`;
   const card = document.createElement('aside'); card.id = 'deep-card'; card.hidden = true; card.setAttribute('aria-live', 'polite');
   document.body.append(card);
   timeline.prepend(dock); timeline.querySelector('.tb-over-row')?.prepend(track);
@@ -60,8 +60,46 @@ export function initLand(host: LandHost): Land {
   years.addEventListener('input', () => toYears());
   const range = track.querySelector('input')!, when = dock.querySelector('b')!, name = dock.querySelector('span')!, play = dock.querySelector<HTMLButtonElement>('.deep-play')!;
 
+  // The ruler under the bar, as for the years: a stretch of the bar drawn larger, to drag through finely.
+  const ZOOM = 0.14, zoom = document.createElement('div'), inner = document.createElement('div'), knob = document.createElement('div'), bracket = track.querySelector<HTMLElement>('.tb-bracket')!;
+  zoom.className = 'tb-zoomstrip deep-zoom'; inner.className = 'tb-zoom-inner'; knob.className = 'tb-knob'; zoom.append(inner, knob);
+  timeline.querySelector('.tb-zoomstrip')?.after(zoom);
+  bracket.style.width = `${ZOOM * 100}%`;
+  let from = -1, drawn = '', dragging = false;
+  const short = (a: number): string => (a >= 1000 ? `${a / 1000} billion` : a >= 1 ? `${a} million` : (a * 1e6).toLocaleString('en-US'));
+  const ruler = (): void => {
+    const at = Number(range.value) / 10000, wide = zoom.clientWidth;
+    if (!wide) return;
+    if (!dragging && (from < 0 || at < from + ZOOM * 0.1 || at > from + ZOOM * 0.9)) from = at - ZOOM / 2;
+    from = Math.max(0, Math.min(1 - ZOOM, from));
+    knob.style.left = `${((at - from) / ZOOM) * 100}%`; bracket.style.left = `${from * 100}%`;
+    if (drawn === `${from}|${wide}`) return;
+    drawn = `${from}|${wide}`; inner.replaceChildren();
+    const oldest = ageAt(from), newest = ageAt(from + ZOOM);
+    let last = -Infinity;
+    for (let power = Math.floor(Math.log10(oldest)); power >= Math.floor(Math.log10(newest)); power--) for (let tenth = 99; tenth >= 10; tenth--) {
+      const a = Number((tenth * 10 ** (power - 1)).toPrecision(2)), x = ((positionOf(a) - from) / ZOOM) * 100;
+      if (a > oldest || a < newest || (tenth % 10 && tenth > 50)) continue;
+      const major = tenth % 10 === 0, tick = document.createElement('div');
+      tick.className = major ? 'tb-tick major' : 'tb-tick'; tick.style.left = `${x}%`; inner.append(tick);
+      if (!major || (x / 100) * wide - last < 78 || x < 4 || x > 95) continue;
+      last = (x / 100) * wide;
+      const label = document.createElement('div'); label.className = 'tb-tlabel'; label.style.left = `${x}%`; label.textContent = short(a); inner.append(label);
+    }
+  };
+  const drag = (event: PointerEvent): void => {
+    const r = zoom.getBoundingClientRect(), at = Math.max(0, Math.min(1, from + ((event.clientX - r.left) / r.width) * ZOOM));
+    range.value = String(at * 10000); stop(); show(ageAt(at), true);
+  };
+  zoom.addEventListener('pointerdown', (event) => { dragging = true; zoom.setPointerCapture(event.pointerId); drag(event); });
+  zoom.addEventListener('pointermove', (event) => { if (dragging) drag(event); });
+  const drop = (): void => { dragging = false; ruler(); };
+  zoom.addEventListener('pointerup', drop); zoom.addEventListener('pointercancel', drop);
+  new ResizeObserver(() => ruler()).observe(zoom);
+
   const words = (): void => {
     if (age === null) return;
+    ruler();
     const s = stageOf(age);
     when.textContent = ageText(age); name.textContent = s.name;
     if (card.dataset.stage === s.id) return;

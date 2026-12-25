@@ -39,21 +39,21 @@ body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 12px); background: var(
 body[data-mode="street"] :is(#map, #map-veil, #timeline, #legend, #panel, .era-note) { visibility: hidden !important; }
 body[data-mode="street"]::after { content: 'Opening Street…'; position: fixed; left: 0; right: 0; top: 46vh; text-align: center; color: var(--sh-ink); font: italic 17px Georgia, serif; }
 
-/* Biomes: one bar from the forming of the earth to today (src/biomes-mode.ts). */
-#timeline.land .deep-btn, #timeline.land .tb-zoomstrip { display: none; }
-#timeline.land .tb-over-row { gap: 0; height: 51px; }
-#timeline.land .deep-track { flex: 1 1 0; }
-#timeline.land .deep-bands { border-radius: 5px 0 0 5px; }
-#timeline.land .tb-over { display: block; flex: var(--human) 1 0; height: 44px; }
-#timeline.land .tb-bands { inset: 0 0 16px; border-radius: 0 5px 5px 0; }
-#timeline.land .tb-bracket { display: none; }
-#timeline.land .tb-over::before { content: 'Human eras'; position: absolute; z-index: 1; inset: 0 0 16px; display: grid; place-items: center; color: #f3ecdb; font: 700 11px system-ui, sans-serif; text-shadow: 0 1px 2px #000; border-left: 2px solid var(--sh-gold); pointer-events: none; }
-#timeline.land .tb-over #year { inset: auto 0 -2px; height: 18px; }
+/* Biomes: the same thin bar and ruler as the other modes, reaching back to the forming of the earth (src/biomes-mode.ts). */
+#timeline.land .deep-btn { display: none; }
+#timeline.land .tb-over-row { gap: 0; }
+#timeline.land .deep-track { flex: 1 1 0; height: 14px; }
+#timeline.land .deep-bands { inset: 2px 0; border-radius: 4px 0 0 4px; border-right: 0; }
+#timeline.land .deep-bands i { border: 0; }
+#timeline.land .tb-over { flex: var(--human) 1 0; }
+#timeline.land .tb-bands { border-radius: 0 4px 4px 0; border-left: 2px solid var(--sh-gold); }
+#timeline.land .deep-track input { appearance: none; inset: -3px 0; height: 20px; width: 100%; margin: 0; background: none; cursor: pointer; }
+#timeline.land .deep-track input::-webkit-slider-thumb { appearance: none; width: 10px; height: 18px; border: 2px solid #1a130a; border-radius: 3px; background: var(--brass); box-shadow: 0 1px 4px rgba(0, 0, 0, .45); }
+#timeline.land .deep-track input::-moz-range-thumb { width: 6px; height: 14px; border: 2px solid #1a130a; border-radius: 3px; background: var(--brass); }
 #timeline.land.deep #year::-webkit-slider-thumb, #timeline.land:not(.deep) .deep-track input::-webkit-slider-thumb { opacity: 0; }
 #timeline.land.deep #year::-moz-range-thumb, #timeline.land:not(.deep) .deep-track input::-moz-range-thumb { opacity: 0; }
-#timeline.land .deep-track input { appearance: none; background: linear-gradient(#3a4650, #3a4650) center / 100% 3px no-repeat; }
-#timeline.land .deep-track input::-webkit-slider-thumb { appearance: none; width: 10px; height: 18px; border-radius: 3px; background: var(--brass-lt); }
-#timeline.land .tb-over #year { background: linear-gradient(#3a4650, #3a4650) center / 100% 3px no-repeat; }
+#timeline.land.deep .tb-over .tb-bracket, #timeline.land:not(.deep) .deep-track .tb-bracket { display: none; }
+#timeline:not(.land.deep) .deep-zoom { display: none; }
 body #deep-card { left: 112px; }
 
 /* The styles of the lit lens. */
@@ -111,12 +111,12 @@ body.overview-shut .maplibregl-ctrl-bottom-right { right: 48px; }
 body.overview-shut #panel { max-height: calc(100vh - var(--tl-h) - 140px - var(--edit-h, 0px)); }
 @media (max-width: 760px) {
   body.overview-shut .maplibregl-ctrl-bottom-right { right: 0; }
-  body .lens-list:has(#tile-lenses:not([hidden])) { width: 116px; }
-  body[data-mode="turns"] #tiles-legend { left: 128px; top: calc(80px + var(--edit-h, 0px)); right: 6px; width: auto; }
+  body .lens-list:has(#tile-lenses:not([hidden])) { width: 128px; }
+  body #tile-lenses button { font-size: 10px; }
+  body[data-mode="turns"] #tiles-legend { left: 140px; top: calc(80px + var(--edit-h, 0px)); right: 6px; width: auto; }
   body[data-mode="world"] #painted-rail { left: 6px; top: calc(80px + var(--edit-h, 0px)); width: 66px; border-radius: 33px; }
   body #painted-rail img { width: 36px; }
   body #painted-options { left: 78px; right: 6px; top: calc(80px + var(--edit-h, 0px)); }
-  #timeline.land .tb-over::before { font-size: 9.5px; }
   body #deep-card { left: 78px; right: 6px; width: auto; }
   /* The short notes sit just above the footer: the cards that share that corner stand above them. */
   body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 46px); }

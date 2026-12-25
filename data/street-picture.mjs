@@ -3,6 +3,7 @@
 // Run: node data/street-picture.mjs <out.png> [site] [x] [y] [distance] [turn] | node data/street-picture.mjs <out.png> models <name...>
 // A site can also be `corner` (set by hand) or `hand` (a house built piece by piece). HOUR sets the time, SEASON=Autumn the time of year, STYLE=east the pack's look,
 // PEDS=0 leaves the peds out, CUT=0 cuts the hand-built roof and walls away.
+// CUTOUT=1 leaves out ground and sky, so the things stand on nothing (for item pictures).
 // Needs @napi-rs/canvas; set CANVAS_DIR to a node_modules folder that has it.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -114,7 +115,7 @@ const lampList = things.filter((t) => LAMPS.test(t.model)), lampsAt = (p) => { l
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
   const a = (x + 0.5 - W / 2) / focal, b = -(y + 0.5 - H / 2) / focal, d = [0, 1, 2].map((i) => cam.f[i] + cam.r[i] * a + cam.u[i] * b);
   if (d[1] >= 0) continue;
-  const k = -eye[1] / d[1], p = [eye[0] + d[0] * k, 0, eye[2] + d[2] * k], c = sample(p[0], p[2]);
+  const k = -eye[1] / d[1], p = [eye[0] + d[0] * k, 0, eye[2] + d[2] * k], c = process.env.CUTOUT ? null : sample(p[0], p[2]);
   if (!c) continue;
   { const lod = Math.log2(Math.max(1, (k * GRAIN) / focal / 1.5)), grass = paintAt(p[0] / SIZES[TURF], p[2] / SIZES[TURF], TURF, lod), grit = paintAt(p[0] / SIZES[GRIT], p[2] / SIZES[GRIT], GRIT, lod), green = smooth(0, 0.12, (c[1] - Math.max(c[0] * 0.9, c[2])) / Math.max(c[1], 0.01)); for (let i = 0; i < 3; i++) c[i] *= (grit[i] + (grass[i] - grit[i]) * green) * 1.9922; }
   depth[y * W + x] = 1 / k; const s = shadeAt([0, 1, 0], p, c), under = LOOK.lamps > 0.01 ? lampsAt(p) : 0; for (let i = 0; i < 3; i++) rgb[(y * W + x) * 3 + i] = s[i] + under * [1, 0.456, 0.107][i] * LOOK.lamps * 0.5;
@@ -138,9 +139,9 @@ for (const t of tris) {
 }
 const w = W / S, h = H / S, canvas = createCanvas(w, h), g = canvas.getContext('2d'), img = g.createImageData(w, h);
 for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let k = 0; k < 4; k++) {
-  if (k === 3) { img.data[(y * w + x) * 4 + 3] = 255; continue; }
-  let sum = 0; for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) sum += srgb(rgb[((y * S + j) * W + x * S + i) * 3 + k]);
-  img.data[(y * w + x) * 4 + k] = (sum / S / S) * 255;
+  let sum = 0, n = 0;
+  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const at = (y * S + j) * W + x * S + i; if (process.env.CUTOUT && !(depth[at] > 0)) continue; n++; if (k < 3) sum += srgb(rgb[at * 3 + k]); }
+  img.data[(y * w + x) * 4 + k] = k === 3 ? (n / S / S) * 255 : n ? (sum / n) * 255 : 0;
 }
 g.putImageData(img, 0, 0); writeFileSync(out, canvas.toBuffer('image/png'));
 const t = town.totals(); console.log(`${out}: ${tris.length} triangles, ${things.length} things, ${t.people} people, ${t.jobs} jobs, approval ${t.approval}, power ${t.power}, water ${t.water}, income ${t.income}`);

@@ -118,6 +118,7 @@ export function initEditUi(host: EditHost): EditUi {
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());
+    $('changes-count').textContent = String(shown() ? count : 0);
   }
 
   function fillSelect(): void {

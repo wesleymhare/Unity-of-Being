@@ -90,6 +90,8 @@ Play is gone. Side by side: [ui-round5.jpg](mockups/ui-round5.jpg). Not built.
 | M, Map drawers | `ui-mix-drawers.jpg` | Palatino | lenses as labelled drawer fronts, the open drawer holds its styles, places on a pinned card |
 | N, Board | `ui-mix-board.jpg` | Franklin Gothic | black and signal yellow, everything on one grid, each lens row names its own style |
 
+**Picked and built (owner, 24 Dec 2026: "use the top UI look"): L, Bare**, in `src/bare.css`. The footer is the original. Edit, painting, tile and conquest cards keep their old boxes.
+
 Recommendation: **L** for the site (most map, least decoration, fastest to build). N is the clearest on a phone.
 
 Readings to confirm: "the last one" taken as Graphite (it has no centre circle, so Command's circle is added); modes sit in the top

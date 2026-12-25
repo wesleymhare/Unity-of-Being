@@ -281,7 +281,7 @@ const map = new maplibregl.Map({
   dragRotate: false,
   attributionControl: false,
 });
-map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: 'metric' }), 'bottom-left');
 map.touchZoomRotate.disableRotation();
 map.on('error', (event) => console.error('Map error:', event.error));

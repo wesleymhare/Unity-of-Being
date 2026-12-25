@@ -22,7 +22,7 @@ export function initOverview(main: MapLibre): void {
   document.body.append(box);
   const small = new maplibregl.Map({ container: pane, style: { version: 8, sources: {}, layers: [] }, center: main.getCenter(), zoom: 0, interactive: false, attributionControl: false, renderWorldCopies: true });
   // Patterns a style has added to the main map are borrowed as the small one asks for them.
-  small.on('styleimagemissing', ({ id }: { id: string }) => {
+  small.setMissingStyleImageResolver((id) => {
     const image = main.getImage(id);
     if (image && !small.hasImage(id)) small.addImage(id, image.data, { pixelRatio: image.pixelRatio });
   });
@@ -38,7 +38,7 @@ export function initOverview(main: MapLibre): void {
     if (!pane.offsetWidth) return;
     const style = main.getStyle() as StyleSpecification;
     // Names would be unreadable this small.
-    const layers = style.layers.filter((layer) => layer.type !== 'symbol');
+    const layers = style.layers.filter((layer) => layer.type !== 'symbol' && (layer.type as string) !== 'custom');
     const wanted = JSON.stringify(layers);
     if (wanted === drawn) return;
     drawn = wanted;

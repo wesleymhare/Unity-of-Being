@@ -22,7 +22,7 @@ import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
 import { artKey, bareKey, groundPattern, hash } from './ground.ts';
 import { cityImage, quarterImage } from './detail.ts';
-import { ageOf, cityKey, guessedTown, quarterKey, quarterName, quartersOf, quarterWhy, roadsOf, type QuarterKind } from './sprawl.ts';
+import { cityTierOf, mannerAt, ageOf, cityKey, guessedTown, quarterKey, quarterName, quartersOf, quarterWhy, roadsOf, type QuarterKind } from './sprawl.ts';
 import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEconomy } from './research.ts';
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
@@ -32,6 +32,8 @@ import { tbdHtml } from '../tbd.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
 import { statStripHtml, type Stat } from '../stat-strip.ts';
 import { resourceAt, resourceLabel, resourceTitle } from '../resource-values.ts';
+import { RISE, createBoard3d, tiltAt, type Board3D } from './board3d.ts';
+import { MANNERS, TOWN, packTown } from './board3d-build.ts';
 import './tiles.css';
 
 export interface TilesHost {
@@ -74,10 +76,12 @@ const LENSES: Lens[] = [
 ];
 
 const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-river', 'hex-art', 'hex-road-edge', 'hex-road', 'hex-sel-glow',
-  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
+  'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-3d', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
 const ART_LAYERS = ['hex-resource', 'hex-art', 'hex-river', 'hex-road-edge', 'hex-road', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
 /** From this zoom the board's pictures are the sharp, detailed ones. */
 const CLOSE_UP = 6;
+/** The flat pictures the 3D board replaces; they fade from view a little after it rises. */
+const FLAT_ONLY = ['hex-art', 'hex-road-edge', 'hex-road', 'hex-city-art', 'hex-district'];
 /** A road through tile centres, its corners rounded. */
 function bend(line: number[]): number[][] {
   let pts = line.map((h) => centerLngLat(h) as number[]);
@@ -146,6 +150,8 @@ export function initTiles(host: TilesHost) {
   let yields: TileYields | null = null, yieldsKey = '', yieldsAt = 0, holderOf = new Map<string, number>(), holders: Int32Array | null = null;
   /** Army sizes from the polity sheet's own sources, by polity id, for one year. */
   let sheetTroops = new Map<string, number>(), sheetYear = NaN;
+  /** Close up the tiles are real ground (board3d.ts); null where the browser cannot draw it. */
+  let solid: Board3D | null = null, roadLines: number[][][] = [], roadAge = 0, townOf = new Map<number, number>(), entered = false;
   let worldUrban = 0, worldPeople = 1, worldGdp = 0, cityCount = 0;
 
   for (const l of LENSES) {
@@ -286,7 +292,7 @@ export function initTiles(host: TilesHost) {
       return r;
     };
     const data = await loadHex(host.base, host.maddison);
-    board = data.board;
+    const b = data.board;
     maddison = data.maddison;
     ecoNames = data.eco;
     research = data.research;
@@ -299,14 +305,16 @@ export function initTiles(host: TilesHost) {
       const [kb, eb] = await Promise.all([get('koppen.bin').then((r) => r.arrayBuffer()), get('ecoregions.bin').then((r) => r.arrayBuffer())]);
       climate = new BiomeModel(kb, eb, eco as EcoMeta);
       climate.update(2026);
-      modernClass = new Uint8Array(board.size);
-      for (let s = 0; s < board.size; s++) if (board.isLand(s)) { const [lng, lat] = centerLngLat(board.hexes[s]); modernClass[s] = climate.classAt(lng, lat); }
+      modernClass = new Uint8Array(b.size);
+      for (let s = 0; s < b.size; s++) if (b.isLand(s)) { const [lng, lat] = centerLngLat(b.hexes[s]); modernClass[s] = climate.classAt(lng, lat); }
     } catch (error) { console.error('Tiles: climate model unavailable', error); climate = null; }
     food = data.food; production = data.production;
-    valueState = new Float32Array(board.size).fill(-1);
-    tintState = new Array(board.size).fill(null);
-    laid = layDeposits(board);
-    addLayers(board);
+    valueState = new Float32Array(b.size).fill(-1);
+    tintState = new Array(b.size).fill(null);
+    laid = layDeposits(b);
+    addLayers(b);
+    // Only now: a year or border change that comes in while loading must not draw on layers that are not there yet.
+    board = b;
   }
 
   function addLayers(b: Board): void {
@@ -395,6 +403,12 @@ export function initTiles(host: TilesHost) {
     map.addLayer({ id: 'hex-district', type: 'symbol', source: 'hex-districts', minzoom: 4.4,
       layout: { 'icon-image': drawn('i'), 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4.4, 0, 5, 1] } });
+    try {
+      const rivers = fetch(`${host.base}data/rivers.geojson`).then((r) => (r.ok ? r.json() as Promise<FeatureCollection> : null)).catch(() => null);
+      solid = createBoard3d(map, b, rivers, () => map.triggerRepaint());
+      map.addLayer(solid.layer);
+      for (const id of FLAT_ONLY) map.setLayerZoomRange(id, map.getLayer(id)!.minzoom ?? 0, RISE + 0.7);
+    } catch (error) { console.error('Tiles: no 3D board here', error); solid = null; }
     map.addLayer({ id: 'hex-resource', type: 'symbol', source: 'hex-resources', minzoom: 3,
       layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': [-20, -14], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.22, 5, 0.5, 8, 1] },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4.6, 0, 5.2, 1] } });
@@ -403,7 +417,7 @@ export function initTiles(host: TilesHost) {
     map.addLayer({ id: 'hex-yield', type: 'symbol', source: 'hex-yields', minzoom: 5.6,
       layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-anchor': 'top', 'icon-offset': [0, 6], 'icon-size': ['interpolate', ['linear'], ['zoom'], 5.6, 0.8, 8, 1.1] } });
     map.addLayer({ id: 'hex-city-banner', type: 'symbol', source: 'hex-cities', minzoom: 2.6,
-      layout: { 'icon-image': ['step', ['zoom'], ['get', 'b'], 5.6, ['get', 'bf']] as ExpressionSpecification, 'icon-anchor': 'bottom', 'icon-offset': [0, -8], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.95, 7, 1.25], 'symbol-sort-key': ['get', 'rank'], 'icon-padding': 2 } });
+      layout: { 'icon-image': ['step', ['zoom'], ['get', 'b'], 6.9, ['get', 'bf']] as ExpressionSpecification, 'icon-anchor': 'bottom', 'icon-offset': ['interpolate', ['linear'], ['zoom'], 5, ['literal', [0, -8]], 9, ['literal', [0, -44]]], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.95, 7, 1.25], 'symbol-sort-key': ['get', 'rank'], 'icon-padding': 2 } });
     map.addLayer({ id: 'hex-sel', type: 'line', source: 'hex-sel', paint: { 'line-color': '#e3f7a8', 'line-width': 2.6, 'line-blur': 0.6 } });
     map.on('moveend', () => { if (active) updateYieldPlates(); });
   }
@@ -456,6 +470,7 @@ export function initTiles(host: TilesHost) {
     (map.getSource('hex-board') as GeoJSONSource).setData({ type: 'FeatureCollection', features: terrainFeatures });
     (map.getSource('hex-art') as GeoJSONSource).setData({ type: 'FeatureCollection', features: artBySlot.filter((f): f is Feature => !!f) });
     economyYear = NaN;
+    solid?.reground();
   }
 
   function apply(): void {
@@ -476,8 +491,22 @@ export function initTiles(host: TilesHost) {
     paintStates(b, records);
     drawCities(b, records, year);
     drawWonders(b, year);
+    raise(b, records);
     updateYieldPlates();
     if (selected >= 0) select(selected);
+  }
+  /** Hands the year to the 3D board: borders, farmland, towns and roads. Figure lenses stay flat. */
+  function raise(b: Board, records: PolityRecord[]): void {
+    if (!solid) return;
+    solid.show(!lens.ramp);
+    if (lens.ramp || !owners) return;
+    const own = owners, people = economy?.people;
+    solid.dress({
+      owner: (s) => (owned(own[s]) ? own[s] : -1), realm: (o) => (o < 0 ? o : familyOf(o)), colour: (o) => colourOf(o, records),
+      wash: (s) => (lens.key === 'resources' ? tintState[s] : null),
+      farmed: (s) => { const d = (people?.[s] ?? 0) / rowKm2[Math.floor(b.hexes[s] / COLS)]; return Math.min(3, (d > 45 ? 3 : d > 14 ? 2 : d > 3.5 ? 1 : 0) + (d > 3.5 && b.river(s) ? 1 : 0)); },
+      towns: townOf, roads: roadLines, age: roadAge,
+    });
   }
   /** People per hex for a year from the two nearest population grids, or null while they load. */
   function gridFor(year: number): Float64Array | null {
@@ -690,7 +719,11 @@ export function initTiles(host: TilesHost) {
     planned = new Map(towns.map((t) => [t.h, t.quarters])); plannedYear = year;
     marks.sort((x, y) => (y.geometry as GeoJSON.Point).coordinates[1] - (x.geometry as GeoJSON.Point).coordinates[1]);
     (map.getSource('hex-cities') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
-    (map.getSource('hex-roads') as GeoJSONSource).setData({ type: 'FeatureCollection', features: roadsOf(b, towns, (s) => (owners ? owners[s] : -1), age >= 1).map((line) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: bend(line) } })) });
+    const mannerOf = (h: number): number => { const [lng, lat] = centerLngLat(h); return MANNERS.indexOf(mannerAt(lng, lat, year)); };
+    townOf = new Map(growing.map((c) => [c.h, packTown(1, cityTierOf(c.pop, age), age, mannerOf(c.h), 0, c.leading)]));
+    for (const t of towns) for (const q of t.quarters) townOf.set(q.h, packTown(TOWN.indexOf(q.kind), q.thick, age, mannerOf(q.h), q.dir, false));
+    roadLines = roadsOf(b, towns, (s) => (owners ? owners[s] : -1), age >= 1).map(bend); roadAge = age;
+    (map.getSource('hex-roads') as GeoJSONSource).setData({ type: 'FeatureCollection', features: roadLines.map((line) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } })) });
     const built = new Set([...cities.keys(), ...districtAt.keys()].map((h) => b.slot[h]));
     for (const s of covered) if (!built.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: false });
     for (const s of built) if (!covered.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: true });
@@ -927,7 +960,7 @@ export function initTiles(host: TilesHost) {
     if (!on) panel.hidden = true;
     host.onToggle?.(on);
     const show = (visible: boolean): void => { for (const id of LAYERS) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none'); };
-    if (!on) liftCover();
+    if (!on) { liftCover(); solid?.show(false); lean(false); }
     if (on) {
       showCover(map, 'Laying out the tiles…');
       if (!board) legend.innerHTML = '<div class="tg-sub">Loading the board…</div>';
@@ -945,7 +978,16 @@ export function initTiles(host: TilesHost) {
       if (!active) { show(false); return; }
     }
     show(on);
-    if (on) { stateLens = null; apply(); liftWhenDrawn(map); }
+    if (on) { stateLens = null; lean(true); apply(); liftWhenDrawn(map, () => !solid || !!lens.ramp || map.getZoom() < RISE || solid.ready()); }
+  }
+  /** Tiles lean with the zoom and open among the tiles; every other view looks straight down. */
+  function lean(on: boolean): void {
+    if (!solid) return;
+    map.setTransformCameraUpdate(on ? ({ zoom }) => ({ pitch: tiltAt(zoom) }) : null);
+    if (!on) { if (map.getPitch()) map.easeTo({ pitch: 0, duration: 400 }); return; }
+    const near = !entered && !world.override && !map.isMoving() && map.getZoom() < 6.2;
+    entered = true;
+    if (near) map.jumpTo({ zoom: 6.3 }); else if (!map.isMoving()) map.jumpTo({ pitch: tiltAt(map.getZoom()) });
   }
 
   return {

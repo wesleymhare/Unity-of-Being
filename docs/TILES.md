@@ -4,7 +4,26 @@ The **Tiles** half of the Map / Tiles switch (top right of the map) shows the sl
 the painterly strategy-map style of the owner's reference (Andrej Karpathy's US demo, Nov 2026). All
 art is drawn in code (`src/hex/art.ts`); nothing is copied from any game. Built 27 Nov 2026.
 
-## Districts and sprawl (owner, 24 Dec 2026, latest)
+## 3D board (owner, 25 Dec 2026, latest)
+
+Owner: "new tile is great implement that but keep current UI. draw on civ 5 (but higher res) and civ 7 and humankind too ... game
+mean to be played real zoomed in but like a civ game with a tonnnnnn of tiles", and "diff colors per polity on like the city names".
+
+- **From zoom 4.7 (`RISE`) the tiles are 3D ground** under a low sun, and the map leans as you zoom in, up to 46 degrees. Further out
+  the flat board below is unchanged. Opening Tiles from a wide view jumps in to zoom 6.3 the first time.
+- **It is one MapLibre layer (`hex-3d`)**, drawn by three.js in the map's own canvas: `src/hex/board3d.ts`. Clicks, lenses, banners,
+  Strategy's armies and Edit use the same code as before. Lenses that show figures (Population, Food and so on) stay flat.
+- **Geometry** is in `src/hex/board3d-build.ts`, run by one to three workers (`board3d-worker.ts`), in blocks of 8 x 8 tiles at four
+  levels of detail. A year or border change rebuilds only the blocks it touches. Until a block is ready the flat board shows there.
+- **What it draws from:** the board's own land, vegetation and relief; Natural Earth rivers; the year's owners, city tiles, districts and
+  roads; the seven ages and six manners of `sprawl.ts`. Fields follow people per km2 (and rivers). Buildings are game pictures, as before.
+- **City names** wear the polity's colour, with a second colour picked for it that reads clearly (`liveryOf` in `art.ts`). The strip
+  of figures under a name now appears from zoom 6.9 rather than 5.6, because play is closer in.
+- All shapes and textures are made in code; nothing is copied from any game.
+- Checked in a hidden browser only (software graphics): 1280, 1100 and 390 wide, 1300 BCE to 2020. 0.3 to 0.7 million triangles in view.
+  **Speed on a real computer or phone has not been measured.**
+
+## Districts and sprawl (owner, 24 Dec 2026)
 
 Owner: "make tile more detailed and playable on zoom and more civ 6 like with sprawl around districts in highly populated or
 influential places." The ground, colours, relief and woods are the ones the owner kept ("stick w current"); what is new:

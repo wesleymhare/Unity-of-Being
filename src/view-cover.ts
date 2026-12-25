@@ -36,9 +36,10 @@ export function showCover(map: MapLibre, message: string): void {
   timer = window.setTimeout(liftCover, LIMIT_MS);
 }
 
-/** Call once the view's layers are in place: lifts the cover when the map has nothing left to draw. */
-export function liftWhenDrawn(map: MapLibre): void {
-  const mine = turn;
-  map.once('idle', () => { if (mine === turn) liftCover(); });
+/** Call once the view's layers are in place: lifts the cover when the map has nothing left to draw, and
+ *  whatever else the view waits for is `ready` (it must ask the map to redraw as it gets there). */
+export function liftWhenDrawn(map: MapLibre, ready: () => boolean = () => true): void {
+  const mine = turn, look = (): void => { if (mine !== turn) return; if (ready()) liftCover(); else map.once('idle', look); };
+  map.once('idle', look);
   map.triggerRepaint();
 }

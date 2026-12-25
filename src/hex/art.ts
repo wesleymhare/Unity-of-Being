@@ -252,6 +252,17 @@ export function wonderImage(key: string): Img {
 // ---- City banners -------------------------------------------------------------------------------------
 export interface BannerSpec { name: string; pop: string; colour: string; growth?: string; tag?: string; stats?: [string, string][] }
 const STAT_ICON: Record<string, string> = { gdp: '#f0c75a', food: '#8fd05e', prod: '#e8954a', rank: '#cfd8e6', people: '#9cc8ea' };
+/** Each polity's two colours, as on a civ's flag: its own, and one from this list that reads clearly on it. */
+const SECOND = ['#f7ecd0', '#ffffff', '#f4cf5e', '#15130f', '#6d1220', '#12264d', '#c8e6f7', '#d3f0c4', '#3b1c4a', '#ffd9c2'];
+const light = (hex: string): number => { const n = parseInt(hex.slice(1), 16), f = (v: number): number => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255); };
+const against = (a: string, b: string): number => { const x = light(a), y = light(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+export function liveryOf(colour: string): { plate: string; ink: string } {
+  const plate = /^#[0-9a-f]{6}$/i.test(colour) ? colour : '#4b5a78', fit = SECOND.filter((c) => against(c, plate) >= 4.5);
+  let n = 7;
+  for (const ch of plate.toLowerCase()) n = (Math.imul(n, 31) + ch.charCodeAt(0)) >>> 0;
+  return { plate, ink: fit.length ? fit[(n >>> 3) % fit.length] : light(plate) > 0.18 ? '#000000' : '#ffffff' };
+}
+
 export function bannerImage(spec: BannerSpec, full: boolean): Img {
   const name = spec.name.toUpperCase();
   const m = canvas(1, 1)[1];
@@ -276,19 +287,23 @@ export function bannerImage(spec: BannerSpec, full: boolean): Img {
     for (const ch of spec.tag) { ctx.fillText(ch, x, y + 5.5); x += ctx.measureText(ch).width * 1.25; }
     y += tagH;
   }
-  roundRect(ctx, 1, y, W - 2, H, 4); ctx.fillStyle = 'rgba(17,27,48,.95)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(210,186,128,.85)'; ctx.lineWidth = 0.9; ctx.stroke();
-  roundRect(ctx, 2.5, y + 1.5, popW, H - 3, 3); ctx.fillStyle = spec.colour; ctx.fill();
-  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(3, y + 2, popW - 1, (H - 3) / 2);
+  // The polity's livery: its colour for the plate, its second colour for the name, the rim and the figure's box.
+  const { plate, ink } = liveryOf(spec.colour);
+  roundRect(ctx, 0.5, y - 0.5, W - 1, H + 1, 4.5); ctx.fillStyle = 'rgba(12,12,14,.85)'; ctx.fill();
+  roundRect(ctx, 1.4, y + 0.4, W - 2.8, H - 0.8, 3.8); ctx.fillStyle = plate; ctx.fill();
+  const sheen = ctx.createLinearGradient(0, y, 0, y + H); sheen.addColorStop(0, 'rgba(255,255,255,.1)'); sheen.addColorStop(1, 'rgba(0,0,0,.1)');
+  ctx.fillStyle = sheen; ctx.fill();
+  ctx.strokeStyle = ink; ctx.lineWidth = 0.9; ctx.stroke();
+  roundRect(ctx, 3, y + 2, popW, H - 4, 2.6); ctx.fillStyle = ink; ctx.fill();
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  ctx.fillStyle = '#fff'; ctx.font = popFont; ctx.fillText(spec.pop, 6, y + H / 2 + 0.5);
+  ctx.fillStyle = plate; ctx.font = popFont; ctx.fillText(spec.pop, 6, y + H / 2 + 0.5);
   ctx.beginPath(); ctx.moveTo(popW - 6, y + H / 2 - 1.5); ctx.lineTo(popW - 2, y + H / 2 - 1.5); ctx.lineTo(popW - 4, y + H / 2 + 1.5); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#f1e7c9'; ctx.font = nameFont;
+  ctx.fillStyle = ink; ctx.font = nameFont;
   let x = popW + 10;
   for (const ch of name) { ctx.fillText(ch, x, y + H / 2 + 0.5); x += ctx.measureText(ch).width * 1.1; }
-  if (spec.growth) { ctx.font = smallFont; ctx.fillStyle = spec.growth.startsWith('−') ? '#f0a08a' : '#a8e08a'; ctx.fillText(spec.growth, x + 6, y + H / 2 + 0.5); }
-  ctx.beginPath(); ctx.arc(W - 9, y + H / 2, 4.6, 0, Math.PI * 2); ctx.fillStyle = '#c9a85c'; ctx.fill();
-  ctx.beginPath(); ctx.arc(W - 9, y + H / 2, 2.2, 0, Math.PI * 2); ctx.fillStyle = '#2a2416'; ctx.fill();
+  if (spec.growth) { ctx.font = smallFont; ctx.globalAlpha = 0.85; ctx.fillText(spec.growth, x + 6, y + H / 2 + 0.5); ctx.globalAlpha = 1; }
+  ctx.beginPath(); ctx.arc(W - 9, y + H / 2, 4.4, 0, Math.PI * 2); ctx.fillStyle = ink; ctx.fill();
+  ctx.beginPath(); ctx.arc(W - 9, y + H / 2, 2.2, 0, Math.PI * 2); ctx.fillStyle = plate; ctx.fill();
   y += H;
   if (stats.length) {
     roundRect(ctx, 5, y - 1, W - 10, stripH, 0); ctx.fillStyle = 'rgba(10,16,28,.9)'; ctx.fill();

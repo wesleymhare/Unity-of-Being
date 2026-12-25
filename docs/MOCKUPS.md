@@ -47,6 +47,25 @@ picks (Worldviews as Printed). Not built; the site's interface is unchanged. `da
 | F, Moss | `ui-mix-moss.jpg` | deep green and brass | one slim ribbon: modes left, year in the middle, lenses right; style tab under it; place sheet at the bottom |
 | G, Graphite | `ui-mix-graphite.jpg` | graphite glass and teal | modes in a dock down the left, lens bar across the top with styles under it, year top-left, thin ages bar |
 
+### Third round: the merged pick, H (owner, 24 Dec 2026)
+
+Owner: "command's colors, the last one's top bar (but keep the top center circle, make that circle track changes made instead of
+the year), and then the OG bottom bar. first one's lefthand bar. and make rest of UI elements shaped like the last one." Then:
+"original footer ie the one we had before we changed any UI stuff. with all the ticks and stuff and the year etc". `ui-mix-final.jpg`.
+
+| Part | Taken from |
+| :-- | :-- |
+| Colours | Command: navy, gold, cream |
+| Top bar | Graphite's floating glass pills: title pill, a modes pill split round the centre circle, Play/Edit pill |
+| Centre circle | Command's medallion, but showing the **count of changes made** (7 in the picture) with the word CHANGES, not the year |
+| Left bar | Ember's rail of round lenses; the lit lens opens its styles beside it |
+| Bottom bar | The site's own footer from before any of the UI work: play, speed, go to year, the −100 to +100 steps, the era scrubber with ticks every 100 years and labels, and the big year at the right |
+| Other panels | Graphite's rounded glass shapes (place card, style card, mini map, Play/Edit pill) |
+
+Readings to confirm: "the last one" taken as Graphite (it has no centre circle, so Command's circle is added); modes sit in the top
+pill because the left side is now the lenses; "changes made" taken as edits and moves made this session (the count is a stand-in).
+Not built.
+
 ## Learn's lenses (`docs/mockups/learn/`, side by side in `learn-1.jpg` and `learn-2.jpg`)
 
 Drawn from the site's own shapes and classes for 1250 CE. "Now" is a redrawing of today's look, not a screenshot.

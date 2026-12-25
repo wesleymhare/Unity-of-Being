@@ -282,6 +282,57 @@ SKIN['mix-graphite'] = async (phone) => {
     tAges(PW, PH, true, true);
   }
 };
+// ---- Merged pick (owner, 24 Dec 2026): Command's colours; Graphite's floating pill top bar (modes either side of the centre
+// circle, which now counts the changes made instead of the year); Ember's rail of round lenses on the left; the site's own
+// bottom bar (play, speed, go to year, steps, the era scrubber, the year); every other element in Graphite's rounded glass shapes.
+THEMES.final = { panel: 'rgba(18,36,49,.9)', edge: 'rgba(226,194,116,.42)', text: '#f6ecd2', mute: '#a9bac2', accent: '#e2c274', onAccent: '#122431', chip: 'rgba(226,194,116,.16)', topA: '#1d3a4d', topB: '#122431', topText: '#f6ecd2', sh: 'rgba(0,0,0,.55)', ages: ['#8a5a34', '#8f3b3b', '#3f6a4a', '#37598a', '#6a4a86'], ageText: 'rgba(255,247,223,.92)' };
+/** The circle at the top centre: how many changes the owner has made this session. */
+const changesCircle = (mx, my, r, n, phone) => { for (const [k, c] of [[r + 5, '#0c1922'], [r + 3, T.accent], [r - 1, '#7a5f28'], [r - 3, T.topA]]) { g.beginPath(); g.arc(mx, my, k, 0, TAU); g.fillStyle = c; g.fill(); } text(String(n), mx, my - (phone ? 3 : 6), `700 ${phone ? 22 : 32}px Georgia`, T.topText, 'center'); text('CHANGES', mx, my + (phone ? 14 : 20), `700 ${phone ? 7.5 : 10}px ${UI}`, T.accent, 'center', 1); };
+/** The site's own bottom bar, as it is now: play, speed, go to year, the steps, the era scrubber and the year. */
+const ogBar = (w, h, phone) => {
+  const fh = phone ? 108 : 116, fy = h - fh, SL = '#161d24', LINE = '#34414d', BR = '#d2ad64', MUTE = '#a7b0b8', FAINT = '#7f8b94', TXT = '#e8e2d2';
+  const bg = g.createLinearGradient(0, fy, 0, h); bg.addColorStop(0, '#161d24'); bg.addColorStop(1, '#10161c'); g.fillStyle = bg; g.fillRect(0, fy, w, fh); g.fillStyle = LINE; g.fillRect(0, fy, w, 1);
+  const r1 = fy + (phone ? 30 : 34), px = phone ? 12 : 20, pr = phone ? 17 : 21;
+  g.beginPath(); g.arc(px + pr, r1, pr, 0, TAU); g.fillStyle = BR; g.fill(); g.strokeStyle = 'rgba(210,173,100,.55)'; g.lineWidth = 1; g.stroke(); icon('play', px + pr + 1, r1, phone ? 14 : 16, '#1a130a');
+  const sel = (x, label, val, sw) => { text(label, x, r1, `11.5px ${UI}`, MUTE); const sx = x + wide(label, `11.5px ${UI}`) + 8; card(sx, r1 - 14, sw, 28, 6, '#10161c', { edge: LINE }); text(val, sx + 10, r1, `12px ${UI}`, TXT); g.save(); g.strokeStyle = MUTE; g.lineWidth = 1.6; g.beginPath(); g.moveTo(sx + sw - 19, r1 - 2); g.lineTo(sx + sw - 14, r1 + 3); g.lineTo(sx + sw - 9, r1 - 2); g.stroke(); g.restore(); return sx + sw; };
+  const yr = (right) => { text('YEAR', right, fy + (phone ? 14 : 16), `700 8.5px ${UI}`, FAINT, 'right', 1.8); text('1250 CE', right, fy + (phone ? 38 : 42), `600 ${phone ? 26 : 34}px Georgia`, TXT, 'right'); };
+  if (!phone) {
+    let x = sel(px + pr * 2 + 20, 'Speed', '50 years/s', 112); x += 28; text('Go to year', x, r1, `11.5px ${UI}`, MUTE); card(x + 70, r1 - 14, 92, 28, 6, '#10161c', { edge: LINE }); text('Year', x + 82, r1, `12px ${UI}`, FAINT);
+    const steps = ['−100', '−10', '−5', '−1', '+1', '+5', '+10', '+100'], sw = 52, gap = 6, sx = w / 2 - (steps.length * sw + (steps.length - 1) * gap) / 2 + 40; steps.forEach((s, i) => { card(sx + i * (sw + gap), r1 - 14, sw, 28, 7, '#10161c', { edge: LINE }); text(s, sx + i * (sw + gap) + sw / 2, r1, `12px ${UI}`, TXT, 'center'); });
+    yr(w - 20);
+  } else { sel(px + pr * 2 + 12, 'Speed', '50/s', 74); yr(w - 12); }
+  // the scrubber: deep-time button, era markers, the thumb, the ticks
+  const ty = fy + (phone ? 54 : 58), tx = (phone ? 12 : 20) + (phone ? 0 : 46), tw = w - tx - (phone ? 12 : 20);
+  if (!phone) { card(20, ty - 2, 36, 32, 8, 'rgba(255,255,255,.04)', { edge: LINE }); g.save(); g.setLineDash([3, 3]); round(20, ty - 2, 36, 32, 8); g.strokeStyle = FAINT; g.stroke(); g.restore(); text('∞', 38, ty + 14, `700 16px ${UI}`, FAINT, 'center'); }
+  const ERAS = [['Ancient', -3400, -500], ['Classical', -500, 500], ['Medieval', 500, 1450], ['Early modern', 1450, 1800], ['Modern', 1800, 2026]];
+  ERAS.forEach(([n, a, b], k) => { const x0 = place(a, tx, tw), x1 = place(b, tx, tw); card(x0 + 1, ty, x1 - x0 - 2, phone ? 22 : 26, 5, T.ages[k]); if (wide(n, `700 12px ${UI}`) < x1 - x0 - 10) text(n, (x0 + x1) / 2, ty + (phone ? 11 : 13), `700 12px ${UI}`, T.ageText, 'center'); });
+  g.fillStyle = 'rgba(232,226,210,.55)'; const ty0 = ty + (phone ? 26 : 30); for (let y = -3400; y <= 2000; y += 100) { const big = y % 500 === 0, mid = y % 100 === 0 && !big; if (phone && !big && y % 200) continue; g.fillRect(place(y, tx, tw) - 0.5, ty0, 1, big ? 9 : 4); if (big && y % 1000 === 0 && !phone) text(y < 0 ? `${-y} BCE` : y === 0 ? '0' : `${y}`, place(y, tx, tw), ty0 + 17, `9.5px ${UI}`, FAINT, 'center'); void mid; }
+  const q = place(1250, tx, tw); g.beginPath(); g.moveTo(q, ty + 2); g.lineTo(q - 8, ty - 9); g.lineTo(q + 8, ty - 9); g.closePath(); g.fillStyle = BR; g.fill(); g.fillRect(q - 1, ty, 2, phone ? 24 : 28);
+};
+const glassPill = (x, y, pw, ph) => card(x, y, pw, ph, ph / 2, T.panel, { edge: T.edge, shadow: T.sh });
+SKIN['mix-final'] = async (phone) => {
+  T = THEMES.final; const w = phone ? PW : W, h = phone ? PH : H, lens = 'Polities', fh = phone ? 108 : 116; fill(await pic('polities-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02);
+  const MODE = (n, i, x, on) => { if (phone) { if (on) card(x - 24, 9, 48, 44, 14, T.accent); icon(i, x, 24, 17, on ? T.onAccent : T.text, 2); text(n, x, 43, `${on ? 800 : 600} 9.5px ${UI}`, on ? T.onAccent : T.mute, 'center'); } else { const f = `${on ? 800 : 600} 14.5px ${UI}`, tw = wide(n, f), bw = tw + 52; if (on) card(x - bw / 2, 17, bw, 40, 20, T.accent); icon(i, x - tw / 2 - 6, 37, 16, on ? T.onAccent : T.text, 2); text(n, x + 12, 37, f, on ? T.onAccent : T.text, 'center'); } };
+  if (!phone) {
+    glassPill(16, 12, 214, 50); text('Unity of Being', 123, 37, '700 20px Georgia', T.accent, 'center');
+    glassPill(w / 2 - 470, 12, 940, 50); TOP.forEach(([n, i], k) => MODE(n, i, [w / 2 - 388, w / 2 - 262, w / 2 - 136, w / 2 + 136, w / 2 + 262, w / 2 + 388][k], n === 'Learn'));
+    tPlay(w - 224, 14);
+    changesCircle(w / 2, 46, 44, 7, false);
+    // lens rail
+    glassPill(18, 108, 88, 498); for (const [i, l] of LENSES.entries()) await disc(l, 62, 150 + i * 76, 25, l === lens, l);
+    const fx = 118; card(fx, 112, 372, 134, 20, T.panel, { edge: T.edge, shadow: T.sh }); g.beginPath(); g.moveTo(fx, 134); g.lineTo(fx - 11, 150); g.lineTo(fx, 166); g.fillStyle = T.panel; g.fill(); text(`Style of ${lens}`, fx + 20, 134, `700 13px ${UI}`, T.mute);
+    for (const [i, [n, p]] of STYLES2[lens].entries()) await tThumb(p, fx + 20 + i * 114, 148, 100, 62, n, i === 0);
+    tPlace(w - 352, 112, 332, 340); await tMini(w - 244, h - fh - 160, 'polities-b');
+  } else {
+    glassPill(6, 8, w - 12, 52); TOP.forEach(([n, i], k) => MODE(n, i, [36, 92, 148, 242, 298, 354][k], n === 'Learn'));
+    changesCircle(w / 2, 62, 30, 7, true);
+    glassPill(6, 96, 64, 6 * 60 + 14); for (const [i, l] of LENSES.entries()) await disc(l, 38, 124 + i * 60, 19, l === lens, l, 9);
+    const fx = 78; card(fx, 98, 178, 96, 18, T.panel, { edge: T.edge, shadow: T.sh }); g.beginPath(); g.moveTo(fx, 114); g.lineTo(fx - 9, 124); g.lineTo(fx, 134); g.fillStyle = T.panel; g.fill();
+    for (const [i, [n, p]] of STYLES2[lens].entries()) await tThumb(p, fx + 12 + i * 56, 106, 48, 40, n, i === 0);
+    tPlay(w - 190, h - fh - 220); tPlace(8, h - fh - 160, w - 16, 150, true);
+  }
+  ogBar(w, h, phone);
+};
 const only = process.argv[2];
 for (const [name, draw] of Object.entries(SKIN)) {
   if (only && only !== name) continue;

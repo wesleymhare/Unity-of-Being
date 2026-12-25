@@ -11,8 +11,8 @@ body.painted .poly-label.realm {
   text-transform: uppercase;
   letter-spacing: .09em;
   /* Quiet by default (owner, 24 Dec 2026: "make the text less noticeable"): brown ink with a thin pale edge. */
-  color: #3a0f0a; opacity: .95; scale: .92; -webkit-text-stroke: .35px currentColor;
-  text-shadow: 0 0 2px rgba(247, 238, 211, 1), 0 0 4px rgba(247, 238, 211, .95), 0 0 9px rgba(247, 238, 211, .8), 0 0 16px rgba(247, 238, 211, .5);
+  color: #33150c; opacity: .95; scale: .92; -webkit-text-stroke: .35px currentColor;
+  text-shadow: 0 0 1.5px rgba(247, 238, 211, .95), 0 0 4px rgba(247, 238, 211, .7);
 }
 .poly-label .bow { display: inline-block; }
 .poly-label .bow-line { display: flex; justify-content: center; width: max-content; position: relative; left: 50%; translate: -50% 0; }

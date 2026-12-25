@@ -141,7 +141,7 @@ export async function loadAtlas(base: string): Promise<Atlas> {
     realmNames: (year, screen) => polities.flatMap((p): [number, number, number, number][] => {
       // The same cut as src/labels.ts: a shape under 26 pixels gets no name.
       if (p.s > year || p.e < year || !Number.isFinite(p.lx) || p.sz * (screen / 360) < 26) return [];
-      const wide = Math.min(75, p.n.length * 3.8);
+      const wide = Math.min(75, p.n.length * 4.6);
       return [[mercX(p.lx), mercY(p.ly), wide, p.n.length > 16 ? 17 : 10]];
     }),
   };

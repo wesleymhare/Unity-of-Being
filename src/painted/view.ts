@@ -18,6 +18,8 @@ export interface PaintedHost {
   /** The app's base address. */
   base: string;
   year: () => number;
+  /** Which polities the thin and the heavy borders show in the year on screen, as map filters. */
+  borders: () => { leaf: maplibregl.FilterSpecification; realm: maplibregl.FilterSpecification };
   /** Years in which a lake drained (lakes.geojson). */
   drained: number[];
   /** Called before the view opens: leave Tiles and show the Polities lens. */
@@ -32,18 +34,22 @@ const REPLACED = ['land-coast', 'lake-fill', 'lake-line', 'river-line'];
 /** Political layers drawn lightly over the painting: layer id, then paint properties. */
 const restyles = (borders: boolean): [string, Record<string, unknown>][] => [
   // A faint wash of each polity's colour; even at opacity 0 the shapes stay clickable.
-  ['polity-fill', { 'fill-opacity': borders ? 0.1 : 0 }],
+  ['polity-fill', { 'fill-opacity': borders ? 0.14 : 0 }],
   ['edit-fill', { 'fill-opacity': 0.34 }],
   ['ed-patch-fill', { 'fill-opacity': 0.34 }],
-  ['polity-line', { 'line-color': '#2a1a0a', 'line-opacity': borders ? 0.35 : 0, 'line-dasharray': [3, 3] }],
-  // As fantasy map makers draw a kingdom: a wide watercolour edge in its colour, and a trail of round ink dots along the line.
-  ['polity-realm-casing', {
-    'line-color': ['get', 'c'], 'line-opacity': borders ? 0.72 : 0, 'line-blur': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 4, 5, 9, 13],
-    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 10, 9, 26],
+  // Outlines round whole shapes cut across bays; the painting draws its own, over land only (BORDERS).
+  ['polity-line', { 'line-opacity': 0 }], ['polity-realm-casing', { 'line-opacity': 0 }], ['polity-realm-line', { 'line-opacity': 0 }],
+];
+/** As grand strategy maps draw a kingdom: its colour gathers along the edge, under one thin ink line. */
+const BORDERS: [id: string, who: 'leaf' | 'realm', paint: Record<string, unknown>][] = [
+  ['painted-border-edge', 'realm', {
+    'line-color': ['get', 'c'], 'line-opacity': 0.5, 'line-blur': ['interpolate', ['linear'], ['zoom'], 1, 1, 4, 3, 9, 7],
+    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2.5, 4, 7, 9, 18],
   }],
-  ['polity-realm-line', {
-    'line-color': '#2a160a', 'line-opacity': borders ? 0.85 : 0, 'line-dasharray': [0.05, 2.1],
-    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 9, 4],
+  ['painted-border-part', 'leaf', { 'line-color': '#3a2614', 'line-opacity': 0.35, 'line-width': 0.8 }],
+  ['painted-border-line', 'realm', {
+    'line-color': '#2a160a', 'line-opacity': 0.72,
+    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 1.1, 9, 2],
   }],
 ];
 const BORDERS_KEY = 'uob-painted-borders', DRESS_KEY = 'uob-painted-look';
@@ -145,9 +151,18 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
       map.addSource(id, { type: 'raster', tiles: [shown[kind]], tileSize: 512, maxzoom: 9 });
       map.addLayer({ id, type: 'raster', source: id, paint: { 'raster-fade-duration': 150 } }, map.getLayer(FIRST_POLITICAL) ? FIRST_POLITICAL : undefined);
     }
+    map.addSource('painted-borders', { type: 'vector', tiles: [`${new URL(host.base, location.href).href}data/tiles/borders/{z}/{x}/{y}.pbf`], maxzoom: 6 });
+    const above = 'painted-places', filters = host.borders();
+    for (const [id, who, paint] of BORDERS) map.addLayer({ id, type: 'line', source: 'painted-borders', 'source-layer': 'borders', filter: filters[who], paint, layout: { 'line-join': 'round', 'line-cap': 'round' } } as maplibregl.LayerSpecification, above);
+  }
+  /** The borders of the year on screen; also after an edit, which takes the shapes it changes out of the map. */
+  function showBorders(): void {
+    const filters = host.borders();
+    for (const [id, who] of BORDERS) if (map.getLayer(id)) { map.setFilter(id, filters[who]); map.setLayoutProperty(id, 'visibility', bordersBox.checked ? 'visible' : 'none'); }
   }
 
   function applyStyle(remember: boolean): void {
+    showBorders();
     for (const [id, paintProps] of restyles(bordersBox.checked)) {
       if (!map.getLayer(id)) continue;
       for (const [name, value] of Object.entries(paintProps)) {
@@ -185,7 +200,8 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
       liftWhenDrawn(map);
     } else {
       liftCover();
-      for (const id of ['painted-places', 'painted-ground']) {
+      for (const [id] of BORDERS) if (map.getLayer(id)) map.removeLayer(id);
+      for (const id of ['painted-places', 'painted-ground', 'painted-borders']) {
         if (map.getLayer(id)) map.removeLayer(id);
         if (map.getSource(id)) map.removeSource(id);
       }
@@ -225,6 +241,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   mapButton.addEventListener('click', () => toggle(false));
   /** The world was changed or another was chosen. */
   function setBranch(): void {
+    if (active) showBorders();
     const next = host.edit.branch()?.marks ?? NONE;
     if (next.length === marks.length && next.every((m, i) => m === marks[i])) { builder?.refresh(); return; }
     // Marks already known keep their number, so tiles without a changed mark come from `done`.
@@ -249,6 +266,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     toggle,
     /** The year moved: repaint at most every 1.2 seconds, so a playing timeline does not repaint without end. */
     setYear: (): void => {
+      if (active) showBorders();
       if (!active || timer) return;
       timer = window.setTimeout(refresh, Math.max(250, 1200 - (performance.now() - last)));
     },

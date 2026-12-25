@@ -8,7 +8,21 @@ code; nothing from Inkarnate or any game.
 
 Status: **built into the app** (not committed on 28 Nov; the owner has not judged it yet).
 
-## Lettering and borders (owner, 25 Dec 2026, latest)
+## Rebuilt calm (owner, 25 Dec 2026, latest)
+
+Owner: "painted is a fucking MESS holy shit man lock in". Everything used to be drawn everywhere, each stamp with its own dice. Now:
+
+- **Ground** is one quiet wash per climate, leaning towards the same paper tone; two coast rings instead of four.
+- **Mountains** stand only where the land is high and steep (`range` in `render.ts`), and a whole range wears one coat (`region`).
+  **Woods** have an edge and one main tree each; plains are open. Grasses and flowers are drawn at `SMALL` of their listed share.
+- **Towns**: fewer (`smallest`), further apart, and below `FAR` design pixels a small sign instead of a drawing of streets (`SIGNS`). A far-out
+  town whose name does not fit is left out. Roads start at `FAR`, fields at 26,000, wayside buildings at 40,000 pixels of world width.
+- **Borders** run over land only. The polity shapes follow the coast to about 25 km, so their outlines cut across bays; `data/inland-borders.mjs`
+  keeps the stretches with no sea beyond them and softens the corners (`node data/build-tiles.mjs borders`, 21 MB of tiles). Drawn under the towns:
+  a soft edge in the realm's colour and one thin ink line. A shape changed in the editor keeps the editor's own outline.
+- **Towns and waters** are both in Fell; only realms are Cinzel. This replaces Almendra and the round ink dots below.
+
+## Lettering and borders (owner, 25 Dec 2026, earlier)
 
 Owner: "make fonts better match painted mode, look up inkarnate and similar sites and see how they handle place names and borders".
 Looked at reviews and guides, not the tools themselves: Inkarnate curves its text and draws kingdom borders with a path of dots or dashes; label

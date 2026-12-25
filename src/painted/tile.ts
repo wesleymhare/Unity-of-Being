@@ -9,7 +9,7 @@ export const stretch = (z: number): number => (z <= 1 ? 2.5 : z === 2 ? 2.2 : z 
 /** Towns, roads and their names shrink less than the scenery, so that names stay readable. */
 export const townScale = (z: number): number => stretch(z) * (z <= 2 ? 0.55 : z === 3 ? 0.63 : z === 4 ? 0.72 : 0.8);
 /** Zoomed far out, the town pictures shrink further than their names, so they do not bury the continents. */
-export const townIcon = (z: number): number => (z <= 2 ? 0.65 : z === 3 ? 0.76 : z === 4 ? 0.88 : 1);
+export const townIcon = (z: number): number => (z <= 2 ? 0.7 : z === 3 ? 0.8 : z === 4 ? 0.85 : 0.9);
 
 export function tileView(z: number, x: number, y: number, density: number): View {
   const s = stretch(z), size = 512 * s;

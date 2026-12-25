@@ -410,10 +410,10 @@ export function treeLook(code: string, lng: number, lat: number, h: number, x: n
   }
   if (code.startsWith('BS')) return lng < -95 && lat < 40 && v < 0.3 ? 'cactus' : v > 0.93 ? 'bare' : null;
   if (code.startsWith('Cs')) return lng < -115 && lat > 37 ? (patch > 0.45 ? 'giant' : null) : patch > 0.55 && h < 700 ? 'olive' : null;
-  if (asia && (code.startsWith('C') || code === 'Dwa')) return v < 0.07 ? 'blossom' : patch > 0.62 ? 'bamboo' : patch < 0.32 ? 'autumn' : null;
+  if (asia && (code.startsWith('C') || code === 'Dwa')) return v < 0.07 ? 'blossom' : patch > 0.62 ? 'bamboo' : patch < 0.12 ? 'autumn' : null;
   if (code === 'Cfb' && lng < -115) return patch > 0.35 ? 'giant' : null;
-  if (code === 'Cfa' || code === 'Dfa' || code === 'Dfb') return patch > 0.64 ? 'autumn' : patch < 0.34 ? (v < 0.4 ? 'goldBirch' : 'birch') : v < 0.12 ? 'spruce' : null;
-  if (code === 'Cfb' || code === 'Cwb') return patch > 0.68 ? 'autumn' : patch < 0.3 ? 'birch' : null;
+  if (code === 'Cfa' || code === 'Dfa' || code === 'Dfb') return patch > 0.86 ? 'autumn' : patch < 0.3 ? 'birch' : v < 0.12 ? 'spruce' : null;
+  if (code === 'Cfb' || code === 'Cwb') return patch < 0.3 ? 'birch' : null;
   if (code.startsWith('D')) return patch > 0.6 ? 'spruce' : patch < 0.36 ? (within(lng, 60, 170) ? 'larch' : 'birch') : null;
   return code === 'ET' && v < 0.3 ? 'bare' : null;
 }

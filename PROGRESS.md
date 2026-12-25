@@ -1,6 +1,7 @@
 # PROGRESS
 
 ## Current
+- **25 Dec, Painted rebuilt calm (on `next`, not on main).** Quiet ground, real ranges and woods, fewer towns, borders over land only (new tiles `data/tiles/borders`). [docs/PAINTED.md](docs/PAINTED.md), "Rebuilt calm".
 - **25 Dec, a city is one place in every mode (committed, not on main).** Build a city in Street, then open it in Strategy, Tiles or Polities at the same date; it feeds the game. [docs/MODES.md](docs/MODES.md), "A city is one place".
 - **25 Dec, Street's Generic Modern theme (on `next`, not on main).** 27 new buildings and 6 new things from ordinary cities everywhere; no place packs any more (owner). [docs/STREET.md](docs/STREET.md), "Generic Modern".
 - **25 Dec, Painted lettering and borders (committed, not pushed).** Bowed Cinzel realms, Almendra towns, named seas, dotted watercolour borders: [docs/PAINTED.md](docs/PAINTED.md), "Lettering and borders".

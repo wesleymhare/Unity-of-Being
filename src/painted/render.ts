@@ -44,6 +44,8 @@ export interface Town { name: string; x: number; y: number; pop: number; /** Its
 export interface View { world: number; left: number; top: number; width: number; height: number; unit: number }
 
 type G = OffscreenCanvasRenderingContext2D;
+/** Of the grasses and flowers a climate lists, the share that is drawn. */
+const SMALL = 0.12;
 /** How far outside a picture things are still painted, so that nothing is cut at a tile edge. */
 const PAD = 120;
 
@@ -176,7 +178,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
   }
   // Thin pale rings echoing the shore.
   const [ring, rg] = canvas(box.w * u, box.h * u);
-  for (const [reach, alpha] of [[5.5, 0.75], [10.5, 0.55], [16, 0.38], [22.5, 0.22]]) {
+  for (const [reach, alpha] of [[6.5, 0.6], [13.5, 0.32]]) {
     rg.setTransform(1, 0, 0, 1, 0, 0); rg.clearRect(0, 0, ring.width, ring.height); world(rg);
     rg.globalCompositeOperation = 'source-over'; rg.strokeStyle = `rgba(196,222,214,${alpha})`; rg.lineWidth = reach * 2 + 1.5; rg.stroke(coast);
     rg.globalCompositeOperation = 'destination-out'; rg.strokeStyle = '#000'; rg.lineWidth = reach * 2 - 0.9; rg.stroke(coast);
@@ -194,7 +196,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
   wash(eg, box, 2.5, (x, y) => {
     // Warp the lookups so that climate edges wander and blend instead of following the data grid.
     const wx = x + (fbm(x / 60, y / 60, 11) - 0.5) * 70, wy = y + (fbm(x / 60, y / 60, 17) - 0.5) * 70;
-    const mixNoise = smooth(0.3, 0.72, fbm(x / 90, y / 90, 23));
+    const mixNoise = 0.3 + 0.4 * smooth(0.3, 0.72, fbm(x / 160, y / 160, 23));
     let r = 0, gg = 0, b = 0;
     const code = climate(wx, wy);
     for (const [dx, dy] of [[0, 0], [-19, 8], [15, -16], [9, 18]]) {
@@ -203,25 +205,24 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     }
     let c: RGB = [r / 4, gg / 4, b / 4];
     const [tone, most] = patchTone(code, lngAt(x) + (fbm(x / 80, y / 80, 443) - 0.5) * 16, geo.latitude(wy / W) + (fbm(x / 80, y / 80, 449) - 0.5) * 10);
-    c = mix(c, tone, smooth(0.5, 0.74, fbm(x / 118, y / 118, 431)) * most);
+    c = mix(c, tone, smooth(0.5, 0.8, fbm(x / 230, y / 230, 431)) * most * 0.5);
     const h = height(x, y) * (0.84 + 0.32 * fbm(x / 38, y / 38, 7));
     const own = GROUNDS[code], dry = code.startsWith('BW') || !!own;
-    c = mix(c, own ? own.tones[1] : [178, 146, 82], smooth(0.6, 0.8, fbm(x / 150, y / 150, 29)) * (dry ? 0.2 : 0.5));
-    c = mix(c, [190, 190, 96], smooth(0.62, 0.84, fbm(x / 46, y / 46, 33)) * (dry ? 0 : 0.45));
-    c = mix(c, own ? [own.tones[0][0] * 0.66, own.tones[0][1] * 0.7, own.tones[0][2] * 0.66] : [62, 80, 34], own && !own.trees.length ? 0 : smooth(0.59, 0.76, woodiness(x, y, h, code)) * 0.62);
-    // Patches of bare ochre earth break up the green.
-    c = mix(c, [156, 118, 60], smooth(0.66, 0.84, fbm(x / 64, y / 64, 47)) * (own ? 0 : dry ? 0.25 : 0.55));
+    c = mix(c, own ? own.tones[1] : [178, 146, 82], smooth(0.55, 0.85, fbm(x / 240, y / 240, 29)) * (dry ? 0.12 : 0.22));
+    c = mix(c, own ? [own.tones[0][0] * 0.66, own.tones[0][1] * 0.7, own.tones[0][2] * 0.66] : [62, 80, 34], own && !own.trees.length ? 0 : smooth(0.57, 0.68, woodiness(x, y, h, code)) * 0.4);
     if (!own) c = mix(c, dry ? [168, 124, 78] : [126, 108, 68], smooth(450, 1300, h));
     c = mix(c, own?.peak ? own.peak.foot : [128, 112, 94], smooth(1300, 2300, h));
     const snow = snowline(geo.latitude(y / W));
     c = mix(c, [220, 224, 224], smooth(snow - 380, snow + 220, h + (fbm(x / 26, y / 26, 37) - 0.5) * 900));
     const slope = height(x - 7, y - 7) - height(x + 7, y + 7);
-    const light = 1 + clamp(-slope / 1300, -0.22, 0.22) + (fbm(x / 10, y / 10, 41) - 0.5) * 0.2 + (noise(x / 3.4, y / 3.4, 43) - 0.5) * 0.09;
+    // One quiet ground: every climate leans towards the same warm paper, so that names, borders and towns carry the picture.
+    c = mix(c, [222, 209, 168], 0.3);
+    const light = 1.03 + clamp(-slope / 1500, -0.16, 0.16) + (fbm(x / 22, y / 22, 41) - 0.5) * 0.09 + (noise(x / 3.4, y / 3.4, 43) - 0.5) * 0.035;
     return [c[0] * light, c[1] * light, c[2] * light];
   });
   // Brush dabs.
-  scatter(box, 7, 700, (x, y, r) => {
-    eg.fillStyle = r(0) < 0.58 ? `rgba(34,40,8,${0.07 + r(1) * 0.15})` : `rgba(240,226,150,${0.06 + r(1) * 0.13})`;
+  scatter(box, 11, 700, (x, y, r) => {
+    eg.fillStyle = r(0) < 0.58 ? `rgba(70,62,24,${0.03 + r(1) * 0.05})` : `rgba(250,238,190,${0.04 + r(1) * 0.07})`;
     eg.beginPath(); eg.ellipse(x, y, 0.8 + r(2) * 2.2, 0.6 + r(3) * 1.1, -0.4, 0, 7); eg.fill();
   });
   // Sandy edge inside the shore.
@@ -264,37 +265,42 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     puts.push({ s: v.look === undefined ? stamps.volcano : more.form.quiet[v.look], x, y: y + 5, k: v.size, flip: false });
     block(x, y, 36 * v.size);
   }
-  // Mountains: coloured by the country they stand in, white above the snow line, a few giants.
-  scatter(inside(110), 28, 100, (x, y, r) => {
+  /** The same roll for a whole neighbourhood, so that one range wears one coat and one wood is one kind of tree. */
+  const region = (x: number, y: number, wide: number): ((n: number) => number) => (n) => clamp((noise(x / wide + n * 7.31, y / wide - n * 3.17, 977) - 0.5) * 1.5 + 0.5, 0, 0.999);
+  // Mountains stand only where the ground truly rises, close enough to read as one range, white above the snow line.
+  scatter(inside(110), 25, 100, (x, y, r) => {
     if (!dry(x, y) || geo.cleared?.(x / W, y / W)) return;
     const h = height(x, y);
-    if (h < 450) return;
+    if (h < 650) return;
     let lo = h, hi = h;
     for (const [dx, dy] of [[17, 0], [-17, 0], [0, 17], [0, -17], [12, 12], [-12, -12]]) { const n = height(x + dx, y + dy); if (n < lo) lo = n; if (n > hi) hi = n; }
     const rough = hi - lo;
-    if (h < 760 && rough < 360) return;
-    if (h < 1500 && rough < 230 && r(5) < 0.8) return; // High plateaus are mostly open ground.
-    const snow = snowline(geo.latitude(y / W)), v = h + (r(1) - 0.5) * 620, code = climate(x, y);
-    const kind = code === 'EF' || v > snow + 80 ? 'snow' : v > snow - 850 ? 'alpine' : warmDry(code) ? 'brown' : h > 1500 ? (r(6) < 0.6 ? 'brown' : 'green') : r(6) < 0.25 ? 'brown' : 'green';
-    const giant = r(4) < 0.12 && h > 1400;
-    let k = (0.6 + smooth(700, 2900, h) * 0.55 + (r(0) - 0.5) * 0.3) * (giant ? 1.4 : 1);
+    // How much of a range this is: high and steep. Plateaus and lone rises stay open ground.
+    const range = smooth(330, 900, rough) * 0.75 + smooth(1100, 2400, h) * 0.62;
+    if (range < 0.34 + r(5) * 0.12) return;
+    const coatOf = region(x, y, 300);
+    const snow = snowline(geo.latitude(y / W)), v = h + (r(1) - 0.5) * 220, code = climate(x, y);
+    const kind = code === 'EF' || v > snow + 80 ? 'snow' : v > snow - 850 ? 'alpine' : warmDry(code) ? 'brown' : h > 1700 || coatOf(6) < 0.3 ? 'brown' : 'green';
+    const giant = r(4) < 0.1 && range > 0.8;
+    let k = (0.5 + range * 0.5 + (r(0) - 0.5) * 0.16) * (giant ? 1.35 : 1);
     if (!dry(x - 26 * k, y) || !dry(x + 26 * k, y)) k *= 0.62;
-    const lng = lngAt(x), lat = geo.latitude(y / W), look = peakLook(kind, code, lng, lat, x, y, r);
+    const lng = lngAt(x), lat = geo.latitude(y / W), look = peakLook(kind, code, lng, lat, x, y, coatOf);
     // Table mountains in red dry country, stone towers in the south of China.
-    const form = kind === 'brown' && redLand(lng, lat) && h < 2300 && r(12) < 0.42 ? more.form.mesa : h < 1500 && lng > 103 && lng < 113 && lat > 19 && lat < 27 && r(12) < 0.5 ? more.form.karst : null;
+    const form = kind === 'brown' && redLand(lng, lat) && h < 2300 && coatOf(12) < 0.4 ? more.form.mesa : h < 1500 && lng > 103 && lng < 113 && lat > 19 && lat < 27 && r(12) < 0.5 ? more.form.karst : null;
     const coat = kind === 'snow' ? null : more.coat(code, 'peak');
     puts.push({ s: pick(coat ?? form ?? (look ? more.peak[look] : stamps.mountain[kind]), r(2)), x, y: y + 3, k, flip: !form && r(3) < 0.22 });
     block(x, y, 18 * k);
   });
-  scatter(inside(70), 19, 200, (x, y, r) => {
+  // Hills: the feet of the ranges and broken country, never sprinkled over the plains.
+  scatter(inside(70), 21, 200, (x, y, r) => {
     if (!dry(x, y) || taken.has(cell(x, y)) || geo.cleared?.(x / W, y / W)) return;
     const h = height(x, y);
     const rough = Math.abs(height(x + 13, y) - height(x - 13, y)) + Math.abs(height(x, y + 13) - height(x, y - 13));
     const code = climate(x, y), arid = code.startsWith('BW');
-    if (rough < 120 && !(arid && r(4) < 0.06)) return;
-    if (r(0) > smooth(90, 480, rough) * 0.85 && !arid) return;
-    const kind = h > snowline(geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (r(5) < 0.55 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && r(5) < 0.65) ? 'brown' : 'green';
-    const lng = lngAt(x), lat = geo.latitude(y / W), look = downLook(kind, code, lng, lat, x, y, r), mesa = kind === 'brown' && redLand(lng, lat) && r(12) < 0.14;
+    if (rough < (arid ? 420 : 240) || r(0) > smooth(180, 760, rough) * 0.8) return;
+    const coatOf = region(x, y, 260);
+    const kind = h > snowline(geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (coatOf(5) < 0.5 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && coatOf(5) < 0.6) ? 'brown' : 'green';
+    const lng = lngAt(x), lat = geo.latitude(y / W), look = downLook(kind, code, lng, lat, x, y, coatOf), mesa = kind === 'brown' && redLand(lng, lat) && coatOf(12) < 0.14;
     puts.push({ s: pick((kind === 'snow' ? null : more.coat(code, 'hill')) ?? (mesa ? more.form.mesa : look ? more.down[look] : stamps.hill[kind]), r(1)), x, y, k: (0.7 + r(2) * 0.5) * (mesa ? 0.7 : 1), flip: !mesa && r(3) < 0.3 });
     block(x, y, 7);
   });
@@ -307,44 +313,44 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     if (h > snow - 250 && r(8) < 0.9) return;
     if (code === 'EF') return;
     const lng = lngAt(x), lat = geo.latitude(y / W);
-    const own = GROUNDS[code];
+    const own = GROUNDS[code], woodOf = region(x, y, 170), sparse = (n: number): number => (n === 13 ? Math.min(1, r(13) / SMALL) : r(n));
     if (own) {
       const all = (name: string): Stamp[] => (name in more.wild ? more.wild[name as keyof typeof more.wild] : name in more.plant ? more.plant[name as keyof typeof more.plant] : (stamps as unknown as Record<string, Stamp[]>)[name]);
-      const thick = woodiness(x, y, h, code), tree = own.trees.length > 0 && r(0) < (thick > 0.635 ? 0.9 : thick > 0.56 ? 0.36 : 0.08), v = r(5);
-      const found = (tree ? own.trees : own.small).find(([, share]) => (tree ? r(12) : v) < share);
+      const thick = woodiness(x, y, h, code), tree = own.trees.length > 0 && r(0) < (thick > 0.62 ? 0.88 : thick > 0.585 ? 0.3 : 0.012), v = r(5) / SMALL;
+      const found = (tree ? own.trees : own.small).find(([, share]) => (tree ? woodOf(12) * 0.8 + r(12) * 0.2 : v) < share);
       if (found && (tree || !covered)) puts.push({ s: pick(all(found[0]), r(2)), x, y, k: (tree ? 0.85 : 0.8) + r(3) * 0.4, flip: r(4) < 0.5 });
       return;
     }
     // Green edges along water: reeds on low ground, date palms where a river crosses the desert.
-    if (h < 260 && !covered && r(14) < 0.3 && (!dry(x + 7, y) || !dry(x - 7, y) || !dry(x, y + 7) || !dry(x, y - 7)) && lat < 62) {
+    if (h < 260 && !covered && r(14) < 0.07 && (!dry(x + 7, y) || !dry(x - 7, y) || !dry(x, y + 7) || !dry(x, y - 7)) && lat < 62) {
       if (code.startsWith('BW')) { puts.push({ s: pick(more.plant.date, r(2)), x, y, k: 0.75 + r(3) * 0.3, flip: r(4) < 0.5 }); return; }
       if (r(15) < 0.4) { puts.push({ s: pick(more.plant.reeds, r(2)), x, y, k: 0.7 + r(3) * 0.4, flip: r(4) < 0.5 }); return; }
     }
     const wood = woodiness(x, y, h, code), arid = code.startsWith('BW'), dryish = warmDry(code);
     if (arid) {
-      if (r(5) < 0.012) puts.push({ s: pick(stamps.dune, r(2)), x, y, k: 0.8 + r(3) * 0.7, flip: r(4) < 0.5 });
-      else if (r(5) < 0.016) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.7 + r(3) * 0.5, flip: false });
-      else if (r(5) < 0.0172) puts.push({ s: pick(stamps.palm, r(2)), x, y, k: 0.9, flip: false });
-      else if (r(5) < 0.0184) puts.push({ s: pick(more.form.oasis, r(2)), x, y, k: 0.8 + r(3) * 0.3, flip: r(4) < 0.5 });
-      else { const small = growth(code, lng, lat, r); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.7 + r(3) * 0.35, flip: r(4) < 0.5 }); }
+      if (r(5) < 0.006) puts.push({ s: pick(stamps.dune, r(2)), x, y, k: 0.8 + r(3) * 0.7, flip: r(4) < 0.5 });
+      else if (r(5) < 0.0065) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.7 + r(3) * 0.5, flip: false });
+      else if (r(5) < 0.0069) puts.push({ s: pick(stamps.palm, r(2)), x, y, k: 0.9, flip: false });
+      else if (r(5) < 0.0073) puts.push({ s: pick(more.form.oasis, r(2)), x, y, k: 0.8 + r(3) * 0.3, flip: r(4) < 0.5 });
+      else { const small = growth(code, lng, lat, sparse); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.7 + r(3) * 0.35, flip: r(4) < 0.5 }); }
       return;
     }
-    const dense = wood > 0.635;
-    // Outside the woods, single trees are sprinkled over the plains.
-    const chance = dense ? 0.9 : code === 'ET' ? 0.02 : wood > 0.56 ? 0.34 : dryish ? 0.06 : 0.085;
+    const dense = wood > 0.62;
+    // Woods have an edge; outside it the plains are open but for a rare tree.
+    const chance = dense ? 0.88 : code === 'ET' ? 0.004 : wood > 0.585 ? 0.3 : 0.012;
     if (r(0) > chance) {
-      if ((code === 'ET' || code.startsWith('BS')) && r(5) < 0.012) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.6 + r(3) * 0.4, flip: false });
-      else { const small = growth(code, lng, lat, r); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.75 + r(3) * 0.4, flip: r(4) < 0.5 }); }
+      if ((code === 'ET' || code.startsWith('BS')) && r(5) < 0.003) puts.push({ s: pick(stamps.rock, r(2)), x, y, k: 0.6 + r(3) * 0.4, flip: false });
+      else { const small = growth(code, lng, lat, sparse); if (small && !covered) puts.push({ s: pick(more.plant[small], r(2)), x, y, k: 0.75 + r(3) * 0.4, flip: r(4) < 0.5 }); }
       return;
     }
     const cold = code === 'ET' || code === 'Dfc' || code === 'Dsc' || code === 'Dwc';
     let list = stamps.pine;
     if (h > snow - 700 || (cold && geo.latitude(y / W) > 62)) list = stamps.snowPine;
-    else if (code.startsWith('Cs')) list = r(1) < 0.2 ? stamps.cypress : r(1) < 0.68 ? stamps.scrub : stamps.pine;
+    else if (code.startsWith('Cs')) list = woodOf(1) < 0.25 ? stamps.cypress : woodOf(1) < 0.65 ? stamps.scrub : stamps.pine;
     else if (dryish) list = stamps.scrub;
     else if (code.startsWith('A')) list = r(1) < 0.08 ? stamps.palm : stamps.leaf;
-    else if (!cold && h < 800) list = noise(x / 120, y / 120, 91) + (r(1) - 0.5) * 0.35 > 0.5 ? stamps.leaf : stamps.pine;
-    const other = list === stamps.snowPine ? null : treeLook(code, lng, lat, h, x, y, r);
+    else if (!cold && h < 800) list = woodOf(1) > 0.5 ? stamps.leaf : stamps.pine;
+    const other = list === stamps.snowPine ? null : treeLook(code, lng, lat, h, x, y, woodOf);
     puts.push({ s: pick(other ? more.plant[other] : list, r(2)), x, y, k: (dense ? 0.95 : 0.8) + r(3) * 0.36, flip: r(4) < 0.5 });
   });
   // On the sea: ice near the poles, reefs in warm shallows, rocks and the odd whale.
@@ -364,7 +370,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 }
 
 // ---- Places ---------------------------------------------------------------------------------------------
-const WATER_FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
+/** Towns and waters share one hand; only realms have their own (painted.css). */
+export const TOWN_FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
 interface Placed extends Town { dx: number; dy: number; stamp: SizeName; r: number; /** Drawn this much larger or smaller. */ grow: number; label: { x: number; y: number; size: number; w: number } | null }
 /** `scale` is design pixels per screen pixel: above 1 when zoomed far out, so towns and names stay readable. */
 export interface Layout { world: number; scale: number; icon: number; font: string; placed: Placed[] }
@@ -373,7 +380,10 @@ export interface Layout { world: number; scale: number; icon: number; font: stri
 const TOWN_SCALE = 1.18;
 const kindOf = (pop: number): [SizeName, number] => (pop >= 20000000 ? ['giga', 62] : pop >= 5000000 ? ['mega', 52] : pop >= 1000000 ? ['great', 46] : pop >= 90000 ? ['city', 40] : pop >= 50000 ? ['burg', 32] : pop >= 30000 ? ['town', 28] : pop >= 9000 ? ['village', 20] : pop >= 2500 ? ['hamlet', 12] : ['post', 7]);
 /** The smallest town shown when the world is this many design pixels wide. */
-const smallest = (world: number): number => (world < 2500 ? 250000 : world < 5000 ? 120000 : world < 10000 ? 70000 : world < 20000 ? 35000 : world < 40000 ? 12000 : 0);
+const smallest = (world: number): number => (world < 2500 ? 400000 : world < 5000 ? 180000 : world < 9000 ? 90000 : world < 16000 ? 45000 : world < 30000 ? 20000 : world < 60000 ? 6000 : 0);
+/** Below this width a town is one small sign, not a drawing of streets, and stands further from its neighbours. */
+const FAR = 14000;
+const SIGNS: Partial<Record<SizeName, [SizeName, number]>> = { giga: ['burg', 34], mega: ['burg', 32], great: ['burg', 30], city: ['town', 24], burg: ['village', 18], town: ['village', 17], village: ['hamlet', 12] };
 
 /** Which towns show at this size and where their names go: decided once for the whole world, so tiles agree. */
 export function layoutTowns(towns: Town[], world: number, font: string, scale = 1, reserved: [number, number, number, number][] = [], icon = 1, lettering: { size: number; from: number } = { size: 1, from: 0 }): Layout {
@@ -390,15 +400,14 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
   const placed: Placed[] = [];
   const clear = (b: [number, number, number, number]): boolean => !reserved.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
   for (const t of towns.filter((t) => t.own || (t.picture ? world / scale >= 7000 : t.pop >= floor)).sort((a, b) => Number(!!b.own) - Number(!!a.own) || Number(!!a.picture) - Number(!!b.picture) || b.pop - a.pop || a.name.localeCompare(b.name))) {
-    const [stamp, radius] = t.picture ? ['town', 17] as [SizeName, number] : kindOf(t.pop), r = radius * scale * icon, dx = t.x * world, dy = t.y * world;
-    const spot: [number, number, number, number] = [dx - r * 0.55, dy - r * 0.55, dx + r * 0.55, dy + r * 0.3];
-    if (!t.own && !free(spot)) continue;
-    take(spot);
-    const named = !!t.name && (t.own || t.pop >= lettering.from), size = (t.picture ? 14.5 : t.pop >= 90000 ? 27 : t.pop >= 30000 ? 19.5 : 16) * scale * (lettering.size || 1);
+    const far = world / scale < FAR, apart = far ? 1.5 : 0.8, [stamp, radius] = t.picture ? ['town', 17] as [SizeName, number] : (far && SIGNS[kindOf(t.pop)[0]]) || kindOf(t.pop), r = radius * scale * icon, dx = t.x * world, dy = t.y * world;
+    const spot: [number, number, number, number] = [dx - r * apart, dy - r * apart, dx + r * apart, dy + r * apart * 0.6];
+    if (!t.own && (!free(spot) || (world / scale < 26000 && t.pop < 120000 && !clear(spot)))) continue;
+    const named = !!t.name && (t.own || t.pop >= lettering.from), size = (t.picture ? 14.5 : t.pop >= 90000 ? 25 : t.pop >= 30000 ? 20.5 : 17.5) * scale * (lettering.size || 1);
     g.font = `${size}px ${font}`;
     const w = g.measureText(t.name).width;
     let label: Placed['label'] = null;
-    if (named) for (const [ox, oy] of [[0, r * 0.4 + size * 0.55], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
+    if (named) for (const [ox, oy] of [[0, r * 0.46 + size * 0.6], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
       const b: [number, number, number, number] = [dx + ox - w / 2 - 1, dy + oy - size * 0.45, dx + ox + w / 2 + 1, dy + oy + size * 0.45];
       if (!free(b) || !clear(b)) continue;
       take(b);
@@ -406,6 +415,9 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
       break;
     }
     if (!t.name) label = null;
+    // Far out, a town whose name does not fit only adds clutter.
+    if (named && !label && !t.own && far) continue;
+    take(spot);
     placed.push({ ...t, dx, dy, stamp, r, grow: 1, label });
   }
   return { world, scale, icon, font, placed };
@@ -429,8 +441,8 @@ export function writeName(g: G, text: string, x: number, y: number, size: number
     g.restore(); return;
   }
   if (strength < 1) { // Quiet: brown ink on a soft pale breath, close to the ground's own tones.
-    g.shadowColor = opts.pale ? 'rgba(6,10,24,.95)' : 'rgba(244,234,205,.95)'; g.shadowBlur = Math.max(2.4, size * 0.24) * (opts.unit ?? 1);
-    g.globalAlpha = 0.72; g.strokeStyle = opts.pale ? '#0a1226' : '#efe6c8'; g.lineWidth = Math.max(1, size * 0.1); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
+    g.shadowColor = opts.pale ? 'rgba(6,10,24,.95)' : 'rgba(244,234,205,.95)'; g.shadowBlur = Math.max(2.4, size * 0.14) * (opts.unit ?? 1);
+    g.globalAlpha = 0.68; g.strokeStyle = opts.pale ? '#0a1226' : '#efe6c8'; g.lineWidth = Math.max(1, size * 0.1); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
     g.shadowBlur = 0; g.globalAlpha = 1; g.fillStyle = opts.pale ? '#f2e3b8' : '#2b1a0c'; g.fillText(text, 0, 0); g.restore(); return;
   }
   g.shadowColor = 'rgba(8,8,4,.95)'; g.shadowBlur = Math.max(3, size * 0.32) * (opts.unit ?? 1);
@@ -454,8 +466,8 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
   const coast = trace(geo.land, view, { x: view.left, y: view.top, w: view.width, h: view.height }, 4.5, 2.8, true);
 
   // Fields round the towns.
-  const puts: Put[] = [];
-  for (const t of near) {
+  const puts: Put[] = [], close = W / S;
+  if (close > 26000) for (const t of near) {
     if (t.picture) continue;
     const rnd = seeded(Math.floor(hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 5) * 1e9));
     const count = Math.round(t.r / I / 4.5);
@@ -466,7 +478,7 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
   }
 
   // Roads: invented links between neighbouring towns (there is no historical road data).
-  if (options.roads) {
+  if (options.roads && close > FAR) {
     const done = new Set<string>(), paths = new Path2D();
     // Candidates reach further than the picture so that both neighbouring tiles see the same links.
     for (const a of near) {
@@ -491,8 +503,8 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
       }
     }
     g.save(); g.clip(coast, 'evenodd');
-    g.strokeStyle = 'rgba(64,44,16,.7)'; g.lineWidth = 4.8 * S; g.stroke(paths);
-    g.strokeStyle = '#efe0ac'; g.lineWidth = 2.5 * S; g.stroke(paths);
+    g.strokeStyle = 'rgba(92,66,30,.55)'; g.lineWidth = 2.9 * S; g.stroke(paths);
+    g.strokeStyle = '#ecdcaa'; g.lineWidth = 1.6 * S; g.stroke(paths);
     g.restore();
   }
 
@@ -507,7 +519,7 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
   }
 
   // Farms, mills, castles and shrines between the towns, by the look of the nearest one. All invented.
-  if (options.year !== undefined && W / S > 9000) {
+  if (options.year !== undefined && close > 40000) {
     const year = options.year, edge = 90 * I, shore = trace(geo.land, view, { x: view.left - edge, y: view.top - edge, w: view.width + edge * 2, h: view.height + edge * 2 }, 4.5, 2.8, true);
     scatter({ x: view.left - 60 * I, y: view.top - 60 * I, w: view.width + 120 * I, h: view.height + 120 * I }, 74 * I, 1500, (x, y, r) => {
       if (r(0) > 0.42 || geo.cleared?.(x / W, y / W)) return;
@@ -524,7 +536,7 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
 
   // Ships off the larger ports.
   for (const t of near) {
-    if (t.pop < 25000 || t.picture) continue;
+    if (t.pop < 25000 || t.picture || close < FAR || hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 21) > (close > 40000 ? 0.7 : 0.35)) continue;
     const start = hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 9) * Math.PI * 2;
     for (let i = 0; i < 12; i++) {
       const a = start + (i * Math.PI) / 6, x = t.dx + Math.cos(a) * (t.r + 30 * S), y = t.dy + Math.sin(a) * (t.r + 22 * S);
@@ -562,9 +574,9 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
     if (screen < s.from) continue;
     const size = s.size * layout.scale * clamp((screen / 9000) ** 0.42, 0.62, 2.1), x = mercX(s.lng), y = mercY(s.lat) * W, reach = size * s.text.length * 0.62;
     if (reach * 2 > W * 0.5 || y < view.top - reach || y > view.top + view.height + reach) continue;
-    for (const turn of [-1, 0, 1]) { const at = (x + turn) * W; if (at > view.left - reach && at < view.left + view.width + reach) writeName(g, s.text, at, y, size, WATER_FONT, { italic: true, spacing: size * 0.2, angle: s.lean, bow: s.bow, unit: u, strength: options.lit ? 0.6 : 0.78, ink: options.lit ? '#a9c4d8' : '#143645', glow: options.lit ? 'rgba(6,10,24,.8)' : 'rgba(178,214,214,.55)' }); }
+    for (const turn of [-1, 0, 1]) { const at = (x + turn) * W; if (at > view.left - reach && at < view.left + view.width + reach) writeName(g, s.text, at, y, size, TOWN_FONT, { italic: true, spacing: size * 0.2, angle: s.lean, bow: s.bow, unit: u, strength: options.lit ? 0.6 : 0.78, ink: options.lit ? '#a9c4d8' : '#143645', glow: options.lit ? 'rgba(6,10,24,.8)' : 'rgba(178,214,214,.55)' }); }
   }
-  if (options.names) for (const m of geo.names ?? []) writeName(g, m.text, m.x * W, m.y * W, 30 * m.size * grown, WATER_FONT, { italic: true, spacing: 2.4 * m.size * grown, angle: m.angle, unit: u });
+  if (options.names) for (const m of geo.names ?? []) writeName(g, m.text, m.x * W, m.y * W, 30 * m.size * grown, TOWN_FONT, { italic: true, spacing: 2.4 * m.size * grown, angle: m.angle, unit: u });
   if (options.names) for (const t of near) if (t.label) writeName(g, t.name, t.label.x, t.label.y, t.label.size, layout.font, { unit: u, strength: options.strength, pale: options.lit });
   return out;
 }

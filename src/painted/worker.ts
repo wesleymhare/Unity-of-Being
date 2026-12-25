@@ -4,7 +4,7 @@
  */
 import { loadAtlas, type Atlas } from './geography.ts';
 import type { Mark } from './marks.ts';
-import { layoutTowns, paintGround, paintPlaces, type Layout } from './render.ts';
+import { layoutTowns, paintGround, paintPlaces, TOWN_FONT, type Layout } from './render.ts';
 import { makeAllStamps, type AllStamps as Stamps } from './variety.ts';
 import { finish, LETTERING, PLAIN, type Dress } from './looks.ts';
 import { stretch, tileView, townIcon, townScale } from './tile.ts';
@@ -14,7 +14,6 @@ export interface Job { id: number; /** Which version of the hand-painted marks t
 export type Request = { type: 'start'; base: string } | { type: 'paint'; job: Job } | { type: 'cancel'; id: number } | { type: 'marks'; marks: Mark[] };
 export type Reply = { id: number; bitmap: ImageBitmap } | { id: number; error: string };
 
-const FONT = "'Almendra', 'IM Fell', 'Palatino Linotype', Georgia, serif";
 const scope = self as unknown as { postMessage: (message: Reply, transfer?: Transferable[]) => void; fonts?: FontFaceSet; onmessage: ((event: MessageEvent<Request>) => void) | null };
 
 let ready: Promise<{ atlas: Atlas; stamps: Stamps }> | null = null;
@@ -27,8 +26,8 @@ const layouts = new Map<string, Layout>();
 
 async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
   try {
-    // Towns in Almendra, waters in Fell italic (docs/PAINTED.md, "Lettering and borders").
-    const faces = [new FontFace('Almendra', `url(${base}fonts/almendra.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english-italic.woff2)`, { style: 'italic' })];
+    // Towns in Fell, waters in its italic (docs/PAINTED.md, "Lettering and borders").
+    const faces = [new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english-italic.woff2)`, { style: 'italic' })];
     for (const face of await Promise.all(faces.map((f) => f.load()))) scope.fonts?.add(face);
   } catch (error) {
     console.warn('Map font not loaded', error);
@@ -46,7 +45,7 @@ function paint(job: Job, atlas: Atlas, stamps: Stamps): ImageBitmap {
     // Boxes (design pixels) where polity names will sit, which town names avoid.
     const s = stretch(job.z);
     const reserved = atlas.realmNames(job.year, view.world / s).map(([x, y, w, h]): [number, number, number, number] => [x * view.world - w * s, y * view.world - h * s, x * view.world + w * s, y * view.world + h * s]);
-    layout = layoutTowns(atlas.towns(job.year, marks), view.world, FONT, townScale(job.z), reserved, townIcon(job.z), letters);
+    layout = layoutTowns(atlas.towns(job.year, marks), view.world, TOWN_FONT, townScale(job.z), reserved, townIcon(job.z), letters);
     if (layouts.size > 24) layouts.delete(layouts.keys().next().value as string);
     layouts.set(key, layout);
   }

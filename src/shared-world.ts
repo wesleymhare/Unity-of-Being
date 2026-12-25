@@ -40,9 +40,9 @@ export function townsAt(towns: Record<string, StreetTown> | undefined, year: num
   for (const t of Object.values(towns ?? {})) { const last = out.get(t.h); if (t.y <= year && (!last || last.y < t.y)) out.set(t.h, t); }
   return out;
 }
-/** Lays a world's Street cities over a year's people and wealth per listed hex, in place. */
+/** Lays a world's Street cities over a year's people and wealth per listed hex, in place. `figures` starts with people: a founded city adds its own, and wealth follows. */
 export function layTowns(board: Board, year: number, towns: Record<string, StreetTown> | undefined, ...figures: Float64Array[]): void {
-  for (const [h, t] of townsAt(towns, year)) { const s = board.slot[h]; if (s >= 0) for (const f of figures) f[s] *= t.f; }
+  for (const [h, t] of townsAt(towns, year)) { const s = board.slot[h]; if (!(s >= 0)) continue; const by = t.p === undefined ? t.f : 1 + t.p / Math.max(1, figures[0][s]); for (const f of figures) f[s] *= by; }
 }
 /** A game on hold takes in what was built since. Returns how many cities changed. */
 export function takeTowns(game: Playable, written: Record<string, StreetTown> | undefined, now: Record<string, StreetTown> | undefined, year: number): number {

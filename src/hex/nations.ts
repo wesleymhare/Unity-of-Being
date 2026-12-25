@@ -8,7 +8,7 @@ import { eraAt, eraLabel } from '../history-eras';
 import { type Board, type PolityRecord } from './board-data.ts';
 import { tileEconomy } from './research.ts';
 import { sheetFigures } from './armies.ts';
-import { citiesAt, type EraCity } from './cities.ts';
+import { citiesWith, type EraCity } from './cities.ts';
 import { depositsAt, layDeposits } from './deposits.ts';
 import { tileYields, type TileYields } from './yields.ts';
 import { loadHex, populationFor } from './store.ts';
@@ -71,7 +71,7 @@ export async function loadNations(base: string, year: number, records: PolityRec
   const ids = new Map([...groups.keys()].map((key, i) => [key, i + 1])), holder = new Int32Array(board.size), armies = new Map<number, number>();
   for (let t = 0; t < board.size; t++) if (owners[t] >= 0) holder[t] = ids.get(records[owners[t]].q || records[owners[t]].n)!;
   for (const [key, { seed }] of groups) if (seed.troops !== undefined) armies.set(ids.get(key)!, seed.troops);
-  const cities = citiesAt(data.cityTiles, year);
+  const cities = citiesWith(data.cityTiles, year, branch?.towns);
   const yields = tileYields(board, { year, strength: eraAt(year)?.strength ?? 1, people: economy.people, food: data.food, production: data.production, holder, armies,
     cities: cities.map((c) => ({ s: board.slot[c.h], people: economy.people[board.slot[c.h]] ?? 0, great: c.great })),
     deposits: depositsAt(layDeposits(board), year) });

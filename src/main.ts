@@ -3319,6 +3319,7 @@ map.on('load', async () => {
     link.world = {
       towns: () => editUi?.branch()?.towns,
       any: () => editUi?.world() ?? false,
+      know: async (at) => (await import('./world-brief')).worldBrief(BASE, at, polityProps as never, editUi?.branch() ?? null),
       keep: (place, town) => editUi?.keepTown(place, town),
       show: (at, zoom) => { stopPlaying(); setYear(at.year); map.jumpTo({ center: [at.lng, at.lat], zoom }); writeHash(); },
     };

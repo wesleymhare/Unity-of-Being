@@ -21,7 +21,7 @@ export type Mark =
   | (Brushed & { k: 'land' | 'sea' | 'lake' | 'clear' })
   | (Shared & { k: 'river' | 'road' | 'wall' })
   | (Shared & { k: 'stamp'; g: string; s: number; f?: 1 })
-  | (Shared & { k: 'town'; g: StyleName; z: SizeName; h?: ShapeName; t?: string })
+  | (Shared & { k: 'town'; g: StyleName; z: SizeName; h?: ShapeName; t?: string; /** People, for a city built in Street (view.ts). */ n?: number; /** Takes the place of the map's own town there. */ over?: true })
   | (Shared & { k: 'name'; t: string; s: number; a?: number });
 
 export const MAX_MARKS = 3000;
@@ -189,7 +189,10 @@ export function withMarks(geo: Geography, all: Mark[], year: number): Geography 
 const POP: Record<SizeName, number> = { post: 1200, hamlet: 5000, village: 15000, town: 40000, burg: 70000, city: 300000, great: 2000000, mega: 8000000, giga: 24000000 };
 /** The year's towns with the painted ones added, and those on cleared ground taken away. */
 export function townsWith(towns: Town[], geo: Geography, all: Mark[], year: number): Town[] {
-  const own = all.flatMap((m): Town[] => (m.k === 'town' && (m.y === undefined || m.y <= year) ? [{ name: m.t ?? '', x: mercX(m.p[0]), y: mercY(m.p[1]), pop: POP[m.z], style: m.g, shape: m.h ?? 'round', own: true }] : []));
+  const own = all.flatMap((m): Town[] => (m.k === 'town' && (m.y === undefined || m.y <= year) ? [{ name: m.t ?? '', x: mercX(m.p[0]), y: mercY(m.p[1]), pop: m.n ?? POP[m.z], style: m.g, shape: m.h ?? 'round', own: true }] : []));
+  const over = all.flatMap((m) => (m.k === 'town' && m.over && (m.y === undefined || m.y <= year) ? [{ x: mercX(m.p[0]), y: mercY(m.p[1]), f: m.n }] : []));
+  // A city built up in Street keeps the map's figure times what was built, unless it was founded there.
+  for (const o of over) { const i = towns.findIndex((t) => !t.picture && Math.hypot(t.x - o.x, t.y - o.y) < 2e-4), mine = own.find((t) => t.x === o.x && t.y === o.y); if (i < 0 || !mine) continue; if (o.f !== undefined && o.f <= 5) mine.pop = towns[i].pop * o.f; towns = towns.filter((_, n) => n !== i); }
   return [...(geo.cleared ? towns.filter((t) => !geo.cleared!(t.x, t.y)) : towns), ...own];
 }
 

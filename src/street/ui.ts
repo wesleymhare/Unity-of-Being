@@ -12,8 +12,11 @@ import { PLANS, copied, keepPlans, laid, ownPlans, packsIn, turned as turnedPlan
 import { LAWS, RANKS, TAXES, pleaNow, pleaText } from './civic.ts';
 import { ROWS, ladder, sheets, type Row, type Sheet } from './cheat.ts';
 import { icon, type IconName } from './icons.ts';
-import { placeOf, placesAt } from './places.ts';
-import { link, placeKey, readPlace, yearText } from './link.ts';
+import { placeOf, placesAt, worldPeople, type Place } from './places.ts';
+import { cityTown, develop, type Stat } from './plan.ts';
+import type { Brief } from '../world-brief.ts';
+import { fmtYield } from '../hex/yields.ts';
+import { link, placeKey, readPlace, yearText, type Visit } from './link.ts';
 import { SIZE, Town, type Before, type Building, type Survey, type Tile } from './town.ts';
 import { Traffic } from './traffic.ts';
 import { createView, type StreetView } from './view.ts';
@@ -25,10 +28,10 @@ const KEY = 'uob-street', HOUR = 'uob-street-hour';
 const PACE = [0, 1500, 700, 300];
 /** Seconds the sun takes to go round while time passes, at normal speed. */
 const ROUND = 300;
-const HINTS = ['Pick Roads and drag to lay a street', 'Pick Homes and paint houses beside it', 'Add Commercial and Industry for money and jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time', 'Open the town hall for taxes, by-laws and what people ask for'];
-const GROUP_ICONS: Record<Group, IconName> = { Roads: 'road', Homes: 'home', Commercial: 'shop', Industry: 'factory', Services: 'service', Utilities: 'bolt', Parks: 'park', 'City art': 'art', Farm: 'farm', Nature: 'leaf', Terrain: 'hill', Bulldoze: 'dozer' };
+const HINTS = ['Quickest: pick Zoning and drag over open land. It lays its own streets', 'Pick Themes and drag over part of a town to change its style', 'Or go piece by piece: pick Roads and drag to lay a street', 'Pick Homes and paint houses beside it', 'Add Commercial and Industry for money and jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time', 'Open the town hall for taxes, by-laws and what people ask for'];
+const GROUP_ICONS: Record<Group, IconName> = { Zoning: 'map', Themes: 'rooms', Roads: 'road', Homes: 'home', Commercial: 'shop', Industry: 'factory', Services: 'service', Utilities: 'bolt', Parks: 'park', 'City art': 'art', Farm: 'farm', Nature: 'leaf', Terrain: 'hill', Bulldoze: 'dozer' };
 const TAB_ICONS: Record<HandTab, IconName> = { Walls: 'walls', Doors: 'door', Floors: 'floor', Roofs: 'roof', Furniture: 'sofa', Garden: 'flower' };
-const RING: Record<string, string> = { Move: '#3f7fc4', Roads: '#5b6873', Homes: '#3f9a3a', Commercial: '#1f8fa8', Industry: '#8a7020', Services: '#3f7fc4', Utilities: '#d2920a', Parks: '#23906c', 'City art': '#c25f86', Farm: '#a8762a', Nature: '#5c9a2e', Terrain: '#8a7358', Bulldoze: '#c2503c', Rooms: '#3f7fc4', Walls: '#c96a2c', Doors: '#23906c', Floors: '#a8762a', Roofs: '#c2503c', Furniture: '#7a66c9', Garden: '#5c9a2e', Remove: '#c2503c' };
+const RING: Record<string, string> = { Move: '#3f7fc4', Zoning: '#23906c', Themes: '#7a5bb0', Roads: '#5b6873', Homes: '#3f9a3a', Commercial: '#1f8fa8', Industry: '#8a7020', Services: '#3f7fc4', Utilities: '#d2920a', Parks: '#23906c', 'City art': '#c25f86', Farm: '#a8762a', Nature: '#5c9a2e', Terrain: '#8a7358', Bulldoze: '#c2503c', Rooms: '#3f7fc4', Walls: '#c96a2c', Doors: '#23906c', Floors: '#a8762a', Roofs: '#c2503c', Furniture: '#7a66c9', Garden: '#5c9a2e', Remove: '#c2503c' };
 const DRAWN: Record<string, string> = {
   road: '<path d="M14 40 22 6h12l8 34z" fill="#6b6862" stroke="#44525e" stroke-width="2"/><path d="M28 9v6m0 5v7m0 5v7" stroke="#f3e8c4" stroke-width="2.6"/>',
   bulldoze: '<path d="M8 25h7l3-11h13l4 11h6v7H8z" fill="#e0a63c" stroke="#44525e" stroke-width="2"/><path d="M21 17h8l2 8H19z" fill="#8fb0b4"/><rect x="7" y="31" width="32" height="9" rx="4.5" fill="#4a4640" stroke="#44525e" stroke-width="2"/><path d="M41 21q6 9 8 19h-8z" fill="#b9ad97" stroke="#44525e" stroke-width="2"/>',
@@ -123,6 +126,7 @@ function build(): (on: boolean, way: Way) => void {
       <h3>This town</h3>
       <p>Saved in this browser as you build.</p><p><button type="button" id="st-photo">Take a picture</button> <button type="button" id="st-hide">Hide the buttons</button></p><p><button type="button" id="st-export">Save a copy</button> <button type="button" id="st-import">Open a copy</button><input id="st-file" type="file" accept=".json,application/json" hidden></p>
     </div>
+    <div class="st-card" id="st-brief" role="dialog" aria-modal="true" aria-labelledby="st-brief-name" hidden></div>
     <div class="st-card" id="st-packs" hidden></div>
     <div class="st-card" id="st-hall" role="dialog" aria-label="Town hall" hidden></div>
     <div class="st-card" id="st-tip" role="tooltip" hidden></div>
@@ -357,22 +361,23 @@ function build(): (on: boolean, way: Way) => void {
   async function findPlace(): Promise<void> {
     const place = town.setAt, read = readPlace(place); at = null; worked = false; showPlace();
     if (!read) return;
+    if (town.spot) { at = { ...town.spot, name: read.name, year: read.year }; showPlace(); return; }
     try { const city = (await placesAt(read.year)).find((c) => c.name === read.name); if (city && town.setAt === place) { at = { h: city.h, name: city.name, lng: city.lng, lat: city.lat, year: read.year }; showPlace(); } }
     catch (error) { console.warn('Street: the town was not found on the map', error); }
   }
   /** The city and year this town is, and the same place and date in the other modes. */
   function showPlace(): void {
     $('#st-world').innerHTML = at ? `<p>${escape(at.name)} in ${yearText(at.year)}. See it in</p><div role="group" aria-label="See this city in"><button type="button" data-see="grand">Strategy</button><button type="button" data-see="turns">Tiles</button><button type="button" data-see="learn">Polities</button></div>`
-      : '<p>Not on the world map yet.</p><div><button type="button" data-see="">Choose its city</button></div>';
+      : '<p>Not on the world map yet.</p><div><button type="button" data-see="">Choose its city</button><button type="button" data-see="turns" title="Pick a tile there, then Found a city here">Found a new one</button></div>';
   }
   $('#st-world').addEventListener('click', (e) => { const see = (e.target as HTMLElement).dataset.see; if (see === undefined) return; if (see) link.enter?.(see as 'grand' | 'turns' | 'learn'); else { toggleSheet(true); $('#st-city').focus(); } });
   link.leave = () => {
     if (!at) return null;
     const place = placeKey(at.name, at.year), known = !!link.world?.towns()?.[place];
     // What was built is measured against the finished town Street hands out for that land and age.
-    const usual = Town.sample(town.site, town.seed, town.style).totals().people || 1, t = town.totals(), f = Math.max(0.5, Math.min(5, Math.round((t.people / usual) * 100) / 100));
+    const usual = (town.world ? cityTown(town.site, town.seed, town.style, town.world, town.name, briefed) : Town.sample(town.site, town.seed, town.style)).totals().people || 1, t = town.totals(), f = Math.max(0.5, Math.min(5, Math.round((t.people / usual) * 100) / 100));
     // A city only looked at is not written down.
-    if (worked || known || done.length || Math.abs(f - 1) > 0.02) link.world?.keep(place, { n: town.name, h: at.h, y: at.year, f, mood: t.approval, lng: at.lng, lat: at.lat });
+    if (worked || known || done.length || Math.abs(f - 1) > 0.02) link.world?.keep(place, { n: town.name, h: at.h, y: at.year, f: town.spot ? 1 : f, mood: t.approval, lng: at.lng, lat: at.lat, ...(town.spot ? { p: worldPeople(t.people) } : {}), ...(town.mostly() ? { s: town.mostly() } : {}) });
     return at;
   };
   $('#st-put').addEventListener('click', () => {
@@ -382,16 +387,55 @@ function build(): (on: boolean, way: Way) => void {
     if (keptTowns().includes(place)) { $('#st-when').textContent = `You already have a town at ${place}.`; return; }
     town.setAt = place; town.version++; save(); void findPlace().then(() => { worked = true; }); toggleSheet(false); tell(`${town.name} now stands at ${place}`);
   });
+  // ---- A city Street has no map of ------------------------------------------------------------------------
+  /** Districts of the city that is open, for measuring what was built against how it began. */
+  let briefed: string[] = [];
+  const briefBox = $('#st-brief'), many = (n: number): string => (n >= 1e6 ? `${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)} million` : thousands(n >= 1e4 ? Math.round(n / 1000) * 1000 : n));
+  /** A town kept here opens at once. For any other city, says what the world knows about it and lets the player choose how to begin. */
+  async function ask(v: Visit): Promise<void> {
+    if (v.name) { const key = placeKey(v.name, v.year); if (key === town.setAt || keptTowns().includes(key)) { goTo(key, () => Town.wild('temperate', 1)); return; } }
+    briefBox.hidden = false; briefBox.innerHTML = `<h3 id="st-brief-name">${escape(v.name || 'A new city')}, ${yearText(v.year)}</h3><p>Looking it up in the other modes…</p>`;
+    const [p, b] = await Promise.all([placeOf(v, v.year), link.world ? link.world.know(v).catch((error) => { console.error('Street: the world was not read', error); return null; }) : null]);
+    if (briefBox.hidden) return;
+    briefBox.innerHTML = briefHtml(v, p, b); briefBox.querySelector<HTMLElement>(v.name ? '[data-begin]' : 'input')?.focus();
+    briefBox.onclick = (e) => {
+      const how = (e.target as HTMLElement).closest<HTMLElement>('[data-begin]')?.dataset.begin; if (!how) return;
+      if (how === 'no') { briefBox.hidden = true; return; }
+      const field = briefBox.querySelector<HTMLInputElement>('input'), name = v.name || field!.value.trim().replace(/,/g, '').slice(0, 40);
+      if (!name) { field!.focus(); return; }
+      if (!v.name && (keptTowns().includes(placeKey(name, v.year)) || cities.some((c) => c.name === name))) { briefBox.querySelector('#st-brief-why')!.textContent = 'There is a city of that name already.'; return; }
+      briefBox.hidden = true; briefed = b?.districts.map((d) => d.kind) ?? [];
+      goTo(placeKey(name, v.year), () => {
+        const people = v.name ? b?.people || 15000 : 3000, t = how === 'whole' ? cityTown(p.site, p.seed, p.style, people, name, briefed) : Town.wild(p.site, p.seed);
+        t.style = p.style; t.name = name; t.world = v.name ? people : 0; if (!v.name) t.spot = { h: b?.h ?? v.h ?? 0, lng: v.lng, lat: v.lat }; return t;
+      });
+      worked = true;
+    };
+  }
+  function briefHtml(v: Visit, p: Place, b: Brief | null): string {
+    const row = (k: string, text: string | number): string => `<div><dt>${k}</dt><dd>${text}</dd></div>`, part = (mode: string, name: IconName, rows: string): string => `<section><h4>${icon(name)}${mode}</h4><dl>${rows}</dl></section>`;
+    const chips = b?.resources.length ? b.resources.map((r) => `<i class="st-chip" style="--c:${r.colour}">${escape(r.name)}</i>`).join('') : 'None on record';
+    return `<button type="button" class="st-close" data-begin="no" aria-label="Close">×</button><h3 id="st-brief-name">${v.name ? `${escape(v.name)}, ${yearText(v.year)}` : `Found a city, ${yearText(v.year)}`}</h3>
+      <p>${v.name ? `Street has no map of ${escape(v.name)}.` : 'No city stands here.'} ${b ? `This is what the rest of the world says about ${v.name ? 'it' : 'the land'}:` : 'The other modes could not be read just now, so only its climate and age are known.'}</p>
+      ${b ? `<div class="st-brief-grid">
+        ${part('Biomes', 'leaf', row('Climate', escape(b.land.climate)) + row('Region', escape(b.land.region)) + row('Land', escape(b.land.terrain)) + row('Water', b.land.water))}
+        ${part('Strategy', 'shield', b.holder ? row('Held by', `<i class="st-dot" style="background:${b.holder.colour}"></i>${escape(b.holder.name)}`) + row('Its people', many(b.holder.people)) + row('Its troops', b.holder.troops ? many(b.holder.troops) : 'Not known') + row('Age', escape(b.holder.tech)) : row('Held by', 'No one on record'))}
+        ${part('Tiles', 'bars', row('Food', fmtYield(b.tile.food)) + row('Production', fmtYield(b.tile.production)) + row('Luxuries', fmtYield(b.tile.luxuries)) + row('People near', many(b.tile.people)))}
+        ${part('City', 'home', (v.name ? row('People', `${many(b.people)}${b.recorded ? '' : ', a guess'}`) : '') + row('Districts', b.districts.length ? escape([...new Set(b.districts.map((d) => d.name))].join(', ')) : v.name ? 'None beyond its own tile' : 'None yet') + row('Resources', chips))}
+      </div><p class="st-tip">Climate, land and holder are from the sources${b.recorded ? ', and so is the number of people' : ''}. Yields, troops and districts are the game’s estimates.</p>` : ''}
+      ${v.name ? '' : `<p><label>Name <input type="text" maxlength="40" value="" placeholder="Name your city"></label></p>`}<p id="st-brief-why" role="status"></p>
+      <p class="st-brief-do"><button type="button" class="st-main" data-begin="whole">${v.name ? 'Build it from this' : 'Lay out a small town'}</button> <button type="button" data-begin="empty">Start on empty land</button></p>
+      <p class="st-tip">${v.name ? `The layout is invented. The size${b?.districts.length ? ', districts' : ''}, age and climate are ${escape(v.name)}’s.` : 'It becomes a city in Tiles, Painted and Strategy too.'}</p>`;
+  }
   /** Opens on the city another mode asked for. */
   async function answerVisit(): Promise<void> {
     const v = link.wanted; if (!v) return; link.wanted = null;
-    try { const p = await placeOf(v, v.year); goTo(placeKey(p.name, p.year), () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); }
-    catch (error) { console.error('Street: the town was not made', error); tell('That city could not be opened. Check the connection and try again'); }
+    try { await ask(v); } catch (error) { console.error('Street: the town was not made', error); tell('That city could not be opened. Check the connection and try again'); }
   }
   $('#st-places').addEventListener('submit', async (e) => {
     e.preventDefault(); const wanted = $<HTMLInputElement>('#st-city').value.trim().toLowerCase(), city = cities.find((c) => c.name.toLowerCase() === wanted) ?? (wanted ? cities.find((c) => c.name.toLowerCase().startsWith(wanted)) : undefined);
     if (!city) { $('#st-when').textContent = wanted ? 'No city of that name on the map in this year.' : 'Type the name of a city.'; return; }
-    try { const p = await placeOf(city, citiesOf); goTo(placeKey(p.name, p.year), () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); } catch (error) { console.error('Street: the town was not made', error); $('#st-when').textContent = 'That town could not be made. Check the connection and try again.'; }
+    try { toggleSheet(false); await ask({ name: city.name, lng: city.lng, lat: city.lat, year: citiesOf, h: city.h }); } catch (error) { console.error('Street: the town was not made', error); $('#st-when').textContent = 'That town could not be made. Check the connection and try again.'; }
   });
   $('#st-towns').addEventListener('click', (e) => { const p = (e.target as HTMLElement).dataset.town; if (p !== undefined) goTo(p, () => Town.sample('temperate', 4)); });
 
@@ -467,7 +511,7 @@ function build(): (on: boolean, way: Way) => void {
 
   // ---- Pictures and trays --------------------------------------------------------------------------------
   const pictures = new Map<string, string>();
-  const models = (it: Item): { models: string[]; big?: string[] } => dressed(it, town.style), picture = (it: Item): string => { const m = models(it); return it.zone ? m.big?.[0] ?? m.models[0] : m.models[0]; };
+  const models = (it: Item): { models: string[]; big?: string[] } => dressed(it, town.style), picture = (it: Item): string => { const m = models(it); if (it.shown) return it.shown; return it.zone ? m.big?.[0] ?? m.models[0] : m.models[0]; };
   function paintPictures(names: string[]): void { const missing = names.filter((n) => !pictures.has(n)); if (missing.length) for (const [n, url] of view.portraits(missing)) pictures.set(n, url); }
   const image = (name: string): string => `<img src="${pictures.get(name)}" alt="" draggable="false">`;
   const badge = (pack?: string): string => (pack ? `<i class="st-badge" title="${packOf(pack).name} pack">${owns(pack) ? '★' : '🔒'}</i>` : '');
@@ -476,7 +520,7 @@ function build(): (on: boolean, way: Way) => void {
     tool = next; view.mark([], true); if (next) meet(null);
     canvas.classList.toggle('st-building', !!tool || !!piece || razing);
     press('#st-items [data-item]', (b) => b.dataset.item === tool?.id);
-    about.innerHTML = tool ? `<b>${dressed(tool, town.style).name}</b><span>${dressed(tool, town.style).note}</span><ul><li>${thousands(tool.cost)} each${tool.size === 2 ? ', 2 by 2 tiles' : ''}</li>${figures(tool).map((r) => `<li>${r}</li>`).join('')}</ul>` : '';
+    about.innerHTML = tool ? `<b>${dressed(tool, town.style).name}</b><span>${dressed(tool, town.style).note}</span><ul><li>${tool.plan ? 'You pay for what it builds' : tool.theme !== undefined ? 'Free' : `${thousands(tool.cost)} each`}${tool.size === 2 ? ', 2 by 2 tiles' : ''}</li>${figures(tool).map((r) => `<li>${r}</li>`).join('')}</ul>` : '';
   }
   let everyAge = false;
   /** What a search finds in every group, by name, note and what it does. */
@@ -486,12 +530,12 @@ function build(): (on: boolean, way: Way) => void {
     const found = sought ? search(sought) : ITEMS.filter((i) => i.group === group && offered(i, town.style, everyAge));
     tray.hidden = !group && !sought; options.innerHTML = head.innerHTML = ''; title.textContent = sought ? 'Found' : group ?? ''; noTip();
     if (group || sought) {
-      paintPictures(found.filter((i) => i.models.length).map(picture));
+      paintPictures(found.filter((i) => i.models.length || i.shown).map(picture));
       // The panel's tabs are the ages; what the tool does beside them sits in its own box.
       if (group && ZONED.includes(group)) { head.innerHTML = STYLES.map((p) => `<button type="button" data-style="${p.id}" aria-pressed="${town.style === p.id}"${'when' in p ? ` title="${p.when}. ${escape(p.note)}"` : ''}>${p.name}${PACKS.some((q) => q.id === p.id) ? badge(p.id) : ''}</button>`).join(''); options.innerHTML = '<b>Whole town</b><button type="button" data-retell="1" title="Turn every building in town into its match in this style">Rebuild all</button>'; }
       else if (group && ITEMS.some((i) => i.age && i.group === group)) head.innerHTML = `<button type="button" data-every="" aria-pressed="${!everyAge}">${ageOf(town.style)?.name ?? 'Today'}</button><button type="button" data-every="1" aria-pressed="${everyAge}">Every age</button>`;
       if (!found.length) items.innerHTML = '<p class="st-empty">Nothing by that name. Try “water”, “park” or “church”.</p>'; else
-      items.innerHTML = found.map((i) => `<button type="button" data-item="${i.id}" aria-label="${escape(dressed(i, town.style).name)}, ${i.cost}" ${i.colour ? `style="--zone:${i.colour}"` : ''}>${MARK}${badge(i.pack)}${i.models.length ? image(picture(i)) : drawn(i.id)}</button>`).join('');
+      items.innerHTML = found.map((i) => `<button type="button" data-item="${i.id}" aria-label="${escape(dressed(i, town.style).name)}, ${i.cost}" ${i.colour ? `style="--zone:${i.colour}"` : ''}>${MARK}${badge(i.pack)}${i.models.length || i.shown ? image(picture(i)) : drawn(i.id)}${i.shown ? `<em>${escape(i.name)}</em>` : ''}</button>`).join('');
       items.scrollLeft = 0;
     }
     pick(sought ? null : found[0] ?? null);
@@ -586,7 +630,7 @@ function build(): (on: boolean, way: Way) => void {
   function tipFor(b: HTMLElement): void {
     const d = b.dataset; let name = '', note = '', cost = '', run = ''; const facts: string[] = [];
     if (d.item) {
-      const it = item(d.item), words = dressed(it, town.style); name = words.name; note = words.note; cost = thousands(it.cost); if (it.upkeep) run = `${it.upkeep} a day to run`;
+      const it = item(d.item), words = dressed(it, town.style); name = words.name; note = words.note; cost = it.plan ? 'what it builds' : thousands(it.cost); if (it.upkeep) run = `${it.upkeep} a day to run`;
       if (it.homes) facts.push(`Homes for ${it.homes}`); if (it.jobs) facts.push(`${it.jobs} jobs`); if (it.size === 2) facts.push('2 by 2 tiles'); facts.push(...figures({ ...it, upkeep: 0 }));
     } else if (d.piece) { const h = handItem(d.piece); name = h.name; note = NOTES[h.tab]; }
     else if (d.plan) { const p = [...PLANS, ...ownPlans()].find((x) => x.id === d.plan); if (!p) return; name = p.name; note = p.note; }
@@ -628,6 +672,15 @@ function build(): (on: boolean, way: Way) => void {
   // ---- Building the town ---------------------------------------------------------------------------------
   const did = (step: Step, again: boolean): void => { done.push(step); if (done.length > 60) done.shift(); if (!again) undone.length = 0; };
   function apply(id: string, tiles: Tile[], again = false): void {
+    const { plan, theme } = item(id);
+    if (plan || theme !== undefined) {
+      let n = 0, cost = 0, why = '';
+      const was = town.change(() => { if (plan) ({ done: n, cost, why } = develop(town, plan as Stat, tiles)); else n = town.theme(theme!, tiles); });
+      if (!n) { tell(why || 'It already looks like that'); return; }
+      was.cost = cost; did({ was, again: () => apply(id, tiles, true) }, again);
+      tell(why ? `${why}. The rest was not built` : plan ? `${item(id).name}: ${thousands(cost)} spent. Building has begun` : `That area is now ${item(id).name}`);
+      view.refresh(); stats(); return;
+    }
     const was = town.before(id, tiles), { done: n, cost, why } = town.use(id, tiles);
     if (!n) { if (why) tell(why); return; }
     was.cost = cost; did({ was, again: () => apply(id, tiles, true) }, again);
@@ -638,7 +691,7 @@ function build(): (on: boolean, way: Way) => void {
   const redo = (): void => { undone.pop()?.again(); };
   /** Streets run in an L; everything else that repeats fills a box. */
   function stretch(it: Item, a: Tile, b: Tile): Tile[] {
-    const single = it.size === 2 || !(it.zone || it.id === 'road' || it.id === 'bulldoze' || ['Nature', 'Terrain'].includes(it.group) || ['wheat', 'greens', 'vines'].includes(it.id));
+    const single = it.size === 2 || !(it.zone || it.plan || it.theme !== undefined || it.id === 'road' || it.id === 'bulldoze' || ['Nature', 'Terrain'].includes(it.group) || ['wheat', 'greens', 'vines'].includes(it.id));
     if (single) return [corner(it, b)];
     const out: Tile[] = [], dx = Math.sign(b.x - a.x), dy = Math.sign(b.y - a.y);
     if (it.id === 'road') {
@@ -655,7 +708,7 @@ function build(): (on: boolean, way: Way) => void {
   const foot = (it: Item, tiles: Tile[]): Tile[] => (it.size === 2 && tiles.length === 1 ? [0, 1, 2, 3].map((i) => ({ x: tiles[0].x + (i % 2), y: tiles[0].y + (i >> 1) })) : tiles);
   function preview(a: Tile, b: Tile): void {
     if (!tool) return;
-    const tiles = stretch(tool, a, b), good = tool.id !== 'bulldoze' && tiles.some((t) => !town.blocked(tool!.id, t.x, t.y));
+    const tiles = stretch(tool, a, b), good = tool.theme !== undefined || (tool.id !== 'bulldoze' && tiles.some((t) => !town.blocked(tool!.id, t.x, t.y)));
     view.mark(foot(tool, tiles), good, tiles.length === 1 ? tool : undefined, town.facing(tiles[0].x, tiles[0].y, tool.size));
   }
 

@@ -116,15 +116,16 @@ export function paintGround(g: G, t: Town, cx: number, cy: number, px: number, m
   });
   // ---- Streets: pavement, then the roadway, then what is laid or painted on it ----
   const links = (x: number, y: number): boolean[] => [t.isRoad(x, y - 1), t.isRoad(x + 1, y), t.isRoad(x, y + 1), t.isRoad(x - 1, y)];
-  const road = (x: number, y: number): boolean => t.isRoad(x, y), laid = STREETS[ageOf(t.style)?.street ?? 'asphalt'];
+  const road = (x: number, y: number): boolean => t.isRoad(x, y), laidAt = (x: number, y: number): (typeof STREETS)[keyof typeof STREETS] => STREETS[ageOf(t.styleOn(x, y))?.street ?? 'asphalt'];
   each((x, y) => {
     if (!road(x, y)) return;
-    const bridge = t.ground[y * SIZE + x] === BRIDGE;
+    const laid = laidAt(x, y), bridge = t.ground[y * SIZE + x] === BRIDGE;
     if (laid.edge) { g.fillStyle = laid.edge; g.fillRect(x - 0.022, y - 0.022, 1.044, 1.044); }
     g.fillStyle = bridge ? '#c0925c' : laid.walk; g.fillRect(x, y, 1.001, 1.001);
   });
   each((x, y) => {
     if (!road(x, y)) return;
+    const laid = laidAt(x, y);
     if (!laid.slab) {
       // Trodden earth: a ragged edge of grass, and stones.
       for (let k = 0; k < 14; k++) { const u = hash(x, y, 300 + k), v = hash(x, y, 330 + k), tone = hash(x, y, 360 + k); g.fillStyle = tone < 0.4 ? 'rgba(122,92,56,.3)' : tone < 0.8 ? 'rgba(226,196,146,.32)' : 'rgba(110,142,70,.55)'; g.beginPath(); g.ellipse(x + u, y + v, 0.03 + tone * 0.05, 0.02 + tone * 0.03, u * 3, 0, 7); g.fill(); }
@@ -134,8 +135,9 @@ export function paintGround(g: G, t: Town, cx: number, cy: number, px: number, m
     for (let k = 0; k < n; k++) { g.beginPath(); g.moveTo(x + k / n, y); g.lineTo(x + k / n, y + 1); g.moveTo(x, y + k / n); g.lineTo(x + 1, y + k / n); g.stroke(); }
   });
   const kerb = 0.17;
-  for (const [grow, colour] of laid.way) each((x, y) => {
-    if (!road(x, y)) return;
+  for (let k = 0; k < 4; k++) each((x, y) => {
+    const way = road(x, y) ? laidAt(x, y).way[k] : undefined; if (!way) return;
+    const [grow, colour] = way;
     const [up, right, down, left] = links(x, y), a = kerb - grow;
     g.fillStyle = colour; g.beginPath(); g.roundRect(x + a, y + a, 1 - a * 2, 1 - a * 2, up || right || down || left ? 0 : 0.2); g.fill();
     // Corners bend round at junctions.
@@ -145,7 +147,7 @@ export function paintGround(g: G, t: Town, cx: number, cy: number, px: number, m
   });
   each((x, y) => {
     if (!road(x, y)) return;
-    const link = links(x, y), many = link.filter(Boolean).length, flat = link[1] || link[3], straight = many <= 2 && ((link[0] && link[2]) || (link[1] && link[3]) || many < 2);
+    const laid = laidAt(x, y), link = links(x, y), many = link.filter(Boolean).length, flat = link[1] || link[3], straight = many <= 2 && ((link[0] && link[2]) || (link[1] && link[3]) || many < 2);
     if (laid.lay) {
       const on = (u: number, v: number, a = kerb + 0.012): boolean => (u > a && u < 1 - a && v > a && v < 1 - a) || (v > a && v < 1 - a && ((u <= a && link[3]) || (u >= 1 - a && link[1]))) || (u > a && u < 1 - a && ((v <= a && link[0]) || (v >= 1 - a && link[2])));
       laid.lay(g, x, y, on, link, flat, straight); return;

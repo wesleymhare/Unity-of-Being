@@ -271,6 +271,28 @@
 #st-packs { width: min(430px, calc(100vw - 20px)); }
 .st-watch-on :is(#st-sheet, #st-packs, #st-hall) { bottom: 56px; max-height: calc(100% - 66px); }
 #st-sheet button:not(.st-close), #st-packs form button, #st-hall button:not(.st-close) { height: 32px; padding: 0 11px; border: 1px solid var(--edge); border-radius: 9px; background: #ffffff; }
+/* What the world knows about a city Street has no map of. */
+#st-brief { position: absolute; left: 50%; top: 50%; translate: -50% -50%; z-index: 9; width: min(600px, calc(100vw - 20px)); max-height: calc(100% - 24px); padding: 18px 20px; box-sizing: border-box; overflow-y: auto; }
+#st-brief[hidden] { display: none; }
+#st-brief h3 { font-size: 21px; margin: 0 30px 4px 0; }
+#st-brief p { margin: 0 0 10px; }
+.st-brief-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 9px; }
+.st-brief-grid section { padding: 9px 11px; border: 1px solid var(--edge); border-radius: 10px; background: #ffffff; }
+.st-brief-grid h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 5px; font-size: 13px; color: var(--ring, #2f6f86); }
+.st-brief-grid h4 svg, .st-brief-grid h4 .st-ico { width: 16px; height: 16px; }
+.st-brief-grid dl { margin: 0; }
+.st-brief-grid dl div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; font-size: 13px; }
+.st-brief-grid dt { opacity: .68; flex: none; }
+.st-brief-grid dd { margin: 0; text-align: right; font-weight: 600; }
+.st-chip { display: inline-block; margin: 1px 0 1px 4px; padding: 1px 7px; border-radius: 9px; background: color-mix(in srgb, var(--c) 24%, #ffffff); box-shadow: inset 0 0 0 1px var(--c); font-style: normal; font-size: 12px; }
+.st-dot { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; }
+#st-brief button:not(.st-close) { height: 36px; padding: 0 15px; border: 1px solid var(--edge); border-radius: 9px; background: #ffffff; }
+#street #st-brief .st-main { background: #3f9f2e; border-color: #3f9f2e; color: #ffffff; }
+#st-brief input { height: 32px; padding: 0 9px; border: 1px solid var(--edge); border-radius: 8px; font: inherit; }
+@media (max-width: 560px) { .st-brief-grid { grid-template-columns: 1fr; } }
+/* Zoning and Themes: the name stands on the picture, since many of them look alike. */
+#street #st-items button { position: relative; }
+#street #st-items em { position: absolute; left: 2px; right: 2px; bottom: 2px; padding: 1px 2px; border-radius: 5px; background: rgba(255, 255, 255, .86); font: 600 10px/1.15 system-ui, sans-serif; text-align: center; color: #22343c; }
 #st-sheet button:hover { border-color: var(--teal); }
 #street :is(#st-sheet, #st-hall) button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #ffffff; }
 #st-sheet h3:not(:first-child) { margin-top: 14px; }

@@ -7,7 +7,7 @@ import * as maplibregl from 'maplibre-gl';
 import { createPool, type Pool } from './pool.ts';
 import type { Job } from './worker.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
-import type { Branch } from '../edit.ts';
+import type { Branch, StreetTown } from '../edit.ts';
 import type { Mark } from './marks.ts';
 import { LOOKS, NAMES, PLAIN, readDress, writeDress, type Dress } from './looks.ts';
 import type { Builder } from './build.ts';
@@ -52,6 +52,8 @@ const BORDERS: [id: string, who: 'leaf' | 'realm', paint: Record<string, unknown
     'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 1.1, 9, 2],
   }],
 ];
+/** The painted look of a city built in Street, by the style most of it is in. */
+const LOOK_OF: Record<string, 'classical' | 'gothic' | 'west' | 'industrial' | 'minoan' | 'modern'> = { ancient: 'classical', medieval: 'gothic', early: 'west', industrial: 'industrial', east: 'minoan', '': 'modern' };
 const BORDERS_KEY = 'uob-painted-borders', DRESS_KEY = 'uob-painted-look';
 const FIRST_POLITICAL = 'polity-fill';
 
@@ -239,15 +241,22 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   });
   button.addEventListener('click', () => toggle(true));
   mapButton.addEventListener('click', () => toggle(false));
+  /** Street's cities as painted towns, in the style they were built in. The same city gives the same mark, so its tile is not repainted for nothing. */
+  const cityMarks = new WeakMap<StreetTown, Mark>();
+  function marksNow(): Mark[] {
+    const world = host.edit.branch(), towns = Object.values(world?.towns ?? {});
+    if (!towns.length) return world?.marks ?? NONE;
+    return [...(world?.marks ?? NONE), ...towns.map((t) => { let m = cityMarks.get(t); if (!m) cityMarks.set(t, m = { k: 'town', p: [t.lng, t.lat], y: t.y, g: LOOK_OF[t.s ?? ''] ?? 'modern', z: 'town', t: t.n, n: t.p ?? t.f, over: true }); return m; })];
+  }
   /** The world was changed or another was chosen. */
   function setBranch(): void {
     if (active) showBorders();
-    const next = host.edit.branch()?.marks ?? NONE;
+    const next = marksNow();
     if (next.length === marks.length && next.every((m, i) => m === marks[i])) { builder?.refresh(); return; }
     // Marks already known keep their number, so tiles without a changed mark come from `done`.
     const send = (): void => { marks = next.slice(); version++; painters().tell(marks); if (active) refresh(); builder?.refresh(); };
     if (touching) send();
-    else void import('./marks.ts').then((m) => { touching = m.touching; if ((host.edit.branch()?.marks ?? NONE) === next) send(); });
+    else void import('./marks.ts').then((m) => { touching = m.touching; send(); });
   }
 
   const paintButton = document.getElementById('painted-build') as HTMLButtonElement;

@@ -4,14 +4,15 @@
  * else can be opened in Street. No page and no map here, so the map never waits for Street to load.
  */
 import type { StreetTown } from '../edit.ts';
+import type { Brief } from '../world-brief.ts';
 
 /** A city on the map in a year. */
-export interface Visit { name: string; lng: number; lat: number; year: number }
+export interface Visit { /** '' for land where a city is to be founded. */ name: string; lng: number; lat: number; year: number; /** Its tile, when the asker knows it. */ h?: number }
 interface Link {
   /** The city Street should open on, until it has. */
   wanted: Visit | null;
   /** Set by src/main.ts: the shown world's towns, whether there is a world at all, saving a town, and moving the map. */
-  world: { towns: () => Record<string, StreetTown> | undefined; any: () => boolean; keep: (place: string, town: StreetTown) => void; show: (at: Visit, zoom: number) => void } | null;
+  world: { towns: () => Record<string, StreetTown> | undefined; any: () => boolean; keep: (place: string, town: StreetTown) => void; show: (at: Visit, zoom: number) => void; /** What every mode knows about the place (world-brief.ts). */ know: (at: Visit) => Promise<Brief> } | null;
   /** Set by src/modes.ts. */
   enter: ((mode: 'learn' | 'turns' | 'grand') => void) | null;
   visit: ((at: Visit) => void) | null;
@@ -29,7 +30,7 @@ export function readPlace(key: string): { name: string; year: number } | null {
 }
 /** The button that opens a city in Street, for any panel. `wireVisits` answers it. */
 export const visitButton = (at: Visit, esc: (s: string) => string): string =>
-  `<button type="button" class="to-street" data-street="${esc(JSON.stringify(at))}">Build ${esc(at.name)} in Street</button>`;
+  `<button type="button" class="to-street" data-street="${esc(JSON.stringify(at))}">${at.name ? `Build ${esc(at.name)} in Street` : 'Found a city here'}</button>`;
 export function wireVisits(panel: HTMLElement): void {
   panel.addEventListener('click', (event) => {
     const text = (event.target as HTMLElement).closest<HTMLElement>('[data-street]')?.dataset.street;

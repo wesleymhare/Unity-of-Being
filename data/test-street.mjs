@@ -232,4 +232,51 @@ assert.equal(item('road').name, 'Street');
   assert.ok(c.notice(key), 'someone tries the new sofa'); assert.ok(c.peds.some((p) => p.place === key));
   assert.ok(!c.notice('w:0:0:0:0'));
 }
+// Land that builds itself, themed areas, and cities as large as the map says.
+{
+  const { STATS, cityTown, develop, reachOf } = await import('../src/street/plan.ts'), { worldPeople } = await import('../src/street/places.ts'), { STYLE_IDS } = await import('../src/street/town.ts');
+  const box = (x0, y0, x1, y1) => { const out = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) out.push({ x, y }); return out; };
+  // All of a town but the order its trees are listed in and the next building's number.
+  const kept = (t) => { const o = JSON.parse(t.save()); o.trees.sort((a, b) => a[0] - b[0]); o.buildings?.sort((a, b) => a.id - b.id); delete o.next; return JSON.stringify(o); };
+  for (const stat of STATS) {
+    const t = Town.wild('temperate', 5), whole = kept(t), money = t.money; let got;
+    const was = t.change(() => { got = develop(t, stat, box(16, 12, 30, 24)); }); was.cost = got.cost;
+    assert.ok(got.done && !got.why && got.cost === money - t.money, `${stat}: ${JSON.stringify(got)}`);
+    const roads = []; for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) if (t.isRoad(x, y)) roads.push(y * 64 + x);
+    const seen = new Set([roads[0]]), next = [roads[0]]; while (next.length) { const i = next.pop(); for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = (i % 64) + dx, y = (i >> 6) + dy, j = y * 64 + x; if (t.isRoad(x, y) && !seen.has(j)) { seen.add(j); next.push(j); } } }
+    assert.equal(seen.size, roads.length, `${stat}: every street is joined to the town`);
+    for (let d = 0; d < 9; d++) t.step(true);
+    const n = t.planned(); if (stat !== 'food') assert.ok(n.power[1] >= n.power[0] && n.water[1] >= n.water[0], `${stat}: power and water`);
+    const back = Town.wild('temperate', 5); back.change(() => develop(back, stat, box(16, 12, 30, 24)));
+    const u = Town.wild('temperate', 5); let c; const w = u.change(() => { c = develop(u, stat, box(16, 12, 30, 24)); }); w.cost = c.cost; u.undo(w); assert.ok(kept(u) === whole, `${stat}: undo puts all of it back`);
+  }
+  const poor = Town.wild('temperate', 5); poor.money = 900; assert.equal(develop(poor, 'mixed', box(16, 12, 30, 24)).why, 'Not enough money'); assert.ok(poor.money >= 0);
+  assert.ok(develop(poor, 'homes', [{ x: -3, y: 2 }]).why);
+  // Themes: only the painted part changes, later growth follows, and it is saved and undone.
+  const t = Town.sample('temperate', 4), before = t.save(), far = [...t.buildings.values()].filter((b) => b.x > 30).map((b) => b.model).join();
+  const was = t.change(() => { assert.ok(t.theme('medieval', box(12, 21, 24, 44)) > 100); });
+  assert.equal(t.styleOn(15, 30), 'medieval'); assert.equal(t.styleOn(36, 30), ''); assert.equal([...t.buildings.values()].filter((b) => b.x > 30).map((b) => b.model).join(), far);
+  assert.ok([...t.buildings.values()].some((b) => b.model.startsWith('medieval'))); assert.equal(Town.load(t.save()).styleOn(15, 30), 'medieval'); assert.equal(Town.load(t.save()).buildings.size, t.buildings.size);
+  t.undo(was); assert.ok(kept(t) === kept(Town.load(before))); assert.equal(t.theme('nope', box(1, 1, 3, 3)), 0); t.theme('east', box(12, 21, 38, 44)); assert.equal(t.mostly(), 'east'); t.retell('ancient'); assert.equal(t.styleOn(15, 30), 'ancient');
+  assert.equal(STYLE_IDS.length, new Set(STYLE_IDS).size); assert.ok(STYLE_IDS.length < 9, 'a tile keeps its theme as one digit');
+  { const m = Town.wild('temperate', 5); m.style = 'medieval'; develop(m, 'mixed', box(16, 12, 30, 24)); m.theme('east', box(0, 0, 63, 63)); assert.ok(![...m.buildings.values()].some((b) => ['waterTower', 'windmill', 'powerHouse'].includes(b.item)), 'an old town keeps its own wells and mills under a pack'); }
+  { const s = Town.wild('temperate', 5); develop(s, 'homes', box(16, 14, 24, 18)); assert.ok([...s.buildings.values()].some((b) => b.item === 'garden'), 'a small area gets a garden too'); }
+  // Cities: larger on the map, larger here; all served, none half built.
+  let last = 0;
+  for (const [people, style] of [[2000, 'medieval'], [40000, 'early'], [300000, 'industrial'], [3e6, ''], [2e7, '']]) {
+    const c = cityTown('temperate', 77, style, people, 'X', ['harbour', 'market', 'campus']), n = c.totals(), p = c.planned();
+    assert.ok(n.people > last, `${people}: ${n.people} against ${last}`); last = n.people; assert.ok(p.power[1] >= p.power[0] && p.water[1] >= p.water[0], `${people}: supplied`);
+    assert.ok(![...c.buildings.values()].some((b) => b.left) && c.world === people && Town.load(c.save()).world === people); assert.equal(cityTown('temperate', 77, style, people, 'X', ['harbour', 'market', 'campus']).save() === c.save(), true, 'the same city every time');
+  }
+  assert.ok(reachOf(10) >= 6 && reachOf(1e9) <= 29); assert.ok(worldPeople(80) === 80 && worldPeople(7000) > 1e6 && worldPeople(1e9) <= 1e9);
+}
+// A city founded in Street is a city on the map.
+{
+  const { citiesAt, citiesWith } = await import('../src/hex/cities.ts'), { cleanTowns } = await import('../src/edit.ts'), { layTowns } = await import('../src/shared-world.ts'), { townsWith } = await import('../src/painted/marks.ts');
+  const data = JSON.parse(readFileSync('public/data/hex/city-tiles.json', 'utf8')), real = citiesAt(data, 1180), towns = cleanTowns({ 'New, 1180': { n: 'New', h: 5, y: 1180, f: 1, mood: 60, lng: 1, lat: 46, p: 4000, s: 'east' }, 'Old, 1180': { n: 'Old', h: real[0].h, y: 1180, f: 2, mood: 60, lng: 1, lat: 46 } });
+  assert.deepEqual([towns['New, 1180'].p, towns['New, 1180'].s, towns['Old, 1180'].p], [4000, 'east', undefined]); assert.equal(citiesWith(data, 1180, towns).length, real.length + 1); assert.equal(citiesWith(data, 1170, towns).length, citiesAt(data, 1170).length);
+  const people = Float64Array.of(1000, 500), wealth = Float64Array.of(10, 10); layTowns({ slot: { 5: 0, [real[0].h]: 1 } }, 1200, towns, people, wealth); assert.deepEqual([...people, ...wealth], [5000, 1000, 50, 20]);
+  const at = { k: 'town', p: [2, 48], y: 1100, g: 'west', z: 'town', t: 'Here', over: true }, there = { name: 'Here', x: (2 + 180) / 360, y: 0, pop: 1000 }; there.y = townsWith([], {}, [at], 1180)[0].y;
+  const out = townsWith([there], {}, [{ ...at, n: 2 }], 1180); assert.deepEqual([out.length, out[0].pop], [1, 2000]); assert.equal(townsWith([there], {}, [{ ...at, n: 2 }], 1000)[0].pop, 1000);
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

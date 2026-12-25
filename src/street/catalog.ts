@@ -1,5 +1,6 @@
 /** What can be built in Street mode: groups along the bottom bar, and the figures behind each thing. All invented. */
 import { AGES, ageOf, grown } from './ages.ts';
+import { PACKS } from './packs.ts';
 export type Lot = 'lawn' | 'pave' | 'concrete' | 'none';
 export type Need = 'learning' | 'health' | 'safety' | 'fun';
 export interface Item {
@@ -11,12 +12,16 @@ export interface Item {
   zone?: number; colour?: string;
   homes?: number; jobs?: number; power?: number; water?: number; upkeep?: number;
   serves?: Need; reach?: number;
+  /** Paints an area that lays itself out and builds itself (plan.ts, `STATS`), or turns an area into a style. */
+  plan?: string; theme?: string;
+  /** The model in its picture, for things that are not one. */
+  shown?: string;
   /** Pack it comes with (packs.ts), and what a zone grows in that pack's style. */
   pack?: string; styled?: Record<string, { models: string[]; big?: string[]; name?: string; note?: string }>;
   /** The older age it belongs to (ages.ts), and the thing of today it stands in for. */
   age?: string; of?: string;
 }
-export const GROUPS = ['Roads', 'Homes', 'Commercial', 'Industry', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
+export const GROUPS = ['Zoning', 'Themes', 'Roads', 'Homes', 'Commercial', 'Industry', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
 export type Group = (typeof GROUPS)[number];
 /** The categories that are painted land: they build themselves, and take the town's age. */
 export const ZONED: readonly Group[] = ['Homes', 'Commercial', 'Industry'];
@@ -27,7 +32,25 @@ const thing = (group: Group, id: string, name: string, cost: number, note: strin
   ({ id, name, group, note, cost, models, size, lot, ...rest });
 const three = (name: string): string[] => [0, 1, 2].map((n) => name + n);
 
+/** Areas that build themselves: streets, buildings, services, power and water. */
+const plan = (id: string, name: string, shown: string, note: string): Item => thing('Zoning', `plan-${id}`, name, 0, note, [], 1, 'none', { plan: id, shown });
+/** What an area looks like once a style is painted over it. */
+const theme = (id: string, name: string, shown: string, note: string, pack?: string): Item => thing('Themes', `theme-${id || 'modern'}`, name, 0, note, [], 1, 'none', { theme: id, shown, pack });
+
 export const ITEMS: Item[] = [
+  plan('mixed', 'A bit of everything', 'arcade', 'Drag over open land. Streets, homes, shops, work, services, power and water, all laid out for you.'),
+  plan('homes', 'Homes', 'house0', 'Streets of houses, denser in the middle, with a garden and a corner shop.'),
+  plan('shops', 'Shops', 'shophouse0', 'A shopping quarter round a square.'),
+  plan('offices', 'Offices', 'tower0', 'Towers, food trucks and somewhere to sit.'),
+  plan('industry', 'Industry', 'factory0', 'Workshops and factories. Keep it away from homes.'),
+  plan('learning', 'Learning', 'school', 'Colleges and libraries among homes.'),
+  plan('health', 'Health', 'clinic', 'Clinics and gardens among homes.'),
+  plan('safety', 'Safety', 'fireHouse', 'Police and fire houses among homes.'),
+  plan('fun', 'Fun', 'plaza', 'Squares, courts, a ball field and a lot of green.'),
+  plan('food', 'Food', 'farm', 'Farmhouses and fields.'),
+  theme('', 'Generic Modern', 'shop0', 'Ordinary buildings of today, found anywhere.'),
+  ...AGES.map((a) => theme(a.id, a.name, `${a.id}Houses0`, `${a.when[0].toUpperCase()}${a.when.slice(1)}. ${a.note}`)),
+  ...PACKS.map((p) => theme(p.id, p.name, p.show[0], p.note, p.id)),
   thing('Roads', 'road', 'Street', 10, 'Drag to lay a street. Homes and shops only grow near one.', [], 1, 'none'),
   zone('Homes', 1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1, styled: { east: { models: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `eastHouse${n}`) } } }),
   zone('Homes', 2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2, styled: { east: { models: [0, 1, 2, 3].map((n) => `eastRow${n}`) } } }),

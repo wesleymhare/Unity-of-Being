@@ -414,7 +414,8 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
       label = { x: dx + ox, y: dy + oy, size, w };
       break;
     }
-    if (!t.name) label = null;
+    // A town of the player's own always has its name, over a realm's letters where there is no other room.
+    if (t.own && t.name && !label) { const y = dy + r * 0.46 + size * 0.6; label = { x: dx, y, size, w }; take([dx - w / 2 - 1, y - size * 0.45, dx + w / 2 + 1, y + size * 0.45]); }
     // Far out, a town whose name does not fit only adds clutter.
     if (named && !label && !t.own && far) continue;
     take(spot);

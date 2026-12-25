@@ -56,7 +56,7 @@ export interface Bounds { area?: [number, number][]; from?: number; to?: number 
 export const MAX_CORNERS = 400, MAX_WARMER = 8;
 
 /** A city as Street left it: `h` its tile, `y` the year it holds from, `f` its people against the town Street hands out. */
-export interface StreetTown { n: string; h: number; y: number; f: number; mood: number; lng: number; lat: number }
+export interface StreetTown { n: string; h: number; y: number; f: number; mood: number; lng: number; lat: number; /** People, for a city founded in Street where the map had none. */ p?: number; /** The style most of it is built in (Street's ages and packs); left out for today's. */ s?: string }
 export const TOWN_LEAST = 0.5, TOWN_MOST = 5, MAX_TOWNS = 500;
 export interface TileEdit { o: string; y: number }
 /** Identity of a polity across its year-by-year records: its Wikidata id, else its name. */
@@ -157,7 +157,7 @@ export function cleanTowns(input: unknown): Record<string, StreetTown> | undefin
   for (const [key, value] of Object.entries(input as Record<string, unknown>).slice(0, MAX_TOWNS)) {
     const t = value as Partial<StreetTown> | null;
     if (!key || key.length > 80 || key === '__proto__' || !t || typeof t.n !== 'string' || !ok(t.h, 0, 9999999) || !ok(t.y, MIN_YEAR, MAX_YEAR) || !ok(t.f, 0, 1e6) || !ok(t.mood, 0, 100) || !ok(t.lng, -180, 180) || !ok(t.lat, -90, 90)) continue;
-    out[key] = { n: t.n.slice(0, 60), h: Math.round(t.h), y: Math.round(t.y), f: Math.max(TOWN_LEAST, Math.min(TOWN_MOST, t.f)), mood: Math.round(t.mood), lng: t.lng, lat: t.lat };
+    out[key] = { n: t.n.slice(0, 60), h: Math.round(t.h), y: Math.round(t.y), f: Math.max(TOWN_LEAST, Math.min(TOWN_MOST, t.f)), mood: Math.round(t.mood), lng: t.lng, lat: t.lat, ...(ok(t.p, 1, 5e7) ? { p: Math.round(t.p) } : {}), ...(typeof t.s === 'string' && /^[a-z]{1,20}$/.test(t.s) ? { s: t.s } : {}) };
   }
   return Object.keys(out).length ? out : undefined;
 }

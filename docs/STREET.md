@@ -36,6 +36,25 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
 | `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
 
+## Zoning, themes, and a city Street has no map of (owner, 25 Dec 2026, latest)
+
+Owner: "can we add a zoning paint too that like autobuilds stuff of that stat for you in that area and a theming thing too that
+autobulds stuff of that theme pack in that area ... street mode make a pop up that says we dont have this city data but according to
+the world state it has (info by lens ...) and then you can make new cities too. and resoucres and such track across all modes. except
+learn ... should only be historical factual stuff." No street places are built beforehand; packs only add things to build with.
+
+- **Zoning** (`src/street/plan.ts`, `develop`): paint an area for a bit of everything, homes, shops, offices, industry, learning, health,
+  safety, fun or food. Streets are laid on a grid that carries on from any already there and joined to the town; services, zones, power
+  and water follow. You pay for what it builds; one undo takes all of it back (`Town.change`).
+- **Themes** (`Town.theme`): paint an area in an age or a pack. What stands there turns into its match and what grows there later follows.
+  Each tile keeps its own style (`look`), saved with the town. What a pack has no look for stays as the town's own age has it.
+- **The pop-up** (`src/world-brief.ts`, `ask` in `ui.ts`): a city's button opens Street with what every mode knows: people, holder, land,
+  climate, ecoregion, yields, districts, resources, troops. Recorded figures are sourced; yields, districts and troops are Tile mode's
+  estimates and labelled so. **Build it from this** lays out a city as large as the map says, in that year's buildings, with those districts
+  (`cityTown`; the layout is invented), or start on empty land.
+- **New cities**: an empty land tile in Tiles has "Found a city here". Name it, and it stands in Tiles, Painted and Strategy from that year
+  (`StreetTown.p`, its people). Learn never shows it.
+
 ## Generic Modern (owner, 25 Dec 2026, latest)
 
 Owner: "we shouldnt build any street places bc thats a LOT of cities, we can just do the packs. at launch we should just have a generic theme ...

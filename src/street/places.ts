@@ -4,6 +4,8 @@ import { citiesAt, type CityTiles } from '../hex/cities.ts';
 import type { Site } from './catalog.ts';
 
 export interface Place { name: string; year: number; site: Site; style: string; seed: number }
+/** Street's people for a town as people on the world's map: the other way round from `cityTown`'s size, fitted to it. */
+export const worldPeople = (residents: number): number => Math.round(Math.max(residents, Math.min(2e7, 9000 * (Math.max(1, residents) / 1776) ** 4.1)));
 export const styleAt = (year: number): string => (year < 500 ? 'ancient' : year < 1500 ? 'medieval' : year < 1800 ? 'early' : year < 1920 ? 'industrial' : '');
 /** The land a town gets under a Köppen class. */
 export function siteFor(code: string | undefined): Site {

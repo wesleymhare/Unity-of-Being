@@ -12,7 +12,7 @@ import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
 import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
-import { citiesAt, type CityTiles } from './cities.ts';
+import { citiesWith, type CityTiles } from './cities.ts';
 import type { StreetTown } from '../edit.ts';
 import { layTowns, townsAt } from '../shared-world.ts';
 import { visitButton, wireVisits } from '../street/link.ts';
@@ -557,10 +557,10 @@ export function initTiles(host: TilesHost) {
 
   /** The era's city tiles with their people, for influence and luxuries. */
   function cityPlaces(b: Board, year: number, records: PolityRecord[]): { s: number; people: number; great: boolean; capital: boolean }[] {
-    return (cityTiles ? citiesAt(cityTiles, year) : []).map((c) => {
+    return (cityTiles ? citiesWith(cityTiles, year, host.edit?.branch()?.towns) : []).map((c) => {
       const s = b.slot[c.h], record = c.record === undefined ? undefined : b.meta.cities[c.record];
       const known = record ? cityPopulation(record, year)?.value : undefined;
-      return { s, people: known === undefined ? economy?.people[s] ?? 0 : known * (raised.get(c.h)?.f ?? 1), great: c.great, capital: !world.override && !!owners && s >= 0 && owners[s] >= 0 && isCapital(c.h, owners[s], records) };
+      return { s, people: c.people ?? (known === undefined ? economy?.people[s] ?? 0 : known * (raised.get(c.h)?.f ?? 1)), great: c.great, capital: !world.override && !!owners && s >= 0 && owners[s] >= 0 && isCapital(c.h, owners[s], records) };
     });
   }
   function ensureYields(b: Board, year: number, records: PolityRecord[]): void {
@@ -697,7 +697,7 @@ export function initTiles(host: TilesHost) {
   function drawCities(b: Board, records: PolityRecord[], year: number): void {
     const age = ageOf(year), list: CityState[] = [];
     // The era's fixed city tiles (docs/TILES.md, "City tiles"); a recorded figure shows where one exists.
-    for (const place of cityTiles ? citiesAt(cityTiles, year) : []) {
+    for (const place of cityTiles ? citiesWith(cityTiles, year, host.edit?.branch()?.towns) : []) {
       const s = b.slot[place.h];
       if (s < 0) continue;
       const record = place.record === undefined ? undefined : b.meta.cities[place.record];
@@ -705,7 +705,7 @@ export function initTiles(host: TilesHost) {
       const found = cityPopulation(city, year), pop = found && { ...found, value: found.value * (raised.get(place.h)?.f ?? 1) };
       const before = cityPopulation(city, year - 50);
       const growth = pop && before && !raised.has(place.h) && !pop.held && !before.held && before.value > 0 ? (pop.value / before.value) ** (1 / 50) - 1 : undefined;
-      list.push({ city, pop: pop?.value ?? economy?.people[s] ?? 0, held: pop?.held ?? false, estimate: !pop, great: place.great, slot: s, growth, rank: 0 });
+      list.push({ city, pop: place.people ?? pop?.value ?? economy?.people[s] ?? 0, held: pop?.held ?? false, estimate: !pop && place.people === undefined, great: place.great, slot: s, growth, rank: 0 });
     }
     // Great cities first, then recorded figures, then the busiest tiles.
     list.sort((a, c) => Number(c.great) - Number(a.great) || Number(a.estimate) - Number(c.estimate) || c.pop - a.pop);
@@ -749,9 +749,11 @@ export function initTiles(host: TilesHost) {
     planned = new Map(towns.map((t) => [t.h, t.quarters])); plannedYear = year;
     marks.sort((x, y) => (y.geometry as GeoJSON.Point).coordinates[1] - (x.geometry as GeoJSON.Point).coordinates[1]);
     (map.getSource('hex-cities') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
+    /** A city built up in Street wears the age it was built in; its districts follow it. */
+    const builtAge = (h: number): number => { const t = raised.get(h); return !t || t.s === undefined ? age : ({ ancient: 1, medieval: 2, early: 3, industrial: 4 } as Record<string, number>)[t.s] ?? age; };
     const mannerOf = (h: number): number => { const [lng, lat] = centerLngLat(h); return MANNERS.indexOf(mannerAt(lng, lat, year)); };
-    townOf = new Map(growing.map((c) => [c.h, packTown(1, cityTierOf(c.pop, age), age, mannerOf(c.h), 0, c.leading)]));
-    for (const t of towns) for (const q of t.quarters) townOf.set(q.h, packTown(TOWN.indexOf(q.kind), q.thick, age, mannerOf(q.h), q.dir, false));
+    townOf = new Map(growing.map((c) => [c.h, packTown(1, cityTierOf(c.pop, age), builtAge(c.h), mannerOf(c.h), 0, c.leading)]));
+    for (const t of towns) for (const q of t.quarters) townOf.set(q.h, packTown(TOWN.indexOf(q.kind), q.thick, builtAge(t.h), mannerOf(q.h), q.dir, false));
     roadLines = roadsOf(b, towns, (s) => (owners ? owners[s] : -1), age >= 1).map(bend); roadAge = age;
     (map.getSource('hex-roads') as GeoJSONSource).setData({ type: 'FeatureCollection', features: roadLines.map((line) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } })) });
     const built = new Set([...cities.keys(), ...districtAt.keys()].map((h) => b.slot[h]));
@@ -871,10 +873,10 @@ export function initTiles(host: TilesHost) {
     let html = `<button type="button" class="tp-x" data-close aria-label="Close">×</button>`;
     if (city) {
       const tag = tagFor(b, city, year);
-      html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
-        <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
+      html += `<div class="tp-top"><h2>${esc((town?.p !== undefined ? town.n : tileName).toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
+        <div class="tp-sub">${[ownerLine, esc(city.city.c ?? ''), fmtYear(year)].filter(Boolean).join(' · ')}</div>
         ${visitButton({ name: city.city.n, lng: city.city.lng, lat: city.city.lat, year }, esc)}
-        ${town ? `<p class="tp-muted">Your ${esc(town.n)} in Street gives this city ${town.f.toFixed(1)} times its people and wealth from ${fmtYear(town.y)} on (a game rule).</p>` : ''}
+        ${town ? `<p class="tp-muted">${town.p === undefined ? `Your ${esc(town.n)} in Street gives this city ${town.f.toFixed(1)} times its people and wealth from ${fmtYear(town.y)} on (a game rule).` : `You founded this city in Street in ${fmtYear(town.y)}.`}</p>` : ''}
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${city.estimate ? fmtPeople(people) : fmtPeople(city.pop)}</b><span>${city.estimate ? `people on the tile (estimate) · ${esc(city.city.n)} has no recorded figure for this year` : `${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}`}</span></div>
         ${city.city.src ? `<p class="tp-muted">${esc(city.city.scope ?? 'Recorded city population')} · ${esc(city.city.src)}</p>` : ''}
@@ -888,6 +890,7 @@ export function initTiles(host: TilesHost) {
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => esc(c.city.n)).join(', ')}</p>`;
     } else {
       html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2></div><div class="tp-sub">${ownerLine} · ${fmtYear(year)}</div>
+        ${base !== LAKE && !districtAt.has(h) ? visitButton({ name: '', lng, lat, year, h }, esc) : ''}
         ${base !== LAKE ? `<div class="tp-pop"><b>${fmtPeople(people)}</b><span>people on the tile (estimate)</span></div>` : ''}
         ${mood}
         ${strip}`;

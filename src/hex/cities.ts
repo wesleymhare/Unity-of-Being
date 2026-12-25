@@ -4,6 +4,7 @@
  * era, baked by data/build-city-tiles.mjs; Tiles and Painted read the same file. No DOM.
  */
 
+import type { StreetTown } from '../edit.ts';
 import { centerLngLat, hexDistance, neighbours } from './grid.ts';
 
 /** Steps between two ordinary city tiles on the equator, and between a great city and anything else on the board. */
@@ -54,7 +55,7 @@ export interface CityTiles {
   cities: [string, number, number, number, number, number[], number[]][];
   eras: { id: string; from: number; to: number; tiles: [number, number][] }[];
 }
-export interface EraCity { name: string; h: number; lng: number; lat: number; great: boolean; record?: number }
+export interface EraCity { name: string; h: number; lng: number; lat: number; great: boolean; record?: number; /** Its people, for a city founded in Street. */ people?: number }
 
 /** The city tiles of the era holding a year (the nearest era outside the listed range). */
 export function citiesAt(data: CityTiles, year: number): EraCity[] {
@@ -63,6 +64,13 @@ export function citiesAt(data: CityTiles, year: number): EraCity[] {
     const [name, h, lng, lat, record] = data.cities[i];
     return { name, h, lng, lat, great: great === 1, record: record < 0 ? undefined : record };
   });
+}
+
+/** The same, with the cities a world has founded in Street by that year (docs/STREET.md). */
+export function citiesWith(data: CityTiles, year: number, towns: Record<string, StreetTown> | undefined): EraCity[] {
+  const real = citiesAt(data, year), taken = new Set(real.map((c) => c.h)), last = new Map<number, StreetTown>();
+  for (const t of Object.values(towns ?? {})) if (t.p !== undefined && t.y <= year && !taken.has(t.h) && (last.get(t.h)?.y ?? -1e9) < t.y) last.set(t.h, t);
+  return [...real, ...[...last.values()].map((t) => ({ name: t.n, h: t.h, lng: t.lng, lat: t.lat, great: false, people: t.p }))];
 }
 
 /**

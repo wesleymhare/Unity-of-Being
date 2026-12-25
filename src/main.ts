@@ -11,6 +11,7 @@ import { initYearEntry } from './year-entry';
 import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
+import { initBounds } from './bounds';
 import { initModes } from './modes.ts';
 import { initSkins } from './skins.ts';
 import { learnRows } from './learn.ts';
@@ -586,7 +587,11 @@ let themeVerdicts = new Map<number, Verdict>();
 /** What has been written into feature state, per lens, so unchanged shapes are not touched again. */
 const themeApplied: Record<ThemeLens, Map<number, string>> = { ideologies: new Map(), worldviews: new Map(), societies: new Map() };
 
+/** Classes given to polities, and polities removed, in the world being shown (edit mode). */
+let editClasses = new Map<number, { rule?: string; faith?: string }>(), editHidden = new Set<number>();
 function classify(lens: ThemeLens, p: Props, atYear: number): Verdict {
+  const own = editClasses.get(p.k), set = lens === 'ideologies' ? IDEOLOGIES[own?.rule ?? ''] : lens === 'worldviews' ? WORLDVIEWS[own?.faith ?? ''] : undefined;
+  if (set) return { theme: set, why: 'You set this in your world.' };
   if (lens === 'ideologies') return ideologyOf(p, atYear);
   if (lens === 'worldviews') return worldviewOf(p, atYear);
   return controlOf(p, atYear);
@@ -609,9 +614,9 @@ function applyThemes(): void {
   themeVerdicts = new Map();
   for (const p of basePolityProps) {
     if (p.g || p.s > year || p.e < year) continue;
-    const verdict = classify(lens, p, year);
-    themeVerdicts.set(p.k, verdict);
-    const { colour, opacity } = themePaint(lens, verdict, p);
+    const verdict = classify(lens, p, year), gone = editHidden.has(p.k);
+    if (!gone) themeVerdicts.set(p.k, verdict);
+    const { colour, opacity: full } = themePaint(lens, verdict, p), opacity = gone ? 0 : full;
     const sig = `${colour}|${opacity}`;
     if (applied.get(p.k) === sig) continue;
     applied.set(p.k, sig);
@@ -837,8 +842,10 @@ let yearRaf = 0;
 let lastYearApply = 0;
 const YEAR_APPLY_MS = 70;
 function setYear(next: number): void {
-  if (conquest?.active()) return;
-  year = clamp(Math.round(next), MIN_YEAR, MAX_YEAR);
+  if (conquest?.playing()) return;
+  // A world kept to some years stops the timeline at both ends.
+  const span = editUi?.branch()?.bounds;
+  year = clamp(Math.round(next), span?.from ?? MIN_YEAR, span?.to ?? MAX_YEAR);
   eraTimeline.update(year);
   timelineBar.update(year);
 
@@ -880,6 +887,7 @@ function setYear(next: number): void {
     if (!panel.hidden && panelQid && activeLens === 'polities') refreshPanelForYear();
     tiles?.setYear();
     painted?.setYear();
+    conquest?.setYear();
     if (!panel.hidden && themePanelFor) refreshThemePanel();
     if (!panel.hidden) renderSheet();
     scheduleHash();
@@ -1486,6 +1494,11 @@ async function applyEdits(ops: Map<number, Override>): Promise<number> {
   const splitSubs = new Set<number>();
   editExcluded = [];
   editExcludedParents = [];
+  editClasses = new Map(); editHidden = new Set();
+  for (const [k, o] of ops) {
+    if (k < SUB_K && o.hide) editHidden.add(k);
+    if (o.rule || o.faith) editClasses.set(k, { rule: o.rule, faith: o.faith });
+  }
   polityProps = basePolityProps.slice();
   subProps = baseSubProps.slice();
   const splitLabels: Props[] = [];
@@ -1515,6 +1528,8 @@ async function applyEdits(ops: Map<number, Override>): Promise<number> {
     if (o.hide || o.split) {
       editExcluded.push(k);
       hiddenPolities.add(k);
+      // A removed polity is alive in no year, so the tile board, the games and Painted leave it out too.
+      if (o.hide) polityProps[k] = { ...real, s: 9999, e: -9999 };
       const provs = provincesOfPolity(k);
       for (const prov of provs) editExcluded.push(prov.k);
       editExcludedParents.push(real.n);
@@ -1554,7 +1569,8 @@ async function applyEdits(ops: Map<number, Override>): Promise<number> {
   subParents = new Set(subProps.filter((item) => item.s <= year && item.e >= year && !hiddenProvinceOfPolity.has(item.k)).map((item) => item.p as string));
   if (selectedKey >= 0) selectedProps = (selectedKey >= SUB_K ? subProps[selectedKey - SUB_K] : polityProps[selectedKey]) ?? selectedProps;
   applyYearFilters();
-  polityLabels.setYear(year, activeLens === 'polities');
+  applyThemes();
+  polityLabels.setYear(year, activeLens === 'polities' || activeLens === 'ideologies' || activeLens === 'worldviews');
   subLabels.setYear(year, activeLens === 'polities');
   return failed;
 }
@@ -2087,16 +2103,16 @@ function refreshThemePanel(): void {
 
 function openPanel(p: Props): void {
   if (activeLens === 'biomes') return;
-  if (activeLens === 'ideologies' || activeLens === 'worldviews') {
-    openThemePanel(p);
-    return;
-  }
-  if (editActive && activeLens === 'polities') {
+  if (editActive && (activeLens === 'polities' || activeLens === 'ideologies' || activeLens === 'worldviews')) {
     // Edit mode: selecting a polity or province opens the toolbar's editor instead of the article.
     selectedKey = p.k;
     selectedProps = p;
     editUi?.select(p.k);
     updateSelection();
+    return;
+  }
+  if (activeLens === 'ideologies' || activeLens === 'worldviews') {
+    openThemePanel(p);
     return;
   }
   const name = p.n;
@@ -2302,10 +2318,12 @@ function updateLensButtons(): void {
 }
 
 function setLens(next: Lens): void {
-  if ((document.body.dataset.mode ?? 'learn') !== 'learn' && next !== 'polities') return;
+  const mode = document.body.dataset.mode ?? 'learn';
+  if (mode === 'biomes' ? next !== 'biomes' : mode !== 'learn' && next !== 'polities') return;
   if (next === activeLens) return;
-  // A running conquest shows polities only (owner, 27 Nov 2026).
-  if (next !== 'polities' && (conquest?.active() || editActive)) return;
+  // A running conquest shows polities only (owner, 27 Nov 2026). The editor works on the lenses that have something to edit.
+  if (next !== 'polities' && conquest?.active()) return;
+  if (editActive && (next === 'peoples' || next === 'societies')) return;
   if (!dataReady) {
     // Still loading: a click used to be dropped silently, so the lens looked broken. Remember the
     // choice; the load handler draws whatever lens is active once the data is in.
@@ -2366,18 +2384,25 @@ let lastTime = 0;
 let fractionalYear = 0;
 let conquest: ReturnType<typeof initPlay> | undefined;
 let skins: ReturnType<typeof initSkins> | undefined;
-/** The game Play starts: troops moving on tiles in Tile mode, spreading fronts everywhere else. */
-function initPlay(host: Parameters<typeof initConquest>[0]) {
-  const front = initConquest(host), units = initMarch(host);
-  const running = () => (units.active() ? units : front);
-  document.getElementById('conquest-btn')!.addEventListener('click', () => {
-    if (front.active() || units.active()) running().end();
-    else if (document.body.dataset.mode === 'turns') units.start();
-    else front.start();
-  });
+/** Strategy's game: fronts spreading over the map, or armies marching on the tile board. Its hidden button starts it,
+ *  puts it on hold and takes it up again (src/modes.ts). */
+function initPlay(host: Omit<Parameters<typeof initConquest>[0], 'swap'>) {
+  let onTiles = false;
+  const board = (tilesOn: boolean): void => {
+    if ((tiles?.active() ?? false) === tilesOn) return;
+    skins?.off();
+    $(tilesOn ? 'tiles-btn' : 'map-btn').click();
+    if (!tilesOn) queueMicrotask(() => skins?.sync());
+  };
+  const start = (): void => { board(onTiles); running().start(); };
+  const swap = (): void => { onTiles = !onTiles; start(); };
+  const front = initConquest({ ...host, swap }), units = initMarch({ ...host, swap });
+  const running = () => (onTiles ? units : front);
+  document.getElementById('conquest-btn')!.addEventListener('click', () => { if (running().active()) running().hold(); else start(); });
   return {
-    active: (): boolean => front.active() || units.active(),
-    end: (): void => running().end(),
+    active: (): boolean => running().active(),
+    playing: (): boolean => running().playing(),
+    setYear: (): void => running().setYear(),
     click: (event: Parameters<typeof front.click>[0]): boolean => running().click(event),
     clickName: (...args: Parameters<typeof front.clickName>): boolean => running().clickName(...args),
     setInfoOpen: (open: boolean): void => running().setInfoOpen(open),
@@ -3111,7 +3136,10 @@ map.on('load', async () => {
     const editKeys = new Map<string, number>();
     basePolityProps.forEach((item) => editKeys.set(recordKey(item), item.k));
     baseSubProps.forEach((item) => editKeys.set(subKey(item as Props & { p: string }), item.k));
+    const limits = initBounds(map);
+    LabelLayer.within = limits.has;
     editUi = initEditUi({
+      themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
       keyOf: (k) => {
         const item = k >= SUB_K ? baseSubProps[k - SUB_K] : basePolityProps[k];
@@ -3126,11 +3154,17 @@ map.on('load', async () => {
       },
       apply: applyEdits,
       fmtYear,
-      // Only polities can be edited, so the editor opens over them; their provinces show while it is open.
-      setActive: (on) => { if (on) setLens('polities'); editActive = on; closePanel(); setLensVisibility(); activeLabels()?.schedule(); tiles?.setBranch(); },
+      // Peoples and Societies have nothing to edit yet, so the editor opens over Polities from there.
+      setActive: (on) => { if (on && (activeLens === 'peoples' || activeLens === 'societies')) setLens('polities'); editActive = on; closePanel(); setLensVisibility(); activeLabels()?.schedule(); tiles?.setBranch(); },
       historyOnly: () => (document.body.dataset.mode ?? 'learn') === 'learn',
-      onBranch: () => { tiles?.setBranch(); painted?.setBranch(); },
-      isPolityLens: () => activeLens === 'polities',
+      onBranch: (branch) => {
+        limits.show(branch?.bounds);
+        tiles?.setBranch(); painted?.setBranch();
+        if (activeLens === 'biomes') renderBiomes(true);
+        const span = branch?.bounds;
+        if (span && (year < (span.from ?? MIN_YEAR) || year > (span.to ?? MAX_YEAR))) setYear(year);
+      },
+      isPolityLens: () => activeLens === 'polities' || activeLens === 'ideologies' || activeLens === 'worldviews',
       highlight: (k) => setHighlight(k === null ? null : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
     });
     $('edit-btn').addEventListener('click', (event) => {
@@ -3139,6 +3173,7 @@ map.on('load', async () => {
     });
 
     map.on('click', (event) => {
+      if (limits.click(event)) return;
       if (conquest?.click(event)) return;
       if (tiles?.click(event)) return;
       if (activeLens === 'biomes') {
@@ -3263,6 +3298,8 @@ map.on('load', async () => {
     conquest = initPlay({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
+      goTo: (value) => setYear(value), branch: () => editUi?.branch() ?? null,
+      keep: (id, name, land) => editUi!.keep(id, name, land), showWorld: (id) => editUi!.showWorld(id),
       lock: (on) => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #lens-toggle')) el.disabled = on;
       },
@@ -3278,14 +3315,15 @@ map.on('load', async () => {
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
       edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
-    skins = initSkins({ map, mode: () => document.body.dataset.mode ?? 'learn', lens: () => activeLens, painted: (on) => painted?.toggle(on),
+    // Strategy's armies stand on the tile board, which has no map styles.
+    skins = initSkins({ map, mode: () => (tiles?.active() ? 'turns' : document.body.dataset.mode ?? 'learn'), lens: () => activeLens, painted: (on) => painted?.toggle(on),
       polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade,
       classes: (lens) => ({
         order: Object.values(lens === 'ideologies' ? IDEOLOGIES : WORLDVIEWS).map((theme) => ({ id: theme.id, colour: theme.colour })),
         of: new Map([...themeVerdicts].map(([k, verdict]) => [k, verdict.theme.id])),
       }) });
     // The style goes back on once the mode has finished moving the views about.
-    initModes(() => { editUi?.refresh(); closePanel(); setLens('polities'); setLensVisibility(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
+    initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
     skins.sync();
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);

@@ -52,7 +52,7 @@ export interface Nation {
 export interface AttackResult { ok: boolean; reason?: string; wave?: Wave }
 
 /** An attack in progress: troops spreading from `att`'s border into `def`'s land (def 0 = nobody's). */
-export interface Wave { att: number; def: number; troops: number; aim: number; taken: number; budget: number; front: Set<number>; scanned: number }
+export interface Wave { att: number; def: number; troops: number; aim: number; taken: number; budget: number; front: Set<number>; scanned: number; /** The one province it was sent to take (src/grand/grand.ts). */ goal?: number }
 
 /** A force at sea: it lands (and the attack is resolved) at game time `end`. */
 export interface Fleet { id: number; att: number; def: number; troops: number; landing: number; path: number[]; start: number; end: number; /** What happened on arrival (a log line). */ report?: string }
@@ -125,6 +125,16 @@ export class Campaign {
     this.owner[t] = id; this.core[t] = id ? core : 0;
     if (id) { this.held[id].add(t); this.effPeople[id] += this.people[t] * this.core[t]; this.effWealth[id] += this.wealth[t] * this.core[t]; }
     if (id && core < 1) this.rising.add(t); else this.rising.delete(t);
+  }
+
+  /** Hand a tile over outside the fighting (a change made to the world in another mode, src/shared-world.ts). */
+  settle(t: number, id: number): void {
+    const was = this.owner[t];
+    if (!id || was === id || !this.board.isLand(t)) return;
+    this.give(t, id, 1);
+    this.nation(id).alive = true;
+    if (was && !this.countOf(was)) this.annex(id, was);
+    for (const w of this.waves) w.scanned = -Infinity;
   }
 
   /** A nation's head: its overlord, or itself. */
@@ -232,7 +242,7 @@ export class Campaign {
   }
 
   /** End a front, sending `share` of its troops home. */
-  private stop(wave: Wave, share: number): void {
+  protected stop(wave: Wave, share: number): void {
     const at = this.waves.indexOf(wave);
     if (at < 0) return;
     this.waves.splice(at, 1);

@@ -3,8 +3,10 @@
  * selected polity or province. Map drawing is done by the host (main.ts); this file owns the
  * branch state and the form.
  */
+import type { BoundsUi } from './bounds';
 import {
-  type Branch, type Override,
+  type Bounds, type Branch, type Override, type TileEdit,
+  cleanBounds, cleanWarmer,
   MAX_YEAR, MIN_YEAR,
   cleanOverride, deleteBranch, exportBranch, getCurrentId, importBranch, ImportError, listBranches,
   missingKeys, newBranch, persistent, saveBranch, setCurrentId,
@@ -38,13 +40,25 @@ export interface EditHost {
   /** Called whenever the current branch is drawn (tile edits and capitals live on it). */
   onBranch?(branch: Branch | null): void;
   highlight(k: number | null): void;
+  /** The classes a polity can be given under Ideologies and Worldviews, and the one it has. */
+  themes(): { rule: { id: string; name: string }[]; faith: { id: string; name: string }[] };
+  /** The area drawing on the map (src/bounds.ts). */
+  area: Pick<BoundsUi, 'draw' | 'finish' | 'cancel' | 'drawing' | 'view'>;
   /** Learn: the real record only, unless the editor is open. */
   historyOnly(): boolean;
 }
 
+export interface EditUi {
+  toggle(): void; refresh(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null;
+  editTiles(change: (branch: Branch) => void): Promise<void>;
+  /** Strategy keeps its land in a world of its own (src/hex/keeper.ts). */
+  keep(id: string, name: string, tiles: Record<string, TileEdit>): string;
+  showWorld(id: string): Branch | null;
+}
+
 const $ = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 
-export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null; editTiles(change: (branch: Branch) => void): Promise<void> } {
+export function initEditUi(host: EditHost): EditUi {
   const panel = $('edit');
   const tag = $('alt-tag');
   const select = $<HTMLSelectElement>('edit-branch');
@@ -62,6 +76,14 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
   const chips = $('edit-provs');
   const scope = $('edit-scope');
   const file = $<HTMLInputElement>('edit-file');
+  const fRule = $<HTMLSelectElement>('edit-rule'), fFaith = $<HTMLSelectElement>('edit-faith');
+  const spanFrom = $<HTMLInputElement>('edit-span-from'), spanTo = $<HTMLInputElement>('edit-span-to'), warmer = $<HTMLInputElement>('edit-warmer');
+  {
+    const lists = host.themes();
+    for (const [box, list] of [[fRule, lists.rule], [fFaith, lists.faith]] as const) {
+      box.append(new Option('As in history', ''), ...[...list].sort((a, b) => a.name.localeCompare(b.name)).map((t) => new Option(t.name, t.id)));
+    }
+  }
 
   const keyToK = host.index();
   const knownKeys = new Set(keyToK.keys());
@@ -92,7 +114,7 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + (current.marks?.length ?? 0) : 0;
+    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) : 0;
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());
@@ -114,7 +136,30 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     for (const id of ['edit-rename', 'edit-copy', 'edit-delete', 'edit-export']) $<HTMLButtonElement>(id).disabled = !current;
   }
 
+  const degrees = (v: number): string => (v ? `${Math.abs(v)} °C ${v > 0 ? 'warmer' : 'colder'}` : 'as it was');
+  function showLimits(): void {
+    const b = current?.bounds, now: string[] = [];
+    if (b?.area) now.push('drawn area');
+    if (b?.from !== undefined || b?.to !== undefined) now.push(`${host.fmtYear(b.from ?? MIN_YEAR)} – ${host.fmtYear(b.to ?? MAX_YEAR)}`);
+    if (current?.warmer) now.push(degrees(current.warmer));
+    $('edit-limits-now').textContent = now.length ? `· ${now.join(' · ')}` : '· whole earth, all years';
+    spanFrom.value = String(b?.from ?? MIN_YEAR); spanTo.value = String(b?.to ?? MAX_YEAR);
+    warmer.value = String(current?.warmer ?? 0); $('edit-warmer-out').textContent = degrees(Number(warmer.value));
+    $('edit-area-done').hidden = !host.area.drawing();
+    $<HTMLButtonElement>('edit-area-all').disabled = !b?.area;
+  }
+  function limit(change: (b: Bounds) => void): void {
+    void ensureBranch().then(async (branch) => {
+      const next: Bounds = { ...branch.bounds };
+      change(next);
+      const clean = cleanBounds(next);
+      if (clean) branch.bounds = clean; else delete branch.bounds;
+      await persist();
+    });
+  }
+
   function describe(): void {
+    showLimits();
     if (!current) {
       say('Showing the real map. Choose ⋯ then New to start your own world; the real data is never changed.');
       return;
@@ -153,6 +198,8 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     fFrom.value = String(o?.from ?? selected.s);
     fTo.value = String(o?.to ?? selected.e);
     fHide.checked = !!o?.hide;
+    $('edit-themes').hidden = isProvince;
+    fRule.value = o?.rule ?? ''; fFaith.value = o?.faith ?? '';
     $<HTMLButtonElement>('edit-reset').disabled = !o;
 
     // Provinces: chips to open each one, and the split button.
@@ -187,6 +234,7 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
   }
 
   async function choose(next: Branch | null): Promise<void> {
+    host.area.cancel();
     current = next;
     setCurrentId(next?.id ?? null);
     fillSelect();
@@ -274,6 +322,23 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     });
   });
 
+  // ---- place, time and climate
+  $('edit-area-draw').addEventListener('click', () => {
+    if (host.area.drawing()) { host.area.cancel(); return; }
+    host.area.draw((area) => { showLimits(); $('edit-area-draw').textContent = 'Draw an area to keep'; describe(); if (area) limit((b) => { b.area = area; }); }, say);
+    $('edit-area-draw').textContent = 'Stop drawing'; showLimits();
+  });
+  $('edit-area-done').addEventListener('click', () => host.area.finish());
+  $('edit-area-view').addEventListener('click', () => { host.area.cancel(); limit((b) => { b.area = host.area.view(); }); });
+  $('edit-area-all').addEventListener('click', () => { host.area.cancel(); limit((b) => { delete b.area; }); });
+  for (const box of [spanFrom, spanTo]) box.addEventListener('change', () => {
+    const from = Number.parseInt(spanFrom.value, 10), to = Number.parseInt(spanTo.value, 10);
+    if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) { say('The first year must not be later than the last.'); return; }
+    limit((b) => { b.from = from; b.to = to; });
+  });
+  warmer.addEventListener('input', () => { $('edit-warmer-out').textContent = degrees(Number(warmer.value)); });
+  warmer.addEventListener('change', () => { const v = cleanWarmer(Number(warmer.value)); void api.editTiles((b) => { if (v) b.warmer = v; else delete b.warmer; }); });
+
   // ---- inspector
   function save(change: (o: Override) => void): void {
     if (!selected) return;
@@ -306,8 +371,8 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     }
     say('');
     // Read the form now: creating the first world redraws the form from the real data.
-    const values = { name: fName.value, colour: fColour.value, hide: fHide.checked };
-    save((o) => { o.name = values.name; o.colour = values.colour; o.from = from; o.to = to; o.hide = values.hide; });
+    const values = { name: fName.value, colour: fColour.value, hide: fHide.checked, rule: fRule.value, faith: fFaith.value };
+    save((o) => { o.name = values.name; o.colour = values.colour; o.from = from; o.to = to; o.hide = values.hide; o.rule = values.rule || undefined; o.faith = values.faith || undefined; });
   });
   fSplit.addEventListener('click', () => {
     const on = fSplit.getAttribute('aria-pressed') !== 'true';
@@ -332,7 +397,7 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     document.body.classList.toggle('editing', on);
     $('edit-btn').setAttribute('aria-pressed', String(on));
     host.setActive(on);
-    if (!on) { selected = null; host.highlight(null); closeMenu(); }
+    if (!on) { selected = null; host.highlight(null); closeMenu(); host.area.cancel(); }
     showSelection();
     redraw();
   };
@@ -351,7 +416,7 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
     redraw();
   });
 
-  const api = {
+  const api: EditUi = {
     /** Whether the edit panel is open (edit mode on). */
     isOpen: () => open,
     branch: shown,
@@ -366,6 +431,20 @@ export function initEditUi(host: EditHost): { toggle(): void; refresh(): void; s
       if (branch.marks && !branch.marks.length) delete branch.marks;
       if (branch.happiness && !Object.keys(branch.happiness).length) delete branch.happiness;
       await persist();
+    },
+    keep: (id, name, tiles) => {
+      let world = branches.find((b) => b.id === id);
+      if (!world) { world = newBranch(name, baseVersion, current ?? undefined); branches.push(world); }
+      world.tiles = tiles;
+      current = world;
+      setCurrentId(world.id);
+      void persist();
+      return world.id;
+    },
+    showWorld: (id) => {
+      const world = branches.find((b) => b.id === id) ?? null;
+      if (world !== current && (world || !id)) void choose(world);
+      return world;
     },
     toggle: () => setOpen(!open),
     select: (k: number | null) => {

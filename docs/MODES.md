@@ -1,4 +1,36 @@
-# Modes: Learn, Tile mode, Painted, Strategy, Street
+# Modes: Learn, Biomes, Tile mode, Painted, Strategy, Street
+
+## Strategy is the game, and one world for every mode (owner, 24 Dec 2026, latest)
+
+Owner: "Get rid of play. Strategy will be the play mode with the Victoria / open front / territorial io discrete easy
+conquering. And make sure every mode layers onto another properly and you can switch and pick up and edit any at any time.
+Maybe a way to confine the space and time of a world in edit mode to keep things the same but disinclide other things
+outside a drawn area?" This supersedes the Play column and "changing mode ends a game" further down.
+
+| Mode | Opens on | Edit changes |
+| --- | --- | --- |
+| **Learn** | the historical map, all six lenses | polities and provinces; under Ideologies and Worldviews, a polity's class |
+| **Biomes** (`biomes-btn`; took Text's place) | climate and wild land, back to the forming of the earth ([BIOMES.md](BIOMES.md)) | the world's climate, warmer or colder |
+| **Tile mode** | the tile board | tiles, capitals, happiness |
+| **Painted** | the painted world | the same editor, plus the painting tools |
+| **Strategy** | the game, ready to pick a nation | pauses the game and edits the world it is played in |
+| **Street** | the city builder | on: build. Off: only watch and direct people |
+
+- **No Play button.** Strategy starts its game when it opens. Before a nation is taken the year can still be moved. Two ways
+  to play, swapped with a button before the start: fronts on the map, or armies on the tile board (what Tile mode's Play was).
+- **One click, one province.** A front is sent for the province clicked and goes home when it falls (`setGoal` in
+  `src/grand/grand.ts`; "One province at a time" turns it off). The panel says what the province costs beforehand.
+- **One world.** A world is a branch of `src/edit.ts`. The editor stays open from mode to mode on the same world, and every mode
+  but Learn shows that world with the editor shut. Shared rules: `src/shared-world.ts` (no page; `data/test-shared-world.mjs`).
+- **A game and its world stay in step** (`src/hex/keeper.ts`). Leaving Strategy, or pressing Edit there, puts the game on hold and
+  writes the land that changed hands into a world of the game's own ("Kingdom of France, from 1500 CE"). The other modes show
+  and edit it. Coming back takes those edits into the game, paused where it was. A game sets out from the world being shown.
+  The game itself (armies, treasury, wars) lives until the page is closed; the land it won is saved.
+- **Keeping a world small** (`src/bounds.ts`; in the editor under "Place, time and climate"): draw an area corner by corner, or keep
+  what the screen shows, and choose the first and last year. Inside, nothing changes. Outside is covered in every view, has no
+  names, answers no clicks, counts nobody on the tile board, and is not land in a game. An area cannot cross the 180th meridian.
+- Not editable yet: Peoples and Societies (the editor opens over Polities from there). Street's town is its own; it is not yet a
+  place in the world.
 
 ## Grand strategy and map styles (owner, 24 Dec 2026)
 

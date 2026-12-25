@@ -18,6 +18,9 @@ export interface Override {
   hide?: boolean;
   /** Polities only: replace the polity with its provinces, each drawn as a polity of its own. */
   split?: boolean;
+  /** Polities only: the class it has under Ideologies and Worldviews (a theme id of src/thematic.ts). */
+  rule?: string;
+  faith?: string;
 }
 
 export interface Branch {
@@ -40,7 +43,15 @@ export interface Branch {
   happiness?: Record<string, Mood>;
   /** Painted by hand in Painted: country, coasts, towns, landmarks and names, in the order they were made. */
   marks?: Mark[];
+  /** The part of the earth and the years this world is kept to; everything else is left out. */
+  bounds?: Bounds;
+  /** Degrees Celsius warmer (+) or colder (-) than the real climate, in every year. */
+  warmer?: number;
 }
+
+/** `area` is a ring of [lng, lat] corners, not closed and not across the 180th meridian. */
+export interface Bounds { area?: [number, number][]; from?: number; to?: number }
+export const MAX_CORNERS = 400, MAX_WARMER = 8;
 
 export interface TileEdit { o: string; y: number }
 /** Identity of a polity across its year-by-year records: its Wikidata id, else its name. */
@@ -68,7 +79,7 @@ export const subKey = (p: RecordLike & { p: string }): string => `sub:${p.p}|${p
 const COLOUR = /^#[0-9a-f]{6}$/i;
 
 export const isEmptyOverride = (o: Override): boolean =>
-  o.name === undefined && o.colour === undefined && o.from === undefined && o.to === undefined && !o.hide && !o.split;
+  o.name === undefined && o.colour === undefined && o.from === undefined && o.to === undefined && !o.hide && !o.split && !o.rule && !o.faith;
 
 /** A clean copy of an override with only valid fields, or null when nothing is left. */
 export function cleanOverride(input: unknown, real?: RecordLike & { c?: string }): Override | null {
@@ -88,6 +99,7 @@ export function cleanOverride(input: unknown, real?: RecordLike & { c?: string }
   if (to !== undefined && (!real || to !== real.e)) out.to = to;
   if (raw.hide === true) out.hide = true;
   if (raw.split === true) out.split = true;
+  for (const key of ['rule', 'faith'] as const) if (typeof raw[key] === 'string' && /^[a-zA-Z]{1,40}$/.test(raw[key])) out[key] = raw[key];
   return isEmptyOverride(out) ? null : out;
 }
 
@@ -112,8 +124,28 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.capitals ? { capitals: structuredClone(parent.capitals) } : {}),
     ...(parent?.marks ? { marks: structuredClone(parent.marks) } : {}),
     ...(parent?.happiness ? { happiness: structuredClone(parent.happiness) } : {}),
+    ...(parent?.bounds ? { bounds: structuredClone(parent.bounds) } : {}),
+    ...(parent?.warmer ? { warmer: parent.warmer } : {}),
   };
 }
+
+/** A world's area and years from untrusted input, or undefined when nothing is limited. */
+export function cleanBounds(input: unknown): Bounds | undefined {
+  if (typeof input !== 'object' || input === null) return undefined;
+  const raw = input as { area?: unknown; from?: unknown; to?: unknown }, out: Bounds = {};
+  if (Array.isArray(raw.area)) {
+    const area = raw.area.slice(0, MAX_CORNERS).filter((p): p is [number, number] => Array.isArray(p) && p.length === 2 && p.every((v) => typeof v === 'number' && Number.isFinite(v)))
+      .map(([x, y]): [number, number] => [Math.max(-180, Math.min(180, Math.round(x * 1000) / 1000)), Math.max(-85, Math.min(85, Math.round(y * 1000) / 1000))]);
+    if (area.length >= 3) out.area = area;
+  }
+  const year = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) ? Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.round(v))) : undefined);
+  const a = year(raw.from) ?? MIN_YEAR, b = year(raw.to) ?? MAX_YEAR, from = Math.min(a, b), to = Math.max(a, b);
+  if (from > MIN_YEAR) out.from = from;
+  if (to < MAX_YEAR) out.to = to;
+  return Object.keys(out).length ? out : undefined;
+}
+export const cleanWarmer = (v: unknown): number | undefined =>
+  (typeof v === 'number' && Number.isFinite(v) && Math.round(v * 2) !== 0 ? Math.max(-MAX_WARMER, Math.min(MAX_WARMER, Math.round(v * 2) / 2)) : undefined);
 
 /** Valid tile edits, capitals and happiness from untrusted input (import). */
 export function cleanTileEdits(tiles: unknown, capitals: unknown, happiness?: unknown): Pick<Branch, 'tiles' | 'capitals' | 'happiness'> {
@@ -175,7 +207,7 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   if (typeof file.version !== 'number' || file.version > FORMAT_VERSION) {
     throw new ImportError('That branch was saved by a newer version of the site.');
   }
-  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown; marks?: unknown } | null;
+  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown; marks?: unknown; bounds?: unknown; warmer?: unknown } | null;
   if (!src || typeof src !== 'object' || typeof src.ops !== 'object' || src.ops === null) {
     throw new ImportError('The branch in that file is damaged.');
   }
@@ -191,6 +223,9 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   Object.assign(branch, cleanTileEdits(src.tiles, src.capitals, src.happiness));
   const marks = cleanMarks(src.marks);
   if (marks.length) branch.marks = marks;
+  const bounds = cleanBounds(src.bounds), warmer = cleanWarmer(src.warmer);
+  if (bounds) branch.bounds = bounds;
+  if (warmer) branch.warmer = warmer;
   return branch;
 }
 

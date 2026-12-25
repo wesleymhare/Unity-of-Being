@@ -14,12 +14,16 @@ import { tileYields, type TileYields } from './yields.ts';
 import { loadHex, populationFor } from './store.ts';
 import { overlords } from './puppets.ts';
 import type { NationSeed } from './conquest.ts';
+import { boundedBoard, layTiles } from '../shared-world.ts';
+import type { Branch } from '../edit.ts';
 
 export interface Nations {
   board: Board;
   records: PolityRecord[];
   /** Polity record per listed hex for the start year (-1 none). */
   owners: Int32Array;
+  /** The same before the world's own changes. */
+  history: Int32Array;
   seeds: NationSeed[];
   people: Float64Array;
   wealth: Float64Array;
@@ -30,12 +34,15 @@ export interface Nations {
   recordsOf: Map<string, number[]>;
 }
 
-export async function loadNations(base: string, year: number, records: PolityRecord[]): Promise<Nations> {
+export async function loadNations(base: string, year: number, records: PolityRecord[], branch: Branch | null = null): Promise<Nations> {
   const data = await loadHex(base, () => getMaddison(base));
-  const board = data.board;
+  const board = boundedBoard(data.board, branch?.bounds);
   const [grid, sheet] = await Promise.all([populationFor(board, year).catch(() => null), sheetFigures(base, year, records)]);
   const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
-  const owners = board.ownersAt(year, records);
+  // The game sets out from the world being shown: its given-away tiles, inside its own area.
+  const history = board.ownersAt(year, records);
+  if (branch?.bounds?.area) for (let t = 0; t < board.size; t++) if (!board.isLand(t)) history[t] = -1;
+  const owners = layTiles(board, year, records, branch?.tiles, history.slice());
   const groups = new Map<string, { seed: NationSeed; size: number }>();
   for (let t = 0; t < board.size; t++) {
     const k = owners[t];
@@ -73,6 +80,6 @@ export async function loadNations(base: string, year: number, records: PolityRec
     const p = groups.get(puppet), h = groups.get(head);
     if (p && h) { p.seed.overlord = head; p.seed.colour = h.seed.colour; }
   }
-  return { board, records, owners, seeds: [...groups.values()].map((g) => g.seed), people: economy.people, wealth: economy.gold, yields, cities,
+  return { board, records, owners, history, seeds: [...groups.values()].map((g) => g.seed), people: economy.people, wealth: economy.gold, yields, cities,
     recordsOf: new Map([...groups].map(([key, g]) => [key, g.seed.records])) };
 }

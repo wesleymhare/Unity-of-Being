@@ -61,5 +61,20 @@ const busy = new G.Grand(board, owners, seeds, people, wealth, towns, 9);
 for (let i = 0; i < 900; i++) busy.tick(0.1);
 check(busy.waves.length >= 0 && busy.log.length > 0, `computer nations act (${busy.log.length} events)`);
 
+// One click, one province.
+{
+  const one = new G.Grand(board, owners, seeds, people, wealth, towns, 5);
+  for (const n of one.nations) n.ai = false;
+  one.nation(b).troops = 2000; one.nation(a).troops = 500000;
+  const aim = one.front(a, b)[0], k = one.province[aim], price = one.priceOf(a, aim);
+  one.attack(a, b, 400000, aim); one.setGoal(a, b, aim);
+  for (let i = 0; i < 900 && one.waves.length; i++) one.tick(0.1);
+  check(one.provinces[k].tiles.every((t) => one.owner[t] === a), 'a front sent for one province takes it');
+  check(!one.waves.length && one.nation(a).troops > 300000, 'and goes home when it has');
+  const spent = one.tilesOf(a).filter((t) => one.start[t] === b && one.province[t] !== k).length;
+  check(spent < 12, `little else is taken on the way (${spent} tiles)`);
+  check(price > 0 && Number.isFinite(price), 'its price is known beforehand');
+}
+
 if (failures) { console.log(`${failures} failed`); process.exit(1); }
 console.log('all grand strategy checks passed');

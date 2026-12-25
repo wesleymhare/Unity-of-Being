@@ -128,6 +128,8 @@ export class LabelLayer<T extends LabelProps> {
   private readonly placed = new Map<number, Placed>();
   private raf = 0;
   private enabled = true;
+  /** A world kept to an area names nothing outside it (src/bounds.ts); shared by every layer. */
+  static within: ((lng: number, lat: number) => boolean) | null = null;
   /** Labels stay hidden below this zoom. */
   minZoom = 0;
   /** Shapes smaller than this many pixels (square root of area) get no label unless selected. */
@@ -187,7 +189,8 @@ export class LabelLayer<T extends LabelProps> {
 
   private refreshActive(): void {
     const year = this.year;
-    this.active = this.all.filter((f) => f.s <= year && f.e >= year);
+    const within = LabelLayer.within;
+    this.active = this.all.filter((f) => f.s <= year && f.e >= year && (!within || within(f.lx, f.ly)));
   }
 
   update(): void {

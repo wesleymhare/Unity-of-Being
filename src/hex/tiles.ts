@@ -5,6 +5,7 @@
  * yields from land, rivers, coasts and Maddison GDP. Toggled by the Tiles button in the top bar.
  * The look follows the owner's reference video (painterly strategy-map style); all art is our own.
  */
+import { inside, layTiles, recordsById } from '../shared-world.ts';
 import type { Map as MapLibre, MapMouseEvent, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
 import type { FeatureCollection, Feature } from 'geojson';
 import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
@@ -170,27 +171,12 @@ export function initTiles(host: TilesHost) {
 
   // ---- Edit mode: painted tiles and capitals (docs/TILES.md, "Edit") ------------------------------
   let editVersion = 0, paintOwner: string | null = null;
-  /** The largest record of each polity identity alive in a year. */
-  function recordsById(year: number, records: PolityRecord[]): Map<string, number> {
-    const out = new Map<string, number>();
-    for (const p of records) {
-      if (p.g || p.s > year || p.e < year) continue;
-      const id = polityId(p), best = out.get(id);
-      if (best === undefined || records[best].sz < p.sz) out.set(id, p.k);
-    }
-    return out;
-  }
-  /** Apply the branch's painted tiles to a year's history owners: a tile painted for a polity belongs
-   *  to it from the year it was painted on, in every year that polity exists. */
+  /** Apply the branch's painted tiles to a year's history owners: a tile painted for a polity belongs to it from the
+   *  year it was painted on, in every year that polity exists. A world kept to an area has nobody outside it. */
   function applyPaint(b: Board, year: number, records: PolityRecord[], out: Int32Array): Int32Array {
-    const tiles = host.edit?.branch()?.tiles;
-    if (!tiles) return out;
-    const byId = recordsById(year, records);
-    for (const [hex, e] of Object.entries(tiles)) {
-      const s = b.slot[Number(hex)], k = byId.get(e.o);
-      if (s >= 0 && b.isLand(s) && year >= e.y && k !== undefined) out[s] = k;
-    }
-    return out;
+    const branch = host.edit?.branch(), area = branch?.bounds?.area;
+    if (area) for (let s = 0; s < out.length; s++) if (out[s] >= 0) { const [x, y] = centerLngLat(b.hexes[s]); if (!inside(area, x, y)) out[s] = -1; }
+    return layTiles(b, year, records, branch?.tiles, out);
   }
   /** Land tiles a polity identity holds under the given owners (polity record per tile). */
   function tilesOfPolity(b: Board, records: PolityRecord[], own: Int32Array, id: string): number[] {

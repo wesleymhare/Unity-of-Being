@@ -4,7 +4,8 @@
  * them (src/game/starting-stats.ts); people and wealth come from the board's tiles for the start year.
  * The campaign's owners are laid over history through the shared tile record (src/hex/world.ts): the
  * Tiles view redraws borders from it, and the regular map gets hex patches where land changed hands.
- * Same interface as the old square-grid module, so src/main.ts only swaps the import.
+ * This is what Strategy plays (docs/MODES.md). Leaving Strategy holds the game and writes its land into a world
+ * (src/hex/keeper.ts); coming back takes it up where it stopped, with whatever was edited meanwhile.
  */
 import { Marker, type Map as MapLibre, type GeoJSONSource, type MapMouseEvent } from 'maplibre-gl';
 import { centerLngLat, hexAt, ring } from './grid.ts';
@@ -17,15 +18,20 @@ import { Campaign, techMult, type Fleet } from './conquest.ts';
 import { loadNations } from './nations.ts';
 import { Grand } from '../grand/grand.ts';
 import { createGrandDraw } from '../grand/draw.ts';
+import { createKeeper, type WorldHost } from './keeper.ts';
 import '../game/map-conquest.css';
 
-export interface ConquestHost {
+export interface ConquestHost extends WorldHost {
   map: MapLibre; base: string; year: () => number; polities: () => PolityRecord[];
   prepare: () => void; lock: (on: boolean) => void;
   /** Records the map should stop drawing: `hidden` borders (redrawn merged), `gone` names too. */
   merged: (hidden: number[], gone: number[]) => void;
+  /** Put the timeline on a year (a held game is taken up in its own year). */
+  goTo: (year: number) => void;
+  /** Change to the other way of playing: fronts on the map, or armies on the tile board. */
+  swap: () => void;
 }
-type Phase = 'off' | 'loading' | 'choose' | 'play';
+type Phase = 'off' | 'loading' | 'choose' | 'play' | 'held';
 const count = (v: number): string => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.max(0, v));
 const short = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)}K` : `${Math.round(Math.max(0, v))}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -37,59 +43,60 @@ export function initConquest(host: ConquestHost) {
   const toggle = document.getElementById('conquest-btn') as HTMLButtonElement;
   const box = document.createElement('section');
   box.id = 'conquest'; box.hidden = true; box.setAttribute('aria-label', 'Conquest');
-  box.innerHTML = `<strong>Conquest</strong><p class="cq-status" role="status" aria-live="polite"></p>
+  box.innerHTML = `<strong>Strategy</strong><p class="cq-status" role="status" aria-live="polite"></p>
     <dl class="cq-me"></dl>
     <div class="cq-target"></div>
     <div class="cq-controls" hidden>
       <label>Send <input class="cq-commit" aria-label="Share of your troops each attack sends" type="range" min="5" max="100" step="5" value="30"> <output class="cq-commit-out">30%</output></label>
+      <label class="cq-one-row"><input class="cq-one" type="checkbox" checked> One province at a time</label>
       <div><button class="cq-pause" type="button">Pause</button><button class="cq-hire" type="button">Hire troops</button></div>
     </div>
     <p class="cq-log"></p>
     <button class="cq-start" type="button" hidden>Play</button>
-    <button class="cq-end" type="button">Return to history</button>`;
+    <button class="cq-swap" type="button" title="Turns, with armies that march from tile to tile">Play armies on tiles</button>
+    <button class="cq-end" type="button" hidden title="Drop this game and choose a nation again">Start over</button>`;
   document.body.append(box);
   const $ = <T extends HTMLElement>(sel: string): T => box.querySelector(sel) as T;
   const status = $('.cq-status'), me = $('.cq-me'), target = $('.cq-target'), controls = $('.cq-controls'), log = $('.cq-log');
-  const commit = $<HTMLInputElement>('.cq-commit'), commitOut = $('.cq-commit-out'), startBtn = $<HTMLButtonElement>('.cq-start');
+  const commit = $<HTMLInputElement>('.cq-commit'), commitOut = $('.cq-commit-out'), oneBox = $<HTMLInputElement>('.cq-one'), startBtn = $<HTMLButtonElement>('.cq-start'), endBtn = $('.cq-end'), swapBtn = $('.cq-swap');
   const pauseBtn = $<HTMLButtonElement>('.cq-pause');
 
-  const overlay = createGrandDraw(map);
+  const overlay = createGrandDraw(map), keeper = createKeeper(host);
   let phase: Phase = 'off', camp: Campaign | null = null, year = 0, yields: TileYields | null = null;
-  let chosen = 0, selectedNation = 0, paused = false, infoOpen = false;
-  let frame = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
+  let chosen = 0, selectedNation = 0, aimed = -1, paused = false, infoOpen = false;
+  let frame = 0, moving = 0, setting = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
   // The regular map's occupied land: the polity record each tile started in, and finished shapes.
   const shapeOf = shapeLoader(base), shapeCache = new Map(), homes = new Map<string, number[]>();
   const boats = new Map<number, { marker: Marker; line: [number, number][] }>();
   /** The player's fleet the status line is about, until it arrives. */
   let watched: Fleet | null = null;
-  let startRecord: Int32Array = new Int32Array(0), records: PolityRecord[] = [], drawing = false, redraw = false;
+  let startRecord: Int32Array = new Int32Array(0), startNation: Int32Array = new Int32Array(0), records: PolityRecord[] = [], drawing = false, redraw = false;
 
   // ---- Lifecycle ------------------------------------------------------------------------------------
   async function enter(): Promise<void> {
-    host.prepare(); host.lock(true);
-    phase = 'loading'; box.hidden = false; controls.hidden = true; startBtn.hidden = true; target.innerHTML = ''; me.innerHTML = ''; log.textContent = '';
+    host.prepare();
+    phase = 'loading'; box.hidden = false; controls.hidden = true; startBtn.hidden = endBtn.hidden = true; swapBtn.hidden = false; chosen = 0; target.innerHTML = ''; me.innerHTML = ''; log.textContent = '';
     toggle.setAttribute('aria-pressed', 'true');
     year = host.year();
-    status.textContent = `Preparing ${fmtYear(year)} on the hex board…`;
+    status.textContent = `Preparing ${fmtYear(year)}…`;
+    const ticket = ++setting;
     try {
-      const found = await loadNations(base, year, host.polities());
-      if (phase !== 'loading') return;
+      keeper.begin();
+      const found = await loadNations(base, year, host.polities(), host.branch());
+      if (phase !== 'loading' || ticket !== setting) return;
       const { board, owners } = found;
-      records = found.records; startRecord = owners; yields = found.yields;
+      records = found.records; startRecord = found.history; yields = found.yields;
       shapeCache.clear();
-      // Grand strategy plays the same fronts over provinces, with its own map drawing (src/grand/).
-      const seed = Math.round(Math.random() * 1e6), grand = document.body.dataset.mode === 'grand';
-      camp = grand
-        ? new Grand(board, owners, found.seeds, found.people, found.wealth, found.cities.map((c) => ({ t: board.slot[c.h], name: c.name })).filter((c) => c.t >= 0), seed)
-        : new Campaign(board, owners, found.seeds, found.people, found.wealth, seed);
+      // The fronts run over provinces, with a map drawing of their own (src/grand/).
+      camp = new Grand(board, owners, found.seeds, found.people, found.wealth, found.cities.map((c) => ({ t: board.slot[c.h], name: c.name })).filter((c) => c.t >= 0), Math.round(Math.random() * 1e6));
+      // Who held each tile in real history, as a nation of this game: the regular map redraws what differs.
+      const nationOf = new Map(camp.nations.map((n) => [n.key, n.id]));
+      startNation = startRecord.map((k) => (k < 0 ? 0 : nationOf.get(records[k].q || records[k].n) ?? -1));
       homes.clear();
       for (const n of camp.nations) homes.set(String(n.id), found.recordsOf.get(n.key)!);
-      const c = camp;
-      world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, troops: (id) => c.nation(id)?.troops ?? 0, version: 0 });
-      addPatchLayers();
-      if (camp instanceof Grand) overlay.show(camp);
       phase = 'choose';
-      status.textContent = `${fmtYear(year)} · Click a nation on the map to play as it. Changes stay in this session.`;
+      onStage();
+      status.textContent = `${fmtYear(year)}${host.branch() ? ` in ${host.branch()!.name}` : ''} · Click a nation to play as it, or move the year first.`;
     } catch (error) {
       console.error(error);
       end();
@@ -97,9 +104,46 @@ export function initConquest(host: ConquestHost) {
     }
   }
 
+  /** Put the game on the map. */
+  function onStage(): void {
+    const c = camp!;
+    box.hidden = false; toggle.setAttribute('aria-pressed', 'true');
+    world.setOverride({ owner: c.owner, core: c.core, colour: (id) => c.nation(id)?.colour ?? '#888', name: (id) => c.nation(id)?.name ?? '', overlord: (id) => c.nation(id)?.overlord ?? 0, troops: (id) => c.nation(id)?.troops ?? 0, version: 0 });
+    addPatchLayers();
+    if (c instanceof Grand) overlay.show(c);
+    void updatePatches();
+  }
+  /** Leaving Strategy, or opening the editor: the game waits, and its land goes into its world. */
+  function hold(): void {
+    if (phase !== 'play' || !camp) { end(); return; }
+    const c = camp;
+    offStage();
+    phase = 'held';
+    keeper.save(c, `${c.nation(chosen).name}, from ${fmtYear(year)}`, year);
+  }
+  function resume(): void {
+    const c = camp!;
+    host.prepare(); host.goTo(year);
+    const moved = keeper.load(c);
+    phase = 'play'; host.lock(true); onStage();
+    if (c instanceof Grand && moved) overlay.update(chosen);
+    paused = true; pauseBtn.textContent = 'Resume';
+    status.textContent = `${c.nation(chosen).name}, ${fmtYear(year)}: paused where you left it.${moved ? ` ${moved} edited tile${moved === 1 ? '' : 's'} changed hands.` : ''}`;
+    last = performance.now(); frame = requestAnimationFrame(loop);
+    drawPanel();
+  }
+  /** Another year, before a nation is taken: set the board out again. */
+  function setYear(): void {
+    if ((phase !== 'choose' && phase !== 'loading') || host.year() === year) return;
+    window.clearTimeout(moving);
+    moving = window.setTimeout(() => { if ((phase === 'choose' || phase === 'loading') && host.year() !== year) { offStage(); void enter(); } }, 450);
+  }
   function end(): void {
-    cancelAnimationFrame(frame); frame = 0;
+    offStage();
     phase = 'off'; camp = null; chosen = 0; selectedNation = 0; paused = false; watched = null;
+  }
+  function offStage(): void {
+    cancelAnimationFrame(frame); frame = 0;
     box.hidden = true; toggle.setAttribute('aria-pressed', 'false');
     world.setOverride(null);
     for (const id of PATCH_LAYERS) if (map.getLayer(id)) map.removeLayer(id);
@@ -115,8 +159,9 @@ export function initConquest(host: ConquestHost) {
   function begin(): void {
     if (!camp || !chosen) return;
     camp.player = chosen; camp.nation(chosen).ai = false;
-    phase = 'play'; startBtn.hidden = true; controls.hidden = false; paused = false; pauseBtn.textContent = 'Pause';
-    status.textContent = `Playing ${camp.nation(chosen).name}. ${camp instanceof Grand ? 'Click land to open a front; provinces fall one at a time' : 'Click any land to attack it'}; click a far coast to send a fleet.`;
+    host.lock(true);
+    phase = 'play'; startBtn.hidden = swapBtn.hidden = true; controls.hidden = endBtn.hidden = false; paused = false; pauseBtn.textContent = 'Pause';
+    status.textContent = `Playing ${camp.nation(chosen).name}. ${camp instanceof Grand ? 'Click land to send a front; provinces fall one at a time' : 'Click any land to attack it'}; click a far coast to send a fleet.`;
     last = performance.now(); frame = requestAnimationFrame(loop);
     drawPanel();
   }
@@ -134,7 +179,7 @@ export function initConquest(host: ConquestHost) {
     // Redraw often while anything is moving, so fronts creep rather than jump.
     if (now - lastShared > (c.waves.length ? 250 : 1500)) { lastLog = c.log.length; shared(); }
     if (now - lastPanel > 400) { lastPanel = now; drawPanel(); }
-    if (!c.nation(chosen).alive) { paused = true; status.textContent = `${c.nation(chosen).name} has been annexed. Return to history to try again.`; drawPanel(); }
+    if (!c.nation(chosen).alive) { paused = true; status.textContent = `${c.nation(chosen).name} has been annexed. Start over to try again.`; drawPanel(); }
   }
   /** Publish the campaign's owners to the shared record (Tiles view) and repaint the regular-map patches. */
   function shared(): void {
@@ -196,10 +241,10 @@ export function initConquest(host: ConquestHost) {
       const changes = new Map<number, Change>();
       for (let t = 0; t < c.owner.length; t++) {
         const id = c.owner[t];
-        if (id !== c.start[t]) changes.set(t, { key: String(id), colour: id ? c.nation(id).colour : '#777', core: c.core[t] });
+        if (id !== startNation[t] && !(startNation[t] < 0 && !id)) changes.set(t, { key: String(id), colour: id ? c.nation(id).colour : '#777', core: c.core[t] });
       }
       const result = await occupationPatches(c.board, startRecord, changes, records, shapeOf, (key) => homes.get(key) ?? [], shapeCache);
-      if (camp !== c) return;
+      if (camp !== c || phase === 'held' || !map.getSource('cq-patch')) return;
       (map.getSource('cq-patch') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: result.patches });
       host.merged(result.hidden, result.gone);
     } finally {
@@ -251,10 +296,11 @@ export function initConquest(host: ConquestHost) {
     me.innerHTML = nationRows(chosen);
     const id = selectedNation;
     let html = fronts();
-    if (!id || c.headOf(id) === chosen || !c.nation(id)?.alive) html += '<p>Click land to attack it. Each click sends the share above.</p>';
+    if (!id || c.headOf(id) === chosen || !c.nation(id)?.alive) html += '<p>Click a province beside yours to take it. Each click sends the share above; two clicks send twice.</p>';
     else {
       const atWar = c.nation(chosen).war.has(id);
-      html += `<dl>${nationRows(id)}${row('Relation', atWar ? '<b style="color:#f08a7a">At war</b>' : 'At peace')}</dl>
+      const near = c instanceof Grand && aimed >= 0 && c.owner[aimed] === id ? `<p><b>${esc(c.provinceName(aimed))}</b>: about ${short(c.priceOf(chosen, aimed))} troops to take. You have ${short(c.nation(chosen).troops)}.</p>` : '';
+      html += `${near}<dl>${nationRows(id)}${row('Relation', atWar ? '<b style="color:#f08a7a">At war</b>' : 'At peace')}</dl>
         ${atWar ? '<button type="button" data-act="peace">Offer peace</button>' : ''}`;
     }
     // Rewritten only on change, so a button is not swapped out from under the pointer.
@@ -269,8 +315,9 @@ export function initConquest(host: ConquestHost) {
     const committed = (A.troops * Number(commit.value)) / 100, who = id ? c.nation(id).name : 'open land';
     if (c.reaches(chosen, id, t)) {
       const result = c.attack(chosen, id, committed, t);
-      const at = c instanceof Grand && c.provinceName(t) ? `, towards ${c.provinceName(t)}` : '';
-      status.textContent = result.ok ? `Sent ${short(committed)} into ${who}${at}.` : `${result.reason}.`;
+      const place = c instanceof Grand ? c.provinceName(t) : '', price = c instanceof Grand ? c.priceOf(chosen, t) : 0;
+      if (result.ok && c instanceof Grand) c.setGoal(chosen, id, oneBox.checked ? t : undefined);
+      status.textContent = !result.ok ? `${result.reason}.` : `Sent ${short(committed)} ${oneBox.checked && place ? `for ${place}` : `into ${who}${place ? `, towards ${place}` : ''}`}.${committed < price ? ` It may fall short: about ${short(price)} needed.` : ''}`;
     } else if (c.board.coastal[t] && c.hasCoast(chosen)) {
       const sent = c.sail(chosen, id, committed, t);
       status.textContent = sent.ok ? `Fleet sailing for ${who}.` : `${sent.reason}.`;
@@ -283,6 +330,7 @@ export function initConquest(host: ConquestHost) {
   /** Choose or select nation `id`; hex `h` and tile `t` are -1 when only its name was hit. */
   function pick(id: number, h: number, t: number): void {
     const c = camp!;
+    aimed = t;
     if (phase === 'choose') { chosen = c.headOf(id); status.textContent = `${c.nation(chosen).name} · review, then Play.`; drawPanel(); }
     else if (phase === 'play') { selectedNation = id; drawPanel(); }
     (map.getSource('hex-sel') as GeoJSONSource | undefined)?.setData(h >= 0
@@ -296,7 +344,8 @@ export function initConquest(host: ConquestHost) {
   }
 
   // ---- Controls -------------------------------------------------------------------------------------
-  $('.cq-end').addEventListener('click', end);
+  endBtn.addEventListener('click', () => { if (!window.confirm('Drop this game and choose a nation again? Any world it saved is kept.')) return; keeper.drop(); end(); void enter(); });
+  swapBtn.addEventListener('click', () => { end(); host.swap(); });
   startBtn.addEventListener('click', begin);
   pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Resume' : 'Pause'; last = performance.now(); });
   $('.cq-hire').addEventListener('click', () => { if (camp && phase === 'play') { const got = camp.hire(chosen); status.textContent = got > 0 ? `Hired ${short(got)} troops.` : 'Not enough wealth in the treasury to hire.'; drawPanel(); } });
@@ -314,12 +363,16 @@ export function initConquest(host: ConquestHost) {
   });
 
   return {
-    start: (): void => { if (phase === 'off') void enter(); },
-    active: (): boolean => phase !== 'off',
-    end,
+    /** Begin, or take up a held game. */
+    start: (): void => { if (phase === 'off') void enter(); else if (phase === 'held') resume(); },
+    active: (): boolean => phase !== 'off' && phase !== 'held',
+    held: (): boolean => phase === 'held',
+    /** A nation has been taken, so the year belongs to the game. */
+    playing: (): boolean => phase === 'play',
+    hold, setYear,
     /** Map click: choose a nation, or select a target tile. Returns true when Conquest handled it. */
     click(event: MapMouseEvent): boolean {
-      if (phase === 'off') return false;
+      if (phase === 'off' || phase === 'held') return false;
       const hit = camp && tileAt(event.lngLat);
       if (hit) {
         const id = camp!.owner[hit.t];
@@ -331,7 +384,7 @@ export function initConquest(host: ConquestHost) {
     /** Click on a name: that nation, keeping the tile under the pointer if it is theirs. A realm or
      *  province name (`record` null or a group) counts as a click on the map there. */
     clickName(record: PolityRecord | null, at: { lng: number; lat: number }): boolean {
-      if (phase === 'off') return false;
+      if (phase === 'off' || phase === 'held') return false;
       const c = camp;
       if (!c) return true;
       const hit = tileAt(at);

@@ -2,7 +2,9 @@
  * Grand strategy (owner, 24 Dec 2026: "a grand strategy mode with a Hoi-style map and victoria 3/ openfront.io /
  * territorial.io front-style attacking"; docs/MODES.md, "Grand strategy"). The front game of src/hex/conquest.ts,
  * with the land cut into provinces that fall as one: a front works through a province before starting the next, and
- * once it holds two thirds of one the rest gives up. Our own rules. No DOM.
+ * once it holds two thirds of one the rest gives up. A front can be sent for one province only: it goes home when that
+ * has fallen, so conquering is one click and one province at a time (owner: "territorial io discrete easy conquering").
+ * Our own rules. No DOM.
  */
 import { Campaign, type NationSeed, type Wave } from '../hex/conquest.ts';
 import { hexDistance, neighbours } from '../hex/grid.ts';
@@ -69,10 +71,33 @@ export class Grand extends Campaign {
     return p.name || (this.owner[p.seed] ? `${this.nation(this.owner[p.seed]).name}, province ${k + 1}` : `Province ${k + 1}`);
   }
 
+  /** Troops it takes `att` to bring down the province on tile `t` as things stand. */
+  priceOf(att: number, t: number): number {
+    const k = this.province[t], def = this.owner[t];
+    if (k < 0) return this.cost(att, def, t);
+    const tiles = this.provinces[k].tiles.filter((u) => this.owner[u] === def);
+    const all = tiles.reduce((sum, u) => sum + this.cost(att, def, u), 0);
+    return all * (def ? FALLS_AT + (1 - FALLS_AT) * FALL_PRICE : 1);
+  }
+  /** Set the front between two nations on one province, or let it run on (goal undefined). */
+  setGoal(att: number, def: number, t: number | undefined): void {
+    const wave = this.waves.find((w) => w.att === att && w.def === def);
+    if (!wave) return;
+    const k = t === undefined ? -1 : this.province[t];
+    if (k >= 0) wave.goal = k; else delete wave.goal;
+  }
+  /** Home when the province it was sent for has no enemy tile left. */
+  private done(wave: Wave): boolean {
+    if (wave.goal === undefined || this.provinces[wave.goal].tiles.some((u) => this.owner[u] === wave.def)) return false;
+    this.stop(wave, 1);
+    return true;
+  }
+
   /** Finish the province in hand before opening another. */
   protected bias(wave: Wave, t: number): number {
     const k = this.province[t];
     if (k < 0) return 0;
+    if (wave.goal !== undefined) return k === wave.goal ? 20 : 0;
     let held = 0;
     for (const u of this.provinces[k].tiles) if (this.owner[u] === wave.att) held++;
     return held ? 2 + (4 * held) / this.provinces[k].tiles.length : 0;
@@ -80,7 +105,7 @@ export class Grand extends Campaign {
   /** Two thirds taken, and the rest of the province gives up, at half the price a tile. */
   protected after(wave: Wave, t: number): void {
     const k = this.province[t];
-    if (k < 0 || !wave.def) return;
+    if (this.done(wave) || k < 0 || !wave.def) return;
     const tiles = this.provinces[k].tiles, held = tiles.filter((u) => this.owner[u] === wave.att).length;
     const left = tiles.filter((u) => this.owner[u] === wave.def);
     if (!left.length || held < (held + left.length) * FALLS_AT) return;
@@ -91,6 +116,6 @@ export class Grand extends Campaign {
       wave.front.delete(u);
       this.take(wave.att, wave.def, u);
     }
-    if (this.waves.includes(wave)) wave.scanned = -Infinity;
+    if (this.waves.includes(wave) && !this.done(wave)) wave.scanned = -Infinity;
   }
 }

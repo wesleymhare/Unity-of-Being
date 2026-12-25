@@ -7,6 +7,8 @@
 :is(#conquest, #march) button { margin:4px 5px 4px 0; padding:7px 9px; border:1px solid #697568; border-radius:5px; background:#29362e; color:inherit; cursor:pointer }
 :is(#conquest, #march) button:disabled { opacity:.5; cursor:default }
 :is(#conquest, #march) label { display:block }
+#conquest .cq-one { width:auto }
+#conquest .cq-one-row { margin-top:5px }
 :is(#conquest, #march) input { width:130px; vertical-align:middle }
 @media(max-width:600px) { :is(#conquest, #march) { bottom:128px; max-height:42vh; width:min(290px,calc(100vw - 24px)) } }
 :is(#conquest, #march) .cq-fronts { list-style: none; margin: 6px 0; padding: 0; }

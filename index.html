@@ -30,18 +30,17 @@
       </div>
     </div>
     </div>
+    <button id="biomes-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Biomes: climate and wild land, back to the forming of the earth" title="Biomes: climate and wild land, back to the forming of the earth"><span class="top-ico" aria-hidden="true">🌿</span><span class="top-txt">Biomes</span></button>
     <div id="turns-slot" class="mode-slot">
-    <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Tile mode: the year as a hex board, with conquest" title="Tile mode: the year as a hex board, with conquest"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Tile mode</span><span class="top-caret" aria-hidden="true">▾</span></button>
+    <button id="turns-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Tile mode: the year as a hex board" title="Tile mode: the year as a hex board"><span class="top-ico" aria-hidden="true">⬡</span><span class="top-txt">Tile mode</span><span class="top-caret" aria-hidden="true">▾</span></button>
     </div>
-    <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Painted: a hand-painted world to shape or conquer" title="Painted: a hand-painted world to shape or conquer"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Painted</span></button>
-    <button id="grand-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Grand strategy: provinces and fronts" title="Grand strategy: provinces and fronts"><span class="top-ico" aria-hidden="true">⚑</span><span class="top-txt">Strategy</span></button>
+    <button id="world-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Painted: a hand-painted world to shape" title="Painted: a hand-painted world to shape"><span class="top-ico" aria-hidden="true">🖌</span><span class="top-txt">Painted</span></button>
+    <button id="grand-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Strategy: take a nation and conquer" title="Strategy: take a nation and conquer"><span class="top-ico" aria-hidden="true">⚑</span><span class="top-txt">Strategy</span></button>
     <button id="street-btn" class="top-btn" type="button" aria-pressed="false" aria-label="Street" title="Street: build a small city"><span class="top-ico" aria-hidden="true">🏘</span><span class="top-txt">Street</span></button>
-    <button id="text-btn" class="top-btn planned" type="button" aria-pressed="false" disabled aria-label="Text: not built yet" title="Text: not built yet"><span class="top-ico" aria-hidden="true">¶</span><span class="top-txt">Text</span></button>
-    <div id="way-switch" role="group" aria-label="Play or edit">
-      <button id="way-play" type="button" aria-pressed="false"><span aria-hidden="true">▶</span> <span class="way-txt">Play</span></button>
+    <div id="way-switch" role="group" aria-label="Edit">
       <button id="way-edit" type="button" aria-pressed="false"><span aria-hidden="true">✎</span> <span class="way-txt">Edit</span></button>
     </div>
-    <!-- Pressed by the Play and Edit switch (src/modes.ts); not shown. -->
+    <!-- Pressed by Strategy and by Edit (src/modes.ts); not shown. -->
     <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
     <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
     <button id="help-btn" class="help-btn" type="button" aria-label="Help and sources" aria-expanded="false" aria-controls="help">?</button>
@@ -192,6 +191,21 @@
       <input id="edit-file" type="file" accept="application/json,.json" hidden>
     </div>
     <p id="edit-status" class="edit-note" role="status" hidden></p>
+    <details id="edit-limits" class="edit-limits">
+      <summary>Place, time and climate <span id="edit-limits-now"></span></summary>
+      <div class="edit-btns">
+        <button id="edit-area-draw" type="button">Draw an area to keep</button>
+        <button id="edit-area-done" type="button" class="primary" hidden>Done</button>
+        <button id="edit-area-view" type="button">Keep what the screen shows</button>
+        <button id="edit-area-all" type="button">Whole earth</button>
+      </div>
+      <div class="edit-years">
+        <label class="edit-row">Years from <input id="edit-span-from" type="number" inputmode="numeric" step="1" min="-3400" max="2026"></label>
+        <label class="edit-row">to <input id="edit-span-to" type="number" inputmode="numeric" step="1" min="-3400" max="2026"></label>
+        <label class="edit-row">Climate <output id="edit-warmer-out">as it was</output><input id="edit-warmer" type="range" min="-8" max="8" step="0.5" value="0"></label>
+      </div>
+      <p class="edit-fine">Inside the area and years everything stays as it is. The rest is left out of every mode, and out of games played in this world.</p>
+    </details>
     <div class="edit-selrow">
       <span id="edit-kind" class="edit-kind"></span>
       <span id="edit-sel" class="edit-sel"></span>
@@ -210,6 +224,10 @@
         <button type="submit" class="primary">Apply</button>
         <button id="edit-reset" type="button">Reset to real</button>
         <button id="edit-split" type="button" hidden>Split into provinces</button>
+      </div>
+      <div id="edit-themes" class="edit-years">
+        <label class="edit-row">Government <select id="edit-rule"></select></label>
+        <label class="edit-row">Faith <select id="edit-faith"></select></label>
       </div>
       <div id="edit-provs" class="edit-chips"></div>
       <p class="edit-fine">Negative years are BCE. Worlds are saved in this browser only; export one to keep or share it. The real map is never changed, and changed shapes are outlined in amber.</p>
@@ -242,7 +260,7 @@
         <li>Zoom in to see the provinces inside big polities and local identities inside peoples.</li>
         <li>In Societies, click a kind in the legend to hide or show it.</li>
         <li>In Peoples, a click lists every identity you stand inside; none sits above the others.</li>
-        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board. <b>Painted</b> shows it as a hand-painted world. <b>Play</b> starts a real-time conquest from the shown year in any of the three: pick a nation, then click land to attack it. <b>Edit</b> opens your own alt-history worlds, saved in your browser: rename, recolour, change the years of, split or remove a polity, give tiles away in Tile mode, and paint coasts, towns and landmarks in Painted. Learn always goes back to the real record when you stop. <b>Street</b> is a small city: <b>Play</b> to walk its people about, <b>Edit</b> to lay streets, zone land, add services and parks, and watch the town grow, or build a house by hand, wall by wall. Press a person to send them somewhere, and drag the time slider for dusk and night (everything in it is invented). <b>Text</b> is planned. Also planned (placeholder): the left arrow on the timeline for deep time before 3400 BCE.</li>
+        <li><b>Learn</b> is the historical map. <b>Tile mode</b> shows the year as a hex board. <b>Painted</b> shows it as a hand-painted world. <b>Biomes</b> shows the land without people, back to the forming of the earth. <b>Strategy</b> is the game: pick a nation of the shown year, then click a province beside it to take it. Leave whenever you like: the game waits, and what you won shows in the other modes. <b>Edit</b> opens your own worlds, saved in your browser, and stays open from one mode to the next: rename, recolour, change the years, government or faith of a polity, split or remove it, give tiles away in Tile mode, paint coasts, towns and landmarks in Painted, make the climate warmer or colder, or keep a world to an area and years you choose. Learn always goes back to the real record when you stop. <b>Street</b> is a small city: with <b>Edit</b> on you lay streets, zone land, add services and parks, and watch the town grow, or build a house by hand, wall by wall. With it off you watch. Press a person to send them somewhere, and drag the time slider for dusk and night (everything in it is invented). The left arrow on the timeline opens deep time.</li>
       </ul>
       <h3>Sources</h3>
       <ul class="sources">

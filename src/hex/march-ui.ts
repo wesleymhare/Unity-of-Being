@@ -11,9 +11,10 @@ import { March, type Army } from './march.ts';
 import { loadNations } from './nations.ts';
 import { world } from './world.ts';
 import type { ConquestHost } from './conquest-ui.ts';
+import { createKeeper } from './keeper.ts';
 import '../game/map-conquest.css';
 
-type Phase = 'off' | 'loading' | 'choose' | 'play';
+type Phase = 'off' | 'loading' | 'choose' | 'play' | 'held';
 const count = (v: number): string => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.max(0, v));
 const short = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(v >= 1e4 ? 0 : 1)}K` : `${Math.round(Math.max(0, v))}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -54,8 +55,8 @@ export function initMarch(host: ConquestHost) {
   const { map, base } = host;
   const toggle = document.getElementById('conquest-btn') as HTMLButtonElement;
   const box = document.createElement('section');
-  box.id = 'march'; box.hidden = true; box.setAttribute('aria-label', 'Tile mode game');
-  box.innerHTML = `<strong>Tile war</strong> <span class="mz-turn"></span><p class="cq-status" role="status" aria-live="polite"></p>
+  box.id = 'march'; box.hidden = true; box.setAttribute('aria-label', 'Strategy: armies on tiles');
+  box.innerHTML = `<strong>Strategy · armies</strong> <span class="mz-turn"></span><p class="cq-status" role="status" aria-live="polite"></p>
     <dl class="mz-me"></dl>
     <div class="mz-army"></div>
     <div class="mz-target"></div>
@@ -64,11 +65,13 @@ export function initMarch(host: ConquestHost) {
     </div>
     <p class="cq-log"></p>
     <button class="mz-start" type="button" hidden>Play</button>
-    <button class="mz-quit" type="button">Return to history</button>`;
+    <button class="mz-swap" type="button" title="Real time, with fronts that spread over the map">Play fronts on the map</button>
+    <button class="mz-quit" type="button" hidden title="Drop this game and choose a nation again">Start over</button>`;
   document.body.append(box);
   const $ = <T extends HTMLElement>(sel: string): T => box.querySelector(sel) as T;
   const status = $('.cq-status'), me = $('.mz-me'), armyBox = $('.mz-army'), target = $('.mz-target'), controls = $('.mz-controls'), log = $('.cq-log'), turnBox = $('.mz-turn');
-  const startBtn = $<HTMLButtonElement>('.mz-start');
+  const startBtn = $<HTMLButtonElement>('.mz-start'), quitBtn = $('.mz-quit'), swapBtn = $('.mz-swap'), keeper = createKeeper(host);
+  let moving = 0, setting = 0;
 
   let phase: Phase = 'off', game: March | null = null, year = 0;
   let chosen = 0, selectedArmy: Army | null = null, selectedNation = 0, selectedTown = -1;
@@ -79,29 +82,58 @@ export function initMarch(host: ConquestHost) {
 
   // ---- Lifecycle -------------------------------------------------------------------------------------
   async function enter(): Promise<void> {
-    host.prepare(); host.lock(true);
-    phase = 'loading'; box.hidden = false; controls.hidden = true; startBtn.hidden = true; me.innerHTML = armyBox.innerHTML = target.innerHTML = ''; log.textContent = turnBox.textContent = '';
+    host.prepare();
+    phase = 'loading'; box.hidden = false; controls.hidden = true; startBtn.hidden = quitBtn.hidden = true; swapBtn.hidden = false; chosen = 0; me.innerHTML = armyBox.innerHTML = target.innerHTML = ''; log.textContent = turnBox.textContent = '';
     toggle.setAttribute('aria-pressed', 'true');
     year = host.year();
     status.textContent = `Preparing ${fmtYear(year)} on the tile board…`;
+    const ticket = ++setting;
     try {
-      const found = await loadNations(base, year, host.polities());
-      if (phase !== 'loading') return;
+      keeper.begin();
+      const found = await loadNations(base, year, host.polities(), host.branch());
+      if (phase !== 'loading' || ticket !== setting) return;
       game = new March(found.board, found.owners, found.seeds, found.people, found.wealth, found.cities, Math.round(Math.random() * 1e6));
-      const g = game;
-      world.setOverride({ owner: g.owner, core: g.core, colour: (id) => g.nation(id)?.colour ?? '#888', name: (id) => g.nation(id)?.name ?? '', overlord: (id) => g.nation(id)?.overlord ?? 0, troops: (id) => g.total(id), version: 0 });
-      addLayers();
       phase = 'choose';
-      status.textContent = `${fmtYear(year)} · Click a nation on the map to play as it. Changes stay in this session.`;
-      draw();
+      onStage();
+      status.textContent = `${fmtYear(year)} · Click a nation to play as it, or move the year first.`;
     } catch (error) {
       console.error(error);
       end();
       window.alert(`Could not prepare the tile game: ${String(error)}`);
     }
   }
+  function onStage(): void {
+    const g = game!;
+    box.hidden = false; toggle.setAttribute('aria-pressed', 'true');
+    world.setOverride({ owner: g.owner, core: g.core, colour: (id) => g.nation(id)?.colour ?? '#888', name: (id) => g.nation(id)?.name ?? '', overlord: (id) => g.nation(id)?.overlord ?? 0, troops: (id) => g.total(id), version: 0 });
+    addLayers();
+    draw();
+  }
+  /** As in conquest-ui.ts: the game waits while another mode or the editor has the map, and its land goes into its world. */
+  function hold(): void {
+    if (phase !== 'play' || !game) { end(); return; }
+    offStage();
+    phase = 'held';
+    keeper.save(game, `${game.nation(chosen).name}, from ${fmtYear(year)}`, year);
+  }
+  function resume(): void {
+    host.prepare(); host.goTo(year);
+    const moved = keeper.load(game!);
+    phase = 'play'; host.lock(true); onStage();
+    window.addEventListener('keydown', key);
+    status.textContent = `${game!.nation(chosen).name}: your move.${moved ? ` ${moved} edited tile${moved === 1 ? '' : 's'} changed hands.` : ''}`;
+  }
+  function setYear(): void {
+    if ((phase !== 'choose' && phase !== 'loading') || host.year() === year) return;
+    window.clearTimeout(moving);
+    moving = window.setTimeout(() => { if ((phase === 'choose' || phase === 'loading') && host.year() !== year) { offStage(); void enter(); } }, 450);
+  }
   function end(): void {
-    phase = 'off'; game = null; chosen = 0; selectedArmy = null; selectedNation = 0; selectedTown = -1; pendingWar = -1;
+    offStage();
+    phase = 'off'; game = null; chosen = 0;
+  }
+  function offStage(): void {
+    selectedArmy = null; selectedNation = 0; selectedTown = -1; pendingWar = -1;
     box.hidden = true; toggle.setAttribute('aria-pressed', 'false');
     world.setOverride(null);
     for (const id of LAYERS) if (map.getLayer(id)) map.removeLayer(id);
@@ -115,7 +147,8 @@ export function initMarch(host: ConquestHost) {
   function begin(): void {
     if (!game || !chosen) return;
     game.player = chosen; game.nation(chosen).ai = false;
-    phase = 'play'; startBtn.hidden = true; controls.hidden = false;
+    host.lock(true);
+    phase = 'play'; startBtn.hidden = swapBtn.hidden = true; controls.hidden = quitBtn.hidden = false;
     status.textContent = `Playing ${game.nation(chosen).name}. Click one of your armies, then where it should go.`;
     window.addEventListener('keydown', key);
     next();
@@ -278,7 +311,8 @@ export function initMarch(host: ConquestHost) {
   }
 
   // ---- Controls --------------------------------------------------------------------------------------
-  $('.mz-quit').addEventListener('click', end);
+  quitBtn.addEventListener('click', () => { if (!window.confirm('Drop this game and choose a nation again? Any world it saved is kept.')) return; keeper.drop(); end(); void enter(); });
+  swapBtn.addEventListener('click', () => { end(); host.swap(); });
   startBtn.addEventListener('click', begin);
   $('.mz-next').addEventListener('click', next);
   $('.mz-end').addEventListener('click', endTurn);
@@ -300,11 +334,13 @@ export function initMarch(host: ConquestHost) {
   });
 
   return {
-    start: (): void => { if (phase === 'off') void enter(); },
-    active: (): boolean => phase !== 'off',
-    end,
+    start: (): void => { if (phase === 'off') void enter(); else if (phase === 'held') resume(); },
+    active: (): boolean => phase !== 'off' && phase !== 'held',
+    held: (): boolean => phase === 'held',
+    playing: (): boolean => phase === 'play',
+    hold, setYear,
     click(event: MapMouseEvent): boolean {
-      if (phase === 'off') return false;
+      if (phase === 'off' || phase === 'held') return false;
       const g = game;
       if (!g) return true;
       const h = hexAt(event.lngLat.lng, event.lngLat.lat), t = h >= 0 ? g.board.slot[h] : -1;
@@ -312,7 +348,7 @@ export function initMarch(host: ConquestHost) {
       return true;
     },
     clickName(_record: PolityRecord | null, at: { lng: number; lat: number }): boolean {
-      if (phase === 'off') return false;
+      if (phase === 'off' || phase === 'held') return false;
       const g = game;
       if (!g) return true;
       const h = hexAt(at.lng, at.lat), t = h >= 0 ? g.board.slot[h] : -1;

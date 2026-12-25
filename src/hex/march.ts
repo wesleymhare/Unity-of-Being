@@ -58,6 +58,12 @@ export class March extends Campaign {
     this.muster();
   }
 
+  settle(t: number, id: number): void {
+    super.settle(t, id);
+    const town = this.towns.find((x) => x.tile === t);
+    if (town) town.owner = this.owner[t];
+  }
+
   // ---- Setting out -----------------------------------------------------------------------------------
   private foundTowns(cities: TownSeed[]): void {
     for (const c of cities) {

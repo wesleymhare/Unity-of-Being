@@ -1,63 +1,64 @@
 /**
- * Learn, Tile mode, Painted and Street, each with Play and Edit (owner, 24 Dec 2026: "rename worldbuild to
- * painted. make a play/edit toggle for every mode for worldbuilding and easy playing"; docs/MODES.md).
- * The ids `turns` (Tile mode) and `world` (Painted) are older names. Text is not built yet.
+ * The modes (docs/MODES.md): Learn, Biomes, Tile mode, Painted, Strategy and Street. The ids `turns` (Tile mode) and
+ * `world` (Painted) are older names.
  *
- * Each mode brings its own view and lens list, which drops down under the mode's button:
  *   Learn       the map, every map lens (historical; see src/learn.ts)
+ *   Biomes      the land without people: climate and ecoregions, back to the forming of the earth (src/deep-time.ts)
  *   Tile mode   the tile board and its tile lenses (yields)
  *   Painted     opens painted; Map, Painted and Tiles, no lens menu
- *   Strategy    provinces and fronts (grand strategy, src/grand/); its map styles are chosen in src/skins.ts
+ *   Strategy    the game (owner, 24 Dec 2026: "Get rid of play. Strategy will be the play mode"): it starts when the
+ *               mode opens and waits while another mode or the editor has the map
  *   Street      covers the map with its own page (src/street/ui.ts), loaded when first opened
  *
- * Play is the conquest (src/hex/conquest-ui.ts) from the shown year; Edit is the alt-history editor (src/edit-ui.ts),
- * with the painting tools over the painted view. Pressing the lit one again stops it, and the mode is only looked
- * at. Street is always one or the other. What is played or edited from Learn never becomes part of Learn.
+ * Every mode has Edit. The editor stays open from one mode to the next, on the same world, and every mode but Learn
+ * shows that world with the editor shut. What is edited from Learn never becomes part of Learn.
  */
-export type Mode = 'learn' | 'turns' | 'world' | 'grand' | 'street';
+export type Mode = 'learn' | 'biomes' | 'turns' | 'world' | 'grand' | 'street';
 export type Way = 'look' | 'play' | 'edit';
 
 const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
   // Painted is allowed where a map style may bring the painted world in (src/skins.ts).
   learn: { painted: true, tiles: false },
+  biomes: { painted: false, tiles: false },
   turns: { painted: false, tiles: true },
   world: { painted: true, tiles: true },
-  grand: { painted: true, tiles: false },
+  // Its armies march on the tile board.
+  grand: { painted: true, tiles: true },
   street: { painted: false, tiles: false },
 };
-const CONQUER = 'Play: take a nation of this year and conquer', HELP: Record<Mode, { play: string; edit: string }> = {
-  learn: { play: `${CONQUER}. A what-if; Learn keeps the real record`, edit: 'Edit: start your own alt-history from the real map' },
-  turns: { play: 'Play: take a nation of this year and march its armies, turn by turn', edit: 'Edit: give tiles away, move capitals and set moods' },
-  world: { play: `${CONQUER} the painted world`, edit: 'Edit: paint land, coasts, towns and landmarks, and change its countries' },
-  grand: { play: 'Play: take a nation of this year and push its fronts, province by province', edit: 'Edit: start your own alt-history from the real map' },
-  street: { play: 'Play: follow and direct the people of your town', edit: 'Edit: build the town' },
+const EDIT_HELP: Record<Mode, string> = {
+  learn: 'Edit: start your own alt-history from the real map',
+  biomes: 'Edit: make your world warmer or colder',
+  turns: 'Edit: give tiles away, move capitals and set moods',
+  world: 'Edit: paint land, coasts, towns and landmarks, and change its countries',
+  grand: 'Edit: pause the game and change the world it is played in',
+  street: 'Edit: build the town. Off, you only watch and direct its people',
 };
 
 export function initModes(onChange: () => void = () => {}, before: () => void = () => {}): { mode: () => Mode; way: () => Way } {
   const byId = (id: string) => document.getElementById(id) as HTMLButtonElement;
-  const learn = byId('learn-btn'), turns = byId('turns-btn'), world = byId('world-btn'), grand = byId('grand-btn'), street = byId('street-btn');
-  const conquest = byId('conquest-btn'), edit = byId('edit-btn'), playWay = byId('way-play'), editWay = byId('way-edit');
+  const buttons: [HTMLButtonElement, Mode][] = [[byId('learn-btn'), 'learn'], [byId('biomes-btn'), 'biomes'], [byId('turns-btn'), 'turns'], [byId('world-btn'), 'world'], [byId('grand-btn'), 'grand'], [byId('street-btn'), 'street']];
+  const street = byId('street-btn'), conquest = byId('conquest-btn'), edit = byId('edit-btn'), editWay = byId('way-edit');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn'), paint = byId('painted-build');
   const viewSwitch = byId('view-switch'), lensMenu = byId('lens-menu'), note = byId('way-note');
   const learnSlot = byId('learn-slot'), turnsSlot = byId('turns-slot');
   const pressed = (b: HTMLElement): boolean => b.getAttribute('aria-pressed') === 'true';
-  let chosen: Mode = 'learn', mode: Mode = 'learn', streetWay: 'play' | 'edit' = 'edit';
-  const way = (): Way => (mode === 'street' ? streetWay : pressed(conquest) ? 'play' : pressed(edit) ? 'edit' : 'look');
+  const press = (b: HTMLButtonElement, on: boolean): void => { if (pressed(b) !== on) b.click(); };
+  let chosen: Mode = 'learn', mode: Mode = 'learn', building = true;
+  /** The editor was open when Street covered the map. */
+  let kept = false, editing = false;
+  const way = (): Way => (mode === 'street' ? (building ? 'edit' : 'look') : pressed(edit) ? 'edit' : pressed(conquest) ? 'play' : 'look');
 
   const sync = (): void => {
     const previous = mode;
     mode = chosen;
-    for (const [button, its] of [[learn, 'learn'], [turns, 'turns'], [world, 'world'], [grand, 'grand'], [street, 'street']] as const) {
-      button.setAttribute('aria-pressed', String(mode === its));
-    }
+    for (const [button, its] of buttons) button.setAttribute('aria-pressed', String(mode === its));
     const now = way();
     document.body.dataset.mode = mode;
     document.body.dataset.way = now;
-    for (const [button, its] of [[playWay, 'play'], [editWay, 'edit']] as const) {
-      button.setAttribute('aria-pressed', String(now === its));
-      button.title = HELP[mode][its];
-    }
-    note.hidden = (mode !== 'learn' && mode !== 'grand') || now === 'look';
+    editWay.setAttribute('aria-pressed', String(now === 'edit'));
+    editWay.title = EDIT_HELP[mode];
+    note.hidden = !((mode === 'learn' && now === 'edit') || (mode === 'grand' && now !== 'look'));
     note.textContent = now === 'play' ? 'What if? This is a game, not history' : 'Your alt-history, not the real record';
     viewSwitch.hidden = mode !== 'world';
     const allowed = VIEWS[mode];
@@ -66,18 +67,22 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     // A view the mode does not offer goes back to the map.
     if ((!allowed.painted && pressed(paintedBtn)) || (!allowed.tiles && pressed(tilesBtn))) mapBtn.click();
     // The painting tools go away with the editor.
-    if (now !== 'edit' && pressed(paint)) paint.click();
+    if ((now !== 'edit' || mode !== 'world') && pressed(paint)) paint.click();
     // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
-    lensMenu.hidden = mode === 'world' || mode === 'grand' || mode === 'street';
+    lensMenu.hidden = mode !== 'learn' && mode !== 'turns';
     if (!lensMenu.hidden) (mode === 'learn' ? learnSlot : turnsSlot).append(lensMenu);
     if (previous !== mode) onChange();
+    // Shutting the editor in Strategy, however it was shut, goes back to the game.
+    const was = editing;
+    editing = pressed(edit);
+    if (was && !editing && previous === mode && mode === 'grand') press(conquest, true);
   };
 
   const openStreet = async (): Promise<void> => {
     street.setAttribute('aria-busy', 'true');
     try {
       const { showStreet } = await import('./street/ui.ts');
-      if (mode === 'street') showStreet(true, streetWay);
+      if (mode === 'street') showStreet(true, building ? 'edit' : 'play');
     } catch (error) {
       console.error('Street did not open', error);
       street.title = 'Street did not open. Check the connection and try again.';
@@ -86,41 +91,37 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
   };
   const closeStreet = async (): Promise<void> => { (await import('./street/ui.ts')).showStreet(false); };
 
-  /** Ends the game and shuts the editor. */
-  const stop = (): void => {
-    if (pressed(edit)) edit.click();
-    if (pressed(conquest)) conquest.click();
-  };
   const enter = (next: Mode): void => {
-    if (mode === 'street' && next !== 'street') void closeStreet().catch(() => {});
-    const changed = next !== mode;
-    if (changed) { before(); stop(); }
+    const last = mode, changed = next !== last;
+    if (changed) {
+      before();
+      // The game waits. The editor stays open, except under Street, which covers it.
+      press(conquest, false);
+      if (next === 'street') { kept = pressed(edit); press(edit, false); }
+    }
+    if (last === 'street' && changed) void closeStreet().catch(() => {});
     chosen = next;
     sync();
     // Tile mode reopens the board each time, so a failed load can be retried.
     // Pressing the mode you are in again must not strip the painted land a map style put there.
-    if (next === 'learn' || next === 'grand') { if (changed) mapBtn.click(); }
-    else if (next === 'street') void openStreet();
+    if (next === 'street') void openStreet();
     else if (next === 'turns') tilesBtn.click();
-    else if (changed) paintedBtn.click();
+    else if (next === 'world') { if (changed) paintedBtn.click(); }
+    else if (changed) mapBtn.click();
+    if (last === 'street' && changed && kept) press(edit, true);
+    if (next === 'grand' && !pressed(edit)) press(conquest, true);
+    if (next === 'world' && changed && pressed(edit)) press(paint, true);
   };
-  const go = (next: 'play' | 'edit'): void => {
-    if (mode === 'street') { streetWay = next; sync(); void openStreet(); return; }
-    const was = way();
-    stop();
-    if (was !== next) {
-      (next === 'play' ? conquest : edit).click();
-      if (next === 'edit' && mode === 'world' && pressed(paintedBtn) && !pressed(paint)) paint.click();
-    }
+  const toggleEdit = (): void => {
+    if (mode === 'street') { building = !building; sync(); void openStreet(); return; }
+    const on = !pressed(edit);
+    if (on) press(conquest, false);
+    press(edit, on);
+    if (on && mode === 'world' && pressed(paintedBtn)) press(paint, true);
     sync();
   };
-  learn.addEventListener('click', () => enter('learn'));
-  turns.addEventListener('click', () => enter('turns'));
-  world.addEventListener('click', () => enter('world'));
-  grand.addEventListener('click', () => enter('grand'));
-  street.addEventListener('click', () => enter('street'));
-  playWay.addEventListener('click', () => go('play'));
-  editWay.addEventListener('click', () => go('edit'));
+  for (const [button, its] of buttons) button.addEventListener('click', () => enter(its));
+  editWay.addEventListener('click', toggleEdit);
 
   const watch = new MutationObserver(sync);
   for (const b of [conquest, edit, paintedBtn, tilesBtn]) watch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });

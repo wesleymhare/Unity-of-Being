@@ -21,7 +21,7 @@ import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
-import { controlOf, ideologyOf, worldviewOf, type Theme, type Verdict } from './thematic';
+import { controlOf, ideologyOf, worldviewOf, IDEOLOGIES, WORLDVIEWS, type Theme, type Verdict } from './thematic';
 import { lineagesOf } from './haplogroups';
 import { descentOf, ledTo } from './descent';
 import { organiseInfobox, type OrganisedInfobox } from './infobox-map';
@@ -618,6 +618,8 @@ function applyThemes(): void {
     // The stained-glass style wants the same colour, stronger.
     map.setFeatureState({ source: 'polities', sourceLayer: 'polities', id: p.k }, { [state]: colour, [`${state}Op`]: opacity, [`${state}Glass`]: glassTone(colour) });
   }
+  // A style that prints each class as a layer of its own takes this year's shapes (src/skins.ts).
+  skins?.refresh();
 }
 
 /** A theme's colour as a pane of coloured glass: the same hue, far more saturated. */
@@ -3277,7 +3279,11 @@ map.on('load', async () => {
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
       edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     skins = initSkins({ map, mode: () => document.body.dataset.mode ?? 'learn', lens: () => activeLens, painted: (on) => painted?.toggle(on),
-      polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade });
+      polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade,
+      classes: (lens) => ({
+        order: Object.values(lens === 'ideologies' ? IDEOLOGIES : WORLDVIEWS).map((theme) => ({ id: theme.id, colour: theme.colour })),
+        of: new Map([...themeVerdicts].map(([k, verdict]) => [k, verdict.theme.id])),
+      }) });
     // The style goes back on once the mode has finished moving the views about.
     initModes(() => { editUi?.refresh(); closePanel(); setLens('polities'); setLensVisibility(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
     skins.sync();

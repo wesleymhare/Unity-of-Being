@@ -7,7 +7,7 @@ import type { Map as MapLibre, GeoJSONSource, FilterSpecification } from 'maplib
 import type { FeatureCollection, Position } from 'geojson';
 import './skins.css';
 
-export type SkinId = 'classic' | 'atlas' | 'painted' | 'watercolour' | 'transit' | 'glass' | 'washes';
+export type SkinId = 'classic' | 'atlas' | 'painted' | 'watercolour' | 'transit' | 'glass' | 'prints';
 const S = (id: SkinId, name: string): { id: SkinId; name: string } => ({ id, name });
 /** What can be chosen where; the first is the one picked by the owner (24 Dec 2026). */
 export const STYLES: Record<string, { id: SkinId; name: string }[]> = {
@@ -16,7 +16,7 @@ export const STYLES: Record<string, { id: SkinId; name: string }[]> = {
   peoples: [S('watercolour', 'Watercolour'), S('classic', 'Classic')],
   societies: [S('transit', 'Transit'), S('classic', 'Classic')],
   ideologies: [S('glass', 'Stained glass'), S('classic', 'Classic')],
-  worldviews: [S('washes', 'Washes'), S('classic', 'Classic')],
+  worldviews: [S('prints', 'Printed'), S('classic', 'Classic')],
 };
 
 export interface SkinHost {
@@ -31,7 +31,33 @@ export interface SkinHost {
   societies: () => FeatureCollection;
   /** An opacity that keeps local identities hidden until zoomed in, as the plain style does. */
   fade: (full: number) => unknown;
+  /** The classes of a theme lens in a fixed order (id, colour), and which class each polity shape is in this year. */
+  classes: (lens: string) => { order: { id: string; colour: string }[]; of: Map<number, string> };
 }
+
+/** Small repeating marks for a class, the way a printed map tells classes apart without colour: stripes, dots, waves, grid, diamonds, rules, arcs. */
+const MARKS: ((g: CanvasRenderingContext2D, s: number) => void)[] = [
+  (g, s) => { for (let i = -s; i < s * 2; i += 6) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + s, s); g.stroke(); } },
+  (g) => { for (const [x, y] of [[4, 4], [16, 4], [10, 10], [4, 16], [16, 16], [22, 10], [10, 22], [22, 22]]) { g.beginPath(); g.arc(x, y, 1.9, 0, Math.PI * 2); g.fill(); } },
+  (g, s) => { for (let y = 0; y <= s; y += 8) { g.beginPath(); for (let x = 0; x <= s; x += 4) g.lineTo(x, y + ((x / 4) & 1 ? 3 : -3)); g.stroke(); } },
+  (g, s) => { for (let i = 0; i <= s; i += 8) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, s); g.moveTo(0, i); g.lineTo(s, i); g.stroke(); } },
+  (g) => { for (const [x, y] of [[6, 6], [18, 18]]) { g.beginPath(); g.moveTo(x, y - 4); g.lineTo(x + 4, y); g.lineTo(x, y + 4); g.lineTo(x - 4, y); g.closePath(); g.fill(); } },
+  (g, s) => { for (let y = 3; y < s; y += 6) { g.beginPath(); g.moveTo(0, y); g.lineTo(s, y); g.stroke(); } },
+  (g) => { for (const [x, y] of [[6, 6], [18, 6], [6, 18], [18, 18]]) { g.beginPath(); g.arc(x, y, 4, 0, Math.PI); g.stroke(); } },
+];
+/** A class's colour with its mark printed over it, in a tint that shows: lighter on a dark colour, darker on a light one. */
+const printed = (colour: string, mark: number): ImageData => {
+  const n = parseInt(colour.slice(1), 16), r = n >> 16, gr = (n >> 8) & 255, b = n & 255, light = (0.299 * r + 0.587 * gr + 0.114 * b) / 255 > 0.62;
+  const tint = (v: number): number => Math.round(light ? v * 0.55 : v + (255 - v) * 0.6);
+  const c = document.createElement('canvas');
+  c.width = c.height = 48;
+  const g = c.getContext('2d')!;
+  g.scale(2, 2);
+  g.fillStyle = colour; g.fillRect(0, 0, 24, 24);
+  g.strokeStyle = g.fillStyle = `rgba(${tint(r)},${tint(gr)},${tint(b)},.78)`; g.lineWidth = 1.8;
+  MARKS[mark % MARKS.length](g, 24);
+  return g.getImageData(0, 0, 48, 48);
+};
 
 /** A small repeating picture for the map (lead lines for glass, speckled paper for watercolour). */
 function picture(size: number, draw: (g: CanvasRenderingContext2D) => void): ImageData {
@@ -80,14 +106,14 @@ export function curve(points: Position[], steps = 10): Position[] {
   return out;
 }
 
-export function initSkins(host: SkinHost): { sync: () => void; off: () => void } {
+export function initSkins(host: SkinHost): { sync: () => void; off: () => void; refresh: () => void } {
   const { map } = host;
   const bar = document.createElement('div');
   bar.id = 'style-switch'; bar.hidden = true; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Map style');
   document.body.append(bar);
 
   const before = new Map<string, unknown>();
-  let added: string[] = [], applied = '', target = '', curved = false;
+  let added: string[] = [], pictures: string[] = [], applied = '', target = '', curved = false, redraw: (() => void) | null = null;
   const paint = (layer: string, name: string, value: unknown): void => {
     if (!map.getLayer(layer)) return;
     const key = `${layer}|${name}`;
@@ -102,6 +128,9 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void }
   function revert(): void {
     for (const id of added) if (map.getLayer(id)) map.removeLayer(id);
     added = [];
+    redraw = null;
+    for (const id of pictures) if (map.hasImage(id)) map.removeImage(id);
+    pictures = [];
     for (const [key, value] of before) {
       const [layer, name] = key.split('|');
       if (map.getLayer(layer)) map.setPaintProperty(layer, name as never, value as never);
@@ -185,10 +214,34 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void }
       paint('ideo-line', 'line-color', '#080a12'); paint('ideo-line', 'line-opacity', 1);
       paint('ideo-line', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 1.4, 4, 3.6, 9, 6]);
     },
-    // Worldviews in the manner of the present Societies lens: faint washes over the plain land.
-    washes: () => {
-      paint('world-fill', 'fill-opacity', ['*', 0.36, ['to-number', ['coalesce', ['feature-state', 'worldOp'], 0]]]);
-      paint('world-line', 'line-opacity', 0.28);
+    // Ideologies A (mockup), used for worldviews: each class in its own colour with its own printed mark, so the
+    // classes can be told apart without colour. A pattern cannot follow feature state, so each class is a layer
+    // that takes the shapes of this year in that class (refresh() sets them again as the year moves).
+    prints: () => {
+      const lens = target === 'worldviews' ? 'world' : 'ideo', fill = `${lens}-fill`, line = `${lens}-line`;
+      paint('sea', 'background-color', '#f4efe4'); paint('land-fill', 'fill-color', '#e6dfcf'); paint('land-fill', 'fill-opacity', 1);
+      paint('lake-fill', 'fill-color', '#f4efe4'); paint('river-line', 'line-opacity', 0); paint('land-coast', 'line-color', '#6b6254');
+      paint(fill, 'fill-opacity', 0);
+      paint(line, 'line-color', '#f4efe4'); paint(line, 'line-opacity', 1);
+      paint(line, 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 1, 4, 2.2, 9, 3.6]);
+      const { order } = host.classes(target);
+      order.forEach((theme, i) => {
+        const id = `skin-print-${i}`;
+        map.addImage(id, printed(theme.colour, i + Math.floor(i / 7)), { pixelRatio: 2 });
+        pictures.push(id);
+        map.addLayer({ id: `skin-print-${i}`, type: 'fill', source: 'polities', 'source-layer': 'polities', filter: ['==', ['get', 'k'], -1], paint: { 'fill-pattern': id, 'fill-opacity': theme.id === 'unclassified' ? 0.4 : 0.92 } }, map.getLayer(line) ? line : undefined);
+        added.push(`skin-print-${i}`);
+      });
+      redraw = (): void => {
+        const { order: all, of } = host.classes(target), byClass = new Map<string, number[]>();
+        for (const [k, id] of of) (byClass.get(id) ?? byClass.set(id, []).get(id)!).push(k);
+        all.forEach((theme, i) => {
+          if (!map.getLayer(`skin-print-${i}`)) return;
+          const keys = byClass.get(theme.id) ?? [];
+          map.setFilter(`skin-print-${i}`, (keys.length ? ['all', host.polityFilter(), ['in', ['get', 'k'], ['literal', keys]]] : ['==', ['get', 'k'], -1]) as FilterSpecification);
+        });
+      };
+      redraw();
     },
   };
 
@@ -205,6 +258,8 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void }
     const current = chosen();
     bar.innerHTML = `<span>Style</span>${list.map((c) => `<button type="button" data-skin="${c.id}" aria-pressed="${c.id === current}">${c.name}</button>`).join('')}`;
   }
+  /** The year moved or the classes changed: let a style that follows them draw them again. */
+  function refresh(): void { redraw?.(); }
   /** Take the style off, before something else restyles the map (a mode or lens change). */
   function off(): void {
     const wasPainted = applied.endsWith('|painted');
@@ -233,5 +288,5 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void }
     try { localStorage.setItem(`uob-style-${target}`, button.dataset.skin!); } catch { /* not remembered */ }
     sync();
   });
-  return { sync, off };
+  return { sync, off, refresh };
 }

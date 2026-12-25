@@ -12,8 +12,8 @@ body[data-mode="learn"] #painted-options, body[data-mode="grand"] #painted-optio
 /* The atlas letters its names like an engraved map. */
 body[data-skin="atlas"] .poly-label { font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif; font-variant: small-caps; letter-spacing: .08em; }
 /* The pale styles letter their names dark on a light halo. */
-body[data-skin="atlas"] .poly-label, body[data-skin="watercolour"] .poly-label, body[data-skin="transit"] .poly-label, body[data-skin="washes"] .poly-label {
+body[data-skin="atlas"] .poly-label, body[data-skin="watercolour"] .poly-label, body[data-skin="transit"] .poly-label, body[data-skin="prints"] .poly-label {
   color: #26242a; text-shadow: -1px -1px 0 #ffffffd0, 1px -1px 0 #ffffffd0, -1px 1px 0 #ffffffd0, 1px 1px 0 #ffffffd0, 0 0 5px #fff; }
 body[data-skin="watercolour"] .poly-label { font-style: italic; }
 body[data-skin="atlas"] .poly-label:hover, body[data-skin="atlas"] .poly-label.selected, body[data-skin="watercolour"] .poly-label:hover, body[data-skin="watercolour"] .poly-label.selected,
-body[data-skin="transit"] .poly-label:hover, body[data-skin="transit"] .poly-label.selected, body[data-skin="washes"] .poly-label:hover, body[data-skin="washes"] .poly-label.selected { color: #8a4b12; }
+body[data-skin="transit"] .poly-label:hover, body[data-skin="transit"] .poly-label.selected, body[data-skin="prints"] .poly-label:hover, body[data-skin="prints"] .poly-label.selected { color: #8a4b12; }

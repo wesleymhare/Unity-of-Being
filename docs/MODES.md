@@ -27,7 +27,7 @@ per lens u can choose" and "grandstrategy mode can use the command style map, no
 | Peoples | Watercolour, Classic | "peoples B" |
 | Societies | Transit, Classic | "societies B with smoother curved lines and also faint area-paints like in societies current" |
 | Ideologies | Stained glass, Classic | "worldviews A for ideologies" |
-| Worldviews | Washes, Classic | "societies now for worldviews" (read: faint area washes over plain land, as Societies' areas are drawn today) |
+| Worldviews | Printed, Classic | "change worldviews to Ideologies A" (24 Dec, later; it was faint washes, "societies now for worldviews", until then). Printed: each class in its own colour with its own repeating mark, so classes read without colour. One layer a class, because a map pattern cannot follow feature state |
 
   Transit smooths each route with a curve through its stops (`curve`, centripetal Catmull-Rom). A new style = one entry
   in `STYLES` and one function in `dress` in `src/skins.ts`.

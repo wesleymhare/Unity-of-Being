@@ -117,7 +117,7 @@ export function initLand(host: LandHost): Land {
       if (!on && age !== null) show(null);
       map.setLayoutProperty('seals', 'visibility', on && !land.sketch() ? 'visible' : 'none');
       const cover = land.sketch();
-      if (cover === covered) return;
+      if (!cover && !covered) return;
       covered = cover;
       for (const id of HIDDEN) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', cover ? 'none' : id === 'eco-lines' || id === 'ocean-mask' ? (on ? 'visible' : 'none') : 'visible');
       map.setPaintProperty('biome-raster', 'raster-opacity', cover ? 1 : 0.9);

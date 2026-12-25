@@ -2288,6 +2288,8 @@ function setLensVisibility(): void {
       if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', (inLearn() || document.body.dataset.mode === 'grand') && id.startsWith('sub-') ? 'none' : visibility);
     }
   }
+  // Deep time keeps today's coast and sea put away, whatever turned the layers back on.
+  landView?.sync();
 }
 
 function updateLensButtons(): void {

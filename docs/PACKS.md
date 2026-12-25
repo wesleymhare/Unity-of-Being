@@ -22,6 +22,6 @@ The site has no server, so a code is trust, not a lock: someone technical can op
 Before the first sale, read the licences of everything the site shows in `DATA-SOURCES.md`. Models and peds are ours or CC0; the
 historical data is under other people's terms, so keep packs to art.
 
-## Not built
+## Next
 
-Painted packs (map tile styles).
+What could be free and what could be a pack, for the whole site: [LAUNCH.md](LAUNCH.md) (proposal, 24 Dec 2026). Painted now has eight looks, all open.

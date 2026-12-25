@@ -1088,7 +1088,7 @@ a { color: var(--brass); }
   text-decoration: underline;
 }
 
-/* ---- Placeholders: deep time, tile view, edit ---------------------------- */
+/* ---- The top bar's buttons, and the way to deep time ---------------------------- */
 .top-btn {
   flex: none;
   display: inline-flex;
@@ -1125,40 +1125,9 @@ a { color: var(--brass); }
 }
 .deep-btn:hover, .deep-btn[aria-pressed="true"] { opacity: 1; background: var(--brass-lt); }
 
-.soon {
-  position: fixed;
-  top: 66px;
-  right: 14px;
-  z-index: 41;
-  width: min(340px, calc(100vw - 28px));
-}
-.soon[hidden] { display: none; }
-.soon-card {
-  padding: 12px 14px 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(22, 29, 36, 0.98);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-  color: #ded7c7;
-}
-.soon-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-.soon-head button { border: 0; background: none; color: var(--faint); font-size: 22px; line-height: 1; cursor: pointer; }
-.soon-tag {
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(210, 173, 100, 0.18);
-  color: var(--brass-lt);
-  font: 700 9px/1.4 system-ui, sans-serif;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-.soon-card h3 { margin: 0 0 6px; font: 700 16px Georgia, serif; color: #f1e8d3; }
-.soon-card p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.5; }
-.soon-card .soon-fine { margin: 0; font-size: 11px; color: var(--faint); }
 @media (max-width: 760px) {
   .top-txt { display: none; }
   .top-btn { padding: 0 8px; }
-  .soon { top: 58px; right: 8px; }
 }
 
 /* Societies legend key and symbols */

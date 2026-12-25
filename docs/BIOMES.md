@@ -13,6 +13,31 @@ Click anywhere for the ecoregion, its WWF biome and realm, the climate class, an
 the climate age shown. There is no separate Köppen legend; the class code in each
 label is the key, and the panel spells it out.
 
+## Biomes mode: land and weather, apart (owner, 24 Dec 2026)
+
+Owner: "Replace text with biomes mode and prepare to extend it to prehistory back when earth was first forming and find another way
+to depict the weather x eco region thing." Learn's Biomes lens is unchanged. In Biomes **mode**:
+
+- The ground is coloured by what usually grows under the climate (11 covers, `src/land-look.ts`), shaded by ecoregion as before.
+- Weather is a **seal** on each patch: top half summer, bottom half winter, colour for warmth, drops for rain. It is the Köppen class
+  drawn out, so it adds no claim. Names are the ecoregion's alone, without the code. The key is in the legend; the card says it in words.
+- An edited world's "warmer or colder" moves the climate by 1.25 degrees of latitude for each degree Celsius, here and in Tile mode.
+
+## Deep time (owner, 24 Dec 2026)
+
+The arrow at the left end of the timeline opens it: 15 stages from 4.54 billion years ago to 3400 BCE, with a slider and a play button
+(`src/biomes-mode.ts`). `src/deep-time.ts` draws them. **It is a sketch and says so on its card.**
+
+| Age | What is drawn |
+| --- | --- |
+| Before 635 million years ago | Invented land. The real shapes are not known. |
+| 635 to 2.6 million | Today's outlines as 11 stiff pieces, moved by rounded published rotations after 200 million years ago and by hand before. No old coastlines, no seas over land, no mountains. |
+| 2.6 million to 3400 BCE | Today's coasts under this lens's climate, colder at each great cold. Ice ages are evenly spaced, which the real ones were not; lower seas and land bridges are not drawn. |
+
+To make it real, load a published plate model and replace `turnsAt`, and add old coastlines and ice sheets as data. The stage texts were
+written from general knowledge and have no citations yet: **check them against sources before launch, and before any of it goes in Learn.**
+Pictures: `node data/deep-picture.mjs`, `node data/biome-picture.mjs`. Test: `node data/test-deep.mjs`.
+
 ## Colour
 
 Hue comes from the Köppen class (`colour` in `CLASSES`). Within a class, every ecoregion

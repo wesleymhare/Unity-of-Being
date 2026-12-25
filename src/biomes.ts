@@ -25,6 +25,8 @@
  * Coastlines, sea level, mountains and rainfall elsewhere are not adjusted.
  */
 
+import { coverOf } from './land-look.ts';
+
 export interface KoppenClass {
   code: string;
   name: string;
@@ -482,9 +484,11 @@ export class BiomeModel {
    * Work out the Köppen class of every cell for a year. Returns false when the
    * climate state is the same as last time (so nothing needs redrawing).
    */
-  update(year: number): boolean {
-    const shift = climateShift(year);
-    const high = curveAt(HIGH_LAT_EXTRA, year);
+  update(year: number, change: { warm?: number; humid?: boolean } = {}): boolean {
+    const shift = climateShift(year), dry = change.humid === false;
+    shift.warm += change.warm ?? 0;
+    if (dry) shift.strengths = shift.strengths.map(() => 0);
+    const high = dry ? 0 : curveAt(HIGH_LAT_EXTRA, year);
     const key = `${Math.round(shift.warm * 10)}|${Math.round(high * 10)}|${shift.strengths.map((v) => Math.round(v * 20)).join(',')}`;
     if (key === this.lastKey) return false;
     this.lastKey = key;
@@ -545,9 +549,9 @@ export class BiomeModel {
     return true;
   }
 
-  /** Draw the current climate state onto the canvas. */
-  draw(): void {
-    const { cls, eco, shadeOfEco, width, pixels, palette, rowOfY, colOfX } = this;
+  /** Draw the current climate state onto the canvas: in the classes' colours, or in the colours of what grows (`cover`). */
+  draw(look: 'climate' | 'cover' = 'climate'): void {
+    const { cls, eco, shadeOfEco, width, pixels, rowOfY, colOfX } = this, palette = look === 'cover' ? this.coverPalette() : this.palette;
     for (let y = 0; y < CANVAS_SIZE; y++) {
       const rowStart = rowOfY[y] * width;
       const offset = y * CANVAS_SIZE;
@@ -558,6 +562,25 @@ export class BiomeModel {
     }
     this.ctx.putImageData(this.image, 0, 0);
   }
+
+  private covers: Uint32Array | null = null;
+  private coverPalette(): Uint32Array {
+    if (this.covers) return this.covers;
+    const out = this.covers = new Uint32Array(CLASSES.length * SHADES);
+    CLASSES.forEach((klass, index) => {
+      if (!klass) return;
+      const [h, sat, light] = hexToHsl(coverOf(klass.code).colour);
+      for (let shade = 0; shade < SHADES; shade++) {
+        const [r, g, b] = hslToRgb(h, sat, Math.min(0.96, light + (shade / (SHADES - 1) - 0.5) * 0.13));
+        out[index * SHADES + shade] = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
+      }
+    });
+    return out;
+  }
+  /** Puts another picture of the whole world on the map in place of the climate (deep time). */
+  show(picture: HTMLCanvasElement): void { this.ctx.imageSmoothingEnabled = true; this.ctx.drawImage(picture, 0, 0, CANVAS_SIZE, CANVAS_SIZE); }
+  /** The present-day class at a place, whatever year is drawn (0 means open sea). */
+  modernAt(lng: number, lat: number): number { return this.grid[this.cellAt(lng, lat)]; }
 
   private cellAt(lng: number, lat: number): number {
     const wrapped = ((((lng + 180) % 360) + 360) % 360) - 180;

@@ -237,18 +237,6 @@
     </form>
   </section>
 
-  <div id="soon" class="soon" role="dialog" aria-modal="false" aria-labelledby="soon-title" hidden>
-    <div class="soon-card">
-      <div class="soon-head">
-        <span class="soon-tag">Planned</span>
-        <button id="soon-close" type="button" aria-label="Close">×</button>
-      </div>
-      <h3 id="soon-title"></h3>
-      <p id="soon-body"></p>
-      <p class="soon-fine">This button is a placeholder. Nothing is built yet.</p>
-    </div>
-  </div>
-
   <aside id="help" class="help" role="dialog" aria-label="Help and sources" hidden>
     <div class="help-head">
       <span>About this map</span>
@@ -317,7 +305,7 @@
       <button type="button" data-step="100" aria-label="100 years later">+100</button>
     </div>
     <div class="scrub">
-      <button id="deep-btn" class="deep-btn soon-btn" type="button" data-soon="deep" aria-label="Deep time before 3400 BCE (planned)" title="Deep time: before 3400 BCE (planned)"></button>
+      <button id="deep-btn" class="deep-btn" type="button" aria-pressed="false" aria-label="Deep time: from the forming of the earth to 3400 BCE" title="Deep time: from the forming of the earth to 3400 BCE"></button>
       <div class="scrub-track">
         <div id="era-markers" role="group" aria-label="Historical eras"></div>
         <input id="year" type="range" min="-3400" max="2026" step="1" value="150" aria-label="Year">

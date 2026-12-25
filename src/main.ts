@@ -20,6 +20,9 @@ import { eraAt } from './history-eras.ts';
 import { estimatedStats, fillPolityRows, polityStats, type FillRow } from './polity-fill.ts';
 import { statStripHtml } from './stat-strip.ts';
 import type { Research } from './hex/research.ts';
+import { initLand, type Land } from './biomes-mode.ts';
+import { ageText, stageOf } from './deep-time.ts';
+import { sealText } from './land-look.ts';
 import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, IDEOLOGIES, WORLDVIEWS, type Theme, type Verdict } from './thematic';
@@ -235,46 +238,10 @@ function setHelp(open: boolean): void {
 }
 helpBtn.addEventListener('click', (event) => {
   event.stopPropagation();
-  if (helpBox.hidden) $('soon').hidden = true;
   setHelp(helpBox.hidden === true);
 });
 $('help-close').addEventListener('click', () => setHelp(false));
 
-// Placeholders for planned features: deep time, tile view (Tier 2) and edit mode.
-const SOON: Record<string, { title: string; body: string }> = {
-  deep: {
-    title: 'Deep time: Earth before civilization',
-    body: 'A planned view for everything before 3400 BCE: drifting continents, ice ages and sea level, the spread of life and the first humans, on a slider that reaches back millions of years.',
-  },
-  tiles: {
-    title: 'Tile view (Tier 2)',
-    body: 'A planned zoom from the political map down to terrain and tiles for the place and year you are looking at: relief, settlements and, later, tile and hex dioramas.',
-  },
-};
-const soonBox = $('soon');
-const soonButtons = [...document.querySelectorAll<HTMLButtonElement>('.soon-btn')];
-function setSoon(key: string | null): void {
-  const entry = key ? SOON[key] : null;
-  soonBox.hidden = !entry;
-  for (const button of soonButtons) button.setAttribute('aria-pressed', String(button.dataset.soon === key));
-  if (!entry) return;
-  $('soon-title').textContent = entry.title;
-  $('soon-body').textContent = entry.body;
-  setHelp(false);
-}
-for (const button of soonButtons) {
-  button.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setSoon(button.getAttribute('aria-pressed') === 'true' ? null : (button.dataset.soon ?? null));
-  });
-}
-$('soon-close').addEventListener('click', () => setSoon(null));
-document.addEventListener('click', (event) => {
-  if (!soonBox.hidden && !soonBox.contains(event.target as Node)) setSoon(null);
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !soonBox.hidden) setSoon(null);
-});
 document.addEventListener('click', (event) => {
   if (!helpBox.hidden && !helpBox.contains(event.target as Node)) setHelp(false);
 });
@@ -503,6 +470,15 @@ let civilizationProps: Props[] = [];
 /** Societies: one record per network, and the label items (titles and hubs). */
 let societyProps: Props[] = [];
 let biomeModel: BiomeModel | null = null;
+/** Biomes mode's seals and deep time (src/biomes-mode.ts). */
+let landView: Land | null = null;
+const inBiomes = (): boolean => document.body.dataset.mode === 'biomes';
+/** Degrees of latitude for each degree Celsius an edited world is warmer (docs/BIOMES.md, "How the past is drawn"). */
+const LATITUDE_PER_DEGREE = 1.25;
+const climateChange = (): { warm: number; humid: boolean } => {
+  const world = (editActive || !inLearn() ? editUi?.branch()?.warmer ?? 0 : 0) * LATITUDE_PER_DEGREE, deep = landView?.climate();
+  return deep ? { warm: deep.warm - climateShift(MIN_YEAR).warm + world, humid: deep.humid } : { warm: world, humid: true };
+};
 
 /** During Play a name picks a nation, as the map under it does. */
 function playTakesName(event: MouseEvent, record: Props | null): boolean {
@@ -670,8 +646,9 @@ function scheduleHash(): void {
 function renderEraNote(): void {
   eraNote.hidden = activeLens !== 'biomes';
   if (activeLens !== 'biomes') return;
+  if (landView?.sketch()) { eraNote.hidden = true; return; }
   const shift = climateShift(year);
-  eraNote.textContent =
+  eraNote.textContent = landView?.climate() ? `${stageOf(landView.age()!).name}. Rough model, not a reconstruction.` :
     `${shift.era}.${shift.events.length ? ` ${shift.events.join('; ')}.` : ''} Rough regional model, not a reconstruction.`;
 }
 
@@ -697,6 +674,7 @@ function themeLegendRows(limit: number): HTMLElement[] {
 function renderLegend(): void {
   renderEraNote();
   legendBody.replaceChildren();
+  if (inBiomes() && landView && !landView.sketch()) { legend.hidden = false; legendTitle.textContent = 'Land and weather'; legendBody.append(...landView.key()); return; }
   if (activeLens !== 'peoples' && activeLens !== 'societies' && activeLens !== 'ideologies' && activeLens !== 'worldviews') {
     legend.hidden = true;
     return;
@@ -902,19 +880,25 @@ function scheduleBiomeLabels(delay = 220): void {
   biomeLabelTimer = window.setTimeout(() => {
     biomeLabelTimer = 0;
     if (!biomeModel || activeLens !== 'biomes') return;
-    biomeLabels.setFeatures(biomeModel.patches());
+    // In Biomes mode the seal says the weather, so a name is the ecoregion's alone, under its seal.
+    const patches = landView?.sketch() ? [] : biomeModel.patches();
+    if (inBiomes()) landView?.seals(patches);
+    biomeLabels.setFeatures(inBiomes() ? patches.map((p) => ({ ...p, n: biomeModel!.meta.eco[p.eco - 1]?.[0] ?? p.n, oy: 20 })) : patches);
     biomeLabels.setYear(year, true);
   }, delay);
 }
 
 /** Recompute the shifted climate for the year; redraw and relabel only if it changed. */
-function renderBiomes(force = false): void {
+let biomeDrawn = '';
+function renderBiomes(force = false, moving = false): void {
   if (!biomeModel) return;
   const source = map.getSource('biome') as maplibregl.ImageSource | undefined;
   if (!source) return;
-  const changed = biomeModel.update(year);
-  if (changed) {
-    biomeModel.draw();
+  if (landView?.sketch()) { biomeDrawn = 'sketch'; landView.paint(moving); source.updateImage({ image: biomeModel.canvas }); if (!moving) scheduleBiomeLabels(0); return; }
+  const look = inBiomes() ? 'cover' : 'climate', changed = biomeModel.update(landView?.climate() ? MIN_YEAR : year, climateChange());
+  if (changed || biomeDrawn !== look) {
+    biomeDrawn = look;
+    biomeModel.draw(look);
     source.updateImage({ image: biomeModel.canvas });
   }
   if (changed || force) scheduleBiomeLabels(force ? 0 : 220);
@@ -2204,7 +2188,7 @@ function scheduleBiomePanel(): void {
 }
 
 function openBiomePanel(lng: number, lat: number, movePin = true): void {
-  if (!biomeModel) return;
+  if (!biomeModel || landView?.sketch()) return;
   const klass = CLASSES[biomeModel.classAt(lng, lat)];
   if (!klass) {
     closePanel();
@@ -2222,10 +2206,11 @@ function openBiomePanel(lng: number, lat: number, movePin = true): void {
   const ticket = resetPanel();
   const controller = panelAbort as AbortController;
 
-  const title = ecoName ? `${klass.code} ${ecoName}` : `${klass.code} ${klass.name}`;
+  const title = ecoName ? (inBiomes() ? ecoName : `${klass.code} ${ecoName}`) : `${klass.code} ${klass.name}`;
   pName.textContent = title;
   pName.title = title;
-  pYears.textContent = `${fmtYear(year)} · ${shift.era}`;
+  const deepAge = landView?.age() ?? null;
+  pYears.textContent = deepAge === null ? `${fmtYear(year)} · ${shift.era}` : `${ageText(deepAge)} · ${stageOf(deepAge).name}`;
   pKind.textContent = ecoName ? 'Ecoregion' : 'Climate';
   pSource.textContent = 'WWF ecoregions × Köppen–Geiger';
   pFine.textContent =
@@ -2244,6 +2229,7 @@ function openBiomePanel(lng: number, lat: number, movePin = true): void {
   }
   rows.push(
     { label: 'Climate', value: `${klass.code} · ${klass.name}` },
+    ...(inBiomes() ? [{ label: 'Seal', value: sealText(klass.code) }] : []),
     { label: 'Temperature', value: klass.temp },
     { label: 'Rainfall', value: klass.rain },
     { label: 'Vegetation', value: klass.veg },
@@ -3322,8 +3308,10 @@ map.on('load', async () => {
         order: Object.values(lens === 'ideologies' ? IDEOLOGIES : WORLDVIEWS).map((theme) => ({ id: theme.id, colour: theme.colour })),
         of: new Map([...themeVerdicts].map(([k, verdict]) => [k, verdict.theme.id])),
       }) });
+    if (biomeModel && map.getSource('biome')) landView = initLand({ map, model: biomeModel, open: () => inBiomes() && activeLens === 'biomes', changed: (moving) => { if (activeLens !== 'biomes') return; closePanel(); landView?.sync(); renderBiomes(true, moving); if (!moving) renderLegend(); } });
+    else $('deep-btn').hidden = true;
     // The style goes back on once the mode has finished moving the views about.
-    initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
+    initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); landView?.sync(); if (activeLens === 'biomes') renderBiomes(true); renderLegend(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
     skins.sync();
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);

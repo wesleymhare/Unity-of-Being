@@ -1,0 +1,136 @@
+/**
+ * Biomes mode (docs/BIOMES.md): the weather seals over the land, the key to them, and the way back through deep time
+ * (src/deep-time.ts). The land itself is painted by the climate model (src/biomes.ts), as in Learn's Biomes lens.
+ */
+import type * as maplibregl from 'maplibre-gl';
+import { ageAt, ageText, cutLand, paintEarth, recentClimate, RECENT, STAGES, stageOf, type Mask } from './deep-time.ts';
+import { COVERS, drawSeal, seals } from './land-look.ts';
+import type { BiomeModel, EcoPatch } from './biomes.ts';
+import './biomes-mode.css';
+
+export interface LandHost {
+  map: maplibregl.Map;
+  model: BiomeModel;
+  /** Biomes mode has the map. */
+  open: () => boolean;
+  /** Deep time began, moved or ended: draw the land again. */
+  changed: (moving: boolean) => void;
+}
+export interface Land {
+  /** The age shown in millions of years, or null in the slider's own years. */
+  age: () => number | null;
+  /** Before today's continents: the sketch covers the whole map. */
+  sketch: () => boolean;
+  climate: () => { warm: number; humid: boolean } | null;
+  paint: (moving: boolean) => void;
+  seals: (patches: EcoPatch[]) => void;
+  /** Shows or hides what belongs to the mode; call when the mode or lens changes. */
+  sync: () => void;
+  leave: () => void;
+  key: () => HTMLElement[];
+}
+
+const SEAL = 24; // half the seal picture in pixels
+export function initLand(host: LandHost): Land {
+  const { map, model } = host;
+  const button = document.getElementById('deep-btn') as HTMLButtonElement, timeline = document.getElementById('timeline')!;
+  for (const [i, code] of seals()) {
+    const c = document.createElement('canvas'); c.width = c.height = SEAL * 4;
+    const g = c.getContext('2d')!; drawSeal(g, code, SEAL * 2, SEAL * 2, SEAL * 1.55);
+    if (!map.hasImage(`seal:${i}`)) map.addImage(`seal:${i}`, g.getImageData(0, 0, c.width, c.height), { pixelRatio: 4 });
+  }
+  map.addSource('seals', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+  map.addLayer({ id: 'seals', type: 'symbol', source: 'seals', layout: { visibility: 'none', 'icon-image': ['concat', 'seal:', ['get', 'c']], 'icon-size': ['interpolate', ['linear'], ['zoom'], 1, 0.55, 4, 0.85, 7, 1.15], 'symbol-sort-key': ['-', 0, ['get', 'z']], 'icon-padding': 14 } });
+
+  // ---- Deep time ---------------------------------------------------------------------------------------
+  let age: number | null = null, mask: Mask | null = null, playing = 0, settle = 0;
+  const small = document.createElement('canvas');
+  const dock = document.createElement('div'); dock.className = 'deep-dock'; dock.hidden = true;
+  dock.innerHTML = `<button type="button" class="deep-play" aria-label="Play deep time">▶</button><div class="deep-when"><b></b><span></span></div><button type="button" class="deep-back" title="Back to the years since 3400 BCE">3400 BCE ▸</button>`;
+  const track = document.createElement('div'); track.className = 'deep-track'; track.hidden = true;
+  track.innerHTML = `<div class="deep-bands">${STAGES.map((s, i) => `<i style="background:hsl(${[14, 22, 128, 8, 24, 200, 196, 88, 118, 34, 104, 164, 66, 206, 74][i]} 30% ${i === 5 || i === 13 ? 62 : 34}%)" title="${s.name}"><span>${s.name}</span></i>`).join('')}</div><input type="range" min="0" max="10000" step="1" value="0" aria-label="Deep time, from the forming of the earth to 3400 BCE">`;
+  const card = document.createElement('aside'); card.id = 'deep-card'; card.hidden = true; card.setAttribute('aria-live', 'polite');
+  document.body.append(card);
+  timeline.prepend(dock); timeline.querySelector('.tb-over-row')?.append(track);
+  const range = track.querySelector('input')!, when = dock.querySelector('b')!, name = dock.querySelector('span')!, play = dock.querySelector<HTMLButtonElement>('.deep-play')!;
+
+  const words = (): void => {
+    if (age === null) return;
+    const s = stageOf(age);
+    when.textContent = ageText(age); name.textContent = s.name;
+    if (card.dataset.stage === s.id) return;
+    card.dataset.stage = s.id;
+    const p = (text: string, className = ''): HTMLElement => { const e = document.createElement('p'); e.textContent = text; e.className = className; return e; };
+    const h = document.createElement('h3'); h.textContent = s.name;
+    card.replaceChildren(h, p(s.text), p(`Life: ${s.life}.`, 'deep-life'), p(age >= 635 ? 'A sketch. The shapes of land this old are not known; these are invented.' : age >= RECENT ? 'A sketch. Today’s outlines moved to rounded places, not a reconstruction; old coastlines and seas over land are missing.' : 'Today’s coasts with a rough climate; the lower sea and its land bridges are not drawn.', 'deep-fine'));
+  };
+  const stop = (): void => { cancelAnimationFrame(playing); playing = 0; play.textContent = '▶'; play.setAttribute('aria-label', 'Play deep time'); };
+  const show = (next: number | null, moving = false): void => {
+    const was = age; age = next;
+    const on = next !== null;
+    timeline.classList.toggle('deep', on); dock.hidden = track.hidden = card.hidden = !on;
+    button.setAttribute('aria-pressed', String(on));
+    if (!on) { stop(); window.clearTimeout(settle); card.dataset.stage = ''; if (was !== null) host.changed(false); return; }
+    words(); host.changed(moving);
+    window.clearTimeout(settle); if (moving) settle = window.setTimeout(() => { if (age !== null) host.changed(false); }, 260);
+  };
+  range.addEventListener('input', () => { stop(); show(ageAt(Number(range.value) / 10000), true); });
+  play.addEventListener('click', () => {
+    if (playing) { stop(); show(age); return; }
+    if (Number(range.value) >= 9990) range.value = '0';
+    play.textContent = '❚❚'; play.setAttribute('aria-label', 'Pause');
+    let last = performance.now(), drawn = 0, at = Number(range.value);
+    const step = (now: number): void => {
+      at += ((now - last) / 1000) * 170; last = now; // a stage every four seconds
+      range.value = String(at);
+      if (at >= 10000) { stop(); show(ageAt(1)); return; }
+      if (now - drawn > 130) { drawn = now; show(ageAt(at / 10000), true); }
+      playing = requestAnimationFrame(step);
+    };
+    playing = requestAnimationFrame(step);
+  });
+  const enter = (): void => { const from = 0.62; range.value = String(from * 10000); show(ageAt(from)); };
+  button.addEventListener('click', () => {
+    if (age !== null) { show(null); return; }
+    if (!host.open()) document.getElementById('biomes-btn')!.click();
+    if (host.open()) enter();
+  });
+  dock.querySelector('.deep-back')!.addEventListener('click', () => show(null));
+
+  const HIDDEN = ['eco-lines', 'ocean-mask', 'land-coast', 'lake-fill', 'lake-line', 'river-line'];
+  let covered = false;
+  const land: Land = {
+    age: () => age,
+    sketch: () => age !== null && age >= RECENT,
+    climate: () => (age !== null && age < RECENT ? recentClimate(age) : null),
+    paint(moving) {
+      if (age === null) return;
+      mask ??= cutLand((lng, lat) => model.modernAt(lng, lat) > 0);
+      const size = moving ? 320 : 768, g = (small.width = small.height = size, small.getContext('2d')!), picture = g.createImageData(size, size);
+      paintEarth(age, mask, picture.data, size); g.putImageData(picture, 0, 0); model.show(small);
+    },
+    seals(patches) {
+      (map.getSource('seals') as maplibregl.GeoJSONSource).setData({ type: 'FeatureCollection', features: patches.filter((p) => p.sz > 0.25).map((p) => ({ type: 'Feature', properties: { c: p.cls, z: p.sz }, geometry: { type: 'Point', coordinates: [p.lx, p.ly] } })) });
+    },
+    sync() {
+      const on = host.open();
+      if (!on && age !== null) show(null);
+      map.setLayoutProperty('seals', 'visibility', on && !land.sketch() ? 'visible' : 'none');
+      const cover = land.sketch();
+      if (cover === covered) return;
+      covered = cover;
+      for (const id of HIDDEN) if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', cover ? 'none' : id === 'eco-lines' || id === 'ocean-mask' ? (on ? 'visible' : 'none') : 'visible');
+      map.setPaintProperty('biome-raster', 'raster-opacity', cover ? 1 : 0.9);
+    },
+    leave: () => show(null),
+    key() {
+      const rows = COVERS.map((c) => { const row = document.createElement('div'); row.className = 'legend-row'; const chip = document.createElement('i'); chip.style.background = c.colour; const label = document.createElement('span'); label.textContent = c.name; row.append(chip, label); return row; });
+      const how = document.createElement('div'); how.className = 'seal-key';
+      const c = document.createElement('canvas'); c.width = c.height = 132; drawSeal(c.getContext('2d')!, 'Csa', 66, 66, 52);
+      const text = document.createElement('p'); text.innerHTML = '<b>Weather seal.</b> Top half summer, bottom half winter. Colour is warmth, blue drops are rain. This one: hot dry summers, mild wet winters.';
+      how.append(c, text);
+      return [how, ...rows];
+    },
+  };
+  return land;
+}

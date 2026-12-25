@@ -433,10 +433,10 @@ export function initTiles(host: TilesHost) {
    *  Recomputed only when the era changes. */
   function applyClimate(b: Board, year: number): void {
     if (!climate || !modernClass) return;
-    const target = climateYearFor(year);
-    if (target === climateYear) return;
-    climateYear = target;
-    climate.update(target);
+    const target = climateYearFor(year), warm = (host.edit?.branch()?.warmer ?? 0) * 1.25, key = target + warm / 1000;
+    if (key === climateYear) return;
+    climateYear = key;
+    climate.update(target, { warm });
     const changed: number[] = [];
     for (let s = 0; s < b.size; s++) {
       if (!modernClass[s]) continue;

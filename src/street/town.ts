@@ -17,7 +17,7 @@ export const START_MONEY = 60000;
 export interface Building { id: number; item: string; model: string; x: number; y: number; size: 1 | 2; turn: number; /** Days until it is finished. */ left: number }
 export interface Tile { x: number; y: number }
 export interface Before { tiles: [number, number, number, string | undefined][]; buildings: Building[]; cost: number; made: [string, string][] }
-export interface Totals { people: number; homes: number; jobs: number; power: [number, number]; water: [number, number]; approval: number; want: { homes: number; shops: number; work: number }; income: number }
+export interface Totals { people: number; homes: number; jobs: number; power: [number, number]; water: [number, number]; approval: number; want: { homes: number; shops: number; work: number }; /** The share of residents near each thing they need. */ served: Record<Need, number>; income: number }
 interface Saved { v: 1; name: string; site: Site; seed: number; day: number; money: number; free: boolean; ground: string; zone: string; trees: [number, string][]; buildings: Building[]; next: number; style?: string; made?: [string, string][]; civic?: ReturnType<Civic['save']>; place?: string }
 
 const at = (x: number, y: number): number => y * SIZE + x;
@@ -237,9 +237,10 @@ export class Town {
     }
     // Happiness: 50, up to 12 for each need met nearby, less for smoke next door, shortages and no work.
     let sum = 0;
+    const served: Record<Need, number> = { learning: 0, health: 0, safety: 0, fun: 0 };
     for (const [b, people] of living) {
       let mood = 50;
-      for (const need of ['learning', 'health', 'safety', 'fun'] as Need[]) if (serving.some(([s, it]) => it.serves === need && Math.hypot(s.x - b.x, s.y - b.y) <= it.reach!)) mood += 12;
+      for (const need of ['learning', 'health', 'safety', 'fun'] as Need[]) if (serving.some(([s, it]) => it.serves === need && Math.hypot(s.x - b.x, s.y - b.y) <= it.reach!)) { mood += 12; served[need] += people / homes; }
       if (smoky.some((s) => Math.hypot(s.x - b.x, s.y - b.y) < 4)) mood -= hall.law('smoke') ? 9 : 18;
       sum += mood * people;
     }
@@ -250,7 +251,7 @@ export class Town {
     const want = (v: number): number => Math.max(0, Math.min(1, v));
     // People follow work, shops follow people.
     const pull = { homes: want(0.35 + (hall.law('grants') ? 0.15 : 0) + (jobs - homes * 0.55) / (90 + homes * 0.25) + (approval - 55) / 160), shops: want(0.1 + (hall.law('market') ? 0.2 : 0) + (homes * 0.16 - shops) / (18 + homes * 0.05)), work: want(0.2 + (homes * 0.42 - work) / (45 + homes * 0.12)) };
-    this.last = { people: homes, homes, jobs, power, water, approval, want: pull, income: Math.round((homes * 1.1 + Math.min(jobs, homes * 0.6) * 1.6) * hall.takings() - upkeep - hall.cost(homes)) };
+    this.last = { people: homes, homes, jobs, power, water, approval, served, want: pull, income: Math.round((homes * 1.1 + Math.min(jobs, homes * 0.6) * 1.6) * hall.takings() - upkeep - hall.cost(homes)) };
     this.counted = now;
     return this.last;
   }

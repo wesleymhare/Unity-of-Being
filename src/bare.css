@@ -79,6 +79,9 @@ body .kicker { font: 400 14px/1.2 var(--bare-serif); letter-spacing: 0; text-tra
 body .kicker-src { font-size: 12px; }
 body #panel .ss-cell { border: 0; border-top: 1px solid rgba(245, 238, 219, .25); border-radius: 0; background: none; }
 
+@media (min-width: 761px) and (max-width: 1000px) {
+  body #way-switch button { font-size: 14px; }
+}
 @media (max-width: 760px) {
   :root { --bare-top: 72px; }
   body header#topbar { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: 32px 40px; padding: 0 4px; }

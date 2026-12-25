@@ -9,7 +9,8 @@ import { PACKS, owns, packOf, redeem } from './packs.ts';
 import { Peds, type PedPack } from './peds.ts';
 import { HAND, HAND_TABS, handItem, spanOf, type HandItem, type HandTab } from './pieces.ts';
 import { PLANS, copied, keepPlans, laid, ownPlans, packsIn, turned as turnedPlan, type Plan } from './rooms.ts';
-import { LAWS, TAXES, pleaNow, pleaText } from './civic.ts';
+import { LAWS, RANKS, TAXES, pleaNow, pleaText } from './civic.ts';
+import { icon, type IconName } from './icons.ts';
 import { placeOf, placesAt } from './places.ts';
 import { SIZE, Town, type Before, type Building, type Survey, type Tile } from './town.ts';
 import { Traffic } from './traffic.ts';
@@ -23,21 +24,25 @@ const PACE = [0, 1500, 700, 300];
 /** Seconds the sun takes to go round while time passes, at normal speed. */
 const ROUND = 300;
 const HINTS = ['Pick Roads and drag to lay a street', 'Pick Zones and paint homes beside it', 'Add shops, offices or industry for jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time', 'Open the town hall for taxes, by-laws and what people ask for'];
-const ICONS: Partial<Record<Group, string>> = { Zones: 'house0', Services: 'school', Utilities: 'windmill', Parks: 'playground', 'City art': 'plaza', Farm: 'farm', Nature: 'leaf1' };
-const TABS: Record<HandTab, string> = { Walls: 'wall:brick:wall:4', Doors: 'wall:cream:door:1', Floors: 'floor:oak:3', Roofs: 'roof:red:6:5', Furniture: 'thing:sofa', Garden: 'thing:tree' };
-const RING: Record<string, string> = { Roads: '#8b95a1', Zones: '#5fc84a', Services: '#f08a4b', Utilities: '#ffc23a', Parks: '#38bfa0', 'City art': '#e86aa0', Farm: '#c9a23a', Nature: '#4fa64a', Terrain: '#4fb8f5', Bulldoze: '#ff7a5c', Walls: '#f08a4b', Doors: '#38bfa0', Floors: '#c9a23a', Roofs: '#e0604a', Furniture: '#8f7ae0', Garden: '#4fa64a', Remove: '#ff7a5c' };
+const GROUP_ICONS: Record<Group, IconName> = { Roads: 'road', Zones: 'home', Services: 'service', Utilities: 'bolt', Parks: 'park', 'City art': 'art', Farm: 'farm', Nature: 'leaf', Terrain: 'hill', Bulldoze: 'dozer' };
+const TAB_ICONS: Record<HandTab, IconName> = { Walls: 'walls', Doors: 'door', Floors: 'floor', Roofs: 'roof', Furniture: 'sofa', Garden: 'flower' };
+const RING: Record<string, string> = { Roads: '#5b6873', Zones: '#3f9a3a', Services: '#3f7fc4', Utilities: '#d2920a', Parks: '#23906c', 'City art': '#c25f86', Farm: '#a8762a', Nature: '#5c9a2e', Terrain: '#8a7358', Bulldoze: '#c2503c', Rooms: '#3f7fc4', Walls: '#c96a2c', Doors: '#23906c', Floors: '#a8762a', Roofs: '#c2503c', Furniture: '#7a66c9', Garden: '#5c9a2e', Remove: '#c2503c' };
+/** What each thing people ask for looks like. */
+const PLEA_ICONS: Record<string, IconName> = { learning: 'book', health: 'cross', safety: 'shield', fun: 'park', trees: 'leaf', shops: 'shop', homes: 'home', work: 'farm', square: 'art', mood: 'face' };
 const DRAWN: Record<string, string> = {
-  road: '<path d="M14 40 22 6h12l8 34z" fill="#6b6862" stroke="#1c4a6e" stroke-width="2"/><path d="M28 9v6m0 5v7m0 5v7" stroke="#f3e8c4" stroke-width="2.6"/>',
-  bulldoze: '<path d="M8 25h7l3-11h13l4 11h6v7H8z" fill="#e0a63c" stroke="#1c4a6e" stroke-width="2"/><path d="M21 17h8l2 8H19z" fill="#8fb0b4"/><rect x="7" y="31" width="32" height="9" rx="4.5" fill="#4a4640" stroke="#1c4a6e" stroke-width="2"/><path d="M41 21q6 9 8 19h-8z" fill="#b9ad97" stroke="#1c4a6e" stroke-width="2"/>',
-  grass: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#93ad5a" stroke="#1c4a6e" stroke-width="2"/><path d="M17 28l3-8 3 8m8 2 3-9 3 9" stroke="#55702f" stroke-width="2.4" fill="none"/>',
-  water: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#6fa5b0" stroke="#1c4a6e" stroke-width="2"/><path d="M14 20q5-5 10 0t10 0 9 0M14 29q5-5 10 0t10 0 9 0" stroke="#e3f0ee" stroke-width="2.4" fill="none"/>',
-  sand: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#e0c48c" stroke="#1c4a6e" stroke-width="2"/><g fill="#a98548"><circle cx="19" cy="19" r="1.6"/><circle cx="32" cy="17" r="1.6"/><circle cx="26" cy="27" r="1.6"/><circle cx="38" cy="29" r="1.6"/><circle cx="16" cy="31" r="1.6"/></g>',
+  road: '<path d="M14 40 22 6h12l8 34z" fill="#6b6862" stroke="#44525e" stroke-width="2"/><path d="M28 9v6m0 5v7m0 5v7" stroke="#f3e8c4" stroke-width="2.6"/>',
+  bulldoze: '<path d="M8 25h7l3-11h13l4 11h6v7H8z" fill="#e0a63c" stroke="#44525e" stroke-width="2"/><path d="M21 17h8l2 8H19z" fill="#8fb0b4"/><rect x="7" y="31" width="32" height="9" rx="4.5" fill="#4a4640" stroke="#44525e" stroke-width="2"/><path d="M41 21q6 9 8 19h-8z" fill="#b9ad97" stroke="#44525e" stroke-width="2"/>',
+  grass: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#93ad5a" stroke="#44525e" stroke-width="2"/><path d="M17 28l3-8 3 8m8 2 3-9 3 9" stroke="#55702f" stroke-width="2.4" fill="none"/>',
+  water: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#6fa5b0" stroke="#44525e" stroke-width="2"/><path d="M14 20q5-5 10 0t10 0 9 0M14 29q5-5 10 0t10 0 9 0" stroke="#e3f0ee" stroke-width="2.4" fill="none"/>',
+  sand: '<rect x="7" y="8" width="42" height="31" rx="8" fill="#e0c48c" stroke="#44525e" stroke-width="2"/><g fill="#a98548"><circle cx="19" cy="19" r="1.6"/><circle cx="32" cy="17" r="1.6"/><circle cx="26" cy="27" r="1.6"/><circle cx="38" cy="29" r="1.6"/><circle cx="16" cy="31" r="1.6"/></g>',
 };
 const drawn = (name: string): string => `<svg viewBox="0 0 56 46" aria-hidden="true">${DRAWN[name]}</svg>`;
 const thousands = (n: number): string => Math.round(n).toLocaleString('en');
 const escape = (s: string): string => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const clock12 = (h: number): string => { const m = Math.floor((h % 1) * 4) * 15, q = Math.floor(h) % 24; return `${q % 12 || 12}:${String(m).padStart(2, '0')} ${q < 12 ? 'am' : 'pm'}`; };
-type Mode = 'town' | 'hand' | 'people';
+type Mode = 'town' | 'hand' | 'people' | 'watch';
+/** The blue mark on every tile: hovering a tile, or tapping the mark, says what the thing is. */
+const MARK = '<i class="st-i" aria-hidden="true">i</i>';
 /** The coloured views: their names, what the two ends mean, and their colours from low to high. */
 const VIEWS: Record<Survey, [name: string, low: string, high: string, from: string, to: string]> = {
   mood: ['Mood', 'Unhappy', 'Happy', '#e0503c', '#4fc04a'], learning: ['Learning', 'None', 'Close by', '#e9e4d6', '#8a63d2'], health: ['Health', 'None', 'Close by', '#e9e4d6', '#e0508a'], safety: ['Safety', 'None', 'Close by', '#e9e4d6', '#2f7fe0'],
@@ -59,7 +64,8 @@ export type Way = 'play' | 'edit';
 function build(): (on: boolean, way: Way) => void {
   const root = document.createElement('section');
   root.id = 'street'; root.hidden = true; root.setAttribute('aria-label', 'Street: city builder');
-  const round = (kind: string, name: string, pic = ''): string => `<button type="button" data-${kind}="${name}" aria-pressed="false" style="--ring:${RING[name]}"><span class="st-pic">${pic}</span><em>${name}</em></button>`;
+  const round = (kind: string, name: string, pic: IconName): string => `<button type="button" data-${kind}="${name}" aria-pressed="false" style="--ring:${RING[name]}" title="${name}" aria-label="${name}">${icon(pic)}</button>`;
+  const btn = (id: string, name: string, pic: IconName, more = ''): string => `<button type="button" id="${id}" aria-label="${name}" title="${name}"${more}>${icon(pic)}</button>`;
   root.innerHTML = `
     <canvas id="st-canvas" tabindex="0" aria-label="The town. Drag to build with the chosen tool, or to move when none is chosen."></canvas>
     <div class="st-card" id="st-hints"><button type="button" class="st-close" aria-label="Close first steps">×</button><h3>First steps</h3><ol>${HINTS.map((h) => `<li>${h}</li>`).join('')}</ol><p>Right-drag moves the map, the wheel zooms, Q and E turn it, 1 to 9 pick a tool, H hides the buttons. On a phone use two fingers.</p></div>
@@ -67,7 +73,7 @@ function build(): (on: boolean, way: Way) => void {
     <div class="st-card" id="st-info" hidden></div>
     <button type="button" id="st-back" class="st-card" hidden>Show the buttons</button>
     <div class="st-card" id="st-map"><div class="st-chart"><canvas width="${SIZE}" height="${SIZE}" role="img" aria-label="Map of the town. Click to go there."></canvas><i id="st-here"></i></div><div class="st-views" role="group" aria-label="Coloured views"><button type="button" data-view="" aria-pressed="true">Plain</button>${Object.entries(VIEWS).map(([id, v]) => `<button type="button" data-view="${id}" aria-pressed="false">${v[0]}</button>`).join('')}</div><p id="st-key" hidden></p></div>
-    <div id="st-eye" role="group" aria-label="View"><button type="button" id="st-mapped" aria-label="Map and coloured views" title="Map and coloured views" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button><button type="button" data-eye="left" aria-label="Turn left">⟲</button><button type="button" data-eye="right" aria-label="Turn right">⟳</button><button type="button" data-eye="in" aria-label="Zoom in">+</button><button type="button" data-eye="out" aria-label="Zoom out">−</button></div>
+    <div id="st-eye" role="group" aria-label="View"><button type="button" data-face="play" aria-label="Watch the town" title="Watch the town" aria-pressed="false">${icon('eye')}</button><button type="button" data-face="edit" aria-label="Build" title="Build" aria-pressed="true">${icon('hammer')}</button><button type="button" data-eye="left" aria-label="Turn left" title="Turn left (Q)">${icon('left')}</button><button type="button" data-eye="right" aria-label="Turn right" title="Turn right (E)">${icon('right')}</button><button type="button" data-eye="in" aria-label="Zoom in" title="Zoom in">${icon('plus')}</button><button type="button" data-eye="out" aria-label="Zoom out" title="Zoom out">${icon('minus')}</button></div>
     <div class="st-card" id="st-sheet" hidden>
       <h3>New town</h3>
       <div class="st-sites" role="group" aria-label="Where">${Object.entries(SITES).map(([id, s], i) => `<button type="button" data-site="${id}" aria-pressed="${!i}">${s.name}</button>`).join('')}</div>
@@ -82,39 +88,46 @@ function build(): (on: boolean, way: Way) => void {
     </div>
     <div class="st-card" id="st-packs" hidden></div>
     <div class="st-card" id="st-hall" role="dialog" aria-label="Town hall" hidden></div>
+    <div class="st-card" id="st-tip" role="tooltip" hidden></div>
     <div id="st-bottom">
-      <div class="st-card" id="st-tray" hidden><div id="st-options"></div><div id="st-items"></div><div id="st-about"></div></div>
+      <div id="st-panel">
+        <div class="st-card" id="st-tray" hidden><div id="st-head"><b id="st-title"></b><div id="st-kinds"></div><button type="button" id="st-shut" aria-label="Close" title="Close">${icon('close')}</button></div><div id="st-items"></div><div id="st-about"></div></div>
+        <div class="st-card" id="st-options"></div>
+      </div>
       <div id="st-dock">
-        <div id="st-modes" role="group" aria-label="What to do"><button type="button" data-mode="town" aria-pressed="true">Town</button><button type="button" data-mode="hand" aria-pressed="false">By hand</button><button type="button" data-mode="people" aria-pressed="false">People</button></div>
-        <div id="st-bar" role="toolbar" aria-label="Build"><input id="st-find" type="search" placeholder="Find…" aria-label="Find something to build" autocomplete="off" spellcheck="false">${GROUPS.map((g) => round('group', g, g === 'Roads' ? drawn('road') : g === 'Terrain' ? drawn('water') : g === 'Bulldoze' ? drawn('bulldoze') : '')).join('')}</div>
-        <div id="st-hand" role="toolbar" aria-label="Build by hand" hidden>${round('tab', 'Rooms')}${HAND_TABS.map((g) => round('tab', g)).join('')}${round('tab', 'Remove', drawn('bulldoze'))}
-          <div id="st-cut" role="group" aria-label="What to show"><span><button type="button" data-storey="-1" aria-label="A floor down">▾</button><b id="st-storey">Ground</b><button type="button" data-storey="1" aria-label="A floor up">▴</button></span><button type="button" id="st-walls" aria-pressed="true" title="Cut the walls down to see into rooms">Walls down</button><button type="button" id="st-roofs" aria-pressed="false">Roofs</button></div></div>
+        <button type="button" id="st-rank" title="Town hall"><b id="st-level">1</b><span><em id="st-rank-name">Hamlet</em><i class="st-next"><u></u></i></span><span class="st-want" title="What people want: homes, shops, work"><i><u id="st-h"></u></i><i><u id="st-s"></u></i><i><u id="st-w"></u></i></span></button>
+        <div id="st-modes" role="group" aria-label="What to do"><button type="button" data-mode="town" aria-pressed="true">Town</button><button type="button" data-mode="hand" aria-pressed="false">By hand</button></div>
+        <div id="st-mid">
+          <div id="st-bar" role="toolbar" aria-label="Build">${GROUPS.map((g) => round('group', g, GROUP_ICONS[g])).join('')}<input id="st-find" type="search" placeholder="Find…" aria-label="Find something to build" autocomplete="off" spellcheck="false"></div>
+          <div id="st-hand" role="toolbar" aria-label="Build by hand" hidden>${round('tab', 'Rooms', 'rooms')}${HAND_TABS.map((g) => round('tab', g, TAB_ICONS[g])).join('')}${round('tab', 'Remove', 'dozer')}
+            <div id="st-cut" role="group" aria-label="What to show"><span><button type="button" data-storey="-1" aria-label="A floor down">▾</button><b id="st-storey">Ground</b><button type="button" data-storey="1" aria-label="A floor up">▴</button></span><button type="button" id="st-walls" aria-pressed="true" title="Cut the walls down to see into rooms">Walls down</button><button type="button" id="st-roofs" aria-pressed="false">Roofs</button></div></div>
+        </div>
+        <div id="st-tools">${btn('st-undo', 'Undo (Ctrl+Z)', 'undo')}${btn('st-redo', 'Redo (Ctrl+Y)', 'redo')}${btn('st-mapped', 'Map and coloured views', 'map', ' aria-pressed="false"')}<button id="st-civic" type="button" aria-label="Town hall" title="Town hall" aria-expanded="false" aria-controls="st-hall">${icon('service')}<sup></sup></button>${btn('st-pack', 'Packs', 'gift', ' aria-expanded="false" aria-controls="st-packs"')}${btn('st-menu', 'Menu', 'menu', ' aria-expanded="false" aria-controls="st-sheet"')}</div>
       </div>
       <div id="st-strip">
-        <div class="st-stats">
-          <input id="st-name" maxlength="40" aria-label="Town name" spellcheck="false">
-          <span class="st-stat" title="People"><i>People</i><b id="st-people"></b></span>
-          <button class="st-stat" id="st-money" type="button" title="Money. Click for endless money."><i>Money</i><b></b></button>
-          <span class="st-stat" title="How people feel"><i>Mood</i><b id="st-mood"></b></span>
-          <span class="st-stat" title="Used and made"><i id="st-fuel">Power</i><b id="st-power"></b></span>
-          <span class="st-stat" title="Water used and supplied"><i>Water</i><b id="st-water"></b></span>
-          <span class="st-want" title="What people want: homes, shops, work"><span><i id="st-h"></i></span><span><i id="st-s"></i></span><span><i id="st-w"></i></span><em>Homes</em><em>Shops</em><em>Work</em></span>
-        </div>
-        <div class="st-clock">
-          <label id="st-sun"><span id="st-hour"></span><input id="st-time" type="range" min="0" max="24" step="0.25" aria-label="Time of day"></label>
-          <button id="st-pass" type="button" aria-pressed="false" title="Let the time of day pass">Auto</button>
-          <span id="st-day"></span>
-          <span role="group" aria-label="Speed"><button data-speed="0" type="button" aria-label="Pause" title="Pause (space)">❚❚</button><button data-speed="1" type="button" aria-label="Normal speed">▶</button><button data-speed="2" type="button" aria-label="Fast">▶▶</button><button data-speed="3" type="button" aria-label="Fastest">▶▶▶</button></span>
-          <button id="st-undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button><button id="st-redo" type="button" title="Redo (Ctrl+Y)" aria-label="Redo">↷</button>
-          <button id="st-civic" type="button" aria-expanded="false" aria-controls="st-hall">Town hall</button>
-          <button id="st-pack" type="button" aria-expanded="false" aria-controls="st-packs">Packs</button>
-          <button id="st-menu" type="button" aria-expanded="false" aria-controls="st-sheet">Menu</button>
-        </div>
+        <span id="st-speed" role="group" aria-label="Speed"><button data-speed="0" type="button" aria-label="Pause" title="Pause (space)">${icon('pause')}</button><button data-speed="1" type="button" aria-label="Normal speed" title="Normal speed">${icon('play')}</button><button data-speed="2" type="button" aria-label="Fast" title="Fast">${icon('fast')}</button><button data-speed="3" type="button" aria-label="Fastest" title="Fastest">${icon('faster')}</button></span>
+        <span id="st-day"></span>
+        <span id="st-sun">${icon('sun')}<span id="st-hour"></span><input id="st-time" type="range" min="0" max="24" step="0.25" aria-label="Time of day"><button id="st-pass" type="button" aria-pressed="false" title="Let the time of day pass">Auto</button></span>
+        <input id="st-name" maxlength="40" aria-label="Town name" spellcheck="false">
+        <span class="st-stat" id="st-feel" title="How people feel"><i>Mood</i><b id="st-mood"></b></span>
+        <span class="st-stat" id="st-fuelled" title="Used and made"><i id="st-fuel">Power</i><b id="st-power"></b></span>
+        <span class="st-stat" id="st-watered" title="Water used and supplied"><i>Water</i><b id="st-water"></b></span>
+        <span class="st-stat" id="st-folk" title="People">${icon('people')}<b id="st-people"></b></span>
+        <button class="st-stat" id="st-money" type="button" title="Money. Click for endless money.">${icon('coin')}<b></b><small></small></button>
       </div>
+    </div>
+    <div id="st-watch">
+      <div class="st-card" id="st-asked"></div>
+      <div id="st-corner">
+        <div id="st-who"><button type="button" id="st-portrait" title="Town hall"><span></span><img alt=""></button><div id="st-moodlets"></div></div>
+        <div class="st-card" id="st-purse"></div>
+      </div>
+      <div id="st-clockbox"><div id="st-date"></div><div class="st-card" id="st-capsule"></div><div class="st-card" id="st-sunbox"></div></div>
+      <div id="st-right"><div class="st-card" id="st-needs" role="group" aria-label="What the town has"></div><div id="st-tabs" role="toolbar" aria-label="Town">${btn('st-needsbtn', 'Needs', 'bars', ' aria-pressed="true"')}${btn('st-peoplebtn', 'People', 'people', ' aria-pressed="false"')}</div></div>
     </div>`;
   document.body.append(root);
   const $ = <T extends HTMLElement = HTMLElement>(s: string): T => root.querySelector<T>(s)!;
-  const canvas = $<HTMLCanvasElement>('#st-canvas'), tray = $('#st-tray'), items = $('#st-items'), about = $('#st-about'), options = $('#st-options'), info = $('#st-info'), sheet = $('#st-sheet'), packs = $('#st-packs'), advice = $('#st-advice'), nameBox = $<HTMLInputElement>('#st-name'), timeBar = $<HTMLInputElement>('#st-time');
+  const canvas = $<HTMLCanvasElement>('#st-canvas'), tray = $('#st-tray'), head = $('#st-kinds'), title = $('#st-title'), tip = $('#st-tip'), items = $('#st-items'), about = $('#st-about'), options = $('#st-options'), info = $('#st-info'), sheet = $('#st-sheet'), packs = $('#st-packs'), advice = $('#st-advice'), nameBox = $<HTMLInputElement>('#st-name'), timeBar = $<HTMLInputElement>('#st-time');
   const press = (buttons: string, on: (b: HTMLElement) => boolean): void => { for (const b of root.querySelectorAll<HTMLElement>(buttons)) b.setAttribute('aria-pressed', String(on(b))); };
 
   // ---- The town ------------------------------------------------------------------------------------------
@@ -137,19 +150,64 @@ function build(): (on: boolean, way: Way) => void {
     $('#st-people').textContent = thousands(t.people);
     const money = $('#st-money');
     money.querySelector('b')!.textContent = town.free ? '∞' : thousands(town.money); money.setAttribute('aria-pressed', String(town.free)); money.classList.toggle('st-low', !town.free && town.money < 0);
+    money.querySelector('small')!.textContent = town.free ? '' : `${t.income < 0 ? '−' : '+'}${thousands(Math.abs(t.income))}`;
     money.title = town.free ? 'Endless money. Click to count it again.' : `${t.income < 0 ? '−' : '+'}${thousands(Math.abs(t.income))} a day. Click for endless money.`;
     $('#st-mood').textContent = t.people ? `${t.approval}%` : '–';
     $('#st-fuel').textContent = ageOf(town.style)?.power ?? 'Power';
     for (const [id, v] of [['#st-power', t.power], ['#st-water', t.water]] as const) { $(id).textContent = pair(v); $(id).parentElement!.classList.toggle('st-low', v[0] > v[1]); }
-    for (const [id, v] of [['#st-h', t.want.homes], ['#st-s', t.want.shops], ['#st-w', t.want.work]] as const) $(id).style.height = `${Math.round(8 + v * 92)}%`;
+    for (const [id, v] of [['#st-h', t.want.homes], ['#st-s', t.want.shops], ['#st-w', t.want.work]] as const) $(id).style.width = `${Math.round(8 + v * 92)}%`;
+    // The rank, and how far it is to the next.
+    const rank = Math.max(0, town.civic.rank), next = RANKS[rank + 1]?.[0];
+    $('#st-level').textContent = String(rank + 1); $('#st-rank-name').textContent = town.civic.name();
+    $('#st-rank .st-next u').style.width = `${next ? Math.round(Math.max(0, Math.min(1, (t.people - RANKS[rank][0]) / (next - RANKS[rank][0]))) * 100) : 100}%`;
     $('#st-day').textContent = `${town.civic.hasSeasons(town) ? `${town.civic.season(town)}, day` : 'Day'} ${thousands(town.day + 1)}`;
-    const due = !!town.civic.event || town.civic.pleas.length > 0; $('#st-civic').textContent = town.civic.event ? 'Town hall !' : due ? `Town hall ${town.civic.pleas.length}` : 'Town hall'; hallCard();
+    const civic = $('#st-civic'); civic.querySelector('sup')!.textContent = town.civic.event ? '!' : town.civic.pleas.length ? String(town.civic.pleas.length) : '';
+    civic.title = town.civic.event ? 'Town hall: something has happened' : 'Town hall'; hallCard();
     if (town.civic.news.length) { said = town.civic.news.shift()!; saidUntil = performance.now() + 5200; }
     $<HTMLButtonElement>('#st-undo').disabled = !done.length; $<HTMLButtonElement>('#st-redo').disabled = !undone.length;
     const text = performance.now() < saidUntil ? said : town.advice();
     advice.hidden = !text; if (advice.textContent !== text) advice.textContent = text;
     if (chosen !== null) describe();
     if (mapped !== `${town.version}|${colours}`) chart();
+    if (way === 'play') watching();
+  }
+  // ---- Watching (after The Sims 4's live mode) ----
+  const told = new Map<string, string>();
+  /** Writes a part of the watch corners only when it has changed, so hovering and focus stay put. */
+  function say(where: string, html: string): void { if (told.get(where) === html) return; told.set(where, html); $(where).innerHTML = html; }
+  function watching(): void {
+    const t = town.totals(), c = town.civic, part = (v: number): number => Math.round(Math.max(0, Math.min(1, v)) * 100);
+    const [word, tone] = !t.people ? ['Empty', 'none'] : t.approval >= 75 ? ['Content', 'good'] : t.approval >= 55 ? ['Uneasy', 'fair'] : ['Unhappy', 'poor'];
+    const portrait = $('#st-portrait'), hallArt = picture(item('townHall')), img = portrait.querySelector('img')!;
+    portrait.dataset.tone = tone; portrait.querySelector('span')!.textContent = t.people ? `${word} ${t.approval}%` : word;
+    paintPictures([hallArt]); if (img.getAttribute('src') !== pictures.get(hallArt)) img.src = pictures.get(hallArt)!;
+
+    // What people ask, where The Sims keeps its goals.
+    const asked = c.pleas.map((p) => { const now = pleaNow(p, town); return `<button type="button" title="${thousands(p.reward)} if done in ${Math.max(0, p.due - town.day)} days">${icon(PLEA_ICONS[p.kind] ?? 'bell')}<span>${escape(pleaText(p))}<i><u style="width:${part((now - p.from) / Math.max(1, p.goal - p.from))}%"></u></i></span><em>${thousands(now)} / ${thousands(p.goal)}</em></button>`; });
+    const event = c.happening(); if (event) asked.unshift(`<button type="button" class="st-news">${icon('bell')}<span><b>${event.name}</b> Choose in the town hall.</span></button>`);
+    say('#st-asked', `<h3>Asked of the town</h3>${asked.join('') || `<p>${t.people < 30 ? 'People start asking once 30 live here.' : 'Nothing just now.'}</p>`}`);
+
+    // What is weighing on the mood, or lifting it.
+    const moods: [IconName, boolean, string][] = [], signed = (v: number): string => `${v > 0 ? '+' : '−'}${Math.abs(v)}`;
+    if (t.people + t.jobs > 60 && t.power[0] > t.power[1]) moods.push(['bolt', false, 'Not enough power']);
+    if (t.people + t.jobs > 60 && t.water[0] > t.water[1]) moods.push(['drop', false, 'Not enough water']);
+    if (t.people > 40 && t.jobs < t.people * 0.55) moods.push(['farm', false, 'Not enough work']);
+    if (TAXES[c.tax].mood) moods.push(['coin', TAXES[c.tax].mood > 0, `${TAXES[c.tax].name} taxes: mood ${signed(TAXES[c.tax].mood)}`]);
+    for (const [v, until] of c.moods) moods.push(['face', v > 0, `Mood ${signed(v)} for ${Math.max(0, until - town.day)} more days`]);
+    for (const l of LAWS) if (c.law(l.id)) moods.push(['book', true, `${l.name}: ${l.note}`]);
+    say('#st-moodlets', moods.slice(0, 4).map(([pic, good, why]) => `<button type="button" class="${good ? 'st-good' : 'st-poor'}" title="${escape(why)}" aria-label="${escape(why)}">${icon(pic)}</button>`).join(''));
+
+    // What the town has and wants. The rows with a coloured view turn it on.
+    const good = '#62c23a', fair = '#e8b530', poor = '#d9654c', level = (v: number): string => (v > 0.6 ? good : v > 0.35 ? fair : poor), use = ([used, made]: [number, number]): number => (made ? used / made : used ? 1 : 0);
+    const row = (label: string, pic: IconName, v: number, colour: string, survey: Survey | '' = '', why = ''): string => `<button type="button" data-need="${survey}"${survey ? ` aria-pressed="${colours === survey}"` : ' tabindex="-1"'} title="${why}"><span>${label}</span>${icon(pic)}<i><u style="width:${part(v)}%;background:${colour}"></u></i></button>`;
+    const fuel = ageOf(town.style)?.power ?? 'Power';
+    say('#st-needs', [
+      row(fuel, 'bolt', use(t.power), t.power[0] > t.power[1] ? poor : good, '', `${thousands(t.power[0])} used of ${thousands(t.power[1])}`),
+      row('Water', 'drop', use(t.water), t.water[0] > t.water[1] ? poor : good, '', `${thousands(t.water[0])} used of ${thousands(t.water[1])}`),
+      row('Homes wanted', 'home', t.want.homes, good), row('Shops wanted', 'shop', t.want.shops, '#48a7dd'),
+      row('Work wanted', 'farm', t.want.work, fair), row('Mood', 'face', t.approval / 100, level(t.approval / 100), 'mood'),
+      ...(['learning', 'health', 'safety', 'fun'] as const).map((n) => row(VIEWS[n][0], n === 'learning' ? 'book' : n === 'health' ? 'cross' : n === 'safety' ? 'shield' : 'park', t.served[n], level(t.served[n]), n, `${part(t.served[n])}% of people live near one`)),
+    ].join(''));
   }
   // ---- The small map and the coloured views ----
   const mapCard = $('#st-map'), chartBox = mapCard.querySelector('canvas')!, here = $('#st-here'); let mapped = '', colours: Survey | '' = '', charted = false;
@@ -303,7 +361,7 @@ function build(): (on: boolean, way: Way) => void {
     tool = next; view.mark([], true); if (next) meet(null);
     canvas.classList.toggle('st-building', !!tool || !!piece || razing);
     press('#st-items [data-item]', (b) => b.dataset.item === tool?.id);
-    about.innerHTML = tool ? `<b>${dressed(tool, town.style).name}</b><span>${dressed(tool, town.style).note}</span><ul><li>${tool.cost} each${tool.size === 2 ? ', 2 by 2 tiles' : ''}</li>${figures(tool).map((r) => `<li>${r}</li>`).join('')}</ul>` : '';
+    about.innerHTML = tool ? `<b>${dressed(tool, town.style).name}</b><span>${dressed(tool, town.style).note}</span><ul><li>${thousands(tool.cost)} each${tool.size === 2 ? ', 2 by 2 tiles' : ''}</li>${figures(tool).map((r) => `<li>${r}</li>`).join('')}</ul>` : '';
   }
   let everyAge = false;
   /** What a search finds in every group, by name, note and what it does. */
@@ -311,13 +369,14 @@ function build(): (on: boolean, way: Way) => void {
   function choose(next: Group | null, sought = ''): void {
     group = next; press('[data-group]', (b) => b.dataset.group === group); if (!sought) $<HTMLInputElement>('#st-find').value = '';
     const found = sought ? search(sought) : ITEMS.filter((i) => i.group === group && offered(i, town.style, everyAge));
-    tray.hidden = !group && !sought; options.innerHTML = '';
+    tray.hidden = !group && !sought; options.innerHTML = head.innerHTML = ''; title.textContent = sought ? 'Found' : group ?? ''; noTip();
     if (group || sought) {
       paintPictures(found.filter((i) => i.models.length).map(picture));
-      if (group === 'Zones') options.innerHTML = `<b>Age and style</b><div class="st-ages">${STYLES.map((p) => `<button type="button" data-style="${p.id}" aria-pressed="${town.style === p.id}"${'when' in p ? ` title="${p.when}. ${escape(p.note)}"` : ''}>${p.name}${PACKS.some((q) => q.id === p.id) ? badge(p.id) : ''}</button>`).join('')}<button type="button" data-retell="1" title="Turn every building in town into its match in this style">Rebuild all</button></div>`;
-      else if (group && ITEMS.some((i) => i.age && i.group === group)) options.innerHTML = `<b>Show</b><button type="button" data-every="" aria-pressed="${!everyAge}">${ageOf(town.style)?.name ?? 'Today'}</button><button type="button" data-every="1" aria-pressed="${everyAge}">Every age</button>`;
+      // The panel's tabs are the ages; what the tool does beside them sits in its own box.
+      if (group === 'Zones') { head.innerHTML = STYLES.map((p) => `<button type="button" data-style="${p.id}" aria-pressed="${town.style === p.id}"${'when' in p ? ` title="${p.when}. ${escape(p.note)}"` : ''}>${p.name}${PACKS.some((q) => q.id === p.id) ? badge(p.id) : ''}</button>`).join(''); options.innerHTML = '<b>Whole town</b><button type="button" data-retell="1" title="Turn every building in town into its match in this style">Rebuild all</button>'; }
+      else if (group && ITEMS.some((i) => i.age && i.group === group)) head.innerHTML = `<button type="button" data-every="" aria-pressed="${!everyAge}">${ageOf(town.style)?.name ?? 'Today'}</button><button type="button" data-every="1" aria-pressed="${everyAge}">Every age</button>`;
       if (!found.length) items.innerHTML = '<p class="st-empty">Nothing by that name. Try “water”, “park” or “church”.</p>'; else
-      items.innerHTML = found.map((i) => `<button type="button" data-item="${i.id}" title="${escape(dressed(i, town.style).note)}" ${i.colour ? `style="--zone:${i.colour}"` : ''}>${badge(i.pack)}${i.models.length ? image(picture(i)) : drawn(i.id)}<span>${dressed(i, town.style).name}</span></button>`).join('');
+      items.innerHTML = found.map((i) => `<button type="button" data-item="${i.id}" aria-label="${escape(dressed(i, town.style).name)}, ${i.cost}" ${i.colour ? `style="--zone:${i.colour}"` : ''}>${MARK}${badge(i.pack)}${i.models.length ? image(picture(i)) : drawn(i.id)}</button>`).join('');
       items.scrollLeft = 0;
     }
     pick(sought ? null : found[0] ?? null);
@@ -330,26 +389,37 @@ function build(): (on: boolean, way: Way) => void {
     gather(); view.refresh(); stats(); const kept = tool; choose(group ?? 'Zones'); if (kept && offered(kept, style, everyAge)) pick(kept);
   }
   $('#st-find').addEventListener('input', () => { const text = $<HTMLInputElement>('#st-find').value.trim(); choose(null, text); });
+  /** The same controls sit in the build bar, or in the corners when watching. */
+  const SEATS: Record<Way, [to: string, ids: string[]][]> = {
+    edit: [['#st-strip', ['st-speed', 'st-day', 'st-sun', 'st-name', 'st-feel', 'st-fuelled', 'st-watered', 'st-folk', 'st-money']], ['#st-tools', ['st-undo', 'st-redo', 'st-mapped', 'st-civic', 'st-pack', 'st-menu']]],
+    play: [['#st-date', ['st-day']], ['#st-capsule', ['st-speed']], ['#st-sunbox', ['st-sun']], ['#st-purse', ['st-name', 'st-money', 'st-folk']], ['#st-tabs', ['st-civic', 'st-mapped', 'st-menu']]],
+  };
+  function wear(): void {
+    root.classList.toggle('st-watch-on', way === 'play'); press('[data-face]', (b) => b.dataset.face === way);
+    for (const [to, ids] of SEATS[way]) { const seat = $(to); for (const id of ids) seat.append($(`#${id}`)); }
+    noTip();
+  }
   function chooseMode(next: Mode): void {
-    mode = next; press('[data-mode]', (b) => b.dataset.mode === mode);
+    mode = next; press('[data-mode]', (b) => b.dataset.mode === mode); press('#st-peoplebtn', () => mode === 'people');
     $('#st-bar').hidden = mode !== 'town'; $('#st-hand').hidden = mode !== 'hand';
     choose(null); chooseTab(null);
-    if (mode === 'hand') { paintPictures([...Object.values(TABS), 'thing:sofa', 'thing:tv']); $('[data-tab="Rooms"] .st-pic').innerHTML = ROOM_ICON; for (const [t, m] of Object.entries(TABS)) $(`[data-tab="${t}"] .st-pic`).innerHTML = image(m); chooseTab('Walls'); if (view.far() > 16) view.zoom(12 / view.far()); }
-    if (mode === 'people') { tray.hidden = false; list(); }
+    if (mode === 'hand') { chooseTab('Walls'); if (view.far() > 16) view.zoom(12 / view.far()); }
+    if (mode === 'people') { tray.hidden = false; title.textContent = 'People out now'; head.innerHTML = ''; list(); }
     cut();
   }
   let way: Way = 'edit';
   function setWay(next: Way): void {
     if (next === way) return;
-    way = next; root.classList.toggle('st-play', way === 'play');
+    way = next; wear();
     chosen = null; meet(null); info.hidden = true; toggleSheet(false); togglePacks(false);
     if (way === 'play') $('#st-hints').hidden = true;
-    chooseMode(way === 'play' ? 'people' : 'town');
+    chooseMode(way === 'play' ? 'watch' : 'town');
     if (way === 'play' && !speed) pace(1);
+    stats();
   }
   $('#st-modes').addEventListener('click', (e) => { const m = (e.target as HTMLElement).dataset.mode as Mode | undefined; if (m && m !== mode) chooseMode(m); });
   $('#st-bar').addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('[data-group]'); if (b) choose(group === b.dataset.group ? null : (b.dataset.group as Group)); });
-  options.addEventListener('click', (e) => {
+  const option = (e: Event): void => {
     const d = (e.target as Element).closest<HTMLElement>('button')?.dataset; if (!d) return;
     if (d.style !== undefined) { if (d.style && !ageOf(d.style) && !owns(d.style)) { togglePacks(true); return; } restyle(d.style, false); }
     if (d.retell) { restyle(town.style, true); tell(`Everything is now ${ageOf(town.style)?.name.toLowerCase() ?? (town.style ? packOf(town.style).name : 'of today')}. Undo brings it back`); }
@@ -357,9 +427,36 @@ function build(): (on: boolean, way: Way) => void {
     if (d.copy) { copying = !copying; plan = null; razing = false; press('[data-copy]', () => copying); press('[data-plan]', () => false); canvas.classList.toggle('st-building', copying); about.innerHTML = '<b>Copy</b><span>Drag a box round something you built. It is kept here for next time.</span>'; }
     if (d.shape) { room = d.shape === 'room'; press('[data-shape]', (b) => b.dataset.shape === d.shape); }
     if (d.spin) spinPiece();
-  });
+  };
+  options.addEventListener('click', option); head.addEventListener('click', option);
+  $('#st-shut').addEventListener('click', () => { if (mode === 'town') choose(null); else if (mode === 'hand') chooseTab(null); else chooseMode('watch'); noTip(); });
+
+  // ---- The card over a tile (after The Sims 4) ----
+  function tipFor(b: HTMLElement): void {
+    const d = b.dataset; let name = '', note = '', cost = '', run = ''; const facts: string[] = [];
+    if (d.item) {
+      const it = item(d.item), words = dressed(it, town.style); name = words.name; note = words.note; cost = thousands(it.cost); if (it.upkeep) run = `${it.upkeep} a day to run`;
+      if (it.homes) facts.push(`Homes for ${it.homes}`); if (it.jobs) facts.push(`${it.jobs} jobs`); if (it.size === 2) facts.push('2 by 2 tiles'); facts.push(...figures({ ...it, upkeep: 0 }));
+    } else if (d.piece) { const h = handItem(d.piece); name = h.name; note = NOTES[h.tab]; }
+    else if (d.plan) { const p = [...PLANS, ...ownPlans()].find((x) => x.id === d.plan); if (!p) return; name = p.name; note = p.note; }
+    else return;
+    const art = b.querySelector('img, svg:not(.st-ico)')?.outerHTML ?? '';
+    tip.innerHTML = `<div class="st-art">${art}</div><div><h3>${escape(name)}</h3><p class="st-price">${cost ? `${icon('coin')}<b>${cost}</b>` : '<b>Free to build</b>'}<small>${run}</small></p><p>${escape(note)}</p>${facts.length ? `<p class="st-facts">${facts.join('  ·  ')}</p>` : ''}</div>`;
+    tip.hidden = false;
+    const r = b.getBoundingClientRect(), box = root.getBoundingClientRect(), wide = tip.offsetWidth, x = Math.max(8, Math.min(box.width - wide - 8, r.left - box.left + r.width / 2 - wide / 2));
+    tip.style.left = `${x}px`; tip.style.top = `${Math.max(8, r.top - box.top - tip.offsetHeight - 12)}px`; tip.style.setProperty('--at', `${r.left - box.left + r.width / 2 - x}px`);
+  }
+  function noTip(): void { tip.hidden = true; }
+  const under = (e: Event): HTMLElement | null => (e.target as Element).closest<HTMLElement>('button[data-item], button[data-piece], button[data-plan]');
+  items.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') return; const b = under(e); if (b) tipFor(b); else noTip(); });
+  items.addEventListener('pointerleave', noTip); items.addEventListener('focusout', noTip); items.addEventListener('scroll', noTip);
+  items.addEventListener('focusin', (e) => { const b = under(e); if (b?.matches(':focus-visible')) tipFor(b); });
+  // The wheel runs along the row of tiles.
+  items.addEventListener('wheel', (e) => { if (items.scrollWidth <= items.clientWidth) return; e.preventDefault(); items.scrollLeft += e.deltaY || e.deltaX; }, { passive: false });
   items.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('button'); if (!b) return;
+    // A finger cannot hover: tapping the blue mark reads the card without choosing.
+    if ((e.target as Element).closest('.st-i') && (e as PointerEvent).pointerType === 'touch') { if (tip.hidden) tipFor(b); else noTip(); return; }
     if (b.dataset.item) pick(tool?.id === b.dataset.item ? null : item(b.dataset.item));
     if (b.dataset.forget) { keepPlans(ownPlans().filter((p) => p.id !== b.dataset.forget)); chooseTab('Rooms'); return; }
     if (b.dataset.plan) pickPlan(plan?.id === b.dataset.plan ? null : [...PLANS, ...ownPlans()].find((p) => p.id === b.dataset.plan) ?? null);
@@ -413,8 +510,7 @@ function build(): (on: boolean, way: Way) => void {
   const plans = (): Plan[] => { const rank = (p: Plan): number => (p.own ? 0 : p.age === town.style || p.pack === town.style ? 1 : !p.age && !p.pack ? 2 : 3); return [...ownPlans().reverse(), ...PLANS].map((p, i) => [p, i] as const).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([p]) => p); };
   let plan: Plan | null = null, copying = false;
   /** A plan from above, in lines: walls dark, floors tinted, furniture as blocks. */
-  const sketch = (p: Plan): string => { const k = Math.min(52 / p.w, 40 / p.d), x0 = (56 - p.w * k) / 2, y0 = (46 - p.d * k) / 2, floors: string[] = [], lines: string[] = [], blocks: string[] = []; for (const [key, v] of p.edits) { const q = parse(key), x = x0 + q.x * k, y = y0 + q.y * k, id = v.split('|')[0]; if (q.storey) continue; if (q.kind === 'f') floors.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(k + 0.2).toFixed(1)}" height="${(k + 0.2).toFixed(1)}" fill="${{ pool: '#6cc4da', lawn: '#a9cf6a', tiles: '#e6ecec', carpet: '#a9c4d6', paving: '#dcd2ba' }[id] ?? '#ead2ae'}"/>`); else if (q.kind === 'i') { const [w, d] = spanOf(id, Number(v.split('|')[1])); blocks.push(`<rect x="${(x + 0.5).toFixed(1)}" y="${(y + 0.5).toFixed(1)}" width="${(w * k - 1).toFixed(1)}" height="${(d * k - 1).toFixed(1)}" rx="1" fill="${/tree|shrub|pot|olive|blooms/.test(id) ? '#5f9c46' : '#e08a4a'}"/>`); } else if (q.kind === 'w') { const open = !/\|(wall|hedge|fence)$/.test(v), [a, b] = [q.side === 3 ? x + k : x, q.side === 2 ? y + k : y]; lines.push(`<path d="M${a.toFixed(1)} ${b.toFixed(1)}${q.side % 2 ? 'v' : 'h'}${k.toFixed(1)}" stroke="${open ? '#4fb8f5' : v.endsWith('hedge') ? '#5f9c46' : '#1c4a6e'}"/>`); } } return `<svg viewBox="0 0 56 46" aria-hidden="true">${floors.join('')}${blocks.join('')}<g stroke-width="1.8" stroke-linecap="square">${lines.join('')}</g></svg>`; };
-  const ROOM_ICON = sketch(PLANS[2]);
+  const sketch = (p: Plan): string => { const k = Math.min(52 / p.w, 40 / p.d), x0 = (56 - p.w * k) / 2, y0 = (46 - p.d * k) / 2, floors: string[] = [], lines: string[] = [], blocks: string[] = []; for (const [key, v] of p.edits) { const q = parse(key), x = x0 + q.x * k, y = y0 + q.y * k, id = v.split('|')[0]; if (q.storey) continue; if (q.kind === 'f') floors.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(k + 0.2).toFixed(1)}" height="${(k + 0.2).toFixed(1)}" fill="${{ pool: '#6cc4da', lawn: '#a9cf6a', tiles: '#e6ecec', carpet: '#a9c4d6', paving: '#dcd2ba' }[id] ?? '#ead2ae'}"/>`); else if (q.kind === 'i') { const [w, d] = spanOf(id, Number(v.split('|')[1])); blocks.push(`<rect x="${(x + 0.5).toFixed(1)}" y="${(y + 0.5).toFixed(1)}" width="${(w * k - 1).toFixed(1)}" height="${(d * k - 1).toFixed(1)}" rx="1" fill="${/tree|shrub|pot|olive|blooms/.test(id) ? '#5f9c46' : '#e08a4a'}"/>`); } else if (q.kind === 'w') { const open = !/\|(wall|hedge|fence)$/.test(v), [a, b] = [q.side === 3 ? x + k : x, q.side === 2 ? y + k : y]; lines.push(`<path d="M${a.toFixed(1)} ${b.toFixed(1)}${q.side % 2 ? 'v' : 'h'}${k.toFixed(1)}" stroke="${open ? '#4fb8f5' : v.endsWith('hedge') ? '#5f9c46' : '#44525e'}"/>`); } } return `<svg viewBox="0 0 56 46" aria-hidden="true">${floors.join('')}${blocks.join('')}<g stroke-width="1.8" stroke-linecap="square">${lines.join('')}</g></svg>`; };
   function pickPlan(next: Plan | null): void {
     const need = next && packsIn(next).find((p) => !owns(p)); if (need) { togglePacks(true); return; }
     plan = next; piece = null; copying = false; press('[data-copy]', () => false); view.trace([], true); if (next) meet(null); press('[data-plan]', (b) => b.dataset.plan === plan?.id); canvas.classList.toggle('st-building', !!plan);
@@ -429,18 +525,19 @@ function build(): (on: boolean, way: Way) => void {
   }
   function chooseTab(next: HandTab | 'Remove' | 'Rooms' | null): void {
     plan = null; copying = false;
-    tab = next; razing = tab === 'Remove'; press('[data-tab]', (b) => b.dataset.tab === tab); options.innerHTML = '';
+    tab = next; razing = tab === 'Remove'; press('[data-tab]', (b) => b.dataset.tab === tab); options.innerHTML = ''; noTip();
     if (mode !== 'hand') { piece = null; return; }
+    title.textContent = tab ?? ''; head.innerHTML = '';
     tray.hidden = !tab; items.innerHTML = '';
     if (razing) { piece = null; about.innerHTML = '<b>Remove</b><span>Click a piece to take it away, or drag a box to clear this floor.</span>'; canvas.classList.add('st-building'); return; }
     if (tab === 'Rooms') {
       options.innerHTML = '<b>Your own</b><button type="button" data-copy="1" aria-pressed="false">Copy a room</button><b>Facing</b><button type="button" data-spin="1">Turn (R)</button>';
-      items.innerHTML = plans().map((p) => { const need = packsIn(p)[0]; return `<button type="button" data-plan="${p.id}" title="${escape(p.note)}">${badge(need)}${sketch(p)}<span>${escape(p.name)}</span></button>${p.own ? `<button type="button" class="st-forget" data-forget="${p.id}" aria-label="Forget ${escape(p.name)}" title="Forget this copy">×</button>` : ''}`; }).join(''); items.scrollLeft = 0; pickPlan(null); return;
+      items.innerHTML = plans().map((p) => { const need = packsIn(p)[0]; return `<button type="button" data-plan="${p.id}">${MARK}${badge(need)}${sketch(p)}<span>${escape(p.name)}</span></button>${p.own ? `<button type="button" class="st-forget" data-forget="${p.id}" aria-label="Forget ${escape(p.name)}" title="Forget this copy">×</button>` : ''}`; }).join(''); items.scrollLeft = 0; pickPlan(null); return;
     }
     const mine = (h: HandItem): number => (h.age && h.age === town.style) || (h.pack && h.pack === town.style) ? 0 : h.age ? 2 : 1, found = HAND.filter((h) => h.tab === tab).map((h, i) => [h, i] as const).sort((a, b) => mine(a[0]) - mine(b[0]) || a[1] - b[1]).map(([h]) => h); paintPictures(found.map((h) => h.model));
     if (tab === 'Walls') options.innerHTML = `<b>Drag</b><button type="button" data-shape="room" aria-pressed="${room}">A room</button><button type="button" data-shape="line" aria-pressed="${!room}">One wall</button>`;
     if (tab === 'Furniture' || tab === 'Garden') options.innerHTML = '<b>Facing</b><button type="button" data-spin="1">Turn (R)</button>';
-    items.innerHTML = found.map((h) => `<button type="button" data-piece="${h.id}">${badge(h.pack)}${image(h.model)}<span>${h.name}</span></button>`).join(''); items.scrollLeft = 0;
+    items.innerHTML = found.map((h) => `<button type="button" data-piece="${h.id}" aria-label="${escape(h.name)}">${MARK}${badge(h.pack)}${image(h.model)}</button>`).join(''); items.scrollLeft = 0;
     pickPiece(found[0] ?? null);
   }
   const NOTES: Record<HandTab, string> = { Walls: 'Drag from corner to corner.', Doors: 'Click a wall to put it in.', Floors: 'Drag to lay it.', Roofs: 'Drag over the rooms it covers. It sits on this floor’s walls.', Furniture: 'Click to place it.', Garden: 'Click to place it.' };
@@ -531,7 +628,7 @@ function build(): (on: boolean, way: Way) => void {
   const middle = (): { x: number; y: number; d: number } => { const [a, b] = [...fingers.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) }; };
   canvas.addEventListener('pointerdown', (e) => {
     canvas.focus({ preventScroll: true }); canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = fingers.size > 1 ? 99 : 0;
-    if (!sheet.hidden) toggleSheet(false); if (!packs.hidden) togglePacks(false);
+    if (!sheet.hidden) toggleSheet(false); if (!packs.hidden) togglePacks(false); noTip();
     if (fingers.size === 2) { from = to = start = null; moving = true; spread = middle().d; clearMarks(); return; }
     moving = !(tool || byHand()) || e.button > 0;
     if (!moving && byHand()) { start = spotAt(e.clientX, e.clientY); if (start) handPreview(start, start); return; }
@@ -583,7 +680,21 @@ function build(): (on: boolean, way: Way) => void {
   canvas.addEventListener('pointerleave', () => { if (!fingers.size) clearMarks(); });
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); view.zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY * (e.deltaMode ? 30 : 1))) * 0.0032), following ? undefined : e.clientX, following ? undefined : e.clientY); }, { passive: false });
-  $('#st-eye').addEventListener('click', (e) => { const w = (e.target as HTMLElement).dataset.eye; if (w === 'left' || w === 'right') view.turn(w === 'left' ? -Math.PI / 4 : Math.PI / 4); else if (w) view.zoom(w === 'in' ? 0.8 : 1.25); });
+  $('#st-eye').addEventListener('click', (e) => {
+    const d = (e.target as Element).closest<HTMLElement>('button')?.dataset; if (!d) return;
+    // Watching and building are the top bar's "Edit this world", so the two always agree.
+    if (d.face) { if (d.face !== way) document.getElementById('way-edit')?.click(); return; }
+    if (d.eye === 'left' || d.eye === 'right') view.turn(d.eye === 'left' ? -Math.PI / 4 : Math.PI / 4); else if (d.eye) view.zoom(d.eye === 'in' ? 0.8 : 1.25);
+  });
+  // ---- The watch corners ----
+  $('#st-peoplebtn').addEventListener('click', () => chooseMode(mode === 'people' ? 'watch' : 'people'));
+  const needs = $('#st-needs'); needs.hidden = innerWidth < 1000; press('#st-needsbtn', () => !needs.hidden);
+  $('#st-needsbtn').addEventListener('click', () => { needs.hidden = !needs.hidden; press('#st-needsbtn', () => !needs.hidden); });
+  needs.addEventListener('click', (e) => {
+    const want = (e.target as Element).closest<HTMLElement>('[data-need]')?.dataset.need as Survey | '' | undefined; if (!want) return;
+    const next = colours === want ? '' : want; colour(next); showMap(!!next); watching();
+  });
+  for (const id of ['#st-asked', '#st-moodlets', '#st-portrait', '#st-rank']) $(id).addEventListener('click', (e) => { if (id === '#st-portrait' || id === '#st-rank' || (e.target as Element).closest('button')) toggleHall(true); });
   // Ahead of the map's own shortcuts while Street is open.
   window.addEventListener('keydown', (e) => {
     const target = e.target as HTMLElement;
@@ -638,7 +749,7 @@ function build(): (on: boolean, way: Way) => void {
     if (picked !== null) pedCard();
     if (mode === 'people' && now - listed > 4000 && !items.matches(':hover')) { listed = now; list(); }
   }
-  root.querySelector('.st-clock')!.addEventListener('click', (e) => { const s = (e.target as HTMLElement).dataset.speed; if (s) pace(Number(s)); });
+  $('#st-speed').addEventListener('click', (e) => { const s = (e.target as Element).closest<HTMLElement>('button')?.dataset.speed; if (s) pace(Number(s)); });
   $('#st-undo').addEventListener('click', undo); $('#st-redo').addEventListener('click', redo);
   $('#st-money').addEventListener('click', () => { town.free = !town.free; town.version++; stats(); });
   nameBox.addEventListener('change', () => { town.name = nameBox.value.trim() || 'New town'; nameBox.value = town.name; town.version++; save(); });
@@ -679,12 +790,11 @@ function build(): (on: boolean, way: Way) => void {
     view.resize();
     if (!started) {
       started = true; nameBox.value = town.name; view.show(town); view.look(28, 32, innerWidth < 760 ? 34 : 28);
-      paintPictures(Object.values(ICONS));
-      for (const [g, name] of Object.entries(ICONS)) $(`[data-group="${g}"] .st-pic`).innerHTML = image(name);
+      wear();
       timeBar.value = String(hour); setHour(hour, 'hand'); press('#st-pass', () => passing);
       invite().catch((error: unknown) => console.warn('Street: the peds did not load', error));
     }
-    if ($('#st-hints').hidden && mapCard.hidden && innerWidth >= 1000 && !toured) showMap(true); toured = true;
+    if (next === 'edit' && $('#st-hints').hidden && mapCard.hidden && innerWidth >= 1000 && !toured) showMap(true); toured = true;
     pace(speed); stats(); setWay(next);
   };
 }

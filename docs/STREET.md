@@ -36,6 +36,25 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
 | `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
 
+## Two bars: building and watching (24 Dec 2026)
+
+Owner, on the mockups ([MOCKUPS.md](MOCKUPS.md), "Street mode's bars"): "do the second sims bar, and the cities skyline in white
+EXCEPT it has the sims images themselves with the blue i and hovering shows the sims descritpion". **This replaces the round
+buttons and the dark blue strip described below.** White and grey only.
+
+- **Building** (top bar's "Edit this world" on, or the hammer): after Cities: Skylines II. A tool row (rank and how far to the
+  next, demand, Town / By hand, the categories, Find, undo, redo, map, town hall, packs, menu) over a figures row (speed, day,
+  time of day, name, mood, power, water, people, money). Above it the panel of tiles: ages as its tabs, what the tool can do
+  in a small box to its left. Tiles carry only the picture and a blue **i**; hovering shows the card (name, price, upkeep,
+  note, what it gives). On a touch screen, tapping the **i** shows the card without choosing.
+- **Watching** (the eye, or "Edit this world" off): after The Sims 4's live mode. What people ask (town hall requests and any
+  event), the town hall's picture in its mood's colour with up to four moodlets, the name and money, the clock, what the town
+  has (tap Mood, Learning, Health, Safety or Fun to colour the town) and round buttons for needs, people, town hall, map, menu.
+  As before, taxes and by-laws cannot be changed while watching, and packs are hidden.
+- One set of controls: `wear()` in `ui.ts` moves them between the two. Icons are ours (`icons.ts`). `totals().served` is the
+  share of residents near each need. Item pictures are trimmed to fill their tiles (`filled()` in `view.ts`).
+- Wraps to two rows under 1060 to 1180 pixels; on a phone the watching screen stacks up from the bottom.
+
 ## The bar, building by hand, and the time of day
 
 Owner, 24 Dec 2026: "UI based on cityrt / cims build mode / city skylines buildmode? basically just a bunch of sleek cute
@@ -109,7 +128,11 @@ Owner: "some more meat on the bones of street mode."
 `node data/test-street.mjs` (in `data\check.ps1`). Pictures: `node data/street-picture.mjs <out.png> [site|corner|hand|models]` (settings at the top of the script): the same models, ground, light and
 surfaces, drawn without a browser, so change the shader in `view.ts` and this script together.
 
+The interface itself can only be seen in a browser. 24 Dec 2026: built the site, served `dist` from a short Node script and
+pictured it with a hidden Edge on a throwaway profile (`--headless=new`, driven over its debugging port) at 1280, 900 and 390
+pixels wide. It touches none of the owner's browsers. Serve `.mjs` as JavaScript or the map's worker fails.
+
 ## Next
 
-- The owner looks at it in a browser. Claude has not.
+- The owner looks at the two new bars. Claude has only pictured them with a hidden browser on the local build (below).
 - Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, and a town that changes its city on the map.

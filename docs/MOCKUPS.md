@@ -97,7 +97,7 @@ Recommendation: **L** for the site (most map, least decoration, fastest to build
 ## Street mode's bars (owner, 24 Dec 2026)
 
 Owner: "can u make the streets mode UI look more like the sims 4 / cityrt / cities skylines bottom bars? do a lil reserach and make a few
-lil mockups", then "i emant sims 4 lol not simcity". **Drawn, not built; waiting for a pick.** All three: [street-ui.jpg](mockups/street-ui.jpg).
+lil mockups", then "i emant sims 4 lol not simcity". **Picked and built, 24 Dec 2026:** B for watching, and C in white with A's picture tiles, blue i and hover card for building ([STREET.md](STREET.md), "Two bars"). All three: [street-ui.jpg](mockups/street-ui.jpg).
 
 | | File | What it borrows |
 | :-- | :-- | :-- |
@@ -105,8 +105,7 @@ lil mockups", then "i emant sims 4 lol not simcity". **Drawn, not built; waiting
 | B | `mockups/street/sims-watch.jpg` | **The Sims 4 live mode:** the town where a Sim's picture sits, in its mood's colour; clock and speeds in the middle; needs bars with round tabs; requests where goals go |
 | C | `mockups/street/skylines.jpg` | **Cities: Skylines II:** a thin charcoal tool row over a figures row, tabbed item panel with its tool options beside it |
 
-Recommendation: **A and B together** (B while watching, A while building), which is how The Sims 4 itself changes its bar. None is dark blue
-with white. Phone layouts are not drawn. The Sims 4 is by Maxis and EA; Cities: Skylines II by Colossal Order and Paradox: credit the
+None is dark blue with white. The Sims 4 is by Maxis and EA; Cities: Skylines II by Colossal Order and Paradox: credit the
 one used in the site's Sources when it is built. Every icon and picture in the mockups is ours. Looked at for layout: image search
 results for both games' screens, viewed only, nothing saved. Draw again with `node data/street-ui-mockups.mjs`.
 

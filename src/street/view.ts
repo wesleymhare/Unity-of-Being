@@ -136,6 +136,21 @@ function light(scene: Scene): { sun: DirectionalLight; air: HemisphereLight } {
   scene.add(sun, sun.target);
   return { sun, air };
 }
+/** A picture with the thing filling it: the empty margin is cut off, and what is left keeps the same shape and size. */
+function filled(shot: HTMLCanvasElement): string {
+  const w = shot.width, h = shot.height, sheet = Object.assign(document.createElement('canvas'), { width: w, height: h }), g = sheet.getContext('2d', { willReadFrequently: true });
+  if (!g) return shot.toDataURL('image/webp', 0.9);
+  g.drawImage(shot, 0, 0);
+  const d = g.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (x1 < 0) return shot.toDataURL('image/webp', 0.9);
+  // Never more than twice the size, so a small thing still looks small beside a big one.
+  const cw = x1 - x0 + 1, ch = y1 - y0 + 1, k = Math.min(2, (w - 4) / cw, (h - 4) / ch);
+  g.clearRect(0, 0, w, h); g.imageSmoothingQuality = 'high'; g.drawImage(shot, x0, y0, cw, ch, (w - cw * k) / 2, (h - ch * k) / 2, cw * k, ch * k);
+  return sheet.toDataURL('image/webp', 0.9);
+}
+
 export function createView(canvas: HTMLCanvasElement): StreetView {
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -394,7 +409,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
         g.computeBoundingSphere();
         const { center, radius } = g.boundingSphere!, far = (radius * 0.94) / Math.sin((LOOK.fov * Math.PI) / 360);
         eye.position.set(center.x + 0.5 * far * 0.82, center.y + 0.57 * far, center.z + 0.7 * far); eye.lookAt(center);
-        stage.add(body); shot.render(stage, eye); out.set(name, small.toDataURL('image/webp', 0.9)); stage.remove(body); g.dispose();
+        stage.add(body); shot.render(stage, eye); out.set(name, filled(small)); stage.remove(body); g.dispose();
       }
       body0.dispose(); stamp.dispose(); shot.dispose(); shot.forceContextLoss();
       return out;

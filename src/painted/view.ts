@@ -161,6 +161,12 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   function showBorders(): void {
     const filters = host.borders();
     for (const [id, who] of BORDERS) if (map.getLayer(id)) { map.setFilter(id, filters[who]); map.setLayoutProperty(id, 'visibility', bordersBox.checked ? 'visible' : 'none'); }
+    if (!map.getLayer('painted-border-line')) return;
+    // Storybook draws a kingdom as map makers of fantasy worlds do: a wide wash of its colour and a trail of round ink dots.
+    const story = dress().look === 'storybook', width = (a: number, b: number, c: number): maplibregl.ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 1, a, 4, b, 9, c];
+    map.setPaintProperty('painted-border-line', 'line-dasharray', story ? [0.05, 2.1] : undefined);
+    map.setPaintProperty('painted-border-line', 'line-width', story ? width(0.9, 2.2, 4.2) : width(0.6, 1.1, 2));
+    map.setPaintProperty('painted-border-edge', 'line-width', story ? width(3, 9, 24) : width(2.5, 7, 18));
   }
 
   function applyStyle(remember: boolean): void {
@@ -227,7 +233,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     }
   }
 
-  const wear = (): void => { document.body.dataset.names = dress().names; document.body.dataset.look = dress().look; if (active) refresh(); };
+  const wear = (): void => { document.body.dataset.names = dress().names; document.body.dataset.look = dress().look; if (active) { showBorders(); refresh(); } };
   for (const box of [lookBox, namesBox, roadsBox]) box.addEventListener('change', () => {
     chosen = readDress(`${lookBox.value}.${namesBox.value}.${roadsBox.checked ? 1 : 0}`);
     try { localStorage.setItem(DRESS_KEY, writeDress(chosen)); } catch { /* Not remembered. */ }

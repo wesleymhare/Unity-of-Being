@@ -5,6 +5,7 @@
 import { loadAtlas, type Atlas } from './geography.ts';
 import type { Mark } from './marks.ts';
 import { layoutTowns, paintGround, paintPlaces, TOWN_FONT, type Layout } from './render.ts';
+import { storyGround, storyPlaces } from './storybook.ts';
 import { makeAllStamps, type AllStamps as Stamps } from './variety.ts';
 import { finish, LETTERING, PLAIN, type Dress } from './looks.ts';
 import { stretch, tileView, townIcon, townScale } from './tile.ts';
@@ -14,6 +15,7 @@ export interface Job { id: number; /** Which version of the hand-painted marks t
 export type Request = { type: 'start'; base: string } | { type: 'paint'; job: Job } | { type: 'cancel'; id: number } | { type: 'marks'; marks: Mark[] };
 export type Reply = { id: number; bitmap: ImageBitmap } | { id: number; error: string };
 
+const STORY_FONT = "'Almendra', 'IM Fell', 'Palatino Linotype', Georgia, serif";
 const scope = self as unknown as { postMessage: (message: Reply, transfer?: Transferable[]) => void; fonts?: FontFaceSet; onmessage: ((event: MessageEvent<Request>) => void) | null };
 
 let ready: Promise<{ atlas: Atlas; stamps: Stamps }> | null = null;
@@ -26,8 +28,8 @@ const layouts = new Map<string, Layout>();
 
 async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
   try {
-    // Towns in Fell, waters in its italic (docs/PAINTED.md, "Lettering and borders").
-    const faces = [new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english-italic.woff2)`, { style: 'italic' })];
+    // Towns in Fell (Storybook's in Almendra), waters in its italic (docs/PAINTED.md, "Lettering and borders").
+    const faces = [new FontFace('Almendra', `url(${base}fonts/almendra.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english-italic.woff2)`, { style: 'italic' })];
     for (const face of await Promise.all(faces.map((f) => f.load()))) scope.fonts?.add(face);
   } catch (error) {
     console.warn('Map font not loaded', error);
@@ -38,22 +40,22 @@ async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
 
 function paint(job: Job, atlas: Atlas, stamps: Stamps): ImageBitmap {
   const view = tileView(job.z, job.x, job.y, job.density), geo = atlas.at(job.year, marks), dress = job.dress ?? PLAIN, letters = LETTERING[dress.names];
-  if (job.kind === 'ground') { const ground = paintGround(geo, stamps, view); lay(ground, dress, view); return ground.transferToImageBitmap(); }
-  const key = `${job.year}/${job.z}/${dress.names}`;
+  if (job.kind === 'ground') { const ground = (dress.look === 'storybook' ? storyGround : paintGround)(geo, stamps, view); lay(ground, dress, view); return ground.transferToImageBitmap(); }
+  const story = dress.look === 'storybook', key = `${job.year}/${job.z}/${dress.names}${story ? '/story' : ''}`;
   let layout = layouts.get(key);
   if (!layout) {
     // Boxes (design pixels) where polity names will sit, which town names avoid.
     const s = stretch(job.z);
     const reserved = atlas.realmNames(job.year, view.world / s).map(([x, y, w, h]): [number, number, number, number] => [x * view.world - w * s, y * view.world - h * s, x * view.world + w * s, y * view.world + h * s]);
-    layout = layoutTowns(atlas.towns(job.year, marks), view.world, TOWN_FONT, townScale(job.z), reserved, townIcon(job.z), letters);
+    layout = layoutTowns(atlas.towns(job.year, marks), view.world, story ? STORY_FONT : TOWN_FONT, townScale(job.z), reserved, townIcon(job.z), letters);
     if (layouts.size > 24) layouts.delete(layouts.keys().next().value as string);
     layouts.set(key, layout);
   }
-  return paintPlaces(geo, stamps, view, layout, { roads: dress.roads, names: dress.names !== 'none', strength: letters.strength, lit: dress.look === 'night', finish: (c) => lay(c, dress, view), year: job.year }).transferToImageBitmap();
+  return (story ? storyPlaces : paintPlaces)(geo, stamps, view, layout, { roads: dress.roads, names: dress.names !== 'none', strength: letters.strength, lit: dress.look === 'night', finish: (c) => lay(c, dress, view), year: job.year }).transferToImageBitmap();
 }
 /** The look goes over the picture before any lettering, so names stay crisp. */
 function lay(canvas: OffscreenCanvas, dress: Dress, view: ReturnType<typeof tileView>): void {
-  if (dress.look === 'painted') return;
+  if (dress.look === 'painted' || dress.look === 'storybook') return;
   const g = canvas.getContext('2d')!, picture = g.getImageData(0, 0, canvas.width, canvas.height);
   finish(picture.data, canvas.width, dress.look, view.left, view.top, view.unit);
   g.putImageData(picture, 0, 0);

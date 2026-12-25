@@ -8,6 +8,14 @@ code; nothing from Inkarnate or any game.
 
 Status: **built into the app** (not committed on 28 Nov; the owner has not judged it yet).
 
+## Storybook: the first painting, kept (owner, 25 Dec 2026, latest)
+
+Owner: "old painted was nice stylistically just a bit jumbled esp with the text ... save all the tile styles of painted youve made even
+if we dont use them on the world map, just so other players can use them. new painted is slightly better. we can sort it out later."
+The first painting is a look of its own beside Oil and the seven finishes (`src/painted/storybook.ts`, `firstTreeLook`): its patchwork
+ground, golden woods, roads and farms, Almendra town names, wide coloured edges and dotted borders. Which towns show and where names go
+is the new painting's, so the lettering no longer piles up. **Rule: a Painted style is never deleted; a rebuilt one joins the list.**
+
 ## Rebuilt calm (owner, 25 Dec 2026, latest)
 
 Owner: "painted is a fucking MESS holy shit man lock in". Everything used to be drawn everywhere, each stamp with its own dice. Now:

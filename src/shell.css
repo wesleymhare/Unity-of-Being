@@ -27,7 +27,7 @@ body #tile-lenses .tl-check { grid-column: 1 / -1; margin: 2px 8px 0; padding: 6
 #painted-rail { display: none; }
 body[data-mode="world"] #painted-rail { position: fixed; left: 12px; top: calc(72px + var(--edit-h, 0px)); z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 90px; box-sizing: border-box; padding: 9px 0;
   max-height: calc(100vh - var(--tl-h) - 84px - var(--edit-h, 0px)); overflow: hidden auto; scrollbar-width: none; background: var(--sh-panel); border: 1px solid var(--sh-edge); border-radius: 45px; box-shadow: var(--sh-shade); }
-body #painted-rail img { width: clamp(30px, calc((100vh - var(--tl-h) - 260px) / 8), 52px); }
+body #painted-rail img { width: clamp(30px, calc((100vh - var(--tl-h) - 320px) / 9), 52px); }
 body #painted-options { left: 112px; top: calc(72px + var(--edit-h, 0px)); background: var(--sh-panel); border-color: var(--sh-edge); border-radius: 14px; }
 body #painted-options label:has(#painted-look) { display: none; }
 

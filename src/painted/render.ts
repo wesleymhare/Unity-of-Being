@@ -372,7 +372,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 // ---- Places ---------------------------------------------------------------------------------------------
 /** Towns and waters share one hand; only realms have their own (painted.css). */
 export const TOWN_FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
-interface Placed extends Town { dx: number; dy: number; stamp: SizeName; r: number; /** Drawn this much larger or smaller. */ grow: number; label: { x: number; y: number; size: number; w: number } | null }
+export interface Placed extends Town { dx: number; dy: number; stamp: SizeName; r: number; /** Drawn this much larger or smaller. */ grow: number; label: { x: number; y: number; size: number; w: number } | null }
 /** `scale` is design pixels per screen pixel: above 1 when zoomed far out, so towns and names stay readable. */
 export interface Layout { world: number; scale: number; icon: number; font: string; placed: Placed[] }
 

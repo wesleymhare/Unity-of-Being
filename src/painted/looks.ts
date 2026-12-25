@@ -6,6 +6,7 @@ import { hash, noise } from './noise.ts';
 
 export const LOOKS = [
   { id: 'painted', name: 'Oil', about: 'The painting as it is' },
+  { id: 'storybook', name: 'Storybook', about: 'Busier country, golden woods, farms and dotted borders' },
   { id: 'parchment', name: 'Parchment', about: 'Brown inks on old paper' },
   { id: 'gouache', name: 'Gouache', about: 'Flat, bright poster colours' },
   { id: 'autumn', name: 'Autumn', about: 'Russet woods and low sun' },

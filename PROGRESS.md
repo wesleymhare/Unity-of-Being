@@ -1,6 +1,7 @@
 # PROGRESS
 
 ## Current
+- **25 Dec, Painted: the first painting is back as Storybook, and the paint tools no longer sit under the looks (on `next`, not on main).** [docs/PAINTED.md](docs/PAINTED.md), top.
 - **25 Dec, Street: zoning and theming paint, the city pop-up, new cities (on `next`, not on main).** [docs/STREET.md](docs/STREET.md), top. Checked with `test-street`, `test-shared-world`, `test-painted` and a hidden browser.
 - **25 Dec, Painted rebuilt calm (on `next`, not on main).** Quiet ground, real ranges and woods, fewer towns, borders over land only (new tiles `data/tiles/borders`). [docs/PAINTED.md](docs/PAINTED.md), "Rebuilt calm".
 - **25 Dec, a city is one place in every mode (committed, not on main).** Build a city in Street, then open it in Strategy, Tiles or Polities at the same date; it feeds the game. [docs/MODES.md](docs/MODES.md), "A city is one place".

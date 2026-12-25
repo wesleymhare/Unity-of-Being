@@ -25,6 +25,8 @@ interface Placed {
   marker: maplibregl.Marker;
   el: HTMLDivElement;
   sig: string;
+  /** Pixels the name has stepped down (or up) to clear a plate. */
+  step: number;
 }
 
 interface Layout {
@@ -146,6 +148,8 @@ export class LabelLayer<T extends LabelProps> {
   private enabled = true;
   /** A world kept to an area names nothing outside it (src/bounds.ts); shared by every layer. */
   static within: ((lng: number, lat: number) => boolean) | null = null;
+  /** Plates already on the map, in screen pixels (Tile mode's city banners); a name steps up or down to clear them. */
+  static avoid: (() => { x: number; y: number; w: number; h: number }[]) | null = null;
   /** Labels stay hidden below this zoom. */
   minZoom = 0;
   /** Shapes smaller than this many pixels (square root of area) get no label unless selected. */
@@ -253,6 +257,7 @@ export class LabelLayer<T extends LabelProps> {
     candidates.sort((a, b) => b.rank - a.rank);
 
     const boxes: { x: number; y: number; w: number; h: number }[] = [];
+    const plates = LabelLayer.avoid?.() ?? [];
     const keep = new Set<number>();
     const names = new Set<string>();
 
@@ -301,22 +306,30 @@ export class LabelLayer<T extends LabelProps> {
         }
       }
 
-      const pad = 5;
-      const box = {
-        x: c.x - layout.width / 2 - pad,
-        y: c.y + (f.oy ?? 0) - layout.height / 2 - pad,
-        w: layout.width + pad * 2,
-        h: layout.height + pad * 2,
-      };
-      const clash = boxes.some((o) => !(
-        box.x + box.w < o.x || o.x + o.w < box.x || box.y + box.h < o.y || o.y + o.h < box.y
+      // Painted's capitals come out about half as wide again as measured, and their arc adds height: names of
+      // neighbouring realms would run through each other.
+      const pad = 5, carved = document.body.classList.contains('painted');
+      const w = layout.width * (carved ? 1.5 : 1) + pad * 2, h = layout.height + pad * 2 + (carved ? 4 : 0);
+      const box = { x: c.x - w / 2, y: c.y + (f.oy ?? 0) - h / 2, w, h };
+      const hits = (list: typeof boxes, dy: number): boolean => list.some((o) => !(
+        box.x + box.w < o.x || o.x + o.w < box.x || box.y + dy + box.h < o.y || o.y + o.h < box.y + dy
       ));
+      // The step it already took comes first, so a name does not hop about while the map moves.
+      let step = 0;
+      if (plates.length) {
+        const clear = [this.placed.get(f.k)?.step ?? 0, 0, 26, -26, 44, -44, 62, -62].find((dy) => !hits(plates, dy) && !hits(boxes, dy));
+        // Hemmed in on every side: the plates carry the realm's colours already.
+        if (clear === undefined && !isSelected) continue;
+        step = clear ?? 0;
+      }
+      box.y += step;
+      const clash = hits(boxes, 0);
       if (clash && !isSelected) continue;
 
       boxes.push(box);
       keep.add(f.k);
       names.add(f.n);
-      this.show(f, layout, font, realm);
+      this.show(f, layout, font, realm, step);
     }
 
     for (const [key, item] of this.placed) {
@@ -327,10 +340,11 @@ export class LabelLayer<T extends LabelProps> {
     }
   }
 
-  private show(f: T, layout: Layout, font: number, realm: boolean): void {
+  private show(f: T, layout: Layout, font: number, realm: boolean, step: number): void {
     const bowed = document.body.classList.contains('painted'), sig = `${layout.lines.join('\n')}|${font}|${realm}|${bowed}`;
     const existing = this.placed.get(f.k);
     if (existing) {
+      if (existing.step !== step) { existing.step = step; existing.marker.setOffset([0, (f.oy ?? 0) + step]); }
       if (existing.sig !== sig) {
         existing.sig = sig;
         letter(existing.el, layout, font, bowed);
@@ -352,9 +366,9 @@ export class LabelLayer<T extends LabelProps> {
       event.stopPropagation();
       this.onClick(f, event);
     });
-    const marker = new maplibregl.Marker({ element: el, anchor: 'center', offset: [0, f.oy ?? 0] })
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center', offset: [0, (f.oy ?? 0) + step] })
       .setLngLat([f.lx, f.ly])
       .addTo(this.map);
-    this.placed.set(f.k, { marker, el, sig });
+    this.placed.set(f.k, { marker, el, sig, step });
   }
 }

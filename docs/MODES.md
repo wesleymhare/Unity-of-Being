@@ -1,5 +1,14 @@
 # Modes: Learn, Biomes, Tile mode, Painted, Strategy, Street
 
+## Phones: rails fold (25 Dec 2026)
+
+Under 760 pixels the round pictures down the left show only what is lit, with a small arrow. A tap opens the rail; picking something, or touching the
+map, shuts it (`src/topbar.ts`, the end of `src/shell.css`). Learn, Tiles and Painted. Desktop is unchanged. The owner had not asked for this:
+Tiles' two columns covered a third of a phone's map.
+
+Realm names on the Tiles board step up or down to clear the city banners, or stay away when hemmed in (`LabelLayer.avoid`, `plates` in
+`src/hex/tiles.ts`). Painted's realm names count their real, wider letters, so neighbours no longer run through each other.
+
 ## Strategy is the game, and one world for every mode (owner, 24 Dec 2026, latest)
 
 Owner: "Get rid of play. Strategy will be the play mode with the Victoria / open front / territorial io discrete easy

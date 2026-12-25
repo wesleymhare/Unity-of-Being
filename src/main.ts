@@ -3296,11 +3296,12 @@ map.on('load', async () => {
     });
     tiles = initTiles({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
       maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); },
-      merged: (hidden, gone) => setMerged('edit', hidden, gone), polityLens: () => activeLens === 'polities',
+      merged: (hidden, gone) => setMerged('edit', hidden, gone), polityLens: () => activeLens === 'polities', named: () => activeLabels()?.schedule(),
       // The hex board covers the map lenses, so it opens over the political map.
       onToggle: (on) => { if (on) { painted?.toggle(false); setLens('polities'); } scheduleHash(); },
       edit: { active: () => editActive, branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     tiles.setBranch();
+    LabelLayer.avoid = () => tiles!.plates();
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => { scheduleHash(); activeLabels()?.schedule(); },

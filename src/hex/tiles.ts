@@ -49,6 +49,8 @@ export interface TilesHost {
   /** Records the map should stop drawing: `hidden` borders (redrawn merged), `gone` names too. */
   merged: (hidden: number[], gone: number[]) => void;
   polityLens: () => boolean;
+  /** The banners have settled: the names around them can choose their places. */
+  named?: () => void;
   onToggle?: (on: boolean) => void;
   /** Edit mode: whether it is on, the current alt-history branch, and a way to change its tile edits. */
   edit?: { active(): boolean; branch(): Branch | null; change(fn: (branch: Branch) => void): Promise<void> };
@@ -427,6 +429,26 @@ export function initTiles(host: TilesHost) {
     map.addLayer({ id: 'hex-sel', type: 'line', source: 'hex-sel', paint: { 'line-color': '#e3f7a8', 'line-width': 2.6, 'line-blur': 0.6 } });
     map.on('moveend', () => { if (active) updateYieldPlates(); });
   }
+
+  /** The city banners on screen, in pixels, so realm names can step clear of them (src/labels.ts). Looked up a few times a second. */
+  let plated: { at: [number, number]; id: string }[] = [], platedAt = 0;
+  map.on('idle', () => { if (active) { platedAt = 0; host.named?.(); } });
+  const plates = (): { x: number; y: number; w: number; h: number }[] => {
+    if (!active || !map.getLayer('hex-city-banner')) return [];
+    const zoom = map.getZoom();
+    if (performance.now() - platedAt > 300) {
+      platedAt = performance.now();
+      plated = map.queryRenderedFeatures({ layers: ['hex-city-banner'] }).map((f) => ({ at: (f.geometry as unknown as { coordinates: [number, number] }).coordinates, id: String(zoom < 6.9 ? f.properties.b : f.properties.bf) }));
+    }
+    // As the layer draws them: growing from zoom 3 to 7, and lifted off the roofs from 5 to 9.
+    const part = (from: number, to: number): number => Math.min(1, Math.max(0, (zoom - from) / (to - from))), size = 0.95 + 0.3 * part(3, 7), lift = 8 + 36 * part(5, 9);
+    return plated.flatMap(({ at, id }) => {
+      const img = map.getImage(id);
+      if (!img) return [];
+      const w = (img.data.width / img.pixelRatio) * size, h = (img.data.height / img.pixelRatio) * size, { x, y } = map.project(at);
+      return [{ x: x - w / 2, y: y - lift * size - h, w, h }];
+    });
+  };
 
   // ---- Year -----------------------------------------------------------------------------------------
   let timer = 0, lastApply = 0;
@@ -1002,6 +1024,7 @@ export function initTiles(host: TilesHost) {
 
   return {
     active: (): boolean => active,
+    plates,
     toggle,
     /** A polity's totals for the shown year (Tile mode's polity panel), or undefined before they are worked out. */
     totalsOf: (id: string): (HolderTotals & { gold: number }) | undefined => {

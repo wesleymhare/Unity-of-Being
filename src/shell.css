@@ -126,3 +126,18 @@ body.overview-shut #panel { max-height: calc(100vh - var(--tl-h) - 140px - var(-
 /* Strategy played on the tiles: the tile lenses take the left edge, so its card stands beside them and the map styles step aside. */
 body.tiles #style-switch { display: none; }
 @media (min-width: 761px) { body.tiles :is(#conquest, #march, #tiles-legend) { left: 172px; } }
+
+/* Phones: a rail shows only what is lit until it is tapped (src/topbar.ts). */
+@media (max-width: 760px) {
+  body:not(.rail-open) .lens-list:has(#tile-lenses:not([hidden])) { width: 66px; border-radius: 33px; }
+  body:not(.rail-open) #tile-lenses { grid-template-columns: 1fr; }
+  body:not(.rail-open) :is(#painted-rail .lens-btn, .lens-switch .lens-btn):not(.is-active),
+  body:not(.rail-open) #tile-lenses :is(.tl-check, button:not([aria-pressed="true"])) { display: none; }
+  body:not(.rail-open) :is(#painted-rail .lens-btn, .lens-switch .lens-btn).is-active::after,
+  body:not(.rail-open) #tile-lenses button[aria-pressed="true"]::after { content: ""; width: 7px; height: 7px; margin: -1px 0 3px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+  /* Modes with one lens have nothing to open. */
+  body:is([data-mode="grand"], [data-mode="biomes"]) .lens-switch .lens-btn.is-active::after { display: none !important; }
+  body[data-mode="turns"]:not(.rail-open) #tiles-legend { left: 78px; }
+  /* Zoom buttons clear the weather note. */
+  body[data-mode="biomes"] .maplibregl-ctrl-bottom-right { bottom: 96px; }
+}

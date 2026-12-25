@@ -16,23 +16,25 @@ export interface Item {
   /** The older age it belongs to (ages.ts), and the thing of today it stands in for. */
   age?: string; of?: string;
 }
-export const GROUPS = ['Roads', 'Zones', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
+export const GROUPS = ['Roads', 'Homes', 'Commercial', 'Industry', 'Services', 'Utilities', 'Parks', 'City art', 'Farm', 'Nature', 'Terrain', 'Bulldoze'] as const;
 export type Group = (typeof GROUPS)[number];
+/** The categories that are painted land: they build themselves, and take the town's age. */
+export const ZONED: readonly Group[] = ['Homes', 'Commercial', 'Industry'];
 
-const zone = (n: number, id: string, name: string, colour: string, note: string, models: string[], rest: Partial<Item>): Item =>
-  ({ id, name, group: 'Zones', note, cost: 20, models, size: 1, lot: 'lawn', zone: n, colour, ...rest });
+const zone = (group: Group, n: number, id: string, name: string, colour: string, note: string, models: string[], rest: Partial<Item>): Item =>
+  ({ id, name, group, note, cost: 20, models, size: 1, lot: 'lawn', zone: n, colour, ...rest });
 const thing = (group: Group, id: string, name: string, cost: number, note: string, models: string[], size: 1 | 2, lot: Lot, rest: Partial<Item> = {}): Item =>
   ({ id, name, group, note, cost, models, size, lot, ...rest });
 const three = (name: string): string[] => [0, 1, 2].map((n) => name + n);
 
 export const ITEMS: Item[] = [
   thing('Roads', 'road', 'Street', 10, 'Drag to lay a street. Homes and shops only grow near one.', [], 1, 'none'),
-  zone(1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1, styled: { east: { models: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `eastHouse${n}`) } } }),
-  zone(2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2, styled: { east: { models: [0, 1, 2, 3].map((n) => `eastRow${n}`) } } }),
-  zone(3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { styled: { east: { models: [0, 1, 2, 3].map((n) => `eastFlats${n}`) } }, big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
-  zone(4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { styled: { east: { models: [0, 1, 2, 3, 4].map((n) => `eastShop${n}`), big: ['bazaar'] } }, big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
-  zone(5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
-  zone(6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
+  zone('Homes', 1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1, styled: { east: { models: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `eastHouse${n}`) } } }),
+  zone('Homes', 2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2, styled: { east: { models: [0, 1, 2, 3].map((n) => `eastRow${n}`) } } }),
+  zone('Homes', 3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { styled: { east: { models: [0, 1, 2, 3].map((n) => `eastFlats${n}`) } }, big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
+  zone('Commercial', 4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { styled: { east: { models: [0, 1, 2, 3, 4].map((n) => `eastShop${n}`), big: ['bazaar'] } }, big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
+  zone('Commercial', 5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
+  zone('Industry', 6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
   thing('Services', 'townHall', 'Town hall', 4000, 'The heart of the town. Everyone nearby is a little happier.', ['townHall'], 2, 'pave', { jobs: 30, power: 6, water: 3, upkeep: 40, serves: 'fun', reach: 14 }),
   thing('Services', 'school', 'College', 2600, 'Courses for homes nearby.', ['school'], 2, 'lawn', { jobs: 24, power: 5, water: 4, upkeep: 45, serves: 'learning', reach: 13 }),
   thing('Services', 'library', 'Library', 900, 'A smaller place to learn.', ['library'], 1, 'pave', { jobs: 6, power: 2, water: 1, upkeep: 14, serves: 'learning', reach: 8 }),

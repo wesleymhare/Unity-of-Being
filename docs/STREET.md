@@ -36,24 +36,32 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
 | `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
 
-## Two bars: building and watching (24 Dec 2026)
+## One bar, the town card and the phone (24 Dec 2026)
 
-Owner, on the mockups ([MOCKUPS.md](MOCKUPS.md), "Street mode's bars"): "do the second sims bar, and the cities skyline in white
-EXCEPT it has the sims images themselves with the blue i and hovering shows the sims descritpion". **This replaces the round
-buttons and the dark blue strip described below.** White and grey only.
+Owner, on the two bars as built: "also two bars is a bit much any way to ocnsende them into one? like maybe move the city stats
+top left, time and speed and weather top right, city values like money and happiness spread under each building icon it
+manages", then "replace asked of the town with the level and demands and hovering will give prompts of whats asked of the town
+to grow for each demand bar and make u progress sort of like a cheat sheet". **This replaces the two-row bar and the needs and
+asked-of-the-town panels.** White and grey only.
 
-- **Building** (top bar's "Edit this world" on, or the hammer): after Cities: Skylines II. A tool row (rank and how far to the
-  next, demand, Town / By hand, the categories, Find, undo, redo, map, town hall, packs, menu) over a figures row (speed, day,
-  time of day, name, mood, power, water, people, money). Above it the panel of tiles: ages as its tabs, what the tool can do
-  in a small box to its left. Tiles carry only the picture and a blue **i**; hovering shows the card (name, price, upkeep,
-  note, what it gives). On a touch screen, tapping the **i** shows the card without choosing.
-- **Watching** (the eye, or "Edit this world" off): after The Sims 4's live mode. What people ask (town hall requests and any
-  event), the town hall's picture in its mood's colour with up to four moodlets, the name and money, the clock, what the town
-  has (tap Mood, Learning, Health, Safety or Fun to colour the town) and round buttons for needs, people, town hall, map, menu.
-  As before, taxes and by-laws cannot be changed while watching, and packs are hidden.
-- One set of controls: `wear()` in `ui.ts` moves them between the two. Icons are ours (`icons.ts`). `totals().served` is the
-  share of residents near each need. Item pictures are trimmed to fill their tiles (`filled()` in `view.ts`).
-- Wraps to two rows under 1060 to 1180 pixels; on a phone the watching screen stacks up from the bottom.
+- **One bar** (building): Town / By hand, the categories, Find, undo, redo. Each category has the figures it looks after under
+  it: Homes people, Commercial money, Industry jobs, Services care, Utilities power and water, Parks mood, City art fun. The
+  old Zones group is now three: Homes, Commercial, Industry.
+- **Top right:** speed, day, time of day; under them the eye and hammer, turn and zoom, map, town hall, packs, menu.
+- **Top left, the town card:** name, level and how far to the next, what is wanted (Homes, Shops, Work), how it is doing
+  (power, water, mood, learning, health, safety, fun) and anything that has happened. Hovering a bar opens its sheet: how the
+  town stands, who is asking and how far along, what raises it, why it matters, and buttons to open the category or colour the
+  map. Hovering the level shows the ladder and the one thing to do now. On a touch screen a tap opens the sheet. The words
+  are in `cheat.ts` (no drawing; tested in `data/test-street.mjs`), repeating the rules in `town.ts` and `civic.ts`.
+- **Watching** (the eye): the town card stays; the corners keep the town hall's picture and moodlets, name and money, the
+  clock and round buttons for town hall, map and menu. As before, taxes and by-laws cannot be changed while watching.
+- **Phone** (760 pixels and under), owner: "the phone UI is fucked at the bottom and way overcluttered at top". At the top: the
+  folded town card, a time button (opens speed and time of day) and a three-dot button (eye and hammer, turn, map, town hall,
+  packs, menu, Find). At the bottom: every category on two rows of seven with Town / By hand and undo and redo, nothing
+  sliding or floating. Figures are shortened (2.9k). Zoom is two fingers. The advice toast is replaced by the card's "Do now".
+- One set of controls: `wear()` in `ui.ts` moves them between the four layouts (`SEATS`, `PHONE`). Icons are ours
+  (`icons.ts`). `totals().served` is the share of residents near each need. Item pictures are trimmed to fill their tiles
+  (`filled()` in `view.ts`).
 
 ## The bar, building by hand, and the time of day
 
@@ -134,5 +142,5 @@ pixels wide. It touches none of the owner's browsers. Serve `.mjs` as JavaScript
 
 ## Next
 
-- The owner looks at the two new bars. Claude has only pictured them with a hidden browser on the local build (below).
+- The owner looks at the one bar, the town card and the phone layout. Claude has only pictured them with a hidden browser.
 - Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, and a town that changes its city on the map.

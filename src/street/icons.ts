@@ -5,7 +5,10 @@ const dot = (x: number, y: number, r: number): string => `<circle cx="${x}" cy="
 const ring = (x: number, y: number, r: number, w = 2.2): string => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}"/>`;
 
 const ICONS = {
+  more: dot(5, 12, 2.4) + dot(12, 12, 2.4) + dot(19, 12, 2.4),
   // ---- What to build ----
+  factory: fill('M2 22V11l6 3.5V11l6 3.5V3h5v19z'),
+  work: line('M3 8h18v12H3zM9 8V4h6v4M3 13h18'),
   road: '<path fill-rule="evenodd" d="M8 2h8l5 20H3zM11 5v4h2V5zm0 6v4h2v-4zm0 6v4h2v-4z"/>',
   home: fill('M2 11 12 2l10 9h-3v11h-5v-7h-4v7H5V11z'),
   service: fill('M2 8 12 2l10 6zM4 10h4v9H4zm6 0h4v9h-4zm6 0h4v9h-4zM2 20h20v3H2z'),

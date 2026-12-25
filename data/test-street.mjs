@@ -187,4 +187,15 @@ assert.equal(item('road').name, 'Street');
   assert.equal(land.length, 4320 * 2160); assert.equal(siteAt(31.2, 29.9), 'desert', 'Cairo'); assert.equal(siteAt(12.6, 41.9), 'mediterranean', 'Rome'); assert.equal(siteAt(-0.2, 51.5), 'temperate', 'London'); assert.equal(siteAt(-60, -3), 'tropical', 'Manaus');
   assert.deepEqual([-2000, 800, 1650, 1890, 2020].map(styleAt), ['ancient', 'medieval', 'early', 'industrial', '']);
 }
+// The level card's cheat sheet: every bar has words, and everything people ask for sits on a bar.
+{
+  const { sheets, ladder, ROWS, ASKED_AT } = await import('../src/street/cheat.ts'), { PLEA_KINDS } = await import('../src/street/civic.ts');
+  const t = Town.wild('temperate', 5);
+  for (let i = 0; i < 40; i++) t.step();
+  const all = sheets(t);
+  assert.deepEqual(all.map((s) => s.id), [...ROWS]);
+  for (const s of all) assert.ok(s.level >= 0 && s.level <= 1 && s.name && s.now && s.how.length && s.why, s.id);
+  for (const kind of PLEA_KINDS) assert.ok(ASKED_AT[kind], `no bar for ${kind}`);
+  const l = ladder(t); assert.ok(l.todo && l.part >= 0 && l.part <= 1 && l.steps.length === 7);
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

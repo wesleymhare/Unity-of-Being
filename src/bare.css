@@ -1,7 +1,7 @@
-/* The "Bare" interface (owner, 24 Dec 2026: "use the top UI look"; docs/MOCKUPS.md, L): no boxes, type and hairlines on a
-   darkened map edge. The footer is the original and is not styled here. Selectors start with body so that they win
-   over the older rules in whatever order the sheets load. */
-:root { --bare-ink: #f5eedb; --bare-dim: rgba(245, 238, 219, .68); --bare-hot: #f0b45a; --bare-dark: 14, 17, 18; --bare-serif: "Sitka", "Sitka Text", Cambria, Georgia, serif; --bare-top: 56px; --lens-h: 0px; }
+/* The top bar (owner, 24 Dec 2026: the "Bare" bar, transparent black; docs/MOCKUPS.md, L). On 25 Dec the owner had the rest
+   of Bare taken out again ("keep the topbar ... and keep the bottom bar the same but change the rest"): lenses, cards and
+   notes wear their earlier boxes. Selectors start with body so that they win whatever order the sheets load in. */
+:root { --bare-ink: #f5eedb; --bare-dim: rgba(245, 238, 219, .68); --bare-hot: #f0b45a; --bare-dark: 14, 17, 18; --bare-serif: "Sitka", "Sitka Text", Cambria, Georgia, serif; --bare-top: 56px; }
 
 body header#topbar { display: grid; --mw: clamp(58px, 8vw, 98px); grid-template-columns: minmax(0, 1fr) repeat(3, var(--mw)) 86px repeat(3, var(--mw)) minmax(0, 1fr);
   gap: 0; height: var(--bare-top); padding: 0 14px 0 24px; background: none; border: 0; backdrop-filter: none; pointer-events: none; font-family: var(--bare-serif); }
@@ -37,47 +37,11 @@ body[data-way="edit"] #changes, body[data-mode="street"] #changes { top: 4px; wi
 body[data-way="edit"] #changes b, body[data-mode="street"] #changes b { font-size: 18px; }
 body[data-way="edit"] #changes span, body[data-mode="street"] #changes span { margin-top: 1px; font-size: 9px; }
 
-/* The map runs to every edge; its left edge is darkened where the lenses stand. */
+
+/* The map runs up behind the bar; what sat at the map's top edge starts below it. */
 body #map { inset: 0 0 var(--tl-h) 0; }
 body #map-veil { inset: 0 0 var(--tl-h); }
-body[data-mode="learn"] #map::after, body[data-mode="turns"] #map::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 340px; pointer-events: none; background: linear-gradient(90deg, rgba(var(--bare-dark), .86), rgba(var(--bare-dark), .55) 45%, rgba(var(--bare-dark), 0)); }
-
-/* Lenses: a list down the left, always open. */
-body .mode-slot .lens-menu { position: fixed; left: 24px; top: calc(82px + var(--edit-h, 0px)); transform: none; }
-body .lens-list { width: auto; min-width: 170px; max-height: calc(100vh - var(--tl-h) - 100px - var(--edit-h, 0px)); padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-body .lens-btn, body #tile-lenses button { position: relative; width: auto; padding: 5px 0; border-radius: 0; background: none; color: var(--bare-dim); font: 400 22px/1.2 var(--bare-serif); text-shadow: 0 1px 4px #000d; }
-body #tile-lenses button { font-size: 17px; padding: 3px 0; }
-body .lens-btn:hover:not(:disabled), body #tile-lenses button:hover { background: none; color: var(--bare-ink); }
-body .lens-btn.is-active, body #tile-lenses button[aria-pressed="true"] { background: none; color: var(--bare-ink); font-weight: 700; }
-body .lens-btn.is-active { font-size: 30px; }
-body .lens-btn.is-active::before, body #tile-lenses button[aria-pressed="true"]::before { content: ''; position: absolute; left: -24px; top: 50%; width: 16px; height: 3px; background: var(--bare-hot); }
-body #tile-lenses .tl-check { border-top-color: rgba(245, 238, 219, .25); padding-left: 0; font-family: var(--bare-serif); color: var(--bare-dim); }
-
-/* "Drawn as": the map styles, under the lenses. */
-body #style-switch { left: 24px; top: calc(96px + var(--edit-h, 0px) + var(--lens-h)); transform: none; flex-direction: column; align-items: flex-start; gap: 1px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; font: 400 17px/1.2 var(--bare-serif); color: var(--bare-dim); text-shadow: 0 1px 4px #000d; }
-body #style-switch > span { margin: 0 0 3px; opacity: 1; font-size: 0; }
-body #style-switch > span::before { content: 'Drawn as'; font-size: 14px; color: var(--bare-hot); }
-body #style-switch button { height: auto; padding: 3px 0; border-radius: 0; background: none; color: var(--bare-dim); }
-body #style-switch button:hover { background: none; color: var(--bare-ink); }
-body #style-switch button[aria-pressed="true"] { background: none; color: var(--bare-ink); font-weight: 700; }
-
-body #legend { left: 24px; bottom: calc(var(--tl-h) + 40px); max-height: max(96px, calc(100vh - var(--tl-h) - var(--lens-h) - 270px)); border: 0; border-radius: 0; border-top: 1px solid rgba(245, 238, 219, .3); background: rgba(var(--bare-dark), .76); box-shadow: none; font-family: var(--bare-serif); }
-body[data-mode="turns"] #tiles-legend { left: 240px; }
-
-/* Short notes: clear of the lenses, the circle and the footer. */
-body .era-note { left: 50%; transform: translateX(-50%); bottom: calc(var(--tl-h) + 10px); white-space: nowrap; border: 0; background: rgba(var(--bare-dark), .82); color: var(--bare-ink); font: 400 13px/1.4 var(--bare-serif); }
-body div#way-note { top: calc(84px + var(--edit-h, 0px)); }
-body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 12px); }
-
-/* The place card: no box, only the map's right edge darkened. */
-body #panel { top: calc(var(--bare-top) + var(--edit-h, 0px)); right: 0; bottom: var(--tl-h); width: min(404px, 100vw); max-height: none; padding: 22px 26px 20px 48px; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none;
-  background: linear-gradient(90deg, rgba(var(--bare-dark), 0), rgba(var(--bare-dark), .9) 46px, rgba(var(--bare-dark), .97)); font-family: var(--bare-serif); color: var(--bare-ink); }
-body[data-mode="world"] #panel { padding-top: 62px; }
-body #p-name { font: 700 36px/1.08 var(--bare-serif); color: var(--bare-ink); }
-body #p-years { color: var(--bare-hot); font-size: 17px; }
-body .kicker { font: 400 14px/1.2 var(--bare-serif); letter-spacing: 0; text-transform: none; color: var(--bare-dim); }
-body .kicker-src { font-size: 12px; }
-body #panel .ss-cell { border: 0; border-top: 1px solid rgba(245, 238, 219, .25); border-radius: 0; background: none; }
+body #map .maplibregl-ctrl-top-left { top: calc(var(--bare-top) + var(--edit-h, 0px)); }
 
 @media (min-width: 761px) and (max-width: 1000px) {
   body #way-switch button { font-size: 14px; }
@@ -101,23 +65,7 @@ body #panel .ss-cell { border: 0; border-top: 1px solid rgba(245, 238, 219, .25)
   #changes, body[data-way="edit"] #changes, body[data-mode="street"] #changes { top: 31px; width: 40px; height: 40px; }
   #changes b, body[data-way="edit"] #changes b, body[data-mode="street"] #changes b { font-size: 17px; }
   #changes span, body[data-way="edit"] #changes span, body[data-mode="street"] #changes span { margin-top: 1px; font-size: 8px; }
-  body #map::after { display: none; }
   body .edit { top: 72px; }
   body #street { top: 72px; }
   body #view-switch { top: calc(80px + var(--edit-h, 0px)); }
-  body div#way-note { top: auto; }
-  body .era-note { white-space: normal; width: max-content; max-width: calc(100vw - 16px); bottom: calc(var(--tl-h) + 50px); }
-  body .mode-slot .lens-menu { left: 0; right: 0; top: auto; bottom: var(--tl-h); }
-  body .lens-list { min-width: 0; max-height: 34vh; overflow: auto; padding: 0 14px; background: rgba(var(--bare-dark), .93); }
-  body .lens-switch, body #tile-lenses { flex-direction: row; gap: 20px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
-  body .lens-btn, body #tile-lenses button, body .lens-btn.is-active { font-size: 17px; padding: 10px 0 9px; flex: 0 0 auto; }
-  body .lens-btn.is-active::before, body #tile-lenses button[aria-pressed="true"]::before { left: 0; right: 0; top: auto; bottom: 3px; width: auto; height: 2px; }
-  body #tile-lenses .tl-check { flex: 0 0 auto; border: 0; margin: 0; }
-  body #style-switch { left: 10px; top: calc(78px + var(--edit-h, 0px)); flex-direction: row; gap: 14px; max-width: calc(100vw - 20px); overflow-x: auto; }
-  body #style-switch > span { display: none; }
-  body #legend { left: 8px; bottom: calc(var(--tl-h) + 52px); max-height: 30vh; }
-  body[data-mode="turns"] #tiles-legend { left: 56px; top: calc(112px + var(--edit-h, 0px)); }
-  body #panel { top: auto; left: 0; right: 0; width: auto; bottom: var(--tl-h); max-height: 52vh; padding: 26px 16px 14px; background: linear-gradient(180deg, rgba(var(--bare-dark), 0), rgba(var(--bare-dark), .93) 30px, rgba(var(--bare-dark), .98)); }
-  body[data-mode="learn"] #panel, body[data-mode="turns"] #panel { bottom: calc(var(--tl-h) + 40px); }
-  body #p-name { font-size: 27px; }
 }

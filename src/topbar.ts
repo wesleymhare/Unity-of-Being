@@ -5,6 +5,7 @@
  */
 import './topbar.css';
 import './bare.css';
+import './shell.css';
 
 export function initTopbar(): void {
   const list = document.getElementById('lens-list')!, menu = document.getElementById('lens-menu')!;

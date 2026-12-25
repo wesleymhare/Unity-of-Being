@@ -92,6 +92,13 @@ Play is gone. Side by side: [ui-round5.jpg](mockups/ui-round5.jpg). Not built.
 
 **Picked and built (owner, 24 Dec 2026: "use the top UI look"): L, Bare**, in `src/bare.css`. The footer is the original. Edit, painting, tile and conquest cards keep their old boxes.
 
+**25 Dec 2026: H's panels built under L's top bar** (owner: "can we go back to the UI jsut before this but keep the topb ar the
+transparentish black and keep the bottom bar the same", then "left hand thumbnails of each style per lens and also a big bottom
+right view of the map"). Bare's top bar stays (`src/bare.css`, now the bar only); the rail, style pictures, mini map and navy
+cards are in `src/shell.css` and `src/overview.ts`. Thumbnails in `public/ui/styles/` are pictures of the live map (one per lens
+and style, 440 px square from the default view, saved at 144 px); take them again if a style changes. The mini map shows in
+Learn and Strategy, not on phones.
+
 Recommendation: **L** for the site (most map, least decoration, fastest to build). N is the clearest on a phone.
 
 ## Street mode's bars (owner, 24 Dec 2026)

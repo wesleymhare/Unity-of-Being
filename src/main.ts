@@ -14,6 +14,7 @@ import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initModes } from './modes.ts';
 import { initSkins } from './skins.ts';
+import { initOverview } from './overview.ts';
 import { learnRows } from './learn.ts';
 import { polityPeopleAt, polityTierAt, type PolityPopulation } from './polity-population.ts';
 import { eraAt } from './history-eras.ts';
@@ -3304,6 +3305,7 @@ map.on('load', async () => {
       prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
       edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     // Strategy's armies stand on the tile board, which has no map styles.
+    initOverview(map);
     skins = initSkins({ map, mode: () => (tiles?.active() ? 'turns' : document.body.dataset.mode ?? 'learn'), lens: () => activeLens, painted: (on) => painted?.toggle(on),
       polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade,
       classes: (lens) => ({

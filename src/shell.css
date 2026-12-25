@@ -1,0 +1,69 @@
+/* The panels of mockup H (docs/MOCKUPS.md), built 25 Dec 2026 under the Bare top bar and the original footer: a rail of
+   round lens pictures, the lit lens's styles beside it, a mini map bottom right, and navy rounded panels edged in gold. */
+:root { --sh-panel: rgba(18, 36, 49, .93); --sh-edge: rgba(226, 194, 116, .42); --sh-gold: #e2c274; --sh-ink: #f6ecd2; --sh-mute: #a9bac2; --sh-shade: 0 6px 24px rgba(0, 0, 0, .45); }
+
+/* The rail. */
+body .mode-slot .lens-menu { position: fixed; left: 12px; top: calc(72px + var(--edit-h, 0px)); transform: none; }
+body .lens-toggle { display: none; }
+body .lens-list { width: 90px; min-width: 0; max-height: calc(100vh - var(--tl-h) - 84px - var(--edit-h, 0px)); overflow: hidden auto; scrollbar-width: none; padding: 9px 0; box-sizing: border-box;
+  background: var(--sh-panel); border: 1px solid var(--sh-edge); border-radius: 45px; box-shadow: var(--sh-shade); }
+body .lens-switch { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+body .lens-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: var(--sh-ink); font: 700 11px/1.2 "Segoe UI", system-ui, sans-serif; }
+body .lens-btn img { width: clamp(34px, calc((100vh - var(--tl-h) - 230px) / 6), 52px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid rgba(246, 236, 210, .35); box-sizing: border-box; }
+body .lens-btn:hover:not(:disabled), body .lens-btn.is-active { background: none; color: var(--sh-gold); }
+body .lens-btn:hover:not(:disabled) img { border-color: var(--sh-ink); }
+body .lens-btn.is-active img { border: 3px solid var(--sh-gold); box-shadow: 0 0 0 2px var(--sh-panel); }
+
+/* Tile mode's lenses have no pictures: a short list in the same panel. */
+body .lens-list:has(#tile-lenses:not([hidden])) { width: 190px; border-radius: 18px; padding: 8px; }
+body #tile-lenses button { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 9px; background: none; color: var(--sh-ink); text-align: left; font: 600 13px/1.2 "Segoe UI", system-ui, sans-serif; }
+body #tile-lenses button[aria-pressed="true"] { background: var(--sh-gold); color: #122431; }
+
+/* The styles of the lit lens. */
+body #style-switch { left: 112px; top: calc(72px + var(--edit-h, 0px)); transform: none; display: grid; grid-auto-flow: column; grid-template-rows: auto auto; gap: 6px 10px; padding: 10px 12px 9px; background: var(--sh-panel);
+  border: 1px solid var(--sh-edge); border-radius: 18px; box-shadow: var(--sh-shade); color: var(--sh-ink); max-width: calc(100vw - 124px); overflow-x: auto; }
+body #style-switch[hidden] { display: none; }
+body #style-switch > span { grid-row: 1; grid-column: 1 / -1; margin: 0; opacity: 1; color: var(--sh-mute); font-size: 12px; }
+body #style-switch button { grid-row: 2; display: flex; flex-direction: column; align-items: center; gap: 4px; height: auto; padding: 0; border: 0; background: none; color: var(--sh-ink); font-size: 11.5px; }
+body #style-switch button img { display: block; width: 72px; height: 62px; object-fit: cover; border-radius: 9px; border: 3px solid rgba(246, 236, 210, .18); }
+body #style-switch button:hover { background: none; }
+body #style-switch button:hover img { border-color: var(--sh-ink); }
+body #style-switch button[aria-pressed="true"] { background: none; color: var(--sh-gold); font-weight: 800; }
+body #style-switch button[aria-pressed="true"] img { border-color: var(--sh-gold); }
+
+/* The mini map. */
+#overview { position: fixed; right: 12px; bottom: calc(var(--tl-h) + 12px); z-index: 11; width: 280px; height: 182px; border-radius: 16px; overflow: hidden; cursor: crosshair; touch-action: none;
+  background: var(--sh-panel); border: 5px solid var(--sh-panel); outline: 1px solid var(--sh-edge); box-shadow: var(--sh-shade); }
+#overview > div { position: absolute; inset: 0; border-radius: 11px; overflow: hidden; }
+#overview i { position: absolute; border: 2px solid var(--sh-gold); border-radius: 3px; pointer-events: none; box-shadow: 0 0 0 1px #0008; }
+body:not([data-mode="learn"], [data-mode="grand"], :not([data-mode])) #overview { visibility: hidden; }
+body .maplibregl-ctrl-bottom-right { right: 304px; }
+body:not([data-mode="learn"], [data-mode="grand"], :not([data-mode])) .maplibregl-ctrl-bottom-right { right: 0; }
+
+/* The place card, above the mini map. */
+body #panel { top: calc(72px + var(--edit-h, 0px)); right: 12px; bottom: auto; max-height: calc(100vh - var(--tl-h) - 280px - var(--edit-h, 0px)); background: var(--sh-panel); border: 1px solid var(--sh-edge); border-radius: 18px; box-shadow: var(--sh-shade); }
+body:not([data-mode="learn"], [data-mode="grand"], :not([data-mode])) #panel { max-height: calc(100vh - var(--tl-h) - 90px - var(--edit-h, 0px)); }
+body[data-mode="world"] #panel { top: 124px; max-height: calc(100vh - var(--tl-h) - 140px); }
+body #p-name, body #p-years { font-family: Georgia, serif; }
+body #p-name { color: var(--sh-ink); }
+body #p-years { color: var(--sh-gold); }
+body #legend { left: 112px; border-radius: 16px; background: var(--sh-panel); border: 1px solid var(--sh-edge); }
+
+@media (max-width: 760px) {
+  #overview { display: none; }
+  body .maplibregl-ctrl-bottom-right { right: 0; }
+  body .mode-slot .lens-menu { left: 6px; top: calc(80px + var(--edit-h, 0px)); }
+  body .lens-list { width: 66px; border-radius: 33px; padding: 7px 0; max-height: calc(100vh - var(--tl-h) - 96px - var(--edit-h, 0px)); }
+  body .lens-btn { font-size: 9.5px; gap: 2px; }
+  body .lens-btn img { width: clamp(30px, calc((100vh - var(--tl-h) - 240px) / 6), 40px); }
+  body .lens-list:has(#tile-lenses:not([hidden])) { width: 132px; }
+  body #style-switch { left: 78px; top: calc(80px + var(--edit-h, 0px)); max-width: calc(100vw - 84px); gap: 5px 7px; padding: 8px; }
+  body #style-switch > span { display: none; }
+  body #style-switch button img { width: 50px; height: 44px; }
+  body #panel { top: auto; right: 6px; left: 6px; width: auto; bottom: calc(var(--tl-h) + 8px); max-height: 44vh; }
+  body #legend { left: 78px; }
+}
+
+/* Tile mode's heading card stands beside its lens list. */
+body[data-mode="turns"] #tiles-legend { left: 214px; }
+@media (max-width: 760px) { body[data-mode="turns"] #tiles-legend { left: 146px; top: calc(80px + var(--edit-h, 0px)); right: 6px; } }

@@ -254,9 +254,26 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
   function chooser(): void {
     const list = choices();
     bar.hidden = list.length < 2;
+    rail();
     if (bar.hidden) return;
     const current = chosen();
-    bar.innerHTML = `<span>Style</span>${list.map((c) => `<button type="button" data-skin="${c.id}" aria-pressed="${c.id === current}">${c.name}</button>`).join('')}`;
+    const lens = target === 'grand' ? 'polities' : target, name = lens[0].toUpperCase() + lens.slice(1);
+    bar.innerHTML = `<span>Style of ${target === 'grand' ? 'Strategy' : name}</span>${list.map((c) => `<button type="button" data-skin="${c.id}" aria-pressed="${c.id === current}">${thumb(lens, c.id)}${c.name}</button>`).join('')}`;
+  }
+  /** A small picture of a lens drawn a given way (public/ui/styles, taken from the map itself). */
+  function thumb(lens: string, style: SkinId): string { return `<img src="${import.meta.env.BASE_URL}ui/styles/${lens}-${style}.jpg" alt="" width="72" height="62">`; }
+  /** Each lens button in the left rail shows the way that lens is set to be drawn. */
+  function rail(): void {
+    for (const button of document.querySelectorAll<HTMLElement>('#lens-list .lens-btn[data-lens]')) {
+      const lens = button.dataset.lens!;
+      let kept: string | null = null;
+      try { kept = localStorage.getItem(`uob-style-${lens}`); } catch { /* private browsing */ }
+      const style = (STYLES[lens]?.find((c) => c.id === kept) ?? STYLES[lens]?.[0])?.id ?? 'classic';
+      let img = button.querySelector('img');
+      if (!img) { button.insertAdjacentHTML('afterbegin', thumb(lens, style)); img = button.querySelector('img')!; }
+      const src = `${import.meta.env.BASE_URL}ui/styles/${lens}-${style}.jpg`;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+    }
   }
   /** The year moved or the classes changed: let a style that follows them draw them again. */
   function refresh(): void { redraw?.(); }
@@ -288,5 +305,6 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
     try { localStorage.setItem(`uob-style-${target}`, button.dataset.skin!); } catch { /* not remembered */ }
     sync();
   });
+  rail();
   return { sync, off, refresh };
 }

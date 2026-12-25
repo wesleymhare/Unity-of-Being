@@ -8,6 +8,18 @@ code; nothing from Inkarnate or any game.
 
 Status: **built into the app** (not committed on 28 Nov; the owner has not judged it yet).
 
+## Lettering and borders (owner, 25 Dec 2026, latest)
+
+Owner: "make fonts better match painted mode, look up inkarnate and similar sites and see how they handle place names and borders".
+Looked at reviews and guides, not the tools themselves: Inkarnate curves its text and draws kingdom borders with a path of dots or dashes; label
+guides prefer a soft pale breath behind letters to a hard outline. Built from that, with our own drawing:
+
+- **Realms** are Cinzel capitals in oxblood, each line bowed along an arc (`letter()` in `src/labels.ts`, only while Painted is on).
+- **Towns** are Almendra, a calligraphic hand, in upper and lower case. **Seas and oceans** are named for the first time, in wide Fell
+  italic that bows and leans (`waters.ts`, names as maps use them now). Names a player writes use the same italic.
+- **Borders** are a wide watercolour edge in the polity's colour with a trail of round ink dots along the line (`restyles` in `view.ts`).
+- Fonts are free ones (OFL), served from `public/fonts` with their licences. Quiet, Large and None still work.
+
 ## Looks and lettering (owner, 24 Dec 2026)
 
 "Expand painted style and options and make the text less noticeable." `src/painted/looks.ts` holds eight looks (Oil, which is the

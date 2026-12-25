@@ -14,7 +14,7 @@ export interface Job { id: number; /** Which version of the hand-painted marks t
 export type Request = { type: 'start'; base: string } | { type: 'paint'; job: Job } | { type: 'cancel'; id: number } | { type: 'marks'; marks: Mark[] };
 export type Reply = { id: number; bitmap: ImageBitmap } | { id: number; error: string };
 
-const FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
+const FONT = "'Almendra', 'IM Fell', 'Palatino Linotype', Georgia, serif";
 const scope = self as unknown as { postMessage: (message: Reply, transfer?: Transferable[]) => void; fonts?: FontFaceSet; onmessage: ((event: MessageEvent<Request>) => void) | null };
 
 let ready: Promise<{ atlas: Atlas; stamps: Stamps }> | null = null;
@@ -27,8 +27,9 @@ const layouts = new Map<string, Layout>();
 
 async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
   try {
-    const font = new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`);
-    scope.fonts?.add(await font.load());
+    // Towns in Almendra, waters in Fell italic (docs/PAINTED.md, "Lettering and borders").
+    const faces = [new FontFace('Almendra', `url(${base}fonts/almendra.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english.woff2)`), new FontFace('IM Fell', `url(${base}fonts/im-fell-english-italic.woff2)`, { style: 'italic' })];
+    for (const face of await Promise.all(faces.map((f) => f.load()))) scope.fonts?.add(face);
   } catch (error) {
     console.warn('Map font not loaded', error);
   }

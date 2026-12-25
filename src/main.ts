@@ -3302,7 +3302,7 @@ map.on('load', async () => {
     tiles.setBranch();
     const drained = ((lakes as FeatureCollection | null)?.features ?? []).map((f) => Number((f.properties as { e?: number } | null)?.e)).filter(Number.isFinite);
     painted = initPainted({ map, base: BASE, year: () => year, drained,
-      prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => scheduleHash(),
+      prepare: () => { void tiles?.toggle(false); setLens('polities'); }, onToggle: () => { scheduleHash(); activeLabels()?.schedule(); },
       edit: { branch: () => editUi?.branch() ?? null, change: (fn) => editUi?.editTiles(fn) ?? Promise.resolve() } });
     // Strategy's armies stand on the tile board, which has no map styles.
     initOverview(map);

@@ -12,6 +12,7 @@ const root = join(import.meta.dirname, '..');
 globalThis.OffscreenCanvas = function (w, h) { return createCanvas(w, h); };
 Object.assign(globalThis, { Path2D, ImageData, createImageBitmap: (blob) => blob.arrayBuffer().then((b) => loadImage(Buffer.from(b))), fetch: async (path) => new Response(readFileSync(join(root, 'public', path))) });
 GlobalFonts.registerFromPath(join(root, 'public/fonts/im-fell-english.woff2'), 'IM Fell');
+GlobalFonts.registerFromPath(join(root, 'public/fonts/im-fell-english-italic.woff2'), 'IM Fell'); GlobalFonts.registerFromPath(join(root, 'public/fonts/almendra.woff2'), 'Almendra');
 const { loadAtlas, mercX, mercY } = await import('../src/painted/geography.ts');
 const { layoutTowns, paintGround, paintPlaces } = await import('../src/painted/render.ts');
 const { LOOKS, makeAllStamps } = await import('../src/painted/variety.ts');
@@ -27,7 +28,7 @@ if (rest[0] === 'towns' || rest[0] === 'nature') {
   save(c);
 } else {
   const [west, south, east, north, year, width = 1400] = rest.map(Number), atlas = await loadAtlas('/'), marks = process.env.MARKS ? cleanMarks(JSON.parse(readFileSync(process.env.MARKS, 'utf8'))) : undefined, geo = atlas.at(year, marks), world = (width * 360) / (east - west), left = mercX(west) * world, top = mercY(north) * world;
-  const view = { world, left, top, width, height: Math.round(mercY(south) * world - top), unit: 1 }, dress = readDress(process.env.LOOK ?? ''), lay = (c) => { const g = c.getContext('2d'), p = g.getImageData(0, 0, c.width, c.height); finish(p.data, c.width, dress.look, left, top, 1); g.putImageData(p, 0, 0); }, began = performance.now(), ground = paintGround(geo, stamps, view), layout = layoutTowns(atlas.towns(year, marks), world, "'IM Fell'", 1, [], 1, LETTERING[dress.names]);
+  const view = { world, left, top, width, height: Math.round(mercY(south) * world - top), unit: 1 }, dress = readDress(process.env.LOOK ?? ''), lay = (c) => { const g = c.getContext('2d'), p = g.getImageData(0, 0, c.width, c.height); finish(p.data, c.width, dress.look, left, top, 1); g.putImageData(p, 0, 0); }, began = performance.now(), ground = paintGround(geo, stamps, view), layout = layoutTowns(atlas.towns(year, marks), world, "Almendra, 'IM Fell'", 1, [], 1, LETTERING[dress.names]);
   lay(ground); ground.getContext('2d').drawImage(paintPlaces(geo, stamps, view, layout, { roads: dress.roads, names: dress.names !== 'none', strength: LETTERING[dress.names].strength, lit: dress.look === 'night', finish: lay, year }), 0, 0); save(ground);
   console.log(out, `${view.width} x ${view.height}`, `${((performance.now() - began) / 1000).toFixed(1)} s`);
 }

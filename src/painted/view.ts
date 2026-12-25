@@ -32,19 +32,18 @@ const REPLACED = ['land-coast', 'lake-fill', 'lake-line', 'river-line'];
 /** Political layers drawn lightly over the painting: layer id, then paint properties. */
 const restyles = (borders: boolean): [string, Record<string, unknown>][] => [
   // A faint wash of each polity's colour; even at opacity 0 the shapes stay clickable.
-  ['polity-fill', { 'fill-opacity': borders ? 0.06 : 0 }],
+  ['polity-fill', { 'fill-opacity': borders ? 0.1 : 0 }],
   ['edit-fill', { 'fill-opacity': 0.34 }],
   ['ed-patch-fill', { 'fill-opacity': 0.34 }],
   ['polity-line', { 'line-color': '#2a1a0a', 'line-opacity': borders ? 0.35 : 0, 'line-dasharray': [3, 3] }],
-  // A soft band of the polity's colour along its border, and a fine dashed edge: borders stay readable
-  // without hiding the painting.
+  // As fantasy map makers draw a kingdom: a wide watercolour edge in its colour, and a trail of round ink dots along the line.
   ['polity-realm-casing', {
-    'line-color': ['get', 'c'], 'line-opacity': borders ? 0.6 : 0, 'line-blur': 2.5,
-    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2, 4, 5, 9, 10],
+    'line-color': ['get', 'c'], 'line-opacity': borders ? 0.72 : 0, 'line-blur': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 4, 5, 9, 13],
+    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 10, 9, 26],
   }],
   ['polity-realm-line', {
-    'line-color': '#1c1008', 'line-opacity': borders ? 0.78 : 0, 'line-dasharray': [4, 2.5],
-    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 4, 1, 9, 1.7],
+    'line-color': '#2a160a', 'line-opacity': borders ? 0.85 : 0, 'line-dasharray': [0.05, 2.1],
+    'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.9, 4, 2, 9, 4],
   }],
 ];
 const BORDERS_KEY = 'uob-painted-borders', DRESS_KEY = 'uob-painted-look';

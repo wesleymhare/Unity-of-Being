@@ -12,7 +12,7 @@ const BASE = import.meta.env.BASE_URL;
 const YEAR = 1500;
 const REGION = { west: 4.2, east: 19.4, south: 36.4, north: 48.6 };
 const WIDTH = 2200;
-const FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
+const FONT = "'Almendra', 'IM Fell', 'Palatino Linotype', Georgia, serif";
 const status = document.getElementById('status')!;
 const SEAS = [
   { text: 'The Alps', lng: 10.6, lat: 46.75, size: 34, angle: -0.06 },

@@ -1,17 +1,21 @@
 /* Painted view (src/painted/view.ts): map names in white small capitals, like the painted towns. */
 @font-face { font-family: 'IM Fell'; src: url('/fonts/im-fell-english.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cinzel Map'; src: url('/fonts/cinzel.woff2') format('woff2'); font-display: swap; }
 
 body.painted .poly-label,
 body.painted .poly-label.realm {
-  font-family: 'IM Fell', 'Palatino Linotype', Georgia, serif;
+  /* Carved capitals, bowed along an arc (labels.ts), so a realm never reads as a town. */
+  font-family: 'Cinzel Map', 'IM Fell', 'Palatino Linotype', Georgia, serif;
   font-weight: 400;
-  font-variant: small-caps;
-  text-transform: none;
-  letter-spacing: 1.1px;
+  font-variant: normal;
+  text-transform: uppercase;
+  letter-spacing: .09em;
   /* Quiet by default (owner, 24 Dec 2026: "make the text less noticeable"): brown ink with a thin pale edge. */
-  color: #2f2415; opacity: .74; scale: .86;
-  text-shadow: 0 0 1.5px rgba(243, 233, 204, .75), 0 0 3px rgba(243, 233, 204, .4);
+  color: #3a0f0a; opacity: .95; scale: .92; -webkit-text-stroke: .35px currentColor;
+  text-shadow: 0 0 2px rgba(247, 238, 211, 1), 0 0 4px rgba(247, 238, 211, .95), 0 0 9px rgba(247, 238, 211, .8), 0 0 16px rgba(247, 238, 211, .5);
 }
+.poly-label .bow { display: inline-block; }
+.poly-label .bow-line { display: flex; justify-content: center; width: max-content; position: relative; left: 50%; translate: -50% 0; }
 body.painted[data-look='night'] .poly-label { color: #e8dcb6; text-shadow: 0 0 2px #070c1a; }
 body.painted[data-names='none'] .poly-label { visibility: hidden; }
 body.painted[data-names='large'] .poly-label, body.painted[data-names='large'] .poly-label.realm { color: #ffe9ae; opacity: 1; scale: 1; letter-spacing: 1.4px; text-shadow: 0 0 2px #120d05, 0 0 4px #120d05, 0 1px 7px rgba(12, 8, 2, 0.9); }

@@ -61,6 +61,22 @@ function measure(text: string, font: number, realm: boolean): number {
 }
 
 /** Wrap into at most `maxLines` lines, as narrow as the words allow. */
+/** Puts a name in its label: plain lines, or (Painted) each line's letters set along a shallow arc. */
+function letter(el: HTMLElement, layout: Layout, font: number, bowed: boolean): void {
+  if (!bowed) { el.style.whiteSpace = ''; el.textContent = layout.lines.join('\n'); return; }
+  el.style.whiteSpace = 'nowrap'; el.replaceChildren(); el.setAttribute('aria-label', layout.lines.join(' '));
+  layout.lines.forEach((line) => {
+    const all = [...line], half = Math.max(1, (all.length - 1) / 2), rise = Math.min(0.55, all.length * 0.035) * font;
+    // A line may be wider than its box; it stays whole and centred on it.
+    const row = document.createElement('span'); row.className = 'bow-line'; el.append(row);
+    all.forEach((c, i) => {
+      const t = (i - half) / half, s = document.createElement('span');
+      s.className = 'bow'; s.setAttribute('aria-hidden', 'true'); s.textContent = c === ' ' ? '\u00a0' : c;
+      s.style.transform = `translateY(${(rise * (t * t - 0.4)).toFixed(1)}px) rotate(${(Math.atan((2 * rise * t) / (half * font * 0.8)) * 57.3).toFixed(1)}deg)`;
+      row.append(s);
+    });
+  });
+}
 function wrap(name: string, font: number, realm: boolean, maxLines: number): Layout {
   const words = name.split(/\s+/).filter(Boolean);
   const widths = words.map((word) => measure(word, font, realm));
@@ -248,7 +264,8 @@ export class LabelLayer<T extends LabelProps> {
 
       const realm = !!f.g;
       const label = this.text?.(f) || f.n;
-      const freeW = (f.cw ?? f.sz) * ppd * this.slack;
+      // Painted's carved capitals run wider than the plain lettering measured here.
+      const freeW = ((f.cw ?? f.sz) * ppd * this.slack) / (document.body.classList.contains('painted') ? 1.25 : 1);
       const freeH = (f.ch ?? f.sz) * ppd * this.slack;
       const fontMax = clamp(8.5 + Math.log10(Math.max(10, c.score)) * (realm ? 3.1 : 2.8), 11, realm ? 21 : 19);
 
@@ -311,12 +328,12 @@ export class LabelLayer<T extends LabelProps> {
   }
 
   private show(f: T, layout: Layout, font: number, realm: boolean): void {
-    const sig = `${layout.lines.join('\n')}|${font}|${realm}`;
+    const bowed = document.body.classList.contains('painted'), sig = `${layout.lines.join('\n')}|${font}|${realm}|${bowed}`;
     const existing = this.placed.get(f.k);
     if (existing) {
       if (existing.sig !== sig) {
         existing.sig = sig;
-        existing.el.textContent = layout.lines.join('\n');
+        letter(existing.el, layout, font, bowed);
         existing.el.style.fontSize = `${font}px`;
         existing.el.style.width = `${layout.width + 8}px`;
       }
@@ -326,7 +343,7 @@ export class LabelLayer<T extends LabelProps> {
 
     const el = document.createElement('div');
     el.className = (realm ? 'poly-label realm' : 'poly-label') + (f.lcls ? ` ${f.lcls}` : '');
-    el.textContent = layout.lines.join('\n');
+    letter(el, layout, font, bowed);
     el.title = f.n;
     el.style.fontSize = `${font}px`;
     el.style.width = `${layout.width + 8}px`;

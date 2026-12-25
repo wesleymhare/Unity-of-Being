@@ -8,6 +8,8 @@
  * Everything random is keyed to world position, so neighbouring tiles join and a repaint is identical.
  * docs/PAINTED.md has the design.
  */
+import { mercX, mercY } from './geography.ts';
+import { WATERS } from './waters.ts';
 import { clamp, fbm, hash, mix, noise, seeded, smooth, type RGB } from './noise.ts';
 import { SUPER, type Stamp } from './stamps.ts';
 import { GROUNDS } from './grounds.ts';
@@ -362,6 +364,7 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
 }
 
 // ---- Places ---------------------------------------------------------------------------------------------
+const WATER_FONT = "'IM Fell', 'Palatino Linotype', Georgia, serif";
 interface Placed extends Town { dx: number; dy: number; stamp: SizeName; r: number; /** Drawn this much larger or smaller. */ grow: number; label: { x: number; y: number; size: number; w: number } | null }
 /** `scale` is design pixels per screen pixel: above 1 when zoomed far out, so towns and names stay readable. */
 export interface Layout { world: number; scale: number; icon: number; font: string; placed: Placed[] }
@@ -392,7 +395,7 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
     if (!t.own && !free(spot)) continue;
     take(spot);
     const named = !!t.name && (t.own || t.pop >= lettering.from), size = (t.picture ? 14.5 : t.pop >= 90000 ? 27 : t.pop >= 30000 ? 19.5 : 16) * scale * (lettering.size || 1);
-    g.font = `small-caps ${size}px ${font}`;
+    g.font = `${size}px ${font}`;
     const w = g.measureText(t.name).width;
     let label: Placed['label'] = null;
     if (named) for (const [ox, oy] of [[0, r * 0.4 + size * 0.55], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
@@ -408,17 +411,27 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
   return { world, scale, icon, font, placed };
 }
 
-/** White small capitals with a soft dark shadow. */
-export function writeName(g: G, text: string, x: number, y: number, size: number, font: string, opts: { italic?: boolean; spacing?: number; angle?: number; unit?: number; strength?: number; pale?: boolean } = {}): void {
+/** A map hand's lettering: towns upright, waters and lands in a wide italic that may bow along a curve. Quiet names are brown ink on a
+ *  breath of paper; full strength is cream on a soft dark shade. */
+export function writeName(g: G, text: string, x: number, y: number, size: number, font: string, opts: { italic?: boolean; spacing?: number; angle?: number; unit?: number; strength?: number; pale?: boolean; bow?: number; ink?: string; glow?: string } = {}): void {
   const strength = opts.strength ?? 1;
   g.save();
   g.translate(x, y); g.rotate(opts.angle ?? 0);
-  g.font = `${opts.italic ? 'italic' : 'small-caps'} ${size}px ${font}`;
+  g.font = `${opts.italic ? 'italic ' : ''}${size}px ${font}`;
   (g as unknown as { letterSpacing: string }).letterSpacing = `${opts.spacing ?? 0.3}px`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  if (strength < 1) { // Quiet: brown ink with a thin pale edge, close to the ground's own tones.
-    g.globalAlpha = 0.66; g.strokeStyle = opts.pale ? '#0a1226' : '#efe6c8'; g.lineWidth = Math.max(1.4, size * 0.13); g.strokeText(text, 0, 0);
-    g.globalAlpha = strength; g.fillStyle = opts.pale ? '#f2e3b8' : '#2b2113'; g.fillText(text, 0, 0); g.restore(); return;
+  if (opts.bow) { // Letter by letter along a shallow arc, high in the middle.
+    const spaced = opts.spacing ?? 0.3; (g as unknown as { letterSpacing: string }).letterSpacing = '0px';
+    const wide = [...text].map((c) => g.measureText(c).width + spaced), all = wide.reduce((a, v) => a + v, 0), rise = opts.bow * size * 0.9;
+    g.globalAlpha = strength; g.fillStyle = opts.ink ?? '#2b2113'; g.shadowColor = opts.glow ?? 'rgba(243,233,204,.8)'; g.shadowBlur = size * 0.16 * (opts.unit ?? 1);
+    let at = -all / 2;
+    [...text].forEach((c, i) => { const mid = at + wide[i] / 2, t = mid / (all / 2); g.save(); g.translate(mid, rise * t * t - rise / 2); g.rotate(Math.atan((4 * rise * t) / all)); g.fillText(c, 0, 0); g.restore(); at += wide[i]; });
+    g.restore(); return;
+  }
+  if (strength < 1) { // Quiet: brown ink on a soft pale breath, close to the ground's own tones.
+    g.shadowColor = opts.pale ? 'rgba(6,10,24,.95)' : 'rgba(244,234,205,.95)'; g.shadowBlur = Math.max(2.4, size * 0.24) * (opts.unit ?? 1);
+    g.globalAlpha = 0.72; g.strokeStyle = opts.pale ? '#0a1226' : '#efe6c8'; g.lineWidth = Math.max(1, size * 0.1); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
+    g.shadowBlur = 0; g.globalAlpha = 1; g.fillStyle = opts.pale ? '#f2e3b8' : '#2b1a0c'; g.fillText(text, 0, 0); g.restore(); return;
   }
   g.shadowColor = 'rgba(8,8,4,.95)'; g.shadowBlur = Math.max(3, size * 0.32) * (opts.unit ?? 1);
   g.strokeStyle = 'rgba(22,18,10,.62)'; g.lineWidth = Math.max(2, size * 0.14); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
@@ -543,7 +556,15 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
     const lamps = seeded(Math.floor(hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 13) * 1e9)); g.fillStyle = '#fff0bd';
     for (let i = 0; i < Math.round(t.r / I); i++) { const a = lamps() * Math.PI * 2, d = Math.sqrt(lamps()) * t.r * 0.62; g.fillRect(t.dx + Math.cos(a) * d, t.dy + Math.sin(a) * d * 0.6 - t.r * 0.12, 1.3 * I, 1.3 * I); }
   }
-  if (options.names) for (const m of geo.names ?? []) writeName(g, m.text, m.x * W, m.y * W, 30 * m.size * grown, layout.font, { italic: true, spacing: 2.4 * m.size * grown, angle: m.angle, unit: u });
+  // Waters first, so towns' names lie over them.
+  if (options.names) for (const s of WATERS) {
+    const screen = W / layout.scale;
+    if (screen < s.from) continue;
+    const size = s.size * layout.scale * clamp((screen / 9000) ** 0.42, 0.62, 2.1), x = mercX(s.lng), y = mercY(s.lat) * W, reach = size * s.text.length * 0.62;
+    if (reach * 2 > W * 0.5 || y < view.top - reach || y > view.top + view.height + reach) continue;
+    for (const turn of [-1, 0, 1]) { const at = (x + turn) * W; if (at > view.left - reach && at < view.left + view.width + reach) writeName(g, s.text, at, y, size, WATER_FONT, { italic: true, spacing: size * 0.2, angle: s.lean, bow: s.bow, unit: u, strength: options.lit ? 0.6 : 0.78, ink: options.lit ? '#a9c4d8' : '#143645', glow: options.lit ? 'rgba(6,10,24,.8)' : 'rgba(178,214,214,.55)' }); }
+  }
+  if (options.names) for (const m of geo.names ?? []) writeName(g, m.text, m.x * W, m.y * W, 30 * m.size * grown, WATER_FONT, { italic: true, spacing: 2.4 * m.size * grown, angle: m.angle, unit: u });
   if (options.names) for (const t of near) if (t.label) writeName(g, t.name, t.label.x, t.label.y, t.label.size, layout.font, { unit: u, strength: options.strength, pale: options.lit });
   return out;
 }

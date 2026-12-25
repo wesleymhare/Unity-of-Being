@@ -1,0 +1,13 @@
+/** Seas, oceans and great gulfs named on the Painted map, as maps now call them: place, letter size, the line's lean
+ *  (radians) and how far it bows. `from` is the width of the world, in screen pixels, at which a name first shows. */
+export interface Water { text: string; lng: number; lat: number; size: number; lean: number; bow: number; from: number }
+const w = (text: string, lng: number, lat: number, size: number, lean = 0, bow = 0.5, from = 0): Water => ({ text, lng, lat, size, lean, bow, from });
+export const WATERS: Water[] = [
+  w('Atlantic Ocean', -40, 33, 44, -0.12), w('South Atlantic', -14, -26, 38, -0.1), w('Pacific Ocean', -142, 22, 46, 0.05), w('South Pacific', -122, -28, 42), w('Western Pacific', 158, 26, 36), w('Indian Ocean', 78, -22, 44, 0.05),
+  w('Arabian Sea', 63.5, 14.5, 30, 0.1, 0.5, 2000), w('Bay of Bengal', 88.5, 14, 28, 0, 0.4, 2000), w('South China Sea', 114.2, 14, 26, -0.7, 0.3, 3000), w('East China Sea', 125.2, 28.6, 22, -0.8, 0.3, 4000), w('Sea of Japan', 134.6, 39.6, 24, -0.55, 0.4, 3500), w('Yellow Sea', 123.2, 35.6, 19, 1.2, 0.2, 6000),
+  w('Philippine Sea', 132.5, 18.5, 26, 0.1, 0.4, 3000), w('Coral Sea', 156, -17, 28, 0.3, 0.4, 2500), w('Tasman Sea', 160.5, -38, 28, -0.2, 0.4, 2500), w('Bering Sea', -178.5, 58.5, 26, 0, 0.4, 2500), w('Sea of Okhotsk', 149.5, 54.5, 25, -0.4, 0.4, 3000), w('Java Sea', 111.8, -5, 17, 0.05, 0.3, 6000),
+  w('Mediterranean Sea', 18.4, 34.3, 25, 0.12, 0.35, 3500), w('Tyrrhenian Sea', 12, 39.7, 21, 0.45, 0.4, 9000), w('Adriatic Sea', 15.7, 42.9, 20, 0.68, 0.15, 9000), w('Ionian Sea', 18.4, 37.6, 20, 0, 0.4, 9000), w('Aegean Sea', 25.1, 38.7, 17, 1.1, 0.2, 14000), w('Black Sea', 34.4, 43.2, 26, 0, 0.5, 3500), w('Caspian Sea', 50.4, 41.4, 22, 1.25, 0.2, 5000),
+  w('Red Sea', 38, 20.4, 20, 1.03, 0.1, 5000), w('Persian Gulf', 51.4, 27.1, 17, 0.62, 0.2, 8000), w('Gulf of Aden', 48, 12.2, 16, -0.2, 0.2, 9000), w('Mozambique Channel', 41.2, -18.5, 20, -1.1, 0.2, 5000), w('Gulf of Guinea', 3, 1.5, 24, 0, 0.4, 2500),
+  w('North Sea', 3.4, 56.4, 25, 0.5, 0.4, 3500), w('Baltic Sea', 19.4, 56.9, 20, -1, 0.2, 6000), w('Norwegian Sea', 3, 67.5, 27, -0.55, 0.4, 2500), w('Barents Sea', 40, 74, 27, 0, 0.4, 2500), w('Bay of Biscay', -5, 45.4, 22, 0.1, 0.4, 5000), w('Irish Sea', -5.1, 53.7, 13, 1.35, 0.1, 20000), w('English Channel', -2, 49.9, 13, -0.2, 0.2, 20000),
+  w('Caribbean Sea', -74.8, 15, 28, 0, 0.4, 2500), w('Gulf of Mexico', -90.5, 25, 27, 0, 0.5, 2500), w('Hudson Bay', -85.5, 60, 26, 0, 0.5, 2500), w('Labrador Sea', -53.5, 58, 26, 0.6, 0.4, 2500), w('Sargasso Sea', -63, 28.5, 24, 0, 0.4, 3000), w('Gulf of Alaska', -145, 57, 25, 0, 0.4, 2500), w('Drake Passage', -65, -58.5, 24, 0, 0.3, 2500),
+];

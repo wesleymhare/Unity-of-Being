@@ -329,10 +329,13 @@ export class March extends Campaign {
   }
 
   // ---- Fighting --------------------------------------------------------------------------------------
+  /** The district on a tile, when the board shows one: a garrison is hard to storm, streets a little. */
+  quarter: (tile: number) => string | undefined = () => undefined;
   /** How much harder an army is to shift where it stands. */
   defence(army: Army): number {
     const town = this.townAt(army.tile);
-    return this.ground(army.tile) * (army.fortified ? 1.25 : 1) * (town && town.owner === army.nation ? 1.5 : 1);
+    const quarter = town ? undefined : this.quarter(army.tile);
+    return (quarter === 'camp' ? 1.5 : quarter && quarter !== 'farms' ? 1.2 : 1) * this.ground(army.tile) * (army.fortified ? 1.25 : 1) * (town && town.owner === army.nation ? 1.5 : 1);
   }
   /** The attacker's share of the fight, 0 to 1, before luck. */
   odds(a: Army, d: Army, handicap = 1): number {

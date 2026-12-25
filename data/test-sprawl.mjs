@@ -1,0 +1,23 @@
+// Checks how cities spread over the board (docs/TILES.md, "Districts and sprawl"). Run: node data/test-sprawl.mjs
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+const root = join(import.meta.dirname, '..', 'public/data'), buf = (f) => { const b = readFileSync(join(root, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); };
+const { Board, landYields } = await import('../src/hex/board-data.ts'), S = await import('../src/hex/sprawl.ts'), { hexAt, hexDistance } = await import('../src/hex/grid.ts');
+const b = new Board(buf('hex/board.bin'), buf('hex/owners.bin'), JSON.parse(readFileSync(join(root, 'hex/meta.json'), 'utf8')));
+const food = Array.from({ length: b.size }, (_, s) => landYields(b, s).food);
+let failures = 0; const ok = (yes, name) => { console.log(`${yes ? 'ok  ' : 'FAIL'} ${name}`); if (!yes) failures++; };
+const grow = (lng, lat, pop, year, leading = false, taken = () => false) => S.quartersOf(b, { h: hexAt(lng, lat), pop, leading }, S.ageOf(year), food, taken, () => true);
+const paris = hexAt(2.35, 48.85), built = (q) => q.filter((x) => x.kind !== 'farms');
+ok(grow(2.35, 48.85, 5e3, 800).length === 0, 'a small town stays on its own tile');
+ok(built(grow(2.35, 48.85, 200e3, 1300)).length < built(grow(2.35, 48.85, 10e6, 2020)).length, 'a city spreads as it grows');
+ok(built(grow(2.35, 48.85, 200e3, 1300, true)).length > built(grow(2.35, 48.85, 200e3, 1300)).length, 'a leading city spreads further than its people alone');
+const big = grow(2.35, 48.85, 10e6, 2020);
+ok(big.every((q) => hexDistance(q.h, paris) <= 2 && q.h !== paris), 'districts stay within two tiles');
+ok(new Set(big.map((q) => q.h)).size === big.length, 'one district to a tile');
+ok(big.every((q) => b.isLand(b.slot[q.h]) && b.relief[b.slot[q.h]] < 2), 'none on water or mountains');
+const no = big[0].h; ok(grow(2.35, 48.85, 10e6, 2020, false, (h) => h === no).every((q) => q.h !== no), 'none on ground another city has');
+ok(!big.some((q) => q.kind === 'harbour') && grow(4.9, 52.4, 1e6, 1900).some((q) => q.kind === 'harbour'), 'a harbour needs the sea');
+ok(big.some((q) => q.kind === 'industry') && !grow(2.35, 48.85, 500e3, 1300).some((q) => q.kind === 'industry'), 'industry waits for the industrial age');
+const roads = S.roadsOf(b, [{ h: paris, quarters: big }], () => 1, true);
+ok(roads.length === big.length && roads.every((r) => r.length === 2), 'a road to every district');
+if (failures) { console.log(`${failures} failed`); process.exit(1); } console.log('all sprawl checks passed');

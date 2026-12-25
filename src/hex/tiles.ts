@@ -17,9 +17,12 @@ import { DEPOSITS, depositsAt, layDeposits, type Found } from './deposits.ts';
 import { depositImage } from './deposit-art.ts';
 import { CITY_TIERS, cityTier, fmtYield, tileYields, type HolderTotals, type TileYields } from './yields.ts';
 import { sheetFigures } from './armies.ts';
-import { ART_PX, bannerImage, cityImage, districtImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
+import { ART_PX, bannerImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
 import { loadHex, populationFor, populationNow } from './store.ts';
 import { world } from './world.ts';
+import { artKey, bareKey, groundPattern, hash } from './ground.ts';
+import { cityImage, quarterImage } from './detail.ts';
+import { ageOf, cityKey, guessedTown, quarterKey, quarterName, quartersOf, quarterWhy, roadsOf, type QuarterKind } from './sprawl.ts';
 import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEconomy } from './research.ts';
 import { overlords } from './puppets.ts';
 import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
@@ -70,36 +73,33 @@ const LENSES: Lens[] = [
   { key: 'troops', label: 'Troops', title: 'Troops', sub: 'Soldiers stationed on each tile (known totals where recorded, else a game estimate)', ramp: REDS, lo: '≤ 1', hi: '≥ 50K', glyph: '⚔' },
 ];
 
-const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-city-ground', 'hex-art', 'hex-sel-glow',
+const LAYERS = ['hex-sea', 'hex-ocean', 'hex-ocean-line', 'hex-terrain', 'hex-tint', 'hex-grid', 'hex-coast', 'hex-river', 'hex-art', 'hex-road-edge', 'hex-road', 'hex-sel-glow',
   'hex-puppet-line', 'hex-border-band', 'hex-border', 'hex-city-art', 'hex-district', 'hex-resource', 'hex-wonder', 'hex-yield', 'hex-city-banner', 'hex-sel'];
-const ART_LAYERS = ['hex-resource', 'hex-art', 'hex-city-ground', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
+const ART_LAYERS = ['hex-resource', 'hex-art', 'hex-river', 'hex-road-edge', 'hex-road', 'hex-city-art', 'hex-district', 'hex-wonder', 'hex-city-banner', 'hex-coast'];
+/** From this zoom the board's pictures are the sharp, detailed ones. */
+const CLOSE_UP = 6;
+/** A road through tile centres, its corners rounded. */
+function bend(line: number[]): number[][] {
+  let pts = line.map((h) => centerLngLat(h) as number[]);
+  if (pts.some((p, i) => i && Math.abs(p[0] - pts[i - 1][0]) > 180)) pts = pts.map(([x, y]) => [x < 0 ? x + 360 : x, y]);
+  for (let round = 0; round < 3 && pts.length > 2; round++) {
+    const next = [pts[0]];
+    for (let i = 0; i < pts.length - 1; i++) { const [a, z] = [pts[i], pts[i + 1]]; next.push([a[0] * 0.75 + z[0] * 0.25, a[1] * 0.75 + z[1] * 0.25], [a[0] * 0.25 + z[0] * 0.75, a[1] * 0.25 + z[1] * 0.75]); }
+    next.push(pts[pts.length - 1]); pts = next;
+  }
+  return pts;
+}
 const empty = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
-const hash = (n: number): number => { let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return ((x ^ (x >>> 16)) >>> 0) / 4294967296; };
 const fmtYear = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
 const fmtPeople = (v: number): string => (v >= 1e6 ? `${(v / 1e6).toFixed(v >= 1e7 ? 0 : 1)}M` : v >= 1e3 ? `${Math.round(v / 1e3)}K` : `${Math.round(v)}`);
 /** Wealth amounts (1 wealth = 1 kg of gold a year, see USD_PER_GOLD): 840, 21.7K, 1.4M. */
 const fmtGold = (kg: number): string => (kg >= 1e6 ? `${(kg / 1e6).toFixed(kg >= 1e7 ? 0 : 1)}M` : kg >= 1e3 ? `${(kg / 1e3).toFixed(kg >= 1e4 ? 0 : 1)}K` : `${Math.round(kg)}`);
 const esc = (s: string): string => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-/** Ground texture of a listed hex. */
-function groundPattern(b: Board, s: number): string {
-  const base = b.base(s), feature = b.feature(s), relief = b.relief[s];
-  if (base === LAKE) return 'pat:lake';
-  const k = CLASSES[b.koppen[s]]?.code ?? '';
-  if (relief === 2) return base === 5 ? 'pat:snow' : base === 3 || base === 4 ? 'pat:rock' : feature === 2 ? 'pat:taiga' : 'pat:grass';
-  if (feature === 1) return 'pat:woods';
-  if (feature === 2) return 'pat:taiga';
-  if (feature === 3) return 'pat:jungle';
-  if (feature === 4) return 'pat:marsh';
-  if (base === 1) return k.startsWith('A') || k === 'Cfa' || k === 'Cwa' ? 'pat:lush' : 'pat:grass';
-  if (base === 2) return k.startsWith('BS') ? 'pat:steppe' : 'pat:plains';
-  return ['', 'pat:grass', 'pat:plains', 'pat:desert', 'pat:tundra', 'pat:snow'][base];
-}
-
 /** `pop` is the recorded city figure where there is one, else the tile's estimated people (`estimate`). */
 interface CityState { city: City; pop: number; held: boolean; estimate: boolean; great: boolean; slot: number; growth?: number; rank: number }
-interface District { h: number; kind: string; title: string; label: string; detail: string }
+interface District { h: number; kind: QuarterKind; title: string; detail: string; city: string }
 
 export function initTiles(host: TilesHost) {
   const { map } = host;
@@ -138,7 +138,9 @@ export function initTiles(host: TilesHost) {
   const banners = new Map<string, BannerSpec>();
   const images = new Map<string, () => Img | null>();
   let cities = new Map<number, CityState[]>();
-  let districts = new Map<number, District[]>();
+  let districts = new Map<number, District[]>(), districtAt = new Map<number, District>(), covered = new Set<number>();
+  /** Districts by city for one year: a game's moving borders must not reshuffle them. */
+  let planned = new Map<number, ReturnType<typeof quartersOf>>(), plannedYear = NaN;
   // ---- Yields (docs/YIELDS.md): worked out again when the year, the owners or the population grid change ----
   let laid: ReturnType<typeof layDeposits> = [], deposits = new Map<number, Found>(), depositYear = NaN;
   let yields: TileYields | null = null, yieldsKey = '', yieldsAt = 0, holderOf = new Map<string, number>(), holders: Int32Array | null = null;
@@ -312,16 +314,18 @@ export function initTiles(host: TilesHost) {
     map.setMissingStyleImageResolver((id) => {
       if (map.hasImage(id)) return;
       let img: Img | null = null;
-      if (id.startsWith('t:')) img = terrainImage(id);
+      // Close up the same pictures are drawn again at twice the sharpness, with more on the ground.
+      const near = id.startsWith('hd:'), key = near ? id.slice(3) : id, sharp = near ? 4 : 2;
+      if (key.startsWith('t:')) img = terrainImage(key, sharp);
       else if (id.startsWith('pat:')) img = patternImage(id);
-      else if (id.startsWith('city:')) img = cityImage(id);
+      else if (key.startsWith('city:')) img = cityImage(key, sharp);
+      else if (key.startsWith('q:')) img = quarterImage(key, sharp);
       else if (id.startsWith('w:')) img = wonderImage(id);
-      else if (id.startsWith('d:')) img = districtImage(id);
       else if (id.startsWith('r:')) img = depositImage(id);
       else if (id.startsWith('y:')) img = yieldImage(id);
       else if (id.startsWith('cb')) { const spec = banners.get(id); if (spec) img = bannerImage(spec, id.startsWith('cbf:')); }
       else img = images.get(id)?.() ?? null;
-      map.addImage(id, img ?? { width: 1, height: 1, data: new Uint8Array(4) }, { pixelRatio: 2 });
+      map.addImage(id, img ?? { width: 1, height: 1, data: new Uint8Array(4) }, { pixelRatio: sharp });
     });
     const coast: number[][][] = [];
     terrainFeatures = []; artBySlot = [];
@@ -354,7 +358,9 @@ export function initTiles(host: TilesHost) {
     map.addSource('hex-board', { type: 'geojson', data: { type: 'FeatureCollection', features: terrain }, maxzoom: 9, tolerance: 0 });
     add('hex-coast', { type: 'Feature', properties: {}, geometry: { type: 'MultiLineString', coordinates: coast } });
     add('hex-art', { type: 'FeatureCollection', features: art });
-    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-cityhex', 'hex-districts', 'hex-resources', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
+    add('hex-roads', empty());
+    const drawn = (key: string): ExpressionSpecification => ['step', ['zoom'], ['get', key], CLOSE_UP, ['concat', 'hd:', ['get', key]]] as unknown as ExpressionSpecification;
+    for (const id of ['hex-borders', 'hex-puppets', 'hex-cities', 'hex-districts', 'hex-resources', 'hex-wonders', 'hex-yields', 'hex-sel', 'hex-selarea']) add(id, empty());
 
     map.addLayer({ id: 'hex-sea', type: 'fill', source: 'hex-sea', paint: { 'fill-color': '#173d5a' } });
     map.addLayer({ id: 'hex-ocean', type: 'fill', source: 'hex-ocean', paint: { 'fill-color': ['get', 'c'], 'fill-antialias': false } });
@@ -366,10 +372,16 @@ export function initTiles(host: TilesHost) {
       paint: { 'line-color': 'rgba(30,40,22,.5)', 'line-width': ['interpolate', ['linear'], ['zoom'], 3.6, 0.15, 6, 0.5, 9, 0.9], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.6, 0, 4.4, 0.35] } });
     map.addLayer({ id: 'hex-coast', type: 'line', source: 'hex-coast', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#efe3b6', 'line-opacity': 0.8, 'line-width': ['interpolate', ['exponential', 2], ['zoom'], 2, 0.5, 6, 1.6, 9, 4] } });
-    map.addLayer({ id: 'hex-city-ground', type: 'fill', source: 'hex-cityhex', paint: { 'fill-pattern': 'pat:city', 'fill-opacity': 0.9 } });
+    // The map's own rivers, over the ground and under everything that stands on it.
+    if (map.getSource('rivers')) map.addLayer({ id: 'hex-river', type: 'line', source: 'rivers', minzoom: 3.4, layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#4a93ad', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 3.4, 0, 4.2, 0.95], 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 3.4, 0.5, 6, 2.2, 9, 9] } });
     map.addLayer({ id: 'hex-art', type: 'symbol', source: 'hex-art', minzoom: 4,
-      layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
-      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 4.6, 1] } });
+      layout: { 'icon-image': drawn('i'), 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      // Trees and hills give way to the streets built over them.
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4, 0, 4.6, ['case', ['boolean', ['feature-state', 'built'], false], 0, 1]] } });
+    const roadWidth = (k: number): ExpressionSpecification => ['interpolate', ['exponential', 2], ['zoom'], 4.6, 0.8 * k, 9, 13 * k];
+    for (const [id, colour, k] of [['hex-road-edge', 'rgba(70,56,30,.45)', 1.5], ['hex-road', '#d3bd8c', 1]] as [string, string, number][])
+      map.addLayer({ id, type: 'line', source: 'hex-roads', minzoom: 4.6, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': colour, 'line-width': roadWidth(k), 'line-opacity': ['interpolate', ['linear'], ['zoom'], 4.6, 0, 5.2, 1] } });
     map.addLayer({ id: 'hex-sel-glow', type: 'fill', source: 'hex-selarea', paint: { 'fill-color': '#b8ea6a', 'fill-opacity': 0.32 } });
     map.addLayer({ id: 'hex-puppet-line', type: 'line', source: 'hex-puppets',
       paint: { 'line-color': 'rgba(250,244,222,.85)', 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 0.5, 6, 1.4, 9, 2.4], 'line-dasharray': [2, 1.6] } });
@@ -379,9 +391,10 @@ export function initTiles(host: TilesHost) {
     map.addLayer({ id: 'hex-border', type: 'line', source: 'hex-borders', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 2, 1, 6, 2.8, 9, 4.5] } });
     map.addLayer({ id: 'hex-city-art', type: 'symbol', source: 'hex-cities', minzoom: 3.6,
-      layout: { 'icon-image': ['get', 'i'], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
-    map.addLayer({ id: 'hex-district', type: 'symbol', source: 'hex-districts', minzoom: 5.2,
-      layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-size': ['interpolate', ['linear'], ['zoom'], 5.2, 0.7, 8, 1.15] } });
+      layout: { 'icon-image': drawn('i'), 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true } });
+    map.addLayer({ id: 'hex-district', type: 'symbol', source: 'hex-districts', minzoom: 4.4,
+      layout: { 'icon-image': drawn('i'), 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+      paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4.4, 0, 5, 1] } });
     map.addLayer({ id: 'hex-resource', type: 'symbol', source: 'hex-resources', minzoom: 3,
       layout: { 'icon-image': ['get', 'i'], 'icon-allow-overlap': true, 'icon-ignore-placement': true, 'icon-offset': [-20, -14], 'icon-size': ['interpolate', ['linear'], ['zoom'], 3, 0.22, 5, 0.5, 8, 1] },
       paint: { 'icon-opacity': ['interpolate', ['linear'], ['zoom'], 4.6, 0, 5.2, 1] } });
@@ -402,16 +415,9 @@ export function initTiles(host: TilesHost) {
     const wait = Math.max(0, 160 - (performance.now() - lastApply));
     timer = window.setTimeout(() => requestAnimationFrame(() => { timer = 0; lastApply = performance.now(); apply(); }), wait);
   }
-  /** Terrain mark of a land hex, or null for plain ground that gets none. */
   function artFeature(b: Board, s: number): Feature | null {
-    if (b.base(s) === LAKE) return null;
-    const h = b.hexes[s], relief = b.relief[s], feature = b.feature(s), base = b.base(s);
-    const plain = !relief && !feature;
-    const farm = plain && (base === 1 || base === 2) && food[s] >= 2 && hash(h * 5) < 0.55;
-    if (plain && !farm && !(base === 3 || base === 4 || base === 5)) return null;
-    if (plain && !farm && hash(h * 3) < 0.5) return null;
-    const snow = base === 5 || b.elevation[s] > 3000 || (relief === 2 && Math.abs(centerLngLat(h)[1]) > 52) ? 1 : 0;
-    return { type: 'Feature', properties: { i: `t:${relief}:${feature}:${base}:${Math.floor(hash(h * 7) * 3)}:${snow}${farm ? ':farm' : ''}` }, geometry: { type: 'Point', coordinates: centerLngLat(h) } };
+    const key = artKey(b, s, food[s]) ?? bareKey(b, s);
+    return key ? { type: 'Feature', id: s, properties: { i: key }, geometry: { type: 'Point', coordinates: centerLngLat(b.hexes[s]) } } : null;
   }
 
   /** The year whose climate a slider year's terrain uses: the middle of its history era (owner request:
@@ -626,9 +632,11 @@ export function initTiles(host: TilesHost) {
     return undefined;
   }
 
+  /** Townspeople for the picture: the recorded figure, or a share of an unrecorded tile's people. */
+  const townSize = (c: CityState, age: number): number => (c.estimate ? guessedTown(c.pop, age) : c.pop);
+
   function drawCities(b: Board, records: PolityRecord[], year: number): void {
-    const era = year < 1500 ? 0 : year < 1870 ? 1 : 2;
-    const list: CityState[] = [];
+    const age = ageOf(year), list: CityState[] = [];
     // The era's fixed city tiles (docs/TILES.md, "City tiles"); a recorded figure shows where one exists.
     for (const place of cityTiles ? citiesAt(cityTiles, year) : []) {
       const s = b.slot[place.h];
@@ -647,8 +655,8 @@ export function initTiles(host: TilesHost) {
     worldUrban = b.meta.cities.reduce((a, c) => a + (cityPopulation(c, year)?.value ?? 0), 0);
     cities = new Map();
     for (const c of list) { const at = cities.get(c.city.h) ?? []; at.push(c); cities.set(c.city.h, at); }
-    districts = new Map();
-    const features: Feature[] = [], ground: Feature[] = [], marks: Feature[] = [];
+    districts = new Map(); districtAt = new Map();
+    const features: Feature[] = [], marks: Feature[] = [], towns: { h: number; quarters: ReturnType<typeof quartersOf> }[] = [];
     const taken = new Set(cities.keys());
     for (const [h, here] of cities) {
       const top = here[0], s = top.slot, owner = owners ? owners[s] : -1;
@@ -663,52 +671,32 @@ export function initTiles(host: TilesHost) {
       }
       const fullKey = `cbf:${key}|${stats.map((x) => x[1]).join(',')}`;
       if (!banners.has(fullKey)) banners.set(fullKey, { name: top.city.n, pop: popText, colour, growth, tag, stats });
-      const tier = top.pop < 40e3 ? 0 : top.pop < 150e3 ? 1 : top.pop < 600e3 ? 2 : top.pop < 3e6 ? 3 : 4;
-      features.push({ type: 'Feature', properties: { i: `city:${tier}:${era}`, b: `cb:${key}`, bf: `cbf:${key}|${stats.map((x) => x[1]).join(',')}`, rank: top.rank, h },
+      features.push({ type: 'Feature', properties: { i: cityKey(h, townSize(top, age), year), b: `cb:${key}`, bf: `cbf:${key}|${stats.map((x) => x[1]).join(',')}`, rank: top.rank, h },
         geometry: { type: 'Point', coordinates: centerLngLat(h) } });
-      ground.push({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(h)] } });
-      if (top.rank <= 120 || top.pop >= 100e3) {
-        const ds: District[] = []; // Model-generated markets/farms are not vetted historical figures.
-        districts.set(h, ds);
-        for (const d of ds) marks.push({ type: 'Feature', properties: { i: `d:${d.kind}:${d.label}` }, geometry: { type: 'Point', coordinates: centerLngLat(d.h) } });
-      }
     }
+    // Leading cities first: they choose their ground before their neighbours do.
+    const leads = (c: CityState): boolean => c.great || (!world.override && !!owners && owners[c.slot] >= 0 && isCapital(c.city.h, owners[c.slot], records));
+    const growing = [...cities].map(([h, [top]]) => ({ h, slot: top.slot, name: top.city.n, pop: townSize(top, age), leading: leads(top) })).sort((x, y) => Number(y.leading) - Number(x.leading) || y.pop - x.pop);
+    for (const c of growing) {
+      const quarters = (world.override && plannedYear === year ? planned.get(c.h) : undefined) ?? quartersOf(b, c, age, food, (j) => taken.has(j), (s) => !!owners && owners[s] === owners[c.slot]);
+      towns.push({ h: c.h, quarters });
+      const list: District[] = quarters.map((q) => ({ h: q.h, kind: q.kind, title: quarterName(q.kind, age), detail: quarterWhy(q.kind), city: c.name }));
+      districts.set(c.h, list);
+      list.forEach((d, i) => {
+        taken.add(d.h); districtAt.set(d.h, d);
+        marks.push({ type: 'Feature', properties: { i: quarterKey(quarters[i], year) }, geometry: { type: 'Point', coordinates: centerLngLat(d.h) } });
+      });
+    }
+    planned = new Map(towns.map((t) => [t.h, t.quarters])); plannedYear = year;
+    marks.sort((x, y) => (y.geometry as GeoJSON.Point).coordinates[1] - (x.geometry as GeoJSON.Point).coordinates[1]);
     (map.getSource('hex-cities') as GeoJSONSource).setData({ type: 'FeatureCollection', features });
-    (map.getSource('hex-cityhex') as GeoJSONSource).setData({ type: 'FeatureCollection', features: ground });
+    (map.getSource('hex-roads') as GeoJSONSource).setData({ type: 'FeatureCollection', features: roadsOf(b, towns, (s) => (owners ? owners[s] : -1), age >= 1).map((line) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: bend(line) } })) });
+    const built = new Set([...cities.keys(), ...districtAt.keys()].map((h) => b.slot[h]));
+    for (const s of covered) if (!built.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: false });
+    for (const s of built) if (!covered.has(s)) map.setFeatureState({ source: 'hex-art', id: s }, { built: true });
+    covered = built;
+    world.quarters = new Map([...districtAt.values()].map((d) => [b.slot[d.h], d.kind]));
     (map.getSource('hex-districts') as GeoJSONSource).setData({ type: 'FeatureCollection', features: marks });
-  }
-
-  /** Districts by data rule (docs/TILES.md): market where GDP per person beats the world average,
-   *  harbour on a coast, farms where the land around feeds well above the land average. */
-  function districtsFor(b: Board, c: CityState, area: number[], taken: Set<number>): District[] {
-    const out: District[] = [];
-    const free = area.filter((j) => j !== c.city.h && !taken.has(j));
-    const claim = (prefer: (j: number) => boolean): number => {
-      const j = free.find(prefer) ?? free[0];
-      if (j === undefined) return -1;
-      free.splice(free.indexOf(j), 1); taken.add(j);
-      return j;
-    };
-    if (economy && worldGdp > 0) {
-      const per = economy.people[c.slot] > 0 ? economy.gdp[c.slot] / economy.people[c.slot] : 0, world = worldGdp / worldPeople;
-      const ratio = per / world;
-      if (ratio >= 1.2) {
-        const h = claim(() => true);
-        if (h >= 0) out.push({ h, kind: 'market', title: 'Market quarter', label: `Market ×${ratio.toFixed(1)}`, detail: `${ratio.toFixed(1)}× the world's GDP per person (Maddison, present-day borders)` });
-      }
-    }
-    if (b.coastal[c.slot]) {
-      const h = claim((j) => b.coastal[b.slot[j]] === 1);
-      if (h >= 0) out.push({ h, kind: 'harbor', title: 'Harbour', label: 'Harbour', detail: 'On a sea or lake shore' });
-    }
-    const avgFood = 1.2;
-    const around = area.filter((j) => j !== c.city.h).map((j) => food[b.slot[j]]);
-    const mean = around.length ? around.reduce((a, v) => a + v, 0) / around.length : 0;
-    if (mean / avgFood >= 1.3) {
-      const h = claim((j) => food[b.slot[j]] >= 2);
-      if (h >= 0) out.push({ h, kind: 'farms', title: 'Farmland', label: `Farms ×${(mean / avgFood).toFixed(1)}`, detail: `Surrounding tiles yield ${(mean / avgFood).toFixed(1)}× the average land tile's food` });
-    }
-    return out;
   }
 
   let wonderKey = '';
@@ -829,8 +817,8 @@ export function initTiles(host: TilesHost) {
         ${citizens('Whole world', worldUrban / worldPeople, '#5fd0b0')}
         ${mood}
         ${strip}
-        <div class="tp-sec">DISTRICTS</div>
-        ${ds.length ? ds.map((d) => `<div class="tp-dist"><span class="tp-medal ${d.kind}"></span><div><b>${esc(d.title)}</b><span>${esc(d.detail)}</span></div></div>`).join('') : '<p class="tp-muted">No district rule met this year.</p>'}
+        <div class="tp-sec">DISTRICTS · DRAWN BY GAME RULES</div>
+        ${ds.length ? ds.map((d) => `<div class="tp-dist"><span class="tp-medal ${d.kind}"></span><div><b>${esc(d.title)}</b><span>${esc(d.detail)}</span></div></div>`).join('') : '<p class="tp-muted">Too small this year to spread past its own tile.</p>'}
         ${city.city.p.length ? sparkline(city.city, year) : ''}`;
       if (here!.length > 1) html += `<p class="tp-muted">Also on this tile: ${here!.slice(1).map((c) => esc(c.city.n)).join(', ')}</p>`;
     } else {
@@ -839,6 +827,8 @@ export function initTiles(host: TilesHost) {
         ${mood}
         ${strip}`;
     }
+    const quarter = districtAt.get(h);
+    if (quarter) html += `<div class="tp-sec">DISTRICT · DRAWN BY GAME RULES</div><div class="tp-dist"><span class="tp-medal ${quarter.kind}"></span><div><b>${esc(quarter.title)} of ${esc(quarter.city)}</b><span>${esc(quarter.detail)}</span></div></div>`;
     if (mine && base !== LAKE) html += holderHtml(mine, ov ? ov.name(o) : records[o].n);
     const wonders = b.meta.wonders.filter((w) => w.h === h);
     if (wonders.length) html += `<div class="tp-sec">WONDERS</div>${wonders.map((w) => wonderHtml(w, year)).join('')}`;

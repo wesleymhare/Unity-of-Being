@@ -1,12 +1,13 @@
 /**
- * Procedural art for the hex board (docs/TILES.md): ground textures, terrain marks, city skylines,
- * district medallions, wonder medallions, city banners and yield plates, all drawn on canvases at run
+ * Procedural art for the hex board (docs/TILES.md): ground textures, terrain marks (cities and districts are in detail.ts),
+ * wonder medallions, city banners and yield plates, all drawn on canvases at run
  * time. No image files and nothing copied from any game; the look follows the owner's reference
  * (painterly strategy-map style) with our own drawing.
  * Images are made on demand from their key (MapLibre's missing-image resolver).
  */
 export const ART_PX = 100; // drawn size in CSS pixels (the hex is ART_PX across, flat side to flat side)
-const RATIO = 2;
+/** Pixels per unit: 2, or more while a close-up picture is being made. */
+let RATIO = 2;
 
 type Ctx = CanvasRenderingContext2D;
 export type Img = { width: number; height: number; data: Uint8Array };
@@ -136,12 +137,45 @@ function fields(ctx: Ctx, cx: number, cy: number, S: number, r: () => number): v
   ctx.beginPath(); ctx.moveTo(fx - 4, fy - 3); ctx.lineTo(fx, fy - 6); ctx.lineTo(fx + 4, fy - 3); ctx.closePath(); ctx.fillStyle = '#a2472f'; ctx.fill();
 }
 
-/** Key: t:<relief>:<feature>:<base>:<variant>:<snow 0|1>[:farm]. */
-export function terrainImage(key: string): Img | null {
+/** Close up only: grass, stones and low bushes on the open ground, drawn before what stands there. */
+function undergrowth(ctx: Ctx, cx: number, cy: number, S: number, base: number, relief: number, feature: number, r: () => number): void {
+  const at = (): [number, number] => { for (;;) { const x = r() * 2 - 1, y = r() * 2 - 1; if (Math.abs(x) * 0.5 + Math.abs(y) * 0.577 < 0.6) return [cx + x * S * 0.47, cy + y * S * 0.53]; } };
+  const [light, dark, bush] = [['#a9cf66', '#567f2c', '#5d8f36'], ['#a9cf66', '#567f2c', '#5d8f36'], ['#d3cb84', '#7d7738', '#7f8a3e'], ['#ecd9a8', '#a98a52', '#8f8a4c'], ['#b9c3aa', '#66705a', '#6b7a55'], ['#ffffff', '#b4c6d2', '#9fb0ba']][base] ?? ['#a9cf66', '#567f2c', '#5d8f36'];
+  for (let k = 0; k < 14; k++) { const [x, y] = at(); ctx.globalAlpha = 0.16; ctx.fillStyle = k % 2 ? light : dark; ctx.beginPath(); ctx.ellipse(x, y, 4 + r() * 8, 2 + r() * 3, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.globalAlpha = 0.8; ctx.lineWidth = 0.45; ctx.lineCap = 'round';
+  if (base < 3 || base === 4) for (let k = 0; k < 130; k++) { const [x, y] = at(), h = 1.1 + r() * 1.7; ctx.strokeStyle = r() < 0.5 ? light : dark; ctx.beginPath(); for (const d of [-0.7, 0, 0.7]) { ctx.moveTo(x + d * 0.5, y); ctx.lineTo(x + d * 1.3, y - h); } ctx.stroke(); }
+  else for (let k = 0; k < 16; k++) { const [x, y] = at(), w = 5 + r() * 9; ctx.strokeStyle = k % 2 ? light : dark; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.quadraticCurveTo(x, y - 2.2, x + w, y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  for (let k = 0; k < (base >= 3 ? 11 : 6); k++) { const [x, y] = at(), w = 0.7 + r() * 1.3; ctx.fillStyle = 'rgba(30,30,16,.28)'; ctx.beginPath(); ctx.ellipse(x + w * 0.5, y + w * 0.3, w * 1.2, w * 0.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#8f8a78'; ctx.beginPath(); ctx.ellipse(x, y - w * 0.2, w, w * 0.7, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#c9c4b2'; ctx.beginPath(); ctx.ellipse(x - w * 0.25, y - w * 0.45, w * 0.55, w * 0.32, 0, 0, Math.PI * 2); ctx.fill(); }
+  if (base !== 5) for (let k = 0; k < (base === 3 ? 4 : feature ? 12 : 7); k++) { const [x, y] = at(); crown(ctx, x, y, 1.3 + r() * 1.3, bush, dark); }
+  if (base < 3) for (let k = 0; k < 12; k++) { const [x, y] = at(); ctx.fillStyle = ['#f3efd8', '#e8c860', '#d98f8a'][k % 3]; ctx.beginPath(); ctx.arc(x, y, 0.5, 0, Math.PI * 2); ctx.fill(); }
+  void relief;
+}
+/** Close up only: ledges and scree on high ground, saplings at the edge of a wood, fences and carts among fields. */
+function finer(ctx: Ctx, cx: number, cy: number, S: number, base: number, relief: number, feature: number, r: () => number): void {
+  ctx.lineCap = 'round';
+  if (relief === 2) for (let k = 0; k < 26; k++) { const x = cx + (r() - 0.5) * S * 0.72, y = cy + S * (0.14 + r() * 0.24), w = 0.8 + r() * 1.8; ctx.fillStyle = r() < 0.5 ? '#a8a48f' : '#6f6c5a'; ctx.beginPath(); ctx.moveTo(x - w, y); ctx.lineTo(x - w * 0.3, y - w); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fill(); }
+  if (relief === 1) { ctx.strokeStyle = 'rgba(50,50,20,.28)'; ctx.lineWidth = 0.45; for (let k = 0; k < 34; k++) { const x = cx + (r() - 0.5) * S * 0.66, y = cy + S * (-0.06 + r() * 0.36), l = 1.5 + r() * 2.4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + l * 0.5, y + l); ctx.stroke(); } }
+  if (feature && feature !== 4 && relief < 2) {
+    const small: [number, number][] = Array.from({ length: 13 }, () => [cx + (r() - 0.5) * S * 0.8, cy + (r() - 0.35) * S * 0.62]);
+    for (const [x, y] of small.sort((a, b) => a[1] - b[1])) if (feature === 2) fir(ctx, x, y, S * (0.09 + r() * 0.05), '#3a6d3e', '#1f4226'); else crown(ctx, x, y, S * (0.028 + r() * 0.018), feature === 3 ? '#3b8a36' : '#5d9a3b', feature === 3 ? '#24601f' : '#3a6a24');
+  }
+  void base;
+}
+
+/** Key: t:<relief>:<feature>:<base>:<variant>:<snow 0|1>[:farm|:bare]. A bare tile has a picture only close up (`ratio` above 2). */
+export function terrainImage(key: string, ratio = 2): Img | null {
+  RATIO = ratio;
+  try { return terrain(key, ratio > 2); } finally { RATIO = 2; }
+}
+function terrain(key: string, close: boolean): Img | null {
   const parts = key.split(':');
   const relief = Number(parts[1]), feature = Number(parts[2]), base = Number(parts[3]), variant = Number(parts[4]), snow = parts[5] === '1', farm = parts[6] === 'farm';
   const S = ART_PX, H = S * 1.15, [c, ctx] = canvas(S, H), r = rng(variant * 7919 + relief * 31 + feature * 7 + base + (farm ? 99 : 0));
   const cx = S / 2, cy = H / 2;
+  if (parts[6] === 'bare' && !close) return null;
+  if (close) undergrowth(ctx, cx, cy, S, base, relief, feature, rng(variant * 331 + base * 17 + relief + 3));
+  if (parts[6] === 'bare') return image(c);
   const dry = base === 3;
   const scatter = (count: number, top: number, spread: number, draw: (x: number, y: number) => void): void => {
     const spots: [number, number][] = [];
@@ -191,49 +225,7 @@ export function terrainImage(key: string): Img | null {
   } else if (base === 4) {
     for (let k = 0; k < 9; k++) crown(ctx, cx + (r() - 0.5) * S * 0.6, cy + (r() - 0.5) * S * 0.4, S * 0.025, '#6f7c55', '#56603f');
   } else return null;
-  return image(c);
-}
-
-// ---- City skylines (isometric blocks) -----------------------------------------------------------------
-/** Key: city:<tier 0-4>:<era 0 ancient|1 early modern|2 modern>. */
-export function cityImage(key: string): Img {
-  const [, ts, es] = key.split(':');
-  const tier = Number(ts), era = Number(es);
-  const S = ART_PX, H = S * 1.15, [c, ctx] = canvas(S, H), r = rng(tier * 101 + era * 13 + 5);
-  const cx = S / 2, cy = H / 2 + S * 0.08;
-  const count = [6, 10, 15, 22, 30][tier], spread = [0.34, 0.46, 0.56, 0.66, 0.74][tier];
-  const walls = era === 0 ? ['#e4d6b4', '#d8c29a', '#eadcc0', '#cdb68c'] : era === 1 ? ['#e6dcc5', '#d9c7a5', '#c98d64', '#efe6d2', '#bfa07e'] : ['#e9eef2', '#c9d6e2', '#9fb7cc', '#e6d6bc', '#f2f2ee', '#c96f55', '#7f9fbf'];
-  const roofs = era === 2 ? ['#55697c', '#3f5163', '#6f8296'] : ['#b0563a', '#9a4630', '#c0684a'];
-  const blocks: [number, number, number, number][] = [];
-  for (let k = 0; k < count; k++) {
-    const a = r() * Math.PI * 2, d = Math.sqrt(r()) * spread;
-    const x = cx + Math.cos(a) * d * S * 0.58, y = cy + Math.sin(a) * d * S * 0.4;
-    const central = 1 - d / spread;
-    const tall = era === 2 ? S * (0.06 + r() * 0.05 + central * (0.05 + tier * 0.055)) : S * (0.04 + r() * 0.035 + central * 0.03);
-    blocks.push([x, y, S * (0.07 + r() * 0.045), tall * 1.6]);
-  }
-  blocks.sort((a, b) => a[1] - b[1]);
-  // ground plate
-  ctx.fillStyle = 'rgba(70,60,40,.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + S * 0.02, spread * S * 0.5, spread * S * 0.36, 0, 0, Math.PI * 2); ctx.fill();
-  for (const [x, y, w, h] of blocks) {
-    const d = w * 0.5, wall = walls[Math.floor(r() * walls.length)];
-    // left face, right face, top
-    ctx.fillStyle = wall; ctx.beginPath(); ctx.moveTo(x - w, y - d * 0.5); ctx.lineTo(x, y); ctx.lineTo(x, y - h); ctx.lineTo(x - w, y - h - d * 0.5); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
-    ctx.fillStyle = wall; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y - d * 0.5); ctx.lineTo(x + w, y - h - d * 0.5); ctx.lineTo(x, y - h); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fill();
-    if (era < 2 || r() < 0.25) {
-      ctx.fillStyle = roofs[Math.floor(r() * roofs.length)];
-      ctx.beginPath(); ctx.moveTo(x - w, y - h - d * 0.5); ctx.lineTo(x, y - h - d * 1.4); ctx.lineTo(x + w, y - h - d * 0.5); ctx.lineTo(x, y - h); ctx.closePath(); ctx.fill();
-    } else {
-      ctx.fillStyle = '#dfe6ec'; ctx.beginPath(); ctx.moveTo(x - w, y - h - d * 0.5); ctx.lineTo(x, y - h - d); ctx.lineTo(x + w, y - h - d * 0.5); ctx.lineTo(x, y - h); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(255,236,170,.6)';
-      for (let wy = y - h + 2.5; wy < y - 2; wy += 3) { ctx.fillRect(x + w * 0.2, wy - (x - x) , w * 0.25, 1); ctx.fillRect(x + w * 0.6, wy - d * 0.25, w * 0.25, 1); }
-    }
-    ctx.strokeStyle = 'rgba(40,35,30,.4)'; ctx.lineWidth = 0.5;
-    ctx.beginPath(); ctx.moveTo(x - w, y - h - d * 0.5); ctx.lineTo(x - w, y - d * 0.5); ctx.lineTo(x, y); ctx.lineTo(x + w, y - d * 0.5); ctx.lineTo(x + w, y - h - d * 0.5); ctx.stroke();
-  }
-  if (era === 0 && tier >= 2) { ctx.beginPath(); ctx.arc(cx, cy - S * 0.1, S * 0.06, Math.PI, 0); ctx.fillStyle = '#d0ae55'; ctx.fill(); }
+  if (close) finer(ctx, cx, cy, S, base, relief, feature, rng(variant * 577 + base * 29 + relief * 5 + 1));
   return image(c);
 }
 
@@ -257,21 +249,6 @@ export function wonderImage(key: string): Img {
   medal(ctx, 15, 15, 11, key.split(':')[1]);
   return image(c);
 }
-/** District marker with its label plaque. Key: d:<kind>:<label>. */
-export function districtImage(key: string): Img {
-  const [, kind, ...rest] = key.split(':');
-  const label = rest.join(':');
-  const m = canvas(1, 1)[1];
-  m.font = `700 9px ${SERIF}`;
-  const tw = m.measureText(label).width + 12, W = Math.max(40, tw), H = 46;
-  const [c, ctx] = canvas(W, H);
-  medal(ctx, W / 2, 15, 12, kind);
-  roundRect(ctx, (W - tw) / 2, 30, tw, 13, 3); ctx.fillStyle = 'rgba(16,24,36,.92)'; ctx.fill();
-  ctx.strokeStyle = 'rgba(214,190,130,.6)'; ctx.lineWidth = 0.7; ctx.stroke();
-  ctx.fillStyle = '#efe4c4'; ctx.font = `700 9px ${SERIF}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, W / 2, 37);
-  return image(c);
-}
-
 // ---- City banners -------------------------------------------------------------------------------------
 export interface BannerSpec { name: string; pop: string; colour: string; growth?: string; tag?: string; stats?: [string, string][] }
 const STAT_ICON: Record<string, string> = { gdp: '#f0c75a', food: '#8fd05e', prod: '#e8954a', rank: '#cfd8e6', people: '#9cc8ea' };

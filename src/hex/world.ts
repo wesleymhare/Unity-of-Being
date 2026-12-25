@@ -22,6 +22,8 @@ let current: OwnerOverride | null = null;
 const listeners = new Set<() => void>();
 
 export const world = {
+  /** District on a listed hex, as Tile mode draws it this year; a game of armies reads its shelter from it. */
+  quarters: new Map<number, string>(),
   get override(): OwnerOverride | null { return current; },
   /** Install or clear the override; listeners redraw. */
   setOverride(next: OwnerOverride | null): void { current = next; for (const f of listeners) f(); },

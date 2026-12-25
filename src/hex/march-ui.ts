@@ -92,7 +92,9 @@ export function initMarch(host: ConquestHost) {
       keeper.begin();
       const found = await loadNations(base, year, host.polities(), host.branch());
       if (phase !== 'loading' || ticket !== setting) return;
-      game = new March(found.board, found.owners, found.seeds, found.people, found.wealth, found.cities, Math.round(Math.random() * 1e6));
+      const marching = new March(found.board, found.owners, found.seeds, found.people, found.wealth, found.cities, Math.round(Math.random() * 1e6));
+      marching.quarter = (tile) => world.quarters.get(tile);
+      game = marching;
       phase = 'choose';
       onStage();
       status.textContent = `${fmtYear(year)} · Click a nation to play as it, or move the year first.`;

@@ -28,7 +28,13 @@
 #tiles-panel .tp-dist b a { color:#f3e7c4 }
 #tiles-panel .tp-dist span { font-size:11.5px; color:#9fabbd }
 #tiles-panel .tp-medal.market { background:#6b4a12; border-color:#f0c75a } #tiles-panel .tp-medal.market::after { content:'$'; color:#f0c75a }
-#tiles-panel .tp-medal.harbor { background:#1d4b6b; border-color:#8cc7e6 } #tiles-panel .tp-medal.harbor::after { content:'⚓'; color:#8cc7e6 }
+#tiles-panel .tp-medal.harbour { background:#1d4b6b; border-color:#8cc7e6 } #tiles-panel .tp-medal.harbour::after { content:'⚓'; color:#8cc7e6 }
+#tiles-panel .tp-medal.holy { background:#4a4538; border-color:#efe6cf } #tiles-panel .tp-medal.holy::after { content:'✦'; color:#efe6cf }
+#tiles-panel .tp-medal.campus { background:#1f3a63; border-color:#9cc0ee } #tiles-panel .tp-medal.campus::after { content:'✎'; color:#9cc0ee }
+#tiles-panel .tp-medal.industry { background:#5a3216; border-color:#eaa468 } #tiles-panel .tp-medal.industry::after { content:'⚒'; color:#eaa468 }
+#tiles-panel .tp-medal.camp { background:#561f1a; border-color:#ee9a8c } #tiles-panel .tp-medal.camp::after { content:'⚔'; color:#ee9a8c }
+#tiles-panel .tp-medal.theatre { background:#43295a; border-color:#d5b1ec } #tiles-panel .tp-medal.theatre::after { content:'♪'; color:#d5b1ec }
+#tiles-panel .tp-medal.homes { background:#423d30; border-color:#d6cbb0 } #tiles-panel .tp-medal.homes::after { content:'⌂'; color:#d6cbb0 }
 #tiles-panel .tp-medal.farms { background:#3d5a17; border-color:#b6d86a } #tiles-panel .tp-medal.farms::after { content:'❦'; color:#b6d86a }
 #tiles-panel .tp-medal.wonder { background:#4b2e4a; border-color:#e0b2da } #tiles-panel .tp-medal.wonder::after { content:'♜'; color:#e0b2da }
 #tiles-panel .tp-muted { color:#8f9bb0; font-size:12px; margin:4px 0 }

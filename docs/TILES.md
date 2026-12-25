@@ -4,6 +4,23 @@ The **Tiles** half of the Map / Tiles switch (top right of the map) shows the sl
 the painterly strategy-map style of the owner's reference (Andrej Karpathy's US demo, Nov 2026). All
 art is drawn in code (`src/hex/art.ts`); nothing is copied from any game. Built 27 Nov 2026.
 
+## Districts and sprawl (owner, 24 Dec 2026, latest)
+
+Owner: "make tile more detailed and playable on zoom and more civ 6 like with sprawl around districts in highly populated or
+influential places." The ground, colours, relief and woods are the ones the owner kept ("stick w current"); what is new:
+
+- **Cities in seven ages and six manners** (`src/hex/detail.ts`; taken back from the shelved set, slightly greyed). Tier is
+  against the towns of the same age.
+- **Districts on the tiles round a city** (`src/hex/sprawl.ts`): harbour, market, holy, campus, industry, camp, theatre, homes,
+  farms. How many: people, less before trams and cars; a capital or great city of its era one or two more. Never on
+  mountains, ice, another city or its districts. **They are pictures drawn by game rules, not findings about real quarters**; the panel
+  says so on every one. They give no yields, are not in Learn, and do not lift the rule that inferred historical districts are withheld.
+- **Roads** to each district, and between towns of one holder up to four tiles apart (from the classical age). The map's own
+  rivers show over the ground.
+- **Close up** (zoom 6 on) every picture is redrawn at twice the sharpness (`hd:` keys) with grass, stones, saplings and scree.
+- **In play:** armies hold a camp district better (x1.5) and other built districts a little (x1.2). `world.quarters` carries them.
+- Check: `node data/test-sprawl.mjs`. Pictures without a browser: `data/tile-picture.mjs` (a place and year, or `districts` / `cities`).
+
 ## Top bar (owner's pick, 27 Nov 2026: mockup A, switch at the top right)
 One row: brand, the **lens dropdown** (default Polities), then **Play** (Conquest), **Edit** and Help;
 **Map / Tiles** floats at the map's top right, below the edit toolbar when that is open. In Tiles the

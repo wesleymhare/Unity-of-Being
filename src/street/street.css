@@ -455,6 +455,7 @@
   #st-info .st-needs li { font-size: 9.5px; }
   #st-info .st-asks { flex-wrap: nowrap; margin: 6px 0 4px; overflow-x: auto; scrollbar-width: none; }
   #st-info .st-asks button { flex: 0 0 auto; }
+  #st-info .st-pair .st-asks { flex-wrap: wrap; }
   #st-info .st-pair { margin: 4px 0; padding: 5px 8px 1px; }
   #st-info .st-tip { display: none; }
   #street:has(#st-info:not([hidden])) #st-advice { display: none; }

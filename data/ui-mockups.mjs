@@ -179,6 +179,109 @@ SKIN['mix-drawer'] = async (phone) => {
     playEdit(20, H - 138, true); await miniMap(20, H - 296, 'ideologies-now');
   } else playEdit(PW - 190, 100);
 };
+// ---- Command × Dock, second round (owner, 24 Dec 2026): "dont mix dark blue and white like that again, jsut make a few new
+// cool sleek UoB layouts". Each one keeps to a single colour family (no white cards on a navy bar). The lenses are round crops of
+// their own map styles; the style of the lit lens sits right beside it. Styles listed first are the ones the owner picked.
+const THEMES = {
+  ember: { panel: 'rgba(30,24,20,.95)', edge: '#c98a3d', text: '#f4e8d4', mute: '#ab9a86', accent: '#e3a24c', onAccent: '#24180b', chip: 'rgba(227,162,76,.15)', topA: '#2b211a', topB: '#181310', topText: '#f4e8d4', sh: 'rgba(0,0,0,.55)', ages: ['#7a5230', '#8a4338', '#65653a', '#6b5a7a', '#4f6a66'], ageText: 'rgba(255,240,215,.92)' },
+  parchment: { panel: '#f5ecd8', edge: '#a07f4b', text: '#2c2216', mute: '#7b6a52', accent: '#b4532f', onAccent: '#fff4e6', chip: 'rgba(160,127,75,.18)', topA: '#4a3524', topB: '#33241a', topText: '#f5ecd8', sh: 'rgba(60,40,20,.38)', ages: ['#d2ad7c', '#d0907f', '#a7b890', '#97adbf', '#b8a3c6'], ageText: '#2c2216' },
+  moss: { panel: 'rgba(20,34,28,.95)', edge: '#b9a063', text: '#eef0e0', mute: '#9bb0a0', accent: '#c9b06a', onAccent: '#1a2316', chip: 'rgba(185,160,99,.16)', topA: '#1f3a2e', topB: '#142a21', topText: '#eef0e0', sh: 'rgba(0,0,0,.5)', ages: ['#6a5a3a', '#7a4a44', '#4b6a4a', '#46647a', '#6a5a7a'], ageText: 'rgba(245,247,230,.92)' },
+  graphite: { panel: 'rgba(24,27,31,.84)', edge: 'rgba(255,255,255,.16)', text: '#eceff1', mute: '#98a3ab', accent: '#4fd1c5', onAccent: '#0d2422', chip: 'rgba(79,209,197,.15)', topA: '#1b1e22', topB: '#14161a', topText: '#eceff1', sh: 'rgba(0,0,0,.5)', ages: ['#3a4a52', '#46404f', '#3c5249', '#3b4d63', '#4f4660'], ageText: 'rgba(236,239,241,.9)' },
+};
+const STYLES2 = { Polities: [['Painted', 'polities-b'], ['Classic', 'polities-now'], ['Atlas', 'polities-a']], Peoples: [['Watercolour', 'peoples-b'], ['Classic', 'peoples-now']], Societies: [['Transit', 'societies-c'], ['Classic', 'societies-now']], Ideologies: [['Stained glass', 'ideologies-c'], ['Classic', 'ideologies-now']], Worldviews: [['Printed', 'ideologies-a'], ['Classic', 'worldviews-now']], Biomes: [['Classic', 'biomes-now']] };
+let T = THEMES.ember;
+const tPanel = (x, y, pw, ph, r = 16) => card(x, y, pw, ph, r, T.panel, { edge: T.edge, shadow: T.sh });
+/** A lens as a round crop of its own map. */
+const disc = async (lens, x, y, r, on, label, size = 11.5) => { const name = STYLES2[lens][0][1]; if (on) { g.beginPath(); g.arc(x, y, r + 4, 0, TAU); g.fillStyle = T.accent; g.fill(); } g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); fill(await pic(name), x - r, y - r, r * 2, r * 2, 0.32, 0.4, 2.2); g.restore(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.strokeStyle = on ? T.panel : T.edge; g.lineWidth = on ? 2 : 1.2; g.stroke(); if (label) text(label, x, y + r + 13, `${on ? 800 : 600} ${size}px ${UI}`, on ? T.accent : T.text, 'center'); };
+const chip = (x, y, label, on, h = 30) => { const f = `${on ? 800 : 600} 13.5px ${UI}`, cw = wide(label, f) + 26; card(x, y, cw, h, h / 2, on ? T.accent : T.chip); text(label, x + cw / 2, y + h / 2, f, on ? T.onAccent : T.text, 'center'); return cw; };
+const tThumb = async (name, x, y, w, h, label, on) => { const img = await pic(name); card(x - 3, y - 3, w + 6, h + 6, 9, on ? T.accent : T.chip); g.save(); round(x, y, w, h, 6); g.clip(); fill(img, x, y, w, h, 0.32, 0.4, 1.6); g.restore(); text(label, x + w / 2, y + h + 15, `${on ? 800 : 600} 12.5px ${UI}`, on ? T.accent : T.text, 'center'); };
+const tPlay = (x, y, big) => { const w = big ? 208 : 178, h = big ? 54 : 46; card(x, y, w, h, h / 2, T.panel, { edge: T.edge, shadow: T.sh }); card(x + 4, y + 4, w / 2 - 6, h - 8, h / 2 - 4, T.accent); icon('play', x + 28, y + h / 2, 14, T.onAccent); text('Play', x + 44, y + h / 2, `800 15px ${UI}`, T.onAccent); icon('edit', x + w / 2 + 22, y + h / 2, 15, T.text, 2.4); text('Edit', x + w / 2 + 40, y + h / 2, `800 15px ${UI}`, T.text); };
+const tAges = (w, h, phone, thin) => { const tx = phone ? 10 : 20, tw = w - tx * 2, bh = thin ? 34 : phone ? 54 : 46, ty = h - bh - (thin ? 12 : 16); tPanel(tx, ty, tw, bh, bh / 2); const ix = tx + 14, iw = tw - 28, ih = bh - 16; [['Ancient', -3400, -500], ['Classical', -500, 500], ['Medieval', 500, 1450], ['Early modern', 1450, 1800], ['Modern', 1800, 2026]].forEach(([n, a0, b0], k) => { const x0 = place(a0, ix, iw), x1 = place(b0, ix, iw); card(x0 + 1, ty + 8, x1 - x0 - 2, ih, ih / 2, T.ages[k]); if (wide(n, `700 12.5px ${UI}`) < x1 - x0 - 10) text(n, (x0 + x1) / 2, ty + 8 + ih / 2, `700 12.5px ${UI}`, T.ageText, 'center'); }); const q = place(1250, ix, iw); g.beginPath(); g.moveTo(q, ty + 9); g.lineTo(q - 7, ty - 6); g.lineTo(q + 7, ty - 6); g.closePath(); g.fillStyle = T.accent; g.fill(); g.fillRect(q - 1, ty + 6, 2, ih + 4); };
+const tPlace = (x, y, pw, ph, phone) => { tPanel(x, y, pw, ph, 18); text(PLACE.name, x + 20, y + 30, '700 20px Georgia', T.text); text(PLACE.when, x + 20, y + 52, `600 13px ${UI}`, T.accent); g.fillStyle = T.edge; g.globalAlpha = 0.5; g.fillRect(x + 20, y + 66, pw - 40, 1); g.globalAlpha = 1; let yy = wrap(phone ? 'A patchwork of princes, bishops and free cities.' : PLACE.note, x + 20, y + 88, pw - 40, 20, `13.5px ${UI}`, T.mute) + 4; if (!phone) for (const [a1, b1] of PLACE.facts) { if (yy + 28 > y + ph) break; g.fillStyle = T.edge; g.globalAlpha = 0.25; g.fillRect(x + 20, yy - 8, pw - 40, 1); g.globalAlpha = 1; text(a1, x + 20, yy + 9, `13px ${UI}`, T.mute); text(b1, x + pw - 20, yy + 9, `700 13px ${UI}`, T.text, 'right'); yy += 32; } };
+const tMini = async (x, y, name) => { tPanel(x, y, 224, 144, 14); g.save(); round(x + 7, y + 7, 210, 130, 8); g.clip(); fill(await pic(name), x + 7, y + 7, 210, 130); g.restore(); g.strokeStyle = T.accent; g.lineWidth = 2; g.strokeRect(x + 57, y + 28, 110, 74); };
+/** Command's bar: modes as tabs either side of the year medallion. */
+const tTop = (w, phone, on, title = true) => {
+  const bh = phone ? 58 : 62, bar = g.createLinearGradient(0, 0, 0, bh); bar.addColorStop(0, T.topA); bar.addColorStop(1, T.topB); g.fillStyle = bar; g.fillRect(0, 0, w, bh); g.fillStyle = T.accent; g.fillRect(0, bh, w, 2);
+  const spots = phone ? [36, 92, 148, 242, 298, 354] : [w / 2 - 388, w / 2 - 262, w / 2 - 136, w / 2 + 136, w / 2 + 262, w / 2 + 388];
+  TOP.forEach(([n, i], k) => { const x = spots[k], sel = n === on, colour = sel ? T.topText : `${T.topText}b8`; if (sel) { round(x - (phone ? 27 : 58), 6, phone ? 54 : 116, bh - 12, 9); g.fillStyle = T.chip; g.fill(); g.fillStyle = T.accent; g.fillRect(x - (phone ? 20 : 44), bh - 5, phone ? 40 : 88, 3); }
+    if (phone) { icon(i, x, 22, 18, colour, 2); text(n, x, 44, `${sel ? 700 : 600} 10.5px ${UI}`, colour, 'center'); } else { const f = `${sel ? 700 : 600} 15.5px ${UI}`, tw = wide(n, f); icon(i, x - tw / 2 - 5, bh / 2, 17, colour, 2); text(n, x + 12, bh / 2, f, colour, 'center'); } });
+  if (!phone && title) { text('Unity of Being', 24, bh / 2, '700 21px Georgia', T.accent); icon('search', w - 74, bh / 2, 20, T.accent, 2.2); icon('help', w - 34, bh / 2, 19, T.accent, 2.2); }
+  medallion(w / 2, phone ? 62 : 66, phone ? 30 : 48, phone);
+};
+const medallion = (mx, my, r, phone) => { for (const [k, c] of [[r + 5, T.topB], [r + 3, T.accent], [r - 1, T.edge], [r - 3, T.topA]]) { g.beginPath(); g.arc(mx, my, k, 0, TAU); g.fillStyle = c; g.fill(); } text('1250', mx, my - (phone ? 2 : 4), `700 ${phone ? 18 : 29}px Georgia`, T.topText, 'center'); text('CE', mx, my + (phone ? 14 : 20), `700 ${phone ? 9 : 12}px ${UI}`, T.accent, 'center'); };
+const LENS_ICON = LENSES;
+
+/** D, Ember: a rail of round lenses down the left; the lit one opens its styles beside it. */
+SKIN['mix-ember'] = async (phone) => {
+  T = THEMES.ember; const w = phone ? PW : W, h = phone ? PH : H, lens = 'Polities'; fill(await pic('polities-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02); tTop(w, phone, 'Learn'); tAges(w, h, phone);
+  if (!phone) {
+    tPanel(18, 96, 88, 500, 44); for (const [i, l] of LENSES.entries()) await disc(l, 62, 142 + i * 80, 26, l === lens, l);
+    const fx = 118; tPanel(fx, 100, 372, 134, 18); g.beginPath(); g.moveTo(fx, 126); g.lineTo(fx - 11, 142); g.lineTo(fx, 158); g.fillStyle = T.panel; g.fill(); text(`Style of ${lens}`, fx + 20, 122, `700 13px ${UI}`, T.mute);
+    for (const [i, [n, p]] of STYLES2[lens].entries()) await tThumb(p, fx + 20 + i * 114, 138, 100, 62, n, i === 0);
+    tPlay(W - 202, 98); tPlace(W - 352, 160, 332, 352); await tMini(W - 244, H - 226, 'polities-b');
+  } else {
+    tPanel(8, 98, PW - 16, 80, 38); for (const [i, l] of LENSES.entries()) await disc(l, 8 + ((PW - 16) / 12) * (2 * i + 1), 128, 20, l === lens, l, 9.5);
+    tPanel(8, 188, PW - 16, 46, 23); text('Style', 24, 211, `700 12px ${UI}`, T.mute); let x = 68; for (const [i, [n]] of STYLES2[lens].entries()) x += chip(x, 196, n, i === 0) + 8;
+    tPlay(PW - 190, PH - 300); tPlace(8, PH - 242, PW - 16, 160, true);
+  }
+};
+
+/** E, Parchment: warm paper and one terracotta; a single dock pill holds the lenses and the style chips. */
+SKIN['mix-parchment'] = async (phone) => {
+  T = THEMES.parchment; const w = phone ? PW : W, h = phone ? PH : H, lens = 'Societies'; fill(await pic('societies-c'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02); tTop(w, phone, 'Learn'); tAges(w, h, phone);
+  if (!phone) {
+    tPanel(20, 98, 300, 48, 24); icon('search', 46, 122, 19, T.mute, 2.4); text('Find a place or people', 68, 122, `600 14.5px ${UI}`, T.mute);
+    tPlace(20, 162, 300, 340); tPlay(W - 200, 98);
+    const px = 270, py = H - 168, pw = W - 540; tPanel(px, py, pw, 86, 43);
+    const step = 78; for (const [i, l] of LENSES.entries()) await disc(l, px + 56 + i * step, py + 33, 26, l === lens, l);
+    const dx = px + 56 + 5 * step + 52; g.fillStyle = T.edge; g.globalAlpha = 0.5; g.fillRect(dx, py + 18, 1.5, 50); g.globalAlpha = 1; text('Style', dx + 22, py + 43, `700 12.5px ${UI}`, T.mute); let x = dx + 66; for (const [i, [n]] of STYLES2[lens].entries()) x += chip(x, py + 28, n, i === 0, 32) + 8;
+  } else {
+    tPanel(8, 98, 196, 44, 22); icon('search', 30, 120, 18, T.mute, 2.4); text('Find', 50, 120, `700 14px ${UI}`, T.mute); tPlay(PW - 190, 97);
+    tPanel(8, 152, PW - 16, 54, 27); text(PLACE.name, 24, 172, '700 15px Georgia', T.text); text(PLACE.when, 24, 192, `600 11.5px ${UI}`, T.accent);
+    tPanel(8, PH - 252, PW - 16, 82, 41); for (const [i, l] of LENSES.entries()) await disc(l, 8 + ((PW - 16) / 12) * (2 * i + 1), PH - 224, 20, l === lens, l, 9.5);
+    tPanel(8, PH - 160, PW - 16, 46, 23); text('Style', 24, PH - 137, `700 12px ${UI}`, T.mute); let x = 68; for (const [i, [n]] of STYLES2[lens].entries()) x += chip(x, PH - 152, n, i === 0) + 8;
+  }
+};
+
+/** F, Moss: one slim ribbon (modes left, year, lenses right), a style tab under it, the place on a sheet at the bottom. */
+SKIN['mix-moss'] = async (phone) => {
+  T = THEMES.moss; const w = phone ? PW : W, h = phone ? PH : H, lens = 'Peoples'; fill(await pic('peoples-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02); tAges(w, h, phone);
+  if (!phone) {
+    const bar = g.createLinearGradient(0, 0, 0, 62); bar.addColorStop(0, T.topA); bar.addColorStop(1, T.topB); g.fillStyle = bar; g.fillRect(0, 0, W, 62); g.fillStyle = T.accent; g.fillRect(0, 62, W, 2);
+    let x = 18; for (const [n, i] of TOP) { const f = `${n === 'Learn' ? 700 : 600} 14.5px ${UI}`, tw = wide(n, f) + 40; if (n === 'Learn') { card(x, 10, tw, 42, 12, T.chip); g.fillStyle = T.accent; g.fillRect(x + 12, 49, tw - 24, 3); } icon(i, x + 16, 31, 16, n === 'Learn' ? T.topText : `${T.topText}b0`, 2); text(n, x + 28 + (tw - 40) / 2 + 2, 31, f, n === 'Learn' ? T.topText : `${T.topText}b0`, 'center'); x += tw + 2; }
+    medallion(W / 2, 66, 48, false);
+    let lx = W / 2 + 84; for (const l of LENSES) { const on = l === lens, f = `${on ? 800 : 600} 14px ${UI}`, tw = wide(l, f) + 26; if (on) card(lx, 14, tw, 34, 17, T.accent); text(l, lx + tw / 2, 31, f, on ? T.onAccent : `${T.topText}c8`, 'center'); lx += tw + 4; }
+    let sx = W - 20; const row = STYLES2[lens]; const sw = 76 + row.reduce((a, [n]) => a + wide(n, `600 13.5px ${UI}`) + 34, 0); tPanel(W - sw - 20, 78, sw, 44, 22); text('Style', W - sw - 2, 100, `700 12.5px ${UI}`, T.mute); let cx = W - sw + 44; for (const [i, [n]] of row.entries()) cx += chip(cx, 85, n, i === 0, 30) + 8; void sx;
+    tPanel(20, H - 258, 560, 178, 20); text(PLACE.name, 42, H - 226, '700 21px Georgia', T.text); text(PLACE.when, 42, H - 202, `600 13px ${UI}`, T.accent); wrap(PLACE.note, 42, H - 170, 250, 20, `13px ${UI}`, T.mute);
+    PLACE.facts.forEach(([a1, b1], k) => { const fy = H - 228 + k * 34; g.fillStyle = T.edge; g.globalAlpha = 0.3; g.fillRect(320, fy - 12, 240, 1); g.globalAlpha = 1; text(a1, 320, fy + 5, `13px ${UI}`, T.mute); text(b1, 560, fy + 5, `700 13px ${UI}`, T.text, 'right'); });
+    tPlay(W - 232, H - 140, true);
+  } else {
+    tTop(PW, true, 'Learn');
+    tPanel(8, 98, PW - 16, 44, 22); let x = 22; for (const l of LENSES.slice(0, 4)) { const on = l === lens, f = `${on ? 800 : 600} 13px ${UI}`, tw = wide(l, f) + 22; if (on) card(x, 105, tw, 30, 15, T.accent); text(l, x + tw / 2, 120, f, on ? T.onAccent : T.text, 'center'); x += tw + 4; } text('›', PW - 24, 119, `800 20px ${UI}`, T.accent, 'center');
+    tPanel(8, 150, 250, 42, 21); text('Style', 22, 171, `700 12px ${UI}`, T.mute); let cx = 62; for (const [i, [n]] of STYLES2[lens].entries()) cx += chip(cx, 156, n, i === 0, 30) + 6;
+    tPlay(PW - 190, PH - 300); tPlace(8, PH - 242, PW - 16, 160, true);
+  }
+};
+
+/** G, Graphite: glass panels. Modes in a dock down the left, a lens bar across the top with its styles under it. */
+SKIN['mix-graphite'] = async (phone) => {
+  T = THEMES.graphite; const w = phone ? PW : W, h = phone ? PH : H, lens = 'Polities'; fill(await pic('polities-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02);
+  const year = (x, y) => { tPanel(x, y, 156, 56, 28); text('1250', x + 22, y + 28, '700 28px Georgia', T.text); text('CE', x + 100, y + 31, `700 13px ${UI}`, T.accent); };
+  const lensBar = (x, y, bw, small) => { tPanel(x, y, bw, small ? 44 : 50, small ? 22 : 25); let lx = x + 8; const gap = small ? 3 : 4; for (const l of LENSES.slice(0, small ? 4 : 6)) { const on = l === lens, f = `${on ? 800 : 600} ${small ? 12.5 : 14}px ${UI}`, tw = wide(l, f) + (small ? 18 : 28); if (on) card(lx, y + 6, tw, small ? 32 : 38, small ? 16 : 19, T.accent); text(l, lx + tw / 2, y + (small ? 22 : 25), f, on ? T.onAccent : T.text, 'center'); lx += tw + gap; } };
+  if (!phone) {
+    year(16, 16); lensBar((W - 700) / 2, 16, 700, false);
+    const row = STYLES2[lens], sw = 84 + row.reduce((a, [n]) => a + wide(n, `600 13.5px ${UI}`) + 34, 0); tPanel((W - sw) / 2, 76, sw, 42, 21); text('Style', (W - sw) / 2 + 20, 97, `700 12.5px ${UI}`, T.mute); let cx = (W - sw) / 2 + 64; for (const [i, [n]] of row.entries()) cx += chip(cx, 82, n, i === 0, 30) + 6;
+    tPlay(W - 202, 16); icon('search', W - 232, 44, 20, T.mute, 2.2);
+    tPanel(16, 96, 92, 6 * 66 + 18, 30); TOP.forEach(([n, i], k) => { const y = 112 + k * 66, on = n === 'Learn'; if (on) card(24, y - 6, 76, 58, 16, T.chip); if (on) { g.fillStyle = T.accent; g.fillRect(16, y + 6, 4, 30); } icon(i, 62, y + 12, 22, on ? T.accent : T.mute, 2); text(n, 62, y + 38, `${on ? 800 : 600} 11.5px ${UI}`, on ? T.text : T.mute, 'center'); });
+    tPlace(W - 346, 96, 330, 346); await tMini(W - 244, H - 170 - 44, 'polities-b'); tAges(W, H, false, true);
+  } else {
+    year(8, 12); tPanel(PW - 134, 12, 126, 56, 28); icon('search', PW - 100, 40, 18, T.mute, 2.2); icon('help', PW - 52, 40, 18, T.mute, 2.2);
+    lensBar(8, 76, PW - 16, true); tPanel(8, 128, 250, 42, 21); text('Style', 22, 149, `700 12px ${UI}`, T.mute); let cx = 62; for (const [i, [n]] of STYLES2[lens].entries()) cx += chip(cx, 134, n, i === 0, 30) + 6;
+    tPlay(PW - 190, PH - 340); tPlace(8, PH - 282, PW - 16, 150, true);
+    tPanel(8, PH - 124, PW - 16, 62, 31); TOP.forEach(([n, i], k) => { const x = 8 + ((PW - 16) / 12) * (2 * k + 1), on = n === 'Learn'; if (on) card(x - 25, PH - 118, 50, 50, 14, T.chip); icon(i, x, PH - 102, 18, on ? T.accent : T.mute, 2); text(n, x, PH - 78, `${on ? 800 : 600} 9.5px ${UI}`, on ? T.text : T.mute, 'center'); });
+    tAges(PW, PH, true, true);
+  }
+};
 const only = process.argv[2];
 for (const [name, draw] of Object.entries(SKIN)) {
   if (only && only !== name) continue;

@@ -30,6 +30,23 @@ instead of lenses, the year in its medallion) and its bottom ages bar, and diffe
 
 Not built. The style chooser that is built (`src/skins.ts`) is a small bar under the top bar, which works with any of them.
 
+The owner then said "set UI back to the OG" and asked what "UI" covered; the answer was that nothing was to be built from those
+three: the site keeps its original interface. They also disliked white cards on a dark-blue bar ("dont mix dark blue and
+white like that again"), so the three above are **dropped**.
+
+### Second round: four layouts, one colour family each (owner, 24 Dec 2026)
+
+Owner: "can u spring a few options based off the command / dock styles merged again ... just make a few new cool sleek UoB
+layouts". Lenses are round crops of their own map styles; the lit lens has its style choices beside it. Styles use the owner's
+picks (Worldviews as Printed). Not built; the site's interface is unchanged. `data/ui-mockups.mjs`, themes in `THEMES`.
+
+| Name | File | Colours | Layout |
+| :-- | :-- | :-- | :-- |
+| D, Ember | `ui-mix-ember.jpg` | warm charcoal, copper and gold | Command's bar; a rail of round lenses down the left, its styles opening beside the lit one |
+| E, Parchment | `ui-mix-parchment.jpg` | cream paper, brown bar, terracotta | one dock pill above the ages bar holding the lenses and the style chips; place card at the left |
+| F, Moss | `ui-mix-moss.jpg` | deep green and brass | one slim ribbon: modes left, year in the middle, lenses right; style tab under it; place sheet at the bottom |
+| G, Graphite | `ui-mix-graphite.jpg` | graphite glass and teal | modes in a dock down the left, lens bar across the top with styles under it, year top-left, thin ages bar |
+
 ## Learn's lenses (`docs/mockups/learn/`, side by side in `learn-1.jpg` and `learn-2.jpg`)
 
 Drawn from the site's own shapes and classes for 1250 CE. "Now" is a redrawing of today's look, not a screenshot.

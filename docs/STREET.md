@@ -36,6 +36,19 @@ screenshots). All models are ours, made in code. three.js (MIT) draws them; it l
 | `look.ts`, `view.ts` | light, camera, shadows, the surface shader, the thumbnails |
 | `ui.ts`, `street.css` | the bottom bar, cards, pointer, touch, keys, clock |
 
+## Generic Modern (owner, 25 Dec 2026, latest)
+
+Owner: "we shouldnt build any street places bc thats a LOT of cities, we can just do the packs. at launch we should just have a generic theme ...
+call that theme generic modern make some more, especially for like poorer parts of world and nst just american suburbs and also generic city
+towers". So: **no place packs and no hand-built real cities**; the launch theme is Generic Modern (style '', once called Today).
+
+New in `src/street/modern.ts`, all free, no country meant:
+- **Self-built homes** (zone 7, 8 looks): concrete frames with the next floor's bars showing, brick and block, tin and boards, walled compounds, stacked rooms.
+- **High-rise homes** (zone 8, 3 point blocks and 4 estates) and **Shops with homes above** (zone 9, 6 shuttered shophouses).
+- **Five city towers** in Offices: glass box, concrete fins, twin towers on a mall, round hotel, set-back spire.
+- **Things:** minibus stand, open-air market, petrol station, dirt pitch, water point, phone mast; a brick kiln among the workshops.
+In an older age or a pack's style the three zones take the look of Houses, Apartments and Shops. The town Street opens with shows all of them.
+
 ## One bar, the town card and the phone (24 Dec 2026)
 
 Owner, on the two bars as built: "also two bars is a bit much any way to ocnsende them into one? like maybe move the city stats

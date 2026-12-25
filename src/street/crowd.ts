@@ -195,7 +195,7 @@ export class Crowd {
     const home = this.town.buildings.get(p.home), late = hour > 21 || hour < 6, short = NEEDS.reduce((a, b) => (p.needs[a] <= p.needs[b] ? a : b));
     if (home && (late || (short === 'rest' && p.needs.rest < 0.5) || (short === 'wash' && p.needs.wash < 0.3) || this.r() < 0.08) && p.to !== home.id && this.enter(p, home)) { p.goal = 'Going home'; return; }
     const things = this.things(); if (things.length && this.r() < 0.35) for (let k = 0; k < 4; k++) { const t = things[Math.floor(this.r() * things.length)]; if ((t.use[3] === short || k > 1) && this.useThing(p, t.key)) { p.goal = 'Dropping in at the new house'; return; } }
-    const fits = (b: Building): boolean => { const it = item(b.item), r = role(it); return short === 'food' ? it.id === 'shops' || r === 'truck' : short === 'fun' ? it.serves === 'fun' : short === 'company' ? isOpen(b.item) || !!it.homes : true; };
+    const fits = (b: Building): boolean => { const it = item(b.item), r = role(it); return short === 'food' ? it.id === 'shops' || it.id === 'shophouses' || r === 'truck' : short === 'fun' ? it.serves === 'fun' : short === 'company' ? isOpen(b.item) || !!it.homes : true; };
     for (let k = 0; k < 18; k++) {
       const b = places[Math.floor(this.r() * places.length)];
       if (!b || b.id === p.to || (k < 14 && !fits(b)) || Math.abs(b.x - p.x) + Math.abs(b.y - p.z) > (k < 11 ? 9 : 26) || !this.enter(p, b)) continue;

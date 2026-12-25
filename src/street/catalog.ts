@@ -32,15 +32,21 @@ export const ITEMS: Item[] = [
   zone('Homes', 1, 'houses', 'Houses', '#a9c98a', 'Family houses with gardens.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `house${n}`), { homes: 4, power: 1, water: 1, styled: { east: { models: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `eastHouse${n}`) } } }),
   zone('Homes', 2, 'rows', 'Row houses', '#8fbf9a', 'Narrow town houses, two to a lot.', [0, 1, 2, 3].map((n) => `row${n}`), { homes: 10, power: 2, water: 2, styled: { east: { models: [0, 1, 2, 3].map((n) => `eastRow${n}`) } } }),
   zone('Homes', 3, 'flats', 'Apartments', '#7fae9a', 'Brick walk-ups, and long blocks where four lots are free.', [0, 1, 2, 3].map((n) => `flats${n}`), { styled: { east: { models: [0, 1, 2, 3].map((n) => `eastFlats${n}`) } }, big: ['slab0', 'slab1'], homes: 28, power: 4, water: 4 }),
+  zone('Homes', 7, 'selfbuilt', 'Self-built homes', '#c9a97a', 'Built a room at a time by the people in them: brick, block, tin and paint.', [0, 1, 2, 3, 4, 5, 6, 7].map((n) => `selfbuilt${n}`), { homes: 9, power: 1, water: 1, lot: 'none' }),
+  zone('Homes', 8, 'highrise', 'High-rise homes', '#6f9fa8', 'Tower blocks, and whole estates where four lots are free.', three('point'), { big: ['estate0', 'estate1', 'estate2', 'estate3'], homes: 46, power: 7, water: 6, lot: 'pave' }),
   zone('Commercial', 4, 'shops', 'Shops', '#8fb4cc', 'Corner shops and cafés, with an arcade where four lots are free.', [0, 1, 2, 3, 4].map((n) => `shop${n}`), { styled: { east: { models: [0, 1, 2, 3, 4].map((n) => `eastShop${n}`), big: ['bazaar'] } }, big: ['arcade'], jobs: 7, power: 2, water: 1, lot: 'pave' }),
-  zone('Commercial', 5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
-  zone('Industry', 6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', three('workshop'), { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
+  zone('Commercial', 9, 'shophouses', 'Shops with homes above', '#7fa6b8', 'A shutter at street level, signs, and three to six floors of flats.', [0, 1, 2, 3, 4, 5].map((n) => `shophouse${n}`), { jobs: 8, homes: 6, power: 3, water: 2, lot: 'pave' }),
+  zone('Commercial', 5, 'offices', 'Offices', '#b3a2cc', 'Office buildings, and towers where four lots are free.', three('office'), { big: ['tower0', 'tower1', 'cityTower0', 'cityTower1', 'cityTower2', 'cityTower3', 'cityTower4'], jobs: 24, power: 5, water: 2, lot: 'pave' }),
+  zone('Industry', 6, 'industry', 'Industry', '#d9bf7a', 'Workshops and factories. Keep them away from homes.', [...three('workshop'), 'brickKiln'], { big: ['factory0', 'factory1'], jobs: 14, power: 6, water: 3, lot: 'concrete' }),
   thing('Services', 'townHall', 'Town hall', 4000, 'The heart of the town. Everyone nearby is a little happier.', ['townHall'], 2, 'pave', { jobs: 30, power: 6, water: 3, upkeep: 40, serves: 'fun', reach: 14 }),
   thing('Services', 'school', 'College', 2600, 'Courses for homes nearby.', ['school'], 2, 'lawn', { jobs: 24, power: 5, water: 4, upkeep: 45, serves: 'learning', reach: 13 }),
   thing('Services', 'library', 'Library', 900, 'A smaller place to learn.', ['library'], 1, 'pave', { jobs: 6, power: 2, water: 1, upkeep: 14, serves: 'learning', reach: 8 }),
   thing('Services', 'clinic', 'Clinic', 3000, 'Health for homes nearby.', ['clinic'], 2, 'pave', { jobs: 36, power: 8, water: 6, upkeep: 55, serves: 'health', reach: 15 }),
   thing('Services', 'fireHouse', 'Fire house', 1500, 'Safety for homes nearby.', ['fireHouse'], 1, 'concrete', { jobs: 12, power: 3, water: 4, upkeep: 26, serves: 'safety', reach: 12 }),
   thing('Services', 'police', 'Police station', 1500, 'Safety for homes nearby.', ['police'], 1, 'concrete', { jobs: 14, power: 3, water: 1, upkeep: 28, serves: 'safety', reach: 12 }),
+  thing('Services', 'busStand', 'Minibus stand', 700, 'Leaves when it is full. Goes everywhere.', ['busStand'], 2, 'none', { jobs: 10, power: 1, upkeep: 8, serves: 'fun', reach: 12 }),
+  thing('Services', 'openMarket', 'Open-air market', 600, 'Nineteen stalls under bright cloth.', ['openMarket'], 2, 'none', { jobs: 22, upkeep: 6, serves: 'fun', reach: 11 }),
+  thing('Services', 'fuel', 'Petrol station', 650, 'Four pumps and a small shop.', ['fuel'], 1, 'concrete', { jobs: 5, power: 2, upkeep: 6 }),
   thing('Services', 'church', 'Church', 1800, 'A quiet landmark with a tall spire.', ['church'], 2, 'lawn', { jobs: 4, power: 2, water: 1, upkeep: 8, serves: 'fun', reach: 9 }),
   thing('Services', 'mosque', 'Mosque', 2200, 'A great dome, a minaret and a shady court.', ['mosque'], 2, 'pave', { pack: 'east', jobs: 6, power: 3, water: 3, upkeep: 12, serves: 'fun', reach: 12 }),
   thing('Services', 'blueChurch', 'Island church', 1100, 'Whitewash, a blue dome and two bells.', ['blueChurch'], 1, 'pave', { pack: 'east', jobs: 2, power: 1, upkeep: 5, serves: 'fun', reach: 9 }),
@@ -48,10 +54,13 @@ export const ITEMS: Item[] = [
   thing('Utilities', 'windmill', 'Wind turbine', 800, 'Clean power for about 40 houses.', ['windmill'], 1, 'lawn', { power: -40, upkeep: 6 }),
   thing('Utilities', 'powerHouse', 'Power station', 4200, 'A lot of power, but nobody wants to live next to it.', ['powerHouse'], 2, 'concrete', { power: -320, jobs: 20, water: 8, upkeep: 60 }),
   thing('Utilities', 'waterTower', 'Water tower', 700, 'Water for about 80 houses.', ['waterTower'], 1, 'lawn', { water: -80, power: 1, upkeep: 6 }),
+  thing('Utilities', 'standpipe', 'Water point', 220, 'Taps, a tank and a queue of cans. Water for about 25 homes.', ['standpipe'], 1, 'none', { water: -25, upkeep: 2, serves: 'health', reach: 5 }),
+  thing('Utilities', 'mast', 'Phone mast', 500, 'Signal for everyone, and a red light at night.', ['mast'], 1, 'none', { power: 1, upkeep: 4, serves: 'fun', reach: 10 }),
   thing('Utilities', 'recycling', 'Recycling yard', 900, 'Keeps the streets around it tidy.', ['recycling'], 1, 'concrete', { jobs: 6, power: 2, upkeep: 10, serves: 'health', reach: 9 }),
   thing('Parks', 'garden', 'Garden', 250, 'Flower beds and benches round a birdbath.', ['garden'], 1, 'lawn', { water: 1, upkeep: 3, serves: 'fun', reach: 6 }),
   thing('Parks', 'playground', 'Outdoor gym', 300, 'Bars, a rower and a bench press in the open air.', ['playground'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
   thing('Parks', 'court', 'Basketball court', 350, 'Two hoops and a bench.', ['court'], 1, 'lawn', { upkeep: 3, serves: 'fun', reach: 7 }),
+  thing('Parks', 'pitch', 'Dirt pitch', 200, 'Two goals and beaten earth. Always busy.', ['pitch'], 2, 'none', { upkeep: 1, serves: 'fun', reach: 10 }),
   thing('Parks', 'ballpark', 'Ball field', 1200, 'A diamond with stands and floodlights.', ['ballpark'], 2, 'lawn', { water: 2, power: 2, upkeep: 10, serves: 'fun', reach: 12 }),
   thing('City art', 'plaza', 'Fountain square', 1600, 'A paved square round a tiered fountain.', ['plaza'], 2, 'pave', { water: 4, upkeep: 10, serves: 'fun', reach: 11 }),
   thing('City art', 'truck', 'Food truck', 280, 'Lunch, parasols and painted paving.', ['truck'], 1, 'pave', { jobs: 2, power: 1, upkeep: 2, serves: 'fun', reach: 6 }),
@@ -79,8 +88,11 @@ for (const age of AGES) {
   for (const [id, z] of Object.entries(age.zones)) { const it = ITEMS.find((i) => i.id === id)!; (it.styled ??= {})[age.id] = { models: grown(age, id), big: z.big ? grown(age, id, true) : undefined, name: z.name, note: z.note }; }
   for (const [of, t] of Object.entries(age.things)) { const it = ITEMS.find((i) => i.id === of)!; ITEMS.push({ ...it, id: t.id, name: t.name, note: t.note, models: [t.id], styled: undefined, age: age.id, of, group: (t.group as Group) ?? it.group }); }
 }
+/** Generic Modern's extra zones, and the zone each becomes when a town is retold in an older age or a pack's style. */
+const LIKE: Record<string, string> = { selfbuilt: 'houses', highrise: 'flats', shophouses: 'shops' };
+for (const [id, near] of Object.entries(LIKE)) { const it = ITEMS.find((i) => i.id === id)!, like = ITEMS.find((i) => i.id === near)!; it.styled = Object.fromEntries(Object.entries(like.styled ?? {}).map(([k, v]) => [k, { ...v }])); }
 /** Today's things that an older age has no use for and no match of. */
-const MODERN = new Set(['recycling']);
+const MODERN = new Set(['recycling', 'standpipe', 'mast', 'busStand', 'openMarket', 'fuel', 'pitch', ...Object.keys(LIKE)]);
 /** How a thing looks and what it is called in a style: a pack's or an age's. */
 export const dressed = (it: Item, style: string): { models: string[]; big?: string[]; name: string; note: string } => { const s = it.styled?.[style]; return { models: s?.models ?? it.models, big: s ? s.big : it.big, name: s?.name ?? it.name, note: s?.note ?? it.note }; };
 /** Whether the bottom bar offers a thing in a style; `all` offers every age's. */

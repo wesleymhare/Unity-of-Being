@@ -1,6 +1,7 @@
 # PROGRESS
 
 ## Current
+- **25 Dec, Street's Generic Modern theme (committed, not pushed).** 27 new buildings and 6 new things from ordinary cities everywhere; no place packs any more (owner). [docs/STREET.md](docs/STREET.md), "Generic Modern".
 - **25 Dec, Painted lettering and borders (committed, not pushed).** Bowed Cinzel realms, Almendra towns, named seas, dotted watercolour borders: [docs/PAINTED.md](docs/PAINTED.md), "Lettering and borders".
 - **25 Dec, Tiles in 3D (committed, not pushed).** Real ground, forests, farms, rivers and cities close up, the map leaning as you zoom; city names in each polity's colours; the mini map draws the tiles' ground; Strategy's card no longer sits under the tile lenses. [docs/TILES.md](docs/TILES.md), "3D board". **Next: owner's word to publish; speed on a real phone.**
 - **25 Dec, third interface round.** The Biomes bar is now the same thin bar and ruler as the other modes, with a ruler of its own for deep time (`src/biomes-mode.ts`); Tile mode's lens names no longer touch on phones. Third round of style mockups, none built: [docs/MOCKUPS.md](docs/MOCKUPS.md), "Third round: grand strategy looks". Ideas, DLC, Street at launch and build packs: [a doc](https://claude.ai/artifact/UTJDQbmBVtnYcSDqQVT89y). Checked: types, build, hidden browser at 1280 and 390. The second interface round below is live (b846d91). Known failures, older: `test-history-eras`, and `test-tiles` (`research.json` and `city-tiles.json` against their inputs). **Next: owner picks styles and packs.**

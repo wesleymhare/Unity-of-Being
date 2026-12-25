@@ -49,7 +49,7 @@ const VIEWS: Record<Survey, [name: string, low: string, high: string, from: stri
 };
 const channels = (c: string): number[] => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const NEED_NAMES = { rest: 'Rest', food: 'Food', fun: 'Fun', company: 'Company', wash: 'Freshness' };
-const STYLES = [{ id: '', name: 'Today' }, ...AGES, ...PACKS];
+const STYLES = [{ id: '', name: 'Generic Modern' }, ...AGES, ...PACKS];
 
 let show: ((on: boolean, way: Way) => void) | null = null;
 export function showStreet(on: boolean, way: Way = 'edit'): void {

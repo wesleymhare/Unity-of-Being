@@ -8,6 +8,7 @@ import { MEDIEVAL } from './medieval.ts';
 import { MOVING } from './moving.ts';
 import { EARLY } from './early.ts';
 import { EAST } from './east.ts';
+import { MODERN } from './modern.ts';
 import { pieceModel } from './pieces.ts';
 import { Shape } from './shape.ts';
 
@@ -458,7 +459,7 @@ add('playground', 1, playground); add('garden', 1, garden); add('court', 1, cour
 /** Trees come in three shapes each. */
 for (const [name, draw] of Object.entries(nature)) for (let n = 0; n < 3; n++) add(`${name}${n}`, 1, draw);
 
-for (const [name, m] of [EAST, ANCIENT, MEDIEVAL, EARLY, INDUSTRIAL, MOVING].flatMap((set) => Object.entries(set))) MODELS[name] = m;
+for (const [name, m] of [EAST, MODERN, ANCIENT, MEDIEVAL, EARLY, INDUSTRIAL, MOVING].flatMap((set) => Object.entries(set))) MODELS[name] = m;
 
 const made = new Map<string, Shape>();
 export function model(name: string): Shape {

@@ -91,8 +91,9 @@ export class Town {
     put('townHall', 26, 30); put('plaza', 28, 30); put(east ? 'mosque' : 'church', 30, 30); put('library', 26, 33); put(east ? 'eastCourt' : 'statue', 27, 33); put('truck', 28, 33); put(east ? 'hammam' : 'garden', 29, 33);
     put('school', 19, 30); put('playground', 21, 31); put('court', 21, 30); put('clinic', 33, 33); put('fireHouse', 31, 33); put('police', 30, 33); put('ballpark', 13, 39); put('garden', 15, 39);
     for (const [x, y] of [[41, 23], [42, 25], [41, 27], [43, 28], [42, 21]]) put('windmill', x, y); put('waterTower', 40, 29); put('waterTower', 41, 30); put('waterTower', 11, 24); for (const y of [34, 38, 41]) put('powerHouse', 40, y); for (const [x, y] of [[40, 31], [42, 32], [11, 26], [10, 23], [11, 29], [41, 32], [10, 28], [40, 24], [8, 26], [8, 29], [43, 31]]) put('waterTower', x, y);
-    t.use('shops', box(19, 33, 24, 34)); t.use('offices', box(26, 34, 31, 37)); t.use('flats', box(26, 27, 31, 29)); t.use('flats', box(33, 27, 38, 28)); t.use('shops', box(33, 30, 38, 31)); t.use('rows', box(19, 27, 24, 29)); t.use('rows', box(19, 35, 24, 37));
-    t.use('houses', box(13, 22, 38, 25)); t.use('houses', box(13, 27, 17, 37)); t.use('houses', box(15, 40, 24, 43)); t.use('offices', box(33, 35, 38, 37)); t.use('industry', box(33, 39, 38, 43)); t.use('flats', box(26, 39, 31, 43));
+    const world = !style; // Generic Modern shows all its kinds of neighbourhood.
+    t.use('shops', box(19, 33, 24, 34)); t.use('offices', box(26, 34, 31, 37)); t.use('flats', box(26, 27, 31, 29)); t.use(world ? 'highrise' : 'flats', box(33, 27, 38, 28)); t.use(world ? 'shophouses' : 'shops', box(33, 30, 38, 31)); t.use('rows', box(19, 27, 24, 29)); t.use('rows', box(19, 35, 24, 37));
+    t.use('houses', box(13, 22, 38, 25)); t.use('houses', box(13, 27, 17, 37)); t.use(world ? 'selfbuilt' : 'houses', box(15, 40, 24, 43)); t.use('offices', box(33, 35, 38, 37)); t.use('industry', box(33, 39, 38, 43)); t.use('flats', box(26, 39, 31, 43));
     put('farm', 9, 40); for (const [id, y] of [['wheat', 34], ['greens', 36], ['vines', 38]] as const) t.use(id, box(8, y, 11, y + 1));
     for (let d = 0; d < 520; d++) t.step(true);
     // Yards in the middle of a block, too far from a street to grow, become greens.
@@ -228,7 +229,7 @@ export class Town {
       if (b.left > 0) continue;
       const it = item(b.item), k = this.scale(b, it), p = (it.power ?? 0) * k, w = (it.water ?? 0) * k;
       homes += (it.homes ?? 0) * k; jobs += (it.jobs ?? 0) * k; upkeep += it.upkeep ?? 0;
-      if (it.id === 'shops') shops += (it.jobs ?? 0) * k; else if (it.zone) work += (it.jobs ?? 0) * k;
+      if (it.id === 'shops' || it.id === 'shophouses') shops += (it.jobs ?? 0) * k; else if (it.zone) work += (it.jobs ?? 0) * k;
       if (p < 0) power[1] -= p; else power[0] += p;
       if (w < 0) water[1] -= w; else water[0] += w;
       if (it.serves) serving.push([b, it]);
@@ -288,7 +289,7 @@ export class Town {
     for (let n = 0; n < tries; n++) {
       const i = lots[Math.floor(hash(this.day, n, this.seed + 31) * lots.length)], x = i % SIZE, y = Math.floor(i / SIZE), it = zoneItem(this.zone[i]);
       if (this.cover[i]) continue;
-      const pull = it.homes ? t.want.homes : it.id === 'shops' ? t.want.shops : t.want.work;
+      const pull = it.id === 'shophouses' ? Math.max(t.want.shops, t.want.homes) : it.homes ? t.want.homes : it.id === 'shops' ? t.want.shops : t.want.work;
       // The first few settlers manage without power and water.
       if (!eager && !spare && t.people + t.jobs > 60) continue;
       if (!eager && hash(this.day, n, this.seed + 32) > pull * 0.9) continue;
@@ -327,7 +328,7 @@ export class Town {
     if (s?.v !== 1 || !(s.site in SITES) || !Array.isArray(s.trees) || !Array.isArray(s.buildings)) throw new Error('This is not a saved town');
     const t = new Town(s.site, Number(s.seed) || 1), known = new Set(ITEMS.map((i) => i.id));
     t.name = String(s.name).slice(0, 40); t.day = Number(s.day) || 0; t.money = Number(s.money) || 0; t.free = !!s.free; t.civic = Civic.load(s.civic); t.setAt = typeof s.place === 'string' ? s.place.slice(0, 60) : '';
-    t.ground = digits(s.ground, BRIDGE); t.zone = digits(s.zone, 6);
+    t.ground = digits(s.ground, BRIDGE); t.zone = digits(s.zone, 9);
     const wild = new Set<string>([...ITEMS.filter((i) => i.group === 'Nature').map((i) => i.id), 'snowPine']);
     for (const [i, kind] of s.trees) if (Number.isInteger(i) && i >= 0 && i < SIZE * SIZE && wild.has(kind)) t.trees.set(i, kind);
     for (const b of s.buildings) {

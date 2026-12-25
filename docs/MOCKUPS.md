@@ -4,6 +4,15 @@ Owner, 24 Dec 2026: "im not huge on the UoB curreent UI so make some mockups of 
 ways we could reskin each of the learn modes to look better". **Nothing here is built into the site.** Tile mode's
 interface stays as it is ("UI is perfect"). Build only what the owner picks.
 
+## Round 4 (owner, 25 Dec 2026, latest; pictures only)
+
+- **Resource icons for Tiles** ("alt of the tiles resources so we arent overtly copying civ, keep game colors per resource"): A cargo tags,
+  B goods standing on the land (Claude's pick: no badge at all), C merchant's stamps. All 48 resources in each.
+- **Biomes: climate and life** (`data/biomes-mockup.mjs`): relief with both layers at once. The soil's colour is the Koeppen class, what grows on
+  it is the ecoregion, a dark groove parts ecoregions and a pale line parts climates. Real data, India.
+- **Dynasties** (a possible new mode): a family on the painted map, its lives as bars on the time line, and one choice at a time. Real people, 1180.
+- Shelved for later (owner: "rest of styles we can hold for now"): every style in round 3 except the 3D Tiles, which is built.
+
 ## The interface (`docs/mockups/ui-*.jpg`, each shown wide and on a phone)
 
 | Name | Idea | Good for | Cost |

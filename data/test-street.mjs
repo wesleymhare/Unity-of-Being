@@ -213,4 +213,23 @@ assert.equal(item('road').name, 'Street');
   assert.equal(made.standing()[0].model, 'thing:sofa:6'); assert.ok(spans.pooltable);
   const turnedSofa = turned({ id: 'x', name: 'x', note: '', w: 2, d: 1, edits: [['i:0:0:0', 'sofa|0|6']] }, 1); assert.equal(turnedSofa.edits[0][1], 'sofa|1|6', 'paint survives a turn');
 }
+// People with each other, and with what is put down for them.
+{
+  const { SOCIALS, bondName } = await import('../src/street/crowd.ts'), bin = readFileSync('public/data/street/peds.bin'), cast = new Peds(JSON.parse(readFileSync('public/data/street/peds.json', 'utf8')), bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)).pack.peds;
+  const t = Town.sample('temperate', 4), c = new Crowd(t, cast, 40);
+  for (let i = 0; i < 300; i++) c.step(0.1, 14);
+  const [a, o] = c.peds.filter((p) => !p.indoors), beside = () => { for (const [p, x] of [[a, 28.5], [o, 28.62]]) Object.assign(p, { x, z: 32.5, path: [], wait: 30, indoors: false, act: 'stand' }); };
+  for (const what of Object.keys(SOCIALS)) {
+    beside(); const was = a.bonds.get(o.id) ?? 0; assert.ok(c.together(a.id, o.id, what), what);
+    for (let i = 0; i < 80 && a.with; i++) c.step(0.05, 14);
+    assert.ok(!a.with && a.goal.includes(o.name), `${what}: ${a.goal}`);
+    if (Math.abs(was) < 0.6) assert.ok(SOCIALS[what].bond > 0 ? a.bonds.get(o.id) > was : a.bonds.get(o.id) < was, `${what} changes how they stand`);
+  }
+  assert.equal(bondName(0.7), 'Good friend'); assert.equal(bondName(-0.5), 'Rival');
+  const free = []; for (let y = 24; y < 44 && !free.length; y++) for (let x = 14; x < 44 && !free.length; x++) if (t.open(x, y) && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => t.isRoad(x + dx, y + dy))) free.push([x, y]);
+  const [fx, fy] = free[0], key = `i:0:${fx * 8 + 3}:${fy * 8 + 3}`; assert.ok(t.build([[key, 'sofa|0']]));
+  const near = c.peds.find((p) => !p.indoors); Object.assign(near, { x: fx + 0.5, z: fy + 0.5, path: [], sent: false, with: null, place: '' });
+  assert.ok(c.notice(key), 'someone tries the new sofa'); assert.ok(c.peds.some((p) => p.place === key));
+  assert.ok(!c.notice('w:0:0:0:0'));
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

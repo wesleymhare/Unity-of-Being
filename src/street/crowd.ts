@@ -14,9 +14,20 @@ import { spanOf } from './pieces.ts';
 import type { Mover } from './traffic.ts';
 import { SIZE, WATER, inside, type Building, type Town } from './town.ts';
 
-export const NEEDS = ['rest', 'food', 'fun', 'company'] as const;
+export const NEEDS = ['rest', 'food', 'fun', 'company', 'wash'] as const;
 export type PedNeed = (typeof NEEDS)[number];
-type Act = 'stand' | 'wave' | 'sit' | 'talk' | 'phone' | 'dance' | 'work' | 'kneel' | 'sleep';
+type Act = 'stand' | 'wave' | 'sit' | 'talk' | 'phone' | 'dance' | 'work' | 'kneel' | 'sleep' | 'run';
+/** What one person can be asked to do with another: what each then does and says, and what it does to them both. */
+export const SOCIALS = {
+  chat: { name: 'Chat', acts: ['talk', 'talk'], says: ['Chatting with', 'Chatting with'], bond: 0.15, need: 'company', fill: 0.35, secs: 14 },
+  joke: { name: 'Tell a joke', acts: ['wave', 'talk'], says: ['Telling a joke to', 'Laughing with'], bond: 0.22, need: 'fun', fill: 0.3, secs: 9 },
+  dance: { name: 'Dance', acts: ['dance', 'dance'], says: ['Dancing with', 'Dancing with'], bond: 0.22, need: 'fun', fill: 0.4, secs: 16 },
+  wave: { name: 'Wave', acts: ['wave', 'wave'], says: ['Waving to', 'Waving to'], bond: 0.06, need: 'company', fill: 0.1, secs: 5 },
+  argue: { name: 'Argue', acts: ['work', 'work'], says: ['Arguing with', 'Arguing with'], bond: -0.35, need: 'company', fill: 0.05, secs: 10 },
+} as const;
+export type Social = keyof typeof SOCIALS;
+/** How two people stand with each other, from -1 to 1. */
+export const bondName = (b: number): string => (b >= 0.6 ? 'Good friend' : b >= 0.25 ? 'Friend' : b > -0.1 ? 'Acquaintance' : 'Rival');
 
 export interface Ped {
   id: number; look: number; name: string; x: number; z: number; /** Height of what it sits or lies on. */ y: number; turn: number; path: [number, number][];
@@ -24,6 +35,7 @@ export interface Ped {
   /** Building it is heading for or in. */ to: number; /** Told where to go by the player. */ sent: boolean;
   /** What it does on arriving, facing where, and at what height; `then` is how that reads on its card. */ act: Act; face: number | null; rise: number; then: string; /** It has arrived, and has nothing further to do but wait. */ there: boolean;
   /** The seat or hand-built thing it has taken, so that nobody else does. */ place: string;
+  /** What it is walking over to do, and with whom. */ with: { id: number; what: Social } | null; /** How it stands with others it has met, by their number. */ bonds: Map<number, number>;
   /** 0 to 1 each, 1 when it wants for nothing. */ needs: Record<PedNeed, number>; pace: number; dog: { kind: number; x: number; z: number; turn: number; gone: number } | null;
 }
 const SPEED = 0.15, SIDE = 0.41;
@@ -34,14 +46,21 @@ const FIELDS = new Set(['wheat', 'greens', 'vines']);
 /** Older places of those kinds that are buildings all the same. */
 const SHUT = new Set(['arena', 'castle', 'playhouse', 'station', 'ironMarket', 'palmHouse', 'bandstand']);
 /** What peds do with hand-built things: on it or in front of it, how high, and which need it fills. */
-const USE: Record<string, [act: Act, on: boolean, high: number, need: PedNeed, says: string]> = {
-  bed: ['sleep', true, 0.054, 'rest', 'Asleep'], sofa: ['sit', true, 0.014, 'rest', 'Resting on the sofa'], armchair: ['sit', true, 0.012, 'rest', 'Resting in the armchair'], chair: ['sit', true, 0.004, 'company', 'Sitting at the table'], cushions: ['sit', true, -0.008, 'company', 'Sitting on the cushions'], seat: ['sit', true, 0, 'fun', 'Sitting in the garden'], tub: ['sit', true, 0.004, 'fun', 'In the hot tub'],
-  couch: ['sit', true, 0.008, 'food', 'Lying at dinner'], bench: ['sit', true, 0.004, 'company', 'Sitting on the bench'], strawbed: ['sleep', true, 0.05, 'rest', 'Asleep'], fourposter: ['sleep', true, 0.054, 'rest', 'Asleep'], hearth: ['work', false, 0, 'food', 'Stirring the pot'], range: ['work', false, 0, 'food', 'Cooking'], loom: ['work', false, 0, 'fun', 'Weaving'], bureau: ['work', false, 0, 'fun', 'Writing a letter'], harpsichord: ['work', false, 0, 'fun', 'Playing the harpsichord'], gramophone: ['dance', false, 0, 'fun', 'Dancing to a record'],
-  stove: ['work', false, 0, 'food', 'Cooking'], fridge: ['work', false, 0, 'food', 'Looking for a snack'], counter: ['work', false, 0, 'food', 'Making lunch'], grill: ['work', false, 0, 'food', 'At the barbecue'], sink: ['work', false, 0, 'food', 'Washing up'], desk: ['work', false, 0, 'fun', 'At the desk'], shelf: ['work', false, 0, 'fun', 'Choosing a book'], tv: ['stand', false, 0, 'fun', 'Watching television'], rug: ['dance', true, 0.01, 'fun', 'Dancing'], blooms: ['kneel', false, 0, 'fun', 'Seeing to the flowers'],
+const USE: Record<string, [act: Act, on: boolean, high: number, need: PedNeed, says: string, at?: [across: number, ahead: number], inward?: boolean]> = {
+  bed: ['sleep', true, 0.054, 'rest', 'Asleep'], strawbed: ['sleep', true, 0.05, 'rest', 'Asleep'], fourposter: ['sleep', true, 0.054, 'rest', 'Asleep'],
+  sofa: ['sit', true, 0.014, 'rest', 'Resting on the sofa'], corner: ['sit', true, 0.014, 'rest', 'Lounging on the corner sofa', [0.025, -0.062]], armchair: ['sit', true, 0.012, 'rest', 'Resting in the armchair'], beanbag: ['sit', true, 0.002, 'rest', 'Sunk into the bean bag'],
+  chair: ['sit', true, 0.004, 'company', 'Sitting at the table'], cushions: ['sit', true, -0.008, 'company', 'Sitting on the cushions'], bench: ['sit', true, 0.004, 'company', 'Sitting on the bench'], couch: ['sit', true, 0.008, 'food', 'Lying at dinner'], stool: ['sit', true, 0.026, 'food', 'Having a coffee'],
+  table: ['work', false, 0, 'food', 'Laying the table'], dining: ['work', false, 0, 'food', 'Laying the table'], coffeetable: ['kneel', false, 0, 'company', 'Setting out the cups'],
+  stove: ['work', false, 0, 'food', 'Cooking'], range: ['work', false, 0, 'food', 'Cooking'], hearth: ['work', false, 0, 'food', 'Stirring the pot'], fridge: ['work', false, 0, 'food', 'Looking for a snack'], counter: ['work', false, 0, 'food', 'Making lunch'], island: ['work', false, 0, 'food', 'Chopping something'], grill: ['work', false, 0, 'food', 'At the barbecue'], sink: ['work', false, 0, 'wash', 'Washing up'],
+  shower: ['stand', true, 0.008, 'wash', 'In the shower'], bath: ['sit', true, 0.002, 'wash', 'Having a soak'], toilet: ['sit', true, 0.004, 'wash', 'In the loo'], washer: ['kneel', false, 0, 'wash', 'Doing the washing'], mirror: ['stand', false, 0, 'wash', 'Checking the mirror'], wardrobe: ['work', false, 0, 'wash', 'Choosing what to wear'], drawers: ['work', false, 0, 'wash', 'Looking for a sock'],
+  tv: ['stand', false, 0, 'fun', 'Watching television'], aquarium: ['stand', false, 0, 'fun', 'Watching the fish'], rug: ['dance', true, 0.01, 'fun', 'Dancing'], gramophone: ['dance', false, 0, 'fun', 'Dancing to a record'],
+  piano: ['sit', true, 0.008, 'fun', 'Playing the piano', [0, 0.042], true], harpsichord: ['work', false, 0, 'fun', 'Playing the harpsichord'], guitar: ['work', false, 0, 'fun', 'Strumming the guitar'], easel: ['work', false, 0, 'fun', 'Painting'], pooltable: ['work', false, 0, 'fun', 'Playing pool'], arcade: ['work', false, 0, 'fun', 'Playing the arcade machine'], treadmill: ['run', true, 0.024, 'fun', 'Getting some exercise'],
+  desk: ['work', false, 0, 'fun', 'At the desk'], bureau: ['work', false, 0, 'fun', 'Writing a letter'], loom: ['work', false, 0, 'fun', 'Weaving'], shelf: ['work', false, 0, 'fun', 'Choosing a book'], pot: ['work', false, 0, 'fun', 'Watering the plant'], chest: ['kneel', false, 0, 'fun', 'Rummaging in the chest'],
+  seat: ['sit', true, 0, 'fun', 'Sitting in the garden'], tub: ['sit', true, 0.004, 'fun', 'In the hot tub'], blooms: ['kneel', false, 0, 'fun', 'Seeing to the flowers'], draw: ['work', false, 0, 'food', 'Drawing water'], sundial: ['stand', false, 0, 'fun', 'Reading the sundial'], bust: ['stand', false, 0, 'fun', 'Admiring the bust'], car: ['kneel', false, 0, 'wash', 'Washing the car'],
 };
 /** Things that do not stand in the way. */
 const UNDERFOOT = new Set(['rug', 'lantern', 'standlamp', 'oillamp', 'candles', 'pergola']);
-const PASSABLE = /\|(door|glassdoor|gap|arch|planked|roundtop)$/, WIDE = new Set(['sofa', 'couch', 'bench']);
+const PASSABLE = /\|(door|glassdoor|gap|arch|planked|roundtop)$/, WIDE = new Set(['sofa', 'couch', 'bench', 'corner', 'pooltable', 'dining', 'table']);
 /** Which of the cast belong in a town of this style: its own age's people, or today's, with a pack's guests. */
 export const looksFor = (cast: PedMeta[], style: string): number[] => { const age = ageOf(style)?.id ?? null; return cast.map((_, i) => i).filter((i) => cast[i].era === age && (!cast[i].pack || cast[i].pack === style)); };
 export const isOpen = (id: string): boolean => role(item(id)) in OPEN && !SHUT.has(id);
@@ -131,7 +150,7 @@ export class Crowd {
     p.path = path; this.set(p);
     return true;
   }
-  private set(p: Ped): void { p.indoors = false; p.wait = 0; p.act = 'stand'; p.face = null; p.y = 0; p.rise = 0; p.place = ''; p.then = ''; p.there = false; }
+  private set(p: Ped): void { p.with = null; p.indoors = false; p.wait = 0; p.act = 'stand'; p.face = null; p.y = 0; p.rise = 0; p.place = ''; p.then = ''; p.there = false; }
   private taken(place: string): boolean { return this.peds.some((q) => q.place === place); }
   private enter(p: Ped, b: Building): boolean {
     const f = this.front(b); if (!f) return false;
@@ -161,15 +180,20 @@ export class Crowd {
     const { x, y } = parse(key), [id, q] = value.split('|'), use = USE[id]; if (!use || (this.cast[p.look].rolls && use[1] && id !== 'rug')) return false;
     const turn = (Number(q) * Math.PI) / 2, [w, d] = spanOf(id, Number(q)), cx = (x + w / 2) * CELL, cz = (y + d / 2) * CELL, fx = Math.sin(turn), fz = Math.cos(turn), allow = new Set<string>(); let gx = cx, gz = cz, place = key;
     if (this.taken(key)) { if (!WIDE.has(id) || this.taken(`${key}#`)) return false; place = `${key}#`; }
-    if (use[1]) { for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) allow.add(`${x + i},${y + j}`); if (WIDE.has(id)) { const o = place === key ? -0.045 : 0.045; gx += Math.cos(turn) * o; gz -= Math.sin(turn) * o; } } else { const off = ((Number(q) % 2 ? w : d) * CELL) / 2 + (id === 'tv' ? 0.16 : 0.03); gx += fx * off; gz += fz * off; }
+    // Where to be: on it (at its own spot, or side by side on a wide one), or in front of it (the second behind).
+    const second = place !== key, [across, ahead] = use[5] ?? [0, 0];
+    if (use[1]) {
+      for (let j = 0; j < d; j++) for (let i = 0; i < w; i++) allow.add(`${x + i},${y + j}`);
+      const o = across + (WIDE.has(id) ? (second ? 0.045 : -0.045) : 0); gx += Math.cos(turn) * o + fx * ahead; gz += fz * ahead - Math.sin(turn) * o;
+    } else { const off = ((Number(q) % 2 ? w : d) * CELL) / 2 + (id === 'tv' ? 0.16 : 0.03); gx += fx * (second ? -off : off); gz += fz * (second ? -off : off); }
     const road = this.nearRoad(gx, gz); if (!road || !this.go(p, { road, points: [[gx, gz]], allow, rooms: true })) return false;
-    Object.assign(p, { to: 0, act: use[0], face: use[1] ? turn : turn + Math.PI, rise: use[2], place, then: use[4] }); return true;
+    Object.assign(p, { to: 0, act: this.cast[p.look].rolls && (use[0] === 'dance' || use[0] === 'kneel' || use[0] === 'run') ? 'stand' : use[0], face: use[1] ? turn + (use[6] ? Math.PI : 0) : turn + (second ? 0 : Math.PI), rise: use[2], place, then: use[4] }); return true;
   }
   /** Where to next: wherever a ped is shortest of something, and home at night. */
   private plan(p: Ped, hour: number, places: Building[]): void {
     p.sent = false;
     const home = this.town.buildings.get(p.home), late = hour > 21 || hour < 6, short = NEEDS.reduce((a, b) => (p.needs[a] <= p.needs[b] ? a : b));
-    if (home && (late || (short === 'rest' && p.needs.rest < 0.5) || this.r() < 0.08) && p.to !== home.id && this.enter(p, home)) { p.goal = 'Going home'; return; }
+    if (home && (late || (short === 'rest' && p.needs.rest < 0.5) || (short === 'wash' && p.needs.wash < 0.3) || this.r() < 0.08) && p.to !== home.id && this.enter(p, home)) { p.goal = 'Going home'; return; }
     const things = this.things(); if (things.length && this.r() < 0.35) for (let k = 0; k < 4; k++) { const t = things[Math.floor(this.r() * things.length)]; if ((t.use[3] === short || k > 1) && this.useThing(p, t.key)) { p.goal = 'Dropping in at the new house'; return; } }
     const fits = (b: Building): boolean => { const it = item(b.item), r = role(it); return short === 'food' ? it.id === 'shops' || r === 'truck' : short === 'fun' ? it.serves === 'fun' : short === 'company' ? isOpen(b.item) || !!it.homes : true; };
     for (let k = 0; k < 18; k++) {
@@ -181,6 +205,39 @@ export class Crowd {
     p.wait = 4 + this.r() * 5; p.goal = 'Taking a break'; p.act = 'stand';
   }
   private fill(p: Ped, need: PedNeed, by: number): void { p.needs[need] = Math.min(1, p.needs[need] + by); }
+  private bond(a: Ped, b: Ped, by: number): void { const v = Math.max(-1, Math.min(1, (a.bonds.get(b.id) ?? 0) + by)); a.bonds.set(b.id, v); b.bonds.set(a.id, v); }
+  // ---- With each other -----------------------------------------------------------------------------------
+  /** Sends one person over to another to do something together; false when it cannot be done. */
+  together(id: number, other: number, what: Social): boolean {
+    const a = this.peds.find((q) => q.id === id), b = this.peds.find((q) => q.id === other); if (!a || !b || a === b || b.indoors) return false;
+    // The other waits where they are, and the first stops a step short of them.
+    if (b.path.length) Object.assign(b, { path: [], act: 'stand', y: 0, rise: 0, place: '', face: null });
+    b.with = null; b.there = true; b.wait = Math.max(b.wait, 45); b.goal = `Waiting for ${a.name}`;
+    const far = Math.hypot(a.x - b.x, a.z - b.z), k = far > 0.001 ? 0.085 / far : 0, spot: [number, number] = [b.x + (far > 0.001 ? (a.x - b.x) * k : 0.085), b.z + (a.z - b.z) * k];
+    const housed = this.town.made.has(Math.floor(a.x), Math.floor(a.z)) || this.town.made.has(Math.floor(b.x), Math.floor(b.z)), way = housed ? this.inside([a.x, a.z], spot, new Set([`${Math.floor(spot[0] * GRID)},${Math.floor(spot[1] * GRID)}`])) : null;
+    if (far < 0.1) { this.set(a); a.path = []; } else if (way) { this.set(a); a.path = way; } else if (far < 0.7) { this.set(a); a.path = [spot]; }
+    else { const road = this.nearRoad(spot[0], spot[1]); if (!road || !this.go(a, { road, points: [spot], rooms: true })) { b.wait = 2; return false; } }
+    a.with = { id: b.id, what }; a.to = 0; a.sent = true; a.goal = `Going over to ${b.name}`;
+    return true;
+  }
+  /** The two are face to face: do it. */
+  private share(a: Ped, b: Ped, what: Social): void {
+    const s = SOCIALS[what];
+    [a, b].forEach((p, i) => {
+      const o = i ? a : b, rolls = this.cast[p.look].rolls;
+      if (p.act !== 'sit' || what === 'dance') { p.act = rolls && s.acts[i] === 'dance' ? 'wave' : s.acts[i]; p.y = 0; p.rise = 0; p.place = ''; p.face = Math.atan2(o.x - p.x, o.z - p.z); }
+      p.with = null; p.path = []; p.there = true; p.wait = s.secs; p.goal = `${s.says[i]} ${o.name}`; this.fill(p, s.need, s.fill);
+    });
+    this.bond(a, b, s.bond);
+  }
+  /** Someone nearby comes to try a thing that has just been put down. */
+  notice(key: string): boolean {
+    const value = this.town.made.all.get(key); if (!value || !key.startsWith('i:0:') || !Object.prototype.hasOwnProperty.call(USE, value.split('|')[0])) return false;
+    const { x, y } = parse(key), tx = x * CELL, tz = y * CELL;
+    const near = this.peds.filter((p) => !p.indoors && !p.sent && !p.with && !p.place.startsWith('i:')).map((p) => [p, Math.hypot(p.x - tx, p.z - tz)] as const).filter(([, far]) => far < 8).sort((a, b) => a[1] - b[1]).slice(0, 5);
+    for (const [p] of near) if (this.useThing(p, key)) { p.sent = true; p.goal = 'Coming to try it out'; return true; }
+    return false;
+  }
   /** How many are out at an hour. */
   size(hour: number): number {
     const busy = hour < 5 ? 0.12 : hour < 8 ? 0.12 + ((hour - 5) / 3) * 0.88 : hour < 19 ? 1 : hour < 23 ? 1 - ((hour - 19) / 4) * 0.7 : 0.3 - (hour - 23) * 0.18;
@@ -198,7 +255,7 @@ export class Crowd {
         const b = homes[Math.floor(this.r() * homes.length)], f = this.front(b); if (!f) continue;
         const looks = looksFor(this.cast, this.town.style); if (!looks.length) break; const look = looks[Math.floor(this.r() * looks.length)], { names, old, rolls } = this.cast[look];
         const p: Ped = { id: this.next++, look, name: names[Math.floor(this.r() * names.length)], x: f.door[0], z: f.door[1], y: 0, turn: 0, path: [], wait: 0, indoors: false, walked: this.r(), home: b.id, goal: '', to: b.id, sent: false, act: 'stand', face: null, rise: 0, then: '', place: '', there: true,
-          needs: { rest: 0.6 + this.r() * 0.4, food: 0.3 + this.r() * 0.7, fun: 0.3 + this.r() * 0.7, company: 0.3 + this.r() * 0.7 }, pace: rolls ? 0.95 : old ? 0.72 : 0.9 + this.r() * 0.22, dog: !rolls && this.r() < 0.12 ? { kind: Math.floor(this.r() * 4), x: f.door[0], z: f.door[1], turn: 0, gone: 0 } : null };
+          needs: { rest: 0.6 + this.r() * 0.4, food: 0.3 + this.r() * 0.7, fun: 0.3 + this.r() * 0.7, company: 0.3 + this.r() * 0.7, wash: 0.4 + this.r() * 0.6 }, with: null, bonds: new Map(), pace: rolls ? 0.95 : old ? 0.72 : 0.9 + this.r() * 0.22, dog: !rolls && this.r() < 0.12 ? { kind: Math.floor(this.r() * 4), x: f.door[0], z: f.door[1], turn: 0, gone: 0 } : null };
         this.peds.push(p); this.plan(p, hour, places);
       }
       for (const p of this.peds) if (!p.path.length && p.wait <= 0) this.plan(p, hour, places);
@@ -209,10 +266,11 @@ export class Crowd {
     this.seen -= seconds; if (this.seen <= 0) {
       this.seen = 0.7; const idle = this.peds.filter((p) => !p.indoors && !p.path.length && p.wait > 2.5 && p.act !== 'sleep' && p.act !== 'work');
       for (const p of idle) { if (p.act === 'talk' || p.act === 'dance') continue; const q = idle.find((o) => o !== p && Math.hypot(o.x - p.x, o.z - p.z) < 0.3 && Math.hypot(o.x - p.x, o.z - p.z) > 0.03 && (p.act !== 'sit' || o.act === 'sit')); if (!q) continue;
-        for (const [a, o] of [[p, q], [q, p]]) { if (a.act !== 'sit') { a.act = 'talk'; a.face = Math.atan2(o.x - a.x, o.z - a.z); } a.goal = `Chatting with ${o.name}`; this.fill(a, 'company', 0.25); } }
+        for (const [a, o] of [[p, q], [q, p]]) { if (a.act !== 'sit') { a.act = 'talk'; a.face = Math.atan2(o.x - a.x, o.z - a.z); } a.goal = `Chatting with ${o.name}`; this.fill(a, 'company', 0.25); }
+        this.bond(p, q, 0.06); }
     }
     for (const p of this.peds) {
-      for (const n of NEEDS) p.needs[n] = Math.max(0, p.needs[n] - seconds * { rest: 0.0022, food: 0.004, fun: 0.0045, company: 0.004 }[n]);
+      for (const n of NEEDS) p.needs[n] = Math.max(0, p.needs[n] - seconds * { rest: 0.0022, food: 0.004, fun: 0.0045, company: 0.004, wash: 0.003 }[n]);
       if (p.dog && !p.indoors) { const d = p.dog, bx = p.x - Math.sin(p.turn) * 0.05 + Math.cos(p.turn) * 0.06, bz = p.z - Math.cos(p.turn) * 0.05 - Math.sin(p.turn) * 0.06, gx = bx - d.x, gz = bz - d.z, far = Math.hypot(gx, gz); if (far > 1) { d.x = bx; d.z = bz; } else if (far > 0.018) { const move = Math.min(far, seconds * Math.max(0.1, far * 3.4)); d.x += (gx / far) * move; d.z += (gz / far) * move; d.gone += move; const aim = p.path.length ? p.turn : Math.atan2(gx, gz); let by = aim - d.turn; by -= Math.round(by / (Math.PI * 2)) * Math.PI * 2; d.turn += by * Math.min(1, seconds * 7); } }
       if (!p.path.length && p.face !== null) { let by = p.face - p.turn; by -= Math.round(by / (Math.PI * 2)) * Math.PI * 2; p.turn += by * Math.min(1, seconds * 8); }
       if (p.wait > 0) { p.wait -= seconds; if (p.wait <= 0 && p.indoors) p.indoors = false; continue; }
@@ -226,10 +284,11 @@ export class Crowd {
       }
       if (p.path.length) continue;
       p.there = true;
+      if (p.with) { const o = this.peds.find((q) => q.id === p.with!.id); if (o && !o.indoors && Math.hypot(o.x - p.x, o.z - p.z) < 0.35) this.share(p, o, p.with.what); else { p.with = null; p.sent = false; p.wait = 1; } continue; }
       const b = this.town.buildings.get(p.to), it = b && item(b.item), open = b && isOpen(b.item); p.y = p.rise;
       if (p.place.startsWith('i:')) { const use = USE[this.town.made.all.get(p.place.replace('#', ''))?.split('|')[0] ?? '']; p.wait = p.sent ? 30 : 18 + this.r() * 20; p.goal = p.then; if (use) this.fill(p, use[3], 0.5); }
       else if (p.sent) { p.wait = 25; p.goal = 'Waiting here'; }
-      else if (b && !open) { p.indoors = true; p.wait = 8 + this.r() * 22; p.goal = b.id === p.home ? 'At home' : it!.homes ? 'With friends' : it!.id === 'shops' ? 'In the shops' : it!.zone ? 'At work' : `In the ${this.called(b)}`; this.fill(p, b.id === p.home ? 'rest' : it!.id === 'shops' ? 'food' : it!.homes ? 'company' : 'fun', b.id === p.home ? 0.8 : 0.5); }
+      else if (b && !open) { p.indoors = true; p.wait = 8 + this.r() * 22; p.goal = b.id === p.home ? 'At home' : it!.homes ? 'With friends' : it!.id === 'shops' ? 'In the shops' : it!.zone ? 'At work' : `In the ${this.called(b)}`; this.fill(p, b.id === p.home ? 'rest' : it!.id === 'shops' ? 'food' : it!.homes ? 'company' : 'fun', b.id === p.home ? 0.8 : 0.5); if (b.id === p.home) this.fill(p, 'wash', 0.7); }
       else { p.wait = (p.act === 'sit' ? 28 : 16) + this.r() * 26; p.goal = p.then || (b && FIELDS.has(b.item) ? 'Working in the fields' : b ? `Enjoying the ${this.called(b)}` : 'Looking around'); if (b) { this.fill(p, 'fun', 0.35); if (role(it!) === 'truck') this.fill(p, 'food', 0.6); } }
     }
   }
@@ -247,9 +306,17 @@ export class Crowd {
     p.to = b?.id ?? 0; p.sent = true; p.goal = 'On the way'; return true;
   }
   /** What the player asks of a ped there and then: go home, find a seat, dance or wave. */
-  tell(id: number, what: 'home' | 'sit' | 'dance' | 'wave'): boolean {
+  tell(id: number, what: 'home' | 'sit' | 'dance' | 'wave' | 'use'): boolean {
     const p = this.peds.find((q) => q.id === id); if (!p) return false;
+    p.with = null;
     if (what === 'dance' || what === 'wave') { if (p.indoors) return false; if (p.act !== 'sit' || p.path.length) this.set(p); else p.y = 0; Object.assign(p, { path: [], act: this.cast[p.look].rolls ? 'wave' : what, wait: what === 'wave' ? 5 : 16, there: true, goal: what === 'wave' ? 'Waving' : 'Dancing', place: '' }); this.fill(p, 'fun', 0.3); return true; }
+    // The nearest hand-built thing that answers what they are short of.
+    if (what === 'use') {
+      const short = NEEDS.reduce((a, b) => (p.needs[a] <= p.needs[b] ? a : b)), far = (key: string): number => { const q = parse(key); return Math.hypot(q.x * CELL - p.x, q.y * CELL - p.z); };
+      const near = this.things().filter((t) => far(t.key) < 12).sort((a, b) => Number(b.use[3] === short) - Number(a.use[3] === short) || far(a.key) - far(b.key)).slice(0, 8);
+      for (const t of near) if (this.useThing(p, t.key)) { p.sent = true; p.goal = 'On the way'; return true; }
+      return false;
+    }
     if (what === 'home') { const home = this.town.buildings.get(p.home); if (!home || !this.enter(p, home)) return false; p.sent = false; p.goal = 'Going home'; return true; }
     if (this.cast[p.look].rolls) return false;
     const near = [...this.town.buildings.values()].filter((b) => b.left <= 0 && isOpen(b.item) && model(b.model).seats.length).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.z) - Math.hypot(b.x - p.x, b.y - p.z)).slice(0, 6);
@@ -261,7 +328,7 @@ export class Crowd {
     const beat = (seconds: number): number => Math.floor(p.wait / seconds) + p.id;
     switch (p.act) {
       case 'sit': return 'c'; case 'sleep': return 'l'; case 'kneel': return 'k'; case 'phone': return 'p';
-      case 'wave': return beat(0.5) % 2 ? 'v' : 's'; case 'work': return beat(0.9) % 2 ? 'u' : 's'; case 'dance': return beat(0.42) % 2 ? 'd' : 'e'; case 'talk': return ['s', 't', 's', 'v'][beat(1.3) % 4];
+      case 'wave': return beat(0.5) % 2 ? 'v' : 's'; case 'run': return String(Math.floor(p.wait * 14) % WALK); case 'work': return beat(0.9) % 2 ? 'u' : 's'; case 'dance': return beat(0.42) % 2 ? 'd' : 'e'; case 'talk': return ['s', 't', 's', 'v'][beat(1.3) % 4];
       default: return beat(2.5) % 3 === 0 ? 't' : 's';
     }
   }

@@ -106,8 +106,16 @@ Other parts of the world are the obvious next step, one file each like `medieval
 
 - **Traffic** (`traffic.ts`): keeps right, follows, gives way at junctions and to people, thins out at night. Cars, vans, a bus and
   bicycles; carts, riders, coaches, cabs and an omnibus in the older ages. Pigeons on the squares.
-- **People** have four needs (rest, food, fun, company) and go where they are short. They sit on benches, chat, dance, garden, walk
-  dogs and use the furniture of hand-built houses, going in by a door. Their card shows the needs, and asks: go home, sit, dance, wave.
+- **People** have five needs (rest, food, fun, company, freshness) and go where they are short. They sit on benches, chat, dance,
+  garden, walk dogs and use the furniture of hand-built houses, going in by a door. Their card shows the needs, and asks: go home,
+  use something (when anything is hand-built), sit, dance, wave.
+- **With each other** (25 Dec 2026, owner: "character interaction wtih each other and builds and furniture"): pick someone, then
+  click another person or one of the names under Nearby: chat, tell a joke, dance, wave, argue. The first walks over and both do it.
+  Each meeting moves how they stand (rival, acquaintance, friend, good friend), shown on the card. Idle people who fall to talking
+  grow friendlier too. Bonds last only while those two are about: they are not saved.
+- **With what is built:** every piece of indoor furniture that can be used has a use (`USE` in `crowd.ts`), and when something is
+  put down up to three people nearby come to try it. Ground floor only: nobody climbs the stairs yet.
+- On a phone the card is a low sheet at the bottom, so the person stays in sight.
 
 ## The rest of the interface
 
@@ -158,4 +166,4 @@ pixels wide. It touches none of the owner's browsers. Serve `.mjs` as JavaScript
 ## Next
 
 - The owner looks at the one bar, the town card and the phone layout. Claude has only pictured them with a hidden browser.
-- Not built: people upstairs, slopes, ages outside Europe and the Mediterranean, and a town that changes its city on the map.
+- Not built: people climbing to upper floors, slopes, ages outside Europe and the Mediterranean, and a town that changes its city on the map.

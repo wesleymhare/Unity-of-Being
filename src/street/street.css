@@ -250,7 +250,7 @@
 #street #st-tabs button:is([aria-pressed="true"], [aria-expanded="true"]) { border: 2px solid #ffffff; background: var(--teal); color: #ffffff; }
 #st-tabs #st-civic sup { top: -3px; right: -3px; }
 .st-watch-on #st-bottom { bottom: 112px; }
-.st-watch-on #st-info { top: 62px; max-height: calc(100% - 280px); }
+.st-watch-on #st-info { top: 62px; max-height: calc(100% - 140px); }
 .st-watch-on #st-tray { max-width: max(320px, min(600px, 100% - 680px)); min-width: 0; }
 
 /* ---- The card over a tile ---- */
@@ -300,6 +300,13 @@
 .st-needs i { display: block; height: 7px; margin-top: 2px; overflow: hidden; border-radius: 4px; background: #dbe3e9; }
 .st-needs b { display: block; height: 100%; border-radius: 4px; }
 .st-asks { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 8px; }
+/* The two picked, and who the first one knows. */
+.st-pair { margin: 8px 0; padding: 8px 9px 0; border-radius: 9px; background: var(--deep); }
+.st-pair > span { margin-left: 6px; color: var(--soft); font-size: 11.5px; }
+.st-pair .st-asks { margin: 7px 0; }
+.st-bonds { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 8px; }
+.st-bonds span { padding: 1px 7px; border-radius: 8px; background: #e3f3d9; font-size: 11px; }
+.st-bonds span.st-rival { background: #fbe0d8; }
 .st-asks button { height: 28px !important; margin: 0 !important; padding: 0 9px !important; border: 1px solid var(--edge); border-radius: 9px; background: #ffffff; font-size: 12px !important; }
 .st-asks button:hover { border-color: var(--teal); }
 #street #st-follow[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #ffffff; }
@@ -439,7 +446,18 @@
   /* The toast gives way to the card and its sheets. */
   #street:has(#st-town:not(.st-folded)) #st-advice, #street:has(#st-cheat:not([hidden])) #st-advice { display: none; }
   #st-hints { width: 232px; }
-  #st-info { top: 58px; width: 210px; max-height: calc(100% - 240px); }
+  /* A person or a building: a low sheet, so that they stay in sight above it. */
+  #st-info, .st-watch-on #st-info { top: auto; bottom: 122px; left: 6px; right: 6px; width: auto; max-height: 40%; padding: 9px 10px; }
+  .st-watch-on #st-info { bottom: 58px; }
+  #st-info .st-face { margin-bottom: 4px; }
+  #st-info .st-face img { width: 40px; height: 40px; }
+  #st-info .st-needs { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 4px 0; }
+  #st-info .st-needs li { font-size: 9.5px; }
+  #st-info .st-asks { flex-wrap: nowrap; margin: 6px 0 4px; overflow-x: auto; scrollbar-width: none; }
+  #st-info .st-asks button { flex: 0 0 auto; }
+  #st-info .st-pair { margin: 4px 0; padding: 5px 8px 1px; }
+  #st-info .st-tip { display: none; }
+  #street:has(#st-info:not([hidden])) #st-advice { display: none; }
   #st-advice { top: 58px; left: 50%; right: auto; max-width: calc(100% - 20px); transform: translateX(-50%); }
 
   /* Watching: one row at the bottom, the money and the people who are out. */

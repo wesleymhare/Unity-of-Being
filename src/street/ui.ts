@@ -2,7 +2,7 @@
 import './street.css';
 import { AGES, ageOf } from './ages.ts';
 import { GROUPS, ITEMS, SITES, ZONED, dressed, item, offered, role, type Group, type Item, type Site } from './catalog.ts';
-import { Crowd, NEEDS, looksFor, type Ped } from './crowd.ts';
+import { Crowd, NEEDS, looksFor, type Ped, SOCIALS, bondName, type Social } from './crowd.ts';
 import { daylight } from './look.ts';
 import { CELL, GRID, STOREY, STOREYS, parse, type Edit, type Show } from './made.ts';
 import { PACKS, owns, packOf, redeem } from './packs.ts';
@@ -48,7 +48,7 @@ const VIEWS: Record<Survey, [name: string, low: string, high: string, from: stri
   fun: ['Fun', 'None', 'Close by', '#e9e4d6', '#f0952a'], smoke: ['Smoke', 'Clear', 'Thick', '#d3ecd9', '#7a5a4a'], streets: ['Room to grow', 'Too far', 'By a street', '#e0705c', '#5fc84a'],
 };
 const channels = (c: string): number[] => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
-const NEED_NAMES = { rest: 'Rest', food: 'Food', fun: 'Fun', company: 'Company' };
+const NEED_NAMES = { rest: 'Rest', food: 'Food', fun: 'Fun', company: 'Company', wash: 'Freshness' };
 const STYLES = [{ id: '', name: 'Today' }, ...AGES, ...PACKS];
 
 let show: ((on: boolean, way: Way) => void) | null = null;
@@ -403,12 +403,21 @@ function build(): (on: boolean, way: Way) => void {
     peds = new Peds(pack, data); view.cast(peds, picture); gather(); if (mode === 'people') chooseMode('people');
   }
   const pedNow = (): Ped | undefined => crowd?.peds.find((p) => p.id === picked);
-  function meet(id: number | null): void { picked = id; following = false; shownPed = ''; if (id !== null) { chosen = null; info.dataset.shown = ''; } else if (chosen === null) info.hidden = true; pedCard(); }
+  /** The second person tapped while one is picked: what the two can do together is offered. */
+  let beside: number | null = null;
+  function meet(id: number | null): void { picked = id; beside = null; following = false; shownPed = ''; if (id !== null) { chosen = null; info.dataset.shown = ''; } else if (chosen === null) info.hidden = true; pedCard(); }
   function pedCard(): void {
     const p = pedNow(); if (!p) { if (picked !== null) { picked = null; following = false; info.hidden = true; } return; }
-    const now = `${p.id}|${p.goal}|${following}|${NEEDS.map((n) => Math.round(p.needs[n] * 20))}`, rolls = peds!.pack.peds[p.look].rolls; if (now === shownPed) return; shownPed = now;
+    const other = crowd!.peds.find((q) => q.id === beside);
+    // People close by, so that nobody has to hit a small figure to do something with them.
+    const close = other || p.indoors ? [] : crowd!.peds.filter((q) => q !== p && !q.indoors && Math.hypot(q.x - p.x, q.z - p.z) < 3).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z)).slice(0, 3);
+    const now = `${p.id}|${p.goal}|${following}|${NEEDS.map((n) => Math.round(p.needs[n] * 20))}|${other?.id}|${close.map((q) => q.id)}|${[...p.bonds.values()].map((v) => v.toFixed(1))}`, rolls = peds!.pack.peds[p.look].rolls; if (now === shownPed) return; shownPed = now;
+    // Those this one knows who are still about, the closest first.
+    const known = [...p.bonds].map(([id, v]) => [crowd!.peds.find((q) => q.id === id)?.name, v] as const).filter((k): k is [string, number] => !!k[0]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3);
+    const bonds = known.length ? `<p class="st-bonds">${known.map(([name, v]) => `<span class="${v < -0.1 ? 'st-rival' : ''}">${name} · ${bondName(v).toLowerCase()}</span>`).join('')}</p>` : '';
+    const pair = other ? `<div class="st-pair"><b>With ${other.name}</b><span>${bondName(p.bonds.get(other.id) ?? 0)}</span><div class="st-asks">${(Object.keys(SOCIALS) as Social[]).filter((w) => !(rolls && w === 'dance')).map((w) => `<button type="button" data-social="${w}">${SOCIALS[w].name}</button>`).join('')}<button type="button" id="st-other">Meet ${other.name}</button></div></div>` : close.length ? `<div class="st-pair"><b>Nearby</b><div class="st-asks">${close.map((q) => `<button type="button" data-beside="${q.id}">${q.name}</button>`).join('')}</div></div>` : '';
     info.hidden = false;
-    info.innerHTML = `<button type="button" class="st-close" aria-label="Close">×</button><div class="st-face"><img src="${face(p.look)}" alt=""><div><h3>${p.name}</h3><p>${escape(p.goal || 'Out and about')}</p></div></div><ul class="st-needs">${NEEDS.map((n) => `<li><span>${NEED_NAMES[n]}</span><i><b style="width:${Math.round(p.needs[n] * 100)}%;background:${p.needs[n] > 0.5 ? '#5fc84a' : p.needs[n] > 0.25 ? '#ffc23a' : '#ff7a5c'}"></b></i></li>`).join('')}</ul><div class="st-asks">${[['home', 'Go home'], ...(rolls ? [] : [['sit', 'Sit down'], ['dance', 'Dance']]), ['wave', 'Wave']].map(([id, name]) => `<button type="button" data-ask="${id}">${name}</button>`).join('')}<button type="button" id="st-follow" aria-pressed="${following}">Follow</button></div><p class="st-tip">Or click the ground, a building or furniture to send ${p.name} there${p.dog ? ', dog and all' : ''}.</p>`;
+    info.innerHTML = `<button type="button" class="st-close" aria-label="Close">×</button><div class="st-face"><img src="${face(p.look)}" alt=""><div><h3>${p.name}</h3><p>${escape(p.goal || 'Out and about')}</p></div></div><ul class="st-needs">${NEEDS.map((n) => `<li><span>${NEED_NAMES[n]}</span><i><b style="width:${Math.round(p.needs[n] * 100)}%;background:${p.needs[n] > 0.5 ? '#5fc84a' : p.needs[n] > 0.25 ? '#ffc23a' : '#ff7a5c'}"></b></i></li>`).join('')}</ul><div class="st-asks">${[['home', 'Go home'], ...([...town.made.all.keys()].some((k) => k.startsWith('i:0:')) ? [['use', 'Use something']] : []), ...(rolls ? [] : [['sit', 'Sit down'], ['dance', 'Dance']]), ['wave', 'Wave']].map(([id, name]) => `<button type="button" data-ask="${id}">${name}</button>`).join('')}<button type="button" id="st-follow" aria-pressed="${following}">Follow</button></div>${pair}${bonds}<p class="st-tip">Click a spot, a building or furniture to send ${p.name} there${p.dog ? ', dog and all' : ''}; click someone else to do something together.</p>`;
   }
   /** People mode: everyone who is out, by name. */
   function list(): void {
@@ -571,6 +580,9 @@ function build(): (on: boolean, way: Way) => void {
     const b = (e.target as Element).closest('button'); if (!b) return;
     if (b.dataset.ask && picked !== null) { const p = pedNow(); if (p && !crowd!.tell(p.id, b.dataset.ask as 'home')) tell(`${p.name} cannot do that right now`); shownPed = ''; pedCard(); return; }
     if (b.id === 'st-follow') { following = !following; pedCard(); return; }
+    if (b.id === 'st-other' && beside !== null) { meet(beside); return; }
+    if (b.dataset.beside) { beside = Number(b.dataset.beside); shownPed = ''; pedCard(); return; }
+    if (b.dataset.social && picked !== null && beside !== null) { const p = pedNow(), other = crowd!.peds.find((q) => q.id === beside); if (p && other && !crowd!.together(p.id, other.id, b.dataset.social as Social)) tell(`${p.name} cannot get to ${other.name} right now`); shownPed = ''; pedCard(); return; }
     if (b.id === 'st-raze') { const it = chosen === null ? undefined : town.buildings.get(chosen); if (it) apply('bulldoze', [{ x: it.x, y: it.y }]); }
     chosen = null; meet(null); info.hidden = true;
   });
@@ -774,6 +786,8 @@ function build(): (on: boolean, way: Way) => void {
     const was = town.build(list);
     if (!was) { if (list.length || piece?.tab === 'Doors') tell(piece?.tab === 'Doors' ? 'Doors and windows go into a wall: click one' : 'That needs open ground, clear of streets and buildings'); return; }
     did({ was, again: () => make(list, true) }, again); view.refresh(); stats();
+    // People about come to try what has just been put down.
+    let tried = 0; for (const [key, value] of list) if (value !== null && tried < 3 && crowd?.notice(key)) tried++;
   }
 
   // ---- Pointer: one finger or the left button builds, two fingers or the right button move ---------------
@@ -827,7 +841,7 @@ function build(): (on: boolean, way: Way) => void {
   /** A click with no tool: meet someone, send them somewhere, or look at a building. */
   function tap(x: number, y: number): void {
     const someone = view.pedAt(x, y);
-    if (someone !== null && someone !== undefined && someone !== picked) { meet(someone); return; }
+    if (someone !== null && someone !== undefined && someone !== picked) { if (pedNow()) { beside = someone; shownPed = ''; pedCard(); } else meet(someone); return; }
     const spot = view.pointAt(x, y);
     if (picked !== null && spot) { const p = pedNow(); if (p && !crowd!.send(picked, spot.x, spot.z)) tell(`${p.name} cannot get there`); pedCard(); return; }
     const t = view.tileAt(x, y), at: Building | undefined = t ? town.buildingAt(t.x, t.y) : undefined;

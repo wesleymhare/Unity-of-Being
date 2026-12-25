@@ -198,4 +198,19 @@ assert.equal(item('road').name, 'Street');
   for (const kind of PLEA_KINDS) assert.ok(ASKED_AT[kind], `no bar for ${kind}`);
   const l = ladder(t); assert.ok(l.todo && l.part >= 0 && l.part <= 1 && l.steps.length === 7);
 }
+// The house maker: every piece of furniture has a room, a model and, painted, a model of its own.
+{
+  const { HAND: pieces, ROOMS, SWATCHES, inRoom, paintable, known: ok, spanOf: span } = await import('../src/street/pieces.ts'), { GRID: g, SPAN: spans, Made } = await import('../src/street/made.ts');
+  for (const h of pieces.filter((p) => p.tab === 'Furniture')) assert.ok(ROOMS.some((r) => inRoom(h.value, r)), `${h.value} is in no room`);
+  for (const h of pieces.filter((p) => p.tab === 'Furniture' || p.tab === 'Garden')) {
+    const [w, d] = span(h.value, 0), s = model(h.model);
+    assert.ok(s.position.length, h.value);
+    for (let i = 0; i < s.position.length; i += 3) assert.ok(h.tab === 'Garden' || (Math.abs(s.position[i]) <= w / g / 2 + 0.012 && Math.abs(s.position[i + 2]) <= d / g / 2 + 0.012), `${h.value} is wider than its squares`);
+    if (paintable(h.value)) assert.notDeepEqual(model(`${h.model}:7`).colour, s.colour, `${h.value} does not take paint`);
+  }
+  assert.ok(ok('i', 'sofa|1') && ok('i', `sofa|1|${SWATCHES.length}`) && !ok('i', 'sofa|1|0') && !ok('i', `sofa|1|${SWATCHES.length + 1}`));
+  const made = new Made(); made.set('i:0:8:8', 'sofa|0|6');
+  assert.equal(made.standing()[0].model, 'thing:sofa:6'); assert.ok(spans.pooltable);
+  const turnedSofa = turned({ id: 'x', name: 'x', note: '', w: 2, d: 1, edits: [['i:0:0:0', 'sofa|0|6']] }, 1); assert.equal(turnedSofa.edits[0][1], 'sofa|1|6', 'paint survives a turn');
+}
 console.log(`street: ${ITEMS.length} things, ${HAND.length} pieces, ${Object.keys(MODELS).length} models, ${Object.keys(SITES).length} sites, ${AGES.length} ages, ${PLANS.length} rooms pass`);

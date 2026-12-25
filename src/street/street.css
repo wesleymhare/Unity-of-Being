@@ -60,7 +60,12 @@
 
 /* What the tool in hand can do, beside the panel. */
 #st-options { display: flex; flex-direction: column; flex: 0 0 auto; order: -1; gap: 6px; min-width: 128px; padding: 10px; box-sizing: border-box; }
-#st-options:empty, #st-tray[hidden] + #st-options { display: none; }
+#st-options:empty, #st-tray[hidden] + #st-options, #st-options [hidden], #st-items:empty { display: none !important; }
+/* The paint pots: the first is the thing as made. */
+.st-swatches { display: grid; grid-template-columns: repeat(4, 22px); gap: 4px; }
+#street #st-options .st-swatches button { width: 22px; height: 22px; padding: 0; border: 2px solid #ffffff; border-radius: 50%; background: var(--c, linear-gradient(135deg, #ffffff 46%, #9aa7b0 46% 54%, #ffffff 54%)); box-shadow: 0 0 0 1px var(--edge); }
+#street #st-options .st-swatches button[aria-pressed="true"] { border-color: #ffffff; background: var(--c, linear-gradient(135deg, #ffffff 46%, #9aa7b0 46% 54%, #ffffff 54%)); box-shadow: 0 0 0 3px var(--teal); }
+#st-cut .st-ico { display: none; }
 #st-options b { color: var(--soft); font-size: 11px; }
 #st-options button { height: 28px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 7px; background: #ffffff; text-align: left; white-space: nowrap; }
 #street #st-options button[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: #ffffff; }
@@ -415,7 +420,10 @@
   #st-dock > #st-tools { gap: 0; }
   #street #st-tools button { width: 27px; height: 32px; }
   #street #st-hand > button[data-tab] { width: 42px; height: 36px; }
-  #st-cut { grid-column: span 4; justify-self: stretch; justify-content: center; gap: 2px; margin: 0; padding: 3px; }
+  #st-cut span button { min-width: 20px; }
+  #st-cut > button .st-ico { display: block; width: 15px; height: 15px; margin: auto; }
+  #st-cut > button span { display: none; }
+  #st-cut { grid-column: span 3; justify-self: stretch; justify-content: center; gap: 2px; margin: 0; padding: 3px; }
   #st-cut b { min-width: 40px; font-size: 10.5px; }
   #st-cut button { min-width: 22px; padding: 0 5px; font-size: 10.5px !important; }
 
@@ -423,6 +431,8 @@
   #st-tray { min-width: 0; max-width: 100%; }
   #st-tray #st-options { flex-direction: row; align-items: center; order: 0; min-width: 0; padding: 0 8px 6px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow-x: auto; }
   #st-options > * { flex: 0 0 auto; }
+  #st-tray #st-options { scrollbar-width: none; }
+  .st-swatches { display: flex; }
   #st-items button { width: 72px; height: 62px; }
   #st-about span, #st-about li:not(:first-child) { display: none; }
 

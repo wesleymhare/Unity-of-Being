@@ -4,7 +4,7 @@
  *
  * Every piece has a key and a value, both text, so that saving and undo are simple:
  *   w:storey:x:y:side = skin|kind     side 0 north, 1 west, 2 south, 3 east of the square
- *   f:storey:x:y = floor    i:storey:x:y = thing|quarter turns    r:storey above the walls:x:y = roof|width|depth
+ *   f:storey:x:y = floor    i:storey:x:y = thing|quarter turns(|colour)    r:storey above the walls:x:y = roof|width|depth
  */
 export const GRID = 8, CELL = 1 / GRID, STOREY = 0.21, STOREYS = 3;
 export type Edit = [key: string, value: string | null];
@@ -37,7 +37,7 @@ export class Made {
       const p = parse(key); if (p.storey - (p.kind === 'r' ? 1 : 0) > show.storey) continue;
       if (p.kind === 'w') { const x = p.x + (p.side === 3 ? 1 : 0), y = p.y + (p.side === 2 ? 1 : 0); if (p.side % 2) into(lines, `${p.storey}:1:${x}`, y, value); else into(lines, `${p.storey}:0:${y}`, x, value); }
       else if (p.kind === 'f') into(floors, `${p.storey}:${p.y}`, p.x, value);
-      else if (p.kind === 'i') { const [id, turn] = value.split('|'), [w, d] = SPAN[id] ?? [1, 1], q = Number(turn) % 2; put(`thing:${id}`, p.x + (q ? d : w) / 2, p.storey, p.y + (q ? w : d) / 2, Number(turn)); }
+      else if (p.kind === 'i') { const [id, turn, dye] = value.split('|'), [w, d] = SPAN[id] ?? [1, 1], q = Number(turn) % 2; put(`thing:${id}${dye ? `:${dye}` : ''}`, p.x + (q ? d : w) / 2, p.storey, p.y + (q ? w : d) / 2, Number(turn)); }
       else if (show.roofs) { const [id, w, d] = value.split('|'); put(`roof:${id}:${w}:${d}`, p.x + Number(w) / 2, p.storey, p.y + Number(d) / 2); }
     }
     const runs = (cells: Map<number, string>, joins: (v: string) => boolean, each: (from: number, n: number, v: string) => void): void => {
@@ -59,4 +59,4 @@ export class Made {
   save(): [string, string][] { return [...this.all]; }
 }
 /** Things wider than one square, across and deep. pieces.ts draws them to fit. */
-export const SPAN: Record<string, [number, number]> = { bed: [2, 2], sofa: [2, 1], table: [2, 1], bath: [2, 1], rug: [2, 2], car: [2, 3], tub: [2, 2], parasol: [2, 2], tree: [2, 2], olive: [2, 2], pergola: [3, 2], basin: [2, 2], grill: [1, 1], couch: [2, 1], bench: [2, 1], strawbed: [2, 2], loom: [2, 1], fourposter: [2, 2], harpsichord: [2, 1], draw: [2, 2], barrow: [1, 2] };
+export const SPAN: Record<string, [number, number]> = { corner: [2, 2], dining: [3, 2], island: [2, 1], aquarium: [2, 1], piano: [2, 1], pooltable: [3, 2], treadmill: [1, 2], bed: [2, 2], sofa: [2, 1], table: [2, 1], bath: [2, 1], rug: [2, 2], car: [2, 3], tub: [2, 2], parasol: [2, 2], tree: [2, 2], olive: [2, 2], pergola: [3, 2], basin: [2, 2], grill: [1, 1], couch: [2, 1], bench: [2, 1], strawbed: [2, 2], loom: [2, 1], fourposter: [2, 2], harpsichord: [2, 1], draw: [2, 2], barrow: [1, 2] };

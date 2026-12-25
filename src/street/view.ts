@@ -3,7 +3,7 @@
  * shadows. It draws only when something changed, so a town left alone costs nothing.
  */
 import {
-  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DataTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, InstancedBufferAttribute, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
+  AdditiveBlending, AmbientLight, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, DataArrayTexture, DataTexture, DirectionalLight, DoubleSide, Euler, FrontSide, Group, HemisphereLight, LineBasicMaterial, LineSegments, InstancedBufferAttribute, InstancedMesh, LinearFilter, LinearMipmapLinearFilter, Material, Matrix4, Mesh,
   MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, RingGeometry, Raycaster, Plane, RepeatWrapping, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
 import { LOOK, NOON_LOOK, daylight } from './look.ts';
@@ -28,6 +28,8 @@ export interface StreetView {
   mark: (tiles: Tile[], good: boolean, item?: Item, turn?: number) => void;
   /** Boxes drawn on the ground or a floor, for building by hand: middles, sizes and height, in tiles. */
   trace: (boxes: { x: number; y: number; z: number; w: number; d: number }[], good: boolean, piece?: { model: string; x: number; y: number; z: number; turn: number }) => void;
+  /** Rules the building grid on the open ground round the eye, at a floor's height; null takes it away. */
+  grid: (height: number | null) => void;
   /** The spot under a point of the screen, on the ground or on a floor above it. */
   pointAt: (clientX: number, clientY: number, height?: number) => { x: number; z: number } | null;
   /** Which storeys, walls and roofs of hand-built things to show. */
@@ -200,11 +202,26 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
   const ring = new Mesh(new RingGeometry(0.052, 0.068, 28).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.95, depthWrite: false })); ring.visible = false; ring.renderOrder = 3; scene.add(ring);
 
   const draw = (): void => { if (!queued && !gone) queued = requestAnimationFrame(render); };
+  // The squares of building by hand, ruled only where something can stand.
+  const ruled = new LineSegments(new BufferGeometry(), new LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.3, depthWrite: false })); ruled.frustumCulled = false; ruled.visible = false; scene.add(ruled);
+  let gridAt: number | null = null, gridded = '';
+  function rule(): void {
+    ruled.visible = gridAt !== null && !!town; if (gridAt === null || !town) return;
+    const cx = Math.floor(target.x), cz = Math.floor(target.z), key = `${cx},${cz},${town.version},${gridAt}`, reach = 6;
+    if (key === gridded) return; gridded = key;
+    const out: number[] = [], y = gridAt + 0.012;
+    for (let tz = cz - reach; tz <= cz + reach; tz++) for (let tx = cx - reach; tx <= cx + reach; tx++) {
+      if (!town.open(tx, tz) && !town.made.has(tx, tz)) continue;
+      for (let a = 0; a <= 1; a += CELL) out.push(tx + a, y, tz, tx + a, y, tz + 1, tx, y, tz + a, tx + 1, y, tz + a);
+    }
+    ruled.geometry.dispose(); ruled.geometry = new BufferGeometry(); ruled.geometry.setAttribute('position', new BufferAttribute(new Float32Array(out), 3));
+  }
   function render(): void {
     queued = 0;
     const flat = Math.cos(LOOK.pitch) * distance;
     camera.position.set(target.x + Math.sin(angle) * flat, Math.sin(LOOK.pitch) * distance, target.z + Math.cos(angle) * flat);
     camera.lookAt(target);
+    rule();
     renderer.render(scene, camera);
   }
 
@@ -359,6 +376,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       if (piece) { ghost = new Mesh(geometry(piece.model), ghostMaterial); ghost.position.set(piece.x * CELL, piece.y, piece.z * CELL); ghost.rotation.y = (piece.turn * Math.PI) / 2; scene.add(ghost); }
       draw();
     },
+    grid: (height) => { gridAt = height; gridded = ''; draw(); },
     pointAt: (x, y, height = 0) => { const p = groundAt(x, y, height); return p && p.x >= 0 && p.z >= 0 && p.x < SIZE && p.z < SIZE ? { x: p.x, z: p.z } : null; },
     cut: (next) => { shown = next; if (town) { stand(standing(town, shown)); renderer.shadowMap.needsUpdate = true; draw(); } },
     light: setLight,
@@ -420,7 +438,7 @@ export function createView(canvas: HTMLCanvasElement): StreetView {
       for (const p of pools.values()) p.body.dispose();
       for (const b of troupe.values()) { b.geometry.dispose(); b.dispose(); } for (const b of [...fleet.values(), under, beams]) b.dispose(); clothes?.map?.dispose(); clothes?.dispose(); spotted.dispose();
       for (const g of geometries.values()) g.dispose(); geometries.clear();
-      paint.dispose(); shade.dispose(); ghostMaterial.dispose(); surface.dispose(); tint.map.value.dispose();
+      paint.dispose(); shade.dispose(); ghostMaterial.dispose(); ruled.geometry.dispose(); (ruled.material as Material).dispose(); surface.dispose(); tint.map.value.dispose();
       renderer.dispose(); renderer.forceContextLoss();
     },
   };

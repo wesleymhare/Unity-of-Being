@@ -6,6 +6,7 @@ const ring = (x: number, y: number, r: number, w = 2.2): string => `<circle cx="
 
 const ICONS = {
   more: dot(5, 12, 2.4) + dot(12, 12, 2.4) + dot(19, 12, 2.4),
+  move: line('M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'),
   // ---- What to build ----
   factory: fill('M2 22V11l6 3.5V11l6 3.5V3h5v19z'),
   work: line('M3 8h18v12H3zM9 8V4h6v4M3 13h18'),

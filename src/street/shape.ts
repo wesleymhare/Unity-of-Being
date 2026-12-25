@@ -52,6 +52,8 @@ export class Shape {
   /** Middle and size of each thing standing on the ground; `soft` for shade from above. */ feet: { x: number; z: number; w: number; d: number; soft: boolean }[] = [];
   /** Places to sit: the middle of each seat's top, and which way its sitter faces. */ seats: { x: number; y: number; z: number; turn: number }[] = [];
   /** Set it to light the next windows at night for sure; otherwise about half shine. */ lit = -1;
+  /** A colour of the model's own, and what it is to be painted instead. */ dye: Map<string, string> | null = null;
+  private dyed(c: string): string { const to = this.dye?.get(c.slice(0, 7)); return to ? to + c.slice(7) : c; }
   readonly r: Rand;
   private x = 0; private y = 0; private z = 0; private cos = 1; private sin = 0;
   constructor(seed = 1) { this.r = seeded(seed * 7919 + 13); }
@@ -89,7 +91,7 @@ export class Shape {
       return unit(sum);
     });
     faces.forEach((f, i) => {
-      const { n, flip } = normals[i], said = typeof colour === 'string' ? colour : colour(i, n), c = parse(said), kind = layerOf(named(said) ?? 'plain'), size = SIZES[kind], layer = PANES.includes(kind) ? kind + (this.lit >= 0 ? this.lit : hash(this.position.length, 17, 5)) * 0.4 : kind;
+      const { n, flip } = normals[i], said = this.dyed(typeof colour === 'string' ? colour : colour(i, n)), c = parse(said), kind = layerOf(named(said) ?? 'plain'), size = SIZES[kind], layer = PANES.includes(kind) ? kind + (this.lit >= 0 ? this.lit : hash(this.position.length, 17, 5)) * 0.4 : kind;
       // The surface lies level on the face, with its top uphill.
       const t: Vec = Math.abs(n[1]) > 0.99 ? [1, 0, 0] : unit([n[2], 0, -n[0]]), b = cross(n, t);
       let at = f.map((k): [number, number] => { const p = points[k]; return [p[0] * t[0] + p[1] * t[1] + p[2] * t[2], p[0] * b[0] + p[1] * b[1] + p[2] * b[2]]; });
@@ -207,7 +209,7 @@ export class Shape {
   }
   /** A cut-out card through four corners (bottom left, bottom right, top right, top left), seen from both sides. */
   card(points: [Vec, Vec, Vec, Vec], normal: Vec, colour: string, tones: [number, number] = [1, 1], uv: number[][] = [[0, 0], [1, 0], [1, 1], [0, 1]], both = true): void {
-    const c = parse(colour), layer = layerOf(named(colour) ?? 'tuft'), n = unit(normal);
+    const c = parse(this.dyed(colour)), layer = layerOf(named(colour) ?? 'tuft'), n = unit(normal);
     for (const k of both ? [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0] : [0, 1, 2, 0, 2, 3]) { const t = tones[k < 2 ? 0 : 1]; this.corner(points[k], n, [Math.min(1, c[0] * t), Math.min(1, c[1] * t), Math.min(1, c[2] * t)], uv[k][0], uv[k][1], layer); }
   }
   /** Grass or flower stems: crossed cards. */

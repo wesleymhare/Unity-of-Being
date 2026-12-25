@@ -1,6 +1,7 @@
 # PROGRESS
 
 ## Current
+- **25 Dec, Street's house maker (committed, not pushed).** By hand is now House: grid, furniture by room, 19 new pieces, paint colours, a hand to move or copy things. Tested by placing, moving and undoing in a hidden browser, desktop and phone. Details: [docs/STREET.md](docs/STREET.md), "The house maker". **Next: people using furniture, buildings and each other.**
 - **24 Dec, Street is down to one bar, with a town card and a new phone layout (committed, not pushed).** Figures sit under the categories they belong to; the level and demand bars open a cheat sheet; on a phone, three things at the top and two rows at the bottom. Pictured with a hidden browser at 1280, 900 and 390. Details: [docs/STREET.md](docs/STREET.md), "One bar, the town card and the phone". **Next: a Sims-style house maker with furniture, then people using furniture, buildings and each other. Push needs the owner's word.**
 - **24 Dec, Street's two bars built (committed, not pushed).** Building: white Cities: Skylines II bar with Sims picture tiles and hover cards. Watching: the Sims live screen. Details and how it was pictured: [docs/STREET.md](docs/STREET.md), "Two bars". **Next: owner's word to push, then the owner looks.**
 - **24 Dec, Street bar mockups drawn (committed, not pushed, not built).** The Sims 4 build and watch bars and a Cities: Skylines II one: [docs/MOCKUPS.md](docs/MOCKUPS.md), "Street mode's bars". **Next: owner picks.**

@@ -76,6 +76,21 @@ slider".
 - The time slider runs the whole day: sun, sky, lamps and windows. It is separate from the town's days and money, and is not
   saved with the simulation. `look.ts` holds the curve (sunset about 18:20).
 
+## The house maker (25 Dec 2026)
+
+Owner: "great if we could have a sims style building maker and furtniture thatd be dope too". **By hand** is now **House**
+and works more like The Sims 4's build and buy modes (credited under Sources):
+
+- Choosing House steps to the nearest two-by-two of open ground and rules the squares on everything open or already built.
+- Furniture is sorted by room (tabs over the tiles): Bedroom, Living, Kitchen, Dining, Bathroom, Study, Fun, Lights.
+- 19 more pieces: wardrobe, chest of drawers, bedside table, mirror, corner sofa, coffee table, bean bag, aquarium, kitchen
+  island, bar stool, dining table, shower, washing machine, easel, piano, guitar, pool table, arcade machine, treadmill.
+- Eleven paint colours. A painted piece saves as `thing|turns|colour`; the colours each drawing gives up are in `MAIN`
+  (`pieces.ts`), so a new piece needs a line there to take paint. Old saves are unchanged.
+- A hand: drag a thing to move it, or click to pick it up and again to put it down; Copy leaves the first where it is;
+  R turns, the colours repaint what is held, Esc lets go. One undo step.
+- Ready-made rooms and houses, walls, doors, floors, roofs, storeys and copying a room are as before. Building is free.
+
 ## Ages
 
 Owner, 24 Dec 2026: "add maybe some peds and builds and props and stuff for different eras". Today, Classical, Medieval, Early

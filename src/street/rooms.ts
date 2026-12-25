@@ -52,7 +52,7 @@ export function turned(p: Plan, quarters: number): Plan {
   for (let q = 0; q < ((quarters % 4) + 4) % 4; q++) {
     edits = edits.map(([key, value]): [string, string] => {
       const k = parse(key), v = value.split('|'), [sw, sd] = k.kind === 'r' ? [Number(v[1]), Number(v[2])] : k.kind === 'i' ? (([a, b]) => (Number(v[1]) % 2 ? [b, a] : [a, b]))(SPAN[v[0]] ?? [1, 1]) : [1, 1], x = k.y, y = w - k.x - sw;
-      return [`${k.kind}:${k.storey}:${x}:${y}${k.kind === 'w' ? `:${(k.side + 1) % 4}` : ''}`, k.kind === 'r' ? `${v[0]}|${sd}|${sw}` : k.kind === 'i' ? `${v[0]}|${(Number(v[1]) + 1) % 4}` : value];
+      return [`${k.kind}:${k.storey}:${x}:${y}${k.kind === 'w' ? `:${(k.side + 1) % 4}` : ''}`, k.kind === 'r' ? `${v[0]}|${sd}|${sw}` : k.kind === 'i' ? [v[0], (Number(v[1]) + 1) % 4, ...v.slice(2)].join('|') : value];
     });
     [w, d] = [d, w];
   }

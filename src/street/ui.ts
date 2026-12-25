@@ -7,7 +7,7 @@ import { daylight } from './look.ts';
 import { CELL, GRID, STOREY, STOREYS, parse, type Edit, type Show } from './made.ts';
 import { PACKS, owns, packOf, redeem } from './packs.ts';
 import { Peds, type PedPack } from './peds.ts';
-import { HAND, HAND_TABS, handItem, spanOf, type HandItem, type HandTab } from './pieces.ts';
+import { HAND, HAND_TABS, ROOMS, SWATCHES, handItem, inRoom, paintable, spanOf, type HandItem, type HandTab, type Room } from './pieces.ts';
 import { PLANS, copied, keepPlans, laid, ownPlans, packsIn, turned as turnedPlan, type Plan } from './rooms.ts';
 import { LAWS, RANKS, TAXES, pleaNow, pleaText } from './civic.ts';
 import { ROWS, ladder, sheets, type Row, type Sheet } from './cheat.ts';
@@ -27,7 +27,7 @@ const ROUND = 300;
 const HINTS = ['Pick Roads and drag to lay a street', 'Pick Homes and paint houses beside it', 'Add Commercial and Industry for money and jobs', 'Add a wind turbine and a water tower', 'Open By hand to build a house wall by wall, or drop in a whole room', 'Click someone in the street to tell them where to go', 'Pick another age under Zones to send the town back in time', 'Open the town hall for taxes, by-laws and what people ask for'];
 const GROUP_ICONS: Record<Group, IconName> = { Roads: 'road', Homes: 'home', Commercial: 'shop', Industry: 'factory', Services: 'service', Utilities: 'bolt', Parks: 'park', 'City art': 'art', Farm: 'farm', Nature: 'leaf', Terrain: 'hill', Bulldoze: 'dozer' };
 const TAB_ICONS: Record<HandTab, IconName> = { Walls: 'walls', Doors: 'door', Floors: 'floor', Roofs: 'roof', Furniture: 'sofa', Garden: 'flower' };
-const RING: Record<string, string> = { Roads: '#5b6873', Homes: '#3f9a3a', Commercial: '#1f8fa8', Industry: '#8a7020', Services: '#3f7fc4', Utilities: '#d2920a', Parks: '#23906c', 'City art': '#c25f86', Farm: '#a8762a', Nature: '#5c9a2e', Terrain: '#8a7358', Bulldoze: '#c2503c', Rooms: '#3f7fc4', Walls: '#c96a2c', Doors: '#23906c', Floors: '#a8762a', Roofs: '#c2503c', Furniture: '#7a66c9', Garden: '#5c9a2e', Remove: '#c2503c' };
+const RING: Record<string, string> = { Move: '#3f7fc4', Roads: '#5b6873', Homes: '#3f9a3a', Commercial: '#1f8fa8', Industry: '#8a7020', Services: '#3f7fc4', Utilities: '#d2920a', Parks: '#23906c', 'City art': '#c25f86', Farm: '#a8762a', Nature: '#5c9a2e', Terrain: '#8a7358', Bulldoze: '#c2503c', Rooms: '#3f7fc4', Walls: '#c96a2c', Doors: '#23906c', Floors: '#a8762a', Roofs: '#c2503c', Furniture: '#7a66c9', Garden: '#5c9a2e', Remove: '#c2503c' };
 const DRAWN: Record<string, string> = {
   road: '<path d="M14 40 22 6h12l8 34z" fill="#6b6862" stroke="#44525e" stroke-width="2"/><path d="M28 9v6m0 5v7m0 5v7" stroke="#f3e8c4" stroke-width="2.6"/>',
   bulldoze: '<path d="M8 25h7l3-11h13l4 11h6v7H8z" fill="#e0a63c" stroke="#44525e" stroke-width="2"/><path d="M21 17h8l2 8H19z" fill="#8fb0b4"/><rect x="7" y="31" width="32" height="9" rx="4.5" fill="#4a4640" stroke="#44525e" stroke-width="2"/><path d="M41 21q6 9 8 19h-8z" fill="#b9ad97" stroke="#44525e" stroke-width="2"/>',
@@ -130,11 +130,11 @@ function build(): (on: boolean, way: Way) => void {
         <div class="st-card" id="st-options"></div>
       </div>
       <div id="st-dock">
-        <div id="st-modes" role="group" aria-label="What to do"><button type="button" data-mode="town" aria-pressed="true">Town</button><button type="button" data-mode="hand" aria-pressed="false">By hand</button></div>
+        <div id="st-modes" role="group" aria-label="What to do"><button type="button" data-mode="town" aria-pressed="true">Town</button><button type="button" data-mode="hand" aria-pressed="false" title="Build a house, wall by wall">House</button></div>
         <div id="st-mid">
           <div id="st-bar" role="toolbar" aria-label="Build">${GROUPS.map(category).join('')}<input id="st-find" type="search" placeholder="Find…" aria-label="Find something to build" autocomplete="off" spellcheck="false"></div>
-          <div id="st-hand" role="toolbar" aria-label="Build by hand" hidden>${round('tab', 'Rooms', 'rooms')}${HAND_TABS.map((g) => round('tab', g, TAB_ICONS[g])).join('')}${round('tab', 'Remove', 'dozer')}
-            <div id="st-cut" role="group" aria-label="What to show"><span><button type="button" data-storey="-1" aria-label="A floor down">▾</button><b id="st-storey">Ground</b><button type="button" data-storey="1" aria-label="A floor up">▴</button></span><button type="button" id="st-walls" aria-pressed="true" title="Cut the walls down to see into rooms">Walls down</button><button type="button" id="st-roofs" aria-pressed="false">Roofs</button></div></div>
+          <div id="st-hand" role="toolbar" aria-label="Build a house" hidden>${round('tab', 'Rooms', 'rooms')}${HAND_TABS.map((g) => round('tab', g, TAB_ICONS[g])).join('')}${round('tab', 'Move', 'move')}${round('tab', 'Remove', 'dozer')}
+            <div id="st-cut" role="group" aria-label="What to show"><span><button type="button" data-storey="-1" aria-label="A floor down">▾</button><b id="st-storey">Ground</b><button type="button" data-storey="1" aria-label="A floor up">▴</button></span><button type="button" id="st-walls" aria-label="Walls down" aria-pressed="true" title="Cut the walls down to see into rooms">${icon('walls')}<span>Walls down</span></button><button type="button" id="st-roofs" aria-label="Roofs" aria-pressed="false" title="Show the roofs">${icon('roof')}<span>Roofs</span></button></div></div>
         </div>
         <div id="st-tools">${btn('st-undo', 'Undo (Ctrl+Z)', 'undo')}${btn('st-redo', 'Redo (Ctrl+Y)', 'redo')}</div>
       </div>
@@ -495,9 +495,18 @@ function build(): (on: boolean, way: Way) => void {
     mode = next; press('[data-mode]', (b) => b.dataset.mode === mode); press('#st-peoplebtn', () => mode === 'people');
     $('#st-bar').hidden = mode !== 'town'; $('#st-hand').hidden = mode !== 'hand';
     choose(null); chooseTab(null);
-    if (mode === 'hand') { chooseTab('Walls'); if (view.far() > 16) view.zoom(12 / view.far()); }
+    if (mode === 'hand') { chooseTab('Walls'); toLot(); }
     if (mode === 'people') { tray.hidden = false; title.textContent = 'People out now'; head.innerHTML = ''; list(); }
     cut();
+  }
+  /** Steps over to somewhere to build: the nearest two tiles by two that are open or already built by hand. */
+  function toLot(): void {
+    const r = canvas.getBoundingClientRect(), c = view.tileAt(r.left + r.width / 2, r.top + r.height / 2); if (!c) return;
+    const free = (x: number, y: number): boolean => [0, 1].every((i) => [0, 1].every((j) => town.open(x + i, y + j) || town.made.has(x + i, y + j)));
+    for (let ring = 0; ring <= 18; ring++) for (let dy = -ring; dy <= ring; dy++) for (let dx = -ring; dx <= ring; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== ring || !free(c.x + dx, c.y + dy)) continue;
+      view.look(c.x + dx + 1, c.y + dy + 1, Math.min(view.far(), 7)); return;
+    }
   }
   let way: Way = 'edit';
   function setWay(next: Way): void {
@@ -518,6 +527,9 @@ function build(): (on: boolean, way: Way) => void {
     if (d.every !== undefined) { everyAge = !!d.every; choose(group); }
     if (d.copy) { copying = !copying; plan = null; razing = false; press('[data-copy]', () => copying); press('[data-plan]', () => false); canvas.classList.toggle('st-building', copying); about.innerHTML = '<b>Copy</b><span>Drag a box round something you built. It is kept here for next time.</span>'; }
     if (d.shape) { room = d.shape === 'room'; press('[data-shape]', (b) => b.dataset.shape === d.shape); }
+    if (d.room !== undefined) { roomShown = d.room as Room | ''; chooseTab('Furniture'); }
+    if (d.dye !== undefined) { dye = Number(d.dye); press('[data-dye]', (b) => b.dataset.dye === d.dye); paintChosen(); if (lastSpot && held) handPreview(lastSpot, lastSpot); }
+    if (d.copies !== undefined) { copies = d.copies === '1'; press('[data-copies]', (b) => b.dataset.copies === d.copies); }
     if (d.spin) spinPiece();
   };
   options.addEventListener('click', option); head.addEventListener('click', option);
@@ -609,26 +621,33 @@ function build(): (on: boolean, way: Way) => void {
     about.innerHTML = plan ? `<b>${escape(plan.name)}</b><span>${plan.note} Click to put it down, R turns it. Free to build.</span>` : '';
   }
   const planEdits = (s: Spot): { edits: Edit[]; x: number; y: number; p: Plan } => { const p = turnedPlan(plan!, turned), x = Math.max(0, Math.min(SIZE * GRID - p.w, Math.round(s.x - p.w / 2))), y = Math.max(0, Math.min(SIZE * GRID - p.d, Math.round(s.y - p.d / 2))); return { edits: laid(p, x, y, storey, (st, a, b, side) => town.made.wall(`w:${st}:${a}:${b}:${side}`) ?? `w:${st}:${a}:${b}:${side}`), x, y, p }; };
-  let tab: HandTab | 'Remove' | 'Rooms' | null = null, piece: HandItem | null = null, razing = false, storey = 0, turned = 0, room = true, wallsDown = true, roofs = false;
+  let tab: HandTab | 'Remove' | 'Rooms' | 'Move' | null = null, piece: HandItem | null = null, razing = false, storey = 0, turned = 0, room = true, wallsDown = true, roofs = false;
+  /** The paint in hand (0, as made) and the room whose furniture is shown. */
+  let dye = 0, roomShown: Room | '' = '';
   interface Spot { x: number; y: number }
   function cut(): void {
     const all: Show = mode === 'hand' ? { storey, low: wallsDown, roofs } : { storey: STOREYS, low: false, roofs: true };
-    view.cut(all); $('#st-storey').textContent = ['Ground', '1st floor', '2nd floor'][storey]; press('#st-walls', () => wallsDown); press('#st-roofs', () => roofs);
+    view.cut(all); view.grid(mode === 'hand' ? storey * STOREY : null); $('#st-storey').textContent = ['Ground', '1st floor', '2nd floor'][storey]; press('#st-walls', () => wallsDown); press('#st-roofs', () => roofs);
   }
-  function chooseTab(next: HandTab | 'Remove' | 'Rooms' | null): void {
-    plan = null; copying = false;
+  function chooseTab(next: HandTab | 'Remove' | 'Rooms' | 'Move' | null): void {
+    plan = null; copying = false; held = null; grabbed = false;
     tab = next; razing = tab === 'Remove'; press('[data-tab]', (b) => b.dataset.tab === tab); options.innerHTML = ''; noTip();
     if (mode !== 'hand') { piece = null; return; }
     title.textContent = tab ?? ''; head.innerHTML = '';
     tray.hidden = !tab; items.innerHTML = '';
     if (razing) { piece = null; about.innerHTML = '<b>Remove</b><span>Click a piece to take it away, or drag a box to clear this floor.</span>'; canvas.classList.add('st-building'); return; }
+    if (tab === 'Move') {
+      piece = null; canvas.classList.remove('st-building'); about.innerHTML = MOVE_HINT; moveOptions(); return;
+    }
     if (tab === 'Rooms') {
       options.innerHTML = '<b>Your own</b><button type="button" data-copy="1" aria-pressed="false">Copy a room</button><b>Facing</b><button type="button" data-spin="1">Turn (R)</button>';
       items.innerHTML = plans().map((p) => { const need = packsIn(p)[0]; return `<button type="button" data-plan="${p.id}">${MARK}${badge(need)}${sketch(p)}<span>${escape(p.name)}</span></button>${p.own ? `<button type="button" class="st-forget" data-forget="${p.id}" aria-label="Forget ${escape(p.name)}" title="Forget this copy">×</button>` : ''}`; }).join(''); items.scrollLeft = 0; pickPlan(null); return;
     }
-    const mine = (h: HandItem): number => (h.age && h.age === town.style) || (h.pack && h.pack === town.style) ? 0 : h.age ? 2 : 1, found = HAND.filter((h) => h.tab === tab).map((h, i) => [h, i] as const).sort((a, b) => mine(a[0]) - mine(b[0]) || a[1] - b[1]).map(([h]) => h); paintPictures(found.map((h) => h.model));
+    const mine = (h: HandItem): number => (h.age && h.age === town.style) || (h.pack && h.pack === town.style) ? 0 : h.age ? 2 : 1, found = HAND.filter((h) => h.tab === tab && (tab !== 'Furniture' || !roomShown || inRoom(h.value, roomShown))).map((h, i) => [h, i] as const).sort((a, b) => mine(a[0]) - mine(b[0]) || a[1] - b[1]).map(([h]) => h); paintPictures(found.map((h) => h.model));
     if (tab === 'Walls') options.innerHTML = `<b>Drag</b><button type="button" data-shape="room" aria-pressed="${room}">A room</button><button type="button" data-shape="line" aria-pressed="${!room}">One wall</button>`;
-    if (tab === 'Furniture' || tab === 'Garden') options.innerHTML = '<b>Facing</b><button type="button" data-spin="1">Turn (R)</button>';
+    if (tab === 'Furniture' || tab === 'Garden') options.innerHTML = `<b>Facing</b><button type="button" data-spin="1">Turn (R)</button>${swatches()}`;
+    // Furniture is sorted by the room it goes in, as in the buy mode of The Sims.
+    if (tab === 'Furniture') head.innerHTML = (['', ...ROOMS] as const).map((r) => `<button type="button" data-room="${r}" aria-pressed="${roomShown === r}">${r || 'All'}</button>`).join('');
     items.innerHTML = found.map((h) => `<button type="button" data-piece="${h.id}" aria-label="${escape(h.name)}">${MARK}${badge(h.pack)}${image(h.model)}</button>`).join(''); items.scrollLeft = 0;
     pickPiece(found[0] ?? null);
   }
@@ -638,6 +657,50 @@ function build(): (on: boolean, way: Way) => void {
     piece = next; plan = null; copying = false; view.trace([], true); if (next) meet(null); press('[data-piece]', (b) => b.dataset.piece === piece?.id); canvas.classList.toggle('st-building', !!piece || razing);
     about.innerHTML = piece ? `<b>${piece.name}</b><span>${NOTES[piece.tab]} Free to build.</span>` : '';
     if (piece?.tab === 'Roofs' && !roofs) { roofs = true; cut(); }
+    paintChosen();
+  }
+  const thingName = (id: string): string => `thing:${id}${dye && paintable(id) ? `:${dye}` : ''}`;
+  const swatches = (): string => `<b class="st-paint">Colour</b><span class="st-swatches" role="group" aria-label="Colour">${[['As made', ''], ...SWATCHES].map(([name, colour], i) => `<button type="button" data-dye="${i}" aria-pressed="${dye === i}" title="${name}" aria-label="${name}"${colour ? ` style="--c:${colour}"` : ''}></button>`).join('')}</span>`;
+  /** The chosen tile wears the paint in hand, and the swatches show only for what can be painted. */
+  function paintChosen(): void {
+    const can = !!piece && (piece.tab === 'Furniture' || piece.tab === 'Garden') && paintable(piece.value);
+    for (const e of options.querySelectorAll<HTMLElement>('.st-paint, .st-swatches')) e.hidden = !can;
+    const img = piece && items.querySelector<HTMLImageElement>(`[data-piece="${piece.id}"] img`);
+    if (img && piece && (piece.tab === 'Furniture' || piece.tab === 'Garden')) { const name = thingName(piece.value); paintPictures([name]); img.src = pictures.get(name)!; }
+  }
+
+  // ---- Moving what already stands, as with the hand of The Sims --------------------------------------------
+  let held: string | null = null, grabbed = false, copies = false;
+  const MOVE_HINT = '<b>Move</b><span>Drag a thing, or click to pick it up and again to put it down. R turns it.</span>';
+  function moveOptions(): void {
+    options.innerHTML = `<b>Hand</b><button type="button" data-copies="0" aria-pressed="${!copies}">Move</button><button type="button" data-copies="1" aria-pressed="${copies}">Copy</button><button type="button" data-spin="1">Turn (R)</button>${swatches()}`;
+    paintChosen();
+  }
+  /** The thing under a spot on this floor: the smallest first, so that a chair comes before the rug it stands on. */
+  function thingAt(s: Spot): [key: string, value: string] | null {
+    const c = cell(s); let best: [string, string] | null = null, least = 1e9;
+    for (const [key, value] of town.made.all) {
+      const p = parse(key); if (p.kind !== 'i' || p.storey !== storey) continue;
+      const v = value.split('|'), [w, d] = spanOf(v[0], Number(v[1])), size = v[0] === 'rug' ? 100 : w * d;
+      if (c.x >= p.x && c.y >= p.y && c.x < p.x + w && c.y < p.y + d && size < least) { least = size; best = [key, value]; }
+    }
+    return best;
+  }
+  /** Takes hold of the thing at a spot: it becomes the piece in hand, turned and painted as it was. */
+  function pickUp(s: Spot): boolean {
+    const found = thingAt(s); if (!found) return false;
+    const [id, q, colour] = found[1].split('|');
+    held = found[0]; piece = handItem(`i-${id}`); turned = Number(q); dye = Number(colour ?? 0); canvas.classList.add('st-building');
+    moveOptions(); about.innerHTML = `<b>${piece.name}</b><span>${copies ? 'A copy is in your hand' : 'In your hand'}. R turns it, Esc lets go.</span>`;
+    return true;
+  }
+  function letGo(): void { held = null; grabbed = false; piece = null; if (tab === 'Move') { canvas.classList.remove('st-building'); about.innerHTML = MOVE_HINT; moveOptions(); } view.trace([], true); }
+  function drop(s: Spot): void {
+    const [[key, value]] = edits(s, s, true); if (!held || !key) return;
+    if (!town.open(Math.floor(parse(key).x / GRID), Math.floor(parse(key).y / GRID))) { tell('That needs open ground'); return; }
+    if (key !== held && town.made.all.has(key)) { tell('Something is there already'); return; }
+    if (town.made.all.get(key) !== value) make(copies || key === held ? [[key, value]] : [[held, null], [key, value]]);
+    if (!copies) letGo();
   }
   const spinPiece = (): void => { turned = (turned + 1) % 4; if (lastSpot) handPreview(lastSpot, lastSpot); };
   $('#st-hand').addEventListener('click', (e) => {
@@ -688,7 +751,7 @@ function build(): (on: boolean, way: Way) => void {
     if (piece.tab === 'Roofs') return [[`r:${storey + 1}:${r.x}:${r.y}`, `${piece.value}|${r.w}|${r.d}`]];
     if (piece.tab === 'Floors') { const out: Edit[] = []; for (let y = 0; y < r.d; y++) for (let x = 0; x < r.w; x++) out.push([`f:${storey}:${r.x + x}:${r.y + y}`, piece.value]); return out; }
     const [w, d] = spanOf(piece.value, turned), c = cell(b), x = Math.max(0, c.x - ((w - 1) >> 1)), y = Math.max(0, c.y - ((d - 1) >> 1));
-    return [[`i:${storey}:${x}:${y}`, `${piece.value}|${turned}`]];
+    return [[`i:${storey}:${x}:${y}`, `${piece.value}|${turned}${dye && paintable(piece.value) ? `|${dye}` : ''}`]];
   }
   let lastSpot: Spot | null = null;
   function handPreview(a: Spot, b: Spot, tapped = true): void {
@@ -701,7 +764,7 @@ function build(): (on: boolean, way: Way) => void {
       if (!key) continue;
       const p = parse(key), v = (value ?? town.made.all.get(key) ?? '').split('|');
       if (p.kind === 'w') { const x = p.x + (p.side === 3 ? 1 : 0), z = p.y + (p.side === 2 ? 1 : 0), up = p.side % 2; boxes.push({ x: (x + (up ? 0 : 0.5)) * CELL, y, z: (z + (up ? 0.5 : 0)) * CELL, w: up ? 0.04 : CELL, d: up ? CELL : 0.04 }); }
-      else { const [w, d] = p.kind === 'i' ? spanOf(v[0], Number(v[1])) : p.kind === 'r' ? [Number(v[1]), Number(v[2])] : [1, 1]; boxes.push({ x: (p.x + w / 2) * CELL, y, z: (p.y + d / 2) * CELL, w: w * CELL, d: d * CELL }); if (p.kind === 'i' && value) ghost = { model: `thing:${v[0]}`, x: p.x + w / 2, y, z: p.y + d / 2, turn: Number(v[1]) }; }
+      else { const [w, d] = p.kind === 'i' ? spanOf(v[0], Number(v[1])) : p.kind === 'r' ? [Number(v[1]), Number(v[2])] : [1, 1]; boxes.push({ x: (p.x + w / 2) * CELL, y, z: (p.y + d / 2) * CELL, w: w * CELL, d: d * CELL }); if (p.kind === 'i' && value) ghost = { model: `thing:${v[0]}${v[2] ? `:${v[2]}` : ''}`, x: p.x + w / 2, y, z: p.y + d / 2, turn: Number(v[1]) }; }
     }
     // Before a drag, a dot shows the corner a wall will start from.
     if (!razing && piece?.tab === 'Walls' && !boxes.length) boxes.push({ x: Math.round(b.x) * CELL, y, z: Math.round(b.y) * CELL, w: 0.05, d: 0.05 });
@@ -722,6 +785,8 @@ function build(): (on: boolean, way: Way) => void {
     canvas.focus({ preventScroll: true }); canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = fingers.size > 1 ? 99 : 0;
     if (!sheet.hidden) toggleSheet(false); if (!packs.hidden) togglePacks(false); noTip(); explainAt(null); pop(null);
     if (fingers.size === 2) { from = to = start = null; moving = true; spread = middle().d; clearMarks(); return; }
+    // The hand takes hold of whatever is under it; on bare ground it moves the map instead.
+    if (mode === 'hand' && tab === 'Move' && !held && e.button === 0) { const s = spotAt(e.clientX, e.clientY); if (s && pickUp(s)) { moving = false; grabbed = true; start = s; handPreview(s, s); return; } }
     moving = !(tool || byHand()) || e.button > 0;
     if (!moving && byHand()) { start = spotAt(e.clientX, e.clientY); if (start) handPreview(start, start); return; }
     from = to = moving ? null : view.tileAt(e.clientX, e.clientY);
@@ -754,7 +819,7 @@ function build(): (on: boolean, way: Way) => void {
     // The finger left after a pinch goes on moving the map, and never builds.
     if (fingers.size) return;
     clearMarks();
-    if (s && e.type === 'pointerup') { const end = spotAt(e.clientX, e.clientY); if (end && copying) { const r = block(s, end), kept = copied(town.made.all, r.x, r.y, r.w, r.d, storey, `My room ${ownPlans().length + 1}`); if (!kept) tell('Nothing built by hand is in that box'); else { if (!keepPlans([...ownPlans(), kept])) tell('This browser is not keeping copies'); chooseTab('Rooms'); pickPlan(kept); tell(`${kept.name} is copied. Click to put another one down`); } } else if (end && plan) make(planEdits(end).edits); else if (end) make(edits(s, end, moved <= 6)); }
+    if (s && e.type === 'pointerup') { const end = spotAt(e.clientX, e.clientY); if (end && copying) { const r = block(s, end), kept = copied(town.made.all, r.x, r.y, r.w, r.d, storey, `My room ${ownPlans().length + 1}`); if (!kept) tell('Nothing built by hand is in that box'); else { if (!keepPlans([...ownPlans(), kept])) tell('This browser is not keeping copies'); chooseTab('Rooms'); pickPlan(kept); tell(`${kept.name} is copied. Click to put another one down`); } } else if (end && plan) make(planEdits(end).edits); else if (end && tab === 'Move') { if (!(grabbed && moved <= 6)) drop(end); grabbed = false; if (held) handPreview(end, end); } else if (end) make(edits(s, end, moved <= 6)); }
     else if (a && b && tool && e.type === 'pointerup') apply(tool.id, stretch(tool, a, b));
     else if (tapped) tap(e.clientX, e.clientY);
     moving = false;
@@ -788,7 +853,7 @@ function build(): (on: boolean, way: Way) => void {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) { if (e.key === 'Enter' || e.key === 'Escape') target.blur(); if (target !== timeBar || /^(Arrow|Home|End|Page)/.test(e.key)) return; }
     const key = e.key.toLowerCase(), step = 60;
     if (e.ctrlKey || e.metaKey) { if (way === 'play') return; if (key === 'z' && !e.shiftKey) undo(); else if (key === 'y' || key === 'z') redo(); else return; }
-    else if (key === 'escape') { if (!cheat.hidden) explainAt(null); else if (root.querySelector('.st-now-open, .st-more-open')) pop(null); else if (!sheet.hidden) toggleSheet(false); else if (!packs.hidden) togglePacks(false); else if (!hall.hidden) toggleHall(false); else if (tool) pick(null); else if (piece) pickPiece(null); else if (plan || copying) pickPlan(null); else if ($<HTMLInputElement>('#st-find').value) choose(null); else if (group) choose(null); else if (tab) chooseTab(null); else if (root.classList.contains('st-bare')) bare(false); else { chosen = null; meet(null); info.hidden = true; } }
+    else if (key === 'escape') { if (held) letGo(); else if (!cheat.hidden) explainAt(null); else if (root.querySelector('.st-now-open, .st-more-open')) pop(null); else if (!sheet.hidden) toggleSheet(false); else if (!packs.hidden) togglePacks(false); else if (!hall.hidden) toggleHall(false); else if (tool) pick(null); else if (piece) pickPiece(null); else if (plan || copying) pickPlan(null); else if ($<HTMLInputElement>('#st-find').value) choose(null); else if (group) choose(null); else if (tab) chooseTab(null); else if (root.classList.contains('st-bare')) bare(false); else { chosen = null; meet(null); info.hidden = true; } }
     else if (key === ' ' && target.tagName !== 'BUTTON') pace(speed ? 0 : 1);
     else if (key === 'r' && mode === 'hand') spinPiece();
     else if (key === 'h') bare(!root.classList.contains('st-bare'));

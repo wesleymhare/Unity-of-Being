@@ -9,14 +9,14 @@ import './skins.css';
 
 export type SkinId = 'classic' | 'atlas' | 'painted' | 'watercolour' | 'transit' | 'glass' | 'prints';
 const S = (id: SkinId, name: string): { id: SkinId; name: string } => ({ id, name });
-/** What can be chosen where; the first is the one picked by the owner (24 Dec 2026). */
+/** What can be chosen where; Classic comes first everywhere (owner, 25 Dec 2026). */
 export const STYLES: Record<string, { id: SkinId; name: string }[]> = {
-  grand: [S('painted', 'Painted'), S('classic', 'Classic'), S('atlas', 'Atlas')],
-  polities: [S('classic', 'Classic'), S('atlas', 'Atlas'), S('painted', 'Painted')],
-  peoples: [S('watercolour', 'Watercolour'), S('classic', 'Classic')],
-  societies: [S('transit', 'Transit'), S('classic', 'Classic')],
-  ideologies: [S('glass', 'Stained glass'), S('classic', 'Classic')],
-  worldviews: [S('prints', 'Printed'), S('classic', 'Classic')],
+  grand: [S('classic', 'Classic'), S('painted', 'Command')],
+  polities: [S('classic', 'Classic'), S('atlas', 'Atlas')],
+  peoples: [S('classic', 'Classic'), S('watercolour', 'Watercolour')],
+  societies: [S('classic', 'Classic'), S('transit', 'Transit')],
+  ideologies: [S('classic', 'Classic'), S('glass', 'Stained glass')],
+  worldviews: [S('classic', 'Classic')],
 };
 
 export interface SkinHost {
@@ -147,12 +147,12 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
     painted: () => {
       host.painted(true);
       if (map.getLayer('painted-places')) map.setLayoutProperty('painted-places', 'visibility', 'none');
-      paint('polity-fill', 'fill-opacity', 0.6);
+      paint('polity-fill', 'fill-opacity', 0.68);
       paint('polity-line', 'line-color', '#141018'); paint('polity-line', 'line-opacity', 0.85); paint('polity-line', 'line-dasharray', [1, 0]);
       paint('polity-line', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 0.6, 4, 1.4, 9, 2.6]);
       paint('polity-realm-casing', 'line-opacity', 0); paint('polity-realm-line', 'line-dasharray', [1, 0]);
       addLine('skin-band', 'polity-line', {
-        'line-color': '#fff6da', 'line-opacity': 0.42, 'line-blur': 3,
+        'line-color': '#f0c55e', 'line-opacity': 0.8, 'line-blur': 2.5,
         'line-width': ['interpolate', ['linear'], ['zoom'], 1, 2, 4, 6, 9, 12], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1, 4, 3, 9, 6],
       });
     },
@@ -257,7 +257,7 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
     rail();
     if (bar.hidden) return;
     const current = chosen();
-    const lens = target === 'grand' ? 'polities' : target, name = lens[0].toUpperCase() + lens.slice(1);
+    const lens = target, name = lens[0].toUpperCase() + lens.slice(1);
     bar.innerHTML = `<span>Style of ${target === 'grand' ? 'Strategy' : name}</span>${list.map((c) => `<button type="button" data-skin="${c.id}" aria-pressed="${c.id === current}">${thumb(lens, c.id)}${c.name}</button>`).join('')}`;
   }
   /** A small picture of a lens drawn a given way (public/ui/styles, taken from the map itself). */

@@ -177,12 +177,12 @@ try {
   pressed('edit-btn', false); syncModes();
   check(is('conquest-btn') && modes.way() === 'play', 'shutting the editor in Strategy takes up the game');
   el('grand-btn').click();
-  check(modes.mode() === 'grand' && is('map-btn') && el('view-switch').hidden && el('lens-menu').hidden && el('painted-btn').hidden === false, 'Strategy sits on the map, with no lens menu or view switch (its map styles are chosen in src/skins.ts)');
+  check(modes.mode() === 'grand' && is('map-btn') && el('view-switch').hidden && lensBeside('learn-slot') && el('painted-btn').hidden === false, 'Strategy sits on the map, with no lens menu or view switch (its map styles are chosen in src/skins.ts)');
   el('learn-btn').click(); invalidated = 0;
   el('turns-btn').click();
   check(modes.mode() === 'turns' && is('tiles-btn') && el('view-switch').hidden && lensBeside('turns-slot'), 'Tile mode opens the board with its own lens menu');
   el('grand-btn').click(); el('world-btn').click();
-  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && !el('view-switch').hidden && el('lens-menu').hidden, 'leaving Strategy puts the game on hold; Painted paints and has no lens menu');
+  check(modes.mode() === 'world' && !is('conquest-btn') && is('painted-btn') && el('view-switch').hidden && el('lens-menu').hidden, 'leaving Strategy puts the game on hold; Painted paints and has no lens menu');
   pressed('edit-btn', true); syncModes();
   el('learn-btn').click();
   check(modes.mode() === 'learn' && is('edit-btn') && is('map-btn') && lensBeside('learn-slot') && invalidated === 4, 'the editor follows to Learn, and each change closes the previous panel');

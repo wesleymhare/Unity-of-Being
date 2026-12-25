@@ -5,7 +5,7 @@
  *   Learn       the map, every map lens (historical; see src/learn.ts)
  *   Biomes      the land without people: climate and ecoregions, back to the forming of the earth (src/deep-time.ts)
  *   Tile mode   the tile board and its tile lenses (yields)
- *   Painted     opens painted; Map, Painted and Tiles, no lens menu
+ *   Painted     the painted world and its looks
  *   Strategy    the game (owner, 24 Dec 2026: "Get rid of play. Strategy will be the play mode"): it starts when the
  *               mode opens and waits while another mode or the editor has the map
  *   Street      covers the map with its own page (src/street/ui.ts), loaded when first opened
@@ -21,7 +21,7 @@ const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
   learn: { painted: true, tiles: false },
   biomes: { painted: false, tiles: false },
   turns: { painted: false, tiles: true },
-  world: { painted: true, tiles: true },
+  world: { painted: true, tiles: false },
   // Its armies march on the tile board.
   grand: { painted: true, tiles: true },
   street: { painted: false, tiles: false },
@@ -60,7 +60,7 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     editWay.title = EDIT_HELP[mode];
     note.hidden = !((mode === 'learn' && now === 'edit') || (mode === 'grand' && now !== 'look'));
     note.textContent = now === 'play' ? 'What if? This is a game, not history' : 'Your alt-history, not the real record';
-    viewSwitch.hidden = mode !== 'world';
+    viewSwitch.hidden = true;
     const allowed = VIEWS[mode];
     paintedBtn.hidden = !allowed.painted;
     tilesBtn.hidden = !allowed.tiles;
@@ -69,8 +69,9 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     // The painting tools go away with the editor.
     if ((now !== 'edit' || mode !== 'world') && pressed(paint)) paint.click();
     // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
-    lensMenu.hidden = mode !== 'learn' && mode !== 'turns';
-    if (!lensMenu.hidden) (mode === 'learn' ? learnSlot : turnsSlot).append(lensMenu);
+    // Strategy and Biomes show only their own lens in it (src/shell.css).
+    lensMenu.hidden = mode === 'world' || mode === 'street';
+    if (!lensMenu.hidden) (mode === 'turns' ? turnsSlot : learnSlot).append(lensMenu);
     if (previous !== mode) onChange();
     // Shutting the editor in Strategy, however it was shut, goes back to the game.
     const was = editing;

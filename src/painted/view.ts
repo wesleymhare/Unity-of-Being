@@ -64,8 +64,16 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   const dress = (): Dress => ((document.body.dataset.mode ?? 'learn') === 'world' ? chosen : { ...PLAIN, names: chosen.names });
   const lookBox = document.getElementById('painted-look') as HTMLSelectElement, namesBox = document.getElementById('painted-names') as HTMLSelectElement, roadsBox = document.getElementById('painted-roads') as HTMLInputElement;
   lookBox.replaceChildren(...LOOKS.map((l) => { const o = new Option(l.name, l.id); o.title = l.about; return o; }));
+  // The looks as round pictures down the left, like the lenses of the other modes; the list box stays as their switch.
+  const rail = document.createElement('div');
+  rail.id = 'painted-rail'; rail.setAttribute('role', 'group'); rail.setAttribute('aria-label', 'Look');
+  rail.innerHTML = LOOKS.map((l) => `<button type="button" class="lens-btn" data-look="${l.id}" title="${l.about}"><img src="${import.meta.env.BASE_URL}ui/styles/painted-${l.id}.jpg" alt="">${l.name}</button>`).join('');
+  document.body.append(rail);
+  const lit = (): void => { for (const b of rail.querySelectorAll<HTMLElement>('button')) { const on = b.dataset.look === lookBox.value; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on)); } };
+  rail.addEventListener('click', (event) => { const b = (event.target as HTMLElement).closest<HTMLElement>('[data-look]'); if (b) { lookBox.value = b.dataset.look!; lookBox.dispatchEvent(new Event('change', { bubbles: true })); } });
+  lookBox.addEventListener('change', lit);
   namesBox.replaceChildren(...NAMES.map((n) => new Option(n.name, n.id)));
-  lookBox.value = chosen.look; namesBox.value = chosen.names; roadsBox.checked = chosen.roads;
+  lookBox.value = chosen.look; lit(); namesBox.value = chosen.names; roadsBox.checked = chosen.roads;
   const phone = matchMedia('(pointer: coarse)').matches;
   /** Canvas pixels per screen pixel: sharper screens get sharper tiles, within memory. */
   const density = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5);

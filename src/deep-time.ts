@@ -27,9 +27,22 @@ export const STAGES: Stage[] = [
   { id: 'ice', name: 'Ice ages', from: 2.58, to: 0.0117, text: 'Ice sheets come and go over the north some fifty times. At the last great cold, about 21,000 years ago, the sea stood some 120 metres lower (not drawn).', life: 'Mammoths; Homo sapiens from about 300,000 years ago, over most of the earth by the end' },
   { id: 'holocene', name: 'After the ice', from: 0.0117, to: 0.0054, text: 'Warm, steady climate. Grass and lakes cover much of the Sahara. Farming begins in several places on its own.', life: 'People farm, herd and settle' },
 ];
-/** Position on the slider (0 to 1) and age in millions of years. Each stage has the same width. */
-export function ageAt(position: number): number { const x = Math.max(0, Math.min(0.999999, position)) * STAGES.length, i = Math.floor(x), s = STAGES[i]; return s.from + (s.to - s.from) * (x - i); }
-export function positionOf(age: number): number { const i = Math.max(0, STAGES.findIndex((s) => age >= s.to)), s = STAGES[i]; return (i + (s.from - Math.min(s.from, age)) / (s.from - s.to)) / STAGES.length; }
+/**
+ * How wide each stage is drawn: by how many times further back its start lies than its end, so the same step left always means
+ * the same multiple of time, plus a little so that the shortest can still be read. In true proportion everything since 3400 BCE
+ * would be a millionth of the bar.
+ */
+const SHARE = 0.22;
+export const WIDTHS: number[] = STAGES.map((s) => Math.log10(s.from / s.to) + SHARE);
+const TOTAL = WIDTHS.reduce((a, b) => a + b, 0), STARTS = WIDTHS.map((_, i) => WIDTHS.slice(0, i).reduce((a, b) => a + b, 0) / TOTAL);
+/** The part of the Biomes bar that the years since 3400 BCE take, by the same rule (from 5,400 years ago to 10). */
+export const HUMAN_SHARE = (Math.log10(5400 / 10) + SHARE) / (TOTAL + Math.log10(5400 / 10) + SHARE);
+/** Position on the slider (0 to 1) and age in millions of years. */
+export function ageAt(position: number): number {
+  const x = Math.max(0, Math.min(1, position)), i = Math.max(0, STARTS.findLastIndex((v) => v <= x)), s = STAGES[i];
+  return s.from * (s.to / s.from) ** Math.min(1, (x - STARTS[i]) / (WIDTHS[i] / TOTAL));
+}
+export function positionOf(age: number): number { const i = Math.max(0, STAGES.findIndex((s) => age >= s.to)), s = STAGES[i]; return STARTS[i] + (Math.log(s.from / Math.min(s.from, age)) / Math.log(s.from / s.to)) * (WIDTHS[i] / TOTAL); }
 export const stageOf = (age: number): Stage => STAGES.find((s) => age > s.to) ?? STAGES[STAGES.length - 1];
 export const ageText = (age: number): string => (age >= 1000 ? `${(age / 1000).toFixed(2)} billion years ago` : age >= 10 ? `${Math.round(age)} million years ago` : age >= 1 ? `${age.toFixed(1)} million years ago` : `${(Math.round((age * 1e6) / 100) * 100).toLocaleString('en-US')} years ago`);
 /** From here the climate model draws the land where it lies today: warmth against the present in degrees of latitude, and whether the Sahara is wet. */

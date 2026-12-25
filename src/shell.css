@@ -14,10 +14,47 @@ body .lens-btn:hover:not(:disabled), body .lens-btn.is-active { background: none
 body .lens-btn:hover:not(:disabled) img { border-color: var(--sh-ink); }
 body .lens-btn.is-active img { border: 3px solid var(--sh-gold); box-shadow: 0 0 0 2px var(--sh-panel); }
 
-/* Tile mode's lenses have no pictures: a short list in the same panel. */
-body .lens-list:has(#tile-lenses:not([hidden])) { width: 190px; border-radius: 18px; padding: 8px; }
-body #tile-lenses button { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 9px; background: none; color: var(--sh-ink); text-align: left; font: 600 13px/1.2 "Segoe UI", system-ui, sans-serif; }
-body #tile-lenses button[aria-pressed="true"] { background: var(--sh-gold); color: #122431; }
+/* Tile mode has eleven lenses: the same bubbles, two abreast. */
+body .lens-list:has(#tile-lenses:not([hidden])) { width: 148px; border-radius: 30px; }
+body #tile-lenses { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 0; }
+body #tile-lenses button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; padding: 0; border: 0; background: none; color: var(--sh-ink); font: 700 11px/1.2 "Segoe UI", system-ui, sans-serif; }
+body #tile-lenses button img { width: clamp(34px, calc((100vh - var(--tl-h) - 270px) / 6), 52px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid rgba(246, 236, 210, .35); box-sizing: border-box; }
+body #tile-lenses button:hover, body #tile-lenses button[aria-pressed="true"] { background: none; color: var(--sh-gold); }
+body #tile-lenses button[aria-pressed="true"] img { border: 3px solid var(--sh-gold); }
+body #tile-lenses .tl-check { grid-column: 1 / -1; margin: 2px 8px 0; padding: 6px 4px 2px; font-size: 10.5px; }
+
+/* Painted: its looks. */
+#painted-rail { display: none; }
+body[data-mode="world"] #painted-rail { position: fixed; left: 12px; top: calc(72px + var(--edit-h, 0px)); z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 5px; width: 90px; box-sizing: border-box; padding: 9px 0;
+  max-height: calc(100vh - var(--tl-h) - 84px - var(--edit-h, 0px)); overflow: hidden auto; scrollbar-width: none; background: var(--sh-panel); border: 1px solid var(--sh-edge); border-radius: 45px; box-shadow: var(--sh-shade); }
+body #painted-rail img { width: clamp(30px, calc((100vh - var(--tl-h) - 260px) / 8), 52px); }
+body #painted-options { left: 112px; top: calc(72px + var(--edit-h, 0px)); background: var(--sh-panel); border-color: var(--sh-edge); border-radius: 14px; }
+body #painted-options label:has(#painted-look) { display: none; }
+
+/* Strategy and Biomes have one lens each. */
+body[data-mode="grand"] .lens-btn:not([data-lens="polities"], [data-look]), body[data-mode="biomes"] .lens-btn:not([data-lens="biomes"], [data-look]) { display: none; }
+body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 12px); background: var(--sh-panel); border: 1px solid var(--sh-edge); border-radius: 16px; }
+
+/* Nothing of the map shows while Street is opening. */
+body[data-mode="street"] :is(#map, #map-veil, #timeline, #legend, #panel, .era-note) { visibility: hidden !important; }
+body[data-mode="street"]::after { content: 'Opening Street…'; position: fixed; left: 0; right: 0; top: 46vh; text-align: center; color: var(--sh-ink); font: italic 17px Georgia, serif; }
+
+/* Biomes: one bar from the forming of the earth to today (src/biomes-mode.ts). */
+#timeline.land .deep-btn, #timeline.land .tb-zoomstrip { display: none; }
+#timeline.land .tb-over-row { gap: 0; height: 51px; }
+#timeline.land .deep-track { flex: 1 1 0; }
+#timeline.land .deep-bands { border-radius: 5px 0 0 5px; }
+#timeline.land .tb-over { display: block; flex: var(--human) 1 0; height: 44px; }
+#timeline.land .tb-bands { inset: 0 0 16px; border-radius: 0 5px 5px 0; }
+#timeline.land .tb-bracket { display: none; }
+#timeline.land .tb-over::before { content: 'Human eras'; position: absolute; z-index: 1; inset: 0 0 16px; display: grid; place-items: center; color: #f3ecdb; font: 700 11px system-ui, sans-serif; text-shadow: 0 1px 2px #000; border-left: 2px solid var(--sh-gold); pointer-events: none; }
+#timeline.land .tb-over #year { inset: auto 0 -2px; height: 18px; }
+#timeline.land.deep #year::-webkit-slider-thumb, #timeline.land:not(.deep) .deep-track input::-webkit-slider-thumb { opacity: 0; }
+#timeline.land.deep #year::-moz-range-thumb, #timeline.land:not(.deep) .deep-track input::-moz-range-thumb { opacity: 0; }
+#timeline.land .deep-track input { appearance: none; background: linear-gradient(#3a4650, #3a4650) center / 100% 3px no-repeat; }
+#timeline.land .deep-track input::-webkit-slider-thumb { appearance: none; width: 10px; height: 18px; border-radius: 3px; background: var(--brass-lt); }
+#timeline.land .tb-over #year { background: linear-gradient(#3a4650, #3a4650) center / 100% 3px no-repeat; }
+body #deep-card { left: 112px; }
 
 /* The styles of the lit lens. */
 body #style-switch { left: 112px; top: calc(72px + var(--edit-h, 0px)); transform: none; display: grid; grid-auto-flow: column; grid-template-rows: auto auto; gap: 6px 10px; padding: 10px 12px 9px; background: var(--sh-panel);
@@ -56,7 +93,6 @@ body #legend { left: 112px; border-radius: 16px; background: var(--sh-panel); bo
   body .lens-list { width: 66px; border-radius: 33px; padding: 7px 0; max-height: calc(100vh - var(--tl-h) - 96px - var(--edit-h, 0px)); }
   body .lens-btn { font-size: 9.5px; gap: 2px; }
   body .lens-btn img { width: clamp(30px, calc((100vh - var(--tl-h) - 240px) / 6), 40px); }
-  body .lens-list:has(#tile-lenses:not([hidden])) { width: 132px; }
   body #style-switch { left: 78px; top: calc(80px + var(--edit-h, 0px)); max-width: calc(100vw - 84px); gap: 5px 7px; padding: 8px; }
   body #style-switch > span { display: none; }
   body #style-switch button img { width: 50px; height: 44px; }
@@ -64,6 +100,22 @@ body #legend { left: 112px; border-radius: 16px; background: var(--sh-panel); bo
   body #legend { left: 78px; }
 }
 
-/* Tile mode's heading card stands beside its lens list. */
-body[data-mode="turns"] #tiles-legend { left: 214px; }
-@media (max-width: 760px) { body[data-mode="turns"] #tiles-legend { left: 146px; top: calc(80px + var(--edit-h, 0px)); right: 6px; } }
+/* Tile mode's heading card stands beside its bubbles. */
+body[data-mode="turns"] #tiles-legend { left: 172px; }
+#overview button { position: absolute; right: 4px; top: 4px; z-index: 2; width: 26px; height: 26px; padding: 0; border: 1px solid var(--sh-edge); border-radius: 8px; background: var(--sh-panel); color: var(--sh-ink); font: 700 17px/1 system-ui, sans-serif; cursor: pointer; }
+#overview button:hover { color: var(--sh-gold); border-color: var(--sh-gold); }
+body.overview-shut #overview { width: 34px; height: 34px; border-width: 0; cursor: default; border-radius: 10px; }
+body.overview-shut #overview :is(div, i) { display: none; }
+body.overview-shut #overview button { inset: 0; width: 100%; height: 100%; border: 0; }
+body.overview-shut .maplibregl-ctrl-bottom-right { right: 48px; }
+body.overview-shut #panel { max-height: calc(100vh - var(--tl-h) - 140px - var(--edit-h, 0px)); }
+@media (max-width: 760px) {
+  body.overview-shut .maplibregl-ctrl-bottom-right { right: 0; }
+  body .lens-list:has(#tile-lenses:not([hidden])) { width: 116px; }
+  body[data-mode="turns"] #tiles-legend { left: 128px; top: calc(80px + var(--edit-h, 0px)); right: 6px; width: auto; }
+  body[data-mode="world"] #painted-rail { left: 6px; top: calc(80px + var(--edit-h, 0px)); width: 66px; border-radius: 33px; }
+  body #painted-rail img { width: 36px; }
+  body #painted-options { left: 78px; right: 6px; top: calc(80px + var(--edit-h, 0px)); }
+  #timeline.land .tb-over::before { font-size: 9.5px; }
+  body #deep-card { left: 78px; right: 6px; width: auto; }
+}

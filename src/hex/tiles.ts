@@ -150,7 +150,7 @@ export function initTiles(host: TilesHost) {
 
   for (const l of LENSES) {
     const b = document.createElement('button');
-    b.type = 'button'; b.dataset.lens = l.key; b.textContent = l.label; b.title = l.sub;
+    b.type = 'button'; b.dataset.lens = l.key; b.innerHTML = `<img src="${import.meta.env.BASE_URL}ui/styles/tiles-${l.key}.jpg" alt="">${l.label}`; b.title = l.sub;
     b.setAttribute('aria-pressed', String(l.key === lens.key));
     b.addEventListener('click', () => setLens(l.key));
     modeBox.append(b);

@@ -3,7 +3,7 @@
  * (src/deep-time.ts). The land itself is painted by the climate model (src/biomes.ts), as in Learn's Biomes lens.
  */
 import type * as maplibregl from 'maplibre-gl';
-import { ageAt, ageText, cutLand, paintEarth, recentClimate, RECENT, STAGES, stageOf, type Mask } from './deep-time.ts';
+import { ageAt, ageText, cutLand, HUMAN_SHARE, paintEarth, positionOf, recentClimate, RECENT, STAGES, stageOf, WIDTHS, type Mask } from './deep-time.ts';
 import { COVERS, drawSeal, seals } from './land-look.ts';
 import type { BiomeModel, EcoPatch } from './biomes.ts';
 import './biomes-mode.css';
@@ -48,10 +48,16 @@ export function initLand(host: LandHost): Land {
   const dock = document.createElement('div'); dock.className = 'deep-dock'; dock.hidden = true;
   dock.innerHTML = `<button type="button" class="deep-play" aria-label="Play deep time">▶</button><div class="deep-when"><b></b><span></span></div><button type="button" class="deep-back" title="Back to the years since 3400 BCE">3400 BCE ▸</button>`;
   const track = document.createElement('div'); track.className = 'deep-track'; track.hidden = true;
-  track.innerHTML = `<div class="deep-bands">${STAGES.map((s, i) => `<i style="background:hsl(${[14, 22, 128, 8, 24, 200, 196, 88, 118, 34, 104, 164, 66, 206, 74][i]} 30% ${i === 5 || i === 13 ? 62 : 34}%)" title="${s.name}"><span>${s.name}</span></i>`).join('')}</div><input type="range" min="0" max="10000" step="1" value="0" aria-label="Deep time, from the forming of the earth to 3400 BCE">`;
+  track.innerHTML = `<div class="deep-bands">${STAGES.map((s, i) => `<i style="flex-grow:${WIDTHS[i].toFixed(3)};background:hsl(${[14, 22, 128, 8, 24, 200, 196, 88, 118, 34, 104, 164, 66, 206, 74][i]} 30% ${i === 5 || i === 13 ? 62 : 34}%)" title="${s.name}: ${ageText(s.from)} to ${ageText(s.to)}"><span>${s.name}</span></i>`).join('')}</div><input type="range" min="0" max="10000" step="1" value="0" aria-label="Deep time, from the forming of the earth to 3400 BCE">`;
   const card = document.createElement('aside'); card.id = 'deep-card'; card.hidden = true; card.setAttribute('aria-live', 'polite');
   document.body.append(card);
-  timeline.prepend(dock); timeline.querySelector('.tb-over-row')?.append(track);
+  timeline.prepend(dock); timeline.querySelector('.tb-over-row')?.prepend(track);
+  timeline.style.setProperty('--human', String(HUMAN_SHARE / (1 - HUMAN_SHARE)));
+  // The years since 3400 BCE stand at the right end of the same bar; touching them leaves deep time.
+  const years = document.getElementById('year') as HTMLInputElement;
+  const toYears = (year?: number): void => { if (age === null) return; show(null); if (year !== undefined) { years.value = String(year); years.dispatchEvent(new Event('input', { bubbles: true })); } };
+  years.addEventListener('pointerdown', () => toYears());
+  years.addEventListener('input', () => toYears());
   const range = track.querySelector('input')!, when = dock.querySelector('b')!, name = dock.querySelector('span')!, play = dock.querySelector<HTMLButtonElement>('.deep-play')!;
 
   const words = (): void => {
@@ -68,7 +74,7 @@ export function initLand(host: LandHost): Land {
   const show = (next: number | null, moving = false): void => {
     const was = age; age = next;
     const on = next !== null;
-    timeline.classList.toggle('deep', on); dock.hidden = track.hidden = card.hidden = !on;
+    timeline.classList.toggle('deep', on); dock.hidden = card.hidden = !on;
     button.setAttribute('aria-pressed', String(on));
     if (!on) { stop(); window.clearTimeout(settle); card.dataset.stage = ''; if (was !== null) host.changed(false); return; }
     words(); host.changed(moving);
@@ -83,13 +89,13 @@ export function initLand(host: LandHost): Land {
     const step = (now: number): void => {
       at += ((now - last) / 1000) * 170; last = now; // a stage every four seconds
       range.value = String(at);
-      if (at >= 10000) { stop(); show(ageAt(1)); return; }
+      if (at >= 10000) { stop(); toYears(Number(years.min)); return; }
       if (now - drawn > 130) { drawn = now; show(ageAt(at / 10000), true); }
       playing = requestAnimationFrame(step);
     };
     playing = requestAnimationFrame(step);
   });
-  const enter = (): void => { const from = 0.62; range.value = String(from * 10000); show(ageAt(from)); };
+  const enter = (): void => { const from = positionOf(270); range.value = String(from * 10000); show(ageAt(from)); };
   button.addEventListener('click', () => {
     if (age !== null) { show(null); return; }
     if (!host.open()) document.getElementById('biomes-btn')!.click();
@@ -114,6 +120,7 @@ export function initLand(host: LandHost): Land {
     },
     sync() {
       const on = host.open();
+      timeline.classList.toggle('land', on); track.hidden = !on;
       if (!on && age !== null) show(null);
       map.setLayoutProperty('seals', 'visibility', on && !land.sketch() ? 'visible' : 'none');
       const cover = land.sketch();

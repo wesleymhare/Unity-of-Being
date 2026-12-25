@@ -9,6 +9,7 @@ import type { Job } from './worker.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
 import type { Branch } from '../edit.ts';
 import type { Mark } from './marks.ts';
+import { LOOKS, NAMES, PLAIN, readDress, writeDress, type Dress } from './looks.ts';
 import type { Builder } from './build.ts';
 import './painted.css';
 
@@ -46,7 +47,7 @@ const restyles = (borders: boolean): [string, Record<string, unknown>][] => [
     'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.5, 4, 1, 9, 1.7],
   }],
 ];
-const BORDERS_KEY = 'uob-painted-borders';
+const BORDERS_KEY = 'uob-painted-borders', DRESS_KEY = 'uob-painted-look';
 const FIRST_POLITICAL = 'polity-fill';
 
 export function initPainted(host: PaintedHost): { active: () => boolean; toggle: (on: boolean) => void; setYear: () => void; setBranch: () => void } {
@@ -57,6 +58,14 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   const options = document.getElementById('painted-options')!;
   const bordersBox = document.getElementById('painted-borders') as HTMLInputElement;
   try { bordersBox.checked = localStorage.getItem(BORDERS_KEY) !== '0'; } catch { /* Private browsing: keep the default. */ }
+  // Look, lettering and roads: chosen here in Painted mode; other modes that show the painting keep its plain look.
+  let chosen: Dress = PLAIN;
+  try { const kept = localStorage.getItem(DRESS_KEY); if (kept) chosen = readDress(kept); } catch { /* Not remembered. */ }
+  const dress = (): Dress => ((document.body.dataset.mode ?? 'learn') === 'world' ? chosen : { ...PLAIN, names: chosen.names });
+  const lookBox = document.getElementById('painted-look') as HTMLSelectElement, namesBox = document.getElementById('painted-names') as HTMLSelectElement, roadsBox = document.getElementById('painted-roads') as HTMLInputElement;
+  lookBox.replaceChildren(...LOOKS.map((l) => { const o = new Option(l.name, l.id); o.title = l.about; return o; }));
+  namesBox.replaceChildren(...NAMES.map((n) => new Option(n.name, n.id)));
+  lookBox.value = chosen.look; namesBox.value = chosen.names; roadsBox.checked = chosen.roads;
   const phone = matchMedia('(pointer: coarse)').matches;
   /** Canvas pixels per screen pixel: sharper screens get sharper tiles, within memory. */
   const density = Math.min(window.devicePixelRatio || 1, phone ? 1.25 : 1.5);
@@ -97,11 +106,11 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     if (registered) return;
     registered = true;
     maplibregl.addProtocol('painted', async (request, controller) => {
-      const [kind, year, , z, x, y] = request.url.replace('painted://', '').split('/');
-      const job = { kind: kind as Job['kind'], year: Number(year), z: Number(z), x: Number(x), y: Number(y), density };
+      const [kind, year, , wear, z, x, y] = request.url.replace('painted://', '').split('/');
+      const job = { kind: kind as Job['kind'], year: Number(year), z: Number(z), x: Number(x), y: Number(y), density, dress: readDress(wear) };
       const asked = version, n = 2 ** job.z;
       // Ground scenery reaches about 120 design pixels past a tile, a sixth of its width.
-      const key = !touching ? '' : `${kind}/${year}/${z}/${x}/${y}/${(kind === 'ground' ? touching(marks, job.x / n, job.y / n, (job.x + 1) / n, (job.y + 1) / n, 0.25 / n) : marks.map((_, i) => i)).map((i) => numberOf(marks[i])).join('.')}`;
+      const key = !touching ? '' : `${kind}/${year}/${wear}/${z}/${x}/${y}/${(kind === 'ground' ? touching(marks, job.x / n, job.y / n, (job.x + 1) / n, (job.y + 1) / n, 0.25 / n) : marks.map((_, i) => i)).map((i) => numberOf(marks[i])).join('.')}`;
       const before = key ? done.get(key) : undefined;
       if (before) { done.delete(key); done.set(key, before); return { data: await createImageBitmap(before) }; }
       const picture = await painters().paint(job, controller.signal);
@@ -119,7 +128,7 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
   const townYear = (): number => { const y = host.year(), step = y >= 1000 ? 10 : 25; return Math.round(y / step) * step; };
   /** Marks that begin in some year change the ground from then on. */
   const groundYear = (): number => { const dated = marks.some((m) => m.y !== undefined); return dated ? townYear() : lakeYear(); };
-  const address = (kind: Job['kind'], year: number): string => `painted://${kind}/${year}/${version}/{z}/{x}/{y}`;
+  const address = (kind: Job['kind'], year: number): string => `painted://${kind}/${year}/${version}/${writeDress(kind === 'ground' ? { ...dress(), names: PLAIN.names, roads: PLAIN.roads } : dress())}/{z}/{x}/{y}`;
   let shown = { ground: '', places: '' };
 
   function addLayers(): void {
@@ -193,6 +202,14 @@ export function initPainted(host: PaintedHost): { active: () => boolean; toggle:
     }
   }
 
+  const wear = (): void => { document.body.dataset.names = dress().names; document.body.dataset.look = dress().look; if (active) refresh(); };
+  for (const box of [lookBox, namesBox, roadsBox]) box.addEventListener('change', () => {
+    chosen = readDress(`${lookBox.value}.${namesBox.value}.${roadsBox.checked ? 1 : 0}`);
+    try { localStorage.setItem(DRESS_KEY, writeDress(chosen)); } catch { /* Not remembered. */ }
+    wear();
+  });
+  new MutationObserver(wear).observe(document.body, { attributes: true, attributeFilter: ['data-mode'] });
+  wear();
   bordersBox.addEventListener('change', () => {
     try { localStorage.setItem(BORDERS_KEY, bordersBox.checked ? '1' : '0'); } catch { /* Not remembered. */ }
     if (active) applyStyle(false);

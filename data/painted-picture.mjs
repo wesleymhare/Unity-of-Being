@@ -1,6 +1,7 @@
 // Pictures of the Painted view without a browser, from the app's own renderer (docs/PAINTED.md).
 // Run: node data/painted-picture.mjs <out.png> <west> <south> <east> <north> <year> [width]
 //      node data/painted-picture.mjs <out.png> towns [from] [to] [layout] | nature      sheets of the stamps
+//      LOOK=<look>.<quiet|none|large>.<1|0>   look, names and roads (src/painted/looks.ts)
 //      MARKS=<file.json> adds hand-painted marks (src/painted/marks.ts)
 // Needs @napi-rs/canvas; set CANVAS_DIR to a node_modules folder that has it.
 import { createRequire } from 'node:module';
@@ -14,6 +15,7 @@ GlobalFonts.registerFromPath(join(root, 'public/fonts/im-fell-english.woff2'), '
 const { loadAtlas, mercX, mercY } = await import('../src/painted/geography.ts');
 const { layoutTowns, paintGround, paintPlaces } = await import('../src/painted/render.ts');
 const { LOOKS, makeAllStamps } = await import('../src/painted/variety.ts');
+const { finish, LETTERING, readDress } = await import('../src/painted/looks.ts');
 const { cleanMarks } = await import('../src/painted/marks.ts');
 const [out, ...rest] = process.argv.slice(2), stamps = makeAllStamps(), save = (c) => writeFileSync(out, c.toBuffer('image/png'));
 
@@ -25,7 +27,7 @@ if (rest[0] === 'towns' || rest[0] === 'nature') {
   save(c);
 } else {
   const [west, south, east, north, year, width = 1400] = rest.map(Number), atlas = await loadAtlas('/'), marks = process.env.MARKS ? cleanMarks(JSON.parse(readFileSync(process.env.MARKS, 'utf8'))) : undefined, geo = atlas.at(year, marks), world = (width * 360) / (east - west), left = mercX(west) * world, top = mercY(north) * world;
-  const view = { world, left, top, width, height: Math.round(mercY(south) * world - top), unit: 1 }, began = performance.now(), ground = paintGround(geo, stamps, view), layout = layoutTowns(atlas.towns(year, marks), world, "'IM Fell'");
-  ground.getContext('2d').drawImage(paintPlaces(geo, stamps, view, layout, { roads: true, names: true, year }), 0, 0); save(ground);
+  const view = { world, left, top, width, height: Math.round(mercY(south) * world - top), unit: 1 }, dress = readDress(process.env.LOOK ?? ''), lay = (c) => { const g = c.getContext('2d'), p = g.getImageData(0, 0, c.width, c.height); finish(p.data, c.width, dress.look, left, top, 1); g.putImageData(p, 0, 0); }, began = performance.now(), ground = paintGround(geo, stamps, view), layout = layoutTowns(atlas.towns(year, marks), world, "'IM Fell'", 1, [], 1, LETTERING[dress.names]);
+  lay(ground); ground.getContext('2d').drawImage(paintPlaces(geo, stamps, view, layout, { roads: dress.roads, names: dress.names !== 'none', strength: LETTERING[dress.names].strength, lit: dress.look === 'night', finish: lay, year }), 0, 0); save(ground);
   console.log(out, `${view.width} x ${view.height}`, `${((performance.now() - began) / 1000).toFixed(1)} s`);
 }

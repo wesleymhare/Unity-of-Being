@@ -6,10 +6,11 @@ import { loadAtlas, type Atlas } from './geography.ts';
 import type { Mark } from './marks.ts';
 import { layoutTowns, paintGround, paintPlaces, type Layout } from './render.ts';
 import { makeAllStamps, type AllStamps as Stamps } from './variety.ts';
+import { finish, LETTERING, PLAIN, type Dress } from './looks.ts';
 import { stretch, tileView, townIcon, townScale } from './tile.ts';
 
 /** `year` picks the drained lakes for a ground tile and the cities for a places tile. */
-export interface Job { id: number; /** Which version of the hand-painted marks this tile was asked for. */ marks?: number; kind: 'ground' | 'places'; year: number; z: number; x: number; y: number; density: number }
+export interface Job { id: number; /** Which version of the hand-painted marks this tile was asked for. */ marks?: number; kind: 'ground' | 'places'; year: number; z: number; x: number; y: number; density: number; /** Look, lettering and roads. */ dress?: Dress }
 export type Request = { type: 'start'; base: string } | { type: 'paint'; job: Job } | { type: 'cancel'; id: number } | { type: 'marks'; marks: Mark[] };
 export type Reply = { id: number; bitmap: ImageBitmap } | { id: number; error: string };
 
@@ -36,19 +37,26 @@ async function load(): Promise<{ atlas: Atlas; stamps: Stamps }> {
 }
 
 function paint(job: Job, atlas: Atlas, stamps: Stamps): ImageBitmap {
-  const view = tileView(job.z, job.x, job.y, job.density), geo = atlas.at(job.year, marks);
-  if (job.kind === 'ground') return paintGround(geo, stamps, view).transferToImageBitmap();
-  const key = `${job.year}/${job.z}`;
+  const view = tileView(job.z, job.x, job.y, job.density), geo = atlas.at(job.year, marks), dress = job.dress ?? PLAIN, letters = LETTERING[dress.names];
+  if (job.kind === 'ground') { const ground = paintGround(geo, stamps, view); lay(ground, dress, view); return ground.transferToImageBitmap(); }
+  const key = `${job.year}/${job.z}/${dress.names}`;
   let layout = layouts.get(key);
   if (!layout) {
     // Boxes (design pixels) where polity names will sit, which town names avoid.
     const s = stretch(job.z);
     const reserved = atlas.realmNames(job.year, view.world / s).map(([x, y, w, h]): [number, number, number, number] => [x * view.world - w * s, y * view.world - h * s, x * view.world + w * s, y * view.world + h * s]);
-    layout = layoutTowns(atlas.towns(job.year, marks), view.world, FONT, townScale(job.z), reserved, townIcon(job.z));
+    layout = layoutTowns(atlas.towns(job.year, marks), view.world, FONT, townScale(job.z), reserved, townIcon(job.z), letters);
     if (layouts.size > 24) layouts.delete(layouts.keys().next().value as string);
     layouts.set(key, layout);
   }
-  return paintPlaces(geo, stamps, view, layout, { roads: true, names: true, year: job.year }).transferToImageBitmap();
+  return paintPlaces(geo, stamps, view, layout, { roads: dress.roads, names: dress.names !== 'none', strength: letters.strength, lit: dress.look === 'night', finish: (c) => lay(c, dress, view), year: job.year }).transferToImageBitmap();
+}
+/** The look goes over the picture before any lettering, so names stay crisp. */
+function lay(canvas: OffscreenCanvas, dress: Dress, view: ReturnType<typeof tileView>): void {
+  if (dress.look === 'painted') return;
+  const g = canvas.getContext('2d')!, picture = g.getImageData(0, 0, canvas.width, canvas.height);
+  finish(picture.data, canvas.width, dress.look, view.left, view.top, view.unit);
+  g.putImageData(picture, 0, 0);
 }
 
 async function work(): Promise<void> {

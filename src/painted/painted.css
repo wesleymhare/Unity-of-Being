@@ -7,18 +7,23 @@ body.painted .poly-label.realm {
   font-weight: 400;
   font-variant: small-caps;
   text-transform: none;
-  letter-spacing: 1.4px;
-  color: #ffe9ae;
-  text-shadow: 0 0 2px #120d05, 0 0 4px #120d05, 0 1px 7px rgba(12, 8, 2, 0.9);
+  letter-spacing: 1.1px;
+  /* Quiet by default (owner, 24 Dec 2026: "make the text less noticeable"): brown ink with a thin pale edge. */
+  color: #2f2415; opacity: .74; scale: .86;
+  text-shadow: 0 0 1.5px rgba(243, 233, 204, .75), 0 0 3px rgba(243, 233, 204, .4);
 }
-body.painted .poly-label:hover,
-body.painted .poly-label.selected { color: #fff; }
+body.painted[data-look='night'] .poly-label { color: #e8dcb6; text-shadow: 0 0 2px #070c1a; }
+body.painted[data-names='none'] .poly-label { visibility: hidden; }
+body.painted[data-names='large'] .poly-label, body.painted[data-names='large'] .poly-label.realm { color: #ffe9ae; opacity: 1; scale: 1; letter-spacing: 1.4px; text-shadow: 0 0 2px #120d05, 0 0 4px #120d05, 0 1px 7px rgba(12, 8, 2, 0.9); }
+body.painted .poly-label:hover, body.painted .poly-label.selected { color: #fff; opacity: 1; visibility: visible; text-shadow: 0 0 2px #120d05, 0 0 5px #120d05; }
 
 /* The borders box and the painting notice, where the Tiles legend sits (under the view switch on narrow screens). */
 #painted-options { position: fixed; left: 56px; top: calc(66px + var(--edit-h, 0px)); z-index: 10; display: flex; align-items: center; gap: 10px; padding: 6px 10px;
   border: 1px solid var(--line); border-radius: 8px; background: rgba(22, 29, 36, 0.94); color: var(--text); font: 12px/1.2 system-ui, sans-serif; }
 #painted-options[hidden], #painted-status[hidden] { display: none; }
 #painted-options label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+#painted-options { flex-wrap: wrap; max-width: min(620px, calc(100vw - 72px)); }
+#painted-options select { font: inherit; color: inherit; background: #1b242c; border: 1px solid var(--line); border-radius: 5px; padding: 3px 5px; }
 #painted-build { font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.05); padding: 4px 9px; }
 #painted-build[aria-pressed='true'] { border-color: #d2ad64; background: rgba(210, 173, 100, 0.22); }
 #painted-status { color: var(--muted); }

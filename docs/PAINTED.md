@@ -8,6 +8,16 @@ code; nothing from Inkarnate or any game.
 
 Status: **built into the app** (not committed on 28 Nov; the owner has not judged it yet).
 
+## Looks and lettering (owner, 24 Dec 2026)
+
+"Expand painted style and options and make the text less noticeable." `src/painted/looks.ts` holds eight looks (Oil, which is the
+painting as it was, Parchment, Gouache, Autumn, Midwinter, Night, Ashen, Jade scroll): [picture](mockups/painted-looks.jpg).
+A look is worked out pixel by pixel from the finished tile, so tiles meet without a seam and hand-painted marks take it too; it goes on
+before the names. Night adds the towns' own light. Names are **Quiet** by default (small brown ink, thin pale edge), or Large (as
+before) or None; hovering or choosing a polity brings its name up to full strength. Roads can be left out. All are remembered in the
+browser and are part of a tile's address. Learn's and Strategy's painted styles always use Oil. To add a look: one entry in `LOOKS`, one
+case in `finishPixel`. Try it: `LOOK=night.quiet.1 node data/painted-picture.mjs ...`.
+
 ## Using it
 
 - "Painted" button between Map and Tiles. URL: `&painted=1` with the Polities lens.

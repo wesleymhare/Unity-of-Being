@@ -373,7 +373,7 @@ const kindOf = (pop: number): [SizeName, number] => (pop >= 20000000 ? ['giga', 
 const smallest = (world: number): number => (world < 2500 ? 250000 : world < 5000 ? 120000 : world < 10000 ? 70000 : world < 20000 ? 35000 : world < 40000 ? 12000 : 0);
 
 /** Which towns show at this size and where their names go: decided once for the whole world, so tiles agree. */
-export function layoutTowns(towns: Town[], world: number, font: string, scale = 1, reserved: [number, number, number, number][] = [], icon = 1): Layout {
+export function layoutTowns(towns: Town[], world: number, font: string, scale = 1, reserved: [number, number, number, number][] = [], icon = 1, lettering: { size: number; from: number } = { size: 1, from: 0 }): Layout {
   const [, g] = canvas(1, 1);
   const floor = smallest(world / scale), cellSize = 128 * scale;
   const grid = new Map<string, [number, number, number, number][]>();
@@ -391,11 +391,11 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
     const spot: [number, number, number, number] = [dx - r * 0.55, dy - r * 0.55, dx + r * 0.55, dy + r * 0.3];
     if (!t.own && !free(spot)) continue;
     take(spot);
-    const size = (t.picture ? 14.5 : t.pop >= 90000 ? 27 : t.pop >= 30000 ? 19.5 : 16) * scale;
+    const named = !!t.name && (t.own || t.pop >= lettering.from), size = (t.picture ? 14.5 : t.pop >= 90000 ? 27 : t.pop >= 30000 ? 19.5 : 16) * scale * (lettering.size || 1);
     g.font = `small-caps ${size}px ${font}`;
     const w = g.measureText(t.name).width;
     let label: Placed['label'] = null;
-    for (const [ox, oy] of [[0, r * 0.4 + size * 0.55], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
+    if (named) for (const [ox, oy] of [[0, r * 0.4 + size * 0.55], [0, -r * 1.05 - size * 0.4], [r + w / 2 + 2, 0], [-r - w / 2 - 2, 0]]) {
       const b: [number, number, number, number] = [dx + ox - w / 2 - 1, dy + oy - size * 0.45, dx + ox + w / 2 + 1, dy + oy + size * 0.45];
       if (!free(b) || !clear(b)) continue;
       take(b);
@@ -409,19 +409,24 @@ export function layoutTowns(towns: Town[], world: number, font: string, scale = 
 }
 
 /** White small capitals with a soft dark shadow. */
-export function writeName(g: G, text: string, x: number, y: number, size: number, font: string, opts: { italic?: boolean; spacing?: number; angle?: number; unit?: number } = {}): void {
+export function writeName(g: G, text: string, x: number, y: number, size: number, font: string, opts: { italic?: boolean; spacing?: number; angle?: number; unit?: number; strength?: number; pale?: boolean } = {}): void {
+  const strength = opts.strength ?? 1;
   g.save();
   g.translate(x, y); g.rotate(opts.angle ?? 0);
   g.font = `${opts.italic ? 'italic' : 'small-caps'} ${size}px ${font}`;
   (g as unknown as { letterSpacing: string }).letterSpacing = `${opts.spacing ?? 0.3}px`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (strength < 1) { // Quiet: brown ink with a thin pale edge, close to the ground's own tones.
+    g.globalAlpha = 0.66; g.strokeStyle = opts.pale ? '#0a1226' : '#efe6c8'; g.lineWidth = Math.max(1.4, size * 0.13); g.strokeText(text, 0, 0);
+    g.globalAlpha = strength; g.fillStyle = opts.pale ? '#f2e3b8' : '#2b2113'; g.fillText(text, 0, 0); g.restore(); return;
+  }
   g.shadowColor = 'rgba(8,8,4,.95)'; g.shadowBlur = Math.max(3, size * 0.32) * (opts.unit ?? 1);
   g.strokeStyle = 'rgba(22,18,10,.62)'; g.lineWidth = Math.max(2, size * 0.14); g.strokeText(text, 0, 0); g.strokeText(text, 0, 0);
   g.shadowBlur = 0; g.fillStyle = '#f7f4ea'; g.fillText(text, 0, 0);
   g.restore();
 }
 
-export interface PlaceOptions { roads: boolean; names: boolean; /** The year painted, for what stands beside the roads and how towns are laid out. */ year?: number }
+export interface PlaceOptions { roads: boolean; names: boolean; /** Below 1 the lettering is quiet. */ strength?: number; /** Windows and streets lit, names pale. */ lit?: boolean; /** Lays a look over the picture before lights and names. */ finish?: (canvas: OffscreenCanvas) => void; /** The year painted, for what stands beside the roads and how towns are laid out. */ year?: number }
 
 export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: Layout, options: PlaceOptions): OffscreenCanvas {
   const W = view.world, u = view.unit, S = layout.scale;
@@ -529,7 +534,16 @@ export function paintPlaces(geo: Geography, stamps: Stamps, view: View, layout: 
   for (const m of geo.stamps ?? []) for (const turn of [-1, 0, 1]) puts.push({ s: pick(landmark(m.name), steady(m.x, m.y, 31)), x: (m.x + turn) * W, y: m.y * W, k: m.size * grown, flip: m.flip });
   puts.sort((a, b) => a.y - b.y);
   for (const p of puts) if (p.x > view.left - 160 * p.k && p.x < view.left + view.width + 160 * p.k) put(g, p);
+  if (options.finish) { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); options.finish(out); g.restore(); }
+  if (options.lit) for (const t of near) { // the towns' own light on a dark map
+    if (t.picture) continue;
+    const reach = t.r * 1.5, glow = g.createRadialGradient(t.dx, t.dy, 0, t.dx, t.dy, reach);
+    glow.addColorStop(0, 'rgba(255,206,120,.85)'); glow.addColorStop(0.35, 'rgba(255,176,82,.4)'); glow.addColorStop(1, 'rgba(255,160,70,0)');
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = glow; g.fillRect(t.dx - reach, t.dy - reach, reach * 2, reach * 2); g.restore();
+    const lamps = seeded(Math.floor(hash(Math.round(t.x * 1e6), Math.round(t.y * 1e6), 13) * 1e9)); g.fillStyle = '#fff0bd';
+    for (let i = 0; i < Math.round(t.r / I); i++) { const a = lamps() * Math.PI * 2, d = Math.sqrt(lamps()) * t.r * 0.62; g.fillRect(t.dx + Math.cos(a) * d, t.dy + Math.sin(a) * d * 0.6 - t.r * 0.12, 1.3 * I, 1.3 * I); }
+  }
   if (options.names) for (const m of geo.names ?? []) writeName(g, m.text, m.x * W, m.y * W, 30 * m.size * grown, layout.font, { italic: true, spacing: 2.4 * m.size * grown, angle: m.angle, unit: u });
-  if (options.names) for (const t of near) if (t.label) writeName(g, t.name, t.label.x, t.label.y, t.label.size, layout.font, { unit: u });
+  if (options.names) for (const t of near) if (t.label) writeName(g, t.name, t.label.x, t.label.y, t.label.size, layout.font, { unit: u, strength: options.strength, pale: options.lit });
   return out;
 }

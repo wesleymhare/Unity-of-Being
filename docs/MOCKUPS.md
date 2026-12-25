@@ -62,6 +62,23 @@ the year), and then the OG bottom bar. first one's lefthand bar. and make rest o
 | Bottom bar | The site's own footer from before any of the UI work: play, speed, go to year, the −100 to +100 steps, the era scrubber with ticks every 100 years and labels, and the big year at the right |
 | Other panels | Graphite's rounded glass shapes (place card, style card, mini map, Play/Edit pill) |
 
+The footer in every picture of this round and the next is drawn from `src/timeline-bar.ts` and its stylesheet, with the
+site's own era list: every era since 3400 BCE as a colour band, the current era's name under the year, and the 500-year
+strip with its ticks. (The first drawing of H showed only five ages, which was wrong.)
+
+### Fourth round: H with less of a generic look (owner, 24 Dec 2026)
+
+Owner: "make a few more mockups of changes u can make to make it look less vibe coded like fonts, elements, etc." Same layout
+as H, same footer, no pills, glows or gradient cards.
+
+| Name | File | Type | Elements |
+| :-- | :-- | :-- | :-- |
+| I, Engraved | `ui-mix-engraved.jpg` | Palatino, small capitals | square panels with a double hairline, map plates for lenses, a ticked dial for the changes circle |
+| J, Instrument | `ui-mix-instrument.jpg` | Bahnschrift | flat panels, 3px corners, numbered lens rows, solid gold only on what is selected |
+| K, Editorial | `ui-mix-editorial.jpg` | Sitka headings, Corbel text | cream paper, docked to the edges, lenses as an index list, styles as radio buttons, no mini map |
+
+The pictures use Windows fonts. A build would ship free web fonts of the same character.
+
 Readings to confirm: "the last one" taken as Graphite (it has no centre circle, so Command's circle is added); modes sit in the top
 pill because the left side is now the lenses; "changes made" taken as edits and moves made this session (the count is a stand-in).
 Not built.

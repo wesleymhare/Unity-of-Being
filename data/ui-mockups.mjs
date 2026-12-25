@@ -401,6 +401,68 @@ const refined = (key) => async (phone) => {
 SKIN['mix-engraved'] = refined('engraved');
 SKIN['mix-instrument'] = refined('instrument');
 SKIN['mix-editorial'] = refined('editorial');
+// ---- Fifth round (owner, 24 Dec 2026: "a few more anti vibe code mockups"): the same layout and footer, Biomes in place of Text and
+// one Edit button, since Play is gone. Each look is one idea carried through: a type specimen, a map drawer, a departures board.
+const NEXT = [['Learn'], ['Tiles'], ['Painted'], ['Street'], ['Strategy'], ['Biomes']];
+const FACTS = [['Governed as', 'Feudal monarchy'], ['Faith', 'Latin Christendom'], ['Capital', 'None fixed'], ['Ruler', 'Disputed, 1250']];
+/** Darkens the map towards an edge, so that type can stand on it without a box. */
+const dusk = (x, y, w, h, x1, y1, x2, y2, c, o) => { const s = g.createLinearGradient(x1, y1, x2, y2), [r, q, b] = c; s.addColorStop(0, `rgba(${r},${q},${b},${o})`); s.addColorStop(0.55, `rgba(${r},${q},${b},${o * 0.72})`); s.addColorStop(1, `rgba(${r},${q},${b},0)`); g.fillStyle = s; g.fillRect(x, y, w, h); };
+const dial = (cx, cy, r, draw) => { g.save(); g.beginPath(); g.arc(cx, cy, r, 0, TAU); draw(); g.restore(); };
+// L. Bare: no boxes at all. Type in three sizes, hairlines, and the map running to every edge.
+SKIN['mix-bare'] = async (phone) => {
+  const w = phone ? PW : W, h = phone ? PH : H, fh = phone ? 108 : 116, SER = '"Sitka", "Sitka Text", Cambria', INK = '#f5eedb', DIM = 'rgba(245,238,219,.66)', HOT = '#f0b45a', D = [14, 17, 18];
+  fill(await pic('polities-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02);
+  dusk(0, 0, w, phone ? 130 : 150, 0, 0, 0, phone ? 130 : 150, D, 0.94); if (!phone) { dusk(0, 0, 420, h, 0, 0, 420, 0, D, 0.92); dusk(w - 520, 0, 520, h, w, 0, w - 520, 0, D, 0.95); } else dusk(0, h - fh - 330, w, 330, 0, h - fh, 0, h - fh - 330, D, 0.98);
+  const cx = w / 2, cy = phone ? 66 : 54, r = phone ? 27 : 38;
+  if (!phone) { text('Unity of Being', 32, 40, `700 27px ${SER}`, INK); NEXT.forEach(([n], i) => { const x = cx + [-330, -226, -118, 118, 226, 330][i]; text(n, x, 40, `${i ? 400 : 700} 17px ${SER}`, i ? DIM : INK, 'center'); if (!i) rule(x - 20, 56, 40, HOT, 2); }); text('Edit this world', w - 32, 40, `400 17px ${SER}`, INK, 'right'); rule(w - 32 - wide('Edit this world', `400 17px ${SER}`), 54, wide('Edit this world', `400 17px ${SER}`), DIM); }
+  else NEXT.forEach(([n], i) => { const x = [32, 88, 146, 240, 298, 354][i]; text(n, x, 24, `${i ? 400 : 700} 12px ${SER}`, i ? DIM : INK, 'center'); if (!i) rule(x - 15, 35, 30, HOT, 2); });
+  dial(cx, cy, r, () => { g.fillStyle = `rgba(${D},.9)`; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.2; g.stroke(); }); text('7', cx, cy - 4, `700 ${phone ? 22 : 31}px ${SER}`, INK, 'center'); text('changes', cx, cy + (phone ? 13 : 19), `400 ${phone ? 9.5 : 12}px ${SER}`, HOT, 'center');
+  if (!phone) {
+    LENSES.forEach((l, i) => { const y = 150 + i * 50; text(l, 32, y, `${i ? 400 : 700} ${i ? 24 : 34}px ${SER}`, i ? DIM : INK); if (!i) rule(0, y, 22, HOT, 3); });
+    text('drawn as', 32, 470, `400 14px ${SER}`, HOT); STYLE_ROW.forEach(([n], i) => { text(n, 32, 498 + i * 27, `${i ? 400 : 700} 18px ${SER}`, i ? DIM : INK); });
+    const px = w - 332; text('Holy Roman', px, 148, `700 39px ${SER}`, INK); text('Empire', px, 190, `700 39px ${SER}`, INK); text(PLACE.when, px, 226, `400 18px ${SER}`, HOT); let y = wrap(PLACE.note, px, 266, 296, 25, `400 17px ${SER}`, 'rgba(245,238,219,.9)') + 14; for (const [a, b] of FACTS) { rule(px, y - 14, 300, 'rgba(245,238,219,.25)'); text(a, px, y + 4, `400 15px ${SER}`, DIM); text(b, px + 300, y + 4, `700 15px ${SER}`, INK, 'right'); y += 36; }
+  } else {
+    const b = h - fh; let x = 18; for (const [i, l] of LENSES.entries()) { const f = `${i ? 400 : 700} 18px ${SER}`; if (x > PW - 20) break; text(l, x, b - 34, f, i ? DIM : INK); if (!i) rule(x, b - 18, wide(l, f), HOT, 2); x += wide(l, f) + 20; }
+    text(PLACE.name, 18, b - 176, `700 28px ${SER}`, INK); text(PLACE.when, 18, b - 146, `400 15px ${SER}`, HOT); wrap(PLACE.note.split('. ')[0] + '.', 18, b - 116, PW - 40, 20, `400 14.5px ${SER}`, 'rgba(245,238,219,.9)');
+  }
+  realBar(w, h, phone);
+};
+// M. Map drawer: the lenses are the labelled fronts of a plan chest; the open drawer holds its styles.
+SKIN['mix-drawers'] = async (phone) => {
+  const w = phone ? PW : W, h = phone ? PH : H, fh = phone ? 108 : 116, F = '"Gill Sans MT", "Gill Sans", Candara', LAB = '"Palatino Linotype"', WOOD = '#3d2a1e', DARK = '#271a12', EDGE = '#5b402d', CARD = '#f0e4c8', INK = '#2c2018', BRASS = '#c39a4e';
+  fill(await pic('polities-b'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02);
+  const wood = (x, y, ww, hh) => { box(x, y, ww, hh, 0, WOOD); g.save(); g.beginPath(); g.rect(x, y, ww, hh); g.clip(); for (let i = 0; i < hh; i += 5) { const n = Math.sin(i * 12.9 + x) * 43758.5, f = n - Math.floor(n); g.strokeStyle = f > 0.5 ? 'rgba(20,10,4,.2)' : 'rgba(224,170,110,.07)'; g.lineWidth = 1 + f; g.beginPath(); for (let q = x; q <= x + ww; q += 30) g.lineTo(q, y + i + Math.sin(q / 90 + f * 9) * 2.2); g.stroke(); } g.restore(); g.fillStyle = EDGE; g.fillRect(x, y, ww, 1.5); g.fillStyle = DARK; g.fillRect(x, y + hh - 2, ww, 2); };
+  const label = (s, x, y, ww, hh, size, on) => { box(x - 4, y - 4, ww + 8, hh + 8, 2, on ? '#e0b863' : BRASS); g.fillStyle = DARK; for (const q of [x - 1.5, x + ww + 1.5]) { g.beginPath(); g.arc(q, y + hh / 2, 1.3, 0, TAU); g.fill(); } box(x, y, ww, hh, 0, on ? '#fff8e4' : CARD); text(s, x + ww / 2, y + hh / 2 + 1, `${on ? 700 : 400} ${size}px ${LAB}`, INK, 'center'); };
+  wood(0, 0, w, phone ? 54 : 60); const cx = w / 2, cy = phone ? 58 : 54, r = phone ? 29 : 42;
+  if (!phone) { text('Unity of Being', 24, 30, `700 23px ${LAB}`, CARD); NEXT.forEach(([n], i) => { const x = cx + [-346, -232, -120, 120, 232, 346][i]; if (!i) label(n, x - 40, 16, 80, 27, 16, true); else text(n, x, 30, `400 16px ${LAB}`, CARD, 'center'); }); label('Edit', w - 96, 16, 68, 27, 16); }
+  else NEXT.forEach(([n], i) => { const x = [32, 88, 146, 242, 300, 356][i]; text(n, x, 24, `${i ? 400 : 700} 12px ${LAB}`, i ? CARD : '#f3cd7e', 'center'); if (!i) rule(x - 16, 36, 32, BRASS, 2); });
+  dial(cx, cy, r + 5, () => { g.fillStyle = DARK; g.fill(); }); dial(cx, cy, r + 3, () => { g.fillStyle = BRASS; g.fill(); }); dial(cx, cy, r - 2, () => { g.fillStyle = CARD; g.fill(); }); text('7', cx, cy - 5, `700 ${phone ? 22 : 32}px ${LAB}`, INK, 'center'); text('changes', cx, cy + (phone ? 12 : 18), `400 ${phone ? 10 : 13}px ${LAB}`, '#7c5a24', 'center');
+  if (!phone) {
+    let y = 60; for (const [i, l] of LENSES.entries()) { const on = !i, hh = on ? 62 : 62; wood(0, y, on ? 226 : 206, hh); label(l, 38, y + 18, on ? 146 : 126, 26, 16.5, on); y += hh; if (on) { box(0, y, 226, 96, 0, '#e6d6b2'); g.fillStyle = 'rgba(39,26,18,.35)'; g.fillRect(0, y, 226, 5); for (const [k, [n, p]] of STYLE_ROW.entries()) { const x = 12 + k * 70; await shot(p, x, y + 16, 62, 46, 0, 2); box(x, y + 16, 62, 46, 0, 'rgba(0,0,0,0)', k ? '#8b7350' : '#a5402c', k ? 1 : 2.5); text(n, x + 31, y + 77, `${k ? 400 : 700} 14px ${LAB}`, INK, 'center'); } y += 96; } }
+    const pw = 318, x = w - pw - 26; g.save(); g.shadowColor = 'rgba(20,10,4,.5)'; g.shadowBlur = 14; g.shadowOffsetY = 5; g.fillStyle = CARD; g.fillRect(x, 96, pw, 356); g.restore(); rule(x + 20, 146, pw - 40, '#a5402c', 1); g.beginPath(); g.arc(x + pw / 2, 108, 4.5, 0, TAU); g.fillStyle = 'rgba(60,40,24,.55)'; g.fill();
+    text(PLACE.name, x + 20, 131, `700 21px ${LAB}`, INK); text(PLACE.when, x + 20, 167, `400 16px ${LAB}`, '#a5402c'); let yy = wrap(PLACE.note, x + 20, 200, pw - 40, 21, `400 15px ${LAB}`, '#3c2d21') + 8; for (const [a, b] of FACTS) { text(a, x + 20, yy, `400 14.5px ${LAB}`, '#7a6247'); text(b, x + pw - 20, yy, `700 14.5px ${LAB}`, INK, 'right'); yy += 27; }
+  } else {
+    const b = h - fh; wood(0, b - 112, w, 112); LENSES.forEach((l, i) => label(l, 14 + (i % 3) * 124, b - 94 + Math.floor(i / 3) * 46, 114, 25, 14.5, !i)); box(0, b - 246, w, 134, 0, CARD); rule(18, b - 204, w - 36, '#a5402c'); text(PLACE.name, 18, b - 222, `700 21px ${LAB}`, INK); wrap(`${PLACE.when}. ${PLACE.note.split('. ')[0]}.`, 18, b - 184, w - 36, 21, `400 15px ${LAB}`, '#3c2d21');
+  }
+  realBar(w, h, phone);
+};
+// N. Departures board: a strict grid, one weight of type, black and signal yellow. Everything lines up on the same columns.
+SKIN['mix-board'] = async (phone) => {
+  const w = phone ? PW : W, h = phone ? PH : H, fh = phone ? 108 : 116, F = '"Franklin Gothic Medium", "Arial Narrow"', K = '#141414', K2 = '#1f1f1e', Y = '#f4c531', WH = '#f2f0e9', G = '#9b9a93', L = '#3a3a37';
+  fill(await pic('polities-d'), 0, 0, w, h, 0.45, 0.42, phone ? 1.5 : 1.02);
+  box(0, 0, w, phone ? 50 : 52, 0, K); const cx = w / 2, cy = phone ? 52 : 52, r = phone ? 28 : 40;
+  if (!phone) { text('Unity of Being', 24, 27, `400 22px ${F}`, WH); NEXT.forEach(([n], i) => { const x = cx + [-350, -236, -122, 122, 236, 350][i]; if (!i) box(x - 48, 0, 96, 52, 0, Y); text(n, x, 27, `400 17px ${F}`, i ? WH : K, 'center'); }); box(w - 110, 0, 110, 52, 0, K2); rule(w - 110, 0, 1, L, 52); text('Edit', w - 55, 27, `400 17px ${F}`, Y, 'center'); }
+  else NEXT.forEach(([n], i) => { const x = [32, 88, 146, 242, 300, 356][i]; if (!i) box(x - 27, 0, 54, 50, 0, Y); text(n, x, 26, `400 12.5px ${F}`, i ? WH : K, 'center'); });
+  dial(cx, cy, r + 4, () => { g.fillStyle = K; g.fill(); }); dial(cx, cy, r, () => { g.fillStyle = Y; g.fill(); }); text('7', cx, cy - 6, `400 ${phone ? 25 : 36}px ${F}`, K, 'center'); text('changes', cx, cy + (phone ? 12 : 18), `400 ${phone ? 10 : 13}px ${F}`, K, 'center');
+  if (!phone) {
+    box(0, 52, 232, 36, 0, K); text('Map of', 24, 71, `400 13px ${F}`, G); text('drawn as', 128, 71, `400 13px ${F}`, G);
+    for (const [i, l] of LENSES.entries()) { const y = 88 + i * 40, on = !i; box(0, y, 232, 40, 0, on ? Y : i % 2 ? K : K2); text(l, 24, y + 21, `400 17px ${F}`, on ? K : WH); text(['Wall map', 'Seeds', 'Transit', 'Glass', 'Printed', 'Climate'][i], 128, y + 21, `400 17px ${F}`, on ? K : G); g.beginPath(); g.moveTo(210, y + 16); g.lineTo(216, y + 23); g.lineTo(222, y + 16); g.strokeStyle = on ? K : G; g.lineWidth = 2; g.stroke(); }
+    const pw = 332, x = w - pw; box(x, 52, pw, 66, 0, Y); text(PLACE.name, x + 24, 78, `400 25px ${F}`, K); text(PLACE.when, x + 24, 102, `400 15px ${F}`, K); FACTS.forEach(([a, b], i) => { const y = 118 + i * 38; box(x, y, pw, 38, 0, i % 2 ? K : K2); text(a, x + 24, y + 20, `400 14.5px ${F}`, G); text(b, x + 128, y + 20, `400 16px ${F}`, WH); }); box(x, 270, pw, 168, 0, K); wrap(PLACE.note, x + 24, 296, pw - 48, 22, `400 15px ${F}`, '#d6d4cb');
+  } else {
+    const b = h - fh; box(0, b - 214, w, 46, 0, Y); text(PLACE.name, 16, b - 190, `400 21px ${F}`, K); text(PLACE.when, w - 16, b - 190, `400 14px ${F}`, K, 'right'); box(0, b - 168, w, 72, 0, K); wrap(PLACE.note.split('. ')[0] + '.', 16, b - 142, w - 32, 21, `400 15px ${F}`, WH); LENSES.forEach((l, i) => { const x = (i % 3) * (w / 3), y = b - 96 + Math.floor(i / 3) * 48; box(x, y, w / 3, 48, 0, !i ? WH : i % 2 ? K2 : '#292927'); text(l, x + 16, y + 25, `400 16px ${F}`, i ? WH : K); });
+  }
+  realBar(w, h, phone);
+};
 const only = process.argv[2];
 for (const [name, draw] of Object.entries(SKIN)) {
   if (only && only !== name) continue;

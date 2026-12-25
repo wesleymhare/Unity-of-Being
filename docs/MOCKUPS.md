@@ -79,6 +79,19 @@ as H, same footer, no pills, glows or gradient cards.
 
 The pictures use Windows fonts. A build would ship free web fonts of the same character.
 
+### Fifth round: three more (owner, 24 Dec 2026)
+
+Owner: "A few more anti vibe code mockups." Same layout and footer as H; Biomes stands where Text was, and there is one Edit button since
+Play is gone. Side by side: [ui-round5.jpg](mockups/ui-round5.jpg). Not built.
+
+| Name | File | Type | Elements |
+| :-- | :-- | :-- | :-- |
+| L, Bare | `ui-mix-bare.jpg` | Sitka | no boxes at all: type and hairlines on a darkened map edge, the lit lens simply larger |
+| M, Map drawers | `ui-mix-drawers.jpg` | Palatino | lenses as labelled drawer fronts, the open drawer holds its styles, places on a pinned card |
+| N, Board | `ui-mix-board.jpg` | Franklin Gothic | black and signal yellow, everything on one grid, each lens row names its own style |
+
+Recommendation: **L** for the site (most map, least decoration, fastest to build). N is the clearest on a phone.
+
 Readings to confirm: "the last one" taken as Graphite (it has no centre circle, so Command's circle is added); modes sit in the top
 pill because the left side is now the lenses; "changes made" taken as edits and moves made this session (the count is a stand-in).
 Not built.
@@ -99,6 +112,23 @@ Worldviews A; Worldviews as Societies now, **then changed the same day to Ideolo
 | Ideologies | Printed patterns, readable without colour (pick) | Board-game pieces |
 | Worldviews | Stained glass (pick) | Illuminated manuscript |
 | Biomes | True climate colours over painted land (pick) | The Painted map itself |
+
+### Second round: two more styles for each lens (owner, 24 Dec 2026)
+
+Owner: "Propose more styles for each lens." All twelve: [learn-3.jpg](mockups/learn-3.jpg), one file each in `mockups/learn/<lens>-d.jpg`
+and `-e.jpg`. They use the lens's own shapes and classes and add no data. **Not built; waiting for the owner's pick.**
+
+| Lens | D | E |
+| :-- | :-- | :-- |
+| Polities | **Wall map**: flat ink a little out of register (pick) | Cut paper |
+| Peoples | **Seeds**: dots of each people mixed where they shared land (pick) | Needlework (hides overlaps) |
+| Societies | **Sea chart**: compass lines, dashed ink, small towers (pick) | Thread and pins |
+| Ideologies | Newsprint: two inks, dot size tells the class | **Enamel**: poured colour in gold lines (pick) |
+| Worldviews | **Mosaic**: set stones with a sign for each faith (pick) | Lino cut |
+| Biomes | **Field notebook**: small drawn plants for each climate (pick) | Felt |
+
+Seeds and plants are spread evenly inside a shape: they say nothing about where in it people lived. If Seeds is built, its key must say so.
+Draw them again with `node data/lens-mockups.mjs docs/mockups/learn - de`.
 
 Biomes B shows invented looks (hand-placed marks, autumn woods), so it breaks "Learn must be historical" unless the
 climate classes stay visible. Biomes A keeps them. The Holy Roman Empire is recoloured gold here; its own blue is too close to the sea.

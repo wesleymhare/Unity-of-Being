@@ -39,7 +39,7 @@ const TOTAL = WIDTHS.reduce((a, b) => a + b, 0), STARTS = WIDTHS.map((_, i) => W
 export const HUMAN_SHARE = (Math.log10(5400 / 10) + SHARE) / (TOTAL + Math.log10(5400 / 10) + SHARE);
 /** Position on the slider (0 to 1) and age in millions of years. */
 export function ageAt(position: number): number {
-  const x = Math.max(0, Math.min(1, position)), i = Math.max(0, STARTS.findLastIndex((v) => v <= x)), s = STAGES[i];
+  const x = Math.max(0, Math.min(1, position)), i = Math.max(0, STARTS.filter((v) => v <= x).length - 1), s = STAGES[i];
   return s.from * (s.to / s.from) ** Math.min(1, (x - STARTS[i]) / (WIDTHS[i] / TOTAL));
 }
 export function positionOf(age: number): number { const i = Math.max(0, STAGES.findIndex((s) => age >= s.to)), s = STAGES[i]; return STARTS[i] + (Math.log(s.from / Math.min(s.from, age)) / Math.log(s.from / s.to)) * (WIDTHS[i] / TOTAL); }

@@ -13,6 +13,8 @@
  * Every mode has Edit. The editor stays open from one mode to the next, on the same world, and every mode but Learn
  * shows that world with the editor shut. What is edited from Learn never becomes part of Learn.
  */
+import { link } from './street/link.ts';
+
 export type Mode = 'learn' | 'biomes' | 'turns' | 'world' | 'grand' | 'street';
 export type Way = 'look' | 'play' | 'edit';
 
@@ -95,6 +97,9 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
   const enter = (next: Mode): void => {
     const last = mode, changed = next !== last;
     if (changed) {
+      // The town goes into the world, and the map to its city and year, before the next mode reads either.
+      const at = last === 'street' ? link.leave?.() : null;
+      if (at) link.world?.show(at, next === 'learn' ? 3.8 : 5.2);
       before();
       // The game waits. The editor stays open, except under Street, which covers it.
       press(conquest, false);
@@ -122,6 +127,12 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     sync();
   };
   for (const [button, its] of buttons) button.addEventListener('click', () => enter(its));
+  link.enter = (next) => {
+    // Learn shows real history; the world the town belongs to is seen there through the editor.
+    enter(next);
+    if (next === 'learn' && link.world?.any()) { press(edit, true); sync(); }
+  };
+  link.visit = (at) => { link.wanted = at; building = true; if (mode === 'street') void openStreet(); else enter('street'); };
   editWay.addEventListener('click', toggleEdit);
 
   const watch = new MutationObserver(sync);

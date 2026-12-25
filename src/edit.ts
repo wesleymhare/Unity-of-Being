@@ -43,6 +43,8 @@ export interface Branch {
   happiness?: Record<string, Mood>;
   /** Painted by hand in Painted: country, coasts, towns, landmarks and names, in the order they were made. */
   marks?: Mark[];
+  /** Cities built up in Street, keyed by place and year ("Paris, 1900"). */
+  towns?: Record<string, StreetTown>;
   /** The part of the earth and the years this world is kept to; everything else is left out. */
   bounds?: Bounds;
   /** Degrees Celsius warmer (+) or colder (-) than the real climate, in every year. */
@@ -53,6 +55,9 @@ export interface Branch {
 export interface Bounds { area?: [number, number][]; from?: number; to?: number }
 export const MAX_CORNERS = 400, MAX_WARMER = 8;
 
+/** A city as Street left it: `h` its tile, `y` the year it holds from, `f` its people against the town Street hands out. */
+export interface StreetTown { n: string; h: number; y: number; f: number; mood: number; lng: number; lat: number }
+export const TOWN_LEAST = 0.5, TOWN_MOST = 5, MAX_TOWNS = 500;
 export interface TileEdit { o: string; y: number }
 /** Identity of a polity across its year-by-year records: its Wikidata id, else its name. */
 export const polityId = (p: { q?: string; n: string }): string => p.q || p.n;
@@ -124,6 +129,7 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.capitals ? { capitals: structuredClone(parent.capitals) } : {}),
     ...(parent?.marks ? { marks: structuredClone(parent.marks) } : {}),
     ...(parent?.happiness ? { happiness: structuredClone(parent.happiness) } : {}),
+    ...(parent?.towns ? { towns: structuredClone(parent.towns) } : {}),
     ...(parent?.bounds ? { bounds: structuredClone(parent.bounds) } : {}),
     ...(parent?.warmer ? { warmer: parent.warmer } : {}),
   };
@@ -142,6 +148,17 @@ export function cleanBounds(input: unknown): Bounds | undefined {
   const a = year(raw.from) ?? MIN_YEAR, b = year(raw.to) ?? MAX_YEAR, from = Math.min(a, b), to = Math.max(a, b);
   if (from > MIN_YEAR) out.from = from;
   if (to < MAX_YEAR) out.to = to;
+  return Object.keys(out).length ? out : undefined;
+}
+/** Street's cities from untrusted input. */
+export function cleanTowns(input: unknown): Record<string, StreetTown> | undefined {
+  if (typeof input !== 'object' || input === null) return undefined;
+  const out: Record<string, StreetTown> = {}, ok = (v: unknown, a: number, b: number): v is number => typeof v === 'number' && v >= a && v <= b;
+  for (const [key, value] of Object.entries(input as Record<string, unknown>).slice(0, MAX_TOWNS)) {
+    const t = value as Partial<StreetTown> | null;
+    if (!key || key.length > 80 || key === '__proto__' || !t || typeof t.n !== 'string' || !ok(t.h, 0, 9999999) || !ok(t.y, MIN_YEAR, MAX_YEAR) || !ok(t.f, 0, 1e6) || !ok(t.mood, 0, 100) || !ok(t.lng, -180, 180) || !ok(t.lat, -90, 90)) continue;
+    out[key] = { n: t.n.slice(0, 60), h: Math.round(t.h), y: Math.round(t.y), f: Math.max(TOWN_LEAST, Math.min(TOWN_MOST, t.f)), mood: Math.round(t.mood), lng: t.lng, lat: t.lat };
+  }
   return Object.keys(out).length ? out : undefined;
 }
 export const cleanWarmer = (v: unknown): number | undefined =>
@@ -207,7 +224,7 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   if (typeof file.version !== 'number' || file.version > FORMAT_VERSION) {
     throw new ImportError('That branch was saved by a newer version of the site.');
   }
-  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown; marks?: unknown; bounds?: unknown; warmer?: unknown } | null;
+  const src = file.branch as { name?: unknown; ops?: unknown; baseVersion?: unknown; tiles?: unknown; capitals?: unknown; happiness?: unknown; marks?: unknown; bounds?: unknown; warmer?: unknown; towns?: unknown } | null;
   if (!src || typeof src !== 'object' || typeof src.ops !== 'object' || src.ops === null) {
     throw new ImportError('The branch in that file is damaged.');
   }
@@ -224,6 +241,8 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   const marks = cleanMarks(src.marks);
   if (marks.length) branch.marks = marks;
   const bounds = cleanBounds(src.bounds), warmer = cleanWarmer(src.warmer);
+  const towns = cleanTowns(src.towns);
+  if (towns) branch.towns = towns;
   if (bounds) branch.bounds = bounds;
   if (warmer) branch.warmer = warmer;
   return branch;

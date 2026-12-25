@@ -13,6 +13,7 @@ import { LAWS, RANKS, TAXES, pleaNow, pleaText } from './civic.ts';
 import { ROWS, ladder, sheets, type Row, type Sheet } from './cheat.ts';
 import { icon, type IconName } from './icons.ts';
 import { placeOf, placesAt } from './places.ts';
+import { link, placeKey, readPlace, yearText } from './link.ts';
 import { SIZE, Town, type Before, type Building, type Survey, type Tile } from './town.ts';
 import { Traffic } from './traffic.ts';
 import { createView, type StreetView } from './view.ts';
@@ -83,6 +84,7 @@ function build(): (on: boolean, way: Way) => void {
     <div id="st-left">
       <div class="st-card" id="st-town">
         <div class="st-name-row"><input id="st-name" maxlength="40" aria-label="Town name" spellcheck="false">${btn('st-fold', 'What the town needs', 'bars', ' aria-expanded="true" aria-controls="st-demands"')}</div>
+        <div id="st-world"></div>
         <button type="button" id="st-rank" aria-label="Town hall"><b id="st-level">1</b><span><em><span id="st-rank-name">Hamlet</span><small id="st-climb"></small></em><i class="st-next"><u></u></i></span></button>
         <div id="st-demands">
           <h4>Wanted</h4><div class="st-wanted">${ROWS.slice(0, 3).map(bar).join('')}</div>
@@ -116,7 +118,7 @@ function build(): (on: boolean, way: Way) => void {
       <p><button type="button" class="st-main" data-new="wild">Empty land</button> <button type="button" class="st-main" data-new="sample">Finished town</button></p>
       <p id="st-sure" hidden>This replaces <b></b>. <button type="button" data-sure="yes">Replace it</button> <button type="button" data-sure="no">Keep it</button></p>
       <h3>A town on the world’s map</h3>
-      <form id="st-places"><input id="st-city" list="st-cities" autocomplete="off" aria-label="City"><datalist id="st-cities"></datalist> <button>Go there</button></form>
+      <form id="st-places"><input id="st-city" list="st-cities" autocomplete="off" aria-label="City"><datalist id="st-cities"></datalist> <button>Go there</button> <button type="button" id="st-put">Put this town there</button></form>
       <p class="st-tip" id="st-when"></p><div class="st-sites" id="st-towns" role="group" aria-label="Your towns"></div>
       <h3>This town</h3>
       <p>Saved in this browser as you build.</p><p><button type="button" id="st-photo">Take a picture</button> <button type="button" id="st-hide">Hide the buttons</button></p><p><button type="button" id="st-export">Save a copy</button> <button type="button" id="st-import">Open a copy</button><input id="st-file" type="file" accept=".json,application/json" hidden></p>
@@ -169,7 +171,7 @@ function build(): (on: boolean, way: Way) => void {
 
   const save = (): void => { if (savedVersion === town.version && Date.now() - savedAt < 20000) return; try { localStorage.setItem(KEY, town.save()); savedVersion = town.version; savedAt = Date.now(); } catch { tell('This browser is not keeping the town: use Menu, Save a copy'); } };
   const tell = (text: string): void => { said = text; saidUntil = performance.now() + 3200; stats(); };
-  function open(next: Town): void { town = next; done.length = undone.length = 0; chosen = null; info.hidden = true; nameBox.value = town.name; gather(); view.show(town); view.look(SIZE * 0.42, SIZE / 2, 28); stats(); save(); }
+  function open(next: Town): void { town = next; done.length = undone.length = 0; chosen = null; info.hidden = true; nameBox.value = town.name; gather(); void findPlace(); view.show(town); view.look(SIZE * 0.42, SIZE / 2, 28); stats(); save(); }
 
   function stats(): void {
     const t = town.totals(), pair = ([used, made]: [number, number]): string => `${figure(used)}${narrow.matches ? '/' : ' / '}${figure(made)}`;
@@ -329,7 +331,7 @@ function build(): (on: boolean, way: Way) => void {
   });
 
   // ---- Towns on the world's map (places.ts) ----
-  const mapYear = (): number => Number(document.querySelector<HTMLInputElement>('#year')?.value) || 2026, yearText = (y: number): string => (y < 0 ? `${-y} BCE` : String(y));
+  const mapYear = (): number => Number(document.querySelector<HTMLInputElement>('#year')?.value) || 2026;
   let cities: Awaited<ReturnType<typeof placesAt>> = [], citiesOf = NaN;
   const keptTowns = (): string[] => { const out: string[] = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith(PUT)) out.push(k.slice(PUT.length)); } } catch { /* none kept */ } return out.sort(); };
   function listTowns(): void { $('#st-towns').innerHTML = keptTowns().filter((p) => p !== town.setAt).map((p) => `<button type="button" data-town="${escape(p)}">${escape(p || 'Your own town')}</button>`).join(''); }
@@ -350,10 +352,46 @@ function build(): (on: boolean, way: Way) => void {
     if (!putAway()) return;
     next.setAt = place; open(next); chooseMode(mode); view.light(hour, town.civic.season(town)); toggleSheet(false); tell(`Welcome to ${next.name}`);
   }
+  /** Where the open town stands on the map; null for a town that is nowhere. */
+  let at: { h: number; name: string; lng: number; lat: number; year: number } | null = null, worked = false;
+  async function findPlace(): Promise<void> {
+    const place = town.setAt, read = readPlace(place); at = null; worked = false; showPlace();
+    if (!read) return;
+    try { const city = (await placesAt(read.year)).find((c) => c.name === read.name); if (city && town.setAt === place) { at = { h: city.h, name: city.name, lng: city.lng, lat: city.lat, year: read.year }; showPlace(); } }
+    catch (error) { console.warn('Street: the town was not found on the map', error); }
+  }
+  /** The city and year this town is, and the same place and date in the other modes. */
+  function showPlace(): void {
+    $('#st-world').innerHTML = at ? `<p>${escape(at.name)} in ${yearText(at.year)}. See it in</p><div role="group" aria-label="See this city in"><button type="button" data-see="grand">Strategy</button><button type="button" data-see="turns">Tiles</button><button type="button" data-see="learn">Polities</button></div>`
+      : '<p>Not on the world map yet.</p><div><button type="button" data-see="">Choose its city</button></div>';
+  }
+  $('#st-world').addEventListener('click', (e) => { const see = (e.target as HTMLElement).dataset.see; if (see === undefined) return; if (see) link.enter?.(see as 'grand' | 'turns' | 'learn'); else { toggleSheet(true); $('#st-city').focus(); } });
+  link.leave = () => {
+    if (!at) return null;
+    const place = placeKey(at.name, at.year), known = !!link.world?.towns()?.[place];
+    // What was built is measured against the finished town Street hands out for that land and age.
+    const usual = Town.sample(town.site, town.seed, town.style).totals().people || 1, t = town.totals(), f = Math.max(0.5, Math.min(5, Math.round((t.people / usual) * 100) / 100));
+    // A city only looked at is not written down.
+    if (worked || known || done.length || Math.abs(f - 1) > 0.02) link.world?.keep(place, { n: town.name, h: at.h, y: at.year, f, mood: t.approval, lng: at.lng, lat: at.lat });
+    return at;
+  };
+  $('#st-put').addEventListener('click', () => {
+    const wanted = $<HTMLInputElement>('#st-city').value.trim().toLowerCase(), city = cities.find((c) => c.name.toLowerCase() === wanted);
+    if (!city) { $('#st-when').textContent = 'Type the name of a city first.'; return; }
+    const place = placeKey(city.name, citiesOf);
+    if (keptTowns().includes(place)) { $('#st-when').textContent = `You already have a town at ${place}.`; return; }
+    town.setAt = place; town.version++; save(); void findPlace().then(() => { worked = true; }); toggleSheet(false); tell(`${town.name} now stands at ${place}`);
+  });
+  /** Opens on the city another mode asked for. */
+  async function answerVisit(): Promise<void> {
+    const v = link.wanted; if (!v) return; link.wanted = null;
+    try { const p = await placeOf(v, v.year); goTo(placeKey(p.name, p.year), () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); }
+    catch (error) { console.error('Street: the town was not made', error); tell('That city could not be opened. Check the connection and try again'); }
+  }
   $('#st-places').addEventListener('submit', async (e) => {
     e.preventDefault(); const wanted = $<HTMLInputElement>('#st-city').value.trim().toLowerCase(), city = cities.find((c) => c.name.toLowerCase() === wanted) ?? (wanted ? cities.find((c) => c.name.toLowerCase().startsWith(wanted)) : undefined);
     if (!city) { $('#st-when').textContent = wanted ? 'No city of that name on the map in this year.' : 'Type the name of a city.'; return; }
-    try { const p = await placeOf(city, citiesOf); goTo(`${p.name}, ${yearText(p.year)}`, () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); } catch (error) { console.error('Street: the town was not made', error); $('#st-when').textContent = 'That town could not be made. Check the connection and try again.'; }
+    try { const p = await placeOf(city, citiesOf); goTo(placeKey(p.name, p.year), () => { const t = Town.sample(p.site, p.seed, p.style); t.name = p.name.slice(0, 40); return t; }); } catch (error) { console.error('Street: the town was not made', error); $('#st-when').textContent = 'That town could not be made. Check the connection and try again.'; }
   });
   $('#st-towns').addEventListener('click', (e) => { const p = (e.target as HTMLElement).dataset.town; if (p !== undefined) goTo(p, () => Town.sample('temperate', 4)); });
 
@@ -960,6 +998,6 @@ function build(): (on: boolean, way: Way) => void {
       invite().catch((error: unknown) => console.warn('Street: the peds did not load', error));
     }
     if (next === 'edit' && $('#st-hints').hidden && mapCard.hidden && innerWidth >= 1000 && !toured) showMap(true); toured = true;
-    pace(speed); stats(); setWay(next);
+    pace(speed); stats(); setWay(next); if (!at) void findPlace(); void answerVisit();
   };
 }

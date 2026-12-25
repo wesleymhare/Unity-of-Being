@@ -13,6 +13,7 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initModes } from './modes.ts';
+import { link } from './street/link.ts';
 import { initSkins } from './skins.ts';
 import { initOverview } from './overview.ts';
 import { learnRows } from './learn.ts';
@@ -3314,6 +3315,12 @@ map.on('load', async () => {
       }) });
     if (biomeModel && map.getSource('biome')) landView = initLand({ map, model: biomeModel, open: () => inBiomes() && activeLens === 'biomes', changed: (moving) => { if (activeLens !== 'biomes') return; closePanel(); landView?.sync(); renderBiomes(true, moving); if (!moving) renderLegend(); } });
     else $('deep-btn').hidden = true;
+    link.world = {
+      towns: () => editUi?.branch()?.towns,
+      any: () => editUi?.world() ?? false,
+      keep: (place, town) => editUi?.keepTown(place, town),
+      show: (at, zoom) => { stopPlaying(); setYear(at.year); map.jumpTo({ center: [at.lng, at.lat], zoom }); writeHash(); },
+    };
     // The style goes back on once the mode has finished moving the views about.
     initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); landView?.sync(); if (activeLens === 'biomes') renderBiomes(true); renderLegend(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
     skins.sync();

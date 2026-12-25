@@ -127,6 +127,13 @@ export class Campaign {
     if (id && core < 1) this.rising.add(t); else this.rising.delete(t);
   }
 
+  /** A city was built up (or pulled down) in Street: the tile's people and wealth change, and its holder's with them. */
+  grow(t: number, by: number): void {
+    const id = this.owner[t], more = by - 1;
+    if (id) { this.effPeople[id] += this.people[t] * more * this.core[t]; this.effWealth[id] += this.wealth[t] * more * this.core[t]; }
+    this.people[t] *= by; this.wealth[t] *= by;
+  }
+
   /** Hand a tile over outside the fighting (a change made to the world in another mode, src/shared-world.ts). */
   settle(t: number, id: number): void {
     const was = this.owner[t];

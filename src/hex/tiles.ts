@@ -13,6 +13,9 @@ import { eraAt } from '../history-eras';
 import { centerLngLat, COLS, edge, hexAt, neighbours, ring, rowKm2, mercX, mercY, ROW_STEP, Y0, HEX_W, ROWS } from './grid.ts';
 import { BASE, BASE_OF, Board, USD_PER_GOLD, FEATURE, LAKE, RELIEF, blendPopulation, bracket, cityPopulation, decodePopulation, landYields, wonderStands, type City, type MaddisonCountry, type Meta, type PolityRecord, type Wonder } from './board-data.ts';
 import { citiesAt, type CityTiles } from './cities.ts';
+import type { StreetTown } from '../edit.ts';
+import { layTowns, townsAt } from '../shared-world.ts';
+import { visitButton, wireVisits } from '../street/link.ts';
 import { DEPOSITS, depositsAt, layDeposits, type Found } from './deposits.ts';
 import { depositImage } from './deposit-art.ts';
 import { CITY_TIERS, cityTier, fmtYield, tileYields, type HolderTotals, type TileYields } from './yields.ts';
@@ -151,6 +154,8 @@ export function initTiles(host: TilesHost) {
   /** Army sizes from the polity sheet's own sources, by polity id, for one year. */
   let sheetTroops = new Map<string, number>(), sheetYear = NaN;
   /** Close up the tiles are real ground (board3d.ts); null where the browser cannot draw it. */
+  /** Cities built up in Street, by tile (src/shared-world.ts). */
+  let raised = new Map<number, StreetTown>();
   let solid: Board3D | null = null, roadLines: number[][][] = [], roadAge = 0, townOf = new Map<number, number>(), entered = false;
   let worldUrban = 0, worldPeople = 1, worldGdp = 0, cityCount = 0;
 
@@ -169,6 +174,7 @@ export function initTiles(host: TilesHost) {
   button.addEventListener('click', () => void toggle(true));
   mapButton.addEventListener('click', () => void toggle(false));
   yieldsCheck.addEventListener('change', () => { updateYieldPlates(); });
+  wireVisits(panel);
   panel.addEventListener('click', (event) => {
     const t = (event.target as HTMLElement).closest<HTMLElement>('[data-k],[data-close],[data-edit]');
     if (!t) return;
@@ -519,6 +525,8 @@ export function initTiles(host: TilesHost) {
     const grid = gridFor(year);
     if (economy && economyYear === year && !grid) return;
     economy = tileEconomy(board, year, host.polities(), maddison, food, grid, research);
+    raised = townsAt(host.edit?.branch()?.towns, year);
+    layTowns(board, year, host.edit?.branch()?.towns, economy.people, economy.gdp, economy.gold);
     economyYear = year;
     economyGrid = !!grid;
     worldPeople = economy.people.reduce((a, v) => a + v, 0) || 1;
@@ -530,7 +538,7 @@ export function initTiles(host: TilesHost) {
     return (cityTiles ? citiesAt(cityTiles, year) : []).map((c) => {
       const s = b.slot[c.h], record = c.record === undefined ? undefined : b.meta.cities[c.record];
       const known = record ? cityPopulation(record, year)?.value : undefined;
-      return { s, people: known ?? economy?.people[s] ?? 0, great: c.great, capital: !world.override && !!owners && s >= 0 && owners[s] >= 0 && isCapital(c.h, owners[s], records) };
+      return { s, people: known === undefined ? economy?.people[s] ?? 0 : known * (raised.get(c.h)?.f ?? 1), great: c.great, capital: !world.override && !!owners && s >= 0 && owners[s] >= 0 && isCapital(c.h, owners[s], records) };
     });
   }
   function ensureYields(b: Board, year: number, records: PolityRecord[]): void {
@@ -672,9 +680,9 @@ export function initTiles(host: TilesHost) {
       if (s < 0) continue;
       const record = place.record === undefined ? undefined : b.meta.cities[place.record];
       const city: City = { ...(record ?? { p: [] }), n: place.name, h: place.h, lng: place.lng, lat: place.lat };
-      const pop = cityPopulation(city, year);
+      const found = cityPopulation(city, year), pop = found && { ...found, value: found.value * (raised.get(place.h)?.f ?? 1) };
       const before = cityPopulation(city, year - 50);
-      const growth = pop && before && !pop.held && !before.held && before.value > 0 ? (pop.value / before.value) ** (1 / 50) - 1 : undefined;
+      const growth = pop && before && !raised.has(place.h) && !pop.held && !before.held && before.value > 0 ? (pop.value / before.value) ** (1 / 50) - 1 : undefined;
       list.push({ city, pop: pop?.value ?? economy?.people[s] ?? 0, held: pop?.held ?? false, estimate: !pop, great: place.great, slot: s, growth, rank: 0 });
     }
     // Great cities first, then recorded figures, then the busiest tiles.
@@ -815,7 +823,7 @@ export function initTiles(host: TilesHost) {
     const ownerLine = ov ? (owned(o) ? `<span class="tp-owner" style="text-decoration:none"><i style="background:${ov.colour(o)}"></i>${esc(ov.name(o))}</span>${puppetOf} · core ${Math.round(ov.core[s] * 100)}%` : 'Unclaimed')
       : owner ? `<button type="button" class="tp-owner" data-k="${owner.k}"><i style="background:${colourOf(o, records)}"></i>${esc(owner.n)}</button>${puppetOf}` : 'No polity on record';
     // Happiness is the tile's alone: no polity shows a figure.
-    const mood = base === LAKE ? '' : happinessBar(tileHappiness(host.edit?.branch()?.happiness, h, year, filledMoods));
+    const town = raised.get(h), mood = base === LAKE ? '' : happinessBar(tileHappiness(host.edit?.branch()?.happiness, h, year, filledMoods) ?? town?.mood ?? null);
     // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
@@ -843,6 +851,8 @@ export function initTiles(host: TilesHost) {
       const tag = tagFor(b, city, year);
       html += `<div class="tp-top"><h2>${esc(tileName.toUpperCase())}</h2>${tag ? `<span class="tp-badge">${tag}</span>` : ''}</div>
         <div class="tp-sub">${ownerLine} · ${esc(city.city.c ?? '')} · ${fmtYear(year)}</div>
+        ${visitButton({ name: city.city.n, lng: city.city.lng, lat: city.city.lat, year }, esc)}
+        ${town ? `<p class="tp-muted">Your ${esc(town.n)} in Street gives this city ${town.f.toFixed(1)} times its people and wealth from ${fmtYear(town.y)} on (a game rule).</p>` : ''}
         <div class="tp-sec">CITIZENS</div>
         <div class="tp-pop"><b>${city.estimate ? fmtPeople(people) : fmtPeople(city.pop)}</b><span>${city.estimate ? `people on the tile (estimate) · ${esc(city.city.n)} has no recorded figure for this year` : `${city.held ? `last recorded in ${fmtYear(city.city.p[city.city.p.length - 2])}` : 'people in the city'}${people > city.pop * 1.05 ? ` · ≈ ${fmtPeople(people)} on the whole tile` : ''}`}</span></div>
         ${city.city.src ? `<p class="tp-muted">${esc(city.city.scope ?? 'Recorded city population')} · ${esc(city.city.src)}</p>` : ''}
@@ -881,7 +891,7 @@ export function initTiles(host: TilesHost) {
       ${editHtml(b, s, year, records, !!city)}
       <p class="tp-src">Population: Stadestér grids built on HYDE 3.x · Cities: Reba, Reitsma &amp; Seto 2016 + Wikidata (CC0) · Names: <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, selected/disambiguated) + Natural Earth · Wealth: <a href="${esc(host.base)}data/maddison-sources.html" target="_blank" rel="noopener noreferrer">Maddison 2023, 2022 anchor and original citations</a>, allocated gold-equivalent output · Climate: Köppen–Geiger · Ecoregions: RESOLVE · Elevation: AWS Terrain Tiles · Wonders: Wikidata${totals || found?.places.has(s) ? ' · Research: chat-model replies, unverified' : ''}</p>`;
     panel.innerHTML = html;
-    panel.hidden = false;
+    panel.hidden = !active;
     const area = [h, ...ds.map((d) => d.h)];
     (map.getSource('hex-sel') as GeoJSONSource).setData({ type: 'FeatureCollection', features: area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: ring(j) } })) });
     (map.getSource('hex-selarea') as GeoJSONSource).setData({ type: 'FeatureCollection', features: city ? area.map((j) => ({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [ring(j)] } })) : [] });
@@ -1005,7 +1015,7 @@ export function initTiles(host: TilesHost) {
     ownersLens: (): void => setLens('owners'),
     setYear: (): void => { schedule(); if (host.edit?.branch()?.tiles) void updateEditPatches(); },
     /** The alt-history branch changed (edit mode): redraw painted tiles and capitals. */
-    setBranch: (): void => { editVersion++; ownerKey = ''; schedule(); void updateEditPatches(); if (selected >= 0) select(selected); },
+    setBranch: (): void => { editVersion++; ownerKey = ''; if (raised.size || host.edit?.branch()?.towns) { economy = null; yieldsKey = ''; } schedule(); void updateEditPatches(); if (selected >= 0) select(selected); },
     /** Handles a map click while the board is shown; returns true when it did. */
     click(event: MapMouseEvent): boolean {
       if (!active || !board) return false;

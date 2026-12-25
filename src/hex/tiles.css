@@ -42,6 +42,8 @@
 #tiles-panel dt { color:#8f9bb0 } #tiles-panel dd { margin:0; overflow-wrap:anywhere }
 #tiles-panel .tp-y { display:inline-block; min-width:16px; text-align:center; padding:0 3px; border-radius:3px; font-weight:800; font-size:11px; color:#111 }
 #tiles-panel .tp-y.f { background:#7fc35a } #tiles-panel .tp-y.p { background:#e08a3c } #tiles-panel .tp-y.g { background:#f2cf4a }
+.to-street { display:block; width:100%; margin:8px 0; padding:8px 10px; border:1px solid rgba(255,255,255,.22); border-radius:7px; background:rgba(255,255,255,.08); color:inherit; font:600 13px/1.2 inherit; font-family:inherit; cursor:pointer }
+.to-street:hover, .to-street:focus-visible { background:rgba(255,255,255,.16) }
 #tiles-panel .tp-why { margin:8px 0 0; font-size:12px; color:#b5bdca } #tiles-panel .tp-why ul { margin:6px 0 0; padding-left:18px }
 #tiles-panel .tp-found { margin:4px 0 8px; padding-left:18px; font-size:12.5px; overflow-wrap:anywhere }
 #tiles-panel .tp-from { color:#8f9bb0; font-size:11px }

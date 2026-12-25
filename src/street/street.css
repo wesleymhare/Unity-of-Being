@@ -469,3 +469,10 @@
   .st-watch-on #st-tray { max-width: 100%; }
   :is(#st-sheet, #st-packs, #st-hall), .st-watch-on :is(#st-sheet, #st-packs, #st-hall) { z-index: 7; bottom: 8px; max-height: calc(100% - 16px); }
 }
+
+/* The town's place in the world, and the way to it in the other modes. */
+#st-world p { margin: 2px 0 5px; font-size: 12.5px; }
+#st-world div { display: flex; gap: 5px; }
+#st-world button { flex: 1; min-height: 30px; padding: 4px 6px; border: 0; border-radius: 8px; background: #e3eef0; color: #1d4a52; cursor: pointer; font: 700 12px/1.1 inherit; font-family: inherit; }
+.st-folded #st-world { display: none; }
+#st-world button:hover, #st-world button:focus-visible { background: #1c8193; color: #fff; }

@@ -15,7 +15,7 @@ function setUp(Game, branch) {
   if (branch?.bounds?.area) for (let t = 0; t < b.size; t++) if (!b.isLand(t)) owners[t] = -1;
   const groups = new Map();
   owners.forEach((k) => { if (k < 0) return; const p = props[k], key = p.q || p.n; (groups.get(key) ?? groups.set(key, { key, name: p.n, colour: p.c, tech: 'Renaissance', records: [] }).get(key)); const g = groups.get(key); if (!g.records.includes(k)) g.records.push(k); });
-  return new Game(b, owners, [...groups.values()], people, wealth, [], 3);
+  return new Game(b, owners, [...groups.values()], people.slice(), wealth.slice(), [], 3);
 }
 for (const [name, Game] of [['fronts', G.Grand], ['armies', M.March]]) {
   const game = setUp(Game, null), france = game.nations.find((n) => n.name === 'Kingdom of France'), other = [...game.neighboursOf(france.id)][0];
@@ -32,8 +32,15 @@ for (const [name, Game] of [['fronts', G.Grand], ['armies', M.March]]) {
   // Edited in another mode: one goes back to history, one of theirs is given to France.
   const hex = (t) => String(board.hexes[t]), gift = game.tilesOf(other).find((t) => !won.includes(t));
   delete store.tiles[hex(won[0])]; store.tiles[hex(gift)] = { o: france.key, y: YEAR };
-  check(keeper.load(game) === 2 && game.owner[won[0]] === other && game.owner[gift] === france.id, `${name}: the game takes both edits in`);
-  check(keeper.load(game) === 0, `${name}: and only once`);
+  check(keeper.load(game, YEAR) === 2 && game.owner[won[0]] === other && game.owner[gift] === france.id, `${name}: the game takes both edits in`);
+  check(keeper.load(game, YEAR) === 0, `${name}: and only once`);
+  // A city built up in Street, on a game that is on hold.
+  const spot = game.tilesOf(france.id).reduce((a, t) => (game.people[t] > game.people[a] ? t : a)), souls = game.people[spot], all = game.effectivePeople(france.id);
+  store.towns = { 'Paris, 1500': { n: 'Paris', h: board.hexes[spot], y: YEAR, f: 2, mood: 80, lng: 2, lat: 48 }, 'Paris, 1900': { n: 'Paris', h: board.hexes[spot], y: 1900, f: 5, mood: 80, lng: 2, lat: 48 } };
+  keeper.load(game, YEAR);
+  check(Math.abs(game.people[spot] - souls * 2) < 1e-6 && Math.abs(game.effectivePeople(france.id) - all - souls * game.core[spot]) < 1, `${name}: a city built up in Street has its people in the game, and a later one does not yet`);
+  keeper.load(game, YEAR);
+  check(Math.abs(game.people[spot] - souls * 2) < 1e-6, `${name}: and only once`);
   // Won land lost again goes back to its first owner in the world too.
   game.settle(won[1], other); keeper.save(game, 'France', YEAR);
   check(store.tiles[hex(won[1])].o === game.nation(other).key, `${name}: land lost again is written back`);
@@ -51,9 +58,10 @@ for (const d of small.neighboursOf(start.id)) small.attack(start.id, d, 1e6);
 small.attack(start.id, 0, 1e6);
 for (let i = 0; i < 600; i++) small.tick(0.1);
 check(small.tilesOf(start.id).every((t) => small.board.isLand(t)), 'and nothing outside it can be taken');
-const branch = { ...E.newBranch('A', '1'), bounds, warmer: 2, ops: { 'France|1|2': { rule: 'absolutism', faith: 'latin' } } }, back = E.importBranch(E.exportBranch(branch), '1');
+const branch = { ...E.newBranch('A', '1'), towns: { 'Paris, 1900': { n: 'Paris', h: 5, y: 1900, f: 99, mood: 80, lng: 2, lat: 48 }, bad: { n: 1 } }, bounds, warmer: 2, ops: { 'France|1|2': { rule: 'absolutism', faith: 'latin' } } }, back = E.importBranch(E.exportBranch(branch), '1');
 check(JSON.stringify(back.bounds) === JSON.stringify(bounds) && back.warmer === 2 && back.ops['France|1|2'].faith === 'latin', 'limits, climate, government and faith survive a file');
 const copy = E.newBranch('B', '1', branch); copy.bounds.from = 0;
+check(back.towns['Paris, 1900'].f === E.TOWN_MOST && !back.towns.bad, 'a Street city survives a file, within its limits');
 check(branch.bounds.from === 1400, 'a copy has limits of its own');
 console.log(failures ? `${failures} failed` : 'all shared world checks passed');
 process.exit(failures ? 1 : 0);

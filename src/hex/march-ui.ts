@@ -11,6 +11,7 @@ import { March, type Army } from './march.ts';
 import { loadNations } from './nations.ts';
 import { world } from './world.ts';
 import type { ConquestHost } from './conquest-ui.ts';
+import { visitButton, wireVisits } from '../street/link.ts';
 import { createKeeper } from './keeper.ts';
 import '../game/map-conquest.css';
 
@@ -80,6 +81,13 @@ export function initMarch(host: ConquestHost) {
   /** Counter pictures on the map now, so old ones can be dropped. */
   let drawn = new Set<string>();
 
+  /** A city of the map can be built in Street, at the game's year; a seat the game made up cannot. */
+  function toStreet(tile: number): string {
+    const [lng, lat] = centerLngLat(game!.board.hexes[tile]), name = game!.townAt(tile)?.name ?? '';
+    return !name || name.startsWith('Seat of ') ? '' : visitButton({ name, lng, lat, year }, esc);
+  }
+  wireVisits(target);
+
   // ---- Lifecycle -------------------------------------------------------------------------------------
   async function enter(): Promise<void> {
     host.prepare();
@@ -120,7 +128,7 @@ export function initMarch(host: ConquestHost) {
   }
   function resume(): void {
     host.prepare(); host.goTo(year);
-    const moved = keeper.load(game!);
+    const moved = keeper.load(game!, year);
     phase = 'play'; host.lock(true); onStage();
     window.addEventListener('keydown', key);
     status.textContent = `${game!.nation(chosen).name}: your move.${moved ? ` ${moved} edited tile${moved === 1 ? '' : 's'} changed hands.` : ''}`;
@@ -235,7 +243,7 @@ export function initMarch(host: ConquestHost) {
         (a.voyage ? '' : `<button type="button" data-act="fortify">Dig in</button><button type="button" data-act="split">Split</button><button type="button" data-act="disband">Stand down</button>${beside ? '<button type="button" data-act="join">Join the army beside</button>' : ''}${town && town.owner === chosen ? `<button type="button" data-act="raise" data-tile="${a.tile}">Reinforce</button>` : ''}`);
     } else if (selectedTown >= 0 && g.owner[selectedTown] === chosen) {
       const town = g.townAt(selectedTown);
-      if (town) html = `<dl>${row('Town', esc(town.name))}</dl><button type="button" data-act="raise" data-tile="${selectedTown}">Raise an army here</button>`;
+      if (town) html = `<dl>${row('Town', esc(town.name))}</dl><button type="button" data-act="raise" data-tile="${selectedTown}">Raise an army here</button>${toStreet(selectedTown)}`;
     }
     armyBox.innerHTML = html;
     const id = selectedNation;

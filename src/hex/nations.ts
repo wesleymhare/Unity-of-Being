@@ -14,7 +14,7 @@ import { tileYields, type TileYields } from './yields.ts';
 import { loadHex, populationFor } from './store.ts';
 import { overlords } from './puppets.ts';
 import type { NationSeed } from './conquest.ts';
-import { boundedBoard, layTiles } from '../shared-world.ts';
+import { boundedBoard, layTiles, layTowns } from '../shared-world.ts';
 import type { Branch } from '../edit.ts';
 
 export interface Nations {
@@ -39,6 +39,7 @@ export async function loadNations(base: string, year: number, records: PolityRec
   const board = boundedBoard(data.board, branch?.bounds);
   const [grid, sheet] = await Promise.all([populationFor(board, year).catch(() => null), sheetFigures(base, year, records)]);
   const economy = tileEconomy(board, year, records, data.maddison, data.food, grid, data.research);
+  layTowns(board, year, branch?.towns, economy.people, economy.gold);
   // The game sets out from the world being shown: its given-away tiles, inside its own area.
   const history = board.ownersAt(year, records);
   if (branch?.bounds?.area) for (let t = 0; t < board.size; t++) if (!board.isLand(t)) history[t] = -1;

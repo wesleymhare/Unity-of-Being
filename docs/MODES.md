@@ -29,8 +29,16 @@ outside a drawn area?" This supersedes the Play column and "changing mode ends a
 - **Keeping a world small** (`src/bounds.ts`; in the editor under "Place, time and climate"): draw an area corner by corner, or keep
   what the screen shows, and choose the first and last year. Inside, nothing changes. Outside is covered in every view, has no
   names, answers no clicks, counts nobody on the tile board, and is not land in a game. An area cannot cross the 180th meridian.
-- Not editable yet: Peoples and Societies (the editor opens over Polities from there). Street's town is its own; it is not yet a
-  place in the world.
+- **A city is one place in every mode** (owner, 25 Dec: "if u build up paris in street mode u can play the same date in strategy
+  instantly and then look at the state of the world in polities"; `src/street/link.ts`). A city's panel in Tiles, a province in
+  Strategy and a town in the tile game have "Build Paris in Street". Street says which city and year the town is ("Paris in 1900")
+  and has Strategy, Tiles and Polities under it: each opens at that city and that year. "Put this town there" (Menu) gives a
+  town made from scratch a city. Leaving Street writes the town into the shown world (`Branch.towns`), or starts one named after
+  it; a city only looked at is not written. **Game rule, Claude's first tuning:** the city's tile has its people and wealth times
+  the town's people over those of Street's finished town (0.5 to 5 times), from that year on; its mood is the tile's happiness
+  where none was set. A game on hold takes it in when it resumes. Learn stays real history: Polities opens the world in the editor.
+- Not editable yet: Peoples and Societies (the editor opens over Polities from there). A town built for 1900 changes nothing in an
+  earlier year, and conquest does not yet change the town in Street.
 
 ## Grand strategy and map styles (owner, 24 Dec 2026)
 

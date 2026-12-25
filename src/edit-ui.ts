@@ -5,7 +5,7 @@
  */
 import type { BoundsUi } from './bounds';
 import {
-  type Bounds, type Branch, type Override, type TileEdit,
+  type Bounds, type Branch, type Override, type StreetTown, type TileEdit,
   cleanBounds, cleanWarmer,
   MAX_YEAR, MIN_YEAR,
   cleanOverride, deleteBranch, exportBranch, getCurrentId, importBranch, ImportError, listBranches,
@@ -53,6 +53,10 @@ export interface EditUi {
   editTiles(change: (branch: Branch) => void): Promise<void>;
   /** Strategy keeps its land in a world of its own (src/hex/keeper.ts). */
   keep(id: string, name: string, tiles: Record<string, TileEdit>): string;
+  /** Whether a world is chosen, shown or not (Learn keeps it out of sight until the editor opens). */
+  world(): boolean;
+  /** Street keeps a city it built in the shown world, or in a new one named after the city. */
+  keepTown(place: string, town: StreetTown): void;
   showWorld(id: string): Branch | null;
 }
 
@@ -114,7 +118,7 @@ export function initEditUi(host: EditHost): EditUi {
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) : 0;
+    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) : 0;
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());
@@ -441,6 +445,12 @@ export function initEditUi(host: EditHost): EditUi {
       setCurrentId(world.id);
       void persist();
       return world.id;
+    },
+    world: () => !!current,
+    keepTown: (place, town) => {
+      if (!current) { current = newBranch(`${town.n}, from ${town.y < 0 ? `${-town.y} BCE` : `${town.y} CE`}`, baseVersion); branches.push(current); setCurrentId(current.id); }
+      (current.towns ??= {})[place] = town;
+      void persist();
     },
     showWorld: (id) => {
       const world = branches.find((b) => b.id === id) ?? null;

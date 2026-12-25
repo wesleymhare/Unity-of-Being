@@ -18,6 +18,8 @@ import { Campaign, techMult, type Fleet } from './conquest.ts';
 import { loadNations } from './nations.ts';
 import { Grand } from '../grand/grand.ts';
 import { createGrandDraw } from '../grand/draw.ts';
+import type { EraCity } from './cities.ts';
+import { visitButton, wireVisits } from '../street/link.ts';
 import { createKeeper, type WorldHost } from './keeper.ts';
 import '../game/map-conquest.css';
 
@@ -72,6 +74,16 @@ export function initConquest(host: ConquestHost) {
   let watched: Fleet | null = null;
   let startRecord: Int32Array = new Int32Array(0), startNation: Int32Array = new Int32Array(0), records: PolityRecord[] = [], drawing = false, redraw = false;
 
+  /** The city of the map in the province last clicked, to build in Street at the game's year. */
+  let places = new Map<number, EraCity>();
+  function toStreet(): string {
+    const c = camp;
+    if (!(c instanceof Grand) || aimed < 0) return '';
+    const near = [...places].filter(([t]) => c.province[t] === c.province[aimed]).map(([, p]) => p), at = places.get(aimed) ?? near.find((p) => p.great) ?? near[0];
+    return at ? visitButton({ name: at.name, lng: at.lng, lat: at.lat, year }, esc) : '';
+  }
+  wireVisits(target);
+
   // ---- Lifecycle ------------------------------------------------------------------------------------
   async function enter(): Promise<void> {
     host.prepare();
@@ -89,6 +101,7 @@ export function initConquest(host: ConquestHost) {
       shapeCache.clear();
       // The fronts run over provinces, with a map drawing of their own (src/grand/).
       camp = new Grand(board, owners, found.seeds, found.people, found.wealth, found.cities.map((c) => ({ t: board.slot[c.h], name: c.name })).filter((c) => c.t >= 0), Math.round(Math.random() * 1e6));
+      places = new Map(found.cities.map((c) => [board.slot[c.h], c]));
       // Who held each tile in real history, as a nation of this game: the regular map redraws what differs.
       const nationOf = new Map(camp.nations.map((n) => [n.key, n.id]));
       startNation = startRecord.map((k) => (k < 0 ? 0 : nationOf.get(records[k].q || records[k].n) ?? -1));
@@ -124,7 +137,7 @@ export function initConquest(host: ConquestHost) {
   function resume(): void {
     const c = camp!;
     host.prepare(); host.goTo(year);
-    const moved = keeper.load(c);
+    const moved = keeper.load(c, year);
     phase = 'play'; host.lock(true); onStage();
     if (c instanceof Grand && moved) overlay.update(chosen);
     paused = true; pauseBtn.textContent = 'Resume';
@@ -303,6 +316,7 @@ export function initConquest(host: ConquestHost) {
       html += `${near}<dl>${nationRows(id)}${row('Relation', atWar ? '<b style="color:#f08a7a">At war</b>' : 'At peace')}</dl>
         ${atWar ? '<button type="button" data-act="peace">Offer peace</button>' : ''}`;
     }
+    html += toStreet();
     // Rewritten only on change, so a button is not swapped out from under the pointer.
     if (html !== shownTarget) target.innerHTML = shownTarget = html;
     log.textContent = c.log.filter((line) => line.includes(c.nation(chosen).name) || line.includes('annexed')).slice(-3).reverse().join(' · ');

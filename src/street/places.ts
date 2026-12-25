@@ -24,7 +24,7 @@ export function classes(buffer: ArrayBuffer): Uint8Array {
   return out;
 }
 /** The great cities first, then the rest by name. */
-export async function placesAt(year: number): Promise<{ name: string; lng: number; lat: number; great: boolean }[]> {
+export async function placesAt(year: number): Promise<{ name: string; lng: number; lat: number; great: boolean; h: number }[]> {
   const all: CityTiles = cities ?? await get('hex/city-tiles.json').then((r) => r.json()); cities = all;
   return citiesAt(all, year).sort((a, b) => Number(b.great) - Number(a.great) || a.name.localeCompare(b.name));
 }

@@ -8,7 +8,7 @@
  */
 import type { Board, PolityRecord } from './hex/board-data.ts';
 import { centerLngLat } from './hex/grid.ts';
-import { polityId, type Bounds, type TileEdit } from './edit.ts';
+import { polityId, type Bounds, type StreetTown, type TileEdit } from './edit.ts';
 
 /** The largest record of each polity identity alive in a year. */
 export function recordsById(year: number, records: PolityRecord[]): Map<string, number> {
@@ -32,6 +32,30 @@ export function layTiles(board: Board, year: number, records: PolityRecord[], ti
   return out;
 }
 
+// ---- Cities built up in Street ----------------------------------------------------------------------
+
+/** How many times its people and wealth each city tile has in a year: the latest town built there by then. */
+export function townsAt(towns: Record<string, StreetTown> | undefined, year: number): Map<number, StreetTown> {
+  const out = new Map<number, StreetTown>();
+  for (const t of Object.values(towns ?? {})) { const last = out.get(t.h); if (t.y <= year && (!last || last.y < t.y)) out.set(t.h, t); }
+  return out;
+}
+/** Lays a world's Street cities over a year's people and wealth per listed hex, in place. */
+export function layTowns(board: Board, year: number, towns: Record<string, StreetTown> | undefined, ...figures: Float64Array[]): void {
+  for (const [h, t] of townsAt(towns, year)) { const s = board.slot[h]; if (s >= 0) for (const f of figures) f[s] *= t.f; }
+}
+/** A game on hold takes in what was built since. Returns how many cities changed. */
+export function takeTowns(game: Playable, written: Record<string, StreetTown> | undefined, now: Record<string, StreetTown> | undefined, year: number): number {
+  const was = townsAt(written, year), is = townsAt(now, year);
+  let changed = 0;
+  for (const h of new Set([...was.keys(), ...is.keys()])) {
+    const s = game.board.slot[h], by = (is.get(h)?.f ?? 1) / (was.get(h)?.f ?? 1);
+    if (s === undefined || s < 0 || Math.abs(by - 1) < 0.005) continue;
+    game.grow(s, by); changed++;
+  }
+  return changed;
+}
+
 // ---- A game and its world --------------------------------------------------------------------------
 
 /** The parts of a Strategy game this file needs (src/hex/conquest.ts). */
@@ -41,6 +65,7 @@ export interface Playable {
   start: Int32Array;
   nations: { id: number; key: string }[];
   settle: (t: number, id: number) => void;
+  grow: (t: number, by: number) => void;
 }
 /** The world's tiles once the game's gains are written over the tiles it set out with. */
 export function tilesOfGame(game: Playable, before: Record<string, TileEdit> | undefined, year: number): Record<string, TileEdit> {

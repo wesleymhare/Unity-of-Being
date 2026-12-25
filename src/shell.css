@@ -118,4 +118,7 @@ body.overview-shut #panel { max-height: calc(100vh - var(--tl-h) - 140px - var(-
   body #painted-options { left: 78px; right: 6px; top: calc(80px + var(--edit-h, 0px)); }
   #timeline.land .tb-over::before { font-size: 9.5px; }
   body #deep-card { left: 78px; right: 6px; width: auto; }
+  /* The short notes sit just above the footer: the cards that share that corner stand above them. */
+  body :is(#conquest, #march) { bottom: calc(var(--tl-h) + 46px); }
+  body[data-mode="biomes"] #legend { bottom: calc(var(--tl-h) + 52px); }
 }

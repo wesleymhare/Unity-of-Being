@@ -3,6 +3,7 @@
  * selected polity or province. Map drawing is done by the host (main.ts); this file owns the
  * branch state and the form.
  */
+import { editedTiles, putPlay, type Play } from './plays.ts';
 import type { BoundsUi } from './bounds';
 import {
   type Bounds, type Branch, type Override, type StreetTown, type TileEdit,
@@ -24,6 +25,8 @@ export interface RealRecord {
 }
 
 export interface EditHost {
+  /** The world's edits or years played may have changed. */
+  onCount?: () => void;
   /** Edit key of every real record -> its index k. */
   index(): Map<string, number>;
   keyOf(k: number): string | undefined;
@@ -52,9 +55,11 @@ export interface EditUi {
   toggle(): void; refresh(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null;
   editTiles(change: (branch: Branch) => void): Promise<void>;
   /** Strategy keeps its land in a world of its own (src/hex/keeper.ts). */
-  keep(id: string, name: string, tiles: Record<string, TileEdit>): string;
+  keep(id: string, name: string, tiles: Record<string, TileEdit>, play?: Play): string;
   /** Whether a world is chosen, shown or not (Learn keeps it out of sight until the editor opens). */
   world(): boolean;
+  /** That world itself, shown or not. */
+  kept(): Branch | null;
   /** Street keeps a city it built in the shown world, or in a new one named after the city. */
   keepTown(place: string, town: StreetTown): void;
   showWorld(id: string): Branch | null;
@@ -118,11 +123,12 @@ export function initEditUi(host: EditHost): EditUi {
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) + (current.lands?.length ?? 0) + (current.blank ? 1 : 0) : 0;
+    const count = current ? Object.keys(current.ops).length + editedTiles(current) + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) + (current.lands?.length ?? 0) + (current.blank ? 1 : 0) : 0;
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());
     $('changes-count').textContent = String(shown() ? count : 0);
+    host.onCount?.();
   }
 
   function fillSelect(): void {
@@ -437,16 +443,17 @@ export function initEditUi(host: EditHost): EditUi {
       if (branch.happiness && !Object.keys(branch.happiness).length) delete branch.happiness;
       await persist();
     },
-    keep: (id, name, tiles) => {
+    keep: (id, name, tiles, play) => {
       let world = branches.find((b) => b.id === id);
       if (!world) { world = newBranch(name, baseVersion, current ?? undefined); branches.push(world); }
       world.tiles = tiles;
+      if (play) putPlay(world, play);
       current = world;
       setCurrentId(world.id);
       void persist();
       return world.id;
     },
-    world: () => !!current,
+    world: () => !!current, kept: () => current,
     keepTown: (place, town) => {
       if (!current) { current = newBranch(`${town.n}, from ${town.y < 0 ? `${-town.y} BCE` : `${town.y} CE`}`, baseVersion); branches.push(current); setCurrentId(current.id); }
       (current.towns ??= {})[place] = town;

@@ -6,6 +6,7 @@
  * data model, validation, import/export and storage; it knows nothing about the map.
  */
 
+import { cleanPlays, type Play } from './plays.ts';
 import type { Mood } from './hex/happiness.ts';
 import type { Mark } from './painted/marks.ts';
 
@@ -52,6 +53,8 @@ export interface Branch {
   /** Countries drawn by hand (src/borders.ts), and whether the real ones are put away. */
   lands?: Land[];
   blank?: boolean;
+  /** Games played in this world, to watch back (src/plays.ts). */
+  plays?: Play[];
 }
 
 /** A drawn country: name, colour, the years it holds, and its border as [lng, lat] points, not closed. */
@@ -140,6 +143,7 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.bounds ? { bounds: structuredClone(parent.bounds) } : {}),
     ...(parent?.lands ? { lands: structuredClone(parent.lands) } : {}),
     ...(parent?.blank ? { blank: true } : {}),
+    ...(parent?.plays ? { plays: structuredClone(parent.plays) } : {}),
     ...(parent?.warmer ? { warmer: parent.warmer } : {}),
   };
 }
@@ -267,6 +271,8 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   if (warmer) branch.warmer = warmer;
   const lands = cleanLands((src as { lands?: unknown }).lands);
   if (lands) branch.lands = lands;
+  const plays = cleanPlays((src as { plays?: unknown }).plays);
+  if (plays) branch.plays = plays;
   if ((src as { blank?: unknown }).blank === true) branch.blank = true;
   return branch;
 }

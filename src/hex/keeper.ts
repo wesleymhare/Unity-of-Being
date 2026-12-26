@@ -5,11 +5,13 @@
 import type { Branch, StreetTown, TileEdit } from '../edit.ts';
 import { takeEdits, takeTowns, tilesOfGame, type Playable } from '../shared-world.ts';
 
+import { recorder, type Play, type Played } from '../plays.ts';
+
 export interface WorldHost {
   /** The world being shown, or null for real history. */
   branch: () => Branch | null;
   /** Save tiles into world `id`, or into a new copy of the shown world called `name` when `id` is ''. Shows it and returns its id. */
-  keep: (id: string, name: string, tiles: Record<string, TileEdit>) => string;
+  keep: (id: string, name: string, tiles: Record<string, TileEdit>, play?: Play) => string;
   /** Show a world by id ('' for real history). Returns it, or null when it is gone. */
   showWorld: (id: string) => Branch | null;
 }
@@ -21,14 +23,21 @@ const same = (a: Record<string, TileEdit>, b: Record<string, TileEdit>): boolean
 
 export function createKeeper(host: WorldHost) {
   let id = '', origin = '', written: Record<string, TileEdit> = {}, built: Record<string, StreetTown> | undefined, began = 0;
+  let film: ReturnType<typeof recorder> | null = null;
   return {
     /** A game sets out from the shown world. */
-    begin(): void { const from = host.branch(); id = ''; origin = from?.id ?? ''; written = structuredClone(from?.tiles ?? {}); built = structuredClone(from?.towns); began = Date.now(); },
+    begin(): void { const from = host.branch(); id = ''; origin = from?.id ?? ''; written = structuredClone(from?.tiles ?? {}); built = structuredClone(from?.towns); began = Date.now(); film = null; },
+    /** A nation is taken: its play is written down from here, to be watched back. */
+    film(game: Played, nation: string, year: number): void { film = recorder(game, nation, year, Date.now()); },
+    /** The game went on to `year`. */
+    see(year: number): void { film?.see(year); },
     /** Write the game's gains into its world. Returns the world's name when there was something to keep. */
     save(game: Playable, name: string, year: number): string {
       const tiles = tilesOfGame(game, written, year);
-      if (same(tiles, written)) return '';
-      id = host.keep(id, name, tiles);
+      const still = same(tiles, written);
+      if (still && !id) return '';
+      id = host.keep(id, name, tiles, film?.play);
+      if (still) return '';
       written = structuredClone(tiles);
       return name;
     },
@@ -42,6 +51,7 @@ export function createKeeper(host: WorldHost) {
       const moved = takeEdits(game, written, world?.tiles);
       takeTowns(game, built, world?.towns, year);
       written = structuredClone(world?.tiles ?? {}); built = structuredClone(world?.towns);
+      film?.skip();
       return moved;
     },
     /** Back to the world the game set out from. */

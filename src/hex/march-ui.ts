@@ -124,6 +124,7 @@ export function initMarch(host: ConquestHost) {
     if (phase !== 'play' || !game) { end(); return; }
     offStage();
     phase = 'held';
+    keeper.see(year + game.turn - 1);
     keeper.save(game, `${game.nation(chosen).name}, from ${fmtYear(year)}`, year);
   }
   function resume(): void {
@@ -157,6 +158,7 @@ export function initMarch(host: ConquestHost) {
   function begin(): void {
     if (!game || !chosen) return;
     game.player = chosen; game.nation(chosen).ai = false;
+    keeper.film(game, game.nation(chosen).name, year);
     host.lock(true);
     phase = 'play'; startBtn.hidden = swapBtn.hidden = true; controls.hidden = quitBtn.hidden = false;
     status.textContent = `Playing ${game.nation(chosen).name}. Click one of your armies, then where it should go.`;
@@ -272,6 +274,7 @@ export function initMarch(host: ConquestHost) {
     const g = game;
     if (!g || phase !== 'play' || !g.nation(chosen).alive) return;
     g.endTurn();
+    keeper.see(year + g.turn - 1);
     selectedArmy = null; pendingWar = -1;
     status.textContent = `Turn ${g.turn}.`;
     changed();

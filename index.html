@@ -41,13 +41,28 @@
     <button id="life-btn" class="top-btn" type="button" aria-pressed="false" title="Life: the tree of life, peoples, languages and societies"><span class="top-txt">Life</span></button>
     <div id="way-switch" role="group" aria-label="Edit">
       <button id="way-edit" type="button" aria-pressed="false"><span aria-hidden="true">✎</span> <span class="way-txt">Edit this world</span></button>
+      <button id="way-play" type="button" aria-expanded="false" aria-controls="play-card" title="Play: take a nation, or watch back what you played">▶ Play</button>
     </div>
-    <div id="changes" role="status" title="Changes made in this world"><b id="changes-count">0</b><span>changes</span></div>
+    <div id="changes" role="status" title="Changes made in this world"><b id="changes-count">0</b><span>changes</span><button id="years-played" type="button" title="Watch it back" hidden></button></div>
     <!-- Pressed by Strategy and by Edit (src/modes.ts); not shown. -->
     <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
     <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
     <button id="help-btn" class="help-btn" type="button" aria-label="Help and sources" aria-expanded="false" aria-controls="help">?</button>
   </header>
+  <section id="play-card" aria-label="Play" hidden>
+    <button id="play-close" type="button" aria-label="Close">×</button>
+    <h2>Play</h2>
+    <button id="play-fronts" class="play-way" type="button">Conquer<small>Take a nation in Strategy and push its fronts. Ten seconds is a year.</small></button>
+    <button id="play-armies" class="play-way" type="button">Tile by tile<small>Move units and take cities on the tile board, one turn a year.</small></button>
+    <button id="play-street" class="play-way" type="button">Run a city<small>Build and direct a town in Street.</small></button>
+    <h3>Watch it back</h3>
+    <div id="play-back"></div>
+    <p id="play-none">Nothing yet. Land won in a game is saved here when you leave it, and plays back as a timelapse.</p>
+  </section>
+  <section id="lapse" aria-label="Timelapse" hidden>
+    <button id="lapse-go" type="button" aria-label="Pause">❚❚</button><b id="lapse-name"></b><span id="lapse-label"></span><button id="lapse-close" type="button" aria-label="Close">×</button>
+    <input id="lapse-year" type="range" step="any" aria-label="Year"><p id="lapse-news"></p>
+  </section>
 
   <div id="view-switch" role="group" aria-label="Map, painted or tiles view" hidden>
     <button id="map-btn" type="button" aria-pressed="true" title="The regular map">Map</button>

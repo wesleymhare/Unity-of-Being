@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test:plays": "node data/test-plays.mjs",
     "test:borders": "node data/test-borders.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

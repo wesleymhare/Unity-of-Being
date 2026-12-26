@@ -13,6 +13,7 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initBorders, type BordersUi } from './borders.ts';
+import { initPlayUi } from './play-ui.ts';
 import { initModes } from './modes.ts';
 import { linkRooms } from './rooms.ts';
 import { link } from './street/link.ts';
@@ -2382,6 +2383,7 @@ let playing = false;
 let lastTime = 0;
 let fractionalYear = 0;
 let conquest: ReturnType<typeof initPlay> | undefined;
+let playUi: ReturnType<typeof initPlayUi> | undefined;
 let skins: ReturnType<typeof initSkins> | undefined;
 /** Strategy's game: fronts spreading over the map, or armies marching on the tile board. Its hidden button starts it,
  *  puts it on hold and takes it up again (src/modes.ts). */
@@ -2401,6 +2403,8 @@ function initPlay(host: Omit<Parameters<typeof initConquest>[0], 'swap'>) {
   return {
     active: (): boolean => running().active(),
     playing: (): boolean => running().playing(),
+    /** Which of the two games Strategy opens. */
+    pick: (units: boolean): void => { if (onTiles === units) return; if (running().active()) running().hold(); onTiles = units; },
     setYear: (): void => running().setYear(),
     click: (event: Parameters<typeof front.click>[0]): boolean => running().click(event),
     clickName: (...args: Parameters<typeof front.clickName>): boolean => running().clickName(...args),
@@ -3139,6 +3143,7 @@ map.on('load', async () => {
     let borders: BordersUi | null = null;
     LabelLayer.within = (lng, lat) => !(editUi?.branch()?.blank && document.body.dataset.mode === 'learn') && limits.has(lng, lat);
     editUi = initEditUi({
+      onCount: () => playUi?.redraw(),
       themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
       keyOf: (k) => {
@@ -3314,7 +3319,7 @@ map.on('load', async () => {
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
       goTo: (value) => setYear(value), branch: () => editUi?.branch() ?? null,
-      keep: (id, name, land) => editUi!.keep(id, name, land), showWorld: (id) => editUi!.showWorld(id),
+      keep: (id, name, land, play) => editUi!.keep(id, name, land, play), showWorld: (id) => editUi!.showWorld(id),
       lock: (on) => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #lens-toggle')) el.disabled = on;
       },
@@ -3350,6 +3355,12 @@ map.on('load', async () => {
     };
     // The style goes back on once the mode has finished moving the views about.
     initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); landView?.sync(); if (activeLens === 'biomes') renderBiomes(true); renderLegend(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
+    playUi = initPlayUi(map, {
+      world: () => editUi?.kept() ?? null, setYear: (value) => setYear(value),
+      game: (kind) => { conquest?.pick(kind === 'armies'); document.getElementById('grand-btn')!.click(); if (editActive) editUi?.toggle(); if (!conquest?.active()) document.getElementById('conquest-btn')!.click(); },
+      street: () => document.getElementById('street-btn')!.click(),
+      clear: (value) => { document.getElementById('learn-btn')!.click(); if (editActive) editUi?.toggle(); stopPlaying(); closePanel(); setLens('polities'); setYear(value); },
+    });
     skins.sync();
     setLensVisibility();
     if (activeLens === 'biomes') renderBiomes(true);

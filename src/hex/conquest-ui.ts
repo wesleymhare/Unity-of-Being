@@ -20,6 +20,7 @@ import { Grand } from '../grand/grand.ts';
 import { createGrandDraw } from '../grand/draw.ts';
 import type { EraCity } from './cities.ts';
 import { visitButton, wireVisits } from '../street/link.ts';
+import { YEAR_SECONDS } from '../plays.ts';
 import { createKeeper, type WorldHost } from './keeper.ts';
 import '../game/map-conquest.css';
 
@@ -132,6 +133,7 @@ export function initConquest(host: ConquestHost) {
     const c = camp;
     offStage();
     phase = 'held';
+    keeper.see(year + c.time / YEAR_SECONDS);
     keeper.save(c, `${c.nation(chosen).name}, from ${fmtYear(year)}`, year);
   }
   function resume(): void {
@@ -172,6 +174,7 @@ export function initConquest(host: ConquestHost) {
   function begin(): void {
     if (!camp || !chosen) return;
     camp.player = chosen; camp.nation(chosen).ai = false;
+    keeper.film(camp, camp.nation(chosen).name, year);
     host.lock(true);
     phase = 'play'; startBtn.hidden = swapBtn.hidden = true; controls.hidden = endBtn.hidden = false; paused = false; pauseBtn.textContent = 'Pause';
     status.textContent = `Playing ${camp.nation(chosen).name}. ${camp instanceof Grand ? 'Click land to send a front; provinces fall one at a time' : 'Click any land to attack it'}; click a far coast to send a fleet.`;
@@ -196,7 +199,7 @@ export function initConquest(host: ConquestHost) {
   }
   /** Publish the campaign's owners to the shared record (Tiles view) and repaint the regular-map patches. */
   function shared(): void {
-    lastShared = performance.now(); world.changed();
+    lastShared = performance.now(); world.changed(); if (camp) keeper.see(year + camp.time / YEAR_SECONDS);
     if (camp instanceof Grand) overlay.update(chosen);
     // The tile board draws itself; the regular map's shapes are only worth building when it is showing.
     if (document.getElementById('tiles-btn')?.getAttribute('aria-pressed') !== 'true') void updatePatches();

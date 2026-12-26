@@ -13,7 +13,7 @@ import { type PolityRecord } from './board-data.ts';
 import { DEPOSITS } from './deposits.ts';
 import { fmtYield, type TileYields } from './yields.ts';
 import { world } from './world.ts';
-import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
+import { addOccupationLayers, occupationPatches, shapeLoader, withDrawn, type Change } from './occupation.ts';
 import { Campaign, techMult, type Fleet } from './conquest.ts';
 import { loadNations } from './nations.ts';
 import { Grand } from '../grand/grand.ts';
@@ -69,7 +69,7 @@ export function initConquest(host: ConquestHost) {
   let chosen = 0, selectedNation = 0, aimed = -1, paused = false, infoOpen = false;
   let frame = 0, moving = 0, setting = 0, last = 0, owed = 0, lastLog = 0, lastShared = 0, lastPanel = 0, shownTarget = '';
   // The regular map's occupied land: the polity record each tile started in, and finished shapes.
-  const shapeOf = shapeLoader(base), shapeCache = new Map(), homes = new Map<string, number[]>();
+  const shapeOf = withDrawn(shapeLoader(base), () => records), shapeCache = new Map(), homes = new Map<string, number[]>();
   const boats = new Map<number, { marker: Marker; line: [number, number][] }>();
   /** The player's fleet the status line is about, until it arrives. */
   let watched: Fleet | null = null;

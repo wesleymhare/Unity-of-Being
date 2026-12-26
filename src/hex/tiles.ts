@@ -6,6 +6,7 @@
  * The look follows the owner's reference video (painterly strategy-map style); all art is our own.
  */
 import { inside, layTiles, recordsById } from '../shared-world.ts';
+import { realRecords } from '../world-records.ts';
 import type { Map as MapLibre, MapMouseEvent, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
 import type { FeatureCollection, Feature } from 'geojson';
 import { BiomeModel, CLASSES, type EcoMeta } from '../biomes';
@@ -28,8 +29,8 @@ import { cityImage, quarterImage } from './detail.ts';
 import { cityTierOf, mannerAt, ageOf, cityKey, guessedTown, quarterKey, quarterName, quartersOf, quarterWhy, roadsOf, type QuarterKind } from './sprawl.ts';
 import { ARMS, tileEconomy, type PolityTotals, type Research, type ResearchedEconomy } from './research.ts';
 import { overlords } from './puppets.ts';
-import { addOccupationLayers, occupationPatches, shapeLoader, type Change } from './occupation.ts';
-import { polityId, type Branch } from '../edit';
+import { addOccupationLayers, occupationPatches, shapeLoader, withDrawn, type Change } from './occupation.ts';
+import { NOBODY, polityId, type Branch } from '../edit';
 import { BASE_HAPPINESS, happinessBar, tileHappiness, type HappinessIndex } from './happiness.ts';
 import { tbdHtml } from '../tbd.ts';
 import { liftCover, liftWhenDrawn, showCover } from '../view-cover.ts';
@@ -245,7 +246,7 @@ export function initTiles(host: TilesHost) {
       <p class="tp-muted">${paintOwner ? `Painting: each tile you click goes to ${esc(records[byId.get(paintOwner) ?? -1]?.n ?? paintOwner)}. ` : ''}A painted tile belongs to that polity from ${fmtYear(year)} on, in every year it exists.${painted ? ` This tile was painted in ${fmtYear(painted.y)}.` : ''}</p>`;
   }
   /** Painted tiles on the regular map, as territory in their new owner's colour (src/hex/occupation.ts). */
-  const shapeOf = shapeLoader(host.base), shapeCache = new Map();
+  const shapeOf = withDrawn(shapeLoader(host.base), host.polities), shapeCache = new Map();
   let patchTicket = 0;
   async function updateEditPatches(): Promise<void> {
     const ticket = ++patchTicket;
@@ -261,7 +262,9 @@ export function initTiles(host: TilesHost) {
       before = b.ownersAt(year, records);
       for (const [hex, e] of Object.entries(tiles)) {
         const k = byId.get(e.o), s = b.slot[Number(hex)];
-        if (year < e.y || k === undefined || s < 0 || before[s] === k) continue;
+        if (year < e.y || s < 0) continue;
+        if (e.o === NOBODY) { if (before[s] >= 0) changes.set(s, { key: NOBODY, colour: '#d8cba7', core: 1 }); continue; }
+        if (k === undefined || before[s] === k) continue;
         changes.set(s, { key: e.o, colour: records[k].c, core: 1 });
       }
     }
@@ -546,7 +549,7 @@ export function initTiles(host: TilesHost) {
     if (economy && economyYear === year && economyGrid) return;
     const grid = gridFor(year);
     if (economy && economyYear === year && !grid) return;
-    economy = tileEconomy(board, year, host.polities(), maddison, food, grid, research);
+    economy = tileEconomy(board, year, realRecords(host.polities()), maddison, food, grid, research);
     raised = townsAt(host.edit?.branch()?.towns, year);
     layTowns(board, year, host.edit?.branch()?.towns, economy.people, economy.gdp, economy.gold);
     economyYear = year;
@@ -851,7 +854,7 @@ export function initTiles(host: TilesHost) {
     // Research follows who held the tile in history, whatever a campaign or a painted tile says now.
     const found = economy?.research ?? null, historic = found && found.owners[s] >= 0 ? records[found.owners[s]] : null;
     const totals = historic?.q ? found!.polities.get(historic.q) : undefined;
-    const resourceOwner = found ? historic : research?.resources ? records[b.ownersAt(year, records)[s]] : undefined;
+    const resourceOwner = found ? historic : research?.resources ? records[b.ownersAt(year, realRecords(records))[s]] : undefined;
     const resources = resourceAt(research?.resources, resourceOwner?.q, year);
     const soldiers = yields?.troops[s] ?? 0, mine = holders ? yields?.holders.get(holders[s]) : undefined, deposit = deposits.get(s);
     const lines = found?.byKind.get(s) ?? {};

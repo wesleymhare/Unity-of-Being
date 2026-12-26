@@ -8,7 +8,7 @@
  */
 import type { Board, PolityRecord } from './hex/board-data.ts';
 import { centerLngLat } from './hex/grid.ts';
-import { polityId, type Bounds, type StreetTown, type TileEdit } from './edit.ts';
+import { NOBODY, polityId, type Bounds, type StreetTown, type TileEdit } from './edit.ts';
 
 /** The largest record of each polity identity alive in a year. */
 export function recordsById(year: number, records: PolityRecord[]): Map<string, number> {
@@ -26,7 +26,7 @@ export function layTiles(board: Board, year: number, records: PolityRecord[], ti
   if (!tiles) return out;
   const byId = recordsById(year, records);
   for (const [hex, e] of Object.entries(tiles)) {
-    const s = board.slot[Number(hex)], k = byId.get(e.o);
+    const s = board.slot[Number(hex)], k = e.o === NOBODY ? -1 : byId.get(e.o);
     if (s >= 0 && board.isLand(s) && year >= e.y && k !== undefined) out[s] = k;
   }
   return out;

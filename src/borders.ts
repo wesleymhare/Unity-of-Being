@@ -9,7 +9,8 @@
  * src/deal.ts, without a map, so data/test-borders.mjs can run them.
  */
 import type { GeoJSONSource, Map as MapLibre, MapMouseEvent, MapTouchEvent } from 'maplibre-gl';
-import { MAX_LAND_POINTS, MAX_LANDS, type Branch, type Land } from './edit.ts';
+import polygonClipping, { type MultiPolygon } from 'polygon-clipping';
+import { LAND_LENSES, MAX_LAND_POINTS, MAX_LANDS, type Branch, type Land } from './edit.ts';
 import { deal, middle, type DealKind } from './deal.ts';
 import './borders.css';
 
@@ -22,8 +23,24 @@ export interface BordersHost {
   /** The country picked on the map, and giving it every tile inside a ring from this year on. */
   picked(): string | null;
   give(ring: Point[]): Promise<number>;
+  /** What the lens on screen has to choose from, for areas drawn or dealt in it. */
+  kinds(): { n: string; c: string }[];
+  /** Something in the panel changed. */
+  panel?: () => void;
 }
-export interface BordersUi { show(): void; click(event: MapMouseEvent): boolean; covers(lng: number, lat: number): boolean }
+export interface BordersUi { show(): void; click(event: MapMouseEvent): boolean; covers(lng: number, lat: number): boolean;
+  /** Name and colour for the selected area, or for the next one drawn. */
+  dye(kind: { n: string; c: string } | null): void;
+  /** The area selected, to write about. */
+  chosen(): Land | null; write(text: string): void;
+  /** Which layer the lens on screen draws in: '' for countries. */
+  lens(): string; blank(): boolean; deal(): void; setBlank(on: boolean): void;
+  /** Drops the point or area in hand. */
+  rest(): void;
+  /** Selects the drawn area at a place, if there is one. */
+  pick(at: { lng: number; lat: number }): boolean;
+  /** Selects the nth drawn country, as src/world-records.ts counts them. */
+  pickNamed(n: number): void }
 
 const NOTHING: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 const LAYERS = ['lands-blank', 'lands-fill', 'lands-line', 'lands-sea', 'lands-coast', 'lands-on', 'lands-making', 'lands-dot'];
@@ -36,7 +53,10 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
   let making: Point[] | null = null, current = -1, point = -1, drag: { at: number; joined: [number, number][]; moved: boolean; from: Point; before: string } | null = null, seaAsked = false, swallow = false, saving = false;
   let lands: Land[] = [], names: HTMLElement[] = [], past: string[] = [], world = '';
   const active = (): boolean => host.open() && box.open;
-  const now = (l: Land): boolean => l.y <= host.year() && (l.e === undefined || l.e >= host.year());
+  const lens = (): string => { const mode = document.body.dataset.mode ?? 'learn', l = mode === 'biomes' ? 'biomes' : mode === 'learn' ? document.body.dataset.lens ?? '' : ''; return LAND_LENSES.includes(l) ? l : ''; };
+  const blank = (): boolean => { const b = host.branch(), l = lens(); return l ? !!b?.blanks?.includes(l) : !!b?.blank; };
+  let dye: { n: string; c: string } | null = null;
+  const now = (l: Land): boolean => (l.l ?? '') === lens() && l.y <= host.year() && (l.e === undefined || l.e >= host.year());
   const round = (p: { lng: number; lat: number }): Point => [Math.round(Math.max(-180, Math.min(180, p.lng)) * 1000) / 1000, Math.round(Math.max(-84, Math.min(84, p.lat)) * 1000) / 1000];
   const screen = (p: Point): Point => { const q = map.project(p); return [q.x, q.y]; };
   const gap = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -47,12 +67,14 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
 
   // ---- keeping
   const remember = (state = JSON.stringify(lands)): void => { past.push(state); if (past.length > 60) past.shift(); };
-  const save = async (blank?: boolean): Promise<void> => {
+  const save = async (wipe?: boolean): Promise<void> => {
     const next = lands;
     saving = true;
     await host.change((b) => {
       if (next.length) b.lands = next; else delete b.lands;
-      if (blank !== undefined) { if (blank) b.blank = true; else delete b.blank; }
+      const l = lens();
+      if (wipe === undefined) return;
+      if (l) { const list = (b.blanks ?? []).filter((x) => x !== l); if (wipe) list.push(l); if (list.length) b.blanks = list; else delete b.blanks; } else if (wipe) b.blank = true; else delete b.blank;
     }).finally(() => { saving = false; });
     show();
   };
@@ -79,17 +101,19 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
       .then((data) => (map.getSource('lands-sea') as GeoJSONSource).setData(data as GeoJSON.GeoJSON)).catch(() => { seaAsked = false; });
   }
   function paint(): void {
-    const any = lands.length || making || host.branch()?.blank;
+    const any = lands.length || making || blank();
     if (!any && !map.getSource('lands')) return;
     layers(); sea();
-    const live = active() && !making, mode = document.body.dataset.mode ?? 'learn', here = mode === 'learn';
-    // Strategy, Tiles and Painted know only real countries: there a drawn one counts through the tiles it gave away.
-    const drawn = here ? lands.map((l, i) => ({ l, i })).filter(({ l }) => now(l)) : [];
+    const live = active() && !making, mode = document.body.dataset.mode ?? 'learn', over = mode === 'learn' || mode === 'biomes' || mode === 'grand', painted = mode === 'world';
+    // The tile board draws countries itself, tile by tile (src/world-records.ts); it keeps only the border in hand.
+    const drawn = over || painted || (mode === 'turns' && live) ? lands.map((l, i) => ({ l, i })).filter(({ l }) => now(l)) : [];
     const colour = map.getPaintProperty('sea', 'background-color') as string | undefined;
     if (colour) map.setPaintProperty('lands-sea', 'fill-color', colour);
-    map.setLayoutProperty('lands-blank', 'visibility', host.branch()?.blank && here ? 'visible' : 'none');
-    for (const id of ['lands-sea', 'lands-coast']) map.setLayoutProperty(id, 'visibility', drawn.length ? 'visible' : 'none');
-    (map.getSource('lands') as GeoJSONSource).setData({ type: 'FeatureCollection', features: drawn.map(({ l, i }) => ({ type: 'Feature', properties: { c: l.c, i, on: live && i === current }, geometry: { type: 'Polygon', coordinates: [[...l.r, l.r[0]]] } })) });
+    map.setLayoutProperty('lands-blank', 'visibility', blank() && over ? 'visible' : 'none');
+    for (const id of ['lands-sea', 'lands-coast']) map.setLayoutProperty(id, 'visibility', drawn.length && over ? 'visible' : 'none');
+    map.setPaintProperty('lands-fill', 'fill-opacity', mode === 'turns' ? 0 : painted ? 0.3 : lens() ? 0.78 : 0.9);
+    map.setPaintProperty('lands-line', 'line-opacity', mode === 'turns' ? 0 : 1);
+    (map.getSource('lands') as GeoJSONSource).setData({ type: 'FeatureCollection', features: drawn.map(({ l, i }) => ({ type: 'Feature', properties: { c: l.c, i, on: live && i === current }, geometry: painted ? { type: 'MultiPolygon', coordinates: ashore(l.r) } : { type: 'Polygon', coordinates: [[...l.r, l.r[0]]] } })) });
     const line = making ?? (live && current >= 0 && lands[current] ? lands[current].r : []);
     (map.getSource('lands-making') as GeoJSONSource).setData({ type: 'FeatureCollection', features: [
       ...(making && making.length > 1 ? [{ type: 'Feature' as const, properties: { big: false }, geometry: { type: 'LineString' as const, coordinates: making } }] : []),
@@ -97,14 +121,34 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     ] });
     lift();
     for (const n of names) n.remove();
-    names = drawn.map(({ l }) => { const n = document.createElement('span'); n.className = 'land-name'; n.textContent = l.n; map.getCanvasContainer().append(n); return n; });
+    names = (mode === 'turns' ? [] : drawn).map(({ l }) => { const n = document.createElement('span'); n.className = 'land-name'; n.textContent = l.n; map.getCanvasContainer().append(n); return n; });
     letter();
   }
   const lift = (): void => {
-    const order = map.getLayersOrder(), top = order.slice(-LAYERS.length);
-    if (map.getLayer('bounds-dot') || LAYERS.every((id) => top.includes(id))) return;
-    for (const id of LAYERS) if (map.getLayer(id)) map.moveLayer(id);
+    const order = map.getLayersOrder(), game = order.find((id) => /^(gs-|cq-)/.test(id)), patches = order.filter((id) => id.startsWith('ed-patch'));
+    // Tiles given away lie over the drawn countries, and a game in progress over both.
+    const want = [...LAYERS.slice(0, 3), ...patches, ...LAYERS.slice(3)].filter((id) => map.getLayer(id)), end = game ? order.indexOf(game) : order.length;
+    if (map.getLayer('bounds-dot') || !want.length || want.every((id, i) => order[end - want.length + i] === id)) return;
+    for (const id of want) map.moveLayer(id, game);
   };
+  /** The part of a drawn country on land, for the painted world, whose sea must not be covered. */
+  let shores: MultiPolygon | null = null, shoresAsked = false;
+  const cut0 = new WeakMap<Point[], MultiPolygon>();
+  function ashore(r: Point[]): MultiPolygon {
+    if (!shores) {
+      if (!shoresAsked) { shoresAsked = true; void coasts().then((d) => { shores = d.features.flatMap((f): MultiPolygon => (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates as MultiPolygon : f.geometry.type === 'Polygon' ? [f.geometry.coordinates] as MultiPolygon : [])); paint(); }).catch(() => { shoresAsked = false; }); }
+      return [];
+    }
+    let out = cut0.get(r);
+    if (!out) {
+      const xs = r.map((p) => p[0]), ys = r.map((p) => p[1]), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+      // The Old World is stored a whole turn to the west.
+      const near = [0, 360].flatMap((turn) => shores!.map((p) => (turn ? p.map((ring) => ring.map(([x, y]): Point => [x + turn, y])) : p)).filter((p) => p[0].some((q) => q[0] >= box[0] - 1) && p[0].some((q) => q[0] <= box[2] + 1) && p[0].some((q) => q[1] >= box[1] - 1) && p[0].some((q) => q[1] <= box[3] + 1)));
+      try { out = near.length ? polygonClipping.intersection([[...r, r[0]]], near) : []; } catch { out = [[[...r, r[0]]]]; }
+      cut0.set(r, out);
+    }
+    return out;
+  }
   /** Names are laid out by hand: the largest first, and one that would cover another is left out. */
   function letter(): void {
     const taken: number[][] = [], w = map.getCanvas().clientWidth, h = map.getCanvas().clientHeight;
@@ -146,6 +190,27 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     }
     return best;
   }
+  /** The way along a border on the map between two points that both lie on it, or nothing. */
+  function along2(a: Point, b: Point): Point[] {
+    if (!$<HTMLInputElement>('lands-follow').checked) return [];
+    const p = screen(a), q = screen(b), ids = ['polity-line', 'sub-line', 'river-line', 'land-coast'].filter((id) => map.getLayer(id));
+    const on = (ring: Point[], at: Point): number => { for (let i = 0; i + 1 < ring.length; i++) if (gap(at, foot(at, screen(ring[i]), screen(ring[i + 1]))) < 1.5) return i; return -1; };
+    let best: Point[] = [];
+    for (const f of map.queryRenderedFeatures([[p[0] - 3, p[1] - 3], [p[0] + 3, p[1] + 3]], { layers: ids })) {
+      const g = f.geometry, rings = g.type === 'Polygon' ? g.coordinates : g.type === 'MultiPolygon' ? g.coordinates.flat() : g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+      for (const r of rings as Point[][]) {
+        const i = on(r, p), j = i < 0 ? -1 : on(r, q);
+        if (i < 0 || j < 0 || i === j) continue;
+        const straight = i < j ? r.slice(i + 1, j + 1) : r.slice(j + 1, i + 1).reverse(), loop = r[0][0] === r[r.length - 1][0] && r[0][1] === r[r.length - 1][1];
+        const round2 = !loop ? null : i < j ? [...r.slice(j + 1, -1), ...r.slice(0, i + 1)].reverse() : [...r.slice(i + 1, -1), ...r.slice(0, j + 1)];
+        const long = (way: Point[]): number => [p, ...way.map((x) => screen(x)), q].reduce((sum, x, n, all) => sum + (n ? gap(x, all[n - 1]) : 0), 0);
+        const way = round2 && long(round2) < long(straight) ? round2 : straight;
+        if (!best.length || long(way) < long(best)) best = way;
+      }
+    }
+    const room = MAX_LAND_POINTS - (making?.length ?? 0) - 2, step = Math.max(1, Math.ceil(best.length / Math.max(1, Math.min(room, 160))));
+    return best.filter((_, i) => i % step === 0).map(([x, y]): Point => round({ lng: x, lat: y }));
+  }
   const grab = (at: Point, ring: Point[], reach = REACH): number => { let best = -1; ring.forEach((q, i) => { const d = gap(at, screen(q)); if (d < reach) { reach = d; best = i; } }); return best; };
   const inside = ([x, y]: Point, ring: Point[]): boolean => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < ((ring[j][0] - ring[i][0]) * (y - ring[i][1])) / (ring[j][1] - ring[i][1]) + ring[i][0]) c = !c; return c; };
 
@@ -155,7 +220,8 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     map.doubleClickZoom.enable();
     if (r && r.length > 2) {
       remember();
-      lands = [...lands, { n: `New country ${lands.length + 1}`, c: COLOURS[lands.length % COLOURS.length], y: host.year(), r }];
+      const l = lens(), mine = lands.filter((x) => (x.l ?? '') === l).length;
+      lands = [...lands, { n: dye?.n || `${l ? 'New area' : 'New country'} ${mine + 1}`, c: dye?.c ?? COLOURS[mine % COLOURS.length], y: host.year(), r, ...(l ? { l } : {}) }];
       current = lands.length - 1; point = -1;
       void save();
     }
@@ -222,7 +288,7 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     if (making) {
       if (making.length > 2 && grab(at, making.slice(0, 1), 14) === 0) { close(); return true; }
       const p = land(round(event.lngLat)), last = making[making.length - 1];
-      if (making.length < MAX_LAND_POINTS && gap(screen(p), screen(last)) > 2) making.push(p);
+      if (making.length < MAX_LAND_POINTS && gap(screen(p), screen(last)) > 2) making.push(...along2(last, p), p);
     } else {
       const l = lands[current];
       if (l && now(l)) {
@@ -241,7 +307,7 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     panel(); paint();
     return true;
   }
-  const covers = (): boolean => !!host.branch()?.blank && document.body.dataset.mode === 'learn';
+  const covers = (): boolean => blank() && ['learn', 'biomes'].includes(document.body.dataset.mode ?? 'learn');
 
   // ---- the panel
   function panel(): void {
@@ -261,8 +327,8 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     $<HTMLButtonElement>('lands-new').disabled = !l && !making;
     $<HTMLButtonElement>('lands-drop').disabled = !l && !making;
     $<HTMLButtonElement>('lands-undo').disabled = !past.length;
-    $<HTMLInputElement>('lands-blank').checked = !!host.branch()?.blank;
-    $('lands-count').textContent = lands.length ? `· ${lands.length} drawn` : '';
+    $<HTMLInputElement>('lands-blank').checked = blank();
+    host.panel?.();
   }
   const set = (key: 'n' | 'c' | 'y' | 'e', v: string): void => {
     const l = lands[current];
@@ -282,16 +348,20 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
   $('lands-undo').addEventListener('click', () => { const was = past.pop(); if (was) { lands = JSON.parse(was) as Land[]; current = Math.min(current, lands.length - 1); point = -1; making = null; void save(); panel(); } });
   $('lands-blank').addEventListener('change', (event) => { void save((event.target as HTMLInputElement).checked); });
   $('lands-give').addEventListener('click', () => { const l = lands[current]; if (l) void host.give(l.r).then((n) => { $('lands-hint').textContent = n ? `${n} tiles changed hands. See them in Tiles, Painted and Strategy.` : 'No tiles lie inside that border.'; }); });
-  $('lands-deal').addEventListener('click', () => {
+  const coasts = (): Promise<GeoJSON.FeatureCollection> => fetch(`${import.meta.env.BASE_URL}data/land.geojson`).then((r) => r.json());
+  function dealt(): void {
     const b = map.getBounds(), kind = $<HTMLSelectElement>('lands-kind').value as DealKind, button = $<HTMLButtonElement>('lands-deal');
     button.disabled = true;
-    void fetch(`${import.meta.env.BASE_URL}data/land.geojson`).then((r) => r.json()).then(async (data: GeoJSON.FeatureCollection) => {
+    void coasts().then(async (data) => {
       remember();
       current = -1; point = -1; making = null;
-      lands = deal(kind, data, [Math.max(-180, b.getWest()), Math.max(-60, b.getSouth()), Math.min(180, b.getEast()), Math.min(80, b.getNorth())], host.year(), Math.random);
+      const l = lens(), kinds = host.kinds();
+      const fresh = deal(l && kind === 'medieval' ? 'tribes' : kind, data, [Math.max(-180, b.getWest()), Math.max(-60, b.getSouth()), Math.min(180, b.getEast()), Math.min(80, b.getNorth())], host.year(), Math.random);
+      lands = [...lands.filter((x) => (x.l ?? '') !== l), ...fresh.map((x): Land => (l ? { ...x, l, ...(kinds.length ? kinds[Math.floor(Math.random() * kinds.length)] : {}) } : x))].slice(0, MAX_LANDS);
       await save(true);
     }).catch(() => { $('lands-hint').textContent = 'The coasts did not load. Check the connection and try again.'; }).finally(() => { button.disabled = false; });
-  });
+  }
+  $('lands-deal').addEventListener('click', dealt);
   box.addEventListener('toggle', () => { if (!box.open) { making = null; map.doubleClickZoom.enable(); map.getCanvas().style.cursor = ''; } panel(); paint(); });
   document.addEventListener('keydown', (event) => {
     if (!active() || (event.target as Element).matches('input:not([type=checkbox]), select, textarea')) return;
@@ -305,8 +375,26 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     // Drawing before there is a world makes one, which must not put the drawing down.
     if (id !== world) { world = id; if (!saving) { past = []; current = -1; point = -1; } }
     if (!drag && !saving) lands = b?.lands ?? [];
-    if (current >= lands.length) current = -1;
+    if (current >= lands.length || (current >= 0 && (lands[current].l ?? '') !== lens())) current = -1;
     paint(); panel();
   }
-  return { show, click, covers };
+  return {
+    show, click, covers, lens, blank, deal: dealt, setBlank: (on) => { remember(); void save(on); },
+    dye: (kind) => {
+      dye = kind;
+      if (!kind || !lands[current] || !active()) return;
+      remember(); lands = lands.map((x, i) => (i === current ? { ...x, n: kind.n || x.n, c: kind.c } : x)); void save();
+    },
+    chosen: () => (active() && !making ? lands[current] ?? null : null),
+    write: (text) => { if (!lands[current]) return; lands = lands.map((x, i) => { if (i !== current) return x; const next = { ...x }; if (text.trim()) next.t = text.trim().slice(0, 4000); else delete next.t; return next; }); void save(); },
+    pick: (at) => {
+      let hit = -1;
+      lands.forEach((x, i) => { if (now(x) && inside(round(at), x.r)) hit = i; });
+      if (hit < 0) return false;
+      making = null; box.open = true; current = hit; point = -1; panel(); paint();
+      return true;
+    },
+    pickNamed: (n) => { const l = lands.filter((x) => !x.l)[n]; if (l) { making = null; box.open = true; current = lands.indexOf(l); point = -1; panel(); paint(); } },
+    rest: () => { making = null; map.doubleClickZoom.enable(); current = -1; point = -1; panel(); paint(); },
+  };
 }

@@ -6,7 +6,7 @@
  * hexes each polity record covers), meta.json (cities, wonders, country codes); and the map's own
  * maddison.json and polity records.
  */
-import { CELLS, COLS, neighbours, rowKm2 } from './grid.ts';
+import { CELLS, COLS, fillPolygon, neighbours, rowKm2 } from './grid.ts';
 
 // ---- Terrain ---------------------------------------------------------------------------------------
 export const BASE = ['', 'Grassland', 'Plains', 'Desert', 'Tundra', 'Snow', 'Lake'] as const;
@@ -21,7 +21,15 @@ export interface City { n: string; o?: string; c?: string; lng: number; lat: num
 export interface Wonder { n: string; q: string; k: 'a' | 'c' | 'n'; lng: number; lat: number; h: number; s?: number; e?: number; l: number; a?: string }
 export interface Meta { cols: number; rows: number; popYears?: number[]; koppen: string[]; countries: string[]; cities: City[]; wonders: Wonder[]; sources: Record<string, string> }
 export interface MaddisonCountry { n: string; p?: [number, number][]; g?: [number, number][] }
-export interface PolityRecord { k: number; n: string; q?: string; c: string; s: number; e: number; sz: number; g?: number; w?: string; m?: string }
+export interface PolityRecord { k: number; n: string; q?: string; c: string; s: number; e: number; sz: number; g?: number; w?: string; m?: string; /** Drawn by hand: its border. */ ring?: [number, number][]; /** Put away on a blank slate: it holds no land. */ off?: boolean }
+
+const ringed = new WeakMap<[number, number][], number[]>();
+/** The hexes inside a drawn border, worked out once. */
+export function ringHexes(ring: [number, number][]): number[] {
+  let out = ringed.get(ring);
+  if (!out) { const list: number[] = []; fillPolygon([[...ring, ring[0]]], (h) => list.push(h)); ringed.set(ring, (out = list)); }
+  return out;
+}
 
 export class Board {
   /** Hex index of each listed (land or lake) hex, ascending, and the reverse lookup. */
@@ -111,9 +119,12 @@ export class Board {
    *  the same order Conquest uses, so a vassal or enclave shows over the realm around it. */
   ownersAt(year: number, records: PolityRecord[], out: Int32Array = new Int32Array(this.size)): Int32Array {
     out.fill(-1);
-    const active = records.filter((p) => !p.g && p.s <= year && year <= p.e).sort((a, b) => b.sz - a.sz);
+    const live = records.filter((p) => !p.g && !p.off && p.s <= year && year <= p.e), active = live.filter((p) => !p.ring).sort((a, b) => b.sz - a.sz);
     for (const p of active) for (const h of this.hexesOf(p.k)) { const s = this.slot[h]; if (s >= 0 && this.isLand(s)) out[s] = p.k; }
-    return this.cityOwners?.(year, records, out) ?? out;
+    if (active.length) this.cityOwners?.(year, records, out);
+    // Drawn countries lie over the real ones, the later over the earlier.
+    for (const p of live) if (p.ring) for (const h of ringHexes(p.ring)) { const s = this.slot[h]; if (s >= 0 && this.isLand(s)) out[s] = p.k; }
+    return out;
   }
 }
 

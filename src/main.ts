@@ -13,6 +13,9 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initBorders, type BordersUi } from './borders.ts';
+import { initDesk, type DeskUi } from './desk.ts';
+import { worldRecords } from './world-records.ts';
+import { loadHex } from './hex/store.ts';
 import { initPlayUi } from './play-ui.ts';
 import { initModes } from './modes.ts';
 import { linkRooms } from './rooms.ts';
@@ -2321,9 +2324,8 @@ function setLens(next: Lens): void {
   const mode = document.body.dataset.mode ?? 'learn';
   if (mode === 'biomes' ? next !== 'biomes' : mode !== 'learn' && next !== 'polities') return;
   if (next === activeLens) return;
-  // A running conquest shows polities only (owner, 27 Nov 2026). The editor works on the lenses that have something to edit.
+  // A running conquest shows polities only (owner, 27 Nov 2026).
   if (next !== 'polities' && conquest?.active()) return;
-  if (editActive && (next === 'peoples' || next === 'societies')) return;
   if (!dataReady) {
     // Still loading: a click used to be dropped silently, so the lens looked broken. Remember the
     // choice; the load handler draws whatever lens is active once the data is in.
@@ -2343,6 +2345,7 @@ function setLens(next: Lens): void {
   syncLabelLayers();
   setLensVisibility();
   updateLensButtons();
+  drawn?.show();
   if (next === 'biomes') renderBiomes(true);
   setYear(year);
   activeLabels()?.schedule();
@@ -3140,10 +3143,10 @@ map.on('load', async () => {
     basePolityProps.forEach((item) => editKeys.set(recordKey(item), item.k));
     baseSubProps.forEach((item) => editKeys.set(subKey(item as Props & { p: string }), item.k));
     const limits = initBounds(map);
-    let borders: BordersUi | null = null;
-    LabelLayer.within = (lng, lat) => !(editUi?.branch()?.blank && document.body.dataset.mode === 'learn') && limits.has(lng, lat);
+    let borders: BordersUi | null = null, desk: DeskUi | null = null;
+    LabelLayer.within = (lng, lat) => !borders?.covers(lng, lat) && limits.has(lng, lat);
     editUi = initEditUi({
-      onCount: () => playUi?.redraw(),
+      onCount: () => playUi?.redraw(), onChange: () => desk?.redraw(),
       themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
       keyOf: (k) => {
@@ -3159,8 +3162,7 @@ map.on('load', async () => {
       },
       apply: applyEdits,
       fmtYear,
-      // Peoples and Societies have nothing to edit yet, so the editor opens over Polities from there.
-      setActive: (on) => { if (on && (activeLens === 'peoples' || activeLens === 'societies')) setLens('polities'); editActive = on; closePanel(); setLensVisibility(); activeLabels()?.schedule(); tiles?.setBranch(); },
+      setActive: (on) => { editActive = on; desk?.open(on); closePanel(); setLensVisibility(); activeLabels()?.schedule(); tiles?.setBranch(); },
       historyOnly: () => (document.body.dataset.mode ?? 'learn') === 'learn',
       onBranch: (branch) => {
         limits.show(branch?.bounds);
@@ -3175,7 +3177,7 @@ map.on('load', async () => {
     });
     borders = initBorders(map, {
       branch: () => editUi?.branch() ?? null, change: (work) => editUi?.editTiles(work) ?? Promise.resolve(), year: () => year, open: () => editActive,
-      picked: () => pickedPolity?.n ?? null,
+      picked: () => pickedPolity?.n ?? null, kinds: () => kindsOf(activeLens), panel: () => desk?.redraw(),
       give: async (ring) => {
         const to = pickedPolity;
         if (!to) return 0;
@@ -3186,6 +3188,16 @@ map.on('load', async () => {
       },
     });
     drawn = borders;
+    /** What an area drawn in a lens can be. Peoples and societies have no fixed list. */
+    const kindsOf = (lens: string): { n: string; c: string }[] => (lens === 'ideologies' ? Object.values(IDEOLOGIES) : lens === 'worldviews' ? Object.values(WORLDVIEWS) : lens === 'biomes' ? CLASSES.filter((c) => !!c) : []).map((t) => ({ n: t.name, c: t.colour }));
+    const worldPolities = (): PolityRecord[] => worldRecords(polityProps as unknown as PolityRecord[], editUi?.branch());
+    desk = initDesk({ map, borders, edit: editUi, year: () => year, fmtYear, polities: worldPolities, kinds: kindsOf,
+      picked: () => (pickedPolity ? polityId(pickedPolity) : null),
+      hexesOf: async (id) => {
+        const { board } = await loadHex(BASE, () => getMaddison(BASE)), list = worldPolities(), own = board.ownersAt(year, list), out: number[] = [];
+        for (let i = 0; i < own.length; i++) if (own[i] >= 0 && polityId(list[own[i]]) === id) out.push(board.hexes[i]);
+        return out;
+      } });
     $('edit-btn').addEventListener('click', (event) => {
       event.stopPropagation();
       editUi?.toggle();
@@ -3193,6 +3205,7 @@ map.on('load', async () => {
 
     map.on('click', (event) => {
       if (limits.click(event)) return;
+      if (desk?.click(event)) return;
       if (borders?.click(event)) return;
       if (conquest?.click(event)) return;
       if (tiles?.click(event)) return;
@@ -3315,7 +3328,7 @@ map.on('load', async () => {
     updateLensButtons();
     syncLabelLayers();
     setLensVisibility();
-    conquest = initPlay({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
+    conquest = initPlay({ map, base: BASE, year: () => year, polities: () => worldRecords(polityProps as unknown as PolityRecord[], editUi?.branch()),
       prepare: () => { stopPlaying(); setLens('polities'); tiles?.ownersLens(); if (editActive) editUi?.toggle(); closePanel(); },
       merged: (hidden, gone) => setMerged('conquest', hidden, gone),
       goTo: (value) => setYear(value), branch: () => editUi?.branch() ?? null,
@@ -3324,8 +3337,8 @@ map.on('load', async () => {
         for (const el of document.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>('#timeline button:not(.era-marker), #timeline input, #timeline select, #lens-toggle')) el.disabled = on;
       },
     });
-    tiles = initTiles({ map, base: BASE, year: () => year, polities: () => polityProps as unknown as PolityRecord[],
-      maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); },
+    tiles = initTiles({ map, base: BASE, year: () => year, polities: () => worldRecords(polityProps as unknown as PolityRecord[], editUi?.branch()),
+      maddison: () => getMaddison(BASE), openPolity: (k) => { const p = polityProps[k]; if (p) openPanel(p); else if (editActive) drawn?.pickNamed(k - polityProps.length); },
       merged: (hidden, gone) => setMerged('edit', hidden, gone), polityLens: () => activeLens === 'polities', named: () => activeLabels()?.schedule(),
       // The hex board covers the map lenses, so it opens over the political map.
       onToggle: (on) => { if (on) { painted?.toggle(false); setLens('polities'); } scheduleHash(); },
@@ -3349,12 +3362,12 @@ map.on('load', async () => {
     link.world = {
       towns: () => editUi?.branch()?.towns,
       any: () => editUi?.world() ?? false,
-      know: async (at) => (await import('./world-brief')).worldBrief(BASE, at, polityProps as never, editUi?.branch() ?? null),
+      know: async (at) => (await import('./world-brief')).worldBrief(BASE, at, worldRecords(polityProps as unknown as PolityRecord[], editUi?.branch()), editUi?.branch() ?? null),
       keep: (place, town) => editUi?.keepTown(place, town),
       show: (at, zoom) => { stopPlaying(); setYear(at.year); map.jumpTo({ center: [at.lng, at.lat], zoom }); writeHash(); },
     };
     // The style goes back on once the mode has finished moving the views about.
-    initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); landView?.sync(); if (activeLens === 'biomes') renderBiomes(true); renderLegend(); relabel(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
+    initModes(() => { editUi?.refresh(); closePanel(); setLens(document.body.dataset.mode === 'biomes' ? 'biomes' : 'polities'); setLensVisibility(); landView?.sync(); if (activeLens === 'biomes') renderBiomes(true); renderLegend(); relabel(); borders?.show(); desk?.redraw(); queueMicrotask(() => { skins?.sync(); applyYearFilters(); }); }, () => skins?.off());
     playUi = initPlayUi(map, {
       world: () => editUi?.kept() ?? null, setYear: (value) => setYear(value),
       game: (kind) => { conquest?.pick(kind === 'armies'); document.getElementById('grand-btn')!.click(); if (editActive) editUi?.toggle(); if (!conquest?.active()) document.getElementById('conquest-btn')!.click(); },

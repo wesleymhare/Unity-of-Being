@@ -38,6 +38,10 @@ npm run data:biomes:build        # koppen.bin, ecoregions.bin/json, ecoregion-li
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes to GitHub Pages.
 One-time setup: repo Settings, Pages, Source = GitHub Actions.
 
+## Licence
+
+Copyright (c) 2026 wesleymhare. All rights reserved: no reuse of this project's own code, art or writing without permission. Data, fonts, libraries and other people's work keep their own licences. See [LICENSE](LICENSE).
+
 ## Data and credits
 
 - Tile settlement names also use [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); selected/disambiguated by this project. The names are geographical locators, not ancient city-existence claims.

@@ -22,6 +22,8 @@ export interface Override {
   /** Polities only: the class it has under Ideologies and Worldviews (a theme id of src/thematic.ts). */
   rule?: string;
   faith?: string;
+  /** What the world's maker wrote about it: its ruler, its capital, its story. */
+  lore?: string;
 }
 
 export interface Branch {
@@ -53,12 +55,20 @@ export interface Branch {
   /** Countries drawn by hand (src/borders.ts), and whether the real ones are put away. */
   lands?: Land[];
   blank?: boolean;
+  /** The Learn lenses other than Polities whose own areas are put away. */
+  blanks?: string[];
+  /** Lines, pins, names and arrows put on the map (src/desk.ts). */
+  notes?: Note[];
   /** Games played in this world, to watch back (src/plays.ts). */
   plays?: Play[];
 }
 
 /** A drawn country: name, colour, the years it holds, and its border as [lng, lat] points, not closed. */
-export interface Land { n: string; c: string; y: number; e?: number; r: [number, number][] }
+export interface Land { n: string; c: string; y: number; e?: number; r: [number, number][]; /** The Learn lens it was drawn in; none for a country. */ l?: string; /** What its maker wrote about it. */ t?: string }
+export const LAND_LENSES = ['peoples', 'societies', 'ideologies', 'worldviews', 'biomes'], MAX_NOTES = 400, MAX_LORE = 4000;
+/** A mark on the map: `p` holds one point for a pin or a name, and the whole way for a line or an arrow. */
+export interface Note { k: NoteKind; n: string; c: string; y: number; e?: number; p: [number, number][]; t?: string }
+export type NoteKind = 'line' | 'arrow' | 'pin' | 'name';
 export const MAX_LANDS = 300, MAX_LAND_POINTS = 600;
 
 /** `area` is a ring of [lng, lat] corners, not closed and not across the 180th meridian. */
@@ -68,6 +78,8 @@ export const MAX_CORNERS = 400, MAX_WARMER = 8;
 /** A city as Street left it: `h` its tile, `y` the year it holds from, `f` its people against the town Street hands out. */
 export interface StreetTown { n: string; h: number; y: number; f: number; mood: number; lng: number; lat: number; /** People, for a city founded in Street where the map had none. */ p?: number; /** The style most of it is built in (Street's ages and packs); left out for today's. */ s?: string }
 export const TOWN_LEAST = 0.5, TOWN_MOST = 5, MAX_TOWNS = 500;
+/** The owner of a tile that a world has taken from everybody. */
+export const NOBODY = '-';
 export interface TileEdit { o: string; y: number }
 /** Identity of a polity across its year-by-year records: its Wikidata id, else its name. */
 export const polityId = (p: { q?: string; n: string }): string => p.q || p.n;
@@ -94,7 +106,7 @@ export const subKey = (p: RecordLike & { p: string }): string => `sub:${p.p}|${p
 const COLOUR = /^#[0-9a-f]{6}$/i;
 
 export const isEmptyOverride = (o: Override): boolean =>
-  o.name === undefined && o.colour === undefined && o.from === undefined && o.to === undefined && !o.hide && !o.split && !o.rule && !o.faith;
+  o.name === undefined && o.colour === undefined && o.from === undefined && o.to === undefined && !o.hide && !o.split && !o.rule && !o.faith && !o.lore;
 
 /** A clean copy of an override with only valid fields, or null when nothing is left. */
 export function cleanOverride(input: unknown, real?: RecordLike & { c?: string }): Override | null {
@@ -115,6 +127,7 @@ export function cleanOverride(input: unknown, real?: RecordLike & { c?: string }
   if (raw.hide === true) out.hide = true;
   if (raw.split === true) out.split = true;
   for (const key of ['rule', 'faith'] as const) if (typeof raw[key] === 'string' && /^[a-zA-Z]{1,40}$/.test(raw[key])) out[key] = raw[key];
+  if (typeof raw.lore === 'string' && raw.lore.trim()) out.lore = raw.lore.trim().slice(0, MAX_LORE);
   return isEmptyOverride(out) ? null : out;
 }
 
@@ -143,6 +156,8 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.bounds ? { bounds: structuredClone(parent.bounds) } : {}),
     ...(parent?.lands ? { lands: structuredClone(parent.lands) } : {}),
     ...(parent?.blank ? { blank: true } : {}),
+    ...(parent?.blanks ? { blanks: [...parent.blanks] } : {}),
+    ...(parent?.notes ? { notes: structuredClone(parent.notes) } : {}),
     ...(parent?.plays ? { plays: structuredClone(parent.plays) } : {}),
     ...(parent?.warmer ? { warmer: parent.warmer } : {}),
   };
@@ -181,7 +196,19 @@ export function cleanLands(input: unknown): Land[] | undefined {
   for (const raw of input.slice(0, MAX_LANDS) as Partial<Land>[]) {
     if (!raw || typeof raw.n !== 'string' || typeof raw.c !== 'string' || !COLOUR.test(raw.c) || !year(raw.y) || !Array.isArray(raw.r)) continue;
     const r = raw.r.slice(0, MAX_LAND_POINTS).filter((p) => Array.isArray(p) && p.length === 2 && p.every((v) => typeof v === 'number' && Number.isFinite(v)) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90).map(([x, y]): [number, number] => [x, y]);
-    if (r.length > 2) out.push({ n: raw.n.slice(0, 60), c: raw.c, y: Math.round(raw.y), ...(year(raw.e) && raw.e >= raw.y ? { e: Math.round(raw.e) } : {}), r });
+    if (r.length > 2) out.push({ n: raw.n.slice(0, 60), c: raw.c, y: Math.round(raw.y), ...(year(raw.e) && raw.e >= raw.y ? { e: Math.round(raw.e) } : {}), r, ...(typeof raw.l === 'string' && LAND_LENSES.includes(raw.l) ? { l: raw.l } : {}), ...(typeof raw.t === 'string' && raw.t.trim() ? { t: raw.t.slice(0, MAX_LORE) } : {}) });
+  }
+  return out.length ? out : undefined;
+}
+/** Marks on the map from untrusted input. */
+export function cleanNotes(input: unknown): Note[] | undefined {
+  if (!Array.isArray(input)) return undefined;
+  const year = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= MIN_YEAR && v <= MAX_YEAR, out: Note[] = [];
+  for (const raw of input.slice(0, MAX_NOTES) as Partial<Note>[]) {
+    if (!raw || !['line', 'arrow', 'pin', 'name'].includes(raw.k as string) || typeof raw.n !== 'string' || typeof raw.c !== 'string' || !COLOUR.test(raw.c) || !year(raw.y) || !Array.isArray(raw.p)) continue;
+    const p = raw.p.slice(0, MAX_LAND_POINTS).filter((q) => Array.isArray(q) && q.length === 2 && q.every((v) => typeof v === 'number' && Number.isFinite(v)) && Math.abs(q[0]) <= 180 && Math.abs(q[1]) <= 90).map(([x, y]): [number, number] => [x, y]);
+    if (p.length < (raw.k === 'pin' || raw.k === 'name' ? 1 : 2)) continue;
+    out.push({ k: raw.k!, n: raw.n.slice(0, 60), c: raw.c, y: Math.round(raw.y), ...(year(raw.e) && raw.e >= raw.y ? { e: Math.round(raw.e) } : {}), p, ...(typeof raw.t === 'string' && raw.t.trim() ? { t: raw.t.slice(0, MAX_LORE) } : {}) });
   }
   return out.length ? out : undefined;
 }
@@ -274,6 +301,9 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   const plays = cleanPlays((src as { plays?: unknown }).plays);
   if (plays) branch.plays = plays;
   if ((src as { blank?: unknown }).blank === true) branch.blank = true;
+  const blanks = (src as { blanks?: unknown }).blanks, notes = cleanNotes((src as { notes?: unknown }).notes);
+  if (Array.isArray(blanks)) { const list = LAND_LENSES.filter((l) => blanks.includes(l)); if (list.length) branch.blanks = list; }
+  if (notes) branch.notes = notes;
   return branch;
 }
 

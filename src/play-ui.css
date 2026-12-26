@@ -23,3 +23,4 @@ body[data-way="edit"] #years-played { display: none; }
 #lapse p { grid-column: 1 / -1; margin: 0; font-size: 12px; opacity: .8; }
 body[data-lapse] :is(#style-switch, #way-note) { display: none; }
 @media (max-width: 760px) { body #way-switch { gap: 10px; } #play-card { top: 116px; } #lapse { top: 122px; } }
+body:has(#years-played:not([hidden])) :is(#way-note, #lapse, #alt-tag) { margin-top: 22px; }

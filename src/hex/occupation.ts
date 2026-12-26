@@ -20,6 +20,9 @@ export interface Occupation { patches: Patch[]; hidden: number[]; gone: number[]
 export type ShapeOf = (k: number) => Promise<Geom | undefined>;
 
 const CHUNK = 150;
+/** The same, for a list that also holds drawn countries. */
+export const withDrawn = (shapeOf: ShapeOf, records: () => PolityRecord[]): ShapeOf => (k) => { const r = records()[k]?.ring; return r ? Promise.resolve([[...r, r[0]]] as unknown as Geom) : shapeOf(k); };
+
 /** Real polity shapes by record index, from the small chunk files edit mode also uses. */
 export function shapeLoader(base: string): ShapeOf {
   const chunks = new Map<number, Promise<{ coordinates: Geom }[]>>();

@@ -1,0 +1,27 @@
+Copyright (c) 2026 wesleymhare. All rights reserved.
+
+The code, art, models, writing and design of Unity of Being that were made for
+this project may be read here and used on the site, and nothing more. No part of
+them may be copied, changed, published, distributed, sold, hosted elsewhere or
+used in another project, or to train a machine learning model, without written
+permission from the copyright holder.
+
+What this does not cover
+------------------------
+Some of what is in this repository belongs to others or is in the public domain.
+It keeps its own licence, and nothing above limits what that licence allows:
+
+- Data: Cliopatria (CC BY 4.0), RESOLVE Ecoregions (CC BY 4.0), the Maddison
+  Project Database (CC BY 4.0), GeoNames (CC BY 4.0), Natural Earth (public
+  domain), Wikidata (CC0), and the other sources named in README.md and
+  docs/DATA-SOURCES.md, together with data adapted from them.
+- Text and pictures from Wikipedia and Wikimedia Commons (CC BY-SA, or the
+  licence on each file's page), and map data from OpenStreetMap (ODbL).
+- People made with MakeHuman and MPFB assets (CC0).
+- The IM Fell English font (SIL Open Font License), and the software libraries
+  the site is built with, such as MapLibre GL JS and three.js, under their own
+  licences.
+- Pictures of historic artworks, under the terms given beside them.
+
+This licence applies from the day this file was added. It takes back no right
+that GitHub's terms of service give to people who view this repository there.

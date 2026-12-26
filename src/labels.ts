@@ -35,7 +35,11 @@ interface Layout {
   height: number;
 }
 
-const FONT_FAMILY = 'Georgia, "Times New Roman", serif';
+/** How the lens and style on screen letter their names (src/skins.ts). */
+export interface Face { family: string; weight: number; italic?: boolean; upper?: boolean; /** Extra room between letters, in ems. */ wide?: number }
+export const PLAIN_FACE: Face = { family: 'Georgia, "Times New Roman", serif', weight: 700 };
+let face = PLAIN_FACE;
+export function setFace(next: Face): void { face = next; widthCache.clear(); }
 const REALM_SPACING = 1.4;
 const MIN_FONT = 10;
 
@@ -51,12 +55,12 @@ function measure(text: string, font: number, realm: boolean): number {
   if (hit !== undefined) return hit;
   let width: number;
   if (measureCtx) {
-    measureCtx.font = `700 ${font}px ${FONT_FAMILY}`;
-    width = measureCtx.measureText(realm ? text.toUpperCase() : text).width;
+    measureCtx.font = `${face.italic ? 'italic ' : ''}${face.weight} ${font}px ${face.family}`;
+    width = measureCtx.measureText(realm || face.upper ? text.toUpperCase() : text).width;
   } else {
     width = text.length * font * 0.58;
   }
-  if (realm) width += text.length * REALM_SPACING;
+  if (realm) width += text.length * REALM_SPACING; else if (face.wide) width += text.length * face.wide * font;
   if (widthCache.size > 20000) widthCache.clear();
   widthCache.set(key, width);
   return width;
@@ -341,7 +345,7 @@ export class LabelLayer<T extends LabelProps> {
   }
 
   private show(f: T, layout: Layout, font: number, realm: boolean, step: number): void {
-    const bowed = document.body.classList.contains('painted'), sig = `${layout.lines.join('\n')}|${font}|${realm}|${bowed}`;
+    const bowed = document.body.classList.contains('painted'), sig = `${layout.lines.join('\n')}|${font}|${realm}|${bowed}|${face.family}`;
     const existing = this.placed.get(f.k);
     if (existing) {
       if (existing.step !== step) { existing.step = step; existing.marker.setOffset([0, (f.oy ?? 0) + step]); }

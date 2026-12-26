@@ -14,6 +14,8 @@ import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initBorders, type BordersUi } from './borders.ts';
 import { initDesk, type DeskUi } from './desk.ts';
+import { initPulls, type PullsUi } from './pulls.ts';
+import { shapeLoader } from './hex/occupation.ts';
 import { worldRecords } from './world-records.ts';
 import { loadHex } from './hex/store.ts';
 import { initPlayUi } from './play-ui.ts';
@@ -434,6 +436,8 @@ const highlightLayerOf = (lens: Lens): string | null =>
 
 /** Province shapes carry keys from here up, so they never clash with polity keys. */
 const SUB_K = 1_000_000;
+/** The editor's keys for peoples, societies, and climates or ecoregions: these plus their place in their own list. */
+const CIV_K = 2_000_000, SOC_K = 3_000_000, BIO_K = 4_000_000, CLIMATE = 5000;
 /** From this zoom, internal borders and province names replace the parent polity's name. */
 const SUB_ZOOM = 3.4;
 /** From this zoom the dashed province borders start to fade in, so a click inside one picks the province. */
@@ -593,6 +597,7 @@ function themePaint(lens: ThemeLens, verdict: Verdict, p: Props): { colour: stri
 
 /** Classify every polity shape active this year and write its colour into feature state. */
 function applyThemes(): void {
+  if (activeLens === 'peoples') skins?.refresh();
   if (!isThemeLens(activeLens) || !map.getSource('polities')) return;
   const lens = activeLens;
   const state = THEME_FILLS.find(([l]) => l === lens)?.[2] as string;
@@ -828,7 +833,7 @@ if (window.innerWidth < 760) {
 // ---- Year -------------------------------------------------------------------
 let yearRaf = 0;
 /** Countries drawn by hand, and the real one last picked in the editor. */
-let drawn: BordersUi | null = null, pickedPolity: { n: string; q?: string } | null = null;
+let drawn: BordersUi | null = null, desk: DeskUi | null = null, pulls: PullsUi | null = null, pickedPolity: { n: string; q?: string } | null = null;
 let lastYearApply = 0;
 const YEAR_APPLY_MS = 70;
 function setYear(next: number): void {
@@ -864,7 +869,7 @@ function setYear(next: number): void {
     yearEntry.sync(year);
 
     applyYearFilters();
-    drawn?.show();
+    drawn?.show(); pulls?.show();
     applyThemes();
 
     if (activeLens === 'biomes') renderBiomes();
@@ -876,6 +881,7 @@ function setYear(next: number): void {
     renderLegend();
     if (activeLens === 'biomes' && !panel.hidden && biomePoint) scheduleBiomePanel();
     if (!panel.hidden && panelQid && activeLens === 'polities') refreshPanelForYear();
+    else if (editActive && profileActive && panelProfile) renderSheet();
     tiles?.setYear();
     painted?.setYear();
     conquest?.setYear();
@@ -1229,6 +1235,7 @@ function drawSheet(groups: ProfileGroup[], fineText: string): void {
     if (fineText === POLITY_FINE) fineText = LEARN_FINE;
   }
   pProfile.replaceChildren();
+  desk?.facts(groups.flatMap((g) => g.rows.map((row) => ({ label: row.label, value: /^([—…]|TBD)$/.test(row.value) ? '' : row.value }))));
   for (const group of groups) {
     const section = document.createElement('section');
     section.className = 'prof-sec';
@@ -1458,11 +1465,36 @@ function showPanel(): void {
   });
 }
 
+/** Peoples and societies as the record has them, and their map features; a world's changes are laid over copies. */
+let basePeoples: MapFeature[] = [], baseSocieties: SocietyData | null = null, kindsDrawn = '[]';
+function applyKinds(ops: Map<number, Override>): void {
+  const mine = [...ops].filter(([k]) => k >= CIV_K && k < BIO_K), key = JSON.stringify(mine);
+  if (key === kindsDrawn) return;
+  kindsDrawn = key;
+  const with_ = <T extends Props>(p: T, o: Override | undefined): T => (!o ? p : { ...p, n: o.name ?? p.n, c: o.colour ?? p.c, ...(o.hide ? { s: 9999, e: -9999 } : { s: o.from ?? p.s, e: o.to ?? p.e }) });
+  const peoples = basePeoples.map((f, i) => { const o = ops.get(CIV_K + i); return o ? { ...f, properties: with_(f.properties, o) } : f; });
+  civilizationProps = peoples.map((f) => f.properties);
+  civilizationLabels.setFeatures(civilizationProps);
+  (map.getSource('civilizations') as maplibregl.GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: peoples } as GeoData);
+  if (baseSocieties) {
+    const of = <T extends Props>(p: T, k = p.k): T => with_(p, ops.get(SOC_K + k));
+    societyProps = baseSocieties.entities.map((p) => of(p));
+    // A hub's own name stays; only the network's title follows it.
+    societyLabels.setFeatures((baseSocieties.labels ?? []).map((l) => { const k = (l as Props & { ent?: number }).ent, o = k === undefined ? undefined : ops.get(SOC_K + k); return o ? { ...of(l, k), n: String((l as { lcls?: string }).lcls ?? '').includes('net-title') ? o.name ?? l.n : l.n } : l; }));
+    (map.getSource('societies') as maplibregl.GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: baseSocieties.features.map((f) => { const o = ops.get(SOC_K + Number(f.properties.k)); return o ? { ...f, properties: with_(f.properties, o) } : f; }) } as GeoData);
+  }
+  if (activeLens === 'peoples') civilizationLabels.setYear(year, true);
+  if (activeLens === 'societies') societyLabels.setYear(year, true);
+  skins?.refresh();
+}
+
 /**
  * Draw a world on top of the real polities. Changed records are taken out of the base layers and
  * drawn from their own small source; hidden ones are just taken out. The real data is untouched.
  */
-async function applyEdits(ops: Map<number, Override>): Promise<number> {
+async function applyEdits(all: Map<number, Override>): Promise<number> {
+  applyKinds(all);
+  const ops = new Map([...all].filter(([k]) => k < CIV_K));
   const seq = ++editSeq;
   // Which shapes does this world need? Edited polities and provinces, and every province of a split polity.
   const wanted = new Set<number>();
@@ -2107,12 +2139,17 @@ function openPanel(p: Props): void {
     editUi?.select(p.k);
     if (p.k < SUB_K) { pickedPolity = p; drawn?.show(); }
     updateSelection();
+    // Its info box starts from what the record says.
+    const ticket = resetPanel();
+    if (p.k < SUB_K) void loadProfile(/^Q\d+$/.test(p.q) ? p.q : null, p.m, ticket, (panelAbort as AbortController).signal);
+    else desk?.facts([{ label: 'Part of', value: p.p ?? '' }]);
     return;
   }
   if (activeLens === 'ideologies' || activeLens === 'worldviews') {
     openThemePanel(p);
     return;
   }
+  if (editActive && (activeLens === 'peoples' || activeLens === 'societies')) editUi?.select((activeLens === 'peoples' ? CIV_K : SOC_K) + p.k);
   const name = p.n;
   const rawTitle = wikiTitle(p.w);
   const qid = /^Q\d+$/.test(p.q) ? p.q : null;
@@ -2220,6 +2257,7 @@ function openBiomePanel(lng: number, lat: number, movePin = true): void {
   const ticket = resetPanel();
   const controller = panelAbort as AbortController;
 
+  if (editActive) editUi?.select(BIO_K + (ecoId > 0 ? ecoId : CLIMATE + CLASSES.indexOf(klass)));
   const title = ecoName ? (inBiomes() ? ecoName : `${klass.code} ${ecoName}`) : `${klass.code} ${klass.name}`;
   pName.textContent = title;
   pName.title = title;
@@ -2657,6 +2695,7 @@ map.on('load', async () => {
     for (const item of baseSubProps) subsByParent.set(item.p as string, [...(subsByParent.get(item.p as string) ?? []), item]);
     polityIdsByName = new Map();
     basePolityProps.forEach((item) => polityIdsByName.set(item.n, [...(polityIdsByName.get(item.n) ?? []), item.k]));
+    basePeoples = civilizationFeatures; baseSocieties = societyData;
     civilizationProps = civilizationFeatures.map((feature) => feature.properties);
     civilizationFootprints = buildFootprints(civilizationFeatures);
     societyProps = societyData?.entities ?? [];
@@ -3141,19 +3180,30 @@ map.on('load', async () => {
     };
     const editKeys = new Map<string, number>();
     basePolityProps.forEach((item) => editKeys.set(recordKey(item), item.k));
+    /** A people, a society, an ecoregion or a climate, by the editor's key. */
+    const kindOf = (k: number): { n: string; s: number; e: number; c: string; kind: string; key: string } | undefined => {
+      if (k >= BIO_K) {
+        const i = k - BIO_K, eco = i < CLIMATE ? biomeModel?.meta.eco[i - 1] : null, klass = i < CLIMATE ? null : CLASSES[i - CLIMATE], n = eco?.[0] ?? klass?.name;
+        return n ? { n, s: MIN_YEAR, e: MAX_YEAR, c: klass?.colour ?? '#8a8a6a', kind: eco ? 'Ecoregion' : 'Climate', key: `biomes:${n}` } : undefined;
+      }
+      const p = k >= SOC_K ? baseSocieties?.entities[k - SOC_K] : basePeoples[k - CIV_K]?.properties;
+      return p ? { n: p.n, s: p.s, e: p.e, c: p.c, kind: k >= SOC_K ? 'Society' : 'People', key: `${k >= SOC_K ? 'societies' : 'peoples'}:${recordKey(p)}` } : undefined;
+    };
+    for (const [from, count] of [[CIV_K, basePeoples.length], [SOC_K, baseSocieties?.entities.length ?? 0], [BIO_K, (biomeModel?.meta.eco.length ?? 0) + 1], [BIO_K + CLIMATE, CLASSES.length]]) for (let i = 0; i < count; i++) { const it = kindOf(from + i); if (it) editKeys.set(it.key, from + i); }
     baseSubProps.forEach((item) => editKeys.set(subKey(item as Props & { p: string }), item.k));
     const limits = initBounds(map);
-    let borders: BordersUi | null = null, desk: DeskUi | null = null;
+    let borders: BordersUi | null = null;
     LabelLayer.within = (lng, lat) => !borders?.covers(lng, lat) && limits.has(lng, lat);
     editUi = initEditUi({
       onCount: () => playUi?.redraw(), onChange: () => desk?.redraw(),
       themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
       keyOf: (k) => {
+        if (k >= CIV_K) return kindOf(k)?.key;
         const item = k >= SUB_K ? baseSubProps[k - SUB_K] : basePolityProps[k];
         return item ? (k >= SUB_K ? subKey(item as Props & { p: string }) : recordKey(item)) : undefined;
       },
-      real: realRecord,
+      real: (k) => (k >= CIV_K ? kindOf(k) && (({ key: _, ...it }) => ({ k, ...it }))(kindOf(k)!) : realRecord(k)),
       provincesOf: (k) => provincesOfPolity(k).map((item) => realRecord(item.k)).filter((item): item is NonNullable<typeof item> => !!item),
       parentOf: (k) => {
         const item = baseSubProps[k - SUB_K];
@@ -3166,14 +3216,14 @@ map.on('load', async () => {
       historyOnly: () => (document.body.dataset.mode ?? 'learn') === 'learn',
       onBranch: (branch) => {
         limits.show(branch?.bounds);
-        borders?.show(); relabel();
+        borders?.show(); relabel(); pulls?.show();
         tiles?.setBranch(); painted?.setBranch();
         if (activeLens === 'biomes') renderBiomes(true);
         const span = branch?.bounds;
         if (span && (year < (span.from ?? MIN_YEAR) || year > (span.to ?? MAX_YEAR))) setYear(year);
       },
       isPolityLens: () => activeLens === 'polities' || activeLens === 'ideologies' || activeLens === 'worldviews',
-      highlight: (k) => setHighlight(k === null ? null : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
+      highlight: (k) => setHighlight(k === null || k >= BIO_K ? null : k >= SOC_K ? societyProps[k - SOC_K] : k >= CIV_K ? civilizationProps[k - CIV_K] : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
     });
     borders = initBorders(map, {
       branch: () => editUi?.branch() ?? null, change: (work) => editUi?.editTiles(work) ?? Promise.resolve(), year: () => year, open: () => editActive,
@@ -3188,10 +3238,15 @@ map.on('load', async () => {
       },
     });
     drawn = borders;
+    const shapes = shapeLoader(BASE);
+    pulls = initPulls({ map, branch: () => editUi?.branch() ?? null, year: () => year, records: () => polityProps as unknown as PolityRecord[], shapeOf: shapes,
+      board: () => loadHex(BASE, () => getMaddison(BASE)).then((d) => d.board), merged: (hidden, gone) => setMerged('pulls', hidden, gone), change: (work) => editUi?.editTiles(work) ?? Promise.resolve(),
+      ashore: (ring) => borders!.ashore(ring),
+      picked: () => { const p = editUi?.selected(); return editActive && activeLens === 'polities' && desk?.tool() === 'pick' && ['learn', 'grand'].includes(document.body.dataset.mode ?? 'learn') && !editUi?.branch()?.blank && p && p.k < SUB_K && p.parent === undefined ? p.k : null; } });
     /** What an area drawn in a lens can be. Peoples and societies have no fixed list. */
     const kindsOf = (lens: string): { n: string; c: string }[] => (lens === 'ideologies' ? Object.values(IDEOLOGIES) : lens === 'worldviews' ? Object.values(WORLDVIEWS) : lens === 'biomes' ? CLASSES.filter((c) => !!c) : []).map((t) => ({ n: t.name, c: t.colour }));
     const worldPolities = (): PolityRecord[] => worldRecords(polityProps as unknown as PolityRecord[], editUi?.branch());
-    desk = initDesk({ map, borders, edit: editUi, year: () => year, fmtYear, polities: worldPolities, kinds: kindsOf,
+    desk = initDesk({ map, borders, edit: editUi, year: () => year, fmtYear, polities: worldPolities, kinds: kindsOf, drawn: () => pulls?.show(),
       picked: () => (pickedPolity ? polityId(pickedPolity) : null),
       hexesOf: async (id) => {
         const { board } = await loadHex(BASE, () => getMaddison(BASE)), list = worldPolities(), own = board.ownersAt(year, list), out: number[] = [];
@@ -3205,6 +3260,7 @@ map.on('load', async () => {
 
     map.on('click', (event) => {
       if (limits.click(event)) return;
+      if (pulls?.click(event)) return;
       if (desk?.click(event)) return;
       if (borders?.click(event)) return;
       if (conquest?.click(event)) return;
@@ -3254,7 +3310,7 @@ map.on('load', async () => {
       }
       const fill = fillLayerOf(activeLens);
       const hits = fill
-        ? map.queryRenderedFeatures(event.point, { layers: (fill === 'polity-fill' ? [fill, 'edit-fill', 'ed-patch-fill'] : [fill]).filter((id) => map.getLayer(id)) })
+        ? map.queryRenderedFeatures(event.point, { layers: (fill === 'polity-fill' ? [fill, 'edit-fill', 'pull-fill', 'ed-patch-fill'] : [fill]).filter((id) => map.getLayer(id)) })
         : [];
       // Provinces under the click: listed first when zoomed in, after the polity otherwise.
       // Looked up before anything else: a province must open even where no polity shape was hit
@@ -3352,6 +3408,8 @@ map.on('load', async () => {
     // Strategy's armies stand on the tile board, which has no map styles.
     initOverview(map);
     skins = initSkins({ map, mode: () => (tiles?.active() ? 'turns' : document.body.dataset.mode ?? 'learn'), lens: () => activeLens, painted: (on) => painted?.toggle(on),
+      letters: () => { for (const l of [polityLabels, subLabels, civilizationLabels, societyLabels]) l.schedule(); },
+      peoples: () => (borders?.blank() && activeLens === 'peoples' ? [] : civilizationProps.map((p, i) => ({ p, polys: civilizationFootprints[i]?.polys ?? [] })).filter(({ p }) => p.s <= year && p.e >= year).map(({ p, polys }) => ({ n: p.n, c: p.c, lv: p.lv ?? 2, lx: p.lx, ly: p.ly, own: p.c !== basePeoples[p.k]?.properties.c, polys }))),
       polityFilter: () => leafFilter(year), societies: () => ({ type: 'FeatureCollection', features: societyData?.features ?? [] }) as unknown as import('geojson').FeatureCollection, fade: localFade,
       classes: (lens) => ({
         order: Object.values(lens === 'ideologies' ? IDEOLOGIES : WORLDVIEWS).map((theme) => ({ id: theme.id, colour: theme.colour })),

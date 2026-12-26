@@ -114,9 +114,9 @@ body.desk[data-tool="paint"] #desk-say { display: none; }
 #desk-card .edit-note { margin: 10px 0 0; padding: 0; border: 0; background: none; color: var(--sh-mute); }
 
 /* Other cards that open on a click take the same place. */
-body.desk #tiles-panel, body.desk #panel { top: var(--dt); right: 0; bottom: var(--tl-h); left: auto; z-index: 14; box-sizing: border-box; width: 290px; height: auto; max-height: none; border: 0; border-left: 1px solid var(--sh-edge); border-radius: 0; background: #122431; box-shadow: none; }
-body.desk.editing:is([data-lens="peoples"], [data-lens="societies"], [data-lens="biomes"]):not([data-tool="border"]) #panel:not([hidden]) { display: flex; }
-body.desk:not(.desk-card-on) :is(#tiles-panel, #panel), body.desk[data-tool="border"] #tiles-panel { display: none !important; }
+body.desk #panel { display: none; }
+body.desk #tiles-panel { top: var(--dt); right: 0; bottom: var(--tl-h); left: auto; z-index: 14; box-sizing: border-box; width: 290px; height: auto; max-height: none; border: 0; border-left: 1px solid var(--sh-edge); border-radius: 0; background: #122431; box-shadow: none; }
+body.desk:not(.desk-card-on) #tiles-panel, body.desk[data-tool="border"] #tiles-panel { display: none !important; }
 
 /* The world's bar. */
 #desk-top { position: fixed; top: calc(var(--dt) + 10px); left: calc((100vw + var(--rail) + var(--tools) - var(--card)) / 2); transform: translateX(-50%); z-index: 15; display: flex; align-items: center; gap: 2px; box-sizing: border-box; max-width: calc(100vw - var(--rail) - var(--tools) - var(--card) - 16px); padding: 5px; border: 1px solid var(--sh-edge); border-radius: 24px; background: #122431; color: var(--sh-ink); box-shadow: var(--sh-shade); font: 13px/1 system-ui, sans-serif; white-space: nowrap; }
@@ -128,14 +128,40 @@ body.desk:not(.desk-card-on) :is(#tiles-panel, #panel), body.desk[data-tool="bor
 #desk-top #edit-menu:not([hidden]) { position: absolute; top: calc(100% + 6px); left: 60px; display: grid; min-width: 130px; padding: 5px; border: 1px solid var(--sh-edge); border-radius: 12px; background: #122431; box-shadow: var(--sh-shade); }
 #edit #desk-top #edit-menu button { height: 34px; padding: 0 12px; border: 0; border-radius: 8px; background: none; text-align: left; }
 #edit #desk-top #edit-menu button:hover:not(:disabled) { background: #1d3546; }
-#desk-tools::after { content: attr(data-note); display: block; margin-top: 14px; color: var(--sh-mute); font-size: 12px; line-height: 1.45; }
 
-/* The styles. */
-body.desk #style-switch:not([hidden]) { left: calc((100vw + var(--rail) + var(--tools) - var(--card)) / 2); top: auto; bottom: calc(var(--tl-h) + 12px); transform: translateX(-50%); display: flex; gap: 4px; max-width: calc(100vw - var(--rail) - var(--tools) - var(--card) - 100px); padding: 5px 8px; border-radius: 26px; background: #122431; }
-body.desk #style-switch > span { display: block; margin: 0 4px; white-space: nowrap; }
-body.desk #style-switch button { flex-direction: row; gap: 7px; height: 36px; padding: 0 12px 0 4px; border-radius: 18px; font-size: 13px; white-space: nowrap; }
-body.desk #style-switch button img { width: 28px; height: 28px; border-width: 2px; border-radius: 50%; }
-body.desk #style-switch button[aria-pressed="true"] { background: #28465a; }
+/* The styles, at the top of How it looks. */
+#desk-look #style-switch:not([hidden]) { position: static; transform: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: auto; max-width: none; padding: 0 0 10px; border: 0; border-bottom: 1px solid #2c4456; border-radius: 0; background: none; box-shadow: none; }
+#desk-look #style-switch > span { display: none; }
+#edit #desk-look #style-switch button { display: grid; gap: 5px; height: auto; padding: 5px; border: 1px solid #42596a; border-radius: 10px; background: #1a303f; color: var(--sh-ink); font-size: 12.5px; text-align: center; }
+#edit #desk-look #style-switch button:hover { border-color: var(--sh-gold); }
+#edit #desk-look #style-switch button[aria-pressed="true"] { border-color: var(--sh-gold); box-shadow: 0 0 0 1px var(--sh-gold); }
+#desk-look #style-switch img { display: block; width: 100%; height: 74px; border: 0; border-radius: 6px; object-fit: cover; }
+#desk-look #style-switch button::before, #desk-look #style-switch button::after { content: none; }
+
+/* The info box. */
+#desk-card .edit-selrow { min-height: 0; margin: 0; }
+#desk-card .edit-row { margin-bottom: 4px; }
+#desk-card .edit-sel, #desk-card form button[type="submit"], #desk-card .edit-selrow #edit-fold { display: none; }
+#desk-card .edit-row:has(> :is(#edit-name, #lands-name, [data-f="n"])) { display: block; margin: 0 0 10px; font-size: 0; }
+#desk-card :is(#edit-name, #lands-name, [data-f="n"]) { width: 100%; height: 40px; padding: 0 8px; border-color: transparent; background: none; font: 600 20px/1.2 Georgia, serif; }
+#desk-card :is(#edit-name, #lands-name, [data-f="n"]):is(:hover, :focus) { border-color: #57707f; background: #0b1a25; }
+#desk-card .edit-years:not(#edit-themes, #edit-limits .edit-years) { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 8px; }
+#desk-card .edit-years:not(#edit-themes, #edit-limits .edit-years) .edit-row { display: block; margin: 0; font-size: 12px; }
+#desk-card .edit-years .edit-row > input { margin-top: 3px; }
+#desk-card form:is([data-kind="Ecoregion"], [data-kind="Climate"]) :is(.edit-years, .edit-check) { display: none !important; }
+#desk-card form:is([data-kind="Ecoregion"], [data-kind="Climate"]) #edit-name { pointer-events: none; }
+.desk-facts { margin: 10px 0; border-top: 1px solid #2c4456; }
+.fact { display: grid; grid-template-columns: 88px minmax(0, 1fr) 20px; gap: 6px; align-items: start; padding: 2px 0; border-bottom: 1px solid #223948; }
+.fact-name { padding-top: 7px; color: var(--sh-mute); font-size: 12px; line-height: 1.3; overflow-wrap: anywhere; }
+#edit .fact input.fact-name { width: 100%; height: 28px; margin-top: 2px; padding: 0 4px; border-color: transparent; background: none; color: var(--sh-gold); }
+#edit .fact textarea { min-height: 28px; margin: 0; padding: 5px 6px; border-color: transparent; background: none; font-size: 13px; line-height: 1.4; resize: none; overflow: hidden; }
+#edit .fact :is(textarea, input):is(:hover, :focus) { border-color: #57707f; background: #0b1a25; }
+.fact.mine textarea { color: var(--sh-gold) !important; }
+#edit .fact button { height: 28px; padding: 0; border: 0; background: none; color: var(--sh-mute); font-size: 15px; opacity: 0; }
+#edit .fact:is(:hover, :focus-within) button { opacity: 1; }
+@media (hover: none) { #edit .fact button { opacity: .7; } }
+#edit .fact-add { width: 100%; height: 34px; margin-top: 8px; border: 1px dashed #57707f; border-radius: 9px; background: none; color: var(--sh-ink); }
+#edit .fact-add:hover { border-color: var(--sh-gold); }
 
 /* The hand on the map. */
 body.desk:is([data-tool="border"], [data-tool="line"], [data-tool="arrow"], [data-tool="pin"], [data-tool="name"], [data-tool="give"], [data-tool="erase"]) .maplibregl-canvas-container { cursor: crosshair; }
@@ -154,7 +180,7 @@ body.desk:is([data-tool="border"], [data-tool="line"], [data-tool="arrow"], [dat
   body.desk.desk-tools-on { --tools: 232px; }
   body.desk.desk-card-on { --card: 256px; }
   #desk-tools { width: 232px; padding: 9px; }
-  #desk-card, body.desk #tiles-panel, body.desk #panel { width: 256px; padding: 9px; }
+  #desk-card, body.desk #tiles-panel { width: 256px; padding: 9px; }
   #desk-title { display: none; }
   #desk-tabs button { height: 30px; font-size: 12.5px; }
   #desk-grid button { height: 48px; padding: 4px 1px 3px; font-size: 10.5px; }
@@ -172,11 +198,10 @@ body.desk:is([data-tool="border"], [data-tool="line"], [data-tool="arrow"], [dat
   body.desk .lens-list, body.desk .lens-list:has(#tile-lenses:not([hidden])), body.desk[data-mode="world"] #painted-rail { width: 66px; height: auto; max-height: calc(100vh - var(--dt) - var(--tl-h) - 76px); border: 1px solid var(--sh-edge); border-radius: 33px; }
   body.desk[data-mode="world"] #painted-rail { left: 6px; top: calc(var(--dt) + 58px); }
   body.desk.rail-open .lens-list:has(#tile-lenses:not([hidden])) { width: 128px; }
-  #desk-tools, #desk-card, body.desk #tiles-panel, body.desk #panel { left: 0; right: 0; top: auto; bottom: var(--tl-h); width: auto; max-height: 40vh; border: 0; border-top: 1px solid var(--sh-edge); border-radius: 14px 14px 0 0; }
+  #desk-tools, #desk-card, body.desk #tiles-panel { left: 0; right: 0; top: auto; bottom: var(--tl-h); width: auto; max-height: 40vh; border: 0; border-top: 1px solid var(--sh-edge); border-radius: 14px 14px 0 0; }
   #desk-grid { grid-template-columns: repeat(5, 1fr); }
   #desk-top { gap: 0; }
-  body.desk:is(.desk-tools-on, .desk-card-on) :is(#style-switch, .maplibregl-ctrl-bottom-right) { display: none !important; }
-  body.desk #style-switch:not([hidden]) { max-width: calc(100vw - 16px); }
+  body.desk:is(.desk-tools-on, .desk-card-on) .maplibregl-ctrl-bottom-right { display: none !important; }
   #edit #desk-top > :is(button, select) { padding: 0 7px; }
 }
 body.desk > #painted-options, body.desk .era-note { display: none; }

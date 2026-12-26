@@ -3,8 +3,10 @@
    notes wear their earlier boxes. Selectors start with body so that they win whatever order the sheets load in. */
 :root { --bare-ink: #f5eedb; --bare-dim: rgba(245, 238, 219, .68); --bare-hot: #f0b45a; --bare-dark: 14, 17, 18; --bare-serif: "Sitka", "Sitka Text", Cambria, Georgia, serif; --bare-top: 56px; }
 
-body header#topbar { display: grid; --mw: clamp(58px, 7.2vw, 98px); grid-template-columns: minmax(0, 1fr) repeat(4, var(--mw)) 86px repeat(4, var(--mw)) minmax(0, 1fr);
-  gap: 0; height: var(--bare-top); padding: 0 14px 0 24px; background: none; border: 0; backdrop-filter: none; pointer-events: none; font-family: var(--bare-serif); }
+body header#topbar { display: grid; --u: clamp(.8px, .078vw, 1.14px);
+  /* Each side of the circle is 312 units wide, every name in room to its own length, so the circle is in the middle and the gaps are even. */
+  grid-template-columns: minmax(0, 1fr) calc(66 * var(--u)) calc(62 * var(--u)) calc(80 * var(--u)) calc(104 * var(--u)) 84px calc(76 * var(--u)) calc(92 * var(--u)) calc(84 * var(--u)) calc(60 * var(--u)) minmax(0, 1fr);
+  gap: 0; height: var(--bare-top); padding: 0 24px; background: none; border: 0; backdrop-filter: none; pointer-events: none; font-family: var(--bare-serif); }
 body header#topbar::before { content: ''; position: absolute; inset: 0 0 -44px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bare-dark), .94), rgba(var(--bare-dark), .74) 55%, rgba(var(--bare-dark), 0)); }
 body[data-mode="street"] header#topbar { background: rgb(var(--bare-dark)); }
 body[data-mode="street"] header#topbar::before { display: none; }
@@ -18,13 +20,14 @@ body #street-btn { grid-column: 7; }
 body #grand-btn { grid-column: 8; }
 body #biomes-btn { grid-column: 9; }
 body #life-btn { grid-column: 10; }
-body .mode-slot, body header#topbar .top-btn { justify-self: center; }
+body header#topbar .top-btn { justify-self: center; }
+body .mode-slot { justify-self: stretch; display: grid; justify-items: center; }
 body header#topbar .top-btn { height: 34px; padding: 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--bare-dim); font: 400 17px/1 var(--bare-serif); text-shadow: 0 1px 3px #000c; }
 body header#topbar .top-btn:hover { color: var(--bare-ink); background: none; }
 body header#topbar .top-btn[aria-pressed="true"] { color: var(--bare-ink); font-weight: 700; border-bottom-color: var(--bare-hot); }
 body #topbar .top-ico, body #topbar .top-caret { display: none; }
 body #topbar .top-txt { display: inline; }
-body #way-switch { grid-column: 11; justify-self: end; margin-right: 40px; height: auto; padding: 0; border: 0; border-radius: 0; background: none; }
+body #way-switch { grid-column: 11; justify-self: end; margin-right: 24px; height: auto; padding: 0; border: 0; border-radius: 0; background: none; }
 body #way-switch button { padding: 4px 0; border-radius: 0; border-bottom: 1px solid var(--bare-dim); background: none; color: var(--bare-ink); font: 400 16px/1 var(--bare-serif); }
 body #way-switch button:hover { background: none; border-bottom-color: var(--bare-ink); }
 body #way-switch button[aria-pressed="true"] { background: none; color: var(--bare-hot); border-bottom: 2px solid var(--bare-hot); font-weight: 700; }
@@ -46,12 +49,11 @@ body #map-veil { inset: 0 0 var(--tl-h); }
 body #map .maplibregl-ctrl-top-left { top: calc(var(--bare-top) + var(--edit-h, 0px)); }
 
 @media (min-width: 761px) and (max-width: 1000px) {
-  body header#topbar { --mw: 72px; grid-template-columns: 0 repeat(4, var(--mw)) 74px repeat(4, var(--mw)) minmax(0, 1fr); padding: 0 8px 0 6px; }
+  body header#topbar { --u: .72px; padding: 0 8px; }
   body .brand { display: none; }
-  body header#topbar #changes { left: 331px; }
-  body header#topbar .top-btn { font-size: 15px; }
-  body #way-switch { margin-right: 26px; }
-  body #way-switch button { font-size: 14px; }
+  body header#topbar .top-btn { font-size: 13px; }
+  body #way-switch { margin-right: 26px; gap: 9px; }
+  body #way-switch button { font-size: 13px; }
   body .way-txt { font-size: 0; }
   body .way-txt::after { content: 'Edit'; font-size: 14px; }
 }

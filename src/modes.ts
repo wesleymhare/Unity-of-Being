@@ -42,6 +42,9 @@ const EDIT_HELP: Record<Mode, string> = {
   court: '', life: '',
 };
 
+/** Set while Street is being opened again on a freshly loaded page. */
+const AGAIN = 'uob-street-again';
+
 export function initModes(onChange: () => void = () => {}, before: () => void = () => {}): { mode: () => Mode; way: () => Way } {
   const byId = (id: string) => document.getElementById(id) as HTMLButtonElement;
   const buttons: [HTMLButtonElement, Mode][] = [[byId('learn-btn'), 'learn'], [byId('biomes-btn'), 'biomes'], [byId('turns-btn'), 'turns'], [byId('world-btn'), 'world'], [byId('grand-btn'), 'grand'], [byId('street-btn'), 'street'], [byId('court-btn'), 'court'], [byId('life-btn'), 'life']];
@@ -93,10 +96,18 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     try {
       const { showStreet } = await import('./street/ui.ts');
       if (mode === 'street') showStreet(true, building ? 'edit' : 'play');
+      sessionStorage.removeItem(AGAIN);
     } catch (error) {
       console.error('Street did not open', error);
-      street.title = 'Street did not open. Check the connection and try again.';
-      if (mode === 'street') enter('learn');
+      if (mode !== 'street') return;
+      // The site was updated while this page was open, so the part it asks for is gone: load the new page, straight into
+      // Street. Only once, so a real fault does not go round in circles.
+      if (!sessionStorage.getItem(AGAIN)) { sessionStorage.setItem(AGAIN, '1'); location.reload(); return; }
+      sessionStorage.removeItem(AGAIN);
+      const why = document.createElement('p');
+      why.id = 'street-failed'; why.setAttribute('role', 'alert'); why.textContent = `Street did not open: ${error instanceof Error ? error.message : String(error)}`;
+      document.body.append(why); setTimeout(() => why.remove(), 12000);
+      enter('learn');
     } finally { street.removeAttribute('aria-busy'); }
   };
   const closeStreet = async (): Promise<void> => { (await import('./street/ui.ts')).showStreet(false); };
@@ -147,5 +158,6 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
   const watch = new MutationObserver(sync);
   for (const b of [conquest, edit, paintedBtn, tilesBtn]) watch.observe(b, { attributes: true, attributeFilter: ['aria-pressed'] });
   sync();
+  if (sessionStorage.getItem(AGAIN)) setTimeout(() => enter('street'));
   return { mode: () => mode, way };
 }

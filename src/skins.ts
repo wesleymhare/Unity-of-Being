@@ -5,6 +5,8 @@
  */
 import type { Map as MapLibre, GeoJSONSource, FilterSpecification } from 'maplibre-gl';
 import type { FeatureCollection, Position } from 'geojson';
+import { PLAIN_FACE, setFace, type Face } from './labels.ts';
+import { initClouds } from './clouds.ts';
 import './skins.css';
 
 export type SkinId = 'classic' | 'atlas' | 'painted' | 'watercolour' | 'transit' | 'glass' | 'prints';
@@ -19,7 +21,25 @@ export const STYLES: Record<string, { id: SkinId; name: string }[]> = {
   worldviews: [S('classic', 'Classic')],
 };
 
+/** Every lens and style has a hand of its own for the names on the map (owner, 26 Dec 2026: "mix it up"). The files are in public/fonts. */
+const FACES: Record<string, Face> = {
+  'grand|classic': { family: "'Cinzel Map', Georgia, serif", weight: 700, wide: 0.02 },
+  'grand|painted': { family: "'Saira Stencil', Impact, sans-serif", weight: 400, upper: true, wide: 0.05 },
+  'polities|atlas': { family: "'IM Fell', 'Palatino Linotype', Georgia, serif", weight: 400, upper: true, wide: 0.08 },
+  'peoples|classic': { family: "'Alegreya Map', Georgia, serif", weight: 700, italic: true },
+  'peoples|watercolour': { family: "'Nunito Map', 'Trebuchet MS', sans-serif", weight: 700 },
+  'societies|classic': { family: "'Barlow Map', 'Arial Narrow', sans-serif", weight: 600, upper: true, wide: 0.06 },
+  'societies|transit': { family: "'Overpass Map', Arial, sans-serif", weight: 700 },
+  'ideologies|classic': { family: "'Oswald Map', Impact, sans-serif", weight: 500, upper: true, wide: 0.03 },
+  'ideologies|glass': { family: "'Almendra Map', Georgia, serif", weight: 700, wide: 0.02 },
+  'worldviews|classic': { family: "'Marcellus Map', Georgia, serif", weight: 400, wide: 0.03 },
+};
+
 export interface SkinHost {
+  /** The peoples alive this year, for the clouds of the watercolour style. */
+  peoples: () => { n: string; c: string; lv: number; lx: number; ly: number; own: boolean; polys: number[][][][] }[];
+  /** The names on the map have to be set again, in another face. */
+  letters: () => void;
   map: MapLibre;
   /** 'learn', 'grand' or another mode, which has no styles. */
   mode: () => string;
@@ -59,7 +79,7 @@ const printed = (colour: string, mark: number): ImageData => {
   return g.getImageData(0, 0, 48, 48);
 };
 
-/** A small repeating picture for the map (lead lines for glass, speckled paper for watercolour). */
+/** A small repeating picture for the map (lead lines for glass). */
 function picture(size: number, draw: (g: CanvasRenderingContext2D) => void): ImageData {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -76,15 +96,6 @@ const lead = (): ImageData => picture(128, (g) => {
     for (const dx of [-128, 0, 128]) for (const dy of [-128, 0, 128]) { g.beginPath(); g.moveTo(a[0] + dx, a[1] + dy); g.lineTo(b[0] + dx, b[1] + dy); g.stroke(); }
   }
 });
-const paper = (): ImageData => picture(128, (g) => {
-  g.fillStyle = '#ffffff'; g.fillRect(0, 0, 128, 128);
-  for (let i = 0; i < 900; i++) {
-    const x = (i * 71) % 128, y = (i * i * 13 + i * 29) % 128;
-    g.fillStyle = i % 3 ? 'rgba(120,108,90,.10)' : 'rgba(255,255,255,.9)';
-    g.fillRect(x, y, 1 + (i % 2), 1);
-  }
-});
-
 /** A smooth curve through every point of a line (centripetal Catmull-Rom), so stops stay on their routes. */
 export function curve(points: Position[], steps = 10): Position[] {
   const line = points.filter((p, i) => !i || p[0] !== points[i - 1][0] || p[1] !== points[i - 1][1]);
@@ -112,7 +123,7 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
   bar.id = 'style-switch'; bar.hidden = true; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Map style');
   document.body.append(bar);
 
-  const before = new Map<string, unknown>();
+  const clouds = initClouds(map), before = new Map<string, unknown>();
   let added: string[] = [], pictures: string[] = [], applied = '', target = '', curved = false, redraw: (() => void) | null = null;
   const paint = (layer: string, name: string, value: unknown): void => {
     if (!map.getLayer(layer)) return;
@@ -138,6 +149,7 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
     before.clear();
     if (map.getLayer('painted-places')) map.setLayoutProperty('painted-places', 'visibility', 'visible');
     if (curved) { (map.getSource('societies') as GeoJSONSource).setData(host.societies()); curved = false; }
+    clouds.hide();
     delete document.body.dataset.skin;
   }
 
@@ -169,15 +181,14 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
         'line-width': ['interpolate', ['linear'], ['zoom'], 1, 3, 4, 8, 9, 14], 'line-offset': ['interpolate', ['linear'], ['zoom'], 1, 1.5, 4, 4, 9, 7],
       });
     },
-    // Peoples B: soft washes that bleed at their edges, on white paper.
+    // Peoples B, after the owner's note (26 Dec 2026): soft clouds of colour that overlap and have no edge, like the
+    // region maps of a DNA test. The clouds are drawn by src/clouds.ts; the plain fill stays, unseen, for highlights.
     watercolour: () => {
-      if (!map.hasImage('skin-paper')) map.addImage('skin-paper', paper(), { pixelRatio: 2 });
-      paint('sea', 'background-color', '#e6eef1'); paint('land-fill', 'fill-pattern', 'skin-paper'); paint('land-fill', 'fill-opacity', 1);
-      paint('lake-fill', 'fill-color', '#e6eef1'); paint('river-line', 'line-opacity', 0.3); paint('land-coast', 'line-color', '#3c4854'); paint('land-coast', 'line-opacity', 0.55);
-      paint('civilization-fill', 'fill-opacity', host.fade(0.4));
-      paint('civilization-casing', 'line-color', ['get', 'c']); paint('civilization-casing', 'line-blur', 9); paint('civilization-casing', 'line-opacity', host.fade(0.55));
-      paint('civilization-casing', 'line-width', ['interpolate', ['linear'], ['zoom'], 1, 7, 4, 16, 9, 30]);
-      paint('civilization-line', 'line-color', ['get', 'c']); paint('civilization-line', 'line-opacity', host.fade(0.7));
+      paint('sea', 'background-color', '#d5e3ea'); paint('land-fill', 'fill-color', '#f7f5f0'); paint('land-fill', 'fill-opacity', 1);
+      paint('lake-fill', 'fill-color', '#d5e3ea'); paint('river-line', 'line-opacity', 0.2); paint('land-coast', 'line-color', '#8d9ba3'); paint('land-coast', 'line-opacity', 0.7);
+      for (const id of ['civilization-casing', 'civilization-line']) paint(id, 'line-opacity', 0);
+      paint('civilization-fill', 'fill-opacity', 0);
+      clouds.show(host.peoples()); redraw = () => clouds.show(host.peoples());
     },
     // Societies B: a transit map. Curved lines cased in white over the faint area paints.
     transit: () => {
@@ -285,12 +296,24 @@ export function initSkins(host: SkinHost): { sync: () => void; off: () => void; 
     // Only take the painted world away if a style put it there.
     if (wasPainted && host.mode() !== 'world') host.painted(false);
   }
+  let hand = PLAIN_FACE;
+  /** The names in the face of this lens and style, at once and again when its file is in. */
+  function letter(next: Face): void {
+    if (next === hand) return;
+    hand = next;
+    const set = (): void => { if (hand === next) { setFace(next); host.letters(); } }, css = document.body.style;
+    css.setProperty('--face', next.family); css.setProperty('--face-weight', String(next.weight)); css.setProperty('--face-style', next.italic ? 'italic' : 'normal');
+    css.setProperty('--face-case', next.upper ? 'uppercase' : 'none'); css.setProperty('--face-wide', `${next.wide ?? 0}em`);
+    set();
+    void document.fonts.load(`${next.italic ? 'italic ' : ''}${next.weight} 16px ${next.family.split(',')[0]}`, 'Aé').then(set, () => {});
+  }
   /** Draw the map as the mode and lens now ask. */
   function sync(): void {
     const mode = host.mode();
     target = mode === 'grand' ? 'grand' : mode === 'learn' ? host.lens() : '';
     const skin = choices().length ? chosen() : 'classic', wanted = `${target}|${skin}`;
     chooser();
+    letter(FACES[wanted] ?? PLAIN_FACE);
     if (wanted === applied) return;
     off();
     applied = wanted;

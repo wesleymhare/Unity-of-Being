@@ -210,12 +210,17 @@ export function initBuilder(host: BuilderHost): Builder {
     if (tool.k === 'town') return { ...base, k: 'town', g: tool.g, z: size, h: shape, ...(t ? { t } : {}) };
     return tool.k === 'name' && t ? { ...base, k: 'name', t, s: scale, a: Math.round(((tilt * Math.PI) / 180) * 100) / 100 } : null;
   }
-  function add(m: Mark): void { waiting.push(m); commit([...marks(), m]); redraw(); window.setTimeout(() => { if (!painting) { waiting = waiting.filter((w) => w !== m); redraw(); } }, 2500); }
+  function add(m: Mark): void { waiting.push(m); commit([...marks(), m]); redraw(); window.setTimeout(() => { if (!painting) { waiting = waiting.filter((w) => w !== m); redraw(); } }, 2500);
+    // A picture that never comes back must not leave its sketch lying on the map.
+    window.setTimeout(() => { if (waiting.includes(m)) { waiting = waiting.filter((w) => w !== m); redraw(); } }, 7000); }
 
   function down(e: PointerEvent): void {
     if (!working() || e.button !== 0 || (e.target as HTMLElement).closest?.('.maplibregl-ctrl')) return;
+    // A hand that left the window mid-stroke never said it let go: a mouse has one pointer, so this is a new stroke.
+    if (pointer >= 0 && e.pointerType === 'mouse') { pointer = -1; stroke = null; dragged = null; }
     if (pointer >= 0) { stroke = null; dragged = null; pointer = -2; redraw(); return; } // A second finger: this is a pinch.
     pointer = e.pointerId; at = place(e);
+    try { area.setPointerCapture(e.pointerId); } catch { /* a pointer already gone */ }
     if (tool.k === 'rub') { const i = hit(at, false); if (i >= 0) commit(marks().filter((_, k) => k !== i)); else say('Nothing you painted is there.'); return; }
     if (tool.k === 'arrange') { const i = hit(at, true); dragged = i >= 0 ? i : null; return; }
     if (tool.k === 'stamp' || tool.k === 'town' || tool.k === 'name') { const m = markAt(ground(at)); if (m) { add(m); if (tool.k === 'town') { text = ''; settings(); } } else say('Write the name first.'); return; }
@@ -223,9 +228,11 @@ export function initBuilder(host: BuilderHost): Builder {
   }
   function moved(e: PointerEvent): void {
     if (!open || tool.k === 'hand') return;
-    const next = place(e), far = !at || Math.hypot(next.x - at.x, next.y - at.y) > 2.5;
-    if (stroke && e.pointerId === pointer && !far) return;
-    at = next; if (stroke && e.pointerId === pointer) stroke.push(...ground(at));
+    if (stroke && e.pointerId === pointer) {
+      // A fast hand makes many moves in one frame, and the browser hands over only the last unless asked for the rest.
+      const all = e.type === 'pointermove' ? e.getCoalescedEvents?.() ?? [] : [];
+      for (const one of all.length ? all : [e]) { const next = place(one); if (!at || Math.hypot(next.x - at.x, next.y - at.y) > 2.5) { at = next; stroke.push(...ground(at)); } }
+    } else at = place(e);
     redraw();
   }
   function up(e: PointerEvent): void {
@@ -233,8 +240,10 @@ export function initBuilder(host: BuilderHost): Builder {
     if (e.pointerId !== pointer) return;
     pointer = -1;
     if (dragged !== null && at) { const all = marks(), i = dragged, p = ground(at).map((v) => Math.round(v * 1e4) / 1e4), m = { ...all[i], p } as Mark; dragged = null; waiting.push(m); commit(all.map((o, k) => (k === i ? m : o))); redraw(); return; }
+    // The last stretch, to where the hand let go. A stroke the browser cuts short keeps what was drawn.
+    if (stroke && e.type === 'pointerup') moved(e);
     const drawn = stroke; stroke = null;
-    if (!drawn || e.type === 'pointercancel') { redraw(); return; }
+    if (!drawn || (e.type === 'pointercancel' && (e.pointerType !== 'mouse' || drawn.length < 4))) { redraw(); return; }
     const w = world512(), wide = brushy();
     let slack = ((wide ? brush * 0.08 : 1.2) * 360) / w, p = thin(drawn, slack);
     while (p.length > MAX_POINTS * 2) p = thin(drawn, slack *= 1.5);
@@ -250,7 +259,10 @@ export function initBuilder(host: BuilderHost): Builder {
   for (const type of ['mousedown', 'touchstart', 'click', 'dblclick'] as const) area.addEventListener(type, (e) => {
     if (!working() || (e.target as HTMLElement).closest?.('.maplibregl-ctrl') || (e instanceof MouseEvent && e.button !== 0) || ('touches' in e && e.touches.length > 1)) return;
     e.stopPropagation();
+    // Otherwise a drag over a name selects its text, and the browser takes the pointer away.
+    if (type === 'mousedown') { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur?.(); }
   }, true);
+  area.addEventListener('dragstart', (e) => { if (working()) e.preventDefault(); });
   area.addEventListener('pointerleave', () => { if (!stroke) { at = null; redraw(); } });
   map.on('move', redraw);
   document.addEventListener('keydown', (e) => {

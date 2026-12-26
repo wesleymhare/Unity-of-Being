@@ -1,4 +1,5 @@
 /* Countries drawn by hand (src/borders.ts). */
+body .land-name { font-family: var(--face, Georgia, serif); font-weight: var(--face-weight, 600); font-style: var(--face-style, normal); text-transform: var(--face-case, none); letter-spacing: var(--face-wide, 0); line-height: 1; }
 .land-name { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; color: #fff6dc; text-shadow: 0 0 3px #10181e, 0 0 3px #10181e, 0 1px 4px #10181e, 0 0 2px #10181e; }
 .land-name[hidden] { display: none; }
 #edit-lands .edit-check { margin: 4px 0; }
@@ -12,6 +13,4 @@ body:has(#edit:not([hidden]) #edit-lands[open]) :is(#overview, #way-note, #panel
 @media (max-width: 760px) { #lands-card { left: 6px; right: 6px; top: auto; bottom: calc(var(--tl-h) + 6px); width: auto; max-height: 34vh; } }
 /* While drawing, the rest of the editor folds away. */
 #edit:has(#edit-lands[open]) :is(#edit-status, .edit-selrow, #edit-form) { display: none; }
-@media (max-height: 640px) { body:has(#edit:not([hidden]) #edit-lands[open]) :is(#style-switch, .lens-menu) { display: none; } #edit:has(#edit-lands[open]) #edit-limits { display: none; } }
-@media (max-width: 760px) { body:has(#edit:not([hidden]) #edit-lands[open]) #style-switch { display: none; } }
 #lands-card select { height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg2); color: var(--text); font: inherit; }

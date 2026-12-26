@@ -13,6 +13,7 @@ import type { EditUi } from './edit-ui.ts';
 import type { PolityRecord } from './hex/board-data.ts';
 import { MAX_LAND_POINTS, MAX_NOTES, NOBODY, polityId, type Note, type NoteKind } from './edit.ts';
 import { centerLngLat, hexAt, neighbours } from './hex/grid.ts';
+import { LINES, drawFacts, type Subject } from './facts.ts';
 import './desk.css';
 
 type Point = [number, number];
@@ -25,22 +26,20 @@ export interface DeskHost {
   picked(): string | null;
   /** Every tile a polity holds this year. */
   hexesOf(id: string): Promise<number[]>;
+  /** The tool, or what is selected, may have changed. */
+  drawn(): void;
 }
-export interface DeskUi { open(on: boolean): void; redraw(): void; click(event: MapMouseEvent): boolean }
+export interface DeskUi { open(on: boolean): void; redraw(): void; click(event: MapMouseEvent): boolean;
+  /** What the record says about the thing picked, for its info box. */
+  facts(rows: { label: string; value: string }[]): void;
+  /** The tool in hand, or '' with the desk shut. */
+  tool(): string }
 
 const ICON: Record<Tool, string> = {
   pick: 'M5 3l13 8-6 1.500-3 6z', border: 'M5 8l8-4 7 7-4 8-9-2zM5 8h.1M13 4h.1M20 11h.1M16 19h.1M7 17h.1', give: 'M4 12l8-8 8 8-8 8zM4 12h16', paint: 'M14 4l6 6-8 7-5-5zM7 12l-3 8 8-3',
   line: 'M3 18c5-1 4-9 9-9s4-5 9-5', arrow: 'M4 19C6 9 12 6 20 6M15 3l5 3-4 5', pin: 'M12 21c5-6 7-9 7-12a7 7 0 10-14 0c0 3 2 6 7 12zM12 7v4M10 9h4', name: 'M5 19l7-15 7 15M8 13h8', erase: 'M4 15l9-10 7 6-8 9H8zM9 10l7 6',
 };
 const TITLE: Record<Tool, string> = { pick: 'Pick', border: 'Border', give: 'Give land', paint: 'Paint', line: 'Line', arrow: 'Arrow', pin: 'Pin', name: 'Name', erase: 'Erase' };
-const SAY: Record<Tool, string> = {
-  pick: 'Click a place. Its card is on the right.', border: '', give: 'Hold and drag on the map to give land to the one chosen below.', paint: 'Pick something below, then paint with it.',
-  line: 'Hold and drag to draw a line.', arrow: 'Drag from where they start to where they go.', pin: 'Click to put a pin down.', name: 'Click where the name goes.', erase: 'Drag over given land, lines, pins and names to take them back.',
-};
-const NOTE: Record<string, string> = {
-  learn: 'Learn is never changed. You are editing your own copy of the record.', biomes: 'You are editing your own copy of the earth.', turns: 'Click a tile for its card, or give many at once with Give land.',
-  world: 'Paint land, woods, towns and names. The same tools work in every style.', grand: 'The game waits while you edit.',
-};
 const LENS: Record<string, string> = { polities: 'Polities', peoples: 'Peoples', societies: 'Societies', ideologies: 'Ideologies', worldviews: 'Worldviews', biomes: 'Biomes' };
 const NOTHING: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
 const INKS = ['#c7694f', '#5b8fb5', '#e2c274', '#6f9f63', '#9a6fa8', '#f6ecd2'];
@@ -78,7 +77,6 @@ export function initDesk(host: DeskHost): DeskUi {
   const start = el('div', 'desk-start'), blank = button('desk-blank', 'Blank slate', 'Put away everything real here, and start from bare land', () => {
     const wipe = !borders.blank(); edit.select(null);
     borders.setBlank(wipe); if (wipe) pickTool('border');
-    say(wipe ? 'Bare land. Draw on it, or fill it at random. Undo brings everything back.' : 'The real ones are back.');
   });
   const kind = $('lands-kind'), random = $('lands-deal');
   random.textContent = 'Random'; random.title = 'Fill the part of the map on screen with made-up ones';
@@ -91,16 +89,18 @@ export function initDesk(host: DeskHost): DeskUi {
   tools.append(head, tabs, what, look);
   const item = el('div', 'desk-item'), one = $('lands-one'), limits = $('edit-limits');
   item.hidden = true;
-  const words = el('label', 'desk-words', 'What you write about it <textarea rows="3" maxlength="4000" placeholder="Its ruler, its capital, its story"></textarea>');
-  one.append(words);
+  const words = el('label', 'desk-words', 'Its story <textarea rows="3" maxlength="4000"></textarea>');
+  one.querySelector('.edit-btns')!.before(words);
+  const facts = el('div', 'desk-facts'); facts.className = 'desk-facts';
   const join = button('desk-join', 'Join to another', 'Gives all its land to the next country you click', () => {
     const p = edit.selected(), rec = p && host.polities().find((x) => x.k === p.k);
-    joining = joining || !rec ? '' : polityId(rec); say(joining ? 'Now click the country that takes its land.' : ''); redraw();
+    joining = joining || !rec ? '' : polityId(rec); redraw();
   });
   document.querySelector('#edit-form .edit-btns')!.append(join);
+  // The info box comes first, what can be done with the whole thing last.
+  $('edit-form').append($('edit-themes'), $('edit-provs'), document.querySelector('#edit-form .edit-check')!, document.querySelector('#edit-form .edit-btns')!);
   card.append(document.querySelector('.edit-selrow')!, one, item, $('edit-form'), limits, $('edit-status'));
   document.querySelector('#edit > .edit-bar')?.remove();
-  (limits as HTMLDetailsElement).open = true;
   new MutationObserver(() => { const panel = body.querySelector<HTMLElement>(':scope > .pb'); if (panel) slot.append(panel); }).observe(body, { childList: true });
   tabs.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) tab(b.dataset.tab!); });
   function tab(id: string): void {
@@ -117,7 +117,7 @@ export function initDesk(host: DeskHost): DeskUi {
 
   // ---- Tools
   let quiet = 0;
-  const say = (text: string): void => { window.clearTimeout(quiet); said.textContent = text || SAY[tool]; if (text) quiet = window.setTimeout(() => { said.textContent = SAY[tool]; }, 7000); };
+  const say = (text: string): void => { window.clearTimeout(quiet); said.textContent = text; if (text) quiet = window.setTimeout(() => { said.textContent = ''; }, 7000); };
   const offered = (): Tool[] => {
     const l = borders.lens();
     return [...(['pick', 'border'] as Tool[]), ...(l ? [] : ['give'] as Tool[]), ...(mode() === 'world' ? ['paint'] as Tool[] : []), 'line', 'arrow', 'pin', 'name', 'erase'];
@@ -252,7 +252,7 @@ export function initDesk(host: DeskHost): DeskUi {
     item.innerHTML = `<p class="desk-kind">${{ line: 'Line', arrow: 'Arrow', pin: 'Pin', name: 'Name' }[n.k]}</p>
       <label class="edit-row">Name <input data-f="n" type="text" maxlength="60"></label>
       <div class="edit-years"><label class="edit-row">Colour <input data-f="c" type="color"></label><label class="edit-row">From <input data-f="y" type="number"></label><label class="edit-row">To <input data-f="e" type="number" placeholder="now on"></label></div>
-      <label class="edit-row edit-lore">What you write about it <textarea data-f="t" rows="3" maxlength="4000"></textarea></label><div class="edit-btns"><button type="button">Delete</button></div>`;
+      <label class="edit-row edit-lore">Its story <textarea data-f="t" rows="3" maxlength="4000"></textarea></label><div class="edit-btns"><button type="button">Delete</button></div>`;
     for (const f of item.querySelectorAll<HTMLInputElement>('[data-f]')) {
       const key = f.dataset.f as 'n' | 'c' | 'y' | 'e' | 't', at = chosen;
       f.value = String(n[key] ?? '');
@@ -265,6 +265,25 @@ export function initDesk(host: DeskHost): DeskUi {
       })));
     }
     item.querySelector('button')!.addEventListener('click', () => { const at = chosen; chosen = -1; void change((list) => list.filter((_, i) => i !== at)); });
+  }
+  // ---- The info box
+  let base: { label: string; value: string }[] = [], baseOf = '';
+  const subject = (): Subject | null => {
+    const l = borders.chosen(), n = notes()[chosen], p = edit.selected();
+    if (l) return { id: `land:${l.n}`, own: l.f ?? [], base: [], lines: LINES[l.l ?? ''] ?? LINES[''], set: borders.facts };
+    if (n) { const at = chosen; return { id: `note:${at}`, own: n.f ?? [], base: [], lines: LINES[n.k], set: (f) => void change((list) => list.map((x, i) => { if (i !== at) return x; const next = { ...x }; if (f.length) next.f = f; else delete next.f; return next; })) }; }
+    if (p && tool !== 'border') return { id: `real:${p.k}`, own: edit.facts(), base: baseOf === `real:${p.k}` ? base : [], lines: p.kind || p.parent ? [] : LINES[''], set: edit.setFacts };
+    return null;
+  };
+  let factsOf = '';
+  function factCard(): void {
+    const s = subject();
+    facts.hidden = !s;
+    if (!s || (s.id === factsOf && facts.contains(document.activeElement))) return;
+    factsOf = s.id;
+    const before = s.id.startsWith('land:') ? words : s.id.startsWith('note:') ? item.querySelector('.edit-lore') : document.querySelector('#edit-form .edit-lore');
+    if (before && before.previousElementSibling !== facts) before.before(facts);
+    drawFacts(facts, s);
   }
   const write = words.querySelector('textarea')!;
   write.addEventListener('change', () => borders.write(write.value));
@@ -354,6 +373,7 @@ export function initDesk(host: DeskHost): DeskUi {
   function sliders(): void {
     const l = { ...PLAIN, ...looks[place2()] }, extra = $('painted-options');
     look.replaceChildren();
+    if (on) { const styles = $('style-switch'); if (styles) look.append(styles); }
     for (const [key, name, from, end] of SLIDERS) {
       const s = el('label', ''); s.className = 'desk-slide'; s.innerHTML = `<span>${name}</span><input type="range" min="${from}" max="${end}" value="${l[key]}"><output>${l[key]}</output>`;
       const input = s.querySelector('input')!;
@@ -363,7 +383,6 @@ export function initDesk(host: DeskHost): DeskUi {
     }
     look.append(button('desk-plain', 'Back to how it was', '', () => { delete looks[place2()]; keepLooks(); sliders(); }));
     if (mode() === 'world') { look.append(extra); }
-    const p = el('p', ''); p.className = 'desk-fine'; p.textContent = 'This look is kept in this browser, for this lens only, and stays on when you stop editing.'; look.append(p);
   }
 
   // ---- Drawing the desk
@@ -373,21 +392,21 @@ export function initDesk(host: DeskHost): DeskUi {
     if (on) {
       const m = mode(), can = edit.can(), list = offered();
       if (!list.includes(tool)) { pickTool('pick'); return; }
-      if (seenLens !== `${m}${lens}`) { seenLens = `${m}${lens}`; kindOn = ''; borders.dye(null); if (!look.hidden) sliders(); }
+      if (seenLens !== `${m}${lens}`) { if (seenLens && edit.selected()) { seenLens = `${m}${lens}`; edit.select(null); return; } seenLens = `${m}${lens}`; kindOn = ''; borders.dye(null); if (!look.hidden) sliders(); }
       undo.disabled = !can.undo; redo.disabled = !can.redo;
       head.textContent = m === 'learn' ? LENS[body.dataset.lens ?? 'polities'] ?? 'Polities' : { turns: 'Tiles', world: 'Painted', grand: 'Strategy', biomes: 'Biomes' }[m] ?? '';
       blank.setAttribute('aria-pressed', String(borders.blank())); kind.hidden = !!lens;
       for (const b of grid.querySelectorAll('button')) { b.hidden = !list.includes(b.dataset.tool as Tool); b.setAttribute('aria-pressed', String(b.dataset.tool === tool)); }
-      body.dataset.tool = tool; tools.dataset.note = NOTE[m] ?? '';
+      body.dataset.tool = tool;
       const l = borders.chosen(), form = $('edit-form');
       if (l && document.activeElement !== write) write.value = l.t ?? '';
-      const p = edit.selected(); join.hidden = !p || p.parent !== undefined; join.setAttribute('aria-pressed', String(!!joining));
+      const p = edit.selected(); join.hidden = !p || p.parent !== undefined || !!p.kind; join.setAttribute('aria-pressed', String(!!joining));
       if (tool === 'border' || chosen >= 0) form.hidden = true; else if (p) form.hidden = false;
-      if (l || chosen >= 0) { $('edit-sel').textContent = l ? l.n : notes()[chosen]?.n || ''; $('edit-kind').textContent = l ? 'Drawn by you' : ''; } else if (p) { $('edit-sel').textContent = edit.branch()?.ops && p.n ? $<HTMLInputElement>('edit-name').value || p.n : p.n; }
-      itemCard(); palettes();
-      if (!said.textContent) say('');
+      if (l || chosen >= 0) { $('edit-kind').textContent = l ? (lens ? LENS[lens] ?? '' : 'Country') : ''; }
+      itemCard(); factCard(); palettes();
+      limits.hidden = !!(l || p || chosen >= 0); body.classList.toggle('desk-picked', limits.hidden);
     }
-    paint();
+    paint(); host.drawn();
   }
   map.on('moveend', () => { if (on && tool === 'give' && !hand && !palette.contains(document.activeElement)) palettes(); });
 
@@ -398,9 +417,11 @@ export function initDesk(host: DeskHost): DeskUi {
       joining = ''; chosen = -1; if (lands.open) lands.open = false; edit.peek(false); delete body.dataset.tool;
       const extra = $('painted-options');
       if (look.contains(extra)) body.append(extra);
+      const styles = $('style-switch'); if (styles) body.append(styles);
       paint();
     }
   }
   redraw();
-  return { open, redraw, click };
+  return { open, redraw, click, tool: () => (on ? tool : ''),
+    facts: (rows) => { const p = edit.selected(); if (!on || !p) return; base = rows; baseOf = `real:${p.k}`; factCard(); } };
 }

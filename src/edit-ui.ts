@@ -6,7 +6,7 @@
 import { editedTiles, putPlay, type Play } from './plays.ts';
 import type { BoundsUi } from './bounds';
 import {
-  type Bounds, type Branch, type Override, type StreetTown, type TileEdit,
+  type Bounds, type Branch, type Fact, type Override, type StreetTown, type TileEdit,
   cleanBounds, cleanWarmer,
   MAX_YEAR, MIN_YEAR,
   cleanOverride, deleteBranch, exportBranch, getCurrentId, importBranch, ImportError, listBranches,
@@ -22,6 +22,8 @@ export interface RealRecord {
   c: string;
   /** Provinces only: the name of the polity they belong to. */
   parent?: string;
+  /** What it is, when it is not a polity or a province: a people, a society, an ecoregion. */
+  kind?: string;
 }
 
 export interface EditHost {
@@ -58,6 +60,8 @@ export interface EditUi {
   /** Shows real history for as long as it is held. */
   peek(on: boolean): void;
   selected(): RealRecord | null;
+  /** The changed lines of its info box, and keeping new ones. */
+  facts(): Fact[]; setFacts(next: Fact[]): void;
   toggle(): void; refresh(): void; select(k: number | null): void; isOpen(): boolean; branch(): Branch | null;
   editTiles(change: (branch: Branch) => void): Promise<void>;
   /** Strategy keeps its land in a world of its own (src/hex/keeper.ts). */
@@ -89,7 +93,6 @@ export function initEditUi(host: EditHost): EditUi {
   const fHide = $<HTMLInputElement>('edit-hide');
   const fSplit = $<HTMLButtonElement>('edit-split');
   const chips = $('edit-provs');
-  const scope = $('edit-scope');
   const file = $<HTMLInputElement>('edit-file');
   const fLore = $<HTMLTextAreaElement>('edit-lore');
   const fRule = $<HTMLSelectElement>('edit-rule'), fFaith = $<HTMLSelectElement>('edit-faith');
@@ -114,7 +117,7 @@ export function initEditUi(host: EditHost): EditUi {
   const shown = (): Branch | null => (peeking || (host.historyOnly() && !open) ? null : current);
   let peeking = false;
   // Undo for the whole world, whichever tool made the change. Games played and cities built are not taken back.
-  const KEPT = ['ops', 'tiles', 'capitals', 'happiness', 'marks', 'bounds', 'warmer', 'lands', 'blank', 'blanks', 'notes'] as const;
+  const KEPT = ['ops', 'tiles', 'capitals', 'happiness', 'marks', 'bounds', 'warmer', 'lands', 'blank', 'blanks', 'notes', 'pulls'] as const;
   const picture = (b: Branch): string => JSON.stringify(KEPT.map((key) => b[key] ?? null));
   let was = '', undone: string[] = [], redone: string[] = [];
   const wind = (from: string[], to: string[]): void => {
@@ -124,8 +127,16 @@ export function initEditUi(host: EditHost): EditUi {
     const values = JSON.parse(state) as unknown[], world = current as unknown as Record<string, unknown>;
     KEPT.forEach((key, i) => { if (values[i] === null) delete world[key]; else world[key] = values[i]; });
     was = state;
+    current.did = Math.max(0, did(current) + (from === undone ? -1 : 1));
     void persist().then(showSelection);
   };
+  /** What the person did, not what it touched: one stroke of a brush is one change, however many tiles it covered. */
+  const did = (b: Branch | null): number => {
+    if (!b || !KEPT.some((key) => { const v = b[key]; return v && (typeof v !== 'object' || Object.keys(v).length); })) return 0;
+    // Worlds from before this was counted: what lies in them, with land given to one owner in one year as one change.
+    return Math.max(1, b.did ?? Object.keys(b.ops).length + new Set(Object.values(b.tiles ?? {}).map((t) => `${t.o}|${t.y}`)).size + Object.keys(b.capitals ?? {}).length + (b.lands?.length ?? 0) + (b.notes?.length ?? 0) + (b.blank ? 1 : 0) + (b.blanks?.length ?? 0) + (b.marks?.length ? 1 : 0) + (b.bounds ? 1 : 0) + (b.warmer ? 1 : 0));
+  };
+  let lastDid = 0;
   const say = (text: string): void => { status.textContent = text; status.hidden = !text; };
 
   /** Overrides of the current branch as {record index: override}, dropping keys that no longer exist. */
@@ -144,11 +155,11 @@ export function initEditUi(host: EditHost): EditUi {
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + editedTiles(current) + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) + (current.lands?.length ?? 0) + (current.blank ? 1 : 0) + (current.blanks?.length ?? 0) + (current.notes?.length ?? 0) : 0;
+    const count = did(current);
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());
-    $('changes-count').textContent = String(shown() ? count : 0);
+    $('changes-count').textContent = String(shown() ? count : 0); $('changes-word').textContent = count === 1 && shown() ? 'change' : 'changes';
     host.onCount?.(); host.onChange?.();
   }
 
@@ -192,10 +203,7 @@ export function initEditUi(host: EditHost): EditUi {
 
   function describe(): void {
     showLimits();
-    if (!current) {
-      say('Your first change starts a world of your own. The real record is never changed.');
-      return;
-    }
+    if (!current) { say(''); return; }
     const parts: string[] = [];
     const lost = missingKeys(current, knownKeys).length;
     if (!persistent) parts.push('This browser blocks storage, so the world lasts only until you close the page. Export it to keep it.');
@@ -212,25 +220,20 @@ export function initEditUi(host: EditHost): EditUi {
     form.hidden = !selected;
     if (!selected) {
       selKind.textContent = '';
-      selText.textContent = host.isPolityLens()
-        ? 'Pick a country on the map. Zoom in to pick one of its provinces.'
-        : 'Pick a place to read about it. Draw your own areas with Border.';
+      selText.textContent = '';
       return;
     }
     const isProvince = selected.parent !== undefined;
     const o = overrideOf(selected.k);
-    selKind.textContent = isProvince ? 'Province' : 'Polity';
+    selKind.textContent = selected.kind ?? (isProvince ? 'Province' : 'Polity');
     selKind.className = `edit-kind ${isProvince ? 'prov' : 'pol'}`;
     selText.textContent = `${o?.name ?? selected.n} · ${host.fmtYear(selected.s)} – ${host.fmtYear(selected.e)}`;
-    scope.textContent = isProvince
-      ? `Province of ${selected.parent}. This changes only this province; the polity itself is not touched.`
-      : 'This changes the whole polity record. Its provinces keep their own separate edits.';
     fName.value = o?.name ?? selected.n;
     fColour.value = o?.colour ?? selected.c;
     fFrom.value = String(o?.from ?? selected.s);
     fTo.value = String(o?.to ?? selected.e);
     fHide.checked = !!o?.hide;
-    $('edit-themes').hidden = isProvince;
+    $('edit-themes').hidden = isProvince || !!selected.kind; form.dataset.kind = selected.kind ?? '';
     fLore.value = o?.lore ?? '';
     fRule.value = o?.rule ?? ''; fFaith.value = o?.faith ?? '';
     $<HTMLButtonElement>('edit-reset').disabled = !o;
@@ -290,11 +293,17 @@ export function initEditUi(host: EditHost): EditUi {
     return branch;
   }
 
-  async function persist(): Promise<void> {
+  async function persist(counts = true): Promise<void> {
     if (!current) return;
     current.baseVersion = baseVersion;
     const now = picture(current);
-    if (now !== was) { undone.push(was); if (undone.length > 40) undone.shift(); redone = []; was = now; }
+    if (now !== was) {
+      // Several saves within a moment are one movement of the hand.
+      const at = performance.now(), before = JSON.parse(was || '[]') as unknown[];
+      if (counts && at - lastDid > 350) current.did = (current.did ?? (before.some((v) => v && Object.keys(v as object).length) ? did(current) - 1 : 0)) + 1;
+      lastDid = at;
+      undone.push(was); if (undone.length > 40) undone.shift(); redone = []; was = now;
+    }
     await saveBranch(current);
     fillSelect();
     describe();
@@ -420,6 +429,8 @@ export function initEditUi(host: EditHost): EditUi {
     if (key) delete current.ops[key];
     void persist().then(showSelection);
   });
+  // Every change is kept at once.
+  form.addEventListener('change', (event) => { if (!(event.target as Element).closest('.desk-facts')) form.requestSubmit(); });
   $('edit-fold').addEventListener('click', () => {
     const folded = form.classList.toggle('folded');
     $('edit-fold').textContent = folded ? '▾' : '▴';
@@ -457,6 +468,8 @@ export function initEditUi(host: EditHost): EditUi {
     undo: () => wind(undone, redone), redo: () => wind(redone, undone), can: () => ({ undo: undone.length > 0, redo: redone.length > 0 }),
     peek: (on) => { if (peeking !== on) { peeking = on; redraw(); } },
     selected: () => selected,
+    facts: () => (selected && overrideOf(selected.k)?.facts) || [],
+    setFacts: (next) => save((o) => { if (next.length) o.facts = next; else delete o.facts; }),
     /** Whether the edit panel is open (edit mode on). */
     isOpen: () => open,
     branch: shown,
@@ -481,7 +494,7 @@ export function initEditUi(host: EditHost): EditUi {
       if (current !== world) { was = picture(world); undone = []; redone = []; }
       current = world;
       setCurrentId(world.id);
-      void persist();
+      void persist(false);
       return world.id;
     },
     world: () => !!current, kept: () => current,

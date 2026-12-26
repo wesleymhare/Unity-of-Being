@@ -5,6 +5,7 @@
  * yields from land, rivers, coasts and Maddison GDP. Toggled by the Tiles button in the top bar.
  * The look follows the owner's reference video (painterly strategy-map style); all art is our own.
  */
+import { pulledTiles } from '../pulls.ts';
 import { inside, layTiles, recordsById } from '../shared-world.ts';
 import { realRecords } from '../world-records.ts';
 import type { Map as MapLibre, MapMouseEvent, GeoJSONSource, ExpressionSpecification } from 'maplibre-gl';
@@ -260,9 +261,10 @@ export function initTiles(host: TilesHost) {
     if (tiles && !world.override) {
       const byId = recordsById(year, records);
       before = b.ownersAt(year, records);
+      const pulled = pulledTiles(host.edit!.branch()?.pulls, year);
       for (const [hex, e] of Object.entries(tiles)) {
         const k = byId.get(e.o), s = b.slot[Number(hex)];
-        if (year < e.y || s < 0) continue;
+        if (year < e.y || s < 0 || pulled.get(Number(hex)) === e.o) continue;
         if (e.o === NOBODY) { if (before[s] >= 0) changes.set(s, { key: NOBODY, colour: '#d8cba7', core: 1 }); continue; }
         if (k === undefined || before[s] === k) continue;
         changes.set(s, { key: e.o, colour: records[k].c, core: 1 });

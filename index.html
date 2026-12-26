@@ -43,7 +43,7 @@
       <button id="way-edit" type="button" aria-pressed="false"><span aria-hidden="true">✎</span> <span class="way-txt">Edit this world</span></button>
       <button id="way-play" type="button" aria-expanded="false" aria-controls="play-card" title="Play: take a nation, or watch back what you played">▶ Play</button>
     </div>
-    <div id="changes" role="status" title="Changes made in this world"><b id="changes-count">0</b><span>changes</span><button id="years-played" type="button" title="Watch it back" hidden></button></div>
+    <div id="changes" role="status" title="Changes made in this world"><b id="changes-count">0</b><span id="changes-word">changes</span><button id="years-played" type="button" title="Watch it back" hidden></button></div>
     <!-- Pressed by Strategy and by Edit (src/modes.ts); not shown. -->
     <button id="conquest-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="conquest" hidden aria-label="Conquest: play as a nation of this year" title="Conquest: play as a nation of this year"><span class="top-ico" aria-hidden="true">⚔</span><span class="top-txt">Conquest</span></button>
     <button id="edit-btn" class="top-btn" type="button" aria-pressed="false" aria-controls="edit" hidden aria-label="Edit: make your own alt-history" title="Edit: make your own alt-history"><span class="top-ico" aria-hidden="true">✎</span><span class="top-txt">Edit</span></button>
@@ -213,7 +213,7 @@
     </div>
     <p id="edit-status" class="edit-note" role="status" hidden></p>
     <details id="edit-limits" class="edit-limits">
-      <summary>Place, time and climate <span id="edit-limits-now"></span></summary>
+      <summary>This world <span id="edit-limits-now"></span></summary>
       <div class="edit-btns">
         <button id="edit-area-draw" type="button">Draw an area to keep</button>
         <button id="edit-area-done" type="button" class="primary" hidden>Done</button>
@@ -225,7 +225,6 @@
         <label class="edit-row">to <input id="edit-span-to" type="number" inputmode="numeric" step="1" min="-3400" max="2026"></label>
         <label class="edit-row">Climate <output id="edit-warmer-out">as it was</output><input id="edit-warmer" type="range" min="-8" max="8" step="0.5" value="0"></label>
       </div>
-      <p class="edit-fine">Inside the area and years everything stays as it is. The rest is left out of every mode, and out of games played in this world.</p>
     </details>
     <details id="edit-lands" class="edit-limits">
       <summary>Draw countries <span id="lands-count"></span></summary>
@@ -261,7 +260,6 @@
       <button id="edit-fold" type="button" aria-expanded="true" aria-label="Fold or unfold the editor">▴</button>
     </div>
     <form id="edit-form" hidden>
-      <p id="edit-scope" class="edit-fine"></p>
       <label class="edit-row">Name <input id="edit-name" type="text" maxlength="80" autocomplete="off"></label>
       <div class="edit-years">
         <label class="edit-row">Colour <input id="edit-colour" type="color"></label>
@@ -275,12 +273,11 @@
         <button id="edit-split" type="button" hidden>Split into provinces</button>
       </div>
       <div id="edit-themes" class="edit-years">
-        <label class="edit-row">Government <select id="edit-rule"></select></label>
-        <label class="edit-row">Faith <select id="edit-faith"></select></label>
+        <label class="edit-row">Ideology <select id="edit-rule"></select></label>
+        <label class="edit-row">Worldview <select id="edit-faith"></select></label>
       </div>
-      <label class="edit-row edit-lore">What you write about it <textarea id="edit-lore" rows="3" maxlength="4000" placeholder="Its ruler, its capital, its story"></textarea></label>
+      <label class="edit-row edit-lore">Its story <textarea id="edit-lore" rows="3" maxlength="4000"></textarea></label>
       <div id="edit-provs" class="edit-chips"></div>
-      <p class="edit-fine">Negative years are BCE. Worlds are saved in this browser only; export one to keep or share it. The real map is never changed, and changed shapes are outlined in amber.</p>
     </form>
   </section>
 

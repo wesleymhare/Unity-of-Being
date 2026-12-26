@@ -10,7 +10,7 @@
  */
 import type { GeoJSONSource, Map as MapLibre, MapMouseEvent, MapTouchEvent } from 'maplibre-gl';
 import polygonClipping, { type MultiPolygon } from 'polygon-clipping';
-import { LAND_LENSES, MAX_LAND_POINTS, MAX_LANDS, type Branch, type Land } from './edit.ts';
+import { LAND_LENSES, MAX_LAND_POINTS, MAX_LANDS, type Branch, type Fact, type Land } from './edit.ts';
 import { deal, middle, type DealKind } from './deal.ts';
 import './borders.css';
 
@@ -32,7 +32,9 @@ export interface BordersUi { show(): void; click(event: MapMouseEvent): boolean;
   /** Name and colour for the selected area, or for the next one drawn. */
   dye(kind: { n: string; c: string } | null): void;
   /** The area selected, to write about. */
-  chosen(): Land | null; write(text: string): void;
+  chosen(): Land | null; write(text: string): void; facts(next: Fact[]): void;
+  /** The part of a ring on land. */
+  ashore(r: [number, number][]): Promise<MultiPolygon>;
   /** Which layer the lens on screen draws in: '' for countries. */
   lens(): string; blank(): boolean; deal(): void; setBlank(on: boolean): void;
   /** Drops the point or area in hand. */
@@ -132,11 +134,12 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     for (const id of want) map.moveLayer(id, game);
   };
   /** The part of a drawn country on land, for the painted world, whose sea must not be covered. */
-  let shores: MultiPolygon | null = null, shoresAsked = false;
+  let shores: MultiPolygon | null = null, coming: Promise<void> | null = null;
+  const shoresIn = (): Promise<void> => (coming ??= coasts().then((d) => { shores = d.features.flatMap((f): MultiPolygon => (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates as MultiPolygon : f.geometry.type === 'Polygon' ? [f.geometry.coordinates] as MultiPolygon : [])); }).catch((error) => { coming = null; throw error; }));
   const cut0 = new WeakMap<Point[], MultiPolygon>();
   function ashore(r: Point[]): MultiPolygon {
     if (!shores) {
-      if (!shoresAsked) { shoresAsked = true; void coasts().then((d) => { shores = d.features.flatMap((f): MultiPolygon => (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates as MultiPolygon : f.geometry.type === 'Polygon' ? [f.geometry.coordinates] as MultiPolygon : [])); paint(); }).catch(() => { shoresAsked = false; }); }
+      void shoresIn().then(paint, () => {});
       return [];
     }
     let out = cut0.get(r);
@@ -162,7 +165,7 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
       n.hidden = hit;
       if (hit) return;
       taken.push([q[0], q[1], half, size * 0.6]);
-      n.style.font = `600 ${size.toFixed(1)}px/1 Georgia, serif`;
+      n.style.fontSize = `${size.toFixed(1)}px`;
       n.style.transform = `translate(${q[0].toFixed(1)}px, ${q[1].toFixed(1)}px) translate(-50%, -50%)`;
     });
   }
@@ -311,8 +314,8 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
 
   // ---- the panel
   function panel(): void {
-    const l = lands[current], n = making?.length ?? 0, some = !!l && !making;
-    $('lands-hint').textContent = making ? (n < 3 ? 'Click to add points along the border.' : 'Click the big yellow point to close the loop.') : l ? 'Drag a point to move it. Press a point to add another halfway to the next. Click the line to add one there.' : 'Click the map to drop the first point, or click a country you drew.';
+    const l = lands[current], some = !!l && !making;
+    $('lands-hint').textContent = '';
     $('lands-one').hidden = !some;
     if (some) {
       const name = $<HTMLInputElement>('lands-name');
@@ -387,6 +390,8 @@ export function initBorders(map: MapLibre, host: BordersHost): BordersUi {
     },
     chosen: () => (active() && !making ? lands[current] ?? null : null),
     write: (text) => { if (!lands[current]) return; lands = lands.map((x, i) => { if (i !== current) return x; const next = { ...x }; if (text.trim()) next.t = text.trim().slice(0, 4000); else delete next.t; return next; }); void save(); },
+    facts: (f) => { if (!lands[current]) return; remember(); lands = lands.map((x, i) => { if (i !== current) return x; const next = { ...x }; if (f.length) next.f = f; else delete next.f; return next; }); void save(); },
+    ashore: async (r) => { await shoresIn(); return ashore(r); },
     pick: (at) => {
       let hit = -1;
       lands.forEach((x, i) => { if (now(x) && inside(round(at), x.r)) hit = i; });

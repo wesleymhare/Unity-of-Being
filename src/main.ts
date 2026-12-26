@@ -13,6 +13,8 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initBorders, type BordersUi } from './borders.ts';
+import { initWorlds } from './worlds-ui.ts';
+import { packed, read } from './share.ts';
 import { initDesk, type DeskUi } from './desk.ts';
 import { initPulls, type PullsUi } from './pulls.ts';
 import { shapeLoader } from './hex/occupation.ts';
@@ -266,6 +268,8 @@ yearLabel.textContent = fmtYear(year);
 const yearEntry = initYearEntry(() => year, (value) => { stopPlaying(); setYear(value); writeHash(); }, MIN_YEAR, MAX_YEAR);
 const eraTimeline = initEraTimeline(MIN_YEAR, MAX_YEAR, () => stopPlaying(), (open) => conquest?.setInfoOpen(open));
 eraTimeline.update(year);
+/** A world in the address the page was opened with; the address is written over as soon as the map moves. */
+const arrived = packed(location.hash) ? location.hash : null;
 const timelineBar = initTimelineBar(MIN_YEAR, MAX_YEAR, (value) => { stopPlaying(); setYear(value); writeHash(); });
 
 for (const tickYear of [-3000, -2000, -1000, 1, 1000, 2000]) {
@@ -2455,9 +2459,14 @@ function initPlay(host: Omit<Parameters<typeof initConquest>[0], 'swap'>) {
 let tiles: ReturnType<typeof initTiles> | undefined;
 let painted: ReturnType<typeof initPainted> | undefined;
 
+/** The timelapse button: the years run by, from the one shown. */
+function playFace(on: boolean): void {
+  playBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${on ? '<path d="M8 5v14M16 5v14"/>' : '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>'}</svg><span>${on ? 'Stop' : 'Timelapse'}</span>`;
+}
+playFace(false);
 function stopPlaying(): void {
   playing = false;
-  playBtn.textContent = '▶';
+  playFace(false);
   playBtn.setAttribute('aria-label', 'Play');
   writeHash();
 }
@@ -2485,7 +2494,7 @@ playBtn.addEventListener('click', () => {
   playing = true;
   fractionalYear = year;
   lastTime = performance.now();
-  playBtn.textContent = '❚❚';
+  playFace(true);
   playBtn.setAttribute('aria-label', 'Pause');
   requestAnimationFrame(tick);
 });
@@ -3191,11 +3200,12 @@ map.on('load', async () => {
     };
     for (const [from, count] of [[CIV_K, basePeoples.length], [SOC_K, baseSocieties?.entities.length ?? 0], [BIO_K, (biomeModel?.meta.eco.length ?? 0) + 1], [BIO_K + CLIMATE, CLASSES.length]]) for (let i = 0; i < count; i++) { const it = kindOf(from + i); if (it) editKeys.set(it.key, from + i); }
     baseSubProps.forEach((item) => editKeys.set(subKey(item as Props & { p: string }), item.k));
+    let worlds: ReturnType<typeof initWorlds> | null = null;
     const limits = initBounds(map);
     let borders: BordersUi | null = null;
     LabelLayer.within = (lng, lat) => !borders?.covers(lng, lat) && limits.has(lng, lat);
     editUi = initEditUi({
-      onCount: () => playUi?.redraw(), onChange: () => desk?.redraw(),
+      onCount: () => { playUi?.redraw(); worlds?.redraw(); }, onChange: () => desk?.redraw(),
       themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
       keyOf: (k) => {
@@ -3217,6 +3227,7 @@ map.on('load', async () => {
       onBranch: (branch) => {
         limits.show(branch?.bounds);
         borders?.show(); relabel(); pulls?.show();
+        timelineBar.eras(branch?.eras ?? null, editActive ? (next) => void editUi?.editTiles((b) => { b.eras = next; }) : null);
         tiles?.setBranch(); painted?.setBranch();
         if (activeLens === 'biomes') renderBiomes(true);
         const span = branch?.bounds;
@@ -3253,6 +3264,10 @@ map.on('load', async () => {
         for (let i = 0; i < own.length; i++) if (own[i] >= 0 && polityId(list[own[i]]) === id) out.push(board.hexes[i]);
         return out;
       } });
+    // Learn shows a world only through the editor.
+    const reveal = (): void => { if (inLearn() && !editActive) $('way-edit').click(); };
+    worlds = initWorlds(editUi, { reveal });
+    if (arrived) void read(arrived, editUi.version).then((world) => editUi!.adopt(world)).then(reveal).catch((error) => console.error('The world in the link could not be read', error));
     $('edit-btn').addEventListener('click', (event) => {
       event.stopPropagation();
       editUi?.toggle();

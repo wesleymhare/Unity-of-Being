@@ -5,7 +5,7 @@
 
 body header#topbar { display: grid; --u: clamp(.8px, .078vw, 1.14px);
   /* Each side of the circle is 312 units wide, every name in room to its own length, so the circle is in the middle and the gaps are even. */
-  grid-template-columns: minmax(0, 1fr) calc(66 * var(--u)) calc(62 * var(--u)) calc(80 * var(--u)) calc(104 * var(--u)) 84px calc(76 * var(--u)) calc(92 * var(--u)) calc(84 * var(--u)) calc(60 * var(--u)) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) calc(72 * var(--u)) calc(60 * var(--u)) calc(79 * var(--u)) calc(101 * var(--u)) 84px calc(76 * var(--u)) calc(92 * var(--u)) calc(84 * var(--u)) calc(60 * var(--u)) minmax(0, 1fr);
   gap: 0; height: var(--bare-top); padding: 0 24px; background: none; border: 0; backdrop-filter: none; pointer-events: none; font-family: var(--bare-serif); }
 body header#topbar::before { content: ''; position: absolute; inset: 0 0 -44px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(var(--bare-dark), .94), rgba(var(--bare-dark), .74) 55%, rgba(var(--bare-dark), 0)); }
 body[data-mode="street"] header#topbar { background: rgb(var(--bare-dark)); }

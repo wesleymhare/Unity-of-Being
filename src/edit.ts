@@ -66,6 +66,8 @@ export interface Branch {
   notes?: Note[];
   /** Land that changed hands when a border was moved (src/pulls.ts). */
   pulls?: Pull[];
+  /** The eras of this world, when they are not history's (src/eras.ts). */
+  eras?: Era[];
   /** How many changes its maker made, for the count at the top. */
   did?: number;
   /** Games played in this world, to watch back (src/plays.ts). */
@@ -74,6 +76,9 @@ export interface Branch {
 
 /** A drawn country: name, colour, the years it holds, and its border as [lng, lat] points, not closed. */
 export interface Land { n: string; c: string; y: number; e?: number; r: [number, number][]; /** The Learn lens it was drawn in; none for a country. */ l?: string; /** What its maker wrote about it. */ t?: string; /** Its info box. */ f?: Fact[] }
+/** An era of a world: its name, first and last year, colour, and what its maker wrote about it. */
+export interface Era { n: string; s: number; e: number; c: string; t?: string }
+export const MAX_ERAS = 200;
 /** From year `y` on, the land inside `r` belongs to `o` (a polity's id, or NOBODY). */
 export interface Pull { o: string; y: number; r: [number, number][] }
 export const MAX_PULLS = 2000;
@@ -172,6 +177,7 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.blank ? { blank: true } : {}),
     ...(parent?.blanks ? { blanks: [...parent.blanks] } : {}),
     ...(parent?.pulls ? { pulls: structuredClone(parent.pulls) } : {}),
+    ...(parent?.eras ? { eras: structuredClone(parent.eras) } : {}),
     ...(parent?.did ? { did: parent.did } : {}),
     ...(parent?.notes ? { notes: structuredClone(parent.notes) } : {}),
     ...(parent?.plays ? { plays: structuredClone(parent.plays) } : {}),
@@ -211,6 +217,13 @@ export function cleanFacts(input: unknown): Fact[] | undefined {
   const out = new Map<string, string>();
   for (const f of input.slice(0, MAX_FACTS) as unknown[]) if (Array.isArray(f) && typeof f[0] === 'string' && typeof f[1] === 'string' && f[0].trim()) out.set(f[0].trim().slice(0, 40), f[1].slice(0, 400));
   return out.size ? [...out] : undefined;
+}
+/** Eras from untrusted input: in order, none over another. */
+export function cleanEras(input: unknown): Era[] | undefined {
+  if (!Array.isArray(input)) return undefined;
+  const ok = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v) && v >= MIN_YEAR && v <= MAX_YEAR, out: Era[] = [];
+  for (const x of (input.slice(0, MAX_ERAS) as Partial<Era>[]).filter((e) => e && ok(e.s) && ok(e.e) && e.s <= e.e && typeof e.n === 'string' && typeof e.c === 'string' && COLOUR.test(e.c)).sort((a, b) => a.s! - b.s!)) if (!out.length || x.s! > out[out.length - 1].e) out.push({ n: x.n!.slice(0, 60), s: x.s!, e: x.e!, c: x.c!, ...(typeof x.t === 'string' && x.t.trim() ? { t: x.t.slice(0, MAX_LORE) } : {}) });
+  return out.length ? out : undefined;
 }
 /** Moved borders from untrusted input. */
 export function cleanPulls(input: unknown): Pull[] | undefined {
@@ -340,6 +353,8 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   if (notes) branch.notes = notes;
   const pulls = cleanPulls((src as { pulls?: unknown }).pulls);
   if (pulls) branch.pulls = pulls;
+  const eras = cleanEras((src as { eras?: unknown }).eras);
+  if (eras) branch.eras = eras;
   const did = (src as { did?: unknown }).did;
   if (typeof did === 'number' && did > 0 && did < 1e6) branch.did = Math.round(did);
   return branch;

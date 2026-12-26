@@ -23,7 +23,7 @@ header#topbar { z-index: 45; gap: 12px; }
 #topbar .top-btn { height: 34px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: #1d2832; color: var(--text);
   font: 600 13px/1 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
 #topbar .top-btn:hover, #topbar .top-btn[aria-pressed="true"] { border-color: var(--brass); color: var(--brass-lt); }
-#topbar #learn-slot { margin-left: auto; }
+
 /* Play or Edit, in every mode (src/modes.ts). */
 #way-switch { display: flex; gap: 2px; height: 34px; padding: 2px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 9px; background: #161d24; }
 #way-switch button { padding: 0 12px; border: 0; border-radius: 7px; background: none; color: var(--text); font: 600 13px/1 system-ui, sans-serif; cursor: pointer; white-space: nowrap; }

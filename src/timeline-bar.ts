@@ -7,17 +7,22 @@
  *  - a zoom strip (500 years) with ticks, to drag the year finely.
  * The dock centres the year between its step arrows; the speed list shows only while playing.
  */
-import { HISTORY_ERAS, eraAt } from './history-eras';
+import { REAL, changeEra, dropEra, eraIndex, splitEra } from './eras.ts';
+import type { Era } from './edit.ts';
 import './timeline-bar.css';
 
 const STEP_LABEL: Record<string, string> = { '-100': '«', '-10': '‹', '10': '›', '100': '»' };
 /** Years the zoom strip spans. */
 const ZOOM_YEARS = 500;
 const fmt = (y: number): string => (y < 0 ? `${-y} BCE` : `${y} CE`);
-/** Muted band colour for an era, steady across reloads. */
-const bandColour = (i: number): string => `hsl(${(i * 47 + 20) % 360} 26% 33%)`;
 
-export function initTimelineBar(min: number, max: number, go: (year: number) => void): { update: (year: number) => void } {
+export interface TimelineBar {
+  update: (year: number) => void;
+  /** The eras of the world on screen, or null for history's own, and what keeps a change to them (null outside the editor). */
+  eras: (list: Era[] | null, keep: ((next: Era[]) => void) | null) => void;
+}
+
+export function initTimelineBar(min: number, max: number, go: (year: number) => void): TimelineBar {
   const root = document.getElementById('timeline')!;
   const play = document.getElementById('play')!;
   const yearWrap = document.getElementById('year-wrap')!;
@@ -39,9 +44,9 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   yearWrap.append(era);
   const right = document.createElement('div');
   right.className = 'tb-right';
-  right.append(speed);
+  right.append(speed, play);
   // src/main.ts labels the play button "Pause" while the years are running.
-  const showSpeed = (): void => { right.hidden = play.getAttribute('aria-label') !== 'Pause'; };
+  const showSpeed = (): void => { speed.hidden = play.getAttribute('aria-label') !== 'Pause'; };
   new MutationObserver(showSpeed).observe(play, { attributes: true, attributeFilter: ['aria-label'] });
   showSpeed();
   // Wrappers keep the class "step": src/main.ts wires hold-to-repeat onto `.step button` after this runs.
@@ -54,8 +59,11 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   const middle = document.createElement('div');
   middle.className = 'tb-middle';
   middle.append(back, yearWrap, ahead);
-  dock.append(play, middle, right);
+  dock.append(middle, right);
+  if (deep) dock.append(deep);
   era.addEventListener('click', () => {
+    if (keep) { panel.hidden = !panel.hidden; fill(); return; }
+    if (list !== REAL && list[eraIndex(list, year)]?.n !== REAL[eraIndex(REAL, year)]?.n) { panel.hidden = !panel.hidden; fill(); return; }
     // The era-timeline module owns the era page; its (hidden) marker for the current era opens it.
     root.querySelector<HTMLButtonElement>('.era-marker[data-current]')?.click();
   });
@@ -66,22 +74,16 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   const bands = document.createElement('div');
   bands.className = 'tb-bands';
   const span = max - min;
-  const eras = HISTORY_ERAS.filter((e) => e.end >= min && e.start <= max);
-  let cursor = min;
-  eras.forEach((e, i) => {
-    const s = Math.max(min, e.start), t = Math.min(max, e.end);
-    if (s > cursor) { const gap = document.createElement('div'); gap.style.flex = String(s - cursor); gap.className = 'tb-gap'; bands.append(gap); }
-    const d = document.createElement('div');
-    d.style.flex = String(t - s + 1); d.style.background = bandColour(i); d.title = `${e.label} · ${fmt(e.start)} – ${fmt(e.end)}`;
-    bands.append(d);
-    cursor = t + 1;
-  });
+  let list = REAL, keep: ((next: Era[]) => void) | null = null;
+  function drawBands(): void {
+    bands.replaceChildren(...list.map((e) => { const d = document.createElement('div'); d.style.flex = String(e.e - e.s + 1); d.style.background = e.c; d.title = `${e.n} · ${fmt(e.s)} – ${fmt(e.e)}`; return d; }));
+  }
+  drawBands();
   const bracket = document.createElement('div');
   bracket.className = 'tb-bracket';
   over.append(bands, bracket, slider);
   const overRow = document.createElement('div');
   overRow.className = 'tb-over-row';
-  if (deep) overRow.append(deep);
   overRow.append(over);
 
   // ---- Zoom (C, bottom) -----------------------------------------------------------------------------
@@ -144,14 +146,52 @@ export function initTimelineBar(min: number, max: number, go: (year: number) => 
   zoom.addEventListener('pointercancel', stop);
   new ResizeObserver(() => { drawnKey = ''; drawZoom(); }).observe(zoom);
 
+  // ---- The eras of a world --------------------------------------------------------------------------
+  const panel = document.createElement('section');
+  panel.id = 'era-edit'; panel.hidden = true; panel.setAttribute('aria-label', 'Era');
+  document.body.append(panel);
+  function fill(): void {
+    if (panel.hidden) return;
+    const i = eraIndex(list, year), x = list[i];
+    if (!x) { panel.hidden = true; return; }
+    if (panel.contains(document.activeElement) && panel.dataset.era === `${i}`) return;
+    panel.dataset.era = String(i);
+    panel.innerHTML = keep ? `<label class="wide"><input data-f="n" maxlength="60" aria-label="Name"></label><label>From <input data-f="s" type="number"></label><label>To <input data-f="e" type="number"></label><label>Color <input data-f="c" type="color"></label>
+      <label class="wide">Its story <textarea data-f="t" rows="3" maxlength="4000"></textarea></label><div class="wide"><button type="button" data-do="split">New era from ${fmt(year)}</button><button type="button" data-do="drop">Remove</button><button type="button" data-do="real">Put all back</button></div>` : '<h3></h3><p></p>';
+    if (!keep) { panel.querySelector('h3')!.textContent = `${x.n}, ${fmt(x.s)} to ${fmt(x.e)}`; panel.querySelector('p')!.textContent = x.t ?? ''; return; }
+    for (const f of panel.querySelectorAll<HTMLInputElement>('[data-f]')) {
+      const key = f.dataset.f as keyof Era;
+      f.value = String(x[key] ?? '');
+      f.addEventListener('change', () => {
+        const v = f.value.trim(), n = Number.parseInt(v, 10), next: Era = { ...x };
+        if (key === 's' || key === 'e') { if (!Number.isFinite(n)) return; next[key] = n; } else if (key === 't') { if (v) next.t = v; else delete next.t; } else if (v) next[key] = v;
+        f.blur(); keep?.(changeEra(list, i, next));
+      });
+    }
+    const real = panel.querySelector<HTMLButtonElement>('[data-do="real"]')!;
+    real.disabled = list === REAL;
+    panel.querySelector<HTMLButtonElement>('[data-do="split"]')!.disabled = year <= x.s;
+    panel.querySelector('[data-do="split"]')!.addEventListener('click', (e) => { (e.target as HTMLElement).blur(); keep?.(splitEra(list, year)); });
+    panel.querySelector('[data-do="drop"]')!.addEventListener('click', (e) => { (e.target as HTMLElement).blur(); keep?.(dropEra(list, i)); });
+    real.addEventListener('click', () => { real.blur(); keep?.([]); });
+  }
+  document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !panel.contains(e.target as Node) && !root.contains(e.target as Node)) panel.hidden = true; });
+
   function update(y: number): void {
     year = y;
-    const current = eraAt(y);
-    era.textContent = current?.label ?? 'Between eras';
+    const current = list[eraIndex(list, y)];
+    era.textContent = current?.n ?? 'Between eras';
     era.disabled = !current;
+    era.title = keep ? 'Change this era' : 'About this era';
+    fill();
     windowFor(y);
     drawZoom();
   }
   update(year);
-  return { update };
+  return { update, eras: (next, hold) => {
+    const shown = next ?? REAL;
+    if (shown === list && !!hold === !!keep) { keep = hold; return; }
+    keep = hold; if (!keep && list !== shown) panel.hidden = true;
+    list = shown; panel.dataset.era = ''; drawBands(); update(year);
+  } };
 }

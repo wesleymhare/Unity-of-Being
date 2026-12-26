@@ -1,0 +1,34 @@
+/* The keeper of worlds, under the circle at the top (src/worlds-ui.ts). */
+#changes { cursor: pointer; transition: border-color .15s; }
+#changes:is(:hover, [aria-expanded="true"]) { border-color: var(--bare-hot); }
+#changes:focus-visible { outline: 2px solid var(--bare-hot); outline-offset: 2px; }
+#worlds { position: fixed; z-index: 60; left: 50%; top: 80px; transform: translateX(-50%); box-sizing: border-box; width: min(430px, calc(100vw - 16px)); max-height: calc(100dvh - 100px); overflow: hidden auto; scrollbar-width: thin; padding: 14px 16px 12px; border: 1px solid var(--sh-edge); border-radius: 18px; background: #122431; color: var(--sh-ink); box-shadow: var(--sh-shade); font: 13px/1.4 system-ui, sans-serif; }
+body[data-way="edit"] #worlds, body[data-mode="street"] #worlds { top: 60px; }
+#worlds [hidden], #worlds[hidden] { display: none !important; }
+#worlds :is(button, input) { box-sizing: border-box; color: inherit; font: inherit; }
+#worlds button { cursor: pointer; }
+#worlds :is(button, input):focus-visible { outline: 2px solid var(--sh-gold); outline-offset: 1px; }
+#worlds #world-name { width: 100%; height: 38px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: none; text-align: center; font: 600 21px/1.2 Georgia, serif; }
+#worlds #world-name:is(:hover, :focus):not(:disabled) { border-color: #57707f; background: #0b1a25; }
+#worlds #world-state { margin: 0 0 12px; color: var(--sh-mute); text-align: center; }
+#world-does { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+#world-does button, #world-in button, #world-got button { min-height: 38px; padding: 4px 6px; border: 1px solid #57707f; border-radius: 10px; background: #1a303f; font-weight: 600; line-height: 1.15; }
+#worlds button:hover:not(:disabled) { border-color: var(--sh-gold); }
+#worlds button:disabled { opacity: .4; cursor: default; }
+#worlds #world-said { margin: 10px 0 0; color: var(--sh-gold); }
+#world-in { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 10px; }
+#world-link { min-width: 0; height: 38px; padding: 0 10px; border: 1px solid #57707f; border-radius: 10px; background: #0b1a25; }
+#world-got { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding: 12px; border: 1px solid var(--sh-gold); border-radius: 12px; }
+#world-got b { flex: 1 0 100%; font: 600 16px/1.2 Georgia, serif; }
+#world-got p { flex: 1 0 100%; margin: 0 0 4px; color: var(--sh-mute); }
+#world-got button { padding: 4px 12px; }
+#world-list { margin-top: 12px; border-top: 1px solid #2c4456; }
+.world { display: flex; align-items: center; border-bottom: 1px solid #223948; }
+.world > button { border: 1px solid transparent; background: none; }
+.world > button:first-child { flex: 1; min-width: 0; padding: 8px; border-radius: 8px; text-align: left; }
+.world b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 15px/1.25 Georgia, serif; }
+.world small { display: block; color: var(--sh-mute); font-size: 12px; }
+.world [aria-current="true"] b { color: var(--sh-gold); }
+.world .world-off { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 8px; color: var(--sh-mute); }
+.world .world-off.sure { border-color: #c7694f; color: #ffb0a3; }
+@media (max-width: 760px) { #worlds, body[data-way="edit"] #worlds, body[data-mode="street"] #worlds { top: 76px; } #world-does { grid-template-columns: repeat(3, 1fr); } }

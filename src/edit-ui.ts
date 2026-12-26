@@ -3,7 +3,8 @@
  * selected polity or province. Map drawing is done by the host (main.ts); this file owns the
  * branch state and the form.
  */
-import { editedTiles, putPlay, type Play } from './plays.ts';
+import { mergeInto } from './share.ts';
+import { putPlay, type Play } from './plays.ts';
 import type { BoundsUi } from './bounds';
 import {
   type Bounds, type Branch, type Fact, type Override, type StreetTown, type TileEdit,
@@ -68,6 +69,10 @@ export interface EditUi {
   keep(id: string, name: string, tiles: Record<string, TileEdit>, play?: Play): string;
   /** Whether a world is chosen, shown or not (Learn keeps it out of sight until the editor opens). */
   world(): boolean;
+  /** Every world in this browser, and what the keeper of them does (src/worlds-ui.ts). */
+  worlds(): Branch[]; count(b: Branch): number; version: string;
+  addWorld(name: string, from?: Branch): Promise<void>; adopt(world: Branch): Promise<void>; merge(theirs: Branch, theirsWin: boolean): Promise<void>;
+  renameWorld(name: string): void; removeWorld(id: string): Promise<void>;
   /** That world itself, shown or not. */
   kept(): Branch | null;
   /** Street keeps a city it built in the shown world, or in a new one named after the city. */
@@ -117,7 +122,7 @@ export function initEditUi(host: EditHost): EditUi {
   const shown = (): Branch | null => (peeking || (host.historyOnly() && !open) ? null : current);
   let peeking = false;
   // Undo for the whole world, whichever tool made the change. Games played and cities built are not taken back.
-  const KEPT = ['ops', 'tiles', 'capitals', 'happiness', 'marks', 'bounds', 'warmer', 'lands', 'blank', 'blanks', 'notes', 'pulls'] as const;
+  const KEPT = ['ops', 'tiles', 'capitals', 'happiness', 'marks', 'bounds', 'warmer', 'lands', 'blank', 'blanks', 'notes', 'pulls', 'eras'] as const;
   const picture = (b: Branch): string => JSON.stringify(KEPT.map((key) => b[key] ?? null));
   let was = '', undone: string[] = [], redone: string[] = [];
   const wind = (from: string[], to: string[]): void => {
@@ -453,7 +458,7 @@ export function initEditUi(host: EditHost): EditUi {
     if (event.key === 'Escape' && open && !(event.target instanceof HTMLInputElement)) setOpen(false);
   });
 
-  void listBranches().then((all) => {
+  const ready = listBranches().then((all) => {
     branches = all;
     const remembered = getCurrentId();
     current = all.find((b) => b.id === remembered) ?? null;
@@ -484,6 +489,7 @@ export function initEditUi(host: EditHost): EditUi {
       if (branch.marks && !branch.marks.length) delete branch.marks;
       if (branch.happiness && !Object.keys(branch.happiness).length) delete branch.happiness;
       if (branch.notes && !branch.notes.length) delete branch.notes;
+      if (branch.eras && !branch.eras.length) delete branch.eras;
       await persist();
     },
     keep: (id, name, tiles, play) => {
@@ -497,6 +503,11 @@ export function initEditUi(host: EditHost): EditUi {
       void persist(false);
       return world.id;
     },
+    worlds: () => branches, count: did, version: baseVersion,
+    addWorld: (name, from) => addBranch(newBranch(name, baseVersion, from)), adopt: (world) => ready.then(() => addBranch(world)),
+    merge: async (theirs, win) => { const mine = await ensureBranch(); mergeInto(mine, theirs, win); await persist(); showSelection(); },
+    renameWorld: (name) => { if (current && name.trim()) { current.name = name.trim().slice(0, 80); void persist(); } },
+    removeWorld: async (id) => { branches = branches.filter((b) => b.id !== id); await deleteBranch(id); if (current?.id === id) await choose(null); else fillSelect(); },
     world: () => !!current, kept: () => current,
     keepTown: (place, town) => {
       if (!current) { current = newBranch(`${town.n}, from ${town.y < 0 ? `${-town.y} BCE` : `${town.y} CE`}`, baseVersion); branches.push(current); setCurrentId(current.id); }

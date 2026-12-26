@@ -12,6 +12,12 @@ Towns that use a pack always open, even for someone who does not have it.
 A building style for houses, rows, apartments and shops; seven landmarks; olive, orange and bougainvillea; pieces to build with by
 hand; three peds. `src/street/east.ts`, `packs.ts`. **It is open to everyone until it has a shop page.**
 
+## Second pack: Old Japan (added 26 Dec 2026)
+
+Houses, rows, shops and merchant houses; a castle keep, pagoda, shrine, hot spring inn, tea garden, raked garden, red gate and stone
+lantern; cherry, red maple, garden pine and bamboo. `src/street/japan.ts`. Open to everyone. Its clothes and hand-building pieces are
+still to come, as are more clothes for the first pack.
+
 ## To sell it
 
 1. Owner picks a shop and price, and makes the page (not chosen).

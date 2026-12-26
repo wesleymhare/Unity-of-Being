@@ -105,7 +105,7 @@ export function develop(t: Town, stat: Stat, tiles: Tile[], city = false, quarte
   const clear = (i: number): boolean => passable(t, i) && !t.isRoad(i % SIZE, Math.floor(i / SIZE)) && t.ground[i] !== WATER;
   const area = new Set(tiles.filter((p) => inside(p.x, p.y)).map((p) => at(p.x, p.y)).filter((i) => clear(i) || t.isRoad(i % SIZE, Math.floor(i / SIZE)) || (city && t.ground[i] === WATER)));
   if (![...area].some(clear)) return { done: 0, cost: 0, why: 'There is no open ground there' };
-  const crooked = t.style === 'medieval' || t.style === 'early' || t.style === 'east';
+  const crooked = t.style === 'medieval' || t.style === 'early' || t.style === 'east' || t.style === 'japan';
   let why = layStreets(t, area, stat === 'food' ? 8 : DEEP, crooked, city);
   const middle = [...area].reduce((a, i) => ({ x: a.x + (i % SIZE) / area.size, y: a.y + Math.floor(i / SIZE) / area.size }), { x: 0, y: 0 }), reach = Math.max(1, ...[...area].map((i) => Math.hypot((i % SIZE) - middle.x, Math.floor(i / SIZE) - middle.y)));
   const lots = [...area].filter((i) => clear(i)), off = (i: number): number => Math.hypot((i % SIZE) - middle.x, Math.floor(i / SIZE) - middle.y);
@@ -116,7 +116,7 @@ export function develop(t: Town, stat: Stat, tiles: Tile[], city = false, quarte
     const size = item(id).size, spot = lots.filter((i) => within(i) && room(i, size) && put.every((q) => Math.hypot(q.x - (i % SIZE), q.y - Math.floor(i / SIZE)) >= apart)).sort((a, b) => (inner ? off(a) - off(b) : hash(a, put.length, t.seed + 81) - hash(b, put.length, t.seed + 81)))[0];
     if (spot === undefined) return; put.push(xy(spot)); why = t.use(id, [xy(spot)]).why;
   };
-  if (city) for (const id of ['townHall', 'plaza', t.style === 'east' ? 'mosque' : 'church', 'statue']) place(called(id), 0, true);
+  if (city) for (const id of ['townHall', 'plaza', t.style === 'east' ? 'mosque' : t.style === 'japan' ? 'shrine' : 'church', 'statue']) place(called(id), 0, true);
   // What stands nearby already counts. Even a small area gets the first thing on its list.
   for (const [n, [id, each]] of SERVICES[stat].entries()) { const wanted = Math.max(n === 0 && lots.length >= 12 ? 1 : 0, Math.round(lots.length / each + (stat === 'mixed' || stat === 'homes' ? 0 : 0.49))), have = [...t.buildings.values()].filter((b) => b.item === called(id) && area.has(at(b.x, b.y))).length; for (let k = have; k < wanted; k++) place(called(id), Math.min(5, reach / 2)); }
   // A city's own districts bring what they are known for.

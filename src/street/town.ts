@@ -100,8 +100,8 @@ export class Town {
     for (const x of [12, 18, 25, 32, 39]) t.use('road', box(x, 21, x, 44));
     for (const y of [21, 26, 38, 44]) t.use('road', box(12, y, 39, y));
     t.use('road', box(9, row, 58, row));
-    const age = ageOf(style), east = style === 'east', put = (id: string, x: number, y: number): void => { t.use(age?.things[id]?.id ?? id, [{ x, y }]); };
-    put('townHall', 26, 30); put('plaza', 28, 30); put(east ? 'mosque' : 'church', 30, 30); put('library', 26, 33); put(east ? 'eastCourt' : 'statue', 27, 33); put('truck', 28, 33); put(east ? 'hammam' : 'garden', 29, 33);
+    const age = ageOf(style), east = style === 'east', japan = style === 'japan', put = (id: string, x: number, y: number): void => { t.use(age?.things[id]?.id ?? id, [{ x, y }]); };
+    put('townHall', 26, 30); put('plaza', 28, 30); put(east ? 'mosque' : japan ? 'shrine' : 'church', 30, 30); put('library', 26, 33); put(east ? 'eastCourt' : japan ? 'rakedGarden' : 'statue', 27, 33); put('truck', 28, 33); put(east ? 'hammam' : japan ? 'pagoda' : 'garden', 29, 33);
     put('school', 19, 30); put('playground', 21, 31); put('court', 21, 30); put('clinic', 33, 33); put('fireHouse', 31, 33); put('police', 30, 33); put('ballpark', 13, 39); put('garden', 15, 39);
     for (const [x, y] of [[41, 23], [42, 25], [41, 27], [43, 28], [42, 21]]) put('windmill', x, y); put('waterTower', 40, 29); put('waterTower', 41, 30); put('waterTower', 11, 24); for (const y of [34, 38, 41]) put('powerHouse', 40, y); for (const [x, y] of [[40, 31], [42, 32], [11, 26], [10, 23], [11, 29], [41, 32], [10, 28], [40, 24], [8, 26], [8, 29], [43, 31]]) put('waterTower', x, y);
     const world = !style; // Generic Modern shows all its kinds of neighbourhood.
@@ -113,7 +113,7 @@ export class Town {
     for (let i = 0; i < SIZE * SIZE; i++) if (t.zone[i] && !t.cover[i]) t.zone[i] = 0;
     for (const [i, b] of t.buildings) if (b.left) t.buildings.set(i, { ...b, left: 0 });
     for (const { x, y } of box(9, 19, 41, 46)) { const i = at(x, y); if (!t.cover[i] && !t.zone[i] && t.ground[i] === GRASS && hash(x, y, seed + 51) < 0.42) t.trees.set(i, SITES[site].woods[Math.floor(hash(x, y, seed + 52) * 4)]); }
-    t.name = age?.town ?? (east ? 'Selene' : 'Marlow'); t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
+    t.name = age?.town ?? (east ? 'Selene' : japan ? 'Hanamori' : 'Marlow'); t.day = 0; t.money = START_MONEY; t.free = false; t.touchAll();
     return t;
   }
   touchAll(): void { for (let i = 0; i < SIZE * SIZE; i++) this.dirty.add(i); this.version++; }

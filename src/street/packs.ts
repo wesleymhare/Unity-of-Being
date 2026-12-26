@@ -10,6 +10,11 @@ export const PACKS: Pack[] = [{
   note: 'Whitewashed island lanes, honey-stone towns, timber bay windows and a harbour light.',
   inside: ['A building style for houses, row houses, apartments and shops', 'Seven landmarks, from a domed mosque to a sail windmill', 'Olive, orange and bougainvillea', 'Walls, arches, domes and courtyard things to build with by hand', 'Three townspeople in linen'],
   show: ['eastHouse0', 'mosque', 'blueChurch', 'sailMill'], shop: '', codes: [],
+}, {
+  id: 'japan', name: 'Old Japan',
+  note: 'Tiled townhouses, a castle keep, a five-storey pagoda and blossom over the lanes.',
+  inside: ['A building style for houses, row houses, apartments and shops', 'Eight landmarks, from a castle keep to a hot spring inn', 'Cherry, red maple, garden pine and bamboo'],
+  show: ['japanHouse0', 'castleKeep', 'pagoda', 'shrine'], shop: '', codes: [],
 }];
 const KEY = 'uob-packs';
 const opened = (): string[] => { try { const v: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return Array.isArray(v) ? v.map(String) : []; } catch { return []; } };

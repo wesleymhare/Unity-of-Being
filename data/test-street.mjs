@@ -119,7 +119,7 @@ for (const p of PLANS) for (let q = 0; q < 4; q++) {
 }
 // Hand-built things: every piece draws, saves, opens again and undoes; walls are found from both sides.
 for (const h of HAND) { const s = model(h.model); assert.ok(s.position.length && [...s.position, ...s.normal].every(Number.isFinite), h.id); if (h.pack) assert.ok(PACKS.some((p) => p.id === h.pack)); }
-for (const style of ['', 'east']) {
+for (const style of ['', 'east', 'japan']) {
   const t = demo(style), again = Town.load(t.save());
   assert.ok(t.made.all.size > 300); assert.deepEqual(new Map(again.made.all), new Map(t.made.all)); assert.deepEqual(standing(again), standing(t));
   for (const s of standing(t)) assert.ok(MODELS[s.model] || model(s.model).position.length, s.model);

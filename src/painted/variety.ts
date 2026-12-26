@@ -7,6 +7,7 @@
  * All of it is decoration, like the woods and roads: the building styles are picked by place and year from the
  * rough rules in `cityStyle`, not from any record of a town (docs/PAINTED.md).
  */
+import { makeRanges } from './ranges.ts';
 import { block, dark, dome, eaves, flat, from, hut, INK, lowRoof, minaret, onion, pagoda, poly, skyscraper, smoke, spire, steps, temple, type Style } from './brush.ts';
 import { CULTURES, type CultureName } from './cultures.ts';
 import { GROUNDS } from './grounds.ts';
@@ -14,7 +15,7 @@ import { WILD } from './wild.ts';
 import { hash, noise, seeded, type Rand } from './noise.ts';
 import { conifer, crown, gradientFill, house, makeStamps, many, palm, relief, shade, sprite, tower, SUPER, type G, type Skin, type Stamp, type Stamps } from './stamps.ts';
 
-const lazy = <T extends Record<string, () => Stamp[]>>(makers: T): { [K in keyof T]: Stamp[] } => {
+export const lazy = <T extends Record<string, () => Stamp[]>>(makers: T): { [K in keyof T]: Stamp[] } => {
   const out = {} as { [K in keyof T]: Stamp[] };
   for (const key of Object.keys(makers) as (keyof T)[]) {
     let made: Stamp[] | undefined;
@@ -333,6 +334,7 @@ export function makeMore() {
   const coats = new Map<string, Stamp[]>();
   return {
     peak: lazy({ red: () => peaks(PEAKS.red, 20011), jungle: () => peaks(PEAKS.jungle, 21001, true), basalt: () => peaks(PEAKS.basalt, 22003), gold: () => peaks(PEAKS.gold, 23003) }),
+    range: makeRanges(),
     down: lazy({ lush: () => downs(DOWNS.lush, 24007), moor: () => downs(DOWNS.moor, 25003), red: () => downs(DOWNS.red, 26003), gold: () => downs(DOWNS.gold, 27011) }),
     form: lazy({ mesa: () => many(6, 28001, mesa), karst: () => many(6, 28603, karst), quiet: () => [cone(29009, true), cone(29077, false)], oasis: () => many(3, 29501, oasis) }),
     plant: lazy({

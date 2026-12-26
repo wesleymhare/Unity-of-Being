@@ -15,6 +15,7 @@ import { SUPER, type Stamp } from './stamps.ts';
 import { GROUNDS } from './grounds.ts';
 import { landmark } from './landmarks.ts';
 import { cityShape, wayside } from './places.ts';
+import { highPlain, mountainForm, openGround, plateauTone, snowAt } from './ranges.ts';
 import { boatLook, downLook, farmLook, growth, peakLook, redLand, steady, treeLook, type AllStamps as Stamps, type ShapeName, type SizeName, type StyleName } from './variety.ts';
 
 /** A line or ring in Web Mercator, 0..1 across the world, as x, y pairs, with its bounds. */
@@ -149,8 +150,6 @@ function patchTone(code: string, lng: number, lat: number): [RGB, number] {
   return [[124, 158, 66], 0.5];
 }
 const warmDry = (code: string): boolean => code.startsWith('Cs') || code.startsWith('BS') || code.startsWith('BW');
-/** Height above which mountains stand white: lower towards the poles. */
-const snowline = (lat: number): number => clamp(2850 - Math.max(0, Math.abs(lat) - 42) * 85 + Math.max(0, 32 - Math.abs(lat)) * 90, 500, 4600);
 
 export function paintGround(geo: Geography, stamps: Stamps, view: View): OffscreenCanvas {
   const W = view.world, u = view.unit;
@@ -212,7 +211,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     c = mix(c, own ? [own.tones[0][0] * 0.66, own.tones[0][1] * 0.7, own.tones[0][2] * 0.66] : [62, 80, 34], own && !own.trees.length ? 0 : smooth(0.57, 0.68, woodiness(x, y, h, code)) * 0.4);
     if (!own) c = mix(c, dry ? [168, 124, 78] : [126, 108, 68], smooth(450, 1300, h));
     c = mix(c, own?.peak ? own.peak.foot : [128, 112, 94], smooth(1300, 2300, h));
-    const snow = snowline(geo.latitude(y / W));
+    c = plateauTone(c, highPlain(height, x, y, h), fbm(x / 90, y / 90, 457));
+    const snow = snowAt(lngAt(x), geo.latitude(y / W));
     c = mix(c, [220, 224, 224], smooth(snow - 380, snow + 220, h + (fbm(x / 26, y / 26, 37) - 0.5) * 900));
     const slope = height(x - 7, y - 7) - height(x + 7, y + 7);
     // One quiet ground: every climate leans towards the same warm paper, so that names, borders and towns carry the picture.
@@ -276,19 +276,19 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     for (const [dx, dy] of [[17, 0], [-17, 0], [0, 17], [0, -17], [12, 12], [-12, -12]]) { const n = height(x + dx, y + dy); if (n < lo) lo = n; if (n > hi) hi = n; }
     const rough = hi - lo;
     // How much of a range this is: high and steep. Plateaus and lone rises stay open ground.
-    const range = smooth(330, 900, rough) * 0.75 + smooth(1100, 2400, h) * 0.62;
+    const range = (smooth(330, 900, rough) * 0.75 + smooth(1100, 2400, h) * 0.62) * (1 - 0.8 * highPlain(height, x, y, h));
     if (range < 0.34 + r(5) * 0.12) return;
     const coatOf = region(x, y, 300);
-    const snow = snowline(geo.latitude(y / W)), v = h + (r(1) - 0.5) * 220, code = climate(x, y);
+    const snow = snowAt(lngAt(x), geo.latitude(y / W)), v = h + (r(1) - 0.5) * 220, code = climate(x, y);
     const kind = code === 'EF' || v > snow + 80 ? 'snow' : v > snow - 850 ? 'alpine' : warmDry(code) ? 'brown' : h > 1700 || coatOf(6) < 0.3 ? 'brown' : 'green';
     const giant = r(4) < 0.1 && range > 0.8;
     let k = (0.5 + range * 0.5 + (r(0) - 0.5) * 0.16) * (giant ? 1.35 : 1);
     if (!dry(x - 26 * k, y) || !dry(x + 26 * k, y)) k *= 0.62;
     const lng = lngAt(x), lat = geo.latitude(y / W), look = peakLook(kind, code, lng, lat, x, y, coatOf);
     // Table mountains in red dry country, stone towers in the south of China.
-    const form = kind === 'brown' && redLand(lng, lat) && h < 2300 && coatOf(12) < 0.4 ? more.form.mesa : h < 1500 && lng > 103 && lng < 113 && lat > 19 && lat < 27 && r(12) < 0.5 ? more.form.karst : null;
-    const coat = kind === 'snow' ? null : more.coat(code, 'peak');
-    puts.push({ s: pick(coat ?? form ?? (look ? more.peak[look] : stamps.mountain[kind]), r(2)), x, y: y + 3, k, flip: !form && r(3) < 0.22 });
+    const form = kind === 'brown' && redLand(lng, lat) && h < 2300 && coatOf(12) < 0.4 && r(22) < 0.6 ? more.form.mesa : h < 1500 && lng > 103 && lng < 113 && lat > 19 && lat < 27 && r(12) < 0.5 ? more.form.karst : null;
+    const coat = kind === 'snow' ? null : more.coat(code, 'peak'), own = coat || form ? null : mountainForm(kind, code, lng, lat, h, coatOf, r);
+    puts.push({ s: pick(coat ?? form ?? (own ? more.range[own] : null) ?? (look ? more.peak[look] : stamps.mountain[kind]), r(2)), x, y: y + 3, k, flip: !form && r(3) < 0.22 });
     block(x, y, 18 * k);
   });
   // Hills: the feet of the ranges and broken country, never sprinkled over the plains.
@@ -299,8 +299,8 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     const code = climate(x, y), arid = code.startsWith('BW');
     if (rough < (arid ? 420 : 240) || r(0) > smooth(180, 760, rough) * 0.8) return;
     const coatOf = region(x, y, 260);
-    const kind = h > snowline(geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (coatOf(5) < 0.5 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && coatOf(5) < 0.6) ? 'brown' : 'green';
-    const lng = lngAt(x), lat = geo.latitude(y / W), look = downLook(kind, code, lng, lat, x, y, coatOf), mesa = kind === 'brown' && redLand(lng, lat) && coatOf(12) < 0.14;
+    const kind = h > snowAt(lngAt(x), geo.latitude(y / W)) - 650 || code === 'EF' ? 'snow' : arid ? (coatOf(5) < 0.5 ? 'sand' : 'brown') : code.startsWith('BS') || (code.startsWith('Cs') && coatOf(5) < 0.6) ? 'brown' : 'green';
+    const lng = lngAt(x), lat = geo.latitude(y / W), look = h > 2600 && kind !== 'snow' ? (coatOf(5) < 0.5 ? 'gold' : 'moor') : downLook(kind, code, lng, lat, x, y, coatOf), mesa = kind === 'brown' && redLand(lng, lat) && coatOf(12) < 0.14 && r(22) < 0.4;
     puts.push({ s: pick((kind === 'snow' ? null : more.coat(code, 'hill')) ?? (mesa ? more.form.mesa : look ? more.down[look] : stamps.hill[kind]), r(1)), x, y, k: (0.7 + r(2) * 0.5) * (mesa ? 0.7 : 1), flip: !mesa && r(3) < 0.3 });
     block(x, y, 7);
   });
@@ -309,9 +309,19 @@ export function paintGround(geo: Geography, stamps: Stamps, view: View): Offscre
     const covered = taken.has(cell(x, y));
     if (covered && r(7) < 0.78) return;
     const h = height(x, y);
-    const code = climate(x, y), snow = snowline(geo.latitude(y / W));
+    const code = climate(x, y), snow = snowAt(lngAt(x), geo.latitude(y / W));
     if (h > snow - 250 && r(8) < 0.9) return;
     if (code === 'EF') return;
+    if (!covered && r(16) < 0.0042 && woodiness(x, y, h, code) < 0.56) {
+      const own = openGround(code, lngAt(x), geo.latitude(y / W), h, r);
+      if (own) { puts.push({ s: pick(more.range[own], r(2)), x, y, k: 0.85 + r(3) * 0.35, flip: r(4) < 0.5 }); return; }
+    }
+    // High plains: grass in tufts, stones and small cold lakes.
+    if (h > 2600 && !covered && highPlain(height, x, y, h) > 0.5) {
+      const v = r(9);
+      if (v < 0.13) puts.push({ s: pick(v < 0.007 ? more.range.tarn : v < 0.02 ? stamps.rock : v < 0.07 ? more.plant.steppeGrass : more.plant.sedge, r(2)), x, y, k: v < 0.007 ? 0.7 + r(3) * 0.8 : 0.7 + r(3) * 0.4, flip: r(4) < 0.5 });
+      return;
+    }
     const lng = lngAt(x), lat = geo.latitude(y / W);
     const own = GROUNDS[code], woodOf = region(x, y, 170), sparse = (n: number): number => (n === 13 ? Math.min(1, r(13) / SMALL) : r(n));
     if (own) {

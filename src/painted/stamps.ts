@@ -45,7 +45,9 @@ export interface Skin {
   /** Snow starts at this share of the height; above 1 there is none. */
   snow: number; snowLit?: RGB; snowDark?: RGB;
 }
-const SKINS: Record<MountainKind, Skin> = {
+/** What makes one mountain unlike the next (ranges.ts). */
+export interface Shape { /** Summits stand in a row, as one wall. */ ridge?: boolean; /** Cut off flat at this share of the height. */ flat?: number; /** Old and worn: round instead of pointed. */ round?: boolean; /** Layers of rock in these colours. */ bands?: RGB[]; /** A river of ice comes down the front. */ ice?: boolean }
+export const SKINS: Record<MountainKind, Skin> = {
   snow: { lit: [246, 246, 242], mid: [200, 204, 206], dark: [112, 122, 136], foot: [208, 211, 207], snow: 2 },
   alpine: { lit: [200, 172, 142], mid: [136, 110, 94], dark: [66, 50, 48], foot: [116, 110, 68], snow: 0.52, snowLit: [242, 245, 246], snowDark: [132, 154, 176] },
   brown: { lit: [204, 162, 106], mid: [140, 102, 66], dark: [68, 46, 34], foot: [160, 134, 82], snow: 2 },
@@ -62,7 +64,7 @@ const HILLS: Record<HillKind, Skin> = {
  * Paints one summit (or several joined ones) as a height field seen from the front and above: nearer
  * ground is drawn first and each column only ever grows upward.
  */
-export function relief(seed: number, skin: Skin, w: number, h: number, sharp: number, summits: number, rough: number): Stamp {
+export function relief(seed: number, skin: Skin, w: number, h: number, sharp: number, summits: number, rough: number, shape: Shape = {}): Stamp {
   const r = seeded(seed);
   const pw = Math.round(w * SUPER), depth = Math.round(w * 0.34 * SUPER), rise = h * SUPER;
   const ph = Math.round(rise + depth + 4);
@@ -74,6 +76,7 @@ export function relief(seed: number, skin: Skin, w: number, h: number, sharp: nu
     wide: i ? 0.5 + r() * 0.2 : 0.86 + r() * 0.12,
     turn: r() * 9,
   }));
+  if (shape.ridge) peaks.forEach((p, i) => { p.u = -0.7 + (1.4 * i) / Math.max(1, summits - 1) + (r() - 0.5) * 0.14; p.v = (r() - 0.5) * 0.3 - 0.1; p.top = (0.62 + r() * 0.38) * (1 - Math.abs(p.u) * 0.35); p.wide = 0.36 + r() * 0.14; });
   const NU = pw, NV = depth * 2;
   const z = new Float32Array(NU * NV);
   const salt = (seed % 977) + 3;
@@ -87,13 +90,14 @@ export function relief(seed: number, skin: Skin, w: number, h: number, sharp: nu
         // Spurs and gullies running down from the summit.
         const spur = noise(angle * 3.2 + p.turn, 0.5, salt) - 0.5 + (noise(angle * 8 + p.turn, 1.5, salt + 1) - 0.5) * 0.5;
         const d = (Math.hypot(du, dv) / p.wide) * (1 + spur * rough);
-        if (d < 1) best = Math.max(best, p.top * Math.pow(1 - d, sharp));
+        if (d < 1) best = Math.max(best, p.top * (shape.round ? Math.pow(1 - d * d, 1.7) : Math.pow(1 - d, sharp)));
       }
       if (best > 0) {
         const ridge = 1 - Math.abs(noise(u * 4.5, v * 4.5, salt + 5) * 2 - 1);
         best *= 1 - rough * 0.42 + rough * 0.62 * ridge;
         best += (noise(u * 13, v * 13, salt + 9) - 0.5) * 0.05 * rough * smooth(0, 0.2, best);
       }
+      if (shape.flat && best > shape.flat) best = shape.flat + (best - shape.flat) * 0.1;
       z[j * NU + i] = Math.max(0, best);
     }
   }
@@ -119,6 +123,14 @@ export function relief(seed: number, skin: Skin, w: number, h: number, sharp: nu
       const grain = noise(i * 0.33, j * 0.14, salt + 13) - 0.5, patch = fbm(i / 17, j / 17, salt + 17) - 0.5;
       const t = clamp(light + grain * 0.2 + patch * 0.18);
       let c = t < 0.5 ? mix(skin.dark, skin.mid, smooth(0.08, 0.5, t)) : mix(skin.mid, skin.lit, smooth(0.5, 0.88, t));
+      if (shape.bands) {
+        const at = height * 7.5 + (noise(i / 15, j / 15, salt + 25) - 0.5) * 1.5 + (i / NU) * 1.3, band = shape.bands[((Math.floor(at) % shape.bands.length) + shape.bands.length) % shape.bands.length];
+        c = mix(c, mix([band[0] * 0.42, band[1] * 0.4, band[2] * 0.42], band, smooth(0.1, 0.72, t)), 0.75);
+      }
+      if (shape.ice && v > -0.25 && height < 0.72) {
+        const off = Math.abs((i / (NU - 1)) * 2 - 1 - 0.1 - Math.sin(v * 4 + salt) * 0.13), wide = 0.07 + (1 - height) * 0.09;
+        c = mix(c, mix([122, 160, 184], [232, 244, 248], clamp(t * 0.8 + 0.25 + Math.sin(height * 60) * 0.12)), 1 - smooth(wide * 0.7, wide, off));
+      }
       if (skin.snow <= 1) {
         const line = skin.snow + (noise(i / 9, j / 15, salt + 21) - 0.5) * 0.34 + grain * 0.12;
         if (height > line) c = mix(skin.snowDark!, skin.snowLit!, smooth(0.26, 0.7, t));

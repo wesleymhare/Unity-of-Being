@@ -212,6 +212,33 @@
       </div>
       <p class="edit-fine">Inside the area and years everything stays as it is. The rest is left out of every mode, and out of games played in this world.</p>
     </details>
+    <details id="edit-lands" class="edit-limits">
+      <summary>Draw countries <span id="lands-count"></span></summary>
+      <div id="lands-card">
+      <p id="lands-hint" role="status"></p>
+      <div id="lands-one" hidden>
+        <label class="edit-row">Name <input id="lands-name" type="text" maxlength="60" autocomplete="off"></label>
+        <div class="edit-years">
+          <label class="edit-row">Colour <input id="lands-colour" type="color"></label>
+          <label class="edit-row">From <input id="lands-from" type="number" inputmode="numeric" step="1"></label>
+          <label class="edit-row">To <input id="lands-to" type="number" inputmode="numeric" step="1" placeholder="now on"></label>
+        </div>
+        <div class="edit-btns"><button id="lands-give" type="button" title="Click a real country on the map with this list shut, then open it again">Give this land's tiles to a real country</button></div>
+      </div>
+      <div class="edit-btns">
+        <button id="lands-new" type="button">New border</button>
+        <button id="lands-cut" type="button">Delete point</button>
+        <button id="lands-drop" type="button">Delete country</button>
+        <button id="lands-undo" type="button">Undo</button>
+      </div>
+      <label class="edit-check"><input id="lands-stick" type="checkbox" checked> Stick to borders, rivers and coasts</label>
+      <label class="edit-check"><input id="lands-blank" type="checkbox"> Blank slate: put the real countries away</label>
+      <div class="edit-btns">
+        <select id="lands-kind" aria-label="Kind of random world"><option value="medieval">Medieval realms</option><option value="factions">Big factions</option><option value="cyberpunk">Cyberpunk zones</option><option value="tribes">Tribes and clans</option></select>
+        <button id="lands-deal" type="button">🎲 Fill the screen at random</button>
+      </div>
+      </div>
+    </details>
     <div class="edit-selrow">
       <span id="edit-kind" class="edit-kind"></span>
       <span id="edit-sel" class="edit-sel"></span>

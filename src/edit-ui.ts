@@ -118,7 +118,7 @@ export function initEditUi(host: EditHost): EditUi {
     void host.apply(opsByIndex()).then((failed) => {
       if (failed) say(`${failed} changed shape(s) could not be loaded just now, so the real map is shown there. Check your connection.`);
     });
-    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) : 0;
+    const count = current ? Object.keys(current.ops).length + Object.keys(current.tiles ?? {}).length + Object.keys(current.capitals ?? {}).length + Object.keys(current.happiness ?? {}).length + Object.keys(current.towns ?? {}).length + (current.marks?.length ?? 0) + (current.bounds ? 1 : 0) + (current.warmer ? 1 : 0) + (current.lands?.length ?? 0) + (current.blank ? 1 : 0) : 0;
     tag.hidden = !shown() || open;
     tag.textContent = current ? `Alt-history: ${current.name}${count ? ` · ${count} edit${count === 1 ? '' : 's'}` : ''}` : '';
     $('way-edit').classList.toggle('on-branch', !!shown());

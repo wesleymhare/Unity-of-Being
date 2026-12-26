@@ -49,7 +49,14 @@ export interface Branch {
   bounds?: Bounds;
   /** Degrees Celsius warmer (+) or colder (-) than the real climate, in every year. */
   warmer?: number;
+  /** Countries drawn by hand (src/borders.ts), and whether the real ones are put away. */
+  lands?: Land[];
+  blank?: boolean;
 }
+
+/** A drawn country: name, colour, the years it holds, and its border as [lng, lat] points, not closed. */
+export interface Land { n: string; c: string; y: number; e?: number; r: [number, number][] }
+export const MAX_LANDS = 300, MAX_LAND_POINTS = 600;
 
 /** `area` is a ring of [lng, lat] corners, not closed and not across the 180th meridian. */
 export interface Bounds { area?: [number, number][]; from?: number; to?: number }
@@ -131,6 +138,8 @@ export function newBranch(name: string, baseVersion: string, parent?: Branch): B
     ...(parent?.happiness ? { happiness: structuredClone(parent.happiness) } : {}),
     ...(parent?.towns ? { towns: structuredClone(parent.towns) } : {}),
     ...(parent?.bounds ? { bounds: structuredClone(parent.bounds) } : {}),
+    ...(parent?.lands ? { lands: structuredClone(parent.lands) } : {}),
+    ...(parent?.blank ? { blank: true } : {}),
     ...(parent?.warmer ? { warmer: parent.warmer } : {}),
   };
 }
@@ -160,6 +169,17 @@ export function cleanTowns(input: unknown): Record<string, StreetTown> | undefin
     out[key] = { n: t.n.slice(0, 60), h: Math.round(t.h), y: Math.round(t.y), f: Math.max(TOWN_LEAST, Math.min(TOWN_MOST, t.f)), mood: Math.round(t.mood), lng: t.lng, lat: t.lat, ...(ok(t.p, 1, 5e7) ? { p: Math.round(t.p) } : {}), ...(typeof t.s === 'string' && /^[a-z]{1,20}$/.test(t.s) ? { s: t.s } : {}) };
   }
   return Object.keys(out).length ? out : undefined;
+}
+/** Drawn countries from untrusted input. */
+export function cleanLands(input: unknown): Land[] | undefined {
+  if (!Array.isArray(input)) return undefined;
+  const year = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= MIN_YEAR && v <= MAX_YEAR, out: Land[] = [];
+  for (const raw of input.slice(0, MAX_LANDS) as Partial<Land>[]) {
+    if (!raw || typeof raw.n !== 'string' || typeof raw.c !== 'string' || !COLOUR.test(raw.c) || !year(raw.y) || !Array.isArray(raw.r)) continue;
+    const r = raw.r.slice(0, MAX_LAND_POINTS).filter((p) => Array.isArray(p) && p.length === 2 && p.every((v) => typeof v === 'number' && Number.isFinite(v)) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90).map(([x, y]): [number, number] => [x, y]);
+    if (r.length > 2) out.push({ n: raw.n.slice(0, 60), c: raw.c, y: Math.round(raw.y), ...(year(raw.e) && raw.e >= raw.y ? { e: Math.round(raw.e) } : {}), r });
+  }
+  return out.length ? out : undefined;
 }
 export const cleanWarmer = (v: unknown): number | undefined =>
   (typeof v === 'number' && Number.isFinite(v) && Math.round(v * 2) !== 0 ? Math.max(-MAX_WARMER, Math.min(MAX_WARMER, Math.round(v * 2) / 2)) : undefined);
@@ -245,6 +265,9 @@ export function importBranch(text: string, baseVersion: string, cleanMarks: (inp
   if (towns) branch.towns = towns;
   if (bounds) branch.bounds = bounds;
   if (warmer) branch.warmer = warmer;
+  const lands = cleanLands((src as { lands?: unknown }).lands);
+  if (lands) branch.lands = lands;
+  if ((src as { blank?: unknown }).blank === true) branch.blank = true;
   return branch;
 }
 

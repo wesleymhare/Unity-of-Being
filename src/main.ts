@@ -12,6 +12,7 @@ import { initTimelineBar } from './timeline-bar';
 import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
+import { initBorders, type BordersUi } from './borders.ts';
 import { initModes } from './modes.ts';
 import { linkRooms } from './rooms.ts';
 import { link } from './street/link.ts';
@@ -32,7 +33,8 @@ import { controlOf, ideologyOf, worldviewOf, IDEOLOGIES, WORLDVIEWS, type Theme,
 import { lineagesOf } from './haplogroups';
 import { descentOf, ledTo } from './descent';
 import { organiseInfobox, type OrganisedInfobox } from './infobox-map';
-import { effectiveYears, recordKey, subKey, type Override } from './edit';
+import { effectiveYears, polityId, recordKey, subKey, type Override } from './edit';
+import { fillPolygon } from './hex/grid.ts';
 import { initEditUi } from './edit-ui';
 import { overlords } from './hex/puppets.ts';
 import { buildGenericSheet, buildSheet, emptySheet, fmtReign, getCurated, getMaddison, getProfileData, getWorldBank, maddisonCode, type Curated, type MaddisonCountry, type ProfileData, type ProfileGroup, type ProfileRow, type WorldBank } from './profile';
@@ -821,6 +823,8 @@ if (window.innerWidth < 760) {
 
 // ---- Year -------------------------------------------------------------------
 let yearRaf = 0;
+/** Countries drawn by hand, and the real one last picked in the editor. */
+let drawn: BordersUi | null = null, pickedPolity: { n: string; q?: string } | null = null;
 let lastYearApply = 0;
 const YEAR_APPLY_MS = 70;
 function setYear(next: number): void {
@@ -856,6 +860,7 @@ function setYear(next: number): void {
     yearEntry.sync(year);
 
     applyYearFilters();
+    drawn?.show();
     applyThemes();
 
     if (activeLens === 'biomes') renderBiomes();
@@ -2096,6 +2101,7 @@ function openPanel(p: Props): void {
     selectedKey = p.k;
     selectedProps = p;
     editUi?.select(p.k);
+    if (p.k < SUB_K) { pickedPolity = p; drawn?.show(); }
     updateSelection();
     return;
   }
@@ -3130,7 +3136,8 @@ map.on('load', async () => {
     basePolityProps.forEach((item) => editKeys.set(recordKey(item), item.k));
     baseSubProps.forEach((item) => editKeys.set(subKey(item as Props & { p: string }), item.k));
     const limits = initBounds(map);
-    LabelLayer.within = limits.has;
+    let borders: BordersUi | null = null;
+    LabelLayer.within = (lng, lat) => !(editUi?.branch()?.blank && document.body.dataset.mode === 'learn') && limits.has(lng, lat);
     editUi = initEditUi({
       themes: () => ({ rule: Object.values(IDEOLOGIES), faith: Object.values(WORLDVIEWS) }), area: limits,
       index: () => editKeys,
@@ -3152,6 +3159,7 @@ map.on('load', async () => {
       historyOnly: () => (document.body.dataset.mode ?? 'learn') === 'learn',
       onBranch: (branch) => {
         limits.show(branch?.bounds);
+        borders?.show(); relabel();
         tiles?.setBranch(); painted?.setBranch();
         if (activeLens === 'biomes') renderBiomes(true);
         const span = branch?.bounds;
@@ -3160,6 +3168,19 @@ map.on('load', async () => {
       isPolityLens: () => activeLens === 'polities' || activeLens === 'ideologies' || activeLens === 'worldviews',
       highlight: (k) => setHighlight(k === null ? null : (k >= SUB_K ? subProps[k - SUB_K] : polityProps[k]) ?? null),
     });
+    borders = initBorders(map, {
+      branch: () => editUi?.branch() ?? null, change: (work) => editUi?.editTiles(work) ?? Promise.resolve(), year: () => year, open: () => editActive,
+      picked: () => pickedPolity?.n ?? null,
+      give: async (ring) => {
+        const to = pickedPolity;
+        if (!to) return 0;
+        const inside: number[] = [];
+        fillPolygon([[...ring, ring[0]]], (h) => inside.push(h));
+        if (inside.length) await editUi?.editTiles((b) => { b.tiles ??= {}; for (const h of inside) b.tiles[h] = { o: polityId(to), y: year }; });
+        return inside.length;
+      },
+    });
+    drawn = borders;
     $('edit-btn').addEventListener('click', (event) => {
       event.stopPropagation();
       editUi?.toggle();
@@ -3167,6 +3188,7 @@ map.on('load', async () => {
 
     map.on('click', (event) => {
       if (limits.click(event)) return;
+      if (borders?.click(event)) return;
       if (conquest?.click(event)) return;
       if (tiles?.click(event)) return;
       if (activeLens === 'biomes') {

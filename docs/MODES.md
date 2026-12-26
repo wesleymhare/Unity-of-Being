@@ -171,3 +171,8 @@ Edit stays disabled during Play (as before), so leave Play through Learn or "Ret
 opens on the map in Learn.
 
 Not done yet: yields in Play only (YIELDS.md); Tiles' browse-mode yield cells and plates still show in Edit.
+
+## Added 25 Dec 2026, beside everything that was there
+
+- **Characters and Life** (`src/rooms.ts`, `public/rooms/`): pages of their own inside the site. What was written from memory (the provinces of 1188, tree of life traits) is not source checked and stays out of Learn.
+- **Draw countries** (`src/borders.ts`, `src/deal.ts`): in Edit. Drop points, close the loop on the first one, drag points, press one to add another halfway. Blank slate hides real countries in Learn's edited world; the dice fills the screen. Drawn countries belong to the edited world (`Branch.lands`) and show in Learn while an edited world is open. Tiles, Painted and Strategy do not know them as nations: "Give this land's tiles" hands the land to a real country, which every mode shows.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <script src="../room.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Looks, Unity of Being</title>
+<title>Characters, Unity of Being</title>
 <link rel="stylesheet" href="../fonts.css">
 <style>
 :root{color-scheme:dark;--sea:#122431;--deep:#0b1820;--raise:#1a3344;--edge:#5d5a47;--gold:#e2c274;--ink:#f6ecd2;--mute:#a9bac2}
@@ -25,9 +25,14 @@ h1,h3{font-family:'Source Serif 4',Georgia,serif;font-weight:600;margin:0}h1{fon
 #say{position:fixed;left:50%;bottom:136px;transform:translateX(-50%);background:var(--deep);border:1px solid var(--gold);border-radius:10px;padding:10px 16px;z-index:9}
 @media(max-width:1100px){body{grid-template-columns:1fr 330px}#use{display:none}#sheet{padding:14px 14px 30px}.op{grid-template-columns:1fr 1fr}.sl{grid-template-columns:88px 1fr}}@media(max-height:640px){body{grid-template-rows:48px 1fr 92px}#cast img,#cast b{width:46px;height:55px}#cast b{line-height:50px}#cast button{width:72px}#use figure:last-child{display:none}#tabs button{padding:10px 4px}}
 @media(max-width:680px){body{height:auto;display:block;overflow:auto}#bar{height:56px;gap:8px;padding:0 12px;position:sticky;top:0;z-index:8}#bar h1{display:none}#bar input{width:auto;flex:1}#box{height:56vh;position:sticky;top:56px;z-index:3;touch-action:pan-y}#side{display:block;border:0}#tabs{position:sticky;top:calc(56vh + 56px);z-index:3}#sheet{overflow:visible}.op{grid-template-columns:repeat(3,1fr)}#use{display:none}.pill button{padding:7px 9px;font-size:13px}#cast{height:122px}}
+.pk{margin:12px 0 6px;color:var(--gold);font-size:12.5px;font-weight:600}#games{position:static}
+.two button{width:58px}.wide{width:100%;margin-top:16px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}.four img,.next img{display:block;width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:6px}.four button{border:2px solid #0000;border-radius:9px;padding:1px}.four [aria-pressed=true]{border-color:var(--gold)}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px}.next figure{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+#count{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font:700 150px/1 'Source Serif 4',Georgia,serif;color:#fff;text-shadow:0 0 40px #000;pointer-events:none}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}#flash.on{animation:fl .45s ease-out}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+body[data-game=ah]{--sea:#0d1017;--deep:#080a0f;--raise:#1a1f2b;--edge:#3a4152;--gold:#ffb347;--ink:#f3efe8;--mute:#9aa3b5;grid-template-rows:58px 1fr 0}body[data-game=ah] #use,body[data-game=tp] #use{display:none}body[data-game=tp]:not(.free){grid-template-rows:58px 1fr 0}
 </style></head><body>
-<header id="bar"><h1>Looks</h1><input id="nm" aria-label="Name" maxlength="40"><button class="btn" id="undo" disabled>Undo</button></header>
+<header id="bar"><h1>Characters</h1><div class="pill" id="games" hidden></div><input id="nm" aria-label="Name" maxlength="40"><button class="btn" id="undo" disabled>Undo</button><button class="btn gold" id="wear" hidden>Wear this look</button></header>
 <main id="box"><canvas id="stage" aria-label="The person, drag to turn"></canvas><canvas id="own" hidden></canvas><div class="pill" id="views"></div><button class="btn" id="back" hidden>Back to the made one</button><div class="pill" id="looks"></div>
-<div id="use"><figure><img data-live alt="" style="width:34px;height:42px;border-radius:8px 8px 17px 17px">On the map</figure><figure><img data-live alt="" style="width:62px;height:74px;border-radius:8px">In the web</figure><figure><img data-live alt="" style="width:104px;height:125px;border-radius:9px"><span data-nm></span></figure></div><div id="wait">Loading…</div><div id="prep" hidden>Preparing clothes…</div></main>
+<div id="use"><figure><img data-live alt="" style="width:34px;height:42px;border-radius:8px 8px 17px 17px">On the map</figure><figure><img data-live alt="" style="width:62px;height:74px;border-radius:8px">In the web</figure><figure><img data-live alt="" style="width:104px;height:125px;border-radius:9px"><span data-nm></span></figure></div><div id="count" hidden></div><div id="flash"></div><div id="wait">Loading…</div><div id="prep" hidden>Preparing clothes…</div></main>
 <div id="cast"></div><aside id="side"><div id="tabs"></div><div id="sheet"></div></aside><div id="say" role="status" hidden></div>
 <script src="maker.js"></script></body></html>

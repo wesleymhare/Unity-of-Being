@@ -45,7 +45,7 @@ export function showRoom(room: RoomMode | null, page = room ? last[room] ?? 0 : 
   if (note) tabs.append(Object.assign(document.createElement('span'), { textContent: note }));
   const frame = document.createElement('iframe');
   frame.title = name;
-  frame.src = `${import.meta.env.BASE_URL}rooms/${folder}/index.html?world=${encodeURIComponent(getCurrentId() ?? 'first')}`;
+  frame.src = `${import.meta.env.BASE_URL}rooms/${folder}/index.html?world=${encodeURIComponent(getCurrentId() ?? 'first')}&game=uob`;
   host.append(tabs, frame);
   document.body.append(host);
 }

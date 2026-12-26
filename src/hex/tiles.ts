@@ -20,6 +20,7 @@ import { layTowns, townsAt } from '../shared-world.ts';
 import { visitButton, wireVisits } from '../street/link.ts';
 import { DEPOSITS, depositsAt, layDeposits, type Found } from './deposits.ts';
 import { depositImage } from './deposit-art.ts';
+import { iconSwitch, onIconStyle } from './icon-switch.ts';
 import { CITY_TIERS, cityTier, fmtYield, tileYields, type HolderTotals, type TileYields } from './yields.ts';
 import { sheetFigures } from './armies.ts';
 import { ART_PX, bannerImage, patternImage, terrainImage, wonderImage, yieldImage, type BannerSpec, type Img } from './art.ts';
@@ -126,6 +127,7 @@ export function initTiles(host: TilesHost) {
   panel.id = 'tiles-panel'; panel.hidden = true; panel.setAttribute('aria-label', 'Tile details');
   legend.setAttribute('aria-live', 'polite');
   document.body.append(legend, panel);
+  onIconStyle(() => { for (const d of DEPOSITS) if (map.hasImage(`r:${d.id}`)) map.updateImage(`r:${d.id}`, depositImage(`r:${d.id}`)!); map.triggerRepaint(); });
   const yieldsCheck = document.createElement('input');
   yieldsCheck.type = 'checkbox';
 
@@ -810,7 +812,7 @@ export function initTiles(host: TilesHost) {
   function renderLegend(): void {
     legend.hidden = !active;
     const bar = lens.ramp ? `<div class="tg-bar" style="background:linear-gradient(90deg,${lens.ramp.join(',')})"></div><div class="tg-ends"><span>${lens.lo}</span><span>${lens.hi}</span></div>` : '';
-    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${esc(lens.sub)}</div></div></div>${bar}`;
+    legend.innerHTML = `<div class="tg-row"><span class="tg-medal">${lens.glyph}</span><div><div class="tg-title">${lens.title.toUpperCase()}</div><div class="tg-sub">${esc(lens.sub)}</div></div></div>${bar}${iconSwitch()}`;
   }
 
   const person = (on: boolean, tone: string): string =>

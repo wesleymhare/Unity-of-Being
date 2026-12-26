@@ -13,6 +13,7 @@ import type { EditUi } from './edit-ui.ts';
 import type { PolityRecord } from './hex/board-data.ts';
 import { MAX_LAND_POINTS, MAX_NOTES, NOBODY, polityId, type Note, type NoteKind } from './edit.ts';
 import { centerLngLat, hexAt, neighbours } from './hex/grid.ts';
+import { iconSwitch } from './hex/icon-switch.ts';
 import { LINES, drawFacts, type Subject } from './facts.ts';
 import './desk.css';
 
@@ -374,6 +375,7 @@ export function initDesk(host: DeskHost): DeskUi {
     const l = { ...PLAIN, ...looks[place2()] }, extra = $('painted-options');
     look.replaceChildren();
     if (on) { const styles = $('style-switch'); if (styles) look.append(styles); }
+    if (mode() === 'turns') look.insertAdjacentHTML('beforeend', `<p class="desk-icons">Resource icons</p>${iconSwitch()}`);
     for (const [key, name, from, end] of SLIDERS) {
       const s = el('label', ''); s.className = 'desk-slide'; s.innerHTML = `<span>${name}</span><input type="range" min="${from}" max="${end}" value="${l[key]}"><output>${l[key]}</output>`;
       const input = s.querySelector('input')!;

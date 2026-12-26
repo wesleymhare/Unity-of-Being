@@ -151,3 +151,12 @@ an image tool can make transparent PNGs from this brief; **code to load them is 
 > ground slab. Make 4–6 variants of each: snow mountain, brown mountain, green mountain, hill, volcano, fir
 > cluster, broadleaf tree cluster, olive or cypress cluster, palm cluster, desert dune, rock group, farm
 > field patch, hamlet, village, walled town, walled city, sailing ship.
+
+## Not in yet (26 Dec 2026)
+
+- Tile armies in Play are not fully checked. Research and yields still follow history's own eras, not edited ones.
+- Biomes: climate itself cannot be edited, and there is no editing in deep time. Worldviews and Biomes have one style each.
+- Painted's prebaked border lines do not follow moved borders, nor do the ideology and worldview lenses.
+- Edit mode has no fill for tile values, no "split along a line", no Laws lens in Strategy, and no "raise land" outside Painted.
+- Info box pictures, accounts and live sessions between two browsers are not built (the last two need a decision or a server).
+- The Old Japan character pack is not drawn. `src/wild/` looks unused.

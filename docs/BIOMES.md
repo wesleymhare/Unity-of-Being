@@ -1,5 +1,8 @@
 # Biomes lens: ecoregions on Köppen–Geiger climate, through time
 
+> **Newer than the seals described below (26 Dec 2026):** the dots are gone. Each area is a Köppen climate – ecoregion pair in a natural color
+> of its own (`src/biomes.ts`, `pairColour`), and past ages get pairs worked out by `src/deep-lands.ts`, which are game guesses, not records.
+
 The Biomes lens names the land by **ecoregion and climate together**. Each WWF-style
 ecoregion is split wherever the Köppen–Geiger class changes, and every patch is
 labelled "<class> <ecoregion>":

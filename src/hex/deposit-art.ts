@@ -1,4 +1,4 @@
-/** The resource markers on the Tiles board: a round medal with a small picture for each resource, drawn here. */
+/** The resource markers on the Tiles board: a small picture for each resource, drawn here, in a style of your choice. */
 import { DEPOSITS } from './deposits.ts';
 import type { Img } from './art.ts';
 
@@ -46,19 +46,78 @@ export const DRAWN = new Set(Object.keys(ART));
 /** Marks drawn as strokes, because their paths are lines. */
 const LINES = /^(M12 21V9M|M8 21V4|M8 6v10|M9 12h1|M9 15h1|M8 9h|M12 4v16|M12 13q-4-3|M13 6q|M6 20Q5|M12 21v-8|M6 11l5)/;
 
+/** How the resources are drawn: cut paper, a trader's stamp, or the round medals the board began with. */
+export const ICON_STYLES = { cutout: 'Cut paper', stamp: 'Trade stamps', medal: 'Medals' } as const;
+export type IconStyle = keyof typeof ICON_STYLES;
+const KEY = 'uob-resource-icons';
+let style: IconStyle = 'cutout';
+try { const kept = localStorage.getItem(KEY); if (kept && kept in ICON_STYLES) style = kept as IconStyle; } catch { /* a blocked store means the usual icons */ }
+export const iconStyle = (): IconStyle => style;
+export function setIconStyle(next: IconStyle): void {
+  style = next;
+  try { localStorage.setItem(KEY, next); } catch { /* kept for this visit only */ }
+}
+
+const SIZE = 52, field = document.createElement('canvas');
+/** Sets the 24 × 24 field in the middle of the icon, `scale` to one. */
+const frame = (g: CanvasRenderingContext2D, scale: number, y = 25): void => { g.setTransform(scale, 0, 0, scale, 26 - 12 * scale, y - 12 * scale); };
+const shades = (hex: string, by: number): string => `#${[1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * by))).toString(16).padStart(2, '0')).join('')}`;
+/** Lays the picture down, every layer in its own colour or all of them in one. */
+function layers(g: CanvasRenderingContext2D, art: [string, string][], one?: string, grow = 0): void {
+  for (const [colour, path] of art) {
+    const p = new Path2D(path), line = LINES.test(path);
+    g.strokeStyle = g.fillStyle = one ?? colour; g.lineWidth = (line ? 2 : 0) + grow;
+    if (!line || path === GRAIN) g.fill(p);
+    if (g.lineWidth) g.stroke(p);
+  }
+}
+
+/** The thing itself, cut from paper: a thick cream edge, a lit side and a shaded one, and a tab in the colour of its kind. */
+function cutout(g: CanvasRenderingContext2D, art: [string, string][], ring: string): void {
+  g.shadowColor = 'rgba(8,14,20,.55)'; g.shadowBlur = 3; g.shadowOffsetY = 2;
+  frame(g, 1.72, 23); layers(g, art, '#fbf4e0', 4.4);
+  g.shadowColor = 'transparent';
+  const f = field.getContext('2d')!; field.width = field.height = SIZE; f.lineCap = f.lineJoin = 'round';
+  frame(f, 1.72, 23); layers(f, art);
+  f.setTransform(1, 0, 0, 1, 0, 0); f.globalCompositeOperation = 'source-atop';
+  f.fillStyle = 'rgba(20,14,30,.26)'; f.beginPath(); f.moveTo(40, 0); f.lineTo(52, 0); f.lineTo(52, 52); f.lineTo(16, 52); f.closePath(); f.fill();
+  g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(field, 0, 0);
+  g.beginPath(); g.roundRect(17, 45, 18, 5, 2.5); g.fillStyle = ring; g.fill(); g.strokeStyle = '#fbf4e0'; g.lineWidth = 1.4; g.stroke();
+}
+
+/** Pictures whose later layers stand outside the first, so a stamp needs them all in one colour. */
+const OUTSIDE = new Set(['maize', 'sheep', 'incense', 'cotton', 'olives', 'wine', 'spices']);
+/** A trader's mark: one block of the resource's own colour with the picture left in the bare paper. */
+function stamp(g: CanvasRenderingContext2D, art: [string, string][], colour: string, ring: string, id: string): void {
+  const block = (x: number, y: number, w: number, r: number): void => { g.beginPath(); g.roundRect(x, y, w, w, r); };
+  const pale = parseInt(colour.slice(1, 3), 16) * 0.3 + parseInt(colour.slice(3, 5), 16) * 0.59 + parseInt(colour.slice(5, 7), 16) * 0.11 > 170;
+  g.shadowColor = 'rgba(8,14,20,.5)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5;
+  block(4, 4, 44, 7); g.fillStyle = ring; g.fill(); g.shadowColor = 'transparent';
+  block(7, 7, 38, 4); g.fillStyle = colour; g.fill();
+  frame(g, 1.36, 26);
+  const whole = OUTSIDE.has(id), base = whole ? art : art.slice(0, 1), marks = whole ? [] : art.slice(1);
+  layers(g, base, pale ? '#3a2a1c' : '#fdf6e4', 0.3); layers(g, marks, pale ? shades(colour, 1) : shades(colour, 0.72));
+}
+
 export function depositImage(key: string): Img | null {
   const d = DEPOSITS.find((x) => `r:${x.id}` === key);
   if (!d) return null;
-  const size = 52, c = document.createElement('canvas'); c.width = c.height = size;
-  const g = c.getContext('2d')!;
-  g.beginPath(); g.arc(26, 27, 23, 0, 7); g.fillStyle = 'rgba(10,18,26,.4)'; g.fill();
-  g.beginPath(); g.arc(26, 25, 22, 0, 7); g.fillStyle = RING[d.kind]; g.fill();
-  g.beginPath(); g.arc(26, 25, 18.5, 0, 7); g.fillStyle = '#f6eed6'; g.fill();
-  g.setTransform(1.32, 0, 0, 1.32, 26 - 12 * 1.32, 25 - 12 * 1.32);
+  const c = document.createElement('canvas'); c.width = c.height = SIZE;
+  const g = c.getContext('2d')!, art = ART[d.id] ?? [];
   g.lineCap = g.lineJoin = 'round';
-  for (const [colour, path] of ART[d.id] ?? []) {
+  if (style === 'medal') medal(g, art, RING[d.kind]);
+  else if (style === 'stamp') stamp(g, art, d.colour, RING[d.kind], d.id);
+  else cutout(g, art, RING[d.kind]);
+  return { width: SIZE, height: SIZE, data: new Uint8Array(g.getImageData(0, 0, SIZE, SIZE).data.buffer) };
+}
+
+function medal(g: CanvasRenderingContext2D, art: [string, string][], ring: string): void {
+  g.beginPath(); g.arc(26, 27, 23, 0, 7); g.fillStyle = 'rgba(10,18,26,.4)'; g.fill();
+  g.beginPath(); g.arc(26, 25, 22, 0, 7); g.fillStyle = ring; g.fill();
+  g.beginPath(); g.arc(26, 25, 18.5, 0, 7); g.fillStyle = '#f6eed6'; g.fill();
+  frame(g, 1.32);
+  for (const [colour, path] of art) {
     const p = new Path2D(path);
     if (LINES.test(path)) { g.strokeStyle = colour; g.lineWidth = 2; g.stroke(p); if (path === GRAIN) { g.fillStyle = colour; g.fill(p); } } else { g.fillStyle = colour; g.fill(p); g.strokeStyle = 'rgba(30,22,14,.45)'; g.lineWidth = 0.7; g.stroke(p); }
   }
-  return { width: size, height: size, data: new Uint8Array(g.getImageData(0, 0, size, size).data.buffer) };
 }

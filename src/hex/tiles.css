@@ -74,3 +74,12 @@
 #tiles-panel .ss-parts i, body.tiles #panel .ss-parts i { color: #9aa6b8; }
 #tiles-panel .stat-strip .tbd, body.tiles #panel .stat-strip .tbd { color: #f0b85a; }
 #tiles-panel .tp-chip { display:inline-block; margin:0 5px 4px 0; padding:1px 7px; border:1px solid var(--c); border-radius:9px; font-size:11.5px; white-space:nowrap }
+
+/* Which resource icons to draw (icon-switch.ts) */
+.icon-switch { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-top:9px }
+.icon-switch button { display:grid; justify-items:center; gap:2px; padding:4px 2px; border:1px solid #42596a; border-radius:8px; background:none; color:#d8dde6; font-family:inherit; font-size:11px; cursor:pointer }
+.icon-switch button:hover { border-color:#e2c274 }
+.icon-switch button[aria-pressed="true"] { border-color:#e2c274; background:#e2c27422; color:#f6ecd2 }
+.desk-icons { margin:0; font-size:13px }
+#desk-look .icon-switch { margin:4px 0 14px }
+@media (max-width:760px) { #tiles-legend .icon-switch { display:flex; margin-top:6px } #tiles-legend .icon-switch button { font-size:0; gap:0; padding:3px 9px } }

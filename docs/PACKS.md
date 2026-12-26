@@ -31,3 +31,8 @@ historical data is under other people's terms, so keep packs to art.
 ## Next
 
 What could be free and what could be a pack, for the whole site: [LAUNCH.md](LAUNCH.md) (proposal, 24 Dec 2026). Painted now has eight looks, all open.
+
+## Character packs
+
+The character editor (`tools/characters`, page in `public/rooms/looks`) is shared with After Hours and Third Place. `lib.js` says, for each piece
+and each game, whether it is in the base game or a pack. Unity of Being has two packs, Eastern Mediterranean and Sci-fi, both open for now.

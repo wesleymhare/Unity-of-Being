@@ -1,0 +1,20 @@
+/* Rooms (src/rooms.ts): a row of pages under the top bar, and the page. */
+#room { position: fixed; inset: var(--bare-top) 0 0; z-index: 44; display: grid; grid-template-rows: 38px 1fr; background: #0f2230; }
+#room nav { display: flex; align-items: center; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; background: #0b1319; }
+#room nav button { flex: none; height: 38px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: #cfc7b2; font: 400 15px/1 var(--bare-serif); cursor: pointer; }
+#room nav button:hover { color: var(--bare-ink); }
+#room nav button[aria-current] { color: var(--sh-gold); border-bottom-color: var(--sh-gold); }
+#room iframe { width: 100%; height: 100%; border: 0; display: block; }
+body:is([data-mode="court"], [data-mode="life"]) :is(#map, #map-veil, #timeline, #legend, #panel, #overview, .era-note, #style-switch) { visibility: hidden !important; }
+body:is([data-mode="court"], [data-mode="life"]) header#topbar { background: rgb(var(--bare-dark)); }
+body:is([data-mode="court"], [data-mode="life"]) header#topbar::before { display: none; }
+@media (min-width: 761px) {
+  body:is([data-mode="court"], [data-mode="life"]) #changes { top: 4px; width: 48px; height: 48px; }
+body:is([data-mode="court"], [data-mode="life"]) #changes b { font-size: 18px; }
+body:is([data-mode="court"], [data-mode="life"]) #changes span { margin-top: 1px; font-size: 9px; }
+}
+#room nav span { margin-left: auto; padding-left: 16px; white-space: nowrap; color: #a4b6bf; font: 400 12px/1 "Segoe UI", system-ui, sans-serif; }
+#own-peoples { display: none; position: fixed; left: 112px; bottom: calc(var(--tl-h) + 40px); z-index: 12; height: 38px; padding: 0 16px; border: 1px solid var(--sh-edge); border-radius: 19px; background: var(--sh-panel); color: var(--sh-ink); font: 600 14px/1 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+#own-peoples:hover { color: var(--sh-gold); border-color: var(--sh-gold); }
+body[data-mode="learn"]:is([data-lens="peoples"], [data-lens="societies"]) #own-peoples { display: block; }
+@media (max-width: 760px) { #own-peoples { left: 78px; bottom: calc(var(--tl-h) + 58px); } }

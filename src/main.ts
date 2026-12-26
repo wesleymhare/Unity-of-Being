@@ -13,6 +13,7 @@ import { initConquest } from './hex/conquest-ui.ts';
 import { initMarch } from './hex/march-ui.ts';
 import { initBounds } from './bounds';
 import { initModes } from './modes.ts';
+import { linkRooms } from './rooms.ts';
 import { link } from './street/link.ts';
 import { initSkins } from './skins.ts';
 import { initOverview } from './overview.ts';
@@ -233,6 +234,7 @@ const helpBtn = $<HTMLButtonElement>('help-btn');
 const helpBox = $('help');
 const lensButtons = [...document.querySelectorAll<HTMLButtonElement>('.lens-btn')];
 initTopbar();
+linkRooms();
 
 function setHelp(open: boolean): void {
   helpBox.hidden = !open;
@@ -2308,6 +2310,7 @@ function updateLensButtons(): void {
 }
 
 function setLens(next: Lens): void {
+  document.body.dataset.lens = next;
   const mode = document.body.dataset.mode ?? 'learn';
   if (mode === 'biomes' ? next !== 'biomes' : mode !== 'learn' && next !== 'polities') return;
   if (next === activeLens) return;

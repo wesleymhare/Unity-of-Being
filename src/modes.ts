@@ -8,14 +8,16 @@
  *   Painted     the painted world and its looks
  *   Strategy    the game (owner, 24 Dec 2026: "Get rid of play. Strategy will be the play mode"): it starts when the
  *               mode opens and waits while another mode or the editor has the map
+ *   Characters, Life  rooms that cover the map with their own pages (src/rooms.ts)
  *   Street      covers the map with its own page (src/street/ui.ts), loaded when first opened
  *
  * Every mode has Edit. The editor stays open from one mode to the next, on the same world, and every mode but Learn
  * shows that world with the editor shut. What is edited from Learn never becomes part of Learn.
  */
+import { ROOMS, showRoom, type RoomMode } from './rooms.ts';
 import { link } from './street/link.ts';
 
-export type Mode = 'learn' | 'biomes' | 'turns' | 'world' | 'grand' | 'street';
+export type Mode = 'learn' | 'biomes' | 'turns' | 'world' | 'grand' | 'street' | RoomMode;
 export type Way = 'look' | 'play' | 'edit';
 
 const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
@@ -27,6 +29,8 @@ const VIEWS: Record<Mode, { painted: boolean; tiles: boolean }> = {
   // Its armies march on the tile board.
   grand: { painted: true, tiles: true },
   street: { painted: false, tiles: false },
+  court: { painted: false, tiles: false },
+  life: { painted: false, tiles: false },
 };
 const EDIT_HELP: Record<Mode, string> = {
   learn: 'Edit: start your own alt-history from the real map',
@@ -35,11 +39,13 @@ const EDIT_HELP: Record<Mode, string> = {
   world: 'Edit: paint land, coasts, towns and landmarks, and change its countries',
   grand: 'Edit: pause the game and change the world it is played in',
   street: 'Edit: build the town. Off, you only watch and direct its people',
+  court: '', life: '',
 };
 
 export function initModes(onChange: () => void = () => {}, before: () => void = () => {}): { mode: () => Mode; way: () => Way } {
   const byId = (id: string) => document.getElementById(id) as HTMLButtonElement;
-  const buttons: [HTMLButtonElement, Mode][] = [[byId('learn-btn'), 'learn'], [byId('biomes-btn'), 'biomes'], [byId('turns-btn'), 'turns'], [byId('world-btn'), 'world'], [byId('grand-btn'), 'grand'], [byId('street-btn'), 'street']];
+  const buttons: [HTMLButtonElement, Mode][] = [[byId('learn-btn'), 'learn'], [byId('biomes-btn'), 'biomes'], [byId('turns-btn'), 'turns'], [byId('world-btn'), 'world'], [byId('grand-btn'), 'grand'], [byId('street-btn'), 'street'], [byId('court-btn'), 'court'], [byId('life-btn'), 'life']];
+  const covers = (m: Mode): boolean => m === 'street' || m in ROOMS;
   const street = byId('street-btn'), conquest = byId('conquest-btn'), edit = byId('edit-btn'), editWay = byId('way-edit');
   const mapBtn = byId('map-btn'), paintedBtn = byId('painted-btn'), tilesBtn = byId('tiles-btn'), paint = byId('painted-build');
   const viewSwitch = byId('view-switch'), lensMenu = byId('lens-menu'), note = byId('way-note');
@@ -72,7 +78,8 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
     if ((now !== 'edit' || mode !== 'world') && pressed(paint)) paint.click();
     // One menu element: the map lenses in Learn, the tile lenses once the board is up (src/hex/tiles.ts).
     // Strategy and Biomes show only their own lens in it (src/shell.css).
-    lensMenu.hidden = mode === 'world' || mode === 'street';
+    lensMenu.hidden = mode === 'world' || covers(mode);
+    editWay.hidden = mode in ROOMS;
     if (!lensMenu.hidden) (mode === 'turns' ? turnsSlot : learnSlot).append(lensMenu);
     if (previous !== mode) onChange();
     // Shutting the editor in Strategy, however it was shut, goes back to the game.
@@ -103,18 +110,20 @@ export function initModes(onChange: () => void = () => {}, before: () => void = 
       before();
       // The game waits. The editor stays open, except under Street, which covers it.
       press(conquest, false);
-      if (next === 'street') { kept = pressed(edit); press(edit, false); }
+      if (covers(next) && !covers(last)) { kept = pressed(edit); press(edit, false); }
     }
     if (last === 'street' && changed) void closeStreet().catch(() => {});
+    if (changed && last in ROOMS) showRoom(null);
     chosen = next;
     sync();
+    if (next in ROOMS) { showRoom(next as RoomMode); return; }
     // Tile mode reopens the board each time, so a failed load can be retried.
     // Pressing the mode you are in again must not strip the painted land a map style put there.
     if (next === 'street') void openStreet();
     else if (next === 'turns') tilesBtn.click();
     else if (next === 'world') { if (changed) paintedBtn.click(); }
     else if (changed) mapBtn.click();
-    if (last === 'street' && changed && kept) press(edit, true);
+    if (covers(last) && changed && !covers(next) && kept) press(edit, true);
     if (next === 'grand' && !pressed(edit)) press(conquest, true);
     if (next === 'world' && changed && pressed(edit)) press(paint, true);
   };

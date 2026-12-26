@@ -35,7 +35,7 @@ import type { Research } from './hex/research.ts';
 import { initLand, type Land } from './biomes-mode.ts';
 import { ageText, stageOf } from './deep-time.ts';
 import { sealText } from './land-look.ts';
-import { BiomeModel, CLASSES, GROUPS, climateShift, type EcoMeta, type EcoPatch } from './biomes';
+import { BiomeModel, CLASSES, GROUPS, climateShift, pairColour, type EcoMeta, type EcoPatch } from './biomes';
 import { LabelLayer, type LabelProps } from './labels';
 import { controlOf, ideologyOf, worldviewOf, IDEOLOGIES, WORLDVIEWS, type Theme, type Verdict } from './thematic';
 import { lineagesOf } from './haplogroups';
@@ -488,7 +488,7 @@ let civilizationProps: Props[] = [];
 /** Societies: one record per network, and the label items (titles and hubs). */
 let societyProps: Props[] = [];
 let biomeModel: BiomeModel | null = null;
-/** Biomes mode's seals and deep time (src/biomes-mode.ts). */
+/** Biomes mode's key and deep time (src/biomes-mode.ts). */
 let landView: Land | null = null;
 const inBiomes = (): boolean => document.body.dataset.mode === 'biomes';
 /** Degrees of latitude for each degree Celsius an edited world is warmer (docs/BIOMES.md, "How the past is drawn"). */
@@ -665,9 +665,9 @@ function scheduleHash(): void {
 function renderEraNote(): void {
   eraNote.hidden = activeLens !== 'biomes';
   if (activeLens !== 'biomes') return;
-  if (landView?.sketch()) { eraNote.hidden = true; return; }
+  if (landView && landView.age() !== null) { eraNote.hidden = true; return; }
   const shift = climateShift(year);
-  eraNote.textContent = landView?.climate() ? `${stageOf(landView.age()!).name}. Rough model, not a reconstruction.` :
+  eraNote.textContent =
     `${shift.era}.${shift.events.length ? ` ${shift.events.join('; ')}.` : ''} Rough regional model, not a reconstruction.`;
 }
 
@@ -693,7 +693,7 @@ function themeLegendRows(limit: number): HTMLElement[] {
 function renderLegend(): void {
   renderEraNote();
   legendBody.replaceChildren();
-  if (inBiomes() && landView && !landView.sketch()) { legend.hidden = false; legendTitle.textContent = 'Land and weather'; legendBody.append(...landView.key()); return; }
+  if (inBiomes() && landView) { legend.hidden = landView.age() !== null; if (legend.hidden) return; legendTitle.textContent = 'Climates here'; legendBody.append(...landView.key()); return; }
   if (activeLens !== 'peoples' && activeLens !== 'societies' && activeLens !== 'ideologies' && activeLens !== 'worldviews') {
     legend.hidden = true;
     return;
@@ -903,10 +903,8 @@ function scheduleBiomeLabels(delay = 220): void {
   biomeLabelTimer = window.setTimeout(() => {
     biomeLabelTimer = 0;
     if (!biomeModel || activeLens !== 'biomes') return;
-    // In Biomes mode the seal says the weather, so a name is the ecoregion's alone, under its seal.
-    const patches = landView?.sketch() ? [] : biomeModel.patches();
-    if (inBiomes()) landView?.seals(patches);
-    biomeLabels.setFeatures(inBiomes() ? patches.map((p) => ({ ...p, n: biomeModel!.meta.eco[p.eco - 1]?.[0] ?? p.n, oy: 20 })) : patches);
+    // Every name is a pair: the climate, then the ecoregion.
+    biomeLabels.setFeatures(landView?.sketch() ? landView.places() : biomeModel.patches());
     biomeLabels.setYear(year, true);
   }, delay);
 }
@@ -918,7 +916,7 @@ function renderBiomes(force = false, moving = false): void {
   const source = map.getSource('biome') as maplibregl.ImageSource | undefined;
   if (!source) return;
   if (landView?.sketch()) { biomeDrawn = 'sketch'; landView.paint(moving); source.updateImage({ image: biomeModel.canvas }); if (!moving) scheduleBiomeLabels(0); return; }
-  const look = inBiomes() ? 'cover' : 'climate', changed = biomeModel.update(landView?.climate() ? MIN_YEAR : year, climateChange());
+  const look = inBiomes() ? 'pairs' : 'climate', changed = biomeModel.update(landView?.climate() ? MIN_YEAR : year, climateChange());
   if (changed || biomeDrawn !== look) {
     biomeDrawn = look;
     biomeModel.draw(look);
@@ -2243,13 +2241,15 @@ function scheduleBiomePanel(): void {
 }
 
 function openBiomePanel(lng: number, lat: number, movePin = true): void {
-  if (!biomeModel || landView?.sketch()) return;
-  const klass = CLASSES[biomeModel.classAt(lng, lat)];
+  if (!biomeModel) return;
+  const old = landView?.sketch() ? landView.pairAt(lng, lat) : null;
+  if (landView?.sketch() && !old) { closePanel(); return; }
+  const klass = CLASSES[old ? old.pair & 31 : biomeModel.classAt(lng, lat)];
   if (!klass) {
     closePanel();
     return;
   }
-  const ecoId = biomeModel.ecoAt(lng, lat);
+  const ecoId = old ? 0 : biomeModel.ecoAt(lng, lat);
   const meta = biomeModel.meta;
   const ecoEntry = ecoId > 0 ? meta.eco[ecoId - 1] : null;
   const ecoName = ecoEntry ? ecoEntry[0] : null;
@@ -2261,17 +2261,18 @@ function openBiomePanel(lng: number, lat: number, movePin = true): void {
   const ticket = resetPanel();
   const controller = panelAbort as AbortController;
 
-  if (editActive) editUi?.select(BIO_K + (ecoId > 0 ? ecoId : CLIMATE + CLASSES.indexOf(klass)));
-  const title = ecoName ? (inBiomes() ? ecoName : `${klass.code} ${ecoName}`) : `${klass.code} ${klass.name}`;
+  if (editActive && !old) editUi?.select(BIO_K + (ecoId > 0 ? ecoId : CLIMATE + CLASSES.indexOf(klass)));
+  const title = ecoName ? `${klass.code} – ${ecoName}` : old?.name ?? `${klass.code} ${klass.name}`;
   pName.textContent = title;
   pName.title = title;
   const deepAge = landView?.age() ?? null;
   pYears.textContent = deepAge === null ? `${fmtYear(year)} · ${shift.era}` : `${ageText(deepAge)} · ${stageOf(deepAge).name}`;
-  pKind.textContent = ecoName ? 'Ecoregion' : 'Climate';
-  pSource.textContent = 'WWF ecoregions × Köppen–Geiger';
+  pKind.textContent = old ? 'A guess' : ecoName ? 'Ecoregion' : 'Climate';
+  pSource.textContent = old ? 'Sketch' : 'WWF ecoregions × Köppen–Geiger';
   pFine.textContent =
     'Ecoregions: RESOLVE Ecoregions 2017 (Dinerstein et al., CC BY 4.0), a revision of WWF’s · Climate: Köppen–Geiger (Rubel et al. 2017, 1951–2000) moved by a schematic climate-shift model · Text: Wikipedia (CC BY-SA)';
-  pSwatch.style.background = klass.colour;
+  if (old) pFine.textContent = 'Nobody has mapped climates this old in such detail. Land, climate and plants here are a sketch.';
+  pSwatch.style.background = inBiomes() ? `rgb(${pairColour(CLASSES.indexOf(klass), old ? (old.pair >> 5) * 7 + 3 : ecoId, 0.5).join()})` : klass.colour;
   pSummary.textContent = ecoName ? 'Loading Wikipedia…' :
     `${GROUPS[klass.group]} climate. Typical vegetation: ${klass.veg.toLowerCase()}.`;
   pLink.href = ecoName ? wikiSearchUrl(ecoName) : wikiUrl(klass.wiki);
@@ -2285,11 +2286,11 @@ function openBiomePanel(lng: number, lat: number, movePin = true): void {
   }
   rows.push(
     { label: 'Climate', value: `${klass.code} · ${klass.name}` },
-    ...(inBiomes() ? [{ label: 'Seal', value: sealText(klass.code) }] : []),
+    ...(inBiomes() ? [{ label: 'Weather', value: sealText(klass.code) }] : []),
     { label: 'Temperature', value: klass.temp },
     { label: 'Rainfall', value: klass.rain },
     { label: 'Vegetation', value: klass.veg },
-    { label: 'Climate age', value: shift.events.length ? `${shift.era}. ${shift.events.join('; ')}` : shift.era },
+    ...(old ? [] : [{ label: 'Climate age', value: shift.events.length ? `${shift.era}. ${shift.events.join('; ')}` : shift.era }]),
     {
       label: 'Position',
       value: `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? 'N' : 'S'}, ${Math.abs(lng).toFixed(1)}° ${lng >= 0 ? 'E' : 'W'}`,
@@ -3388,6 +3389,7 @@ map.on('load', async () => {
     map.on('zoom', relabel);
     map.on('resize', relabel);
     map.on('moveend', () => {
+      if (inBiomes()) renderLegend();
       relabel();
       scheduleHash();
     });

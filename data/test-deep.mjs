@@ -1,4 +1,4 @@
-// Deep time and the weather seals (docs/BIOMES.md). Run: node data/test-deep.mjs
+// Deep time, its lands, and pairs of climate and ecoregion (docs/BIOMES.md). Run: node data/test-deep.mjs
 import assert from 'node:assert/strict';
 const D = await import('../src/deep-time.ts'), { CLASSES } = await import('../src/biomes.ts'), L = await import('../src/land-look.ts');
 assert.equal(D.STAGES[0].from, 4540); assert.equal(D.STAGES.at(-1).to, 0.0054);
@@ -11,6 +11,10 @@ let last = D.turnsAt(0); for (let a = 1; a <= 634; a++) { const now = D.turnsAt(
 assert.equal(D.pieceOf(51, 0), 'europe'); assert.equal(D.pieceOf(20, 77), 'india'); assert.equal(D.pieceOf(72, -40), 'greenland'); assert.equal(D.pieceOf(9, -75), 'southAmerica'); assert.equal(D.pieceOf(24, 45), 'africa');
 const mask = D.cutLand((lng, lat) => Math.abs(lat) < 60 && Math.abs(lng) < 60);
 for (const s of D.STAGES) { const px = new Uint8ClampedArray(32 * 32 * 4); D.paintEarth((s.from + s.to) / 2, mask, px, 32); for (let i = 3; i < px.length; i += 4) assert.equal(px[i], 255); }
-for (const k of CLASSES) if (k) { assert(L.coverOf(k.code), k.code); const s = L.sealOf(k.code); assert(L.WARMTH[s.summer] && L.WARMTH[s.winter]); assert(L.sealText(k.code).length > 10); }
+for (const k of CLASSES) if (k) { const s = L.sealOf(k.code); assert(L.WARMTH[s.summer] && L.WARMTH[s.winter]); assert(L.sealText(k.code).length > 10); }
 assert.deepEqual(L.sealOf('Csa'), { summer: 'hot', winter: 'cool', wet: [0, 2] }); assert.deepEqual(L.sealOf('Dwd').winter, 'bitter');
-console.log('Deep time and seals: all checks pass');
+const B = await import('../src/biomes.ts'), G = await import('../src/deep-lands.ts');
+{ const seen = new Set(); let n = 0; for (let e = 1; e <= 60; e++) for (const c of [1, 9, 10, 20, 31]) { seen.add(B.pairColour(c, e, (e % 6) / 5).join()); n++; } assert(seen.size > n * 0.9, 'pairs have colours of their own'); }
+assert.equal(G.fullName(320, G.pairOf(5, 1)), 'Af – European coal swamp forests'); assert.equal(G.landName(270, G.pairOf(8, 10)), 'Indian Glossopteris forests');
+{ const cells = new Uint16Array(256 * 256); D.paintEarth(320, D.cutLand(() => true), new Uint8ClampedArray(256 * 256 * 4), 256, cells); const names = G.landPlaces(320, cells, 256); assert(names.length > 8 && names.every((p) => Math.abs(p.ly) < 86 && Math.abs(p.lx) <= 180)); }
+console.log('Deep time: all checks pass');

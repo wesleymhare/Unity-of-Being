@@ -7,6 +7,7 @@
  * invented altogether. No plate model, old coastline or sea level is behind it. When a plate model is loaded, it replaces
  * `turnsAt` and nothing else. No DOM here.
  */
+import { climateOf, ICE, landColour, pairOf } from './deep-lands.ts';
 import { fbm, noise } from './painted/noise.ts';
 
 export interface Stage { id: string; name: string; /** Millions of years ago, older end first. */ from: number; to: number; text: string; life: string }
@@ -167,22 +168,23 @@ const SEA: [number, RGB][] = [[0, [38, 82, 112]], [600, [36, 84, 108]], [900, [3
 const ROCK: [number, RGB][] = [[0, [168, 146, 108]], [500, [166, 132, 96]], [1500, [168, 104, 74]], [2300, [160, 92, 68]], [2600, [112, 106, 98]], [4000, [82, 80, 80]], [4600, [60, 52, 50]]];
 
 /** Paints the whole world for an age into RGBA pixels, `size` square, in the map's own projection. */
-export function paintEarth(age: number, mask: Mask, pixels: Uint8ClampedArray, size: number): void {
+export function paintEarth(age: number, mask: Mask, pixels: Uint8ClampedArray, size: number, /** Filled with the pair (deep-lands.ts) of every pixel of known land. */ cells?: Uint16Array): void {
   const sea = hue(age, SEA), rock = hue(age, ROCK), ice = iceLine(age), green = greenness(age), hot = clamp((age - 4350) / 150), pieces = clamp((700 - age) / 1) > 0 && age < 640;
   const turns = turnsAt(age), inverse = PIECES.map((p) => back(turns[p])), middle = PIECES.map((p) => turn(turns[p], vec(HOME[p][0], HOME[p][1]))), reach = PIECES.map((p) => Math.cos(HOME[p][2] * RAD));
+  const sum = PIECES.reduce<V>((t, _, k) => (k === 6 || k === 7 ? t : [t[0] + middle[k][0], t[1] + middle[k][1], t[2] + middle[k][2]]), [0, 0, 0]), long = Math.hypot(...sum) || 1, heart: V = [sum[0] / long, sum[1] / long, sum[2] / long];
   // Early land: noise on the sphere, rising above a line that falls as land grows. It creeps, so it changes with age.
   const share = along(age, [[600, 0.525], [1000, 0.525], [2000, 0.55], [2700, 0.59], [3500, 0.645], [4000, 0.69], [4400, 0.76], [4600, 0.9]]), creep = age / 260;
   for (let y = 0; y < size; y++) {
     const lat = Math.atan(Math.sinh(Math.PI * (1 - (2 * (y + 0.5)) / size))) / RAD, c = Math.cos(lat * RAD), sz = Math.sin(lat * RAD), high = Math.abs(lat);
     for (let x = 0; x < size; x++) {
       const lon = ((x + 0.5) / size) * 360 - 180, v: V = [c * Math.cos(lon * RAD), c * Math.sin(lon * RAD), sz], i = (y * size + x) * 4;
-      let land = 0, on: V = v; // on land, the place on its piece that the texture rides on
+      let land = 0, piece = 0, on: V = v; // on land, the place on its piece that the texture rides on
       if (pieces) {
         for (let k = 0; k < PIECES.length; k++) {
           if (v[0] * middle[k][0] + v[1] * middle[k][1] + v[2] * middle[k][2] < reach[k]) continue;
           const h = turn(inverse[k], v), la = Math.asin(Math.max(-1, Math.min(1, h[2]))) / RAD, lo = Math.atan2(h[1], h[0]) / RAD;
           if (mask.piece[Math.min(359, Math.floor((90 - la) * 2)) * 720 + Math.min(719, Math.floor((lo + 180) * 2))] !== k + 1) continue;
-          land = 1; on = h; break;
+          land = 1; on = h; piece = k + 1; break;
         }
       } else {
         const a = v[0] * 1.7 + 9 + creep * 0.3, b = v[1] * 1.7 + 5, d = v[2] * 1.7 + 3 + creep * 0.17;
@@ -193,11 +195,14 @@ export function paintEarth(age: number, mask: Mask, pixels: Uint8ClampedArray, s
       let out: RGB;
       if (land) {
         const bare = mix(rock, [rock[0] * 0.72, rock[1] * 0.7, rock[2] * 0.7], grain * 0.9), edge = (grain - 0.5) * 16;
-        // Belts of plants by latitude: wet near the equator, dry about 25 degrees, wooded beyond, thin near ice.
-        const belt = high + edge, wet = belt < 13 ? 1 : belt < 20 ? 1 - (belt - 13) / 7 : belt < 32 ? 0 : belt < 42 ? (belt - 32) / 10 : 1, warm = age > 30 && age < 280 ? 8 : 0;
-        const leaf: RGB = belt < 24 ? [66, 118, 58] : belt < 56 + warm ? [98, 134, 72] : belt < 70 + warm * 1.6 ? [74, 104, 76] : [138, 142, 112], dry: RGB = [204, 178, 122];
-        const inland = mix(dry, leaf, wet * (0.72 + fine * 0.28));
-        out = mix(bare, inland, green); if (green < 1 && green > 0) out = mix(bare, inland, green * (wet > 0.5 ? 1 : 0.2));
+        // Climates by latitude, each piece of land in colours of its own; the middle of Pangaea is dry.
+        out = bare;
+        if (piece) {
+          const edge = (tri(on, 7, 425) - 0.5) * 15 + (tri(on, 22, 427) - 0.5) * 5, inner = age > 200 && age < 300 ? clamp(1.25 - Math.acos(clamp(v[0] * heart[0] + v[1] * heart[1] + v[2] * heart[2])) / 0.75) : 0;
+          const pair = pairOf(piece, high + edge * 0.4 > ice ? ICE : climateOf(Math.max(0, high + edge), ice, inner));
+          if (cells) cells[y * size + x] = pair;
+          out = mix(bare, landColour(pair), green * (0.8 + fine * 0.2));
+        }
         const lit = 0.9 + fine * 0.2; out = [out[0] * lit, out[1] * lit, out[2] * lit];
       } else { const swell = 0.9 + tri(v, 4, 431) * 0.2; out = [sea[0] * swell, sea[1] * swell, sea[2] * swell]; }
       const frozen = high + (tri(v, 9, 441) - 0.5) * 16 + (tri(v, 34, 445) - 0.5) * 5 - ice; // ragged edge of the ice

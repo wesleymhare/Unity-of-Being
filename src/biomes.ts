@@ -25,8 +25,6 @@
  * Coastlines, sea level, mountains and rainfall elsewhere are not adjusted.
  */
 
-import { coverOf } from './land-look.ts';
-
 export interface KoppenClass {
   code: string;
   name: string;
@@ -91,6 +89,19 @@ export const CLASSES: (KoppenClass | null)[] = [
   const ef = CLASSES.findIndex((c) => c?.code === 'EF');
   const et = CLASSES.findIndex((c) => c?.code === 'ET');
   if (ef !== 30 || et !== 31) throw new Error('Köppen class table is out of order');
+}
+
+// ---- Natural colours ---------------------------------------------------------
+/** Each class in the colour of the land under it (Biomes mode). */
+export const NATURE: Record<string, string> = {
+  Af: '#2c6b3a', Am: '#3b7a3e', As: '#b3a553', Aw: '#a39f4a', BSh: '#c9ad62', BSk: '#cbbd7c', BWh: '#dfc08c', BWk: '#cbb89b', Cfa: '#4f8f48', Cfb: '#739f55', Cfc: '#7f9a72', Csa: '#a39a55', Csb: '#8f9657', Csc: '#8a8f66', Cwa: '#5f9148', Cwb: '#7d9f5f', Cwc: '#97a076',
+  Dfa: '#86a052', Dfb: '#64904f', Dfc: '#4c7560', Dfd: '#4f6f6b', Dsa: '#a09d62', Dsb: '#7f925f', Dsc: '#65826a', Dsd: '#6a7f76', Dwa: '#93a35c', Dwb: '#6f8f5a', Dwc: '#557a62', Dwd: '#5c7872', EF: '#eef2f4', ET: '#a4a893',
+};
+const PAIR_STRIDE = 32;
+/** The colour of a class in one ecoregion: the class's own, turned a little towards that region's hue; `shade` (0 to 1) sets neighbours apart. */
+export function pairColour(cls: number, eco: number, shade: number): [number, number, number] {
+  const code = CLASSES[cls]!.code, [h, s, l] = hexToHsl(NATURE[code]), a = ((eco * 0.61803) % 1) - 0.5, b = ((eco * 0.75488) % 1) - 0.5, calm = code === 'EF' ? 0.25 : 1;
+  return hslToRgb((h + (h < 62 ? 3 + a * 20 : a * 52) * calm + 360) % 360, Math.max(0, Math.min(1, s * (1 + b * 0.5))), Math.max(0.1, Math.min(0.96, l + (shade - 0.5) * 0.2 * calm + b * 0.03)));
 }
 
 // ---- Climate through time --------------------------------------------------
@@ -549,31 +560,29 @@ export class BiomeModel {
     return true;
   }
 
-  /** Draw the current climate state onto the canvas: in the classes' colours, or in the colours of what grows (`cover`). */
-  draw(look: 'climate' | 'cover' = 'climate'): void {
-    const { cls, eco, shadeOfEco, width, pixels, rowOfY, colOfX } = this, palette = look === 'cover' ? this.coverPalette() : this.palette;
+  /** Draw the current climate state onto the canvas: in the classes' colours, or in natural colours, one for every class and ecoregion pair (`pairs`). */
+  draw(look: 'climate' | 'pairs' = 'climate'): void {
+    const { cls, eco, shadeOfEco, width, pixels, rowOfY, colOfX } = this, palette = this.palette, pairs = look === 'pairs' ? this.pairPalette() : null;
     for (let y = 0; y < CANVAS_SIZE; y++) {
       const rowStart = rowOfY[y] * width;
       const offset = y * CANVAS_SIZE;
       for (let x = 0; x < CANVAS_SIZE; x++) {
         const cell = rowStart + colOfX[x];
-        pixels[offset + x] = palette[cls[cell] * SHADES + shadeOfEco[eco[cell]]];
+        pixels[offset + x] = pairs ? pairs[eco[cell] * PAIR_STRIDE + cls[cell]] : palette[cls[cell] * SHADES + shadeOfEco[eco[cell]]];
       }
     }
     this.ctx.putImageData(this.image, 0, 0);
   }
 
-  private covers: Uint32Array | null = null;
-  private coverPalette(): Uint32Array {
-    if (this.covers) return this.covers;
-    const out = this.covers = new Uint32Array(CLASSES.length * SHADES);
-    CLASSES.forEach((klass, index) => {
+  private pairs: Uint32Array | null = null;
+  /** A colour for every class and ecoregion together: PAIR_STRIDE entries to an ecoregion. */
+  private pairPalette(): Uint32Array {
+    if (this.pairs) return this.pairs;
+    const out = this.pairs = new Uint32Array((this.meta.eco.length + 1) * PAIR_STRIDE);
+    for (let eco = 0; eco <= this.meta.eco.length; eco++) CLASSES.forEach((klass, index) => {
       if (!klass) return;
-      const [h, sat, light] = hexToHsl(coverOf(klass.code).colour);
-      for (let shade = 0; shade < SHADES; shade++) {
-        const [r, g, b] = hslToRgb(h, sat, Math.min(0.96, light + (shade / (SHADES - 1) - 0.5) * 0.13));
-        out[index * SHADES + shade] = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
-      }
+      const [r, g, b] = pairColour(index, eco, this.shadeOfEco[eco] / (SHADES - 1));
+      out[eco * PAIR_STRIDE + index] = ((255 << 24) | (b << 16) | (g << 8) | r) >>> 0;
     });
     return out;
   }
@@ -717,7 +726,7 @@ export class BiomeModel {
       const ecoId = eco[idx];
       if (!klass || ecoId === 0) continue;
       out.push({
-        n: `${klass.code} ${meta.eco[ecoId - 1][0]}`,
+        n: `${klass.code} – ${meta.eco[ecoId - 1][0]}`,
         s: -9999,
         e: 9999,
         lx: -180 + (col + 0.5) / CELLS_PER_DEGREE,
